@@ -3,6 +3,12 @@ __pycache__/
 *.pyc
 *.pyo
 
+# modtools 本地运行态
+modtools/config.json
+modtools/state.json
+modtools/mods/
+modtools/backups/
+
 # 本地大型/衍生文件（不放仓库）
 out/
 work/
