@@ -1,6 +1,6 @@
 import io, os, re, json
 
-ENGINE = r"C:\Users\33735\Epic Games\UE_4.27\Engine"
+ENGINE = r"C:\Users\USER\Epic Games\UE_4.27\Engine"
 roots = [os.path.join(ENGINE, "Source", "Runtime"),
          os.path.join(ENGINE, "Plugins")]
 s_pat = re.compile(r"USTRUCT\((?:[^()]|\([^()]*\))*\)(?:\s*(?://[^\n]*|/\*.*?\*/))*\s*struct\s+(?:[A-Z]\w*_API\s+)?(F\w+)", re.S)
@@ -37,16 +37,16 @@ for r0 in roots:
                 else:
                     umap.setdefault(m.group(1), inc)
 
-fj = r"C:\Users\33735\Desktop\Daily\RE\out\engine_ustruct_names.json"
-uj = r"C:\Users\33735\Desktop\Daily\RE\out\engine_uclass_names.json"
+fj = r"C:\Users\USER\Desktop\Daily\RE\out\engine_ustruct_names.json"
+uj = r"C:\Users\USER\Desktop\Daily\RE\out\engine_uclass_names.json"
 io.open(fj, "w").write(json.dumps(sorted(fmap)))
 io.open(uj, "w").write(json.dumps(sorted(umap)))
-mj = r"C:\Users\33735\Desktop\Daily\RE\out\engine_type_includes.json"
+mj = r"C:\Users\USER\Desktop\Daily\RE\out\engine_type_includes.json"
 io.open(mj, "w").write(json.dumps({"F": fmap, "UA": umap}, indent=0))
 print("files=%d F=%d UA=%d" % (nfiles, len(fmap), len(umap)))
 print("FProperty in fmap:", "FProperty" in fmap)
 print("FProperty in umap:", "FProperty" in umap)
-print("c_pat hits in UnrealType:", len(re.findall(c_pat, io.open(r"C:\Users\33735\Epic Games\UE_4.27\Engine\Source\Runtime\CoreUObject\Public\UObject\UnrealType.h", encoding="utf-8", errors="ignore").read())))
+print("c_pat hits in UnrealType:", len(re.findall(c_pat, io.open(r"C:\Users\USER\Epic Games\UE_4.27\Engine\Source\Runtime\CoreUObject\Public\UObject\UnrealType.h", encoding="utf-8", errors="ignore").read())))
 for probe in ("UCurveVector","UBehaviorTree","FGameplayAbilityTargetDataHandle","UNiagaraSystem","UTexture2D"):
     print("   %-38s -> %s" % (probe, umap.get(probe) or fmap.get(probe)))
 
@@ -61,5 +61,5 @@ for r0 in roots:
             try: tt = io.open(os.path.join(dirpath, fn), encoding="utf-8", errors="ignore").read()
             except Exception: continue
             for m in all_pat.finditer(tt): allnames.add(m.group(1))
-io.open(r"C:\Users\33735\Desktop\Daily\RE\out\engine_class_names_all.json", "w").write(json.dumps(sorted(allnames)))
+io.open(r"C:\Users\USER\Desktop\Daily\RE\out\engine_class_names_all.json", "w").write(json.dumps(sorted(allnames)))
 print("all class names: %d" % len(allnames))

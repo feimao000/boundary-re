@@ -7,7 +7,7 @@ import subprocess, os, sys, struct, tempfile, json, re, io, argparse
 import pefile
 from capstone import Cs, CS_ARCH_X86, CS_MODE_64
 
-ROOT = r"C:\Users\33735\Desktop\Daily\RE"
+ROOT = r"C:\Users\USER\Desktop\Daily\RE"
 EXE  = os.path.join(ROOT, r"_handoff\06-exe\ProjectBoundarySteam-Win64-Shipping.exe")
 CL   = r"C:\BuildTools\VC\Tools\MSVC\14.44.35207\bin\Hostx64\x64\cl.exe"
 LLVMOBJDUMP = r"C:\Program Files\LLVM\bin\llvm-objdump.exe"

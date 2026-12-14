@@ -1,4 +1,4 @@
-﻿$root = "C:\Users\33735\Desktop\Daily\RE"
+﻿$root = "C:\Users\USER\Desktop\Daily\RE"
 $alive = Get-CimInstance Win32_Process -Filter "Name='powershell.exe'" -EA SilentlyContinue |
          Where-Object { $_.CommandLine -like "*watcher_loop.ps1*" }
 if (-not $alive) {

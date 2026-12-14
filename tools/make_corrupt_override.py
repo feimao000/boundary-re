@@ -3,8 +3,8 @@ from cryptography.hazmat.primitives.asymmetric import rsa, padding
 from cryptography.hazmat.primitives import hashes, serialization
 from cryptography.hazmat.primitives.asymmetric import utils as asym_utils
 
-g=r"C:\Users\33735\Desktop\边境项目\boundary-game\ProjectBoundary\Content\Paks"
-xml=open(r"C:\Users\33735\Desktop\边境项目\_work\pb\ours-key.xml", encoding="utf-8-sig").read()
+g=r"C:\Users\USER\Desktop\边境项目\boundary-game\ProjectBoundary\Content\Paks"
+xml=open(r"C:\Users\USER\Desktop\边境项目\_work\pb\ours-key.xml", encoding="utf-8-sig").read()
 import re
 def xval(tag):
     m=re.search(r"<%s>([^<]+)</%s>" % (tag,tag), xml)

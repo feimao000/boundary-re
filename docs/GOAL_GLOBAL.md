@@ -5,7 +5,7 @@
 - 游戏:《边境》(Boundary), UE 4.27.2, Steam Build 14530908
 - 分析目标: `ProjectBoundarySteam-Win64-Shipping.exe`
   SHA256 `181C49FFB522B3EB01014C84FD9D3A2A5C0B66AE80A6A6ADDFF4BDD6F8125843`, 102,362,112 B
-- 工作区: `C:\Users\33735\Desktop\Daily\RE`（纯英文路径，所有产物必须在此）
+- 工作区: `C:\Users\USER\Desktop\Daily\RE`（纯英文路径，所有产物必须在此）
 
 ## 总目标
 

@@ -1,4 +1,4 @@
-$root = "C:\Users\33735\Desktop\Daily\RE"
+$root = "C:\Users\USER\Desktop\Daily\RE"
 Set-Location $root
 $log="$root\work\watcher.log"; $stateF="$root\work\state.txt"
 function Say($m){ Add-Content $log "[$(Get-Date -Format HH:mm:ss)] $m" }

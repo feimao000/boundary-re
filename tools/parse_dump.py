@@ -1,5 +1,5 @@
 ﻿import struct
-p=r"C:\Users\33735\AppData\Local\ProjectBoundary\Saved\Crashes\_0000\UE4Minidump.dmp"
+p=r"C:\Users\USER\AppData\Local\ProjectBoundary\Saved\Crashes\_0000\UE4Minidump.dmp"
 d=open(p,'rb').read()
 assert d[:4]==b'MDMP'
 nstreams=struct.unpack_from('<I',d,8)[0]

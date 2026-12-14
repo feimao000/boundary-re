@@ -6,7 +6,7 @@
 
 | 项 | 路径 |
 |---|---|
-| UE4.27.2 | `C:\Users\33735\Epic Games\UE_4.27` |
+| UE4.27.2 | `C:\Users\USER\Epic Games\UE_4.27` |
 | 工程 | `C:\UEProjects\ProjectBoundary` |
 | 模块 | `Source/ProjectBoundary`（含 PBTypes.h + PBNewWeaponCommandlet）|
 | 编译 | `Engine\Build\BatchFiles\Build.bat ProjectBoundaryEditor Win64 Development <uproject>` |

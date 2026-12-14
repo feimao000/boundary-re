@@ -1,6 +1,6 @@
 ﻿import hashlib, glob, os
-pb = r"C:\Users\33735\Desktop\边境项目\_work\pb"
-paks = r"C:\Users\33735\Desktop\边境项目\boundary-game\ProjectBoundary\Content\Paks"
+pb = r"C:\Users\USER\Desktop\边境项目\_work\pb"
+paks = r"C:\Users\USER\Desktop\边境项目\boundary-game\ProjectBoundary\Content\Paks"
 our = open(r"C:\BRT\ourmod.bin",'rb').read()
 print("ourmod.bin: %d 字节, 前16=%s" % (len(our), our[:16].hex(' ')))
 N = int.from_bytes(our[::-1],'big')   # 反转→大端

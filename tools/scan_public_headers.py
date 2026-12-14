@@ -1,5 +1,5 @@
 ﻿import io, os, json
-ENGINE = r"C:\Users\33735\Epic Games\UE_4.27\Engine"
+ENGINE = r"C:\Users\USER\Epic Games\UE_4.27\Engine"
 roots = [os.path.join(ENGINE, "Source", "Runtime"), os.path.join(ENGINE, "Plugins")]
 paths = set(); n = 0
 for r0 in roots:
@@ -16,5 +16,5 @@ for r0 in roots:
             for fn in files:
                 if fn.endswith(".h"):
                     paths.add((base + "\\" + fn).replace("\\", "/")); n += 1
-io.open(r"C:\Users\33735\Desktop\Daily\RE\out\engine_public_headers.json","w").write(json.dumps(sorted(paths)))
+io.open(r"C:\Users\USER\Desktop\Daily\RE\out\engine_public_headers.json","w").write(json.dumps(sorted(paths)))
 print("public headers: %d" % len(paths))

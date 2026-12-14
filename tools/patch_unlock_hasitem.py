@@ -13,7 +13,7 @@
 用法（游戏需先关闭）：
     python patch_unlock_hasitem.py [exe 路径]
   不带参数默认用:
-    C:\Users\33735\Desktop\边境项目\boundary-game\ProjectBoundary\Binaries\Win64\ProjectBoundarySteam-Win64-Shipping.exe
+    C:\Users\USER\Desktop\边境项目\boundary-game\ProjectBoundary\Binaries\Win64\ProjectBoundarySteam-Win64-Shipping.exe
   脚本会先备份 exe 为 <exe>.orig（只备份一次），再打补丁；可重复运行（幂等）。
 
 备注：这会让所有"未解锁"物品（皮肤/涂装等）也都显示为可用。
@@ -22,7 +22,7 @@ import os
 import shutil
 import sys
 
-DEFAULT_EXE = r"C:\Users\33735\Desktop\边境项目\boundary-game\ProjectBoundary\Binaries\Win64\ProjectBoundarySteam-Win64-Shipping.exe"
+DEFAULT_EXE = r"C:\Users\USER\Desktop\边境项目\boundary-game\ProjectBoundary\Binaries\Win64\ProjectBoundarySteam-Win64-Shipping.exe"
 # HasItem 实现（FUN_1416cdda0）在 .text 的文件偏移
 PATCH_OFFSET = 0x16CD3A0
 ORIG_PREFIX = bytes.fromhex("48895c2408")   # mov [rsp+8], rbx ; 原函数入口

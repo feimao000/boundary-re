@@ -7,8 +7,8 @@ N_be=int.from_bytes(raw[::-1],'big')     # 反转后当大端
 N_le=int.from_bytes(raw,'big')
 print("exe 内 512 字节前16:", raw[:16].hex(' '))
 
-g=r"C:\Users\33735\Desktop\边境项目\_handoff" # 占位
-paks=r"C:\Users\33735\Desktop\边境项目\boundary-game\ProjectBoundary\Content\Paks"
+g=r"C:\Users\USER\Desktop\边境项目\_handoff" # 占位
+paks=r"C:\Users\USER\Desktop\边境项目\boundary-game\ProjectBoundary\Content\Paks"
 sig=open(paks+r"\pakchunk5-WindowsClient.sig",'rb').read()
 s=int.from_bytes(sig[12:524],'big')
 def pkcs1_ok(m, n):
