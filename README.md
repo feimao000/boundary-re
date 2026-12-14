@@ -1,0 +1,51 @@
+# Boundary 逆向工程（辅助工具与文档）
+
+《边境》(Boundary, UE 4.27.2, Steam Build 14530908) 的逆向/改模研究项目。
+本仓库只包含**我们自己写的**工具、脚本、UE 命令源码、文档与补丁工具；
+**不含游戏本体、反编译产物、解包资源、数据表**（这些属于原作的版权内容，且体积很大）。
+
+> 仅用于学习、研究与互操作性；请自备正版游戏；与开发商/发行商无关。
+
+## 仓库内容
+
+| 目录 | 内容 |
+|---|---|
+| `tools/` | 原创 Python 工具：pak 索引解析（`pakindex.py`）、uasset 解析（`uasset_parse.py` 等）、DataTable 读写（`datatable*.py`）、Blueprint 字节码提取与解码（`kismet_*.py`，含磁盘格式解码器 `kismet_ondisk.py`）、地址/符号处理、exe 补丁（`patch_unlock_hasitem.py`）、SDK→UE 头文件生成（`gen_ue_types.py`）等 |
+| `ghidra/` | Ghidra 12.2 脚本（Java）+ 批处理：导入/函数边界/逐函数反编译/命名回填/导出 |
+| `ue/` | UE 4.27 工程源码（`PBNewWeaponCommandlet`、`PBKismetDumpCommandlet`、`PBTypes.h`、Build/Target 文件）、`.uproject`、`DefaultEngine.ini` 示例 |
+| `patches/` | exe 补丁与 pak 签名工具（`apply_patch.py`、`sign_pak.py` 等）、我们的 RSA-4096 密钥（`ours-key.xml`） |
+| `metaserver/` | 本地 meta 服务器（Node.js，改写自上游 ProjectRebound，见其 `LICENSE.txt` 为 AGPL-3.0）、proto 定义、Web 控制页 |
+| `docs/` | 全部过程文档：`PROJECT_REPORT.md`、`MAINLINE_STATUS.md`、各阶段（A~F）报告、`docs_WEAPON_ADD_PROGRESS.md`、`docs_NOVA-01_交付说明.md`、pak/签名/toc 发现、分支包文档等 |
+| `thirdparty/` | 第三方工具清单与获取方式（不放二进制） |
+
+## 重要发现（简）
+
+- 游戏 pak 规范：`.pak` 索引 AES-256-ECB 加密，数据段明文；包 magic 大端 `C1 83 2A 9E`。
+- 自制 pak 需要 `.sig` RSA-4096 PKCS#1 v1.5 SHA-1 签名；签名语义/格式见 `docs/branch-package/SIG_FORMAT.md`。
+- 改游戏资源走 UE4.27 编辑器 cook 链路（`docs/docs_EDITOR_PIPELINE.md`）。
+- Blueprint 的"磁盘字节码"和编辑器内存态不同：`FField*` 序列化为 `FFieldPath`（TArray<FName>+owner 包索引），
+  对象引用为 4 字节包索引（见 `tools/kismet_ondisk.py` 与 `docs/docs_WEAPON_ADD_PROGRESS.md` 第二十一节）。
+- 新增武器"未解锁"的根因：`PBItemCSTM_Base` 的控件刷新处 `bIsLocked = !HasItem(ItemId)`，
+  而 `HasItem` 查 `Armorys.OwnedItems` 内存清单（不含新 ID）；最终用 exe 补丁把 `HasItem` 改成恒真解决
+  （见 `docs/docs_NOVA-01_交付说明.md`）。
+
+## 快速开始
+
+详见 `REPRODUCE.md`。概括：
+
+1. 自备游戏（Steam Build 14530908），核验 exe SHA256（`docs/PROJECT_REPORT.md`）。
+2. 按 `docs/` 的阶段报告准备环境（UE 4.27.2、Ghidra 12.2、Python 3.12 + 依赖、Node.js）。
+3. 用本仓库工具重新生成被排除的衍生数据（反编译、SDK、数据表、kismet 语料等）。
+4. 编译 `ue/Source` 里的 commandlet；cook 资产；repak 打包；`patches/sign_pak.py` 签名；部署。
+5. 需要解锁新武器时运行 `tools/patch_unlock_hasitem.py`（会校验版本并备份原 exe）。
+
+## 状态
+
+见 `docs/MAINLINE_STATUS.md` 与 `docs/PROJECT_REPORT.md`。
+NOVA-01 新增武器：数据层与 UI 解锁已实机验证；进对局尚未验证。
+
+## 许可
+
+- 本仓库中**我们自己写的代码与文档**：MIT（见 `LICENSE`）。
+- `metaserver/` 为改写自上游 ProjectRebound 的 AGPL-3.0 衍生作品（保留其 `LICENSE.txt`；若分发需遵守 AGPL-3.0）。
+- 第三方工具/库：见 `thirdparty/README.md` 及各自许可证。

@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# 本地大型/衍生文件（不放仓库）
+out/
+work/
+_handoff/
+thirdparty/exe/
+*.exe
+*.orig
+*.bak
+*.pak
+*.sig
+*.sav
+*.log
+*.pdb
+*.zip
+*.7z
+node_modules/

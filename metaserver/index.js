@@ -1,0 +1,1835 @@
+const express = require('express');
+const bodyParser = require('body-parser');
+const path = require('path');
+const progress = require('./boundary-progress.js');
+const app = express();
+
+// ══════════════════════════════════════════════════════════════
+//  账号校验：直接读 MatchServer 的 SQLite 数据库
+//  （不用改 .NET 服务端，网页注册的账号就能被游戏认账）
+// ══════════════════════════════════════════════════════════════
+const MATCHSERVER_DB = process.env.PR_MATCHSERVER_DB ||
+  path.resolve(__dirname, "..", "..", "matchserver-win-x64", "projectrebound-matchserver.db");
+
+// 多人支持：6969 的 RPC 请求里没有身份信息，无法区分是哪个客户端。
+// 因此支持"一实例一账号"部署：用环境变量固定本实例服务的玩家，
+// 并且允许改端口，这样同一台机器可以跑多个实例、每个客户端连自己那个。
+const ForcedPlayerId = String(process.env.BOUNDARY_PLAYER_ID || "").trim();
+const RpcPort = Number(process.env.RPC_PORT || 6969);
+const MmPort = Number(process.env.MATCHMAKING_PORT || 9000);
+
+// 最近一次 HTTP 登录的玩家（TCP 6969 的 RPC 没有显式身份，用这个关联）
+// 若已用 BOUNDARY_PLAYER_ID 固定，则不会被登录覆盖（多人模式的正确行为）
+let lastPlayerId = ForcedPlayerId;
+
+// ── 武器 / 配件清单（启动时读一次，QueryAssets 用）──
+const fsLocal = require('fs');
+const DEF_DIR = path.join(__dirname, 'game', 'definitions');
+
+function loadRows(file) {
+  try {
+    const j = JSON.parse(fsLocal.readFileSync(path.join(DEF_DIR, file), 'utf8'));
+    return Object.keys(j[0]['Rows']);
+  } catch (e) {
+    console.log('[ASSETS] failed to load ' + file + ': ' + e.message);
+    return [];
+  }
+}
+
+const WEAPON_IDS = loadRows('DT_WeaponDefinition.json');   // 46 把
+const PART_IDS   = loadRows('DT_WeaponPartDefinition.json'); // 257 个配件
+console.log('[ASSETS] weapons=' + WEAPON_IDS.length + ' parts=' + PART_IDS.length);
+
+function checkRegisteredAccount(steamId64) {  try {
+    const { DatabaseSync } = require('node:sqlite');
+    const db = new DatabaseSync(MATCHSERVER_DB, { readOnly: true });
+    const row = db.prepare("SELECT DisplayName, PlayerId FROM Players WHERE SteamId64 = ?").get(String(steamId64));
+    db.close();
+    return { ok: true, found: !!row, player: row || null };
+  } catch (e) {
+    return { ok: false, error: e.message };
+  }
+}
+
+app.use(bodyParser.json());
+app.use(bodyParser.urlencoded({ extended: true }));
+// ══════════════════════════════════════════════════════════════
+//  Web 控制台（静态文件 + 前端 API）
+// ══════════════════════════════════════════════════════════════
+const child_process = require('child_process');
+const WEB_DIR = path.join(__dirname, 'web');
+app.use(express.static(WEB_DIR));
+
+// 当前登录玩家
+// 优先用 lastPlayerId（游戏连过服务器），否则从 configs.user.ini 读（启动器已写入账号）
+let gLocallySetPlayerId = "";
+
+app.get('/api/me', (req, res) => {
+    let sid = lastPlayerId || gLocallySetPlayerId;
+
+    if (!sid) {
+        // 从游戏的 configs.user.ini 读账号
+        try {
+            const root = path.resolve(__dirname, '..', '..');
+            const inis = [
+                path.join(root, 'boundary-game', 'ProjectBoundary', 'Binaries', 'Win64', 'steam_settings', 'configs.user.ini'),
+                path.join(root, 'boundary-game', 'Engine', 'Binaries', 'ThirdParty', 'Steamworks', 'Steamv157', 'Win64', 'steam_settings', 'configs.user.ini')
+            ];
+            for (const f of inis) {
+                if (!require('fs').existsSync(f)) continue;
+                const txt = require('fs').readFileSync(f, 'utf8');
+                const m = txt.match(/account_steamid\s*=\s*(\d+)/);
+                if (m) { sid = m[1]; break; }
+            }
+        } catch (e) {}
+    }
+
+    if (!sid) {
+        return res.status(401).json({ error: '未登录：请先用 登录账号.bat 登录' });
+    }
+
+    const acc = checkRegisteredAccount(sid);
+    if (!acc.ok) {
+        return res.json({ steamId64: sid, displayName: sid, warning: 'MatchServer 数据库读不到' });
+    }
+    if (!acc.found) {
+        return res.json({ steamId64: sid, displayName: sid, warning: '该 SteamID 未注册' });
+    }
+    res.json({
+        steamId64: sid,
+        displayName: acc.player.DisplayName,
+        playerId: acc.player.PlayerId
+    });
+});
+
+// 手动切换账号（可选）
+app.post('/api/set-player', (req, res) => {
+    const sid = String((req.body && req.body.steamId64) || '').trim();
+    if (!/^\d{17}$/.test(sid)) return res.status(400).json({ error: 'SteamID64 格式不正确' });
+    gLocallySetPlayerId = sid;
+    lastPlayerId = sid;
+    res.json({ ok: true, steamId64: sid });
+});
+
+// 启动对局：拉起 DS + 客户端
+let gMatchProc = null;
+// ── 对局服务器（DS）地址 ──
+// 之前启动器把 -match=127.0.0.1:7777 写死，别人（别的机器）连不进来。
+// 现在改成可配置：局域网/公网部署时把 BOUNDARY_DS_HOST 设成这台机的可达 IP 即可。
+const DsHost = process.env.BOUNDARY_DS_HOST || '127.0.0.1';
+const DsPort = process.env.BOUNDARY_DS_PORT || '7777';
+const DsAddr = DsHost + ':' + DsPort;
+
+// ── 客户端该连哪个 DS ──
+// 简化版真匹配：DS 启动后向 /api/ds/register 注册自己（带容量），
+// 客户端/启动器请求 /api/match-server 时，按“负载最低且还有空位”分配，
+// 并当场占位，避免两个玩家被分到不同 DS。池为空时回落到 DsHost/DsPort。
+const DsPool = new Map();          // id -> { id, host, port, players, capacity, updatedAt }
+const DsPoolTtlMs = 60000;
+
+function pruneDsPool() {
+    const now = Date.now();
+    for (const [id, ds] of DsPool) {
+        if (now - ds.updatedAt > DsPoolTtlMs) DsPool.delete(id);
+    }
+}
+
+app.post('/api/ds/register', (req, res) => {
+    const b = req.body || {};
+    const host = String(b.host || DsHost);
+    const port = Number(b.port || DsPort);
+    const capacity = Number(b.capacity || 4);
+    const players = Number(b.players || 0);
+    if (!host || !port) return res.status(400).json({ error: 'host/port required' });
+    const id = String(b.id || (host + ':' + port));
+    DsPool.set(id, { id, host, port, players, capacity, updatedAt: Date.now() });
+    console.log('[DS-POOL] registered ' + id + ' cap=' + capacity + ' players=' + players);
+    res.json({ ok: true, id, size: DsPool.size });
+});
+
+app.post('/api/ds/heartbeat', (req, res) => {
+    const b = req.body || {};
+    const id = String(b.id || '');
+    const ds = DsPool.get(id);
+    if (!ds) return res.status(404).json({ error: 'unknown ds' });
+    if (b.players != null) ds.players = Number(b.players);
+    ds.updatedAt = Date.now();
+    res.json({ ok: true });
+});
+
+app.get('/api/ds/pool', (req, res) => {
+    pruneDsPool();
+    res.json({ pool: Array.from(DsPool.values()) });
+});
+
+// 手动把“本机配置的那台 DS”加入池 —— 不启动游戏也能验证分配逻辑
+app.post('/api/ds/pool/self', (req, res) => {
+    const capacity = Number((req.body && req.body.capacity) || process.env.BOUNDARY_DS_CAPACITY || 4);
+    DsPool.set(DsAddr, {
+        id: DsAddr, host: DsHost, port: Number(DsPort),
+        players: 0, capacity, updatedAt: Date.now()
+    });
+    res.json({ ok: true, id: DsAddr, capacity });
+});
+
+// ══════════════════════════════════════════════════════════
+//  地图白名单
+//  来源：上游 DT_GameModeDefinition.json 里各模式 MapsForMatch 引用的
+//        DT_GameMapDefinition RowName（去重得到 10 张）。
+//  verified=false 表示"仅被某个模式引用过"，还没实测能否跑人机。
+// ══════════════════════════════════════════════════════════
+const MAP_WHITELIST = [
+    { id: "warehouse",   name: "Warehouse",    verified: true  },  // 目前唯一实测能跑
+    { id: "CircularX",   name: "CircularX",    verified: false },
+    { id: "DataCenter",  name: "DataCenter",   verified: false },
+    { id: "Dusty",       name: "Dusty",        verified: false },
+    { id: "GangesRiver", name: "GangesRiver",  verified: false },
+    { id: "MiniFarm",    name: "MiniFarm",     verified: false },
+    { id: "Museum",      name: "Museum",       verified: false },
+    { id: "Oriolus",     name: "Oriolus",      verified: false },
+    { id: "OSS",         name: "OSS",          verified: false },
+    { id: "RelayStation", name: "RelayStation", verified: false },
+];
+
+app.get('/api/maps', (req, res) => res.json({ maps: MAP_WHITELIST }));
+
+// ══════════════════════════════════════════════════════════
+//  房间（多人准备机制）
+//  「房间 + 全员准备 + 房主开始」只是协调状态，不碰游戏网络层。
+//  房主点开始 → 校验全员 ready → 写入 dsAddr → 各成员客户端据此 -match= 进游戏。
+// ══════════════════════════════════════════════════════════
+// ── 方案 A：房间开始时由 Metaserver 按房间自己的地图/模式起一台 DS ──
+// BOUNDARY_ROOM_DS_DRYRUN=1 时只计算参数、不真正 spawn（便于无游戏验证）
+function roomModePath(shortName) {
+    const n = String(shortName || 'BP_PBGameMode_Rush_PVE_Normal');
+    return '/Game/Online/GameMode/' + n + '.' + n + '_C';
+}
+
+function spawnRoomDs(room) {
+    const root = path.resolve(__dirname, '..', '..');
+    const win64 = path.join(root, 'boundary-game', 'ProjectBoundary', 'Binaries', 'Win64');
+    const exe = path.join(win64, 'ProjectBoundarySteam-Win64-Shipping.exe');
+    const dsArgs = ['-log', '-server', '-nullrhi',
+        '-map=' + room.map, '-mode=' + roomModePath(room.mode),
+        '-port=7777', '-external=7777', '-pve',
+        '-servername=Room_' + room.id, '-serverregion=CN',
+        '-online=http://127.0.0.1:8000', '-serverdebuglog'];
+
+    if (process.env.BOUNDARY_ROOM_DS_DRYRUN === '1') {
+        console.log('[ROOM-DS] dry-run would spawn: ' + exe + ' ' + dsArgs.join(' '));
+        return { ok: true, dryRun: true, dsAddr: DsAddr, args: dsArgs };
+    }
+    try {
+        const ds = child_process.spawn(exe, dsArgs, { cwd: win64, stdio: 'ignore', detached: false });
+        gMatchProc = ds;
+        ds.on('exit', () => {
+            try { child_process.execSync('taskkill /F /IM ProjectBoundarySteam-Win64-Shipping.exe /T', { stdio: 'ignore' }); } catch (e) {}
+            gMatchProc = null;
+            console.log('[ROOM-DS] match ended for room ' + room.id);
+        });
+        console.log('[ROOM-DS] spawned for room ' + room.id + ' map=' + room.map + ' pid=' + ds.pid);
+        return { ok: true, dsAddr: DsAddr, pid: ds.pid };
+    } catch (e) {
+        console.log('[ROOM-DS] spawn failed: ' + e.message);
+        return { ok: false, error: e.message };
+    }
+}
+
+const Rooms = new Map();
+
+// ── 房间持久化 ──
+// 内存里的 Rooms 仍是唯一工作集（各接口逻辑不动），另起一个周期任务把内存
+// 对账写进 SQLite：存在的房间 upsert、内存里已删的房间删行。
+// 好处是完全不用改已验证的 create/join/leave/ready/start 五个处理器。
+function ensureRoomTables() {
+    progress.getDb().exec(`
+        CREATE TABLE IF NOT EXISTS Rooms (
+          id TEXT PRIMARY KEY, name TEXT, host TEXT, map TEXT, mode TEXT,
+          maxPlayers INTEGER, status TEXT, dsAddr TEXT,
+          createdAt INTEGER, updatedAt INTEGER);
+        CREATE TABLE IF NOT EXISTS RoomMembers (
+          roomId TEXT, sid TEXT, name TEXT, ready INTEGER,
+          PRIMARY KEY (roomId, sid));
+    `);
+}
+
+function saveRoomRow(r) {
+    const db = progress.getDb();
+    db.prepare(`INSERT OR REPLACE INTO Rooms
+        (id,name,host,map,mode,maxPlayers,status,dsAddr,createdAt,updatedAt)
+        VALUES (?,?,?,?,?,?,?,?,?,?)`)
+      .run(r.id, r.name, r.host, r.map, r.mode, r.maxPlayers, r.status,
+           r.dsAddr || '', r.createdAt, r.updatedAt);
+    db.prepare('DELETE FROM RoomMembers WHERE roomId = ?').run(r.id);
+    const ins = db.prepare('INSERT OR REPLACE INTO RoomMembers (roomId,sid,name,ready) VALUES (?,?,?,?)');
+    for (const m of r.members) ins.run(r.id, m.sid, m.name, m.ready ? 1 : 0);
+}
+
+function deleteRoomRow(id) {
+    try {
+        const db = progress.getDb();
+        db.prepare('DELETE FROM Rooms WHERE id = ?').run(id);
+        db.prepare('DELETE FROM RoomMembers WHERE roomId = ?').run(id);
+    } catch (e) { /* ignore */ }
+}
+
+function loadRoomsFromDb() {
+    try {
+        ensureRoomTables();
+        const db = progress.getDb();
+        const rows = db.prepare('SELECT * FROM Rooms').all();
+        for (const row of rows) {
+            const members = db.prepare('SELECT sid,name,ready FROM RoomMembers WHERE roomId = ?').all(row.id);
+            Rooms.set(row.id, {
+                id: row.id, name: row.name, host: row.host, map: row.map, mode: row.mode,
+                maxPlayers: row.maxPlayers, status: row.status, dsAddr: row.dsAddr || null,
+                members: members.map(m => ({ sid: m.sid, name: m.name, ready: !!m.ready })),
+                createdAt: row.createdAt, updatedAt: row.updatedAt
+            });
+        }
+        console.log('[ROOM-DB] restored ' + rows.length + ' room(s) from db');
+    } catch (e) {
+        console.log('[ROOM-DB] load failed: ' + e.message);
+    }
+}
+
+loadRoomsFromDb();
+
+const roomPersistTimer = setInterval(() => {
+    try {
+        const db = progress.getDb();
+        const stale = new Set(db.prepare('SELECT id FROM Rooms').all().map(r => r.id));
+        for (const r of Rooms.values()) { saveRoomRow(r); stale.delete(r.id); }
+        for (const id of stale) deleteRoomRow(id);
+    } catch (e) {
+        console.log('[ROOM-DB] persist tick failed: ' + e.message);
+    }
+}, 5000);
+if (roomPersistTimer.unref) roomPersistTimer.unref();
+const RoomTtlMs = 2 * 60 * 60 * 1000;
+
+function newRoomId() {
+    let id;
+    do { id = Math.random().toString(36).slice(2, 8).toUpperCase(); } while (Rooms.has(id));
+    return id;
+}
+
+function pruneRooms() {
+    const now = Date.now();
+    for (const [id, r] of Rooms) {
+        if (now - r.updatedAt > RoomTtlMs) Rooms.delete(id);
+    }
+}
+
+function roomView(r) {
+    return {
+        id: r.id, name: r.name, host: r.host,
+        map: r.map, mode: r.mode, maxPlayers: r.maxPlayers,
+        status: r.status, dsAddr: r.dsAddr || null,
+        members: r.members.map(m => ({ sid: m.sid, name: m.name, ready: m.ready, host: m.sid === r.host })),
+        allReady: r.members.length > 0 && r.members.every(m => m.ready || m.sid === r.host),
+        createdAt: r.createdAt,
+    };
+}
+
+app.post('/api/rooms', (req, res) => {
+    pruneRooms();
+    const b = req.body || {};
+    const sid = String(b.steamId64 || '').trim();
+    if (!/^\d{17}$/.test(sid)) return res.status(400).json({ error: 'steamId64 格式不正确' });
+    const mapId = String(b.map || 'warehouse');
+    if (!MAP_WHITELIST.some(m => m.id.toLowerCase() === mapId.toLowerCase()))
+        return res.status(400).json({ error: '地图不在白名单内: ' + mapId });
+
+    // 同一房主只保留一个房间，避免重复创建
+    for (const [id, r] of Rooms) {
+        if (r.host === sid && r.status !== 'finished') Rooms.delete(id);
+    }
+
+    const id = newRoomId();
+    const room = {
+        id,
+        name: String(b.name || ('房间 ' + id)),
+        host: sid,
+        map: mapId,
+        mode: String(b.mode || 'BP_PBGameMode_Rush_PVE_Normal'),
+        maxPlayers: Math.max(2, Math.min(8, Number(b.maxPlayers || 4))),
+        status: 'waiting',                 // waiting | starting | finished
+        dsAddr: null,
+        members: [{ sid, name: String(b.name2 || b.steamId64), ready: true }],  // 房主默认已准备
+        createdAt: Date.now(), updatedAt: Date.now(),
+    };
+    Rooms.set(id, room);
+    console.log('[ROOM] created ' + id + ' by ' + sid + ' map=' + mapId);
+    res.json({ ok: true, room: roomView(room) });
+});
+
+app.get('/api/rooms', (req, res) => {
+    pruneRooms();
+    const list = Array.from(Rooms.values())
+        .filter(r => r.status !== 'finished')
+        .map(r => ({ id: r.id, name: r.name, host: r.host, map: r.map,
+                     players: r.members.length, maxPlayers: r.maxPlayers, status: r.status }));
+    res.json({ rooms: list });
+});
+
+app.get('/api/rooms/:id', (req, res) => {
+    const r = Rooms.get(String(req.params.id).toUpperCase());
+    if (!r) return res.status(404).json({ error: 'room not found' });
+    res.json({ room: roomView(r) });
+});
+
+app.post('/api/rooms/:id/join', (req, res) => {
+    const r = Rooms.get(String(req.params.id).toUpperCase());
+    if (!r) return res.status(404).json({ error: 'room not found' });
+    if (r.status === 'finished') return res.status(400).json({ error: 'room finished' });
+    const b = req.body || {};
+    const sid = String(b.steamId64 || '').trim();
+    if (!/^\d{17}$/.test(sid)) return res.status(400).json({ error: 'steamId64 格式不正确' });
+    if (!r.members.some(m => m.sid === sid)) {
+        if (r.members.length >= r.maxPlayers) return res.status(400).json({ error: 'room full' });
+        r.members.push({ sid, name: String(b.name || sid), ready: false });
+    }
+    r.updatedAt = Date.now();
+    console.log('[ROOM] ' + r.id + ' join ' + sid + ' (' + r.members.length + '/' + r.maxPlayers + ')');
+    res.json({ ok: true, room: roomView(r) });
+});
+
+app.post('/api/rooms/:id/leave', (req, res) => {
+    const r = Rooms.get(String(req.params.id).toUpperCase());
+    if (!r) return res.status(404).json({ error: 'room not found' });
+    const sid = String((req.body || {}).steamId64 || '').trim();
+    r.members = r.members.filter(m => m.sid !== sid);
+    if (r.members.length === 0 || sid === r.host) {
+        Rooms.delete(r.id);
+        return res.json({ ok: true, closed: true });
+    }
+    r.updatedAt = Date.now();
+    res.json({ ok: true, room: roomView(r) });
+});
+
+app.post('/api/rooms/:id/ready', (req, res) => {
+    const r = Rooms.get(String(req.params.id).toUpperCase());
+    if (!r) return res.status(404).json({ error: 'room not found' });
+    const b = req.body || {};
+    const sid = String(b.steamId64 || '').trim();
+    const m = r.members.find(x => x.sid === sid);
+    if (!m) return res.status(404).json({ error: 'not a member' });
+    m.ready = !!b.ready;
+    r.updatedAt = Date.now();
+    res.json({ ok: true, room: roomView(r) });
+});
+
+app.post('/api/rooms/:id/start', (req, res) => {
+    const r = Rooms.get(String(req.params.id).toUpperCase());
+    if (!r) return res.status(404).json({ error: 'room not found' });
+    const sid = String((req.body || {}).steamId64 || '').trim();
+    if (sid !== r.host) return res.status(403).json({ error: '只有房主能开始' });
+    if (r.status !== 'waiting') return res.status(400).json({ error: 'room status is ' + r.status });
+
+    const notReady = r.members.filter(m => m.sid !== r.host && !m.ready);
+    if (notReady.length > 0)
+        return res.status(400).json({ error: '还有玩家未准备', notReady: notReady.map(m => m.sid) });
+
+    // 分配 DS：没有在跑的一局时，按房间地图/模式新起一台（方案 A）；
+    // 已经有一局在跑、或 spawn 失败时，退回到从池里分配 / 配置地址。
+    pruneDsPool();
+    const want = r.members.length;
+    r.dsAddr = null;
+    let spawnInfo = null;
+    if (!gMatchProc || gMatchProc.killed) {
+        spawnInfo = spawnRoomDs(r);
+        if (spawnInfo.ok) r.dsAddr = spawnInfo.dsAddr;
+    }
+    if (!r.dsAddr) {
+        let target = null;
+        for (const ds of DsPool.values()) {
+            if (ds.players + want > ds.capacity) continue;
+            if (!target || ds.players < target.players) target = ds;
+        }
+        if (target) {
+            target.players += want;
+            target.updatedAt = Date.now();
+            r.dsAddr = target.host + ':' + target.port;
+        } else {
+            r.dsAddr = DsAddr;
+        }
+    }
+    r.status = 'starting';
+    r.updatedAt = Date.now();
+    console.log('[ROOM] ' + r.id + ' STARTED -> ' + r.dsAddr + ' (' + want + ' players, map=' + r.map + ')');
+    const out = roomView(r);
+    if (spawnInfo) out.dsSpawn = spawnInfo.dryRun ? 'dry-run' : (spawnInfo.ok ? 'spawned' : 'failed');
+    res.json({ ok: true, room: out });
+});
+
+app.delete('/api/rooms/:id', (req, res) => {
+    const id = String(req.params.id).toUpperCase();
+    if (!Rooms.has(id)) return res.status(404).json({ error: 'room not found' });
+    Rooms.delete(id);
+    res.json({ ok: true });
+});
+
+// ══════════════════════════════════════════════════════════
+//  本机 agent 通道（方案②：每台机器跑一个常驻小程序）
+//  · agent 用自己的 SteamID64 上线，之后短轮询领命令（短轮询而非长连接，
+//    免新增依赖、也免代理穿透问题）
+//  · 房主开始后房间状态变 starting 且写了 dsAddr，成员 agent 下一次轮询
+//    即可领到 launch 命令，自己去拉起客户端
+//  · 每个 (房间,玩家) 只会下发一次，避免反复拉起
+// ══════════════════════════════════════════════════════════
+const AgentSeen = new Map();          // sid -> lastSeen(ms)
+const AgentLaunchSent = new Set();    // `${roomId}:${sid}`
+const AgentTtlMs = 30000;
+
+app.post('/api/agent/hello', (req, res) => {
+    const sid = String((req.body || {}).steamId64 || '').trim();
+    if (!/^\d{17}$/.test(sid)) return res.status(400).json({ error: 'steamId64 格式不正确' });
+    AgentSeen.set(sid, Date.now());
+    console.log('[AGENT] hello ' + sid);
+    res.json({ ok: true, sid, serverTime: Date.now() });
+});
+
+app.get('/api/agent/poll', (req, res) => {
+    const sid = String(req.query.sid || '').trim();
+    if (!/^\d{17}$/.test(sid)) return res.status(400).json({ error: 'sid invalid' });
+    AgentSeen.set(sid, Date.now());
+
+    for (const r of Rooms.values()) {
+        if (r.status !== 'starting' || !r.dsAddr) continue;
+        if (!r.members.some(m => m.sid === sid)) continue;
+        const key = r.id + ':' + sid;
+        if (AgentLaunchSent.has(key)) continue;
+        AgentLaunchSent.add(key);
+        console.log('[AGENT] launch ' + sid + ' room=' + r.id + ' -> ' + r.dsAddr);
+        return res.json({
+            cmd: 'launch',
+            roomId: r.id,
+            dsAddr: r.dsAddr,
+            map: r.map,
+            mode: r.mode,
+            logic: 'http://127.0.0.1:8000'
+        });
+    }
+    res.json({ cmd: 'none' });
+});
+
+app.post('/api/agent/report', (req, res) => {
+    const b = req.body || {};
+    const sid = String(b.steamId64 || '').trim();
+    if (sid) AgentSeen.set(sid, Date.now());
+    console.log('[AGENT] report ' + sid + ' type=' + b.type + ' ' + JSON.stringify(b.detail || {}));
+    res.json({ ok: true });
+});
+
+app.get('/api/agent/status', (req, res) => {
+    const now = Date.now();
+    const list = [];
+    for (const [sid, t] of AgentSeen) {
+        if (now - t <= AgentTtlMs) list.push({ sid, lastSeen: t });
+    }
+    res.json({ online: list });
+});
+
+// ══════════════════════════════════════════════════════════
+//  玩家档案上传/拉取（多人模式的数据地基）
+//  · 每次上传都显式带 steamId64 —— 绕开 6969 RPC 无身份字段的死结
+//  · revision 单调递增，服务端拒绝比现有版本更旧的写入（重试天然幂等）
+//  · token = HMAC(secret, steamId64)，共享密钥派生（v1；per-player 会话令牌后补）
+// ══════════════════════════════════════════════════════════
+const profileCrypto = require('crypto');
+const ProfileSecret = process.env.BOUNDARY_PROFILE_SECRET || 'boundary-dev-secret';
+
+function profileToken(sid) {
+    return profileCrypto.createHmac('sha256', ProfileSecret)
+        .update(String(sid)).digest('hex').slice(0, 32);
+}
+
+function ensureProfileTable() {
+    progress.getDb().exec(`
+        CREATE TABLE IF NOT EXISTS ProfileBlobs (
+          SteamId64 TEXT, Kind TEXT, Revision INTEGER, Payload TEXT, UpdatedAt INTEGER,
+          PRIMARY KEY (SteamId64, Kind));
+    `);
+}
+
+app.post('/api/profile/push', (req, res) => {
+    try {
+        const b = req.body || {};
+        const sid = String(b.steamId64 || '').trim();
+        if (!/^\d{17}$/.test(sid)) return res.status(400).json({ error: 'steamId64 格式不正确' });
+        if (String(b.token || '') !== profileToken(sid)) return res.status(403).json({ error: 'token 无效' });
+        const kind = String(b.kind || 'weapon');
+        const revision = Number(b.revision || 0);
+        if (!revision) return res.status(400).json({ error: 'revision 必须为正整数' });
+
+        ensureProfileTable();
+        const db = progress.getDb();
+        const cur = db.prepare('SELECT Revision FROM ProfileBlobs WHERE SteamId64=? AND Kind=?').get(sid, kind);
+        if (cur && revision <= cur.Revision) {
+            return res.json({ ok: true, stale: true, current: cur.Revision });
+        }
+        db.prepare(`INSERT OR REPLACE INTO ProfileBlobs
+            (SteamId64,Kind,Revision,Payload,UpdatedAt) VALUES (?,?,?,?,?)`)
+          .run(sid, kind, revision, JSON.stringify(b.payload || null), Date.now());
+        console.log('[PROFILE] push ' + sid + ' kind=' + kind + ' rev=' + revision);
+        res.json({ ok: true, revision });
+    } catch (e) { res.status(500).json({ error: e.message }); }
+});
+
+app.get('/api/profile/pull', (req, res) => {
+    try {
+        const sid = String(req.query.steamId64 || '').trim();
+        const kind = String(req.query.kind || 'weapon');
+        if (!/^\d{17}$/.test(sid)) return res.status(400).json({ error: 'steamId64 格式不正确' });
+        ensureProfileTable();
+        const row = progress.getDb()
+            .prepare('SELECT Revision,Payload,UpdatedAt FROM ProfileBlobs WHERE SteamId64=? AND Kind=?')
+            .get(sid, kind);
+        if (!row) return res.json({ found: false, steamId64: sid, kind });
+        let payload = null;
+        try { payload = JSON.parse(row.Payload); } catch (e) {}
+        res.json({ found: true, steamId64: sid, kind, revision: row.Revision, updatedAt: row.UpdatedAt, payload });
+    } catch (e) { res.status(500).json({ error: e.message }); }
+});
+
+// 受信任组件（本机启动器 / agent）取 token 用
+app.get('/api/profile/token', (req, res) => {
+    const sid = String(req.query.steamId64 || '').trim();
+    if (!/^\d{17}$/.test(sid)) return res.status(400).json({ error: 'steamId64 格式不正确' });
+    res.json({ steamId64: sid, token: profileToken(sid) });
+});
+
+app.get('/api/match-server', (req, res) => {
+    pruneDsPool();
+    const want = Math.max(1, Number(req.query.n || 1));
+    const peek = !!req.query.peek;   // peek=1 只查询不占位（给自检/显示用）
+    let best = null;
+    for (const ds of DsPool.values()) {
+        if (ds.players + want > ds.capacity) continue;
+        if (!best || ds.players < best.players) best = ds;
+    }
+    if (!best) {
+        if (peek) {
+            // 只是查询：池空/池满都如实报告，不要伪装成 fallback，
+            // 否则会让人误以为"池里没有 DS"。
+            const pool = Array.from(DsPool.values());
+            return res.json({
+                source: pool.length ? 'pool-full' : 'pool-empty',
+                peek: true,
+                addr: DsAddr,
+                host: DsHost,
+                port: Number(DsPort),
+                pool
+            });
+        }
+        return res.json({ host: DsHost, port: Number(DsPort), addr: DsAddr, source: 'fallback', peek });
+    }
+    if (!peek) {
+        best.players += want;          // 占位（真正的分配才占）
+        best.updatedAt = Date.now();
+        console.log('[DS-POOL] assign ' + best.id + ' -> players=' + best.players + '/' + best.capacity);
+    }
+    res.json({
+        host: best.host, port: best.port, addr: best.host + ':' + best.port,
+        source: 'pool', dsId: best.id, peek,
+        players: best.players, capacity: best.capacity
+    });
+});
+
+app.post('/api/launch-match', (req, res) => {
+    // 地图：默认 warehouse，必须在白名单内，否则直接拒绝（不启动任何进程）
+    const reqMapRaw = String((req.body && req.body.map) || 'warehouse').trim();
+    const mapEntry = MAP_WHITELIST.find(m => m.id.toLowerCase() === reqMapRaw.toLowerCase());
+    if (!mapEntry) {
+        return res.status(400).json({
+            ok: false,
+            error: '地图不在白名单内: ' + reqMapRaw,
+            allowed: MAP_WHITELIST.map(m => m.id)
+        });
+    }
+    const mapId = mapEntry.id;
+    if (gMatchProc && !gMatchProc.killed) {
+        return res.json({ ok: true, message: '对局已在运行中', hint: '请勿重复启动' });
+    }
+
+    const root = path.resolve(__dirname, '..', '..');
+    const gameDir = path.join(root, 'boundary-game');
+    const win64 = path.join(gameDir, 'ProjectBoundary', 'Binaries', 'Win64');
+    const exe = path.join(win64, 'ProjectBoundarySteam-Win64-Shipping.exe');
+    const mode = '/Game/Online/GameMode/BP_PBGameMode_Rush_PVE_Normal.BP_PBGameMode_Rush_PVE_Normal_C';
+
+    try {
+        // 1. DS
+        const ds = child_process.spawn(exe, [
+            '-log', '-server', '-nullrhi',
+            '-map=' + mapId, '-mode=' + mode,
+            '-port=7777', '-external=7777', '-pve',
+            '-servername=WebServer', '-serverregion=CN',
+            '-online=http://127.0.0.1:8000',
+            '-serverdebuglog'
+        ], { cwd: win64, stdio: 'ignore', detached: false });
+
+        // 把本机这台 DS 加入池，容量默认 4（BOUNDARY_DS_CAPACITY 可调）
+        const dsId = DsHost + ':' + DsPort;
+        DsPool.set(dsId, {
+            id: dsId, host: DsHost, port: Number(DsPort),
+            players: 0,
+            capacity: Number(process.env.BOUNDARY_DS_CAPACITY || 4),
+            updatedAt: Date.now()
+        });
+        console.log('[DS-POOL] launcher registered ' + dsId);
+
+        // 心跳续期：对局可能跑很久，不续期会被 60 秒 TTL 清掉
+        const dsHeartbeat = setInterval(() => {
+            const e = DsPool.get(dsId);
+            if (e) e.updatedAt = Date.now();
+        }, 20000);
+        if (dsHeartbeat.unref) dsHeartbeat.unref();
+
+        gMatchProc = ds;
+
+        ds.on('exit', () => {
+            // 对局结束：杀掉客户端
+            try {
+                child_process.execSync('taskkill /F /IM ProjectBoundarySteam-Win64-Shipping.exe /T', { stdio: 'ignore' });
+            } catch (e) {}
+            DsPool.delete(dsId);
+            clearInterval(dsHeartbeat);
+            gMatchProc = null;
+            console.log('[LAUNCH] match ended, client killed');
+        });
+
+        // 2. 等地图加载后启动客户端
+        setTimeout(() => {
+            try {
+                child_process.spawn(exe, [
+                    '-LogicServerURL=http://127.0.0.1:8000',
+                    '-match=' + DsAddr,
+                    '-debuglog', '-clientdebuglog'
+                ], { cwd: win64, stdio: 'ignore', detached: true }).unref();
+                console.log('[LAUNCH] client started');
+            } catch (e) {
+                console.log('[LAUNCH] client spawn failed: ' + e.message);
+            }
+        }, 32000);
+
+        res.json({ ok: true, message: '对局启动中，约 40 秒后进入游戏', hint: '游戏内选角色时会自动使用这里的配置' });
+        console.log('[LAUNCH] DS started, client in 32s');
+    } catch (e) {
+        res.status(500).json({ error: e.message });
+    }
+});
+// ── 启动改枪界面（射击场）──────────────────────────────────────
+// 游戏带 -open=gunbench 启动，Payload 会在登录后调 GoToRange(0)
+// 直接进射击场（改枪界面），玩家改完关闭游戏即可，数据实时上传。
+let gGunbenchProc = null;
+app.post('/api/launch-gunbench', (req, res) => {
+    if (gGunbenchProc && !gGunbenchProc.killed) {
+        return res.json({ ok: true, message: '改枪界面已在运行中', hint: '改完直接关闭游戏即可' });
+    }
+
+    const root = path.resolve(__dirname, '..', '..');
+    const win64 = path.join(root, 'boundary-game', 'ProjectBoundary', 'Binaries', 'Win64');
+    const exe = path.join(win64, 'ProjectBoundarySteam-Win64-Shipping.exe');
+
+    try {
+        const cli = child_process.spawn(exe, [
+            '-LogicServerURL=http://127.0.0.1:8000',
+            '-open=gunbench',
+            '-debuglog', '-clientdebuglog'
+        ], { cwd: win64, stdio: 'ignore', detached: false });
+
+        gGunbenchProc = cli;
+
+        cli.on('exit', () => {
+            gGunbenchProc = null;
+            console.log('[GUNBENCH] client exited');
+        });
+
+        res.json({
+            ok: true,
+            message: '改枪界面启动中（约 30 秒）',
+            hint: '按空格进登录 → Payload 自动进射击场 → 改完直接关闭游戏'
+        });
+        console.log('[GUNBENCH] client started with -open=gunbench');
+    } catch (e) {
+        res.status(500).json({ error: e.message });
+    }
+});
+
+
+// ══════════════════════════════════════════════════════════════
+//  对局结算上报 —— Payload 在 match_end 时 POST 到这里
+//  记录战绩（击杀/死亡/得分）并自动解锁武器
+// ══════════════════════════════════════════════════════════════
+app.post("/api/match-result", (req, res) => {
+    const body = req.body || {};
+    const players = Array.isArray(body.players) ? body.players : [];
+    const map = body.map || "Warehouse";
+    const mode = body.mode || "PVE";
+    const endedAt = Number(body.endedAt) || Date.now();
+
+    console.log("\n[MATCH-RESULT] received: map=" + map + " mode=" + mode +
+                " players=" + players.length + " reason=" + (body.reason || "?"));
+
+    const recorded = [];
+    for (const p of players) {
+        const sid = String(p.steamId64 || "").trim();
+        if (!sid) continue;
+        try {
+            const r = progress.recordMatch(sid, {
+                displayName: "",
+                map: map,
+                mode: mode,
+                startedAt: 0,
+                endedAt: endedAt,
+                kills: Number(p.kills) || 0,
+                deaths: Number(p.deaths) || 0,
+                score: Number(p.score) || 0,
+                result: "played"
+            });
+            const unlocked = (r.newlyUnlocked || []).map(w => w.id);
+            console.log("[MATCH-RESULT] " + sid + "  K=" + p.kills + " D=" + p.deaths +
+                        " S=" + p.score + (unlocked.length ? "  UNLOCKED: " + unlocked.join(", ") : ""));
+            recorded.push({ steamId64: sid, kills: p.kills, deaths: p.deaths, score: p.score, unlocked });
+        } catch (e) {
+            console.error("[MATCH-RESULT] record failed for " + sid + ": " + e.message);
+        }
+    }
+
+    res.json({ ok: true, recorded: recorded.length, results: recorded });
+});
+
+// ── 角色与装备 ──
+app.get("/api/roles/:steamId64", (req, res) => {
+    try {
+        const sid = req.params.steamId64;
+
+        // 只保留游戏实际请求的 6 个角色
+        // （SPIDER / BILL / HC 变体是活动或特殊模式的，正常对局不出现）
+        const PLAYABLE_ROLES = ['PEACE', 'PROBE', 'SNIPER', 'FORT', 'FIXER', 'SPIKE'];
+
+        const roles = progress.getRoleList()
+            .filter(r => PLAYABLE_ROLES.indexOf(r.id) >= 0)
+            .map(r => ({
+                id: r.id,
+                name: r.name,
+                nameZh: progress.roleZh(r.id),
+                weapons: r.weapons,
+                pods: r.pods,
+                melee: r.melee,
+                mobility: r.mobility,
+                loadout: progress.getRoleLoadout(sid, r.id)
+            }));
+
+        // 武器展示信息：类型中文 + 关键数值
+        const weaponInfo = {};
+        for (const r of roles) {
+            for (const w of r.weapons) {
+                if (weaponInfo[w]) continue;
+                const def = progress.getWeaponDef(w);
+                const stats = progress.getWeaponStats(w);
+                const st = (def && def.Description) ? String(def.Description.SubType || '') : '';
+                weaponInfo[w] = {
+                    subType: st.replace('EPBWeaponSubType::', ''),
+                    typeZh: progress.weaponTypeZh(st),
+                    stats: stats
+                };
+            }
+        }
+
+        res.json({ roles, weaponInfo, slots: progress.LOADOUT_SLOTS });
+    } catch (e) {
+        res.status(500).json({ error: e.message });
+    }
+});
+
+app.post("/api/role-loadout", (req, res) => {
+    try {
+        const b = req.body || {};
+        const updated = progress.setRoleLoadout(b.steamId64, b.roleId, b.slot, b.weaponId);
+        console.log("[ROLE-LOADOUT] " + b.roleId + " " + b.slot + " = " + b.weaponId);
+        res.json({ ok: true, loadout: updated });
+    } catch (e) {
+        res.status(400).json({ error: e.message });
+    }
+});
+
+// ── 改枪 ──
+app.get("/api/weapon-parts/:steamId64/:weaponId", (req, res) => {
+    try {
+        const { steamId64, weaponId } = req.params;
+        const archive = progress.getWeaponArchive(steamId64, weaponId);
+        // 只列出这把枪真正有的槽位（有可选配件或已装过东西的）
+        const slots = progress.WEAPON_SLOTS.map(s => ({
+            slotId: s.id,
+            key: s.key,
+            label: s.label,
+            current: archive[s.id] || '',
+            options: progress.getPartsForSlot(weaponId, s.id).map(p => ({
+                id: p,
+                // 配件 ID 形如 GSW-AR_MZL-COMPENSATOR，取最后一段作为短名
+                short: String(p).replace(/^.*?_/, ''),
+                zh: progress.partZh(p)
+            }))
+        })).filter(s => s.options.length > 0 || s.current);
+        res.json({ weaponId, slots });
+    } catch (e) {
+        res.status(500).json({ error: e.message });
+    }
+});
+
+// ── 给对局服务端（DS）用的纯文本接口 ──
+// GET /api/weapon-config?weapon=RU-AKM[&steamId64=...]
+// 返回：
+//   PEACE_RU-AKM          ← 第一行：实际的存档武器 ID
+//   1|RU-AKM_MZL-FLASHHIDER
+//   2|RU-AKM_BRL-AK-RPKL
+//   ...
+// 之所以用纯文本而不是 JSON：Payload 里只做字符串切分，不需要引 JSON 库。
+app.get("/api/weapon-config", (req, res) => {
+    try {
+        const weapon = String(req.query.weapon || "").trim();
+        if (!weapon) return res.type("text/plain").send("");
+        const sid = String(req.query.steamId64 || lastPlayerId || "").trim();
+        const db = progress.getDb();
+
+        // 武器 ID 在库里可能带角色前缀（PEACE_RU-AKM），也可能不带
+        const suffix = "%_" + weapon;   // LIKE 里 _ 是单字符通配，正好对应前缀分隔符
+        const rows = sid
+            ? db.prepare("SELECT DISTINCT WeaponId FROM WeaponArchives WHERE SteamId64 = ? AND (WeaponId = ? OR WeaponId LIKE ?)")
+                .all(sid, weapon, suffix)
+            : db.prepare("SELECT DISTINCT WeaponId FROM WeaponArchives WHERE WeaponId = ? OR WeaponId LIKE ?")
+                .all(weapon, suffix);
+
+        if (!rows.length) return res.type("text/plain").send("");
+
+        // 选出最匹配的一条：优先与请求完全一致的，其次带前缀的
+        let stored = rows.map(r => String(r.WeaponId)).find(w => w === weapon) ||
+                     rows.map(r => String(r.WeaponId))[0];
+
+        const parts = sid
+            ? db.prepare("SELECT SlotId, PartId FROM WeaponArchives WHERE SteamId64 = ? AND WeaponId = ? ORDER BY SlotId")
+                .all(sid, stored)
+            : db.prepare("SELECT SlotId, PartId FROM WeaponArchives WHERE WeaponId = ? ORDER BY SlotId")
+                .all(stored);
+
+        const lines = [stored];
+        for (const p of parts) {
+            if (p.PartId) lines.push(p.SlotId + "|" + p.PartId);
+        }
+        res.type("text/plain").send(lines.join("\n") + "\n");
+    } catch (e) {
+        res.status(500).type("text/plain").send("error: " + e.message);
+    }
+});
+
+app.post("/api/weapon-part", (req, res) => {
+    try {
+        const b = req.body || {};
+        const archive = progress.setWeaponPart(b.steamId64, b.weaponId, b.slotId, b.partId);
+        console.log("[WEAPON-PART] " + b.weaponId + " slot" + b.slotId + " = " + b.partId);
+        res.json({ ok: true, archive });
+    } catch (e) {
+        res.status(400).json({ error: e.message });
+    }
+});
+
+// 装备选择：读取 / 设置（CMD 控制台用）
+app.get("/api/loadout/:steamId64", (req, res) => {
+    try {
+        const sid = req.params.steamId64;
+        res.json({
+            loadout: progress.getLoadout(sid),
+            weapons: progress.getWeaponProgress(sid),
+            slots: progress.LOADOUT_SLOTS
+        });
+    } catch (e) {
+        res.status(500).json({ error: e.message });
+    }
+});
+
+app.post("/api/loadout", (req, res) => {
+    try {
+        const body = req.body || {};
+        const sid = String(body.steamId64 || "").trim();
+        const slot = String(body.slot || "").trim();
+        const weaponId = String(body.weaponId || "None").trim();
+        if (!sid) return res.status(400).json({ error: "steamId64 required" });
+        const updated = progress.setLoadout(sid, slot, weaponId);
+        console.log("[LOADOUT] " + sid + " " + slot + " = " + weaponId);
+        res.json({ ok: true, loadout: updated });
+    } catch (e) {
+        res.status(400).json({ error: e.message });
+    }
+});
+
+// CMD 控制台查询战绩/解锁用
+app.get("/api/progress/:steamId64", (req, res) => {
+    try {
+        const sid = req.params.steamId64;
+        res.json({
+            stats: progress.getStats(sid),
+            weapons: progress.getWeaponProgress(sid),
+            matches: progress.getRecentMatches(sid, 10)
+        });
+    } catch (e) {
+        res.status(500).json({ error: e.message });
+    }
+});
+
+app.use((req, res, next) => {
+    console.log('\n=== RECEIVED REQUEST ===');
+    console.log(`Time: ${new Date().toISOString()}`);
+    console.log(`Method: ${req.method}`);
+    console.log(`URL: ${req.originalUrl}`);
+    console.log(`Headers:`, JSON.stringify(req.headers, null, 2));
+    console.log(`Body:`, JSON.stringify(req.body, null, 2));
+    console.log('========================\n');
+    next();
+});
+
+const MatchmakingHost = "127.0.0.1";
+const MatchmakingPort = MmPort;
+
+const matchmakingUDPServerDiscoveryPayload = {
+  servers: [
+    { location_id: 6, region_id: "336d1f3e-3ecb-11eb-a7dc-3b7705f20f56", ipv4: MatchmakingHost, ipv6: "", port: MatchmakingPort },
+    { location_id: 10, region_id: "11111111-2222-4333-8444-555555555501", ipv4: MatchmakingHost, ipv6: "", port: MatchmakingPort },
+  ],
+};
+
+app.get("/", (req, res) => {
+  res.status(200).json(matchmakingUDPServerDiscoveryPayload);
+});
+
+app.post("/recordClientStatus", (req, res) => {
+    res.status(200).json({}); 
+});
+
+app.post("//connectServer", (req, res) => {
+    const loginToken = req.body.loginToken;
+    const platform = req.body.platform;
+    const playerId = req.body.playerId;
+    const version = req.body.version;
+
+    console.log("Connection Request:", {
+        platform,
+        playerId,
+        version
+    });
+
+    res.status(200).json({
+        "error": 0,
+        "userId": playerId,
+        "aceId": "test",
+        "gateToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiYWRtaW4iOnRydWUsImlhdCI6MTUxNjIzOTAyMn0.KMUFsIDTnFmyG3nMiGM6H9FNFUROf3wh7SmqJp-QV30",
+        "endpoint": "127.0.0.1:" + RpcPort,
+    });
+});
+
+app.post("/connectServer", (req, res) => {
+    const loginToken = req.body.loginToken;
+    const platform = req.body.platform;
+    const playerId = req.body.playerId;
+    const version = req.body.version;
+
+    console.log("Connection Request:", {
+        platform,
+        playerId,
+        version
+    });
+
+    // ── 账号校验：游戏发来的 playerId 就是 Goldberg 的 SteamID64 ──
+    const check = checkRegisteredAccount(playerId);
+    let errorCode = 0;
+
+    if (!check.ok) {
+        console.log("[AUTH] WARN database unavailable, allowing (degraded mode): " + check.error);
+    } else if (!check.found) {
+        console.log("[AUTH] REJECT steamId " + playerId + " not registered on web");
+        errorCode = 403;
+    } else {
+        console.log("[AUTH] OK steamId " + playerId + " -> " + check.player.DisplayName + " (" + check.player.PlayerId + ")");
+        if (!ForcedPlayerId) lastPlayerId = String(playerId);
+        try {
+            const newly = progress.reconcileUnlocks(lastPlayerId);
+            if (newly.length) console.log("[AUTH] auto-unlocked: " + newly.map(w => w.id).join(", "));
+        } catch (e) {
+            console.log("[AUTH] reconcile failed: " + e.message);
+        }
+    }
+
+    res.status(200).json({
+        "error": errorCode,
+        "userId": playerId,
+        "aceId": "test",
+        "gateToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiYWRtaW4iOnRydWUsImlhdCI6MTUxNjIzOTAyMn0.KMUFsIDTnFmyG3nMiGM6H9FNFUROf3wh7SmqJp-QV30",
+        "endpoint": "127.0.0.1:" + RpcPort,
+    });
+});
+
+const net = require('net');
+
+const protobuf = require("protobufjs");
+
+const crypto = require("crypto");
+
+function WrapMessageAndSerialize(MessageId, RPCPath, ResponseBytes){
+  let Root = protobuf.loadSync("./game/proto/Response/ResponseWrapper.proto");
+
+  let ResponseWrapperType = Root.lookupType("ProjectBoundary.ResponseWrapper");
+
+  let ResponseWrapper = ResponseWrapperType.create({MessageId: MessageId, RPCPath: RPCPath, ErrorCode: 0, Message: ResponseBytes});
+  let ResponsePayload = ResponseWrapperType.encode(ResponseWrapper).finish();
+  let ResponseLengthHeader = Buffer.alloc(4);
+  ResponseLengthHeader.writeUint32BE(ResponsePayload.length);
+
+  return Buffer.concat([ResponseLengthHeader, ResponsePayload]);
+}
+
+// ============================================================================
+// 改枪配置（WeaponConfig / field 9）编解码
+// ----------------------------------------------------------------------------
+// 真实协议（由游戏上传流量 + 上游实现双向验证）：
+//   UpdateWeaponArchiveV2Request {
+//     string PlayerId = 1;                 // 角色名，例如 "PEACE"
+//     repeated WeaponArchive Weapons = 3;  // 每把武器一段子消息
+//   }
+//   WeaponArchive { string WeaponId = 1; repeated PartSlot Parts = 2; }
+//   PartSlot      { int32 SlotId = 1; string PartId = 2; Origin = 3; }
+//
+// GetPlayerArchiveV2 回包里的 PlayerRoleData.WeaponConfig (field 9) =
+//   repeated 0x0a [varint len] [WeaponArchive 原始字节]
+// 即「把上传时那段子消息原样回放」。客户端据此还原改枪配置，
+// 进对局时用 APBWeapon::InitWeapon(FPBWeaponNetworkConfig) 生成枪械。
+// ============================================================================
+
+function _pbVarint(n) {
+  const out = [];
+  let v = Number(n) || 0;
+  while (v > 127) { out.push((v & 0x7f) | 0x80); v = Math.floor(v / 128); }
+  out.push(v & 0x7f);
+  return Buffer.from(out);
+}
+
+function _pbTag(field, wire) { return _pbVarint((field << 3) | wire); }
+
+function _pbString(field, str) {
+  if (!str) return Buffer.alloc(0);
+  const b = Buffer.from(String(str), "utf8");
+  return Buffer.concat([_pbTag(field, 2), _pbVarint(b.length), b]);
+}
+
+function _pbBytes(field, buf) {
+  return Buffer.concat([_pbTag(field, 2), _pbVarint(buf.length), buf]);
+}
+
+function _pbInt(field, v) {
+  if (!v) return Buffer.alloc(0);   // proto3 默认值 0 不编码
+  return Buffer.concat([_pbTag(field, 0), _pbVarint(v)]);
+}
+
+function _readVarintAt(buf, i) {
+  let shift = 0, val = 0;
+  while (i < buf.length) {
+    const b = buf[i++];
+    val += (b & 0x7f) * Math.pow(2, shift);
+    if (!(b & 0x80)) break;
+    shift += 7;
+  }
+  return { value: val, next: i };
+}
+
+// 从 UpdateWeaponArchiveV2Request 原始字节里切出每把武器的 WeaponArchive 原始子消息
+function extractWeaponArchivesRaw(buf) {
+  const weapons = [];
+  let roleId = "";
+  let i = 0;
+  while (i < buf.length) {
+    const t = _readVarintAt(buf, i);
+    i = t.next;
+    const field = Math.floor(t.value / 8);
+    const wire = t.value % 8;
+    if (wire === 2) {
+      const l = _readVarintAt(buf, i);
+      i = l.next;
+      const end = i + l.value;
+      if (end > buf.length) break;
+      const sub = buf.slice(i, end);
+      i = end;
+      if (field === 1) roleId = sub.toString("utf8");
+      else if (field === 3) weapons.push(sub);
+    } else if (wire === 0) {
+      i = _readVarintAt(buf, i).next;
+    } else if (wire === 5) {
+      i += 4;
+    } else if (wire === 1) {
+      i += 8;
+    } else {
+      break;
+    }
+  }
+  return { roleId, weapons };
+}
+
+// 取 WeaponArchive 子消息里的 WeaponId（field 1）
+function extractWeaponIdFromBlob(blob) {
+  try {
+    const t = _readVarintAt(blob, 0);
+    if (Math.floor(t.value / 8) === 1 && (t.value % 8) === 2) {
+      const l = _readVarintAt(blob, t.next);
+      return blob.slice(l.next, l.next + l.value).toString("utf8");
+    }
+  } catch (e) { /* ignore */ }
+  return "";
+}
+
+// 老数据没有原始 blob 时，用入库的槽位行重建一个 WeaponArchive
+function buildWeaponArchiveBlob(weaponId, parts) {
+  const chunks = [_pbString(1, weaponId)];
+  for (const p of parts) {
+    if (!p.PartId) continue;
+    chunks.push(_pbBytes(2, Buffer.concat([_pbInt(1, p.SlotId), _pbString(2, p.PartId)])));
+  }
+  return Buffer.concat(chunks);
+}
+
+// 组装 PlayerRoleData.WeaponConfig (field 9)
+function buildWeaponConfig(blobs) {
+  return Buffer.concat(blobs.map((b) => _pbBytes(1, b)));
+}
+
+function WrapJSONMessageAndSerialize(MessageId, RPCPath, ResponseJSON){
+  let Root = protobuf.loadSync("./game/proto/Response/JSONResponseWrapper.proto");
+
+  let ResponseWrapperType = Root.lookupType("ProjectBoundary.JSONResponseWrapper");
+
+  let ResponseWrapper = ResponseWrapperType.create({MessageId: MessageId, RPCPath: RPCPath, ErrorCode: 0, JSONMessage: JSON.stringify(ResponseJSON)});
+  let ResponsePayload = ResponseWrapperType.encode(ResponseWrapper).finish();
+  let ResponseLengthHeader = Buffer.alloc(4);
+  ResponseLengthHeader.writeUint32BE(ResponsePayload.length);
+
+  return Buffer.concat([ResponseLengthHeader, ResponsePayload]);
+}
+
+const ObjectOptions = {
+  Enums: String,  // enums as string names
+  longs: String,  // longs as strings (requires long.js)
+  defaults: true, // includes default values
+  arrays: true,   // populates empty arrays (repeated fields) even if defaults=false
+  objects: true,  // populates empty objects (map fields) even if defaults=false
+  oneofs: true    // includes virtual oneof fields set to the present field's name);
+};
+
+function BuildNotification(Title, Content, Background, LanguageCode, Platform, Timezone){
+  return {
+    Id: crypto.randomUUID().toString(),
+    Title: Title,
+    Content: Content,
+    Background: Background,
+    LanguageCode: LanguageCode,
+    Platform: Platform,
+    Unknown1: 1,
+    Timezone: Timezone,
+    Unknown2: 1
+  }
+}
+
+const PATCHNOTES_4012026_TEXT = "Welcome to the second round of patchnotes! Most of this is bugfix-focused, and those fixes might not even work yet! Fun!\n\nNew Features:\n- PvE Match Support! This should (theoretically) allow you to take on Hard bots, either solo or CoOp! This still has to be hosted, but we might run some at some point!\n- Randomized map selection, from all available Boundary maps!\n- Proper TDM mode setup, first to 75 kills wins, should last 10 min!\n\nBugfixes:\n- HOPEFULLY fixed the 999/999 spawn bug, though we're gonna have to confirm this in a second to see if I actually fixed it or not!\n- Fixed up the logic server a little bit to make it somewhat more reliable, shouldn't crash as often now\n\nThat's it for today, hope y'all enjoy!"
+
+const PATCHNOTES_3312026_TEXT = "Welcome to the first round of patches for Project Rebound!\nNew Features:\n- Basic emulation of the Logic Server. This allows you to see the news (hi), adjust settings, and not have to reboot the game for every match\n- In-Game Medals & Scoring! Go for those headshots :)\nBugfixes:\n- Fixed several bugs causing respawning early to softlock the game. There is still one more bug I'm working out here, but there should already be improvement here.\n- Upgraded to 128 tick servers! This might get reverted if horrific things happen, but for now enjoy 128tick Boundary!\n- Various optimizations to backend tech, should make your matches significantly more stable!"
+
+const ALPHA_TEXT = "Welcome to the Project Rebound Alpha. Please be patient and respectful to me & your fellow playtesters. Matchmaking will prioritize short queues over full matches, so feel free to coordinate in the discord to get games going."
+
+const PLAYLISTS_JSON = { "PVP": [{ "Name": "Playtest", "Title": [{ "en": "Playtest" }], "Description": [, { "en": "Playtest a very early version of Project Rebound" }], "SecondaryDescription": [{ "en": "Please report any bugs to @systemdev in the Boundary discord" }], "BigTitle": [{ "en": "Playtest" }], "BigDescription": [{ "en": "Playtest a very early version of Project Rebound" }], "PlotImage": [{ "zh": "Capture" }, { "en": "Capture" }], "LargePlotImage": [{ "zh": "Capture" }, { "en": "Capture" }], "GameModeList": ["Purge"], "bHasFilter": false, "bIsLive": true, "Priority": 1, "StartTime": 0, "StopTime": 0 }] };
+
+const TEMP_USER_ID = "76561198211631084"
+
+let PartyPresence = "InMatching";
+
+function BuildRegionList() {
+  return [
+    { RegionId: matchmakingUDPServerDiscoveryPayload.servers[0].region_id, RegionName: "us-east1" },
+    { RegionId: matchmakingUDPServerDiscoveryPayload.servers[1].region_id, RegionName: "asia-east2" },
+  ];
+}
+
+let fs = require("fs");
+
+const server = net.createServer((socket) => {
+  console.log('\n=== Client connected ===');
+  console.log(`From: ${socket.remoteAddress}:${socket.remotePort}\n`);
+
+  socket.on('data', (rawdata) => {
+    if(rawdata.length == 6 && rawdata.toString("hex") === "000000022f2f"){
+      //console.log("[RECV] Keepalive");
+
+      socket.write(rawdata);
+      return;
+    }
+
+    while(rawdata.length > 0){
+      let Length = rawdata.readUint32BE(0);
+
+      let data = rawdata.subarray(0, Length + 4);
+
+      rawdata = rawdata.subarray(4 + Length);
+
+      let Root = protobuf.loadSync("./game/proto/Request/RequestWrapper.proto");
+
+      let RequestWrapperType = Root.lookupType("ProjectBoundary.RequestWrapper");
+
+      let RequestWrapper;
+      
+      try{
+        RequestWrapper = RequestWrapperType.decode(data.subarray(4));
+      }
+      catch(e){
+
+      }
+      
+      if(RequestWrapper != undefined){
+      let RequestObj = RequestWrapperType.toObject(RequestWrapper, ObjectOptions);
+
+      const MessageId = RequestObj.MessageId;
+      const RPCPath = RequestObj.RPCPath;
+      const MessageBytes = RequestObj.Message;
+
+      if(RPCPath === "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiYWRtaW4iOnRydWUsImlhdCI6MTUxNjIzOTAyMn0.KMUFsIDTnFmyG3nMiGM6H9FNFUROf3wh7SmqJp-QV30"){
+        //console.log("[RECV] Handshake!");
+
+        socket.write(data);
+      }
+      else if(RPCPath === "/assets.Assets/UpdateRoleArchiveV2"){
+        //console.log("[RECV] Update Role Archive V2!");
+        
+        //console.log(data.toString("hex"));
+
+        Root = protobuf.loadSync("./game/proto/Response/UpdateRoleArchiveV2.proto");
+
+        let UpdateRoleArchiveV2Type = Root.lookupType("ProjectBoundary.UpdateRoleArchiveV2Response");
+
+        let UpdateRoleArchiveV2 = UpdateRoleArchiveV2Type.create({StatusCode: 0});
+
+        let ResponseBytes = UpdateRoleArchiveV2Type.encode(UpdateRoleArchiveV2).finish();
+
+        console.log(WrapMessageAndSerialize(MessageId, RPCPath, ResponseBytes).toString("hex"));
+
+        socket.write(data);
+      }
+      else if(RPCPath === "/assets.Assets/UpdateWeaponArchiveV2"){
+        console.log("[RECV] Update Weapon Archive V2! len=" + MessageBytes.length);
+
+        // 解析并保存改枪配置
+        try {
+          const ReqRoot = protobuf.loadSync("./game/proto/Request/UpdateWeaponArchiveV2Request.proto");
+          const ReqType = ReqRoot.lookupType("ProjectBoundary.UpdateWeaponArchiveV2Request");
+          const req = ReqType.toObject(ReqType.decode(MessageBytes), ObjectOptions);
+          const weapons = req.Weapons || [];
+          console.log("[WEAPON-ARCHIVE] playerId=" + (req.PlayerId || "?") + " weapons=" + weapons.length);
+
+          const sid = lastPlayerId || "unknown";
+          const db = progress.getDb();
+          const now = Date.now();
+          let savedSlots = 0;
+
+          // 同时保存每把武器的原始子消息字节：回放 GetPlayerArchiveV2 时
+          // 原样塞进 WeaponConfig(field 9)，保真度最高（不丢 Origin 等字段）
+          try {
+            const raw = extractWeaponArchivesRaw(Buffer.from(MessageBytes));
+            const roleForBlob = req.PlayerId || raw.roleId || "UNKNOWN";
+            let savedBlobs = 0;
+            for (const blob of raw.weapons) {
+              const blobWid = extractWeaponIdFromBlob(blob);
+              if (!blobWid) continue;
+              db.prepare(`INSERT OR REPLACE INTO WeaponArchiveBlobs
+                  (SteamId64, RoleId, WeaponId, Blob, UpdatedAt)
+                  VALUES (?, ?, ?, ?, ?)`)
+                .run(sid, roleForBlob, blobWid, blob, now);
+              savedBlobs++;
+            }
+            console.log("[WEAPON-ARCHIVE] raw blobs saved: " + savedBlobs +
+                        " (role=" + roleForBlob + ")");
+          } catch (e) {
+            console.log("[WEAPON-ARCHIVE] raw blob save failed: " + e.message);
+          }
+
+          for (const w of weapons) {
+            const wid = w.WeaponId || "";
+            const parts = w.Parts || [];
+            for (const p of parts) {
+              const slot = p.SlotId || 0;
+              const partId = p.PartId || "";
+              const kind = (p.Origin && p.Origin.Kind) || "";
+              const orig = (p.Origin && p.Origin.OriginalPartId) || "";
+              db.prepare(`INSERT OR REPLACE INTO WeaponArchives
+                  (SteamId64, WeaponId, SlotId, PartId, OriginKind, OriginPart, UpdatedAt)
+                  VALUES (?, ?, ?, ?, ?, ?, ?)`)
+                .run(sid, wid, slot, partId, kind, orig, now);
+              savedSlots++;
+            }
+            console.log("[WEAPON-ARCHIVE] " + wid + " -> " +
+                        parts.map(p => p.SlotId + ":" + (p.PartId || "(空)")).join(", "));
+          }
+          console.log("[WEAPON-ARCHIVE] saved " + savedSlots + " slots for " + sid);
+        } catch (e) {
+          console.log("[WEAPON-ARCHIVE] parse/save failed: " + e.message);
+        }
+
+        Root = protobuf.loadSync("./game/proto/Response/UpdateRoleArchiveV2.proto");
+
+        let UpdateRoleArchiveV2Type = Root.lookupType("ProjectBoundary.UpdateRoleArchiveV2Response");
+
+        let UpdateRoleArchiveV2 = UpdateRoleArchiveV2Type.create({StatusCode: 0});
+
+        let ResponseBytes = UpdateRoleArchiveV2Type.encode(UpdateRoleArchiveV2).finish();
+
+        socket.write(WrapMessageAndSerialize(MessageId, RPCPath, ResponseBytes));
+      }
+
+      else if(RPCPath === "/assets.Assets/GetPlayerArchiveV2"){
+        console.log("[RECV] Player Archive V2!");
+
+        console.log(data.toString("hex"));
+
+        Root = protobuf.loadSync("./game/proto/Request/GetPlayerArchiveV2Request.proto");
+
+        let PlayerArchiveV2RequestType = Root.lookupType("ProjectBoundary.GetPlayerArchiveV2Request");
+
+        let PlayerArchiveV2Request = PlayerArchiveV2RequestType.decode(MessageBytes);
+
+        let PlayerArchiveV2RequestObj = PlayerArchiveV2RequestType.toObject(PlayerArchiveV2Request, ObjectOptions);
+
+        // 按角色读取装备（每个角色一套，存在 RoleLoadouts 表）
+        let ResponseObj = {PlayerRoleDatas: [], PlayerLevel: 0};
+
+        for(let RoleID of PlayerArchiveV2RequestObj.RoleIDs){
+          let roleLoadout = {
+            PrimaryWeapon: "None", SecondaryWeapon: "None", MeleeWeapon: "None",
+            LeftPylon: "None", RightPylon: "None", MobilityModule: "None"
+          };
+          try {
+            if (lastPlayerId) {
+              const row = progress.getRoleLoadout(lastPlayerId, RoleID);
+              if (row) roleLoadout = row;
+            }
+          } catch (e) {
+            console.log("[LOADOUT] read failed for " + RoleID + ": " + e.message);
+          }
+
+          // ── 改枪配置回放：PlayerRoleData.WeaponConfig (field 9) ──
+          // 客户端拿到它之后才会把配件应用到对局里的枪械
+          // （APBWeapon::InitWeapon(FPBWeaponNetworkConfig) → ApplyPartModification）
+          let weaponConfig = null;
+          let configDesc = "";
+          try {
+            if (lastPlayerId) {
+              const db2 = progress.getDb();
+
+              // 1) 优先：上传时原样保存的 WeaponArchive 子消息字节
+              let blobs = db2.prepare(
+                "SELECT WeaponId, Blob FROM WeaponArchiveBlobs " +
+                "WHERE SteamId64 = ? AND UPPER(RoleId) = UPPER(?) ORDER BY WeaponId"
+              ).all(String(lastPlayerId), String(RoleID))
+                .map(r => ({ wid: String(r.WeaponId), blob: Buffer.from(r.Blob) }));
+
+              // 2) 老数据没有原始 blob：用入库的槽位行重建，只取该角色主/副武器
+              if (blobs.length === 0) {
+                const wanted = [
+                  String(roleLoadout.PrimaryWeapon || "None"),
+                  String(roleLoadout.SecondaryWeapon || "None")
+                ].filter(w => w && w !== "None");
+
+                const rows = db2.prepare(
+                  "SELECT WeaponId, SlotId, PartId FROM WeaponArchives " +
+                  "WHERE SteamId64 = ? ORDER BY WeaponId, SlotId"
+                ).all(String(lastPlayerId));
+
+                const byWeapon = new Map();
+                for (const r of rows) {
+                  if (!r.PartId) continue;
+                  const stored = String(r.WeaponId);
+                  const bare = stored.replace(/^[A-Za-z]+_/, "");  // PEACE_GSW-AR -> GSW-AR
+                  if (wanted.indexOf(bare) < 0) continue;
+                  if (!byWeapon.has(stored)) byWeapon.set(stored, []);
+                  byWeapon.get(stored).push({ SlotId: r.SlotId, PartId: r.PartId });
+                }
+                blobs = Array.from(byWeapon.entries()).map(
+                  ([wid, parts]) => ({ wid, blob: buildWeaponArchiveBlob(wid, parts) })
+                );
+              }
+
+              if (blobs.length > 0) {
+                weaponConfig = buildWeaponConfig(blobs.map(b => b.blob));
+                configDesc = blobs.map(b => b.wid + "(" + b.blob.length + "B)").join(", ");
+              }
+            }
+          } catch (e) {
+            console.log("[WEAPON-CONFIG] build failed: " + e.message);
+          }
+
+          const roleDataOut = {
+            RoleID: RoleID,
+            LeftPylon: roleLoadout.LeftPylon || "None",
+            RightPylon: roleLoadout.RightPylon || "None",
+            MobilityModule: roleLoadout.MobilityModule || "None",
+            MeleeWeapon: roleLoadout.MeleeWeapon || "None",
+            PrimaryWeapon: roleLoadout.PrimaryWeapon || "None",
+            SecondWeapon: roleLoadout.SecondaryWeapon || "None"
+          };
+          if (weaponConfig) roleDataOut.WeaponConfig = weaponConfig;
+
+          ResponseObj.PlayerRoleDatas.push(roleDataOut);
+
+          if (weaponConfig) {
+            console.log("[WEAPON-CONFIG] " + RoleID + " -> " + configDesc +
+                        " (" + weaponConfig.length + "B)");
+          }
+        }
+        console.log("[LOADOUT] returned " + ResponseObj.PlayerRoleDatas.length + " roles: " +
+                    ResponseObj.PlayerRoleDatas.map(r => r.RoleID + "=" + r.PrimaryWeapon).join(", "));
+
+        Root = protobuf.loadSync("./game/proto/Response/GetPlayerArchiveV2Response.proto");
+
+        let PlayerArchiveV2ResponseType = Root.lookupType("ProjectBoundary.GetPlayerArchiveV2Response");
+
+        let PlayerArchiveV2Response = PlayerArchiveV2ResponseType.create(ResponseObj);
+
+        let ResponseBytes = PlayerArchiveV2ResponseType.encode(PlayerArchiveV2Response).finish();
+
+        socket.write(WrapMessageAndSerialize(MessageId, RPCPath, ResponseBytes));
+      }
+
+      else if(RPCPath === "/assets.Assets/QueryAssets"){
+        console.log("[RECV] Query Assets!");
+
+        Root = protobuf.loadSync("./game/proto/Response/QueryAssetsResponse.proto");
+
+        let QueryAssetsResponseType = Root.lookupType("ProjectBoundary.QueryAssetsResponse");
+
+        let ResponseObj = {ItemDatas: []};
+
+        // 全部武器
+        for (const id of WEAPON_IDS) {
+          ResponseObj.ItemDatas.push({ ItemId: id, Unknown1: 1, Unknown2: 1, Unknown3: 1 });
+        }
+        // 全部配件（改枪系统需要）
+        for (const id of PART_IDS) {
+          ResponseObj.ItemDatas.push({ ItemId: id, Unknown1: 1, Unknown2: 1, Unknown3: 1 });
+        }
+
+        ResponseObj.ItemCount = ResponseObj.ItemDatas.length;
+        console.log("[ASSETS] returning " + ResponseObj.ItemCount + " items (" +
+                    WEAPON_IDS.length + " weapons + " + PART_IDS.length + " parts)");
+
+        let QueryAssetsResponse = QueryAssetsResponseType.create(ResponseObj);
+
+        let ResponseBytes = QueryAssetsResponseType.encode(QueryAssetsResponse).finish();
+
+        socket.write(WrapMessageAndSerialize(MessageId, RPCPath, ResponseBytes));
+      }
+
+      else if(RPCPath === "/event.Event/QueryOperatingEvent"){
+        Root = protobuf.loadSync("./game/proto/Response/QueryOperatingEventResponse.proto");
+        let QueryOperatingEventResponseType = Root.lookupType("ProjectBoundary.QueryOperatingEventResponse");
+        let QueryOperatingEventResponse = QueryOperatingEventResponseType.create({StatusCode: 0});
+        let ResponseBytes = QueryOperatingEventResponseType.encode(QueryOperatingEventResponse).finish();
+        socket.write(WrapMessageAndSerialize(MessageId, RPCPath, ResponseBytes));
+      }
+      else if(RPCPath === "/mission.Mission/QueryProgress"){
+        console.log("[RECV] Query Progress!");
+        socket.write(WrapMessageAndSerialize(MessageId, RPCPath, Buffer.alloc(0)));
+      }
+      else if(RPCPath === "/eventtracking.EventTracking/Record"){
+        socket.write(WrapMessageAndSerialize(MessageId, RPCPath, Buffer.alloc(0)));
+      }      else if(RPCPath === "/mission.Mission/QueryLoginRecord"){
+        socket.write(WrapMessageAndSerialize(MessageId, RPCPath, Buffer.alloc(0)));
+      }
+      else if(RPCPath === "/mission.Mission/QueryActivitiesInfo"){
+        socket.write(WrapMessageAndSerialize(MessageId, RPCPath, Buffer.alloc(0)));
+      }
+      else if(RPCPath === "/notification.Notification/QueryNotification"){
+        //console.log("[RECV] Query Notification!");
+
+        Root = protobuf.loadSync("./game/proto/Request/QueryNotificationRequest.proto");
+
+        let QueryNotificationRequestType = Root.lookupType("ProjectBoundary.QueryNotificationRequest");
+
+        let QueryNotificationRequest = QueryNotificationRequestType.decode(MessageBytes);
+
+        let QueryNotificationRequestObj = QueryNotificationRequestType.toObject(QueryNotificationRequest, ObjectOptions);
+
+        const Platform = QueryNotificationRequestObj.Platform;
+
+        const LanguageCode = QueryNotificationRequestObj.LanguageCode;
+
+        // translate it or smth idfk
+
+        Root = protobuf.loadSync("./game/proto/Response/QueryNotificationResponse.proto");
+
+        let QueryNotificationResponseType = Root.lookupType("ProjectBoundary.QueryNotificationResponse");
+
+        let QueryNotificationResponse = QueryNotificationResponseType.create({Unknown: 0, Notifications: [BuildNotification("4/01/2026 Patchnotes", PATCHNOTES_4012026_TEXT, "", LanguageCode, Platform, "America/New_York"), BuildNotification("3/31/2026 Patchnotes", PATCHNOTES_3312026_TEXT, "", LanguageCode, Platform, "America/New_York"), BuildNotification("Project Rebound Alpha", ALPHA_TEXT, "", LanguageCode, Platform, "America/New_York")]});
+
+        let ResponseBytes = QueryNotificationResponseType.encode(QueryNotificationResponse).finish();
+
+        socket.write(WrapMessageAndSerialize(MessageId, RPCPath, ResponseBytes));
+      }
+      else if(RPCPath === "/party.party/Create"){
+        //console.log("[RECV] Party Create!");
+        
+        Root = protobuf.loadSync("./game/proto/Response/CreatePartyResponse.proto");
+
+        let CreatePartyResponseType = Root.lookupType("ProjectBoundary.CreatePartyResponse");
+
+        let CreatePartyResponse = CreatePartyResponseType.create({StatusCode: 0, PartyId: crypto.randomUUID().toString(), PartyMembers: [TEMP_USER_ID]});
+
+        let ResponseBytes = CreatePartyResponseType.encode(CreatePartyResponse).finish();
+
+        socket.write(WrapMessageAndSerialize(MessageId, RPCPath, ResponseBytes));
+      }
+      else if(RPCPath === "/party.party/Ready"){
+        //console.log("[RECV] Party Ready!");
+
+        Root = protobuf.loadSync("./game/proto/Request/PartyReadyRequest.proto");
+
+        let PartyReadyRequestType = Root.lookupType("ProjectBoundary.PartyReadyRequest");
+
+        let PartyReadyRequest = PartyReadyRequestType.decode(MessageBytes);
+
+        let PartyReadyRequestObj = PartyReadyRequestType.toObject(PartyReadyRequest, ObjectOptions);
+
+        const PartyId = PartyReadyRequestObj.PartyId;
+        
+        Root = protobuf.loadSync("./game/proto/Response/PartyReadyResponse.proto");
+
+        let PartyReadyResponseType = Root.lookupType("ProjectBoundary.PartyReadyResponse");
+
+        let PartyReadyResponse = PartyReadyResponseType.create({StatusCode: 0});
+
+        let ResponseBytes = PartyReadyResponseType.encode(PartyReadyResponse).finish();
+
+        socket.write(WrapMessageAndSerialize(MessageId, RPCPath, ResponseBytes));
+      }
+      else if(RPCPath === "/party.party/Get"){
+        //console.log("[RECV] Get Party!");
+      }
+      else if(RPCPath === "/chat.chat/TextFilter"){
+        //console.log("[RECV] Text Filter!");
+      }
+      else if(RPCPath === "/party.party/SetPresence"){
+        //console.log("[RECV] Set Party Presence!");
+        
+        Root = protobuf.loadSync("./game/proto/Request/SetPartyPresenceRequest.proto");
+
+        let SetPartyPresenceRequestType = Root.lookupType("ProjectBoundary.SetPartyPresenceRequest");
+
+        let SetPartyPresenceRequest = SetPartyPresenceRequestType.decode(MessageBytes);
+
+        let SetPartyPresenceRequestObj = SetPartyPresenceRequestType.toObject(SetPartyPresenceRequest, ObjectOptions);
+
+        const DecodedPartyPresence = SetPartyPresenceRequestObj.Presence;
+
+        console.log(`[PARTY] Presence ${PartyPresence} => ${DecodedPartyPresence}`);
+
+        PartyPresence = DecodedPartyPresence;
+
+        Root = protobuf.loadSync("./game/proto/Response/SetPartyPresenceResponse.proto");
+
+        let SetPartyPresenceResponseType = Root.lookupType("ProjectBoundary.SetPartyPresenceResponse");
+
+        let SetPartyPresenceResponse = SetPartyPresenceResponseType.create({StatusCode: 0});
+
+        let ResponseBytes = SetPartyPresenceResponseType.encode(SetPartyPresenceResponse).finish();
+
+        socket.write(WrapMessageAndSerialize(MessageId, RPCPath, ResponseBytes));
+      }
+      else if(RPCPath === "/party.party/QueryPresence"){
+        //console.log("[RECV] Query Party Presence!");
+
+        Root = protobuf.loadSync("./game/proto/Response/QueryPartyPresenceResponse.proto");
+
+        let QueryPartyPresenceResponseType = Root.lookupType("ProjectBoundary.QueryPartyPresenceResponse");
+
+        let QueryPartyPresenceResponse = QueryPartyPresenceResponseType.create({StatusCode: 0, PartyMembers: [{
+          UserId: TEMP_USER_ID,
+          Status: PartyPresence
+        }]});
+
+        let ResponseBytes = QueryPartyPresenceResponseType.encode(QueryPartyPresenceResponse).finish();
+
+        //console.log(WrapMessageAndSerialize(MessageId, RPCPath, ResponseBytes).toString("hex"));
+
+        socket.write(WrapMessageAndSerialize(MessageId, RPCPath, ResponseBytes));
+      }
+      else if(RPCPath === "/matchmaking.Matchmaking/QueryUnityMatchmakingRegion"){
+        console.log("[RECV] Query Matchmaking Region!");
+
+        Root = protobuf.loadSync("./game/proto/Response/QueryMatchmakingRegionResponse.proto");
+
+        let QueryMatchmakingRegionResponseType = Root.lookupType("ProjectBoundary.QueryMatchmakingRegionResponse");
+
+        let QueryMatchmakingRegionResponse = QueryMatchmakingRegionResponseType.create({StatusCode: 0, Regions: BuildRegionList()});
+
+        let ResponseBytes = QueryMatchmakingRegionResponseType.encode(QueryMatchmakingRegionResponse).finish();
+
+        socket.write(WrapMessageAndSerialize(MessageId, RPCPath, ResponseBytes));
+      }
+      else if(RPCPath === "/matchmaking.Matchmaking/StartUnityMatchmaking"){
+        console.log("[RECV] Start Matchmaking!");
+
+        //console.log(data.toString("hex"));
+
+        Root = protobuf.loadSync("./game/proto/Request/StartMatchmakingRequest.proto");
+
+        let StartMatchmakingRequestType = Root.lookupType("ProjectBoundary.StartMatchmakingRequest");
+
+        let StartMatchmakingRequest = StartMatchmakingRequestType.decode(MessageBytes);
+
+        let StartMatchmakingRequestObj = StartMatchmakingRequestType.toObject(StartMatchmakingRequest, ObjectOptions);
+
+        const UserIdToMatchmake = StartMatchmakingRequestObj.Payload.MatchmakingRequestorUserId;
+
+        // should probably validate that someday
+
+        Root = protobuf.loadSync("./game/proto/Response/StartMatchmakingResponse.proto");
+
+        let StartMatchmakingResponseType = Root.lookupType("ProjectBoundary.StartMatchmakingResponse");
+
+        let StartMatchmakingResponse = StartMatchmakingResponseType.create({StatusCode: 0});
+
+        let ResponseBytes = StartMatchmakingResponseType.encode(StartMatchmakingResponse).finish();
+        socket.write(WrapMessageAndSerialize(MessageId, RPCPath, ResponseBytes));
+      }
+      else if(RPCPath === "/playerdata.PlayerDataClient/GetDataStatisticsInfo"){
+        //console.log("[RECV] Get Data Statistics!");
+
+        Root = protobuf.loadSync("./game/proto/Response/GetDataStatisticsInfoResponse.proto");
+
+        let GetDataStatisticsInfoResponseType = Root.lookupType("ProjectBoundary.GetDataStatisticsInfoResponse");
+
+        let GetDataStatisticsInfoResponse = GetDataStatisticsInfoResponseType.create({StatusCode: 0, Datapoints: []});
+
+        let ResponseBytes = GetDataStatisticsInfoResponseType.encode(GetDataStatisticsInfoResponse).finish();
+
+        socket.write(WrapMessageAndSerialize(MessageId, RPCPath, ResponseBytes));
+      }
+      else if(RPCPath === "/matchmaking.Matchmaking/QueryPlayList"){
+        console.log("[RECV] Query Playlists!");
+
+        Root = protobuf.loadSync("./game/proto/Response/QueryPlaylistResponse.proto");
+
+        let QueryPlaylistResponseType = Root.lookupType("ProjectBoundary.QueryPlaylistResponse");
+
+        let QueryPlaylistResponse = QueryPlaylistResponseType.create({StatusCode: 0, PlaylistsJSON: JSON.stringify(PLAYLISTS_JSON)});
+
+        let ResponseBytes = QueryPlaylistResponseType.encode(QueryPlaylistResponse).finish();
+
+        socket.write(WrapMessageAndSerialize(MessageId, RPCPath, ResponseBytes));
+      }
+      else if(RPCPath === "/profile.Profile/QueryCurrency"){
+        //console.log("[RECV] Query Currency!");
+
+        Root = protobuf.loadSync("./game/proto/Response/QueryCurrencyResponse.proto");
+
+        let QueryCurrencyResponseType = Root.lookupType("ProjectBoundary.QueryCurrencyResponse");
+
+        let QueryCurrencyResponse = QueryCurrencyResponseType.create({CurrencyA: 0, CurrencyB: 0, CurrencyC: 0, CurrencyD: 0, CurrencyE: 0});
+
+        let ResponseBytes = QueryCurrencyResponseType.encode(QueryCurrencyResponse).finish();
+
+        socket.write(WrapMessageAndSerialize(MessageId, RPCPath, ResponseBytes));
+      }
+      else{
+        console.log("[RECV] Undefined Message:\n", {
+          path: RequestObj.RPCPath,
+          MessageId: RequestObj.MessageId
+        });
+
+        //socket.write(data);
+      }
+    }
+    }
+    
+
+
+  });
+
+  socket.on('end', () => {
+    console.log('\n=== Client disconnected ===\n');
+  });
+
+  socket.on('error', (err) => {
+    console.error('Socket error:', err);
+  });
+});
+
+let udp = require("dgram");
+const { serialize } = require('v8');
+
+const matchmakingUDPServer = udp.createSocket('udp4');
+
+matchmakingUDPServer.on("error", (error) => {
+  console.log("[MM] Server blew up!");
+  console.log(error.toString());
+  matchmakingUDPServer.close();
+});
+
+matchmakingUDPServer.on("close", () => {
+  console.log("[MM] Shutdown!");
+});
+
+matchmakingUDPServer.on("message", (message, info) => {
+  if(message[0] == 0x59){
+    console.log("[MM] Recieved a new QoS message, echoing!");
+    
+    let header = Buffer.alloc(3);
+
+    header[0] = 0x95;
+    header[1] = 0x00;
+
+    const resp = Buffer.concat([header, message.subarray(11)]);
+
+    matchmakingUDPServer.send(resp, info.port, info.address, (error, bytesSend) => {
+      console.log("Sent Info\n", {
+        error: error,
+        bytesSent: bytesSend,
+        addr: info.address,
+        port: info.port,
+        req: message.toString("hex"),
+        resp: resp.toString("hex")
+      });
+    });
+  }
+  else{
+    console.log("[MM] Recv'd an unknown message!");
+    console.log(message);
+  }
+});
+
+matchmakingUDPServer.on("listening", () => {
+  console.log(`mrooooow >.< - ${9000}`);
+});
+
+const matchmakingTCPServer = net.createServer((socket) => {
+  console.log('\n=== Client connected ===');
+  console.log(`From: ${socket.remoteAddress}:${socket.remotePort}\n`);
+
+  socket.on('data', (rawdata) => {
+    console.log("MOGGEDDDDDDDDD");
+  });
+});
+
+app.listen(process.env.PORT || 8000, () => {
+    console.log(`mrow :3 - ${process.env.PORT || 8000}`);
+
+    server.listen(RpcPort, () => {
+      console.log(`miau >:3 - ${RpcPort}`);
+
+      matchmakingUDPServer.bind(MatchmakingPort);
+
+      matchmakingTCPServer.listen(MatchmakingPort);
+    })
+});
