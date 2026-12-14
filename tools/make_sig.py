@@ -26,7 +26,7 @@ def make(pak, out, fill=b'\x00', template=None):
     print("  %s: pak=%d  chunks=%d  表=%d B  sig总长=%d" % (os.path.basename(out), size, n, len(tbl), HDR_TOTAL+len(tbl)))
 
 if __name__ == '__main__':
-    g = r"C:\Users\33735\Desktop\边境项目\boundary-game\ProjectBoundary\Content\Paks"
+    g = r"C:\Users\USER\Desktop\边境项目\boundary-game\ProjectBoundary\Content\Paks"
     print("=== 验证：用生成器复现官方 CRC 表 ===")
     for name in ('pakchunk5-WindowsClient','pakchunk2optional-WindowsClient'):
         tbl,n,size = crc_table(os.path.join(g,name+'.pak'))

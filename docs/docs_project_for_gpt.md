@@ -24,7 +24,7 @@
 
 | 项 | 值 |
 |---|---|
-| 游戏 | `C:\Users\33735\Desktop\边境项目\boundary-game\ProjectBoundary\` |
+| 游戏 | `C:\Users\USER\Desktop\边境项目\boundary-game\ProjectBoundary\` |
 | 主 exe | `Binaries\Win64\ProjectBoundarySteam-Win64-Shipping.exe`（102,362,112 B，SHA256 `181C49FF…5843`）|
 | pak 目录 | `Content\Paks\`（12 官方 pak + 12 官方 sig）|
 | BRT DLL | `Binaries\Win64\Payload.dll`（1,703,936 B，BRT 联机房间系统，非反作弊，但 hook 大量函数）|
@@ -33,7 +33,7 @@
 | Payload 备份 | `C:\payload-backup\Payload.dll` |
 | 我们的 RSA-4096 密钥 | `边境项目\_work\pb\ours-key.xml`；模数（小端 512B）`C:\BRT\ourmod.bin` |
 | 我们重签的 12 个 sig | `边境项目\_work\pb\*.sig` |
-| 逆向工作区 | `C:\Users\33735\Desktop\Daily\RE\`（纯 ASCII 路径）|
+| 逆向工作区 | `C:\Users\USER\Desktop\Daily\RE\`（纯 ASCII 路径）|
 | 上一任 AI 交接 | `边境项目\HANDOFF-换公钥-交接.md` |
 
 分析工具：Ghidra 12.2 + JDK25、capstone、keystone、lief、pefile、Python 3.12、MSVC 14.44、x64dbg、rizin。
@@ -217,7 +217,7 @@ pak 句柄数（psutil open_files 过滤 .pak）→ 健康基线 = 12，目标 =
 
 ## 7. 目录结构
 
-### `C:\Users\33735\Desktop\Daily\RE\`（逆向主工作区，纯 ASCII）
+### `C:\Users\USER\Desktop\Daily\RE\`（逆向主工作区，纯 ASCII）
 
 ```
 ├─ _handoff\06-exe\ProjectBoundarySteam-Win64-Shipping.exe   分析用副本
@@ -242,7 +242,7 @@ pak 句柄数（psutil open_files 过滤 .pak）→ 健康基线 = 12，目标 =
 └─ db\ orig\ reports\       空/备用
 ```
 
-### `C:\Users\33735\Desktop\边境项目\`（游戏侧，中文路径）
+### `C:\Users\USER\Desktop\边境项目\`（游戏侧，中文路径）
 
 ```
 ├─ boundary-game\ProjectBoundary\
@@ -273,9 +273,9 @@ C:\BRT\openlog.txt / bypass.flag   探针日志/开关
 ## 8. 环境恢复命令（每次实验后必做）
 
 ```powershell
-$g="C:\Users\33735\Desktop\边境项目\boundary-game\ProjectBoundary\Binaries\Win64"
-$p="C:\Users\33735\Desktop\边境项目\boundary-game\ProjectBoundary\Content\Paks"
-$pb="C:\Users\33735\Desktop\边境项目\_work\pb"
+$g="C:\Users\USER\Desktop\边境项目\boundary-game\ProjectBoundary\Binaries\Win64"
+$p="C:\Users\USER\Desktop\边境项目\boundary-game\ProjectBoundary\Content\Paks"
+$pb="C:\Users\USER\Desktop\边境项目\_work\pb"
 Get-Process -Name "ProjectBoundarySteam-Win64-Shipping" -EA SilentlyContinue | Stop-Process -Force
 Start-Sleep -Seconds 3
 Remove-Item "$g\Payload_real.dll" -Force -EA SilentlyContinue

@@ -13,7 +13,7 @@
 
 ### 1. 游戏 exe（已补丁）
 
-文件：`C:\Users\33735\Desktop\边境项目\boundary-game\ProjectBoundary\Binaries\Win64\ProjectBoundarySteam-Win64-Shipping.exe`
+文件：`C:\Users\USER\Desktop\边境项目\boundary-game\ProjectBoundary\Binaries\Win64\ProjectBoundarySteam-Win64-Shipping.exe`
 
 - 偏移 `0x16CD3A0` 处 5 字节：原 `48 89 5c 24 08` → 补丁 `b0 01 c3`（`mov al,1; ret`）
 - 原版备份：

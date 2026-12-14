@@ -1,4 +1,4 @@
-﻿$root = "C:\Users\33735\Desktop\Daily\RE"
+﻿$root = "C:\Users\USER\Desktop\Daily\RE"
 $pidFile = "$root\work\watcher.pid"
 Set-Content $pidFile $PID -Encoding ascii
 while ($true) {

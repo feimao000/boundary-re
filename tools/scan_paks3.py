@@ -1,6 +1,6 @@
 ﻿import os, struct, re
 from Crypto.Cipher import AES
-g=r"C:\Users\33735\Desktop\边境项目\boundary-game\ProjectBoundary\Content\Paks"
+g=r"C:\Users\USER\Desktop\边境项目\boundary-game\ProjectBoundary\Content\Paks"
 KEY=bytes.fromhex("3E7BD41F8400267816B5949C2C19B300200F4CC256C39D6252C06F53D5231F6E")
 for f in sorted(os.listdir(g)):
     if not f.endswith('.pak') or '99' in f: continue

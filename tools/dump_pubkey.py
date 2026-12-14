@@ -1,5 +1,5 @@
 ﻿import pefile, struct
-EXE=r"C:\Users\33735\Desktop\Daily\RE\_handoff\06-exe\ProjectBoundarySteam-Win64-Shipping.exe"
+EXE=r"C:\Users\USER\Desktop\Daily\RE\_handoff\06-exe\ProjectBoundarySteam-Win64-Shipping.exe"
 d=open(EXE,'rb').read(); pe=pefile.PE(EXE,fast_load=True); B=pe.OPTIONAL_HEADER.ImageBase
 S=[(s.Name.rstrip(b'\0').decode(),s.PointerToRawData,s.SizeOfRawData,B+s.VirtualAddress,B+s.VirtualAddress+s.SizeOfRawData) for s in pe.sections]
 def off(rva):
