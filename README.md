@@ -14,6 +14,7 @@
 | `ghidra/` | Ghidra 12.2 脚本（Java）+ 批处理：导入/函数边界/逐函数反编译/命名回填/导出 |
 | `ue/` | UE 4.27 工程源码（`PBNewWeaponCommandlet`、`PBKismetDumpCommandlet`、`PBTypes.h`、Build/Target 文件）、`.uproject`、`DefaultEngine.ini` 示例 |
 | `patches/` | exe 补丁与 pak 签名工具（`apply_patch.py`、`sign_pak.py` 等）、我们的 RSA-4096 密钥（`ours-key.xml`） |
+| `modtools/` | **Boundary Mod Toolkit**：`core`（exe 补丁状态/打包签名/manifest/mod 部署/BRT 探测）、`bml`（Tkinter 加载器）、`bmm`（Tkinter 制作器：打包器 + 新增武器模板） |
 | `metaserver/` | 本地 meta 服务器（Node.js，改写自上游 ProjectRebound，见其 `LICENSE.txt` 为 AGPL-3.0）、proto 定义、Web 控制页 |
 | `docs/` | 全部过程文档：`PROJECT_REPORT.md`、`MAINLINE_STATUS.md`、各阶段（A~F）报告、`docs_WEAPON_ADD_PROGRESS.md`、`docs_NOVA-01_交付说明.md`、pak/签名/toc 发现、分支包文档等 |
 | `thirdparty/` | 第三方工具清单与获取方式（不放二进制） |
@@ -37,6 +38,7 @@
 2. 按 `docs/` 的阶段报告准备环境（UE 4.27.2、Ghidra 12.2、Python 3.12 + 依赖、Node.js）。
 3. 用本仓库工具重新生成被排除的衍生数据（反编译、SDK、数据表、kismet 语料等）。
 4. 编译 `ue/Source` 里的 commandlet；cook 资产；repak 打包；`patches/sign_pak.py` 签名；部署。
+   或直接用 `python -m modtools.bmm`（制作器）与 `python -m modtools.bml`（加载器）。
 5. 需要解锁新武器时运行 `tools/patch_unlock_hasitem.py`（会校验版本并备份原 exe）。
 
 ## 状态
