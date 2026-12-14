@@ -1,0 +1,32 @@
+syntax = "proto3";
+
+package ProjectBoundary;
+
+// 从游戏实际上传的 hex 反推（已用真实数据验证解析正确）
+//
+// 样例（518 字节，玩家 feimao 改 GSW-AR）：
+//   0a05 "PEACE"                        PlayerId
+//   1afc03                              Weapons (field 3, len 508)
+//     0a0c "PEACE_GSW-AR"               WeaponId
+//     1227 0801 1216 "GSW-AR_MZL-COMPENSATOR" 1a0b...   Parts[0]
+//     123c 0802 1211 "GSW-AR_BRL-AR-STD"      1a25...   Parts[1]
+//     ...
+//
+// 注意：原数据里每个 PartSlot 还有一个 field 3 (Origin) 的嵌套消息，
+// 里面是 { Kind:"PartOri", OriginalPartId:"xxx_PTOriginal" } 的元信息。
+// 这里不解析它（protobuf 会安全忽略未知字段），只取 SlotId / PartId。
+
+message PartSlot {
+    int32 SlotId = 1;            // 1=枪口 2=枪管 3=护木 4=枪机 5=握把 6=瞄具 9=弹匣
+    string PartId = 2;           // 例如 "GSW-AR_MZL-COMPENSATOR"；空串代表该槽未装
+}
+
+message WeaponArchive {
+    string WeaponId = 1;         // 例如 "PEACE_GSW-AR"
+    repeated PartSlot Parts = 2;
+}
+
+message UpdateWeaponArchiveV2Request {
+    string PlayerId = 1;         // "PEACE"
+    repeated WeaponArchive Weapons = 3;
+}

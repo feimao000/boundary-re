@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>边境社区版 · 控制台</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark">B</span>
+    <span class="brand-text">边境社区版</span>
+  </div>
+  <div class="account" id="account">
+    <span class="acc-name">加载中…</span>
+  </div>
+</header>
+
+<section class="stats" id="stats">
+  <div class="stat"><span class="stat-value" id="statMatches">–</span><span class="stat-label">场次</span></div>
+  <div class="stat"><span class="stat-value" id="statKills">–</span><span class="stat-label">击杀</span></div>
+  <div class="stat"><span class="stat-value" id="statDeaths">–</span><span class="stat-label">死亡</span></div>
+  <div class="stat"><span class="stat-value" id="statScore">–</span><span class="stat-label">总分</span></div>
+  <div class="stat"><span class="stat-value" id="statUnlocked">–</span><span class="stat-label">解锁武器</span></div>
+</section>
+
+<nav class="tabs" id="tabs">
+  <button class="tab active" data-tab="history">战绩</button>
+</nav>
+
+<main class="content" id="content">
+  <div class="loading">加载中…</div>
+</main>
+
+<footer class="bottombar">
+  <div class="hint" id="hint">在游戏里选角色时，会自动使用这里的配置</div>
+  <div class="btn-group">
+    <a href="/multi.html" style="display:inline-block;padding:8px 16px;border-radius:6px;background:#232838;border:1px solid #2a2f3d;color:#d8dbe3;text-decoration:none;font-size:14px;line-height:1.4">多人联机</a>
+    <button class="secondary" id="btnGunbench">进入改枪界面</button>
+    <button class="primary" id="btnStart">开始游戏</button>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

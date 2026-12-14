@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>边境 · 多人房间</title>
+<style>
+  :root { --bg:#12141a; --panel:#1a1d26; --line:#2a2f3d; --fg:#d8dbe3; --dim:#8890a4;
+          --accent:#4da3ff; --ok:#37c98a; --warn:#e0a63a; --bad:#e05c5c; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg);
+         font:14px/1.6 "Microsoft YaHei", system-ui, sans-serif; }
+  header { display:flex; align-items:center; gap:16px; padding:14px 22px;
+           border-bottom:1px solid var(--line); background:#0e1016; position:sticky; top:0; z-index:5; }
+  header h1 { font-size:17px; margin:0; font-weight:600; letter-spacing:1px; }
+  header .who { margin-left:auto; color:var(--dim); font-size:13px; }
+  header a { color:var(--accent); text-decoration:none; font-size:13px; }
+  main { max-width:1060px; margin:0 auto; padding:22px; display:grid;
+         grid-template-columns: 380px 1fr; gap:22px; }
+  @media (max-width:820px) { main { grid-template-columns:1fr; } }
+  .panel { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:18px; }
+  .panel h2 { margin:0 0 14px; font-size:15px; font-weight:600; color:#fff; }
+  label { display:block; color:var(--dim); font-size:12px; margin:12px 0 5px; }
+  input, select { width:100%; padding:8px 10px; background:#0e1016; color:var(--fg);
+                  border:1px solid var(--line); border-radius:6px; font-size:14px; }
+  button { cursor:pointer; border:1px solid var(--line); background:#232838; color:var(--fg);
+           padding:8px 16px; border-radius:6px; font-size:14px; transition:.15s; }
+  button:hover:not(:disabled) { background:#2c3245; border-color:#3a4257; }
+  button:disabled { opacity:.42; cursor:not-allowed; }
+  button.primary { background:var(--accent); border-color:var(--accent); color:#08121f; font-weight:600; }
+  button.primary:hover:not(:disabled) { background:#69b3ff; }
+  button.ok { background:var(--ok); border-color:var(--ok); color:#03130c; font-weight:600; }
+  .row { display:flex; gap:10px; margin-top:16px; }
+  .row button { flex:1; }
+  ul { list-style:none; margin:0; padding:0; }
+  li.room { display:flex; align-items:center; gap:12px; padding:11px 12px; border:1px solid var(--line);
+            border-radius:8px; margin-bottom:9px; background:#171a23; }
+  li.room .meta { flex:1; min-width:0; }
+  li.room .nm { font-weight:600; color:#fff; }
+  li.room .sub { color:var(--dim); font-size:12px; }
+  .badge { display:inline-block; padding:1px 8px; border-radius:999px; font-size:12px;
+           background:#232838; color:var(--dim); border:1px solid var(--line); }
+  .badge.ok { color:var(--ok); border-color:#1e5a41; background:#12241c; }
+  .badge.warn { color:var(--warn); border-color:#5a4720; background:#241d10; }
+  .member { display:flex; align-items:center; gap:10px; padding:9px 11px; border-bottom:1px solid var(--line); }
+  .member:last-child { border-bottom:none; }
+  .member .nm { flex:1; }
+  .member .tag { font-size:12px; color:var(--dim); }
+  .empty { color:var(--dim); padding:18px 0; text-align:center; }
+  .addr { margin-top:14px; padding:12px; border-radius:8px; background:#0d1b2a;
+          border:1px solid #1d3a57; color:#9fd0ff; font-family:Consolas, monospace; font-size:13px;
+          word-break:break-all; }
+  .hint { color:var(--dim); font-size:12px; margin-top:8px; }
+  #toast { position:fixed; left:50%; bottom:26px; transform:translateX(-50%);
+           background:#2a3142; border:1px solid #3a4257; color:#fff; padding:9px 18px;
+           border-radius:8px; opacity:0; transition:.25s; pointer-events:none; font-size:13px; }
+  #toast.show { opacity:1; }
+</style>
+</head>
+<body>
+<header>
+  <h1>边境 · 多人房间</h1>
+  <a href="/index.html">← 返回主界面</a>
+  <div class="who" id="who">正在识别账号…</div>
+</header>
+
+<main>
+  <!-- 左：创建 / 加入 -->
+  <section class="panel">
+    <h2>创建房间</h2>
+    <label>房间名</label>
+    <input id="rname" placeholder="留空自动生成">
+    <label>地图</label>
+    <select id="rmap"></select>
+    <label>人数上限</label>
+    <select id="rmax">
+      <option value="2">2 人</option>
+      <option value="4" selected>4 人</option>
+      <option value="6">6 人</option>
+      <option value="8">8 人</option>
+    </select>
+    <div class="row"><button class="primary" id="btnCreate">创建房间</button></div>
+    <div class="hint" id="maptip"></div>
+
+    <h2 style="margin-top:26px">房间列表</h2>
+    <ul id="roomlist"><li class="empty">加载中…</li></ul>
+    <div class="row"><button id="btnRefresh">刷新列表</button></div>
+  </section>
+
+  <!-- 右：当前房间 -->
+  <section class="panel">
+    <h2>当前房间</h2>
+    <div id="roombox"><div class="empty">还没加入房间</div></div>
+  </section>
+</main>
+
+<div id="toast"></div>
+
+<script>
+(function () {
+  var me = { sid: null, name: "" };
+  var curRoomId = localStorage.getItem("boundary.room") || null;
+  var maps = [];
+  var pollTimer = null;
+
+  function $(id) { return document.getElementById(id); }
+
+  function toast(msg, ms) {
+    var t = $("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(t._t);
+    t._t = setTimeout(function () { t.classList.remove("show"); }, ms || 2600);
+  }
+
+  function api(path, opts) {
+    opts = opts || {};
+    if (opts.body && typeof opts.body !== "string") {
+      opts.body = JSON.stringify(opts.body);
+      opts.headers = { "Content-Type": "application/json" };
+    }
+    return fetch(path, opts).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (j) {
+        if (!r.ok) { throw new Error(j.error || ("HTTP " + r.status)); }
+        return j;
+      });
+    });
+  }
+
+  // ---- 账号 ----
+  function loadMe() {
+    return api("/api/me").then(function (j) {
+      me.sid = j.steamId64 || null;
+      me.name = j.displayName || me.sid || "未知";
+      $("who").textContent = me.sid ? (me.name + " · " + me.sid) : "未登录（请先在主界面登录）";
+      if (!me.sid) { toast("未识别到账号，请先在主界面登录"); }
+    }).catch(function (e) {
+      $("who").textContent = "读取账号失败：" + e.message;
+    });
+  }
+
+  // ---- 地图 ----
+  function loadMaps() {
+    return api("/api/maps").then(function (j) {
+      maps = j.maps || [];
+      var sel = $("rmap");
+      sel.innerHTML = "";
+      maps.forEach(function (m) {
+        var o = document.createElement("option");
+        o.value = m.id;
+        o.textContent = m.name + (m.verified ? "（已验证）" : "（未验证）");
+        sel.appendChild(o);
+      });
+      var okCount = maps.filter(function (m) { return m.verified; }).length;
+      $("maptip").textContent = "共 " + maps.length + " 张候选地图，其中 " + okCount +
+        " 张已实测可跑；标「未验证」的选了可能加载后跑不起来。";
+    }).catch(function (e) { $("maptip").textContent = "地图列表加载失败：" + e.message; });
+  }
+
+  // ---- 房间列表 ----
+  function loadRooms() {
+    return api("/api/rooms").then(function (j) {
+      var list = $("roomlist");
+      var rooms = j.rooms || [];
+      if (!rooms.length) { list.innerHTML = '<li class="empty">暂无房间，先创建一个</li>'; return; }
+      list.innerHTML = "";
+      rooms.forEach(function (r) {
+        var li = document.createElement("li");
+        li.className = "room";
+        var isHost = r.host === me.sid;
+        li.innerHTML =
+          '<div class="meta"><div class="nm"></div><div class="sub"></div></div>' +
+          '<button class="primary">加入</button>';
+        li.querySelector(".nm").textContent = r.name;
+        li.querySelector(".sub").textContent =
+          r.map + " · " + r.players + "/" + r.maxPlayers + " 人" +
+          (isHost ? " · 你是房主" : "") + " · " + r.status;
+        li.querySelector("button").addEventListener("click", function () { joinRoom(r.id); });
+        list.appendChild(li);
+      });
+    }).catch(function (e) {
+      $("roomlist").innerHTML = '<li class="empty">加载失败：' + e.message + '</li>';
+    });
+  }
+
+  // ---- 当前房间 ----
+  function renderRoom(room) {
+    var box = $("roombox");
+    if (!room) { box.innerHTML = '<div class="empty">还没加入房间</div>'; return; }
+    var isHost = room.host === me.sid;
+    var html = "";
+    html += '<div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">' +
+            '<div style="font-weight:600;color:#fff"></div>' +
+            '<span class="badge"></span></div>';
+    html += '<div class="sub" style="color:var(--dim);font-size:12px;margin-bottom:12px"></div>';
+    html += '<div id="members"></div>';
+
+    if (room.dsAddr) {
+      html += '<div class="addr">对局服务器：' + room.dsAddr + '</div>' +
+              '<div class="hint">已开始。启动 agent 的机器会自动拉起游戏；' +
+              '没装 agent 的请手动用 <code>-match=' + room.dsAddr + '</code> 进入。</div>';
+    }
+    html += '<div class="row">';
+    if (!room.dsAddr) {
+      html += '<button id="btnReady" class="ok"></button>';
+      if (isHost) html += '<button id="btnStart" class="primary">开始游戏</button>';
+    }
+    html += '<button id="btnLeave">离开</button></div>';
+
+    box.innerHTML = html;
+    box.querySelector(".badge").textContent = room.status;
+    box.querySelector(".badge").className = "badge " +
+      (room.status === "waiting" ? "ok" : "warn");
+    box.querySelectorAll(".sub")[0].textContent =
+      "房间 " + room.id + " · 地图 " + room.map + " · " + room.members.length +
+      "/" + room.maxPlayers + " 人" + (isHost ? " · 你是房主" : "");
+
+    var mbox = box.querySelector("#members");
+    room.members.forEach(function (m) {
+      var d = document.createElement("div");
+      d.className = "member";
+      d.innerHTML = '<span class="nm"></span><span class="tag"></span>';
+      d.querySelector(".nm").textContent = m.sid + (m.host ? "（房主）" : "");
+      var tag = d.querySelector(".tag");
+      tag.textContent = m.host ? "主持" : (m.ready ? "已准备" : "未准备");
+      tag.style.color = (m.host || m.ready) ? "var(--ok)" : "var(--warn)";
+      mbox.appendChild(d);
+    });
+
+    var mine = room.members.filter(function (m) { return m.sid === me.sid; })[0];
+    var btnReady = box.querySelector("#btnReady");
+    if (btnReady && mine) {
+      btnReady.textContent = mine.ready ? "取消准备" : "准备";
+      btnReady.addEventListener("click", function () { setReady(!mine.ready); });
+    }
+    var btnStart = box.querySelector("#btnStart");
+    if (btnStart) {
+      btnStart.disabled = !room.allReady;
+      btnStart.title = room.allReady ? "" : "还有玩家未准备";
+      btnStart.addEventListener("click", startRoom);
+    }
+    box.querySelector("#btnLeave").addEventListener("click", leaveRoom);
+  }
+
+  function refreshRoom() {
+    if (!curRoomId) { renderRoom(null); return; }
+    return api("/api/rooms/" + curRoomId).then(function (j) {
+      renderRoom(j.room);
+    }).catch(function (e) {
+      localStorage.removeItem("boundary.room");
+      curRoomId = null;
+      renderRoom(null);
+    });
+  }
+
+  function startPolling() {
+    clearInterval(pollTimer);
+    pollTimer = setInterval(function () {
+      if (document.hidden) return;
+      refreshRoom();
+    }, 2000);
+  }
+
+  // ---- 操作 ----
+  function createRoom() {
+    if (!me.sid) { toast("未识别账号"); return; }
+    api("/api/rooms", { method: "POST", body: {
+      steamId64: me.sid,
+      name: $("rname").value.trim(),
+      map: $("rmap").value,
+      maxPlayers: Number($("rmax").value)
+    }}).then(function (j) {
+      curRoomId = j.room.id;
+      localStorage.setItem("boundary.room", curRoomId);
+      toast("房间已创建：" + curRoomId);
+      renderRoom(j.room);
+      loadRooms();
+    }).catch(function (e) { toast("创建失败：" + e.message); });
+  }
+
+  function joinRoom(id) {
+    if (!me.sid) { toast("未识别账号"); return; }
+    api("/api/rooms/" + id + "/join", { method: "POST",
+      body: { steamId64: me.sid, name: me.name } })
+      .then(function (j) {
+        curRoomId = id;
+        localStorage.setItem("boundary.room", id);
+        toast("已加入 " + id);
+        renderRoom(j.room);
+        loadRooms();
+      }).catch(function (e) { toast("加入失败：" + e.message); });
+  }
+
+  function setReady(v) {
+    api("/api/rooms/" + curRoomId + "/ready", { method: "POST",
+      body: { steamId64: me.sid, ready: v } })
+      .then(function (j) { renderRoom(j.room); })
+      .catch(function (e) { toast("操作失败：" + e.message); });
+  }
+
+  function startRoom() {
+    api("/api/rooms/" + curRoomId + "/start", { method: "POST",
+      body: { steamId64: me.sid } })
+      .then(function (j) {
+        renderRoom(j.room);
+        toast("已开始，DS：" + j.room.dsAddr);
+      }).catch(function (e) { toast("开始失败：" + e.message); });
+  }
+
+  function leaveRoom() {
+    api("/api/rooms/" + curRoomId + "/leave", { method: "POST",
+      body: { steamId64: me.sid } })
+      .catch(function () {})
+      .then(function () {
+        localStorage.removeItem("boundary.room");
+        curRoomId = null;
+        renderRoom(null);
+        loadRooms();
+        toast("已离开房间");
+      });
+  }
+
+  // ---- 启动 ----
+  loadMe().then(function () {
+    loadMaps();
+    loadRooms();
+    refreshRoom();
+    startPolling();
+  });
+  $("btnCreate").addEventListener("click", createRoom);
+  $("btnRefresh").addEventListener("click", loadRooms);
+})();
+</script>
+</body>
+</html>
