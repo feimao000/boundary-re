@@ -54,6 +54,17 @@
 见 `docs/MAINLINE_STATUS.md` 与 `docs/PROJECT_REPORT.md`。
 NOVA-01 新增武器：数据层与 UI 解锁已实机验证；进对局尚未验证。
 
+## 相关项目 / 致谢
+
+本项目的加载器（BML）与以下工具箱联动；也感谢这些上游社区项目：
+
+| 项目 | 说明 |
+|---|---|
+| [teacateet/BoundaryToolbox](https://github.com/teacateet/BoundaryToolbox)（BRT） | Boundary Resurrection Toolkit：Steam《边境》非官方 Windows 工具箱（本机人机/联机房间/托管档案）。BML 的 BRT 联动对象。 |
+| [STanJK/ProjectRebound](https://github.com/STanJK/ProjectRebound) | 本仓库 `metaserver/` 的上游（本地 meta 服务器实现，AGPL-3.0）。 |
+| [STanJK/BoundaryMetaServer](https://github.com/STanJK/BoundaryMetaServer) | 服务器相关上游参考。 |
+| [STanJK/rust-boundary-tool-box](https://github.com/STanJK/rust-boundary-tool-box) | BRT 的工具箱基底（Rust/Slint 界面）。 |
+
 ## 许可
 
 - 本仓库中**我们自己写的代码与文档**：MIT（见 `LICENSE`）。

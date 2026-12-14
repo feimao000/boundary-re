@@ -33,6 +33,7 @@ python -m modtools.bmm
   `Content/Paks/pakchunk<chunk>-WindowsClient.pak`(+`.sig`)
 - BRT 联动：自动探测 BRT 目录（含 `BRT.exe`）、检测社区环境 `Payload.dll` 是否已装、
   一键启动 BRT；也可直接启动游戏（带 `-LogicServerURL`）
+  - BRT（Boundary Resurrection Toolkit）仓库：https://github.com/teacateet/BoundaryToolbox
 
 ### mod 的形态
 
