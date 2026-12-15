@@ -18,6 +18,36 @@ const ForcedPlayerId = String(process.env.BOUNDARY_PLAYER_ID || "").trim();
 const RpcPort = Number(process.env.RPC_PORT || 6969);
 const MmPort = Number(process.env.MATCHMAKING_PORT || 9000);
 
+// ══════════════════════════════════════════════════════════════
+//  公网部署配置（P1）：全部通过环境变量注入，不写死任何地址。
+//  BOUNDARY_PUBLIC_HOST   对外宣告的主机名/IP（客户端会被引导到这里连
+//                         6969 门服和 9000 匹配；也用于发现 payload）。
+//                         默认 127.0.0.1 = 本机开发形态。
+//  BOUNDARY_PUBLIC_HTTP_PORT  对外宣告的 HTTP 端口（默认 = PORT，做了
+//                         反代/端口映射时才需要单独设）。
+//  BOUNDARY_GAME_DIR      本机托管游戏目录（内含 ProjectBoundary/…）。
+//                         配置后 /api/launch-* 与房间 DS 可在本机拉起零售
+//                         exe；纯逻辑服部署（Linux VPS）留空即禁用这些功能。
+// ══════════════════════════════════════════════════════════════
+const PublicHost = String(process.env.BOUNDARY_PUBLIC_HOST || "127.0.0.1").trim();
+const HttpPort = Number(process.env.PORT || 8000);
+const PublicHttpPort = Number(process.env.BOUNDARY_PUBLIC_HTTP_PORT || HttpPort);
+const LogicPublicUrl = `http://${PublicHost}:${PublicHttpPort}`;
+const GameDirCfg = String(process.env.BOUNDARY_GAME_DIR || "").trim();
+const GameDir = GameDirCfg ? path.resolve(GameDirCfg) : "";
+const GameExe = GameDir
+  ? path.join(GameDir, "ProjectBoundary", "Binaries", "Win64", "ProjectBoundarySteam-Win64-Shipping.exe")
+  : "";
+const HostedDsEnabled = Boolean(GameExe) && require("fs").existsSync(GameExe);
+function requireHostedDs(res) {
+  if (HostedDsEnabled) return true;
+  res.status(409).json({
+    ok: false,
+    error: "本实例未托管游戏（纯逻辑服模式）。设置 BOUNDARY_GAME_DIR 后才能在本机拉起 DS/客户端。",
+  });
+  return false;
+}
+
 // 最近一次 HTTP 登录的玩家（TCP 6969 的 RPC 没有显式身份，用这个关联）
 // 若已用 BOUNDARY_PLAYER_ID 固定，则不会被登录覆盖（多人模式的正确行为）
 let lastPlayerId = ForcedPlayerId;
@@ -58,6 +88,16 @@ app.use(bodyParser.urlencoded({ extended: true }));
 // ══════════════════════════════════════════════════════════════
 const child_process = require('child_process');
 const WEB_DIR = path.join(__dirname, 'web');
+// 注意：GET / 是客户端的匹配发现协议路径（必须返回 discovery JSON），
+// 因此先注册协议路由，静态控制台挂在其它路径（/index.html、/multi.html 等）。
+const matchmakingUDPServerDiscoveryPayloadEarly = {
+    servers: [
+        { location_id: 6, region_id: "336d1f3e-3ecb-11eb-a7dc-3b7705f20f56", ipv4: PublicHost, ipv6: "", port: MmPort },
+        { location_id: 10, region_id: "11111111-2222-4333-8444-555555555501", ipv4: PublicHost, ipv6: "", port: MmPort },
+    ],
+};
+app.get("/api/discovery", (req, res) => res.status(200).json(matchmakingUDPServerDiscoveryPayloadEarly));
+app.get("/", (req, res) => res.status(200).json(matchmakingUDPServerDiscoveryPayloadEarly));
 app.use(express.static(WEB_DIR));
 
 // 当前登录玩家
@@ -68,18 +108,19 @@ app.get('/api/me', (req, res) => {
     let sid = lastPlayerId || gLocallySetPlayerId;
 
     if (!sid) {
-        // 从游戏的 configs.user.ini 读账号
+        // 从游戏目录 configs.user.ini 读账号（仅本机托管形态可用）
         try {
-            const root = path.resolve(__dirname, '..', '..');
-            const inis = [
-                path.join(root, 'boundary-game', 'ProjectBoundary', 'Binaries', 'Win64', 'steam_settings', 'configs.user.ini'),
-                path.join(root, 'boundary-game', 'Engine', 'Binaries', 'ThirdParty', 'Steamworks', 'Steamv157', 'Win64', 'steam_settings', 'configs.user.ini')
-            ];
-            for (const f of inis) {
-                if (!require('fs').existsSync(f)) continue;
-                const txt = require('fs').readFileSync(f, 'utf8');
-                const m = txt.match(/account_steamid\s*=\s*(\d+)/);
-                if (m) { sid = m[1]; break; }
+            if (GameDir) {
+                const inis = [
+                    path.join(GameDir, 'ProjectBoundary', 'Binaries', 'Win64', 'steam_settings', 'configs.user.ini'),
+                    path.join(GameDir, 'Engine', 'Binaries', 'ThirdParty', 'Steamworks', 'Steamv157', 'Win64', 'steam_settings', 'configs.user.ini')
+                ];
+                for (const f of inis) {
+                    if (!require('fs').existsSync(f)) continue;
+                    const txt = require('fs').readFileSync(f, 'utf8');
+                    const m = txt.match(/account_steamid\s*=\s*(\d+)/);
+                    if (m) { sid = m[1]; break; }
+                }
             }
         } catch (e) {}
     }
@@ -115,8 +156,9 @@ app.post('/api/set-player', (req, res) => {
 let gMatchProc = null;
 // ── 对局服务器（DS）地址 ──
 // 之前启动器把 -match=127.0.0.1:7777 写死，别人（别的机器）连不进来。
-// 现在改成可配置：局域网/公网部署时把 BOUNDARY_DS_HOST 设成这台机的可达 IP 即可。
-const DsHost = process.env.BOUNDARY_DS_HOST || '127.0.0.1';
+// 现在改成可配置：默认跟随 BOUNDARY_PUBLIC_HOST（公网部署即自动指向服务器），
+// DS 单独部署时用 BOUNDARY_DS_HOST 指定那台机器的可达地址。
+const DsHost = process.env.BOUNDARY_DS_HOST || PublicHost;
 const DsPort = process.env.BOUNDARY_DS_PORT || '7777';
 const DsAddr = DsHost + ':' + DsPort;
 
@@ -206,14 +248,17 @@ function roomModePath(shortName) {
 }
 
 function spawnRoomDs(room) {
-    const root = path.resolve(__dirname, '..', '..');
-    const win64 = path.join(root, 'boundary-game', 'ProjectBoundary', 'Binaries', 'Win64');
-    const exe = path.join(win64, 'ProjectBoundarySteam-Win64-Shipping.exe');
+    if (!HostedDsEnabled) {
+        console.log('[ROOM-DS] 本机未托管游戏，跳过 spawn（回退 DS 池）');
+        return { ok: false, reason: 'not-hosted' };
+    }
+    const win64 = path.join(GameDir, 'ProjectBoundary', 'Binaries', 'Win64');
+    const exe = GameExe;
     const dsArgs = ['-log', '-server', '-nullrhi',
         '-map=' + room.map, '-mode=' + roomModePath(room.mode),
         '-port=7777', '-external=7777', '-pve',
         '-servername=Room_' + room.id, '-serverregion=CN',
-        '-online=http://127.0.0.1:8000', '-serverdebuglog'];
+        '-online=' + LogicPublicUrl, '-serverdebuglog'];
 
     if (process.env.BOUNDARY_ROOM_DS_DRYRUN === '1') {
         console.log('[ROOM-DS] dry-run would spawn: ' + exe + ' ' + dsArgs.join(' '));
@@ -508,7 +553,7 @@ app.get('/api/agent/poll', (req, res) => {
             dsAddr: r.dsAddr,
             map: r.map,
             mode: r.mode,
-            logic: 'http://127.0.0.1:8000'
+            logic: LogicPublicUrl
         });
     }
     res.json({ cmd: 'none' });
@@ -653,10 +698,11 @@ app.post('/api/launch-match', (req, res) => {
         return res.json({ ok: true, message: '对局已在运行中', hint: '请勿重复启动' });
     }
 
-    const root = path.resolve(__dirname, '..', '..');
-    const gameDir = path.join(root, 'boundary-game');
-    const win64 = path.join(gameDir, 'ProjectBoundary', 'Binaries', 'Win64');
-    const exe = path.join(win64, 'ProjectBoundarySteam-Win64-Shipping.exe');
+    if (!HostedDsEnabled) {
+        return res.status(409).json({ ok: false, error: '本实例未托管游戏（BOUNDARY_GAME_DIR 未配置），请改用房间/DS 池流程' });
+    }
+    const win64 = path.join(GameDir, 'ProjectBoundary', 'Binaries', 'Win64');
+    const exe = GameExe;
     const mode = '/Game/Online/GameMode/BP_PBGameMode_Rush_PVE_Normal.BP_PBGameMode_Rush_PVE_Normal_C';
 
     try {
@@ -666,7 +712,7 @@ app.post('/api/launch-match', (req, res) => {
             '-map=' + mapId, '-mode=' + mode,
             '-port=7777', '-external=7777', '-pve',
             '-servername=WebServer', '-serverregion=CN',
-            '-online=http://127.0.0.1:8000',
+            '-online=' + LogicPublicUrl,
             '-serverdebuglog'
         ], { cwd: win64, stdio: 'ignore', detached: false });
 
@@ -704,7 +750,7 @@ app.post('/api/launch-match', (req, res) => {
         setTimeout(() => {
             try {
                 child_process.spawn(exe, [
-                    '-LogicServerURL=http://127.0.0.1:8000',
+                    '-LogicServerURL=' + LogicPublicUrl,
                     '-match=' + DsAddr,
                     '-debuglog', '-clientdebuglog'
                 ], { cwd: win64, stdio: 'ignore', detached: true }).unref();
@@ -729,13 +775,15 @@ app.post('/api/launch-gunbench', (req, res) => {
         return res.json({ ok: true, message: '改枪界面已在运行中', hint: '改完直接关闭游戏即可' });
     }
 
-    const root = path.resolve(__dirname, '..', '..');
-    const win64 = path.join(root, 'boundary-game', 'ProjectBoundary', 'Binaries', 'Win64');
-    const exe = path.join(win64, 'ProjectBoundarySteam-Win64-Shipping.exe');
+    if (!HostedDsEnabled) {
+        return res.status(409).json({ ok: false, error: '本实例未托管游戏（BOUNDARY_GAME_DIR 未配置）' });
+    }
+    const win64 = path.join(GameDir, 'ProjectBoundary', 'Binaries', 'Win64');
+    const exe = GameExe;
 
     try {
         const cli = child_process.spawn(exe, [
-            '-LogicServerURL=http://127.0.0.1:8000',
+            '-LogicServerURL=' + LogicPublicUrl,
             '-open=gunbench',
             '-debuglog', '-clientdebuglog'
         ], { cwd: win64, stdio: 'ignore', detached: false });
@@ -990,7 +1038,7 @@ app.use((req, res, next) => {
     next();
 });
 
-const MatchmakingHost = "127.0.0.1";
+const MatchmakingHost = PublicHost;
 const MatchmakingPort = MmPort;
 
 const matchmakingUDPServerDiscoveryPayload = {
@@ -1000,9 +1048,8 @@ const matchmakingUDPServerDiscoveryPayload = {
   ],
 };
 
-app.get("/", (req, res) => {
-  res.status(200).json(matchmakingUDPServerDiscoveryPayload);
-});
+// discovery payload 的 GET / 已在文件头部注册（必须先于静态控制台），
+// 这里不再重复注册，payload 常量供 gate 的 BuildRegionList 引用。
 
 app.post("/recordClientStatus", (req, res) => {
     res.status(200).json({}); 
@@ -1025,7 +1072,7 @@ app.post("//connectServer", (req, res) => {
         "userId": playerId,
         "aceId": "test",
         "gateToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiYWRtaW4iOnRydWUsImlhdCI6MTUxNjIzOTAyMn0.KMUFsIDTnFmyG3nMiGM6H9FNFUROf3wh7SmqJp-QV30",
-        "endpoint": "127.0.0.1:" + RpcPort,
+        "endpoint": PublicHost + ":" + RpcPort,
     });
 });
 
@@ -1066,7 +1113,7 @@ app.post("/connectServer", (req, res) => {
         "userId": playerId,
         "aceId": "test",
         "gateToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiYWRtaW4iOnRydWUsImlhdCI6MTUxNjIzOTAyMn0.KMUFsIDTnFmyG3nMiGM6H9FNFUROf3wh7SmqJp-QV30",
-        "endpoint": "127.0.0.1:" + RpcPort,
+        "endpoint": PublicHost + ":" + RpcPort,
     });
 });
 

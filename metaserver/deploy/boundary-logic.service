@@ -1,0 +1,20 @@
+[Unit]
+Description=Boundary community logic server (meta/matchmaking/gate)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# 按实际路径修改
+WorkingDirectory=/opt/boundary-metaserver
+Environment=BOUNDARY_PUBLIC_HOST=203.0.113.10
+# Environment=PR_MATCHSERVER_DB=/opt/boundary-data/projectrebound-matchserver.db
+ExecStart=/usr/bin/node index.js
+Restart=always
+RestartSec=3
+User=boundary
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
