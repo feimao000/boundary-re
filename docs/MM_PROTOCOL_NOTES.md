@@ -93,3 +93,37 @@ c) 继续逆向客户端 join 的触发条件（K2_OnReciveLogicServerCall 的 B
 - `RE/out/poll_client.ps1` — 客户端全端口连接轮询器
 - metaserver `/api/debug/gate-push` — 向在线客户端推送任意 ServerCall（黑盒试探）
 - metaserver `captures/` — 门服全 RPC 字节抓包
+
+## 追加（同日晚）：assignment 消费函数逆向（0x9ad815）
+
+用 DecompileContaining 强制创建函数后完整反编译 `FUN_1409ad815`
+（QueryTicketServerCall 的消费者，引用 errorCode + gameServerIP 两个键）：
+
+1. `FUN_1408d6c80(body, &obj)` 解析 JSON；失败 → `state = -2`
+2. 成功 → `state = 1`（匹配成功）
+3. `GetNumberField("errorCode")` → 存 manager+0x48
+4. `GetStringField("gameServerIP")` → 存 manager+0x28（连接目标字符串）
+5. 触发 `MatchMakingSucceedDuration` 埋点（MatchDuration=0）
+
+**实测结论**：我们推送的 JSON（含 errorCode:0 + gameServerIP:"127.0.0.1:7777"）
+被客户端完整消费（状态机推进、埋点触发）。join 未发生的原因在 DS 侧准入。
+
+### DS 侧准入机制（BRT 拼图完成）
+
+- DS 进程启动需要环境变量：`BRT_LOCAL_SPAWN_ROOM=<房间名>`、
+  `BRT_LOCAL_SPAWN_TOKEN=<64hex>`、`BRT_SHARED_ROOM=1`
+  （PARTY.md：仅将这些交给本机专服进程，不给大厅/房客）
+- DS 的 Payload 用 token 开启控制通道（动态端口 TCP 监听），只放行
+  持同 token 的控制会话
+- 逻辑服 join 时向 DS 控制端口发 `{op:'prepare', runId, requestId, nonce,
+  mode, map, clientPort, rpcPort}`，DS 回 `ready` 后 commit，然后客户端
+  按 `gameServerIP` 加入；DS 侧用 `clientPort` 关联玩家身份并经
+  `/api/brt/v1/rooms/<room>/spawn/*`（admit/prepare/menu/leave，Bearer
+  token）取玩家出生配装
+- 我们的 DS 之前未带这些环境变量 → 控制通道拒绝未认证 prepare → 客户端 join 超时
+
+### 下一步（P2 收官方案）
+
+启动 DS 时注入上述环境变量（token 由逻辑服生成并保存），
+metaserver 实现 DS 控制客户端（prepare/commit）+ spawn 配装端点，
+即可完成"游戏内点匹配 → 自动加入 DS 对局"的全闭环。
