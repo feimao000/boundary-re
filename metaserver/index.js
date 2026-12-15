@@ -1345,11 +1345,14 @@ const server = net.createServer((socket) => {
       const MessageBytes = RequestObj.Message;
 
       // ── P2 抓包：把匹配相关 RPC 的原始字节落盘，供协议还原 ──
-      if (RPCPath && RPCPath.indexOf("/matchmaking.") === 0) {
+      if (RPCPath) {
         try {
+          const hex = Buffer.from(MessageBytes || []).toString('hex');
           require('fs').appendFileSync(
             path.join(__dirname, 'captures', 'gate_matchmaking.log'),
-            JSON.stringify({ t: Date.now(), path: RPCPath, msgId: MessageId, hex: Buffer.from(MessageBytes || []).toString('hex') }) + "\n");
+            JSON.stringify({ t: Date.now(), path: RPCPath, msgId: MessageId,
+                             len: (MessageBytes || []).length,
+                             hex: hex.length > 8192 ? hex.slice(0, 8192) + '...(truncated)' : hex }) + "\n");
         } catch (e) {}
       }
 
