@@ -25,3 +25,9 @@ thirdparty/exe/
 *.zip
 *.7z
 node_modules/
+
+# metaserver 本地运行态
+metaserver/captures/
+metaserver/game/definitions/
+metaserver/node_modules/
+metaserver/boundary-progress.db

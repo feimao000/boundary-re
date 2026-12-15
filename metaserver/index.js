@@ -1344,6 +1344,16 @@ const server = net.createServer((socket) => {
       const RPCPath = RequestObj.RPCPath;
       const MessageBytes = RequestObj.Message;
 
+      // ── P2 抓包：把匹配相关 RPC 的原始字节落盘，供协议还原 ──
+      if (RPCPath && RPCPath.indexOf("/matchmaking.") === 0) {
+        try {
+          require('fs').appendFileSync(
+            path.join(__dirname, 'captures', 'gate_matchmaking.log'),
+            JSON.stringify({ t: Date.now(), path: RPCPath, msgId: MessageId, hex: Buffer.from(MessageBytes || []).toString('hex') }) + "\n");
+        } catch (e) {}
+      }
+
+
       if(RPCPath === "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiYWRtaW4iOnRydWUsImlhdCI6MTUxNjIzOTAyMn0.KMUFsIDTnFmyG3nMiGM6H9FNFUROf3wh7SmqJp-QV30"){
         //console.log("[RECV] Handshake!");
 
@@ -1750,6 +1760,23 @@ const server = net.createServer((socket) => {
         let ResponseBytes = StartMatchmakingResponseType.encode(StartMatchmakingResponse).finish();
         socket.write(WrapMessageAndSerialize(MessageId, RPCPath, ResponseBytes));
       }
+      else if(RPCPath === "/matchmaking.Matchmaking/QueryUnityMatchmaking"){
+        console.log("[RECV] Query Unity Matchmaking! hex=" + Buffer.from(MessageBytes || []).toString('hex'));
+        // 真实响应字段未知（BRT 也只回空响应）；先按空响应兼容，字段待抓包还原
+        Root = protobuf.loadSync("./game/proto/Response/matchmaking_ext.proto");
+        let QueryUnityMatchmakingResType = Root.lookupType("ProjectBoundary.QueryUnityMatchmakingRes");
+        let QueryUnityMatchmakingRes = QueryUnityMatchmakingResType.create({});
+        let ResponseBytes = QueryUnityMatchmakingResType.encode(QueryUnityMatchmakingRes).finish();
+        socket.write(WrapMessageAndSerialize(MessageId, RPCPath, ResponseBytes));
+      }
+      else if(RPCPath === "/matchmaking.Matchmaking/StopUnityMatchmaking"){
+        console.log("[RECV] Stop Unity Matchmaking! hex=" + Buffer.from(MessageBytes || []).toString('hex'));
+        Root = protobuf.loadSync("./game/proto/Response/matchmaking_ext.proto");
+        let StopUnityMatchmakingResType = Root.lookupType("ProjectBoundary.StopUnityMatchmakingRes");
+        let StopUnityMatchmakingRes = StopUnityMatchmakingResType.create({});
+        let ResponseBytes = StopUnityMatchmakingResType.encode(StopUnityMatchmakingRes).finish();
+        socket.write(WrapMessageAndSerialize(MessageId, RPCPath, ResponseBytes));
+      }
       else if(RPCPath === "/playerdata.PlayerDataClient/GetDataStatisticsInfo"){
         //console.log("[RECV] Get Data Statistics!");
 
@@ -1861,12 +1888,19 @@ matchmakingUDPServer.on("listening", () => {
 });
 
 const matchmakingTCPServer = net.createServer((socket) => {
-  console.log('\n=== Client connected ===');
+  console.log('\n=== MM-TCP Client connected ===');
   console.log(`From: ${socket.remoteAddress}:${socket.remotePort}\n`);
 
   socket.on('data', (rawdata) => {
-    console.log("MOGGEDDDDDDDDD");
+    // P2 抓包：TCP 9000 会话字节全量落盘（官方协议未知，BRT 也未实现）
+    console.log("[MM-TCP] recv " + rawdata.length + "B: " + rawdata.toString('hex').slice(0, 200));
+    try {
+      require('fs').appendFileSync(
+        path.join(__dirname, 'captures', 'mm_tcp_9000.log'),
+        JSON.stringify({ t: Date.now(), from: socket.remoteAddress + ':' + socket.remotePort, hex: rawdata.toString('hex') }) + "\n");
+    } catch (e) {}
   });
+  socket.on('error', () => {});
 });
 
 app.listen(process.env.PORT || 8000, () => {
