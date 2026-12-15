@@ -1344,6 +1344,37 @@ const TEMP_USER_ID = "76561198211631084"
 
 let PartyPresence = "InMatching";
 
+// 已连接的门服客户端 socket（调试推送用）
+const GateSockets = new Set();
+
+// ═══ 调试：向所有门服客户端推送任意消息（P2 黑盒试探协议用）═══
+// mode=json: {path, json}  → JSONResponseWrapper
+// mode=bin:  {path, hex}   → ResponseWrapper（Message 为原始字节）
+app.post("/api/debug/gate-push", (req, res) => {
+    const { mode, path: pushPath, json, hex, msgId } = req.body || {};
+    if (!pushPath || GateSockets.size === 0) {
+        return res.status(400).json({ ok: false, error: "need path and connected gate clients", clients: GateSockets.size });
+    }
+    let frame;
+    const mid = Number(msgId || 0);
+    try {
+        if (mode === "json") {
+            frame = WrapJSONMessageAndSerialize(mid, pushPath, typeof json === "string" ? JSON.parse(json) : json);
+        } else {
+            const msgBytes = Buffer.from(String(hex || "").replace(/[^0-9a-fA-F]/g, ""), "hex");
+            frame = WrapMessageAndSerialize(mid, pushPath, msgBytes);
+        }
+    } catch (e) {
+        return res.status(400).json({ ok: false, error: String(e.message || e) });
+    }
+    let sent = 0;
+    for (const s of GateSockets) {
+        try { s.write(frame); sent++; } catch (e) {}
+    }
+    console.log(`[DEBUG-PUSH] ${mode} ${pushPath} -> ${sent} client(s), ${frame.length}B`);
+    res.json({ ok: true, sent, bytes: frame.length, frameHex: frame.toString("hex").slice(0, 512) });
+});
+
 function BuildRegionList() {
   return [
     { RegionId: matchmakingUDPServerDiscoveryPayload.servers[0].region_id, RegionName: "us-east1" },
@@ -1354,6 +1385,8 @@ function BuildRegionList() {
 let fs = require("fs");
 
 const server = net.createServer((socket) => {
+  GateSockets.add(socket);
+  socket.on('close', () => GateSockets.delete(socket));
   console.log('\n=== Client connected ===');
   console.log(`From: ${socket.remoteAddress}:${socket.remotePort}\n`);
 
@@ -1826,39 +1859,71 @@ const server = net.createServer((socket) => {
 
         let ResponseBytes = StartMatchmakingResponseType.encode(StartMatchmakingResponse).finish();
         socket.write(WrapMessageAndSerialize(MessageId, RPCPath, ResponseBytes));
+
+        // ── P2：票据下发推送（协议来自 BRT local-ticket.patch 的逆向对照）──
+        // 1) 二进制空推送 StartCreateTicketServerCall（MessageId=-1）
+        // 2) JSON 推送 CreateTicketServerCall {errorCode:0, ticketId, userIds:[player]}
+        //    （仅 found 时；queued 等 DS 池就绪后再推）
+        if (ticket.status === "found") {
+          try {
+            socket.write(WrapMessageAndSerialize(-1, "StartCreateTicketServerCall", Buffer.alloc(0)));
+            socket.write(WrapJSONMessageAndSerialize(-1, "CreateTicketServerCall", {
+              errorCode: 0,
+              ticketId: ticket.ticketId,
+              userIds: [ticket.userId],
+            }));
+            console.log(`[MATCH] pushed StartCreateTicketServerCall + CreateTicketServerCall to user=${ticket.userId}`);
+          } catch (e) {
+            console.log("[MATCH] push failed: " + e.message);
+          }
+        }
       }
       else if(RPCPath === "/matchmaking.Matchmaking/QueryUnityMatchmaking"){
+        // 客户端真实字段（ready-room.cjs LocalTicketRequest 逆向）：
+        // field1 = userId（repeated，含 steamid），field2 = ticketId
+        // BRT 的 matchmaking_ext.proto 命名是反的，这里按客户端实测解析
         let qTicketId = "", qUserId = "";
         try {
           Root = protobuf.loadSync("./game/proto/Response/matchmaking_ext.proto");
           let QReqType = Root.lookupType("ProjectBoundary.QueryUnityMatchmakingReq");
           let qreq = QReqType.toObject(QReqType.decode(MessageBytes), ObjectOptions);
-          qTicketId = qreq.ticketId || "";
-          qUserId = qreq.userId || "";
+          // proto 字段名保持 BRT 的（ticketId=1/userId=2），但语义对调：
+          qUserId = Array.isArray(qreq.ticketId) ? qreq.ticketId[0] : (qreq.ticketId || "");
+          qTicketId = qreq.userId || "";
         } catch (e) {}
-        // 按 ticketId 优先、userId 兜底找票
+        // ticketId 优先，userId 兜底
         let tk = MatchTickets.get(qTicketId);
         if (!tk && qUserId) {
           for (const t of MatchTickets.values()) { if (t.userId === qUserId) { tk = t; break; } }
         }
-        console.log(`[MATCH] Query ticket=${qTicketId} user=${qUserId} -> ${tk ? tk.status : "no-ticket"} ds=${tk ? tk.dsHost + ":" + tk.dsPort : "-"}`);
+        console.log(`[MATCH] Query user=${qUserId} ticket=${qTicketId} -> ${tk ? tk.status : "no-ticket"} ds=${tk ? tk.dsHost + ":" + tk.dsPort : "-"}`);
 
-        // 响应字段未知（待客户端抓包还原）；默认仍回空响应兼容 BRT 形态。
-        // 实验开关 BOUNDARY_MM_JSON=1：改用 JSON 包装回命中结果，供黑盒试验。
-        if (String(process.env.BOUNDARY_MM_JSON || "") === "1" && tk) {
-          socket.write(WrapJSONMessageAndSerialize(MessageId, RPCPath, {
-            Status: tk.status,
-            TicketId: tk.ticketId,
-            ServerIp: tk.dsHost,
-            ServerPort: tk.dsPort,
-            GameMode: tk.gameMode,
-          }));
-        } else {
-          Root = protobuf.loadSync("./game/proto/Response/matchmaking_ext.proto");
-          let QueryUnityMatchmakingResType = Root.lookupType("ProjectBoundary.QueryUnityMatchmakingRes");
-          let QueryUnityMatchmakingRes = QueryUnityMatchmakingResType.create({});
-          let ResponseBytes = QueryUnityMatchmakingResType.encode(QueryUnityMatchmakingRes).finish();
-          socket.write(WrapMessageAndSerialize(MessageId, RPCPath, ResponseBytes));
+        // 先回空二进制响应（与 BRT 一致），16ms 后 JSON 推送分配：
+        // QueryTicketServerCall {errorCode:0, gameServerIP:"ip:port"}
+        Root = protobuf.loadSync("./game/proto/Response/matchmaking_ext.proto");
+        let QueryUnityMatchmakingResType = Root.lookupType("ProjectBoundary.QueryUnityMatchmakingRes");
+        let QueryUnityMatchmakingRes = QueryUnityMatchmakingResType.create({});
+        let ResponseBytes = QueryUnityMatchmakingResType.encode(QueryUnityMatchmakingRes).finish();
+        socket.write(WrapMessageAndSerialize(MessageId, RPCPath, ResponseBytes));
+        if (tk && tk.status === "found") {
+          setTimeout(() => {
+            if (socket.destroyed || socket.writableEnded) return;
+            try {
+              // 字段族来自客户端 JSON 解析表：errorCode/ticketId/userIds/gameServerIP/
+              // qosResults/region/packetLoss/latency —— 缺 region/latency 可能导致 join 不触发
+              socket.write(WrapJSONMessageAndSerialize(-1, "QueryTicketServerCall", {
+                errorCode: 0,
+                ticketId: tk.ticketId,
+                userIds: [tk.userId],
+                gameServerIP: tk.dsHost + ":" + tk.dsPort,
+                region: "336d1f3e-3ecb-11eb-a7dc-3b7705f20f56",
+                packetLoss: 0,
+                latency: 15,
+                qosResults: [],
+              }));
+              console.log(`[MATCH] pushed QueryTicketServerCall gameServerIP=${tk.dsHost}:${tk.dsPort}`);
+            } catch (e) {}
+          }, 16);
         }
       }
       else if(RPCPath === "/matchmaking.Matchmaking/StopUnityMatchmaking"){
@@ -1867,7 +1932,8 @@ const server = net.createServer((socket) => {
           Root = protobuf.loadSync("./game/proto/Response/matchmaking_ext.proto");
           let SReqType = Root.lookupType("ProjectBoundary.StopUnityMatchmakingReq");
           let sreq = SReqType.toObject(SReqType.decode(MessageBytes), ObjectOptions);
-          sTicketId = sreq.ticketId || "";
+          // 字段语义对调同 Query：field1=userId(steamid)，field2=ticketId(uuid)
+          sTicketId = sreq.userId || sreq.ticketId || "";
         } catch (e) {}
         const st = MatchTickets.get(sTicketId);
         if (st) {
