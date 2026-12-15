@@ -809,3 +809,22 @@ NOVA-01 仍缺、隐藏武器都有的数据（按用户判断：解锁应与皮
 4. 清档后 OwnedItems 仍有约 40480 条默认项（≈ 全部 ItemType 行 + 角色行 + 少量杂项），但总是不含 NOVA-01；
    改存档/改表均无效，来源未找到（`DefaultConfig` 非磁盘资产、无 ini、无 exe 硬编码）
 5. 打 HasItem 补丁后 NOVA-01 解锁 ✅
+
+## 二十三、新武器不能改装配件（用户实测报告，2026-12-15，暂缓）
+
+现象：NOVA-01、NOVA-02 以及放出来的三把废案武器（RU-KP9/VAP-9、RU-PTRD、RU-TP82）
+都能选中/解锁，但**都不能安装配件**；原版 19 把正常。
+
+初步分析（未验证）：
+
+- 新增武器的 `DT_WeaponPartSlotPaintingScope` 行已加（抄源武器），但它只管涂装槽；
+  配件兼容性更可能来自 `DT_WeaponPartDefinition`（每个配件声明适配的武器）/
+  `DT_WeaponPartRedirection` / `DT_WeaponSuitDefinition`，新武器在这些表里没有条目
+- 废案武器这三把的原始数据本来就全（含配件），却被同样的症状影响 →
+  支持"配件按 ini 的 `DefaultWeaponDefinitionTableIDScope` 列表**索引**匹配"的假设：
+  我们把新武器**追加在列表尾部**（19+1+3+1=24 把），若配件表里存的是
+  "适配前 19 把"的整数索引，追加条目自然没有任何配件；原版 19 把索引不受影响
+- 验证路径：解 `DT_WeaponPartDefinition` 某行，看武器引用是 FName 字符串还是整数索引；
+  若是索引，尝试把新武器插进对应位置（或改配件表条目）
+
+状态：用户明确暂缓，优先推进服务器复刻主线（见 ONLINE_RPC_INVENTORY.md）。

@@ -17,6 +17,7 @@
 | `C_STAGE_SUMMARY.md` / `D_STAGE_SUMMARY.md` | C/D 阶段总结（逐字节 matching / 字节码） |
 | `docs_EDITOR_PIPELINE.md` | UE4.27 编辑器路线（cook 链路、坑、图鉴来源） |
 | `docs_WEAPON_ADD_PROGRESS.md` | 新增武器全过程（含 NOVA-01、UI 字节码反解、解锁判定链） |
+| `ONLINE_RPC_INVENTORY.md` | 官方服务器 RPC 全量盘点（69 方法/17 服务 × 已实现矩阵）与复刻路线 |
 | `docs_NOVA-01_交付说明.md` | NOVA-01 最终交付说明（数据改动 + exe 补丁） |
 | `docs_branch_acceptance.md` | 分支（自制 pak）验收 |
 | `docs_toc_findings.md` / `docs_sig_findings.md` | pak TOC / 签名机制发现 |

@@ -176,7 +176,9 @@ def run_cook(cfg: dict, log=None) -> Path:
 def stage_and_pack(cfg: dict, spec: dict, cooked_content: str | Path, log=None) -> Path:
     """从 cooked 拷贝文件列表 → repak pack → sign → 写 mods 目录。返回 mod 目录。"""
     proj = Path(cfg["ue_project"])
-    mod_id = spec["id"]
+    # mod_id 可单独指定（一个 mod 里含多把武器时用）；默认 = spec.id
+    mod_id = spec.get("mod_id") or spec["id"]
+    weapon_id = spec["id"]
     stage = proj / "Saved" / ("pak_stage_" + mod_id)
     if stage.exists():
         shutil.rmtree(stage)
@@ -199,7 +201,7 @@ def stage_and_pack(cfg: dict, spec: dict, cooked_content: str | Path, log=None) 
     base_ini = cfg.get("base_ini") or ""
     if base_ini and Path(base_ini).is_file():
         txt = Path(base_ini).read_text(encoding="utf-8", errors="ignore")
-        line = "+DefaultWeaponDefinitionTableIDScope=%s" % mod_id
+        line = "+DefaultWeaponDefinitionTableIDScope=%s" % weapon_id
         if line not in txt:
             if not txt.endswith("\n"):
                 txt += "\n"
