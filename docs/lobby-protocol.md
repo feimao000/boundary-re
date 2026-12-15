@@ -48,3 +48,23 @@
 3. 用 func_starts.tsv 定位候选所属函数，Ghidra 反编译 → 找"分配/开局"消息构造。
 4. 在诊断 DLL 实现 assignment 注入（或发现 DS 原生就发，只差某个状态位）。
 5. 客户端 travel 7777 → PlayerCount=1 → 目标达成。
+
+## 追加（2026-12-15 晚 / 自动化轮）
+
+5. **lobby 传输层最终确认：游戏自有 BSD socket（47584），与 steam API 无关**。
+   实测挂钩 ISteamNetworking v006（客户端+GameServer 实例）、ISteamNetworkingMessages v002
+   （flat 导出 + vtable）、ISteamNetworkingSockets v009/012/013 全部零触发；
+   同期 NET-CAP 可见完整 join/roster/同步流量在裸 UDP 上。
+6. **栈回溯捕获已打通**：join 到达时（NET-CAP RecvHook 内）dump 4096 qword 栈，
+   需按 2KB 去重（相邻重复返回地址会吃掉名额）。已捕获样本：
+   0x19f0c30 簇 = SetThreadName 桩（陈旧残留，非真实调用者）；
+   0x8b5a80 = SteamAPI_RunCallbacks 泵；0x8f5010 = Steam 回调分发器。
+   lobby socket 的 recv 由独立线程发起，真实 Boundary 处理器 RVA 仍待更深的样本。
+7. **Origin 匹配链补全**：客户端 Service=Origin 后登录/大厅/好友全部 RPC 打到我们的
+   metaserver；20:29 实测 QueryUnityMatchmakingRegion + QueryPlayList + Record
+   (MatchMakingSucceedDuration=0) 自动上报。唯一缺触发：
+   StartUnityMatchmaking 只响应**真实硬件点击**（游戏过滤 injected/Synthetic 输入——
+   SendInput/mouse_event/postmessage 全部无效）。
+8. **UI 输入结论**：按空格登录页可用合成输入（登录成功多次验证）；
+   主菜单页只认真实输入。若用户开启 DSH Computer Use 的系统输入（systemInput）
+   或亲手点击 QUICK MATCH，链路立即闭合。
