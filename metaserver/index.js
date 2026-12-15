@@ -163,6 +163,9 @@ const DsPort = process.env.BOUNDARY_DS_PORT || '7777';
 const DsAddr = DsHost + ':' + DsPort;
 
 // ── 客户端该连哪个 DS ──
+// P2 匹配票据：StartUnityMatchmaking 建票并分配 DS，QueryUnityMatchmaking 查票
+const MatchTickets = new Map();    // ticketId -> {ticketId,userId,gameMode,status,dsHost,dsPort,createdAt}
+const MatchTicketTtlMs = 180000;   // 3 分钟过期（配合 StopUnityMatchmaking 清理）
 // 简化版真匹配：DS 启动后向 /api/ds/register 注册自己（带容量），
 // 客户端/启动器请求 /api/match-server 时，按“负载最低且还有空位”分配，
 // 并当场占位，避免两个玩家被分到不同 DS。池为空时回落到 DsHost/DsPort。
@@ -1290,7 +1293,52 @@ const PATCHNOTES_3312026_TEXT = "Welcome to the first round of patches for Proje
 
 const ALPHA_TEXT = "Welcome to the Project Rebound Alpha. Please be patient and respectful to me & your fellow playtesters. Matchmaking will prioritize short queues over full matches, so feel free to coordinate in the discord to get games going."
 
-const PLAYLISTS_JSON = { "PVP": [{ "Name": "Playtest", "Title": [{ "en": "Playtest" }], "Description": [, { "en": "Playtest a very early version of Project Rebound" }], "SecondaryDescription": [{ "en": "Please report any bugs to @systemdev in the Boundary discord" }], "BigTitle": [{ "en": "Playtest" }], "BigDescription": [{ "en": "Playtest a very early version of Project Rebound" }], "PlotImage": [{ "zh": "Capture" }, { "en": "Capture" }], "LargePlotImage": [{ "zh": "Capture" }, { "en": "Capture" }], "GameModeList": ["Purge"], "bHasFilter": false, "bIsLive": true, "Priority": 1, "StartTime": 0, "StopTime": 0 }] };
+// ══════════════════════════════════════════════════════════════
+//  匹配播放列表：PVP 对战 + PVE 人机（模式名必须能对上客户端本地
+//  DT_GameModeDefinition：Rush_PVE_Easy / Rush_PVE_Normal / Rush_PVE_Hard）
+// ══════════════════════════════════════════════════════════════
+const PLAYLISTS_JSON = {
+  "PVP": [{
+    "Name": "Playtest", "Title": [{ "en": "Playtest" }],
+    "Description": [, { "en": "Playtest a very early version of Project Rebound" }],
+    "SecondaryDescription": [{ "en": "Please report any bugs to @systemdev in the Boundary discord" }],
+    "BigTitle": [{ "en": "Playtest" }],
+    "BigDescription": [{ "en": "Playtest a very early version of Project Rebound" }],
+    "PlotImage": [{ "zh": "Capture" }, { "en": "Capture" }],
+    "LargePlotImage": [{ "zh": "Capture" }, { "en": "Capture" }],
+    "GameModeList": ["Purge"], "bHasFilter": false, "bIsLive": true,
+    "Priority": 1, "StartTime": 0, "StopTime": 0
+  }],
+  "PVE": [{
+    "Name": "Rush_PVE_Easy", "Title": [{ "en": "Rush (Easy)" }, { "zh": "冲袭（简单）" }],
+    "Description": [, { "en": "Co-op Rush against bots (Easy)" }],
+    "SecondaryDescription": [{ "en": "Community server PvE" }],
+    "BigTitle": [{ "en": "Rush (Easy)" }], "BigDescription": [{ "en": "Co-op Rush against bots (Easy)" }],
+    "PlotImage": [{ "zh": "Capture" }, { "en": "Capture" }],
+    "LargePlotImage": [{ "zh": "Capture" }, { "en": "Capture" }],
+    "GameModeList": ["Rush_PVE_Easy"], "bHasFilter": false, "bIsLive": true,
+    "Priority": 2, "StartTime": 0, "StopTime": 0
+  }, {
+    "Name": "Rush_PVE_Normal", "Title": [{ "en": "Rush (Normal)" }, { "zh": "冲袭（普通）" }],
+    "Description": [, { "en": "Co-op Rush against bots (Normal)" }],
+    "SecondaryDescription": [{ "en": "Community server PvE" }],
+    "BigTitle": [{ "en": "Rush (Normal)" }], "BigDescription": [{ "en": "Co-op Rush against bots (Normal)" }],
+    "PlotImage": [{ "zh": "Capture" }, { "en": "Capture" }],
+    "LargePlotImage": [{ "zh": "Capture" }, { "en": "Capture" }],
+    "GameModeList": ["Rush_PVE_Normal"], "bHasFilter": false, "bIsLive": true,
+    "Priority": 3, "StartTime": 0, "StopTime": 0
+  }, {
+    "Name": "Rush_PVE_Hard", "Title": [{ "en": "Rush (Hard)" }, { "zh": "冲袭（困难）" }],
+    "Description": [, { "en": "Co-op Rush against bots (Hard)" }],
+    "SecondaryDescription": [{ "en": "Community server PvE" }],
+    "BigTitle": [{ "en": "Rush (Hard)" }], "BigDescription": [{ "en": "Co-op Rush against bots (Hard)" }],
+    "PlotImage": [{ "zh": "Capture" }, { "en": "Capture" }],
+    "LargePlotImage": [{ "zh": "Capture" }, { "en": "Capture" }],
+    "GameModeList": ["Rush_PVE_Hard"], "bHasFilter": false, "bIsLive": true,
+    "Priority": 4, "StartTime": 0, "StopTime": 0
+  }]
+};
+
 
 const TEMP_USER_ID = "76561198211631084"
 
@@ -1740,8 +1788,6 @@ const server = net.createServer((socket) => {
       else if(RPCPath === "/matchmaking.Matchmaking/StartUnityMatchmaking"){
         console.log("[RECV] Start Matchmaking!");
 
-        //console.log(data.toString("hex"));
-
         Root = protobuf.loadSync("./game/proto/Request/StartMatchmakingRequest.proto");
 
         let StartMatchmakingRequestType = Root.lookupType("ProjectBoundary.StartMatchmakingRequest");
@@ -1751,8 +1797,26 @@ const server = net.createServer((socket) => {
         let StartMatchmakingRequestObj = StartMatchmakingRequestType.toObject(StartMatchmakingRequest, ObjectOptions);
 
         const UserIdToMatchmake = StartMatchmakingRequestObj.Payload.MatchmakingRequestorUserId;
+        const mmGameMode = StartMatchmakingRequestObj.GameMode || "";
 
-        // should probably validate that someday
+        // ── P2：建票 + 从 DS 池分配（本地托管则回退本机地址）──
+        pruneDsPool();
+        let assigned = null;
+        for (const ds of DsPool.values()) {
+          if (ds.players < ds.capacity) { assigned = ds; break; }
+        }
+        const ticket = {
+          ticketId: crypto.randomUUID(),
+          userId: socket.playerId || UserIdToMatchmake || "",
+          gameMode: mmGameMode,
+          status: assigned ? "found" : "queued",
+          dsHost: assigned ? assigned.host : DsHost,
+          dsPort: assigned ? assigned.port : Number(DsPort),
+          createdAt: Date.now(),
+        };
+        MatchTickets.set(ticket.ticketId, ticket);
+        if (assigned) assigned.players += 1;
+        console.log(`[MATCH] ticket=${ticket.ticketId} user=${ticket.userId} mode=${mmGameMode} status=${ticket.status} ds=${ticket.dsHost}:${ticket.dsPort}`);
 
         Root = protobuf.loadSync("./game/proto/Response/StartMatchmakingResponse.proto");
 
@@ -1764,16 +1828,58 @@ const server = net.createServer((socket) => {
         socket.write(WrapMessageAndSerialize(MessageId, RPCPath, ResponseBytes));
       }
       else if(RPCPath === "/matchmaking.Matchmaking/QueryUnityMatchmaking"){
-        console.log("[RECV] Query Unity Matchmaking! hex=" + Buffer.from(MessageBytes || []).toString('hex'));
-        // 真实响应字段未知（BRT 也只回空响应）；先按空响应兼容，字段待抓包还原
-        Root = protobuf.loadSync("./game/proto/Response/matchmaking_ext.proto");
-        let QueryUnityMatchmakingResType = Root.lookupType("ProjectBoundary.QueryUnityMatchmakingRes");
-        let QueryUnityMatchmakingRes = QueryUnityMatchmakingResType.create({});
-        let ResponseBytes = QueryUnityMatchmakingResType.encode(QueryUnityMatchmakingRes).finish();
-        socket.write(WrapMessageAndSerialize(MessageId, RPCPath, ResponseBytes));
+        let qTicketId = "", qUserId = "";
+        try {
+          Root = protobuf.loadSync("./game/proto/Response/matchmaking_ext.proto");
+          let QReqType = Root.lookupType("ProjectBoundary.QueryUnityMatchmakingReq");
+          let qreq = QReqType.toObject(QReqType.decode(MessageBytes), ObjectOptions);
+          qTicketId = qreq.ticketId || "";
+          qUserId = qreq.userId || "";
+        } catch (e) {}
+        // 按 ticketId 优先、userId 兜底找票
+        let tk = MatchTickets.get(qTicketId);
+        if (!tk && qUserId) {
+          for (const t of MatchTickets.values()) { if (t.userId === qUserId) { tk = t; break; } }
+        }
+        console.log(`[MATCH] Query ticket=${qTicketId} user=${qUserId} -> ${tk ? tk.status : "no-ticket"} ds=${tk ? tk.dsHost + ":" + tk.dsPort : "-"}`);
+
+        // 响应字段未知（待客户端抓包还原）；默认仍回空响应兼容 BRT 形态。
+        // 实验开关 BOUNDARY_MM_JSON=1：改用 JSON 包装回命中结果，供黑盒试验。
+        if (String(process.env.BOUNDARY_MM_JSON || "") === "1" && tk) {
+          socket.write(WrapJSONMessageAndSerialize(MessageId, RPCPath, {
+            Status: tk.status,
+            TicketId: tk.ticketId,
+            ServerIp: tk.dsHost,
+            ServerPort: tk.dsPort,
+            GameMode: tk.gameMode,
+          }));
+        } else {
+          Root = protobuf.loadSync("./game/proto/Response/matchmaking_ext.proto");
+          let QueryUnityMatchmakingResType = Root.lookupType("ProjectBoundary.QueryUnityMatchmakingRes");
+          let QueryUnityMatchmakingRes = QueryUnityMatchmakingResType.create({});
+          let ResponseBytes = QueryUnityMatchmakingResType.encode(QueryUnityMatchmakingRes).finish();
+          socket.write(WrapMessageAndSerialize(MessageId, RPCPath, ResponseBytes));
+        }
       }
       else if(RPCPath === "/matchmaking.Matchmaking/StopUnityMatchmaking"){
-        console.log("[RECV] Stop Unity Matchmaking! hex=" + Buffer.from(MessageBytes || []).toString('hex'));
+        let sTicketId = "";
+        try {
+          Root = protobuf.loadSync("./game/proto/Response/matchmaking_ext.proto");
+          let SReqType = Root.lookupType("ProjectBoundary.StopUnityMatchmakingReq");
+          let sreq = SReqType.toObject(SReqType.decode(MessageBytes), ObjectOptions);
+          sTicketId = sreq.ticketId || "";
+        } catch (e) {}
+        const st = MatchTickets.get(sTicketId);
+        if (st) {
+          // 释放 DS 占位
+          for (const ds of DsPool.values()) {
+            if (ds.host === st.dsHost && Number(ds.port) === Number(st.dsPort) && ds.players > 0) {
+              ds.players -= 1; ds.updatedAt = Date.now(); break;
+            }
+          }
+          MatchTickets.delete(sTicketId);
+        }
+        console.log(`[MATCH] Stop ticket=${sTicketId} (${st ? "released" : "unknown"})`);
         Root = protobuf.loadSync("./game/proto/Response/matchmaking_ext.proto");
         let StopUnityMatchmakingResType = Root.lookupType("ProjectBoundary.StopUnityMatchmakingRes");
         let StopUnityMatchmakingRes = StopUnityMatchmakingResType.create({});
