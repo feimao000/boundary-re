@@ -1,0 +1,5 @@
+[0034] letpersistent K2Node_CustomEvent_InChangeToState_4 [owner=ExecuteUbergraph_PBGameState_BP] := InChangeToState [owner=RemoveCurrentGameStateWidgetWhenStateChanged]  /*EX_LocalVariable*/
+[0045] local final ExecuteUbergraph_PBGameState_BP(int 1012)
+[0046] return
+[0047] nothing
+[0048] ENDOFSCRIPT

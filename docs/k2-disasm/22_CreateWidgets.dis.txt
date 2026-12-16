@@ -1,0 +1,17 @@
+[0005] pushexec 273
+[0010] pushexec 200
+[0015] pushexec 127
+[0056] letbool CallFunc_IsValidClass_ReturnValue [owner=CreateWidgets]  /*EX_LocalVariable*/ := math IsValidClass(TopScoreBoardWidgetClass [owner=?export#29]  /*EX_InstanceVariable*/)
+[0074] popexecifnot CallFunc_IsValidClass_ReturnValue [owner=CreateWidgets]  /*EX_LocalVariable*/
+[0143] letobj CallFunc_Create_ReturnValue [owner=CreateWidgets]  /*EX_LocalVariable*/ := context(obj(Default__WidgetBlueprintLibrary), +21, CallFunc_Create_ReturnValue [owner=CreateWidgets]) → final Create(self, TopScoreBoardWidgetClass [owner=?export#29]  /*EX_InstanceVariable*/, noobject)
+[0178] letobj TopScoreBoardWidget [owner=?export#29]  /*EX_InstanceVariable*/ := CallFunc_Create_ReturnValue [owner=CreateWidgets]  /*EX_LocalVariable*/
+[0179] popexec
+[0236] letobj CallFunc_Create_ReturnValue_2 [owner=CreateWidgets]  /*EX_LocalVariable*/ := context(obj(Default__WidgetBlueprintLibrary), +21, CallFunc_Create_ReturnValue_2 [owner=CreateWidgets]) → final Create(self, obj(UMG_MatchState_C), noobject)
+[0271] letobj CurrentGameStateWidget [owner=?export#29]  /*EX_InstanceVariable*/ := CallFunc_Create_ReturnValue_2 [owner=CreateWidgets]  /*EX_LocalVariable*/
+[0272] popexec
+[0329] letobj CallFunc_Create_ReturnValue_3 [owner=CreateWidgets]  /*EX_LocalVariable*/ := context(obj(Default__WidgetBlueprintLibrary), +21, CallFunc_Create_ReturnValue_3 [owner=CreateWidgets]) → final Create(self, obj(SelectStartSpotsView_C), noobject)
+[0364] letobj SelectStartSpotsViewWidget [owner=?export#29]  /*EX_InstanceVariable*/ := CallFunc_Create_ReturnValue_3 [owner=CreateWidgets]  /*EX_LocalVariable*/
+[0365] popexec
+[0366] return
+[0367] nothing
+[0368] ENDOFSCRIPT

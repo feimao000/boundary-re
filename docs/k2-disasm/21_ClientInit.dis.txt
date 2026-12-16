@@ -1,0 +1,4 @@
+[0010] CreateWidgets()
+[0011] return
+[0012] nothing
+[0013] ENDOFSCRIPT

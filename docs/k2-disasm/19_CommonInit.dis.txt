@@ -1,0 +1,3 @@
+[0001] return
+[0002] nothing
+[0003] ENDOFSCRIPT

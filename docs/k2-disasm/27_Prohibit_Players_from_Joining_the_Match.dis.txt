@@ -1,0 +1,8 @@
+[0025] letobj CallFunc_GetGameMode_ReturnValue [owner=Prohibit Players from Joining the Match]  /*EX_LocalVariable*/ := math GetGameMode(self)
+[0073] let <nopath owner=null>  K2Node_DynamicCast_AsPBGame_Mode [owner=Prohibit Players from Joining the Match]  /*EX_LocalVariable*/ := dyncast<PBGameMode>(CallFunc_GetGameMode_ReturnValue [owner=Prohibit Players from Joining the Match]  /*EX_LocalVariable*/)
+[0118] let <nopath owner=null>  K2Node_DynamicCast_bSuccess [owner=Prohibit Players from Joining the Match]  /*EX_LocalVariable*/ := cast<47>(K2Node_DynamicCast_AsPBGame_Mode [owner=Prohibit Players from Joining the Match]  /*EX_LocalVariable*/)
+[0140] ifnot (K2Node_DynamicCast_bSuccess [owner=Prohibit Players from Joining the Match]  /*EX_LocalVariable*/) goto 133
+[0177] context(K2Node_DynamicCast_AsPBGame_Mode [owner=Prohibit Players from Joining the Match]  /*EX_LocalVariable*/, +11, <nopath owner=null>) → final UpdateGameServerJoinability(false)
+[0178] return
+[0179] nothing
+[0180] ENDOFSCRIPT

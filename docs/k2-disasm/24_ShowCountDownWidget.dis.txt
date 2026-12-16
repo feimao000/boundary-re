@@ -1,0 +1,11 @@
+[0025] letbool CallFunc_IsDedicatedServer_ReturnValue [owner=ShowCountDownWidget]  /*EX_LocalVariable*/ := math IsDedicatedServer(self)
+[0047] ifnot (CallFunc_IsDedicatedServer_ReturnValue [owner=ShowCountDownWidget]  /*EX_LocalVariable*/) goto 40
+[0052] jump -> 219
+[0109] letobj CallFunc_Create_ReturnValue [owner=ShowCountDownWidget]  /*EX_LocalVariable*/ := context(obj(Default__WidgetBlueprintLibrary), +21, CallFunc_Create_ReturnValue [owner=ShowCountDownWidget]) → final Create(self, obj(CountDown_C), noobject)
+[0144] letobj CountDownWidget [owner=?export#29]  /*EX_InstanceVariable*/ := CallFunc_Create_ReturnValue [owner=ShowCountDownWidget]  /*EX_LocalVariable*/
+[0191] context(CountDownWidget [owner=?export#29]  /*EX_InstanceVariable*/, +21, <nopath owner=null>) → PBAddWidgetToViewport(byte 2, int 1)
+[0218] binddelegate RemoveCountDownWidgetWhenStateChanged to K2Node_CreateDelegate_OutputDelegate [owner=ShowCountDownWidget]  /*EX_LocalVariable*/ on self
+[0291] addmulticast context(PBGamePlayEventManager [owner=PBGameState]  /*EX_InstanceVariable*/, +9, StateHasChangedEvent [owner=PBGameplayEventManager]) → StateHasChangedEvent [owner=PBGameplayEventManager]  /*EX_InstanceVariable*/ += K2Node_CreateDelegate_OutputDelegate [owner=ShowCountDownWidget]  /*EX_LocalVariable*/
+[0292] return
+[0293] nothing
+[0294] ENDOFSCRIPT

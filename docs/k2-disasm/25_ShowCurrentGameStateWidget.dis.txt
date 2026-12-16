@@ -1,0 +1,8 @@
+[0041] letbool CallFunc_IsValid_ReturnValue [owner=ShowCurrentGameStateWidget]  /*EX_LocalVariable*/ := math IsValid(CurrentGameStateWidget [owner=?export#29]  /*EX_InstanceVariable*/)
+[0063] ifnot (CallFunc_IsValid_ReturnValue [owner=ShowCurrentGameStateWidget]  /*EX_LocalVariable*/) goto 150
+[0110] context(CurrentGameStateWidget [owner=?export#29]  /*EX_InstanceVariable*/, +21, <nopath owner=null>) → PBAddWidgetToViewport(byte 0, int 0)
+[0137] binddelegate RemoveCurrentGameStateWidgetWhenStateChanged to K2Node_CreateDelegate_OutputDelegate [owner=ShowCurrentGameStateWidget]  /*EX_LocalVariable*/ on self
+[0210] addmulticast context(PBGamePlayEventManager [owner=PBGameState]  /*EX_InstanceVariable*/, +9, StateHasChangedEvent [owner=PBGameplayEventManager]) → StateHasChangedEvent [owner=PBGameplayEventManager]  /*EX_InstanceVariable*/ += K2Node_CreateDelegate_OutputDelegate [owner=ShowCurrentGameStateWidget]  /*EX_LocalVariable*/
+[0211] return
+[0212] nothing
+[0213] ENDOFSCRIPT

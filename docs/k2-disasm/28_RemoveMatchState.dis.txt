@@ -1,0 +1,6 @@
+[0041] letbool CallFunc_IsValid_ReturnValue [owner=RemoveMatchState]  /*EX_LocalVariable*/ := math IsValid(CurrentGameStateWidget [owner=?export#29]  /*EX_InstanceVariable*/)
+[0063] ifnot (CallFunc_IsValid_ReturnValue [owner=RemoveMatchState]  /*EX_LocalVariable*/) goto 79
+[0103] context(CurrentGameStateWidget [owner=?export#29]  /*EX_InstanceVariable*/, +14, <nopath owner=null>) → RemoveFromParent()
+[0104] return
+[0105] nothing
+[0106] ENDOFSCRIPT

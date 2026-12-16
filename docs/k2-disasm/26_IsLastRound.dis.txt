@@ -1,0 +1,8 @@
+[0041] let CallFunc_GetModeRuleSetting_ReturnValue [owner=IsLastRound]  CallFunc_GetModeRuleSetting_ReturnValue [owner=IsLastRound]  /*EX_LocalVariable*/ := math GetModeRuleSetting(self)
+[0141] let CallFunc_Array_Length_ReturnValue [owner=IsLastRound]  CallFunc_Array_Length_ReturnValue [owner=IsLastRound]  /*EX_LocalVariable*/ := context(obj(Default__KismetArrayLibrary), +28, CallFunc_Array_Length_ReturnValue [owner=IsLastRound]) → final Array_Length(CallFunc_GetModeRuleSetting_ReturnValue [owner=IsLastRound]  /*EX_LocalVariable*/.RoundsRuleSetting [owner=PBModeRuleSetting])
+[0203] let CallFunc_Subtract_IntInt_ReturnValue [owner=IsLastRound]  CallFunc_Subtract_IntInt_ReturnValue [owner=IsLastRound]  /*EX_LocalVariable*/ := math Subtract_IntInt(CallFunc_Array_Length_ReturnValue [owner=IsLastRound]  /*EX_LocalVariable*/, int 1)
+[0261] letbool CallFunc_EqualEqual_IntInt_ReturnValue [owner=IsLastRound]  /*EX_LocalVariable*/ := math EqualEqual_IntInt(CallFunc_Subtract_IntInt_ReturnValue [owner=IsLastRound]  /*EX_LocalVariable*/, CurrentRoundCount [owner=PBGameState]  /*EX_InstanceVariable*/)
+[0296] letbool bIsLastRound [owner=IsLastRound] /*EX_LocalOutVariable*/ := CallFunc_EqualEqual_IntInt_ReturnValue [owner=IsLastRound]  /*EX_LocalVariable*/
+[0297] return
+[0298] nothing
+[0299] ENDOFSCRIPT

@@ -1,0 +1,11 @@
+[0022] ifnot (bIsVisible [owner=ToggleGameEffectWidget]  /*EX_LocalVariable*/) goto 105
+[0063] letbool CallFunc_IsValid_ReturnValue_2 [owner=ToggleGameEffectWidget]  /*EX_LocalVariable*/ := math IsValid(TopScoreBoardWidget [owner=?export#29]  /*EX_InstanceVariable*/)
+[0085] ifnot (CallFunc_IsValid_ReturnValue_2 [owner=ToggleGameEffectWidget]  /*EX_LocalVariable*/) goto 184
+[0132] context(TopScoreBoardWidget [owner=?export#29]  /*EX_InstanceVariable*/, +21, <nopath owner=null>) → PBAddWidgetToViewport(byte 0, int 0)
+[0137] jump -> 184
+[0178] letbool CallFunc_IsValid_ReturnValue [owner=ToggleGameEffectWidget]  /*EX_LocalVariable*/ := math IsValid(TopScoreBoardWidget [owner=?export#29]  /*EX_InstanceVariable*/)
+[0200] ifnot (CallFunc_IsValid_ReturnValue [owner=ToggleGameEffectWidget]  /*EX_LocalVariable*/) goto 184
+[0240] context(TopScoreBoardWidget [owner=?export#29]  /*EX_InstanceVariable*/, +14, <nopath owner=null>) → RemoveFromParent()
+[0241] return
+[0242] nothing
+[0243] ENDOFSCRIPT
