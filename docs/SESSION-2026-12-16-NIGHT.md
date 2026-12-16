@@ -101,3 +101,32 @@
   调用链上层: 0x1ccda1a(同函数) ← 0x2db340e → 0x2db3a89 → 0x2db393f → 0x2db3b5f → 0x16a493a → 0x1ccccfa ...
 - SDK 里字段在 0x1B8 的类只有 UGameInstance(ApplicationHasReactivatedDelegate) / UCharacterMovementComponent /
   UCanvasRenderTarget2D。
+
+## 20:20 ROOT CAUSE FIX（待验证）— 双复制系统打架
+
+用户观察到：名牌不随实体移动、钉在出生点（倒计时结束可移动起）；F 救援无效；低氧崩。
+统一解释成立：**两套复制系统同时跑在同一批连接上**。
+
+- 原版 TickFlush(0x33E05F0) 反编译 L189：`ReplicationDriver->vtable+0x2d8`（= ServerReplicateActors）
+  → 官方 actor 复制本来就在跑（NetDriver 经 libReplicate Listen 包装器走 vtable+0x280=InitBind，
+  UE4.27 在 InitBind 里创建 ReplicationDriver）。
+- 我们的 TickFlushHook 里还有 BRT 时代的手动批处理
+  （CollectTickReplicationBatch + LibReplicate::CallFromTickFlushHook：
+   对每连接×每 actor 手动 CreateChannel/SetChannelActor/ReplicateActor）。
+  → 两套系统抢同一张 connection channel 表。
+
+症状对应：
+- 名牌钉出生点：客户端 pawn/indicator 引用因 channel 竞争而错乱（绑到旧实体）
+- 低氧崩：ClientBeHit(PawnInstigator*/DamageCauser*)、ClientBeKilled(VictimPlayerState*) 的
+  对象引用参数解析成失效指针 → call [rax] AV（VEH 抓到的全是垃圾 vtable 对象）
+- DS 18:53:39 崩：批处理 ActorInfos 握着的 channel 同帧被官方关闭 → ReplicateActor AV at +0x68
+
+修复（已编译 20:20、已部署）：TickFlushHook 里禁用手动批处理整块（注释掉），保留 TickFlush 钩子
+（心跳/lifecycle/房间状态机）。由官方 ServerReplicateActors 接管全部复制。
+SDK 全文搜索确认：没有任何类的 0x1A8/0x1C0 同时是 TArray（之前 UCharacterMovementComponent
+类型错位假设不成立——那个对象内存整体是坏的，是引用失效不是字段错位）。
+
+验证预期（用户方便时开一把）：
+- 名牌跟随实体；低氧死亡不崩；F 救援生效
+- 若反而全坏（不出角色/大量东西缺失）→ 说明官方复制没跑（ReplicationDriver 空）→
+  保留批处理但修竞态（本帧销毁的 actor 跳过；不与官方抢 channel）
