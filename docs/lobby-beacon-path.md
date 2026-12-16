@@ -216,6 +216,33 @@ Sleep(8000);                      // 等地图加载
   `APBGameSession`（diag 里已经能枚举到 `PBGameSession` 对象）。
 - 预期：listener 出现 → LobbyBeacon Host 建立 → 看客户端是否因此得到“assignment”。
 
+## 5e. 实机验证：补上 `RegisterServer()` → beacon 真的起来了（2026-12-16 13:35）
+
+改 `ProjectReboundMainDLL/Server/RoundManager.cpp::StartServer()`：在 `listening = true; ServerLog("Server is now listening.")`
+之后加一段（`getObjectsOfClass(APBGameSession::StaticClass())` 找到 1 个对象 → `vtable[218](gs)`）。
+- 编译：`MSBuild Payload.vcxproj /p:Configuration=Release /p:Platform=x64 /p:PlatformToolset=v143`（工程里写 v145 没有，
+  机器上是 14.44=v143）；产物 `x64/Release/Payload.dll`；部署前备份为 `Payload.dll.pre-regsrv.bak`。
+- **实机日志**（`RE/out/ds_regsrv_stdout.log`）：
+  ```
+  [REGISTER-SERVER] found APBGameSession objects=1
+  [REGISTER-SERVER] vtable[218]=140701992410624
+  [REGISTER-SERVER] APBGameSession::RegisterServer() called
+  counts: lobbyMgr=1 pbBeaconListener=1 pbBeaconHost=1 pbBeaconClient=0 pbLobbyState=1 pbLobbyPlayer=0 beaconHostBase=1
+  PBLobbyBeaconListener ... ListenPort=1 clients=0
+  LobbyState maxPlayers=10 started=0 waitRemaining=0.000000
+  ```
+  ⇒ 根因判断 100% 正确。**listener/host/state 都创建出来了**。
+- 注意：`ListenPort` 默认被游戏设成 **1**（`_wtoi(L"Unknown")+1`）。给 DS 命令行加 **`-BeaconPort=15000`**
+  后 `ListenPort=15000`，netstat 确认 `0.0.0.0:15000` UDP 被 DS 绑定（`ds_regsrv2_stdout.log`，当前就运行在这套参数下）。
+  那个 `BeaconPort=` 字符串在 exe 里确实存在（宽字符串 0x145023...区）→ 引擎的 `AOnlineBeaconHost::GetPort()` 认它。
+- 客户端启动（原版 exe，配置仍是 Mock+LAN），用户点了「困难」：
+  - 自定义 UDP 流程重走：join→ack→roster→**135478 成员同步** 又发了一次（`send local=47584 peer=64326 len=135478`）
+  - 但 host 侧 `clients=0` / `pbBeaconClient=0` → **客户端没有连到 beacon**；UI 仍「连接超时」。
+- 结论：RegisterServer 补上后 LobbyBeacon 主机活了（这是第一块骨头），但客户端还不知道/没有去连它。
+  下一步：找客户端「连接 LobbyBeaconHost」的触发/地址来源（`ALobbyBeaconClient` 的 `ServerLoginPlayer` 流程；
+  游戏侧 PBLobbyBeaconClient 的 spawn 点，之前找到的引用函数：FUN_167bb20 / FUN_167c640 / FUN_165c830 / FUN_1668c40 …）。
+  可能这就是那条缺失的「assignment」消息要做的事（把 host:15000 告诉客户端）。
+
 ## 6. 工具
 
 - `RE/out/va_read.py` — VA→文件偏移 + 宽/ASCII 串读取（PE 段表在脚本里）。
