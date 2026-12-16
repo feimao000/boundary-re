@@ -104,6 +104,65 @@ SDK 里其实有这些类（之前只搜了 spawner 名字没搜到）：
 全量 ds 日志里 beacon 非零的 91 条 **全部** 是我们 diag 自己 `spawning APBLobbyBeaconListener` 实验（12-15 17:46）。
 ⇒ 「Mock 匹配流程没看到 beacon」仍是观测事实；但**不能**推论「beacon 与主线无关」——只是没在那条流程里被触发。
 
+## 5c. 续：vtable 定位 → `FUN_167de00` = **APBGameSession 的 `RegisterServer()`**（高度可信）
+
+### 做法
+- 在指针块 `0x499aa00..0x499e7a0` 里找**删除析构**（函数体 `if (param_2&1) operator_delete(param_1, size)`，
+  `func_0x00014096e7a0(param_1,0xNNN)`）→ 每个这样的入口就是一张 vtable 的 slot 0（MSVC lay out）：
+  | vtable | 删大小 | 构造器（写 vptr 的 RVA）| 判定 |
+  |---|---|---|---|
+  | 0x499aa00 | 0x2a8 | FUN_1653c60 | ? |
+  | 0x499b078 (+0x499b348 次 vtable) | 0x490 | FUN_16552f0 | ? |
+  | 0x499b358 | 0x148 | FUN_16551f0 | ?（0x148=UPBLobbyManager 尺寸，待证）|
+  | 0x499b5e0 | 0x330 | FUN_1652eb0 | **APBLobbyBeaconHost**（ctor 在 0x230 写 `ClientBeaconActorClass = PBLobbyBeaconClient` ✓）|
+  | 0x499bc88 | 0x3b8 | FUN_1652d20 | **APBLobbyBeaconClient** |
+  | 0x499c400 | 0x308 | FUN_16530e0 | **APBLobbyBeaconListener** |
+  | 0x499ca88 | 0x460 | FUN_1653200 | **APBLobbyState** |
+  | 0x499d0f0 | 0x348 | FUN_1653160 | ? |
+  | 0x499d728 | 0x308 | FUN_1651cd0 | ? |
+  | 0x499e058 | 0x358 | FUN_1651d00 | **APBGameSession（关键）** |
+  - 10 张 vtable 头部模式一致（slot2=0x1bc2bd0, slot4=0x2fefe90, slot8=0x3002c40 …）→ 同族 UObject 布局。
+  - 这些 vtable 的 vptr 写入点在代码里能直接搜到（`*param_1=&UNK_14499xxxx`）。
+- `FUN_167de00` 位于 `0x499e728` = vtable `0x499e058` 的 **slot 218**（(0x499e728-0x499e058)/8 = 218）。
+- 该 vtable 与 SDK 已知的 **AGameSession vtable** `0x145020e28` 对比：231 个槽，只有 14 个被 PB 覆盖：
+  `0,104,146,203,204,207,209,213,214,218,225,226,227,229`；派生多 2 个槽(231,232)。
+- 按 UE4 **GameSession.h 声明顺序**（网上 4.22 版头文件，函数与 4.27 文档一致）对齐：
+  槽 203=RegisterPlayer(3参) ✓ / 204=PostLogin(2参) ✓ / 207=NotifyLogout(FName,UniqueId) /
+  209=UnregisterPlayers / 213=KickPlayer / 214=BanPlayer / **218=RegisterServer** /
+  225=HandleMatchIsWaitingToStart / 226=HandleMatchHasStarted / 227=HandleMatchHasEnded / 229=OnStartSessionComplete。
+  已核对：203 是 3 参、204 是 2 参、225 是 void(this only) —— 对得上。
+  ⇒ **`FUN_167de00` = `APBGameSession::RegisterServer()` 的 override**（“Allow a dedicated server a chance
+  to register itself with an online service”）。
+
+### 引擎侧怎么到它（UE4.22 GameModeBase.cpp，4.27 同结构）
+```
+AGameModeBase::InitGame(...):
+  GameSession = SpawnActor<AGameSession>(GetGameSessionClass(), ...);
+  GameSession->InitOptions(Options);
+  if (GetNetMode() != NM_Standalone)
+    if (!UOnlineEngineInterface::Get()->DoesSessionExist(World, GameSession->SessionName)
+        && !GameSession->ProcessAutoLogin())
+       GameSession->RegisterServer();     // → FUN_167de00
+```
+- `FUN_1433266f0` = **`GetNetMode(World)==NM_DedicatedServer`**（其内部 `FUN_1436cc300`
+  返回 1=dedicated / 2=listen / 3=client 的枚举；NetMode 枚举值 1=NM_DedicatedServer ✓）。
+  `FUN_167de00` 的 `if (cVar4=='\0')` 分支（非 dedicated）**不调用** `FUN_141670eb0`；
+  真正的 beacon 启动只在 **dedicated 分支**（行 327，唯一一次调用）。
+- ⇒ 逻辑链：`InitGame → RegisterServer → APBGameSession::RegisterServer → 建 FOnlineSessionSettings
+  (GameSession/TEAMDEATHMATCH/MATCHHOPPER/MATCHTIMEOUT/…) → LobbyBeacon Host`。
+- 过程中先取 `OnlineSubsystem`（`FUN_1408a64e0` 内部 FName "OnlineSubsystem"）——若取不到会直接 return。
+
+### 和实测的对照（下一步的抓手）
+- DS 启动参数是 `-server`，NetMode 应为 dedicated → 按引擎逻辑 `RegisterServer` 应被调用。
+  但 diag 全量日志里 beacon 计数一直是 0。
+- 可疑的“门槛”（都是 `DoesSessionExist` / `ProcessAutoLogin` / OnlineSubsystem 这几个先决条件）：
+  1. `DoesSessionExist(World, "GameSession")` 为 true（Mock/LAN 服务可能已注册过同名 session）→ 跳过 RegisterServer；
+  2. `ProcessAutoLogin()` 返回 true（有 `-auth_login=` 之类）；
+  3. `UOnlineEngineInterface::Get()` / OnlineSubsystem 指针为 null → `FUN_167de00` 开头就 return（日志里
+     `FUN_1408a64e0` 的第一处 `if (lVar8 == 0) goto end`）。
+- 下一步静态验证：在 `AGameModeBase::InitGame` 对应函数里核对上述条件在 DS 的实参/分支；或在 diag 里
+  给 `FUN_167de00` 打个计数（一次即可，不抓包）。
+
 ## 6. 工具
 
 - `RE/out/va_read.py` — VA→文件偏移 + 宽/ASCII 串读取（PE 段表在脚本里）。
