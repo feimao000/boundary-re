@@ -62,6 +62,24 @@ beacon 登录后，客户端 `APBGameState` 的 0.5s 重试 tick（`FUN_165e5b0`
   的状态机细节未逆向完。
 - 我们的：DS 自兼 lobby（beacon host 与对局同进程）。单房间已可用；多房间/匹配池/重连等未做。
 
+## BRT 房间的反例（用户实测，仅参考不可照抄，2026-12-16）
+BRT 的房间**换角色/换枪的时机**与**自动复活计时**是两条独立计算的线，实测后果：
+1. 玩家死亡后按 ESC 换角色，**换到一半就复活了**（复活定时器不等换装完成）；
+2. 即使换装完成，复活后仍是**死亡前的装备和角色**（换装结果没有绑定到下一次出生）。
+
+→ 我们服务端的设计红线：**死亡→改配装→复活必须是服务端单一状态机里的事务**
+（换装请求在死亡期间挂起 → 绑定到下一次出生 → 复活时原子生效）。绝不能用两个独立计时器。
+
+## 二进制里的官方房间状态机线索（静态已见，待逆向）
+- `APBGameMode::MatchSubState`（FName，+0x408，Transient）——对局内子状态机（选人/回合/结算…）
+- `PBGameState_BP`（K2 反汇编已出，docs/k2-disasm/）：`K2_StartRoleSelection`(入口1541)、
+  `K2_UpdateTeamMemberInfo`(1453)、RoundHasStarted/Ended、StartMatchIntro/CountdownToStart/MatchEnding/
+  ShowingMatchResult/WaitingToJoin —— 房间阶段是 **GameState 层的 BP 驱动状态机**
+- `APBPlayerState::HasSelectedRole`（native，见 FUN_15a9340 CloseInGameMenu 的调用）——
+  「已选角色」是 PlayerState 上的权威位
+- `APBGameState::RoundEventsTimerHandles`（+0x468）——回合事件计时器由 GameState 统一持有
+  （即"谁持有计时器"这个问题的官方答案：**挂在状态对象上，随状态对象生命周期走**）
+
 ## 工程位置
 - DS 侧改动：`RE/work/ProjectRebound-src/ProjectReboundMainDLL/Server/RoundManager.cpp`（RegisterServer 补丁）
 - 客户端侧改动：`RE/work/ProjectRebound-src/ProjectReboundMainDLL/Core/Entry.cpp`（探针 + null-this guard）
