@@ -82,6 +82,28 @@ SDK 里其实有这些类（之前只搜了 spawner 名字没搜到）：
   3. 继续从 UDP 协议本身（47584 端口）找 native 处理：此前 sendto 7 个调用点全是 TFTP；`recvfrom` 在 `FUN_141e33e10`
      是 `FSocketBSD` 风格 vtable（`0x4bf65c8/0x4bf65d8` 两个表）。下一步应找 **FSocket::RecvFrom 的调用方**（虚调用，静态难）。
 
+## 5b. 追加（同日）：三个「LobbyNetDriver」构造 + client 侧类
+
+同一天又看到第三个写 `LobbyNetDriver` FName 的构造函数：
+
+- `FUN_141652eb0`（552B，vtable **0x14499b5e0**）
+  - 开头 `param_1[0x46] = PBLobbyBeaconClient::StaticClass()` → 离 0x230 是一个 `TSubclassOf<APBLobbyBeaconClient>`
+  - 最后 `param_1[0x1d] = FName("LobbyNetDriver")`
+  - 还引用 `FUN_14181efc0`（返回 0 走空分支）、`FUN_141bc5070` 等
+- ⇒ 目前共 **3 个**构造函数写 `LobbyNetDriver`：`0x14499b5e0`、`0x14499bc88`(FUN_141652d20 读 `-ExpectedTeamID=`)、
+  `0x14499c400`(FUN_1416530e0)。SDK 里没有任何 ProjectBoundary.*NetDriver 类 → 这些是**非反射**的 native UNetDriver 子类
+  （Dumper-7 从 GObjects 枚举所有 UClass，没出现 = 不是 UCLASS 反射类）。
+- `FUN_167c640` / `FUN_167bb20` / `FUN_165c830` 等也会 dyncast 到 `PBLobbyBeaconClient` 类 —— 客户端侧 beacon 也有代码。
+
+配置层面（`RE/work/unpack_cfg/ProjectBoundary/Config/DefaultGame.ini`）：
+`[/Script/Lobby.LobbyBeaconState] WaitForPlayersTimeRemaining=10.0`、`[/Script/Engine.GameSession] MaxPlayers=10`
+→ Lobby 插件确实是默认启用的（虽然这条只是引擎默认配置）。
+
+**采样口径修正**：diag 的 lobby 转储约 0.5–1s 一次（一份日志约 113 次），不是长时间连续；
+`CountClass` 用的是 `UPBLobbyManager::StaticClass()`/`APBLobbyBeaconListener::StaticClass()`（UObject 迭代，口径没问题）。
+全量 ds 日志里 beacon 非零的 91 条 **全部** 是我们 diag 自己 `spawning APBLobbyBeaconListener` 实验（12-15 17:46）。
+⇒ 「Mock 匹配流程没看到 beacon」仍是观测事实；但**不能**推论「beacon 与主线无关」——只是没在那条流程里被触发。
+
 ## 6. 工具
 
 - `RE/out/va_read.py` — VA→文件偏移 + 宽/ASCII 串读取（PE 段表在脚本里）。
