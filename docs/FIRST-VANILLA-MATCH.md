@@ -50,6 +50,24 @@ beacon 登录后，客户端 `APBGameState` 的 0.5s 重试 tick（`FUN_165e5b0`
   `FUN_165d8a0`（ConnectToLobby：attempt + DestSessionId 成败）、`FUN_165e5b0`（GameState 重试 tick）。
 - 日志：`RE/out/client_probe.log`；DS 日志：`RE/out/ds_regsrv6_stdout.log`。
 
+## ★ "assignment"之谜解开（2026-12-16 对局实测，BP-EVENT 记录器白捡）
+官方的"分配/进局"信号 = **beacon RPC `Lobby.LobbyBeaconClient.ClientJoinGame`**，不是 47584 UDP 上的自定义消息。
+实测序列（DS 日志 BP-EVENT）：
+```
+OnlineBeaconClient.ClientOnConnected        → beacon 连接建立
+LobbyBeaconClient.ClientLoginComplete       → beacon 登录完成
+LobbyBeaconClient.ClientJoinGame            → ★官方分配信号（DS 原生在 lobby 条件满足后自动发）
+PBPlayerController.ClientStartWaitingToJoin → 客户端进入等待进局
+PBPlayerState.ClientInitFieldMod            → 配装（field mod）下发
+（随后 travel 7777 进对局，IsRoundInProgress 开始 tick）
+```
+两层通道的最终分工：
+- **47584 UDP（自研 protobuf）**= 搜索/发现层：广播、join/ack、roster、成员同步 135478B。到此为止。
+- **beacon 7778（UE 复制）**= 房间层：登录、PBLobbyState 复制（MapName/ModeName/倒计时/faststage）、
+  LobbyBeaconPlayerState、**ClientJoinGame 分配信号**。
+（此前盲 fuzz 7 种 protobuf 全部无效的原因：找错了通道。）
+「⚠网络连接断开⚠」横幅 = ClientJoinGame → travel 后 beacon client 断开的 UI 反应；官方如何处理待查。
+
 ## 残留问题（进局后）
 1. **「⚠网络连接断开⚠」横幅**：travel 进局后 beacon `clients=0`（beacon 只服务大厅阶段，进局断开是设计使然），
    游戏 UI 对 beacon 断开弹横幅。官方服务端环境下进局后 lobby/beacon 的形态（横幅是否出现、如何消除）
