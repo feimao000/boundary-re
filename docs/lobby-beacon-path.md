@@ -243,6 +243,28 @@ Sleep(8000);                      // 等地图加载
   游戏侧 PBLobbyBeaconClient 的 spawn 点，之前找到的引用函数：FUN_167bb20 / FUN_167c640 / FUN_165c830 / FUN_1668c40 …）。
   可能这就是那条缺失的「assignment」消息要做的事（把 host:15000 告诉客户端）。
 
+## 5f. 客户端为什么没连 beacon：找到客户端入口 `FUN_14165dca0`（要吃 FOnlineSessionSearchResult）
+
+- 加 `-BeaconPort=15000` 后重测：DS 绑定 15000 ✓（`ds_regsrv2_stdout.log`），客户端再次走到成员同步（135478）→ 仍「连接超时」。
+  DS 的 NET-CAP 里 **没有任何 15000 端口流量**，host `clients=0` / `pbBeaconClient=0` → 客户端根本没发起连接。
+- 静态找到客户端侧入口：**`FUN_14165dca0(UPBLobbyManager* this, FOnlineSessionSearchResult* result)`**（0x165dca0, 1844B）
+  - 从 result 里取会话信息：`*(result+0xf0)` 的 `[0xe8]` → 取 `SessionInfo`（vtable +0x78 → host FString；+0x30 → int port）
+    → `FString::Printf("%s:%d", host, port)` → 存 manager+0x25(0x128)
+  - **`SpawnActor(PBLobbyBeaconClient)`**（`FUN_14181b940()` StaticClass → `FUN_14334f5e0`）→ 存 **manager+0x24 (0x120)**
+    （= `UPBLobbyManager::PBLobbyBeaconClient` ✓ SDK 偏移）
+  - 之后绑 `FUN_141676ed0`（OnConnectionEstablished 类回调）、初始化 client…
+  - ⇒ 这就是引擎 `ALobbyBeaconClient::ConnectToLobby(DesiredHost)` 在游戏的对应实现：
+    **它需要一个 `FOnlineSessionSearchResult`（DesiredHost）**。
+- 调用者：`FUN_141723a40(this?, FOnlineSessionSearchResult*)`（0x1723a40，9582B 反编译）
+  - 它在 delegate 里作为回调被绑定：`FUN_14172fe00` 里 `puVar6[4] = FUN_141723a40`；
+    这个 FUN_172fe00 还引用了字符串 `&UPBMatchmakingManager::ResetMatchmakingManager`（说明它与 MatchmakingManager 的
+    重置/搜索生命周期相关）。
+  - 另有 0x1722230 / 1722260 / 172226e 也在引用（Ghidra 把一条长函数拆段）。
+- 结论：**客户端从未进入这个回调**（否则一定会建 PBLobbyBeaconClient 并出现 15000 流量）。
+  下一步：认这个 delegate 是什么事件（找 `FUN_14172fe00` 的调用者/那个 delegate 成员的宿主），也就是
+  「什么时候客户端才会拿 SearchResult 去 ConnectToLobby」——大概率正是那条缺失的 assignment 消息触发的。
+- 备选：给客户端也挂 diag（或把客户端 stdout 重定向重开）看 `UPBLobbyManager+0x120` 是否为 null。
+
 ## 6. 工具
 
 - `RE/out/va_read.py` — VA→文件偏移 + 宽/ASCII 串读取（PE 段表在脚本里）。
