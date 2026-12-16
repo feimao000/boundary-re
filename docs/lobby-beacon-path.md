@@ -163,6 +163,59 @@ AGameModeBase::InitGame(...):
 - 下一步静态验证：在 `AGameModeBase::InitGame` 对应函数里核对上述条件在 DS 的实参/分支；或在 diag 里
   给 `FUN_167de00` 打个计数（一次即可，不抓包）。
 
+## 5d. 结案：为什么 beacon 一直是 0 —— **DS 是用 `open` 命令加载地图的，InitGame 时 NetMode 还是 Standalone**
+
+### 找到 `AGameModeBase::InitGame`
+`FUN_143289dc0`（RVA 0x3289dc0，585B）——反编译逐句对上了 UE4 的 `AGameModeBase::InitGame`：
+
+```
+uVar4 = GetWorld();
+FUN_1408891f0(param_1 + 0x44, param_3);              // OptionsString = Options
+plVar5 = (*(*this + 0x6a8))(this, ...);             // GetGameSessionClass()  → TSubclassOf<AGameSession>
+plVar5 = SpawnActor(GetWorld(), class, ..., spawn);  // FUN_14334f5e0
+this[0x4f] = plVar5;                                 // GameSession 字段 (0x278 ✓ SDK)
+(*(*gamesession + 0x638))(gamesession, param_3);     // InitOptions(Options)   (slot 199 ✓)
+... GameModeInitializedEvent.Broadcast(this) ...
+iVar8 = FUN_142ffee60(this);                         // = GetNetMode(this)
+if (iVar8 != 0) {
+  oei = FUN_1433cc740();                             // UOnlineEngineInterface::Get()
+  c = (*(*oei + 0x2f8))(oei, world, *(gs + 0x230));  // DoesSessionExist(World, SessionName)  (SessionName=0x230 ✓)
+  if (!c && !(*(*gs + 0x640))())                     // ProcessAutoLogin() (slot 200 = 0x640 ✓)
+      (*(*gs + 0x6d0))();                            // RegisterServer()  (slot 218 = 0x6d0 ✓)
+}
+```
+（`FUN_142ffee60` 内部就是 `FUN_1436cc300` 的 NetMode 枚举：0=standalone / 1=dedicated / 2=listen / 3=client，
+`return (cRam_145ce2404!=0)+1` 那个全局决定 1 还是 2。）
+
+### 为什么我们实机里从没调用到它
+DS 不是引擎正常的 `-server` 开局，而是 **ProjectRebound 的 server DLL 启的**：
+`RE/work/ProjectRebound-src/ProjectReboundMainDLL/Server/RoundManager.cpp::StartServer()`：
+
+```
+ServerLog("[SERVER] Executing open command");
+UKismetSystemLibrary::ExecuteConsoleCommand(World, L"open warehouse?game=BP_PBGameMode_Rush_PVE_Hard_C");
+Sleep(8000);                      // 等地图加载
+... libReplicate->CreateNetDriver(Engine, World, &"GameNetDriver");
+... libReplicate->Listen(NetDriver, World, EJoinMode::Open, 7777);
+```
+日志原文顺序也印证：`Executing open command` → `Waiting for world to load...` → `Creating NetDriver...`
+→ `Calling Listen()...` → `Server is now listening.`（`ds_log_20261216_091424.log`）
+
+**`open` 加载地图时 NetMode 仍是 NM_Standalone（0）** → `AGameModeBase::InitGame` 里
+`if (GetNetMode() != NM_Standalone)` 直接为假 → **`RegisterServer()` 被跳过**；等 DLL 后来手动
+`CreateNetDriver/Listen` 把世界变成网络服务器时，`InitGame` 早就执行完了。
+⇒ 与 diag 观测（GameSession 存在、listener/host 一直 null）完全吻合；不是被 DoesSessionExist/ProcessAutoLogin 挡的。
+
+### 修复方向（最直接的一条）
+**在 `Listen()` 之后补调一次 `APBGameSession::RegisterServer()`**（虚函数，vtable slot 218 → `gamesession->vptr[0x6d0]()`，
+无参数无返回）。此时 World 是网络服务器（`-server` 下 GetNetMode 应为 1 = dedicated），会走 `FUN_167de00`
+的 dedicated 分支 → `FUN_141670eb0` 启动 LobbyBeacon Host。
+- 这一步与之前 `UpdateGameServerJoinability(true)` 的反射调用是同一类补救（那次的成功经验）。
+- 调用位置：`RoundManager.cpp::StartServer()` 的 `libReplicate->Listen(...)` 之后。
+- 需要拿到 GameSession 指针：`world->GameState..?` 或直接用 GameMode 的 `GameSession`(0x278) 字段 / GObjects 找
+  `APBGameSession`（diag 里已经能枚举到 `PBGameSession` 对象）。
+- 预期：listener 出现 → LobbyBeacon Host 建立 → 看客户端是否因此得到“assignment”。
+
 ## 6. 工具
 
 - `RE/out/va_read.py` — VA→文件偏移 + 宽/ASCII 串读取（PE 段表在脚本里）。
