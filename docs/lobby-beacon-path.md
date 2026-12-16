@@ -265,6 +265,26 @@ Sleep(8000);                      // 等地图加载
   「什么时候客户端才会拿 SearchResult 去 ConnectToLobby」——大概率正是那条缺失的 assignment 消息触发的。
 - 备选：给客户端也挂 diag（或把客户端 stdout 重定向重开）看 `UPBLobbyManager+0x120` 是否为 null。
 
+## 5g. 继续：那个 delegate 的宿主 = 一个 "发起搜索" 的函数
+
+- `FUN_14172fe00(param_1)`（0x172fe00，1594B）是绑定回调的宿主函数，形态像 **发起一次会话搜索**：
+  - `GetWorld()` → `world+0x180`（GameInstance）→ `+0xd0` 取会话对象；
+  - 建一个 delegate（回调 `FUN_141724480`）→ `(**(code**)(*plVar4+0x40))(...)`；
+  - `FUN_1436562c0(uVar5, param_1+0x38, ..., 0x43960000)`(300.0f) → 组织搜索参数（搜索用）；
+  - 之后取 `param_1[0x30]` 的对象，`(**(code**)(*(longlong*)param_1[0x30] + 0x2a8))(obj, auStack_90, &delegate)`
+    → 在这里把回调 `FUN_141723a40` 挂了上去（delegate vtable 0x1449bd460）→ **搜索完成后的回调**
+    → `FUN_141723a40` → `FUN_14165dca0(manager, SearchResult)` → spawn PBLobbyBeaconClient / 连 beacon。
+  - 宿主还有 `param_1+0x30`（一个会话对象）、`+0x38`...、`+0x68`、bool +0x111 等字段。
+- `FUN_141704d00`（0x1704d00，33B）是**调用 FUN_14172fe00 的入口**（很小）：
+  ```
+  if (!this[0x30] && !this[0x111]) { clear(this+0x68); add(this+0x68, arg); FUN_14172fe00(this); }
+  ```
+  形态像「某个刷新事件（如播放列表/区域列表更新）→ 清缓存 → 重新开始搜索」。
+- 结论/待办：
+  1. 这个 `param_1+0x30` 的会话对象是什么类（看其 vtable +0x2a8 的方法），以及 `FUN_14172fe00` 在客户端到底有没有被调到；
+  2. 若调到了而回调没来 → 搜索接口的完成事件没触发（可能就是那个 135478 的自研 UDP「会话搜索」没有实现 `OnFindSessionsComplete` 语义）；
+  3. 若没调到 → 缺的是“开始搜索/FindSessions”的触发（UI 点击困难后走的那套 47584 广播搜索是否等价？）。
+
 ## 6. 工具
 
 - `RE/out/va_read.py` — VA→文件偏移 + 宽/ASCII 串读取（PE 段表在脚本里）。
