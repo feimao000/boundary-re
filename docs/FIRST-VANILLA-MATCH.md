@@ -47,8 +47,22 @@ beacon 登录后，客户端 `APBGameState` 的 0.5s 重试 tick（`FUN_165e5b0`
 
 ## 观测手段（客户端侧探针，Entry.cpp）
 - `FUN_172fe00`（发起会话搜索）、`FUN_14165dca0`（beacon client spawn）、
-  `FUN_165d8a0`（ConnectToLobby：attempt + DestSessionId 成败）、`FUN_165e5b0`（GameState 重试 tick）。
-- 日志：`RE/out/client_probe.log`；DS 日志：`RE/out/ds_regsrv6_stdout.log`。
+  `FUN_165d8a0`（ConnectToLobby：attempt + DestSessionId 成败）、`FUN_165e5b0`（GameState 重试 tick，含 null-this guard）。
+- DS 侧 ROOM-DIAG（LobbyDiagnostics.cpp）：每 tick 记录 APBGameState 的
+  MatchSubState/RoundState/round/SelectedRoleRemainingTime/AssignedMatchID + FName 槽 0x145c86310 原始值。
+- 日志：`RE/out/client_probe.log`（+client_timeline.log 带时间戳）；DS：`RE/out/ds_clean_stdout.log`（+ds_timeline.log）。
+
+## 官方房间时间线（首次完整测量，2026-12-16 14:34-14:35 一局）
+```
++0.0s   点击困难 → ConnectToLobby
++2s     beacon 登录完成（clients=1，Server 建 LobbyBeaconPlayerState）
++2s     大厅倒计时启动（WaitForPlayersTimeRemaining=10.0，来自 DefaultGame.ini）
++12s    倒计时归零 → bLobbyStarted=1 → beacon RPC ClientJoinGame（=官方"分配"信号）
++20s    GameNetDriver connections=1（客户端 travel 进局）
++30s    match_started（PlayerCount=2）
++40s    ★DS 崩溃（选人窗口 10s 到期 + 未选角色 → 缺函数 null 解引用）
+```
+前一版（guardian 双拉事故）同型数据点亦吻合，"10 秒"由三局崩溃报告交叉证实。
 
 ## ★ "assignment"之谜解开（2026-12-16 对局实测，BP-EVENT 记录器白捡）
 官方的"分配/进局"信号 = **beacon RPC `Lobby.LobbyBeaconClient.ClientJoinGame`**，不是 47584 UDP 上的自定义消息。
@@ -69,11 +83,22 @@ PBPlayerState.ClientInitFieldMod            → 配装（field mod）下发
 「⚠网络连接断开⚠」横幅 = ClientJoinGame → travel 后 beacon client 断开的 UI 反应；官方如何处理待查。
 
 ## 残留问题（进局后）
-1. **「⚠网络连接断开⚠」横幅**：travel 进局后 beacon `clients=0`（beacon 只服务大厅阶段，进局断开是设计使然），
-   游戏 UI 对 beacon 断开弹横幅。官方服务端环境下进局后 lobby/beacon 的形态（横幅是否出现、如何消除）
-   未定数 —— 下一步研究方向。
-2. 枪械 UI 小问题（用户判断不重要，暂搁）。
+1. **「⚠网络连接断开⚠」横幅 + 无法正常对局 —— 根因已定位（2026-12-16 晚）**：
+   - **DS 在 match_started 后精确 10 秒崩溃（3/3 复现：14:09:23 / 14:26:43 / 14:35:22 三个崩溃报告）**，
+     客户端随之"网络连接断开"。
+   - 10 秒 = **选人阶段窗口到期**。DS 侧走"玩家未选角色"超时处理（PBPlayerController native
+     `FUN_15a86d0`：`HasSelectedRole()==false` → 强制状态 → 按名字调用 PC 上的 UFunction
+     （FName 全局槽 0x145c86310，实测已初始化 idx=154041）→ **PC 类上不存在该函数 → 返回 null** →
+     null 传进 PC::ProcessEvent 覆写（`FUN_15c8d00` 读 null+0x118）→ **DS 进程崩溃**。
+   - 客户端从未确认选人：DS 日志 0 条选人相关事件（CanPlayerSelectRole/ServerConfirmRoleSelection 等）。
+   - 该分支官方几乎不会走到（玩家会及时选人）→ 游戏自身缺陷路径；我们环境的触发器 =
+     **选人 UI 无法完成确认**（即用户观察到的"枪械 UI 小问题"，实为选人/配装 UI 功能性问题）。
+   - 修复方向：让选人在 10 秒内完成（排查选人 UI 需要的数据链——DS 的 ModeInfo/PresetName 复制 +
+     metaserver 侧 loadout/asset RPC），或 DS 侧补上缺失函数/绕过超时分支。
+2. 枪械 UI（与 1 同源，选人/配装链路）。
 3. `HEARTBEAT PlayerCount=-1` 的短暂异常值（DS 侧 player-count getter，待查）。
+4. 守护脚本 v1 曾在对局中误拉第二台 DS（WMI 扫描瞬时失灵）→ 已换 v2（亲儿子 pid 追踪），
+   注意 DS 是一次性进程：玩家全走即自毁（`WaitingPlayersToRejoin=0`），守护负责补位。
 
 ## 与官方房间形态的差距（下一步课题）
 - 官方：专门的 lobby 服务器承载大厅（独立于对局 DS）；房间生命周期（倒计时→选人→分配→进局→结算→回大厅）
