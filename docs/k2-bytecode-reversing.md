@@ -155,3 +155,8 @@ EX_ComputedJump=0x4E, EX_EndOfScript=0x53, EX_SwitchValue=0x69, EX_ArrayGetByRef
   beacon 指针 0x110/0x118/0x120（已证永远 null）。UPBLobbyManager 的 UFUNCTION 只暴露
   GetLobbyInfo/GetArea/GetLobbyTimeRemainingText/GetPlayerNum/... 没有网络发送函数（说明发送逻辑在非反射的实现里）。
 - SDK 在 `RE/_handoff/01-sdk/ProjectBoundary_classes.hpp` / `_functions.cpp`。
+
+## 6. 2026-12-16 晚：native 侧两条新线索（未解）
+- sendto 调用点 7 个全是 TFTP 状态机（字符串 Connected for receive / TFTP file name too long）——lobby 的发送是间接调用，Ghidra 没标成 sendto。
+- exe 内嵌 libprotobuf（路径 D:\git\ProjectYin\Utility\proto\src\google\protobuf\...）；可枚举 432 个 message 名 / 913 个字段全名（account/chat/matchmaking/party/store/...），但**没有 lobby 模块** → lobby UDP 协议不是这套 proto 生成（可能手写序列化）。全量名单在 RE/out/proto_schema_strings.txt。
+
