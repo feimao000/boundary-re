@@ -68,3 +68,29 @@
 8. **UI 输入结论**：按空格登录页可用合成输入（登录成功多次验证）；
    主菜单页只认真实输入。若用户开启 DSH Computer Use 的系统输入（systemInput）
    或亲手点击 QUICK MATCH，链路立即闭合。
+
+## 2026-12-16 上午会话
+
+9. **UpdateGameServerJoinability(true) 反射调用成功**：通过 SDK APBGameMode 封装在
+   DS 真实 GameMode（BP_PBGameMode_Rush_PVE_Hard_C）上调用，UDS 通告接受加入。
+   随后真实点击触发 join → **DS 原生应答（len=14 on 47584）再次出现**。
+10. **盲 fuzz 7 种候选分配消息（echo/{2}/{5}/{6}/{2嵌套}/{9嵌套}/{11嵌套}）全部无效**——
+   客户端 lobby 层忽略未知 protobuf，确认需要真实 schema。
+11. **lobby 状态机为 BP 驱动**（栈上 BP thunk 40d9883 簇 = ProcessEvent 蓝图桩；
+   DS 侧 BP 事件窗口机制建立）。BP 事件记录器（diag25+）验证：DS 侧窗口期
+   只有游戏 tick 函数（ReadyToStartMatch/IsRoundInProgress），lobby host 逻辑为原生。
+12. **DS Service=Mock 是原生应答/成员同步的前提**（2026-12-15 晚的成功链与 12-16 的
+   失败链唯一环境差异）；守护脚本必须写 Mock（已改回，注意不要再次覆盖为 Origin）。
+13. 蓝图字节码路线：需要 FModel/UAssetGUI（未安装）；PB_GameInstance_C 的 lobby
+   事件图在 pak 内，含 assignment 处理逻辑——下一会话首选工具链。
+
+## 下次会话首选路径
+
+1. DS 起来后等客户端 idle join 预热（JOIN+echo 出现）。
+2. 客户端点困难 → join#2 → 原生应答 → 若成员同步仍未发生：
+   检查 UpdateGameServerJoinability 时机（应在 idle join 之前调用）。
+3. 若同步发生但无 assignment：下载 UE-Explorer/FModel 解析
+   ProjectBoundary/Content/Paks 的 PB_GameInstance_C 蓝图字节码，逆向 assignment 消息。
+4. 备选：QueryPlayList 的 PLAYLISTS_JSON（metaserver index.js:1300）对比官方格式，
+   完善 Origin 模式使 QUICK MATCH 可用（Origin 模式无需 lobby assignment，
+   走 RPC 直连路径）。
