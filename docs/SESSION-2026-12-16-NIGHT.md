@@ -61,3 +61,21 @@
    mspdbsrv/PDB 锁 → LNK1201 时 先杀 mspdbsrv + rename Payload.pdb 再 build。
    deploy 流程：kill guardian(job)→kill 游戏进程(+CrashReportClient)→copy→起 guardian→等 22s→起 client→重启 ds tail。
    守护 job 与 tail job 的 id 每轮会变，需 job_list 查最新。
+
+## 19:20 更新（消息级追踪 + death 链 skip 验证）
+
+- 客户端 msg trace（`client_msg_trace.log`）：名字含 Client/OnRep/Multicast/Damage/Death/Dying/AirPressure/AirTightness/Killed/Respawn/Revive 的 ProcessEvent 全部追加记录。
+- DS `[SRV-RPC]` 日志：服务器 ProcessEvent 名字含 Client/OnRep/Multicast 的打日志。
+- 关键发现：19:13:04 DS 发 `PBPlayerController.ClientBeKilled` → 客户端进死亡/QuickRespawn 流程
+  （BroadcastDeathOfTheWholeCamp / OnRep_PlayerLifeStatus / OnRep_ZeroHealthInfo / K2_StartQuickRespawn /
+   HUD_QuickRespawnTips.Construct / NotifyBeKilled / OnRep_NumDeaths…）→ 崩。
+- 持久 [SKIP] 记录（追加到 client_msg_trace.log）确认 skip 生效：
+  跳过 ClientBeKilled / K2_StartQuickRespawn / OnRep_ZeroHealthInfo / OnRep_PlayerLifeStatus / NotifyBeKilled
+  （共 11 次）后 **19:19:08 仍崩**（pid 7076，AV 0x3f800000，栈顶 0x1ccd9cf）。
+  0x1ccd9cf 指令 = `mov rax,[rdx]`，rdx=0x3f800000（float 1.0 位模式）——TArray 元素指针是 1.0f 的位模式。
+  之前各次崩溃地址：0x4400000328 / 0x0 / 0x30 / 0x3f800000。
+- 结论：跳过所有死亡链 BP 事件并不能阻止崩溃 → 问题更可能在**复制的数据/结构字段被错误消费**（类型错位），
+  不是这些事件处理本身。FPBZeroHealthInfo: ActorInstigator(weak ptr@0) DamageEvent@8 HitZone@0x18
+  BeKilledImpulseFromAmmo(float@0x1C) ChangedCharacterLifeStatus@0x20。
+- 崩溃点所在函数 0x1ccd96f（281B）内：`call [rax+0x10]`→对象 rcx；rcx+0x1b8 = TArray（+8 数据指针，+0x10 Num）；
+  取元素 rdx → `mov rax,[rdx]` → `call [rax+0x30]`。19:19 崩在 `mov rax,[rdx]`（元素=0x3f800000）。
