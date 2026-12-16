@@ -79,3 +79,25 @@
   BeKilledImpulseFromAmmo(float@0x1C) ChangedCharacterLifeStatus@0x20。
 - 崩溃点所在函数 0x1ccd96f（281B）内：`call [rax+0x10]`→对象 rcx；rcx+0x1b8 = TArray（+8 数据指针，+0x10 Num）；
   取元素 rdx → `mov rax,[rdx]` → `call [rax+0x30]`。19:19 崩在 `mov rax,[rdx]`（元素=0x3f800000）。
+
+## 19:30 minidump 寄存器分析（19:19 崩）
+
+- 解析 `UE4Minidump.dmp`（python minidump 包；需 monkeypatch 掉 PEB 解析：MinidumpFile._MinidumpFile__parse_peb = lambda self: None）
+  只有栈区内存（303 段），无堆内存 → 读不到对象。
+- exception stream: ThreadId 23628, ExceptionAddress 0x7ff7bcabd9cf (RVA 0x1ccd9cf),
+  ExceptionInformation 0x0;0x3f800000。
+- 崩溃寄存器：Rax=0xb9a579c70 Rcx=0x1432f01ab10 Rdx=0x3f800000 Rbx=0x1432f01acc8(=Rcx+0x1b8)
+  Rsi=0x143328ad4e8 Rdi=0x143328ad290 R8=0 R9=0xb999af000 R10=0x438 R12=0xb9a579ec0
+  R13=0x142129fd2c0 R14=0x143328ad418 R15=0xb9a57a4b8 Rsp=0xb9a579c50 Rbp=0
+- 0x1ccd9cf = `mov rax,[rdx]`；rdx = [rbx+8] = [Rcx+0x1c0] = 0x3f800000（不是 TArray 元素，是“数据指针”）。
+  代码: [rcx+0x1c8]!=0 && [rcx+0x1c0]!=0 → vtable[0x30] 调用（`call [rax+0x30]`）。
+- 字段对照：UCharacterMovementComponent 0x1B8 BrakingDecelerationFalling / 0x1BC Swimming /
+  0x1C0 **BrakingDecelerationFlying** / 0x1C4 AirControl / 0x1C8 AirControlBoostMultiplier。
+  → 该对象很可能是 UCharacterMovementComponent；读取方把 [obj+0x1c0] 当指针、[obj+0x1c8] 当计数 → 类型错位。
+  （只是强嫌疑，值 1.0f 可能巧合。）
+- 读取函数 0x1ccd96f(281B，decompile 碎片化)：`unaff_RDI` 有 flags@0x39 & 0x10 → 虚调 0x178；
+  `unaff_RSI` 虚调 +0x10 取回 lStackX_20（对象）→ 检查 +0x1c8/+0x1c0 → 调其 vtable+0x30；
+  还有 [obj+0x1b8] byte、[obj+0x188] float、[obj+0x18c] bool、[obj+0x39] flags。
+  调用链上层: 0x1ccda1a(同函数) ← 0x2db340e → 0x2db3a89 → 0x2db393f → 0x2db3b5f → 0x16a493a → 0x1ccccfa ...
+- SDK 里字段在 0x1B8 的类只有 UGameInstance(ApplicationHasReactivatedDelegate) / UCharacterMovementComponent /
+  UCanvasRenderTarget2D。
