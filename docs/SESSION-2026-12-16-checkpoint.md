@@ -94,3 +94,15 @@
 1. 细读 `FUN_141670eb0` / `FUN_141670ecf`（LobbySession 相关），以及 LobbyNetDriver 的 TickDispatch 虚函数（0x143002c40 等）→ 找 lobby 消息收发 / assignment 构造点。
 2. 或从 socket 簇（0x1e2-0x1e3）上层调用者继续。
 3. （可选）CodeOffset 语义（VM 级对照）——搁置，不阻塞。
+
+## 续 13:00 — 已做（详见 docs/lobby-beacon-path.md）
+- `FUN_141670eb0` 已读通：**UPBLobbyManager 启动 UE LobbyBeacon 大厅**——
+  Spawn `PBLobbyBeaconListener`(0x308, AOnlineBeaconHost) → 设 `ListenPort`(0x250) → 虚调用 InitHost →
+  Spawn `PBLobbyBeaconHost`(0x330, ALobbyBeaconHost) → `FName("LobbySession")` 初始化 → 注册 host →
+  给 `APBLobbyState`(+0x408 MapName / +0x420 ModeName) 写 FText。类名靠 StaticClass 字符串确认。
+- 调用者 `FUN_167de00`（无直接 call；唯一数据引用在指针表 0x14499e728）：建 `FOnlineSessionSettings`
+  （GameSession / TEAMDEATHMATCH / MATCHHOPPER / MATCHTIMEOUT 120 / MAPNAME / GAMEMODE）→ CreateSession → 调上面的启动函数。
+  它的 this 不是 UPBLobbyManager（偏移到 0x330，manager 只有 0x148），待定类。
+- **修正**：beacon 不是死代码（有真实创建/初始化路径）；但 Mock 匹配抓包流程里 listener/host 仍为 null → 该路径没被触发。
+  与自研 UDP 大厅（47584）是两套。`LobbyNetDriver` 两个构造函数(vtable 0x14499bc88 / 0x14499c400)无任何静态引用 → 走反射/工厂。
+- 新工具：RE/out/va_read.py（VA→串）、vtable_scan.py（数据指针引用）、annotate_vtable.py、rtti_scan.py（UE 无 RTTI）。
