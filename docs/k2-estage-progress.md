@@ -368,3 +368,19 @@ entries 1000, 1256, 2112, 2236, 2251, 2353, 2368, 2383, 2551, 2587, 2592, 2597�
   → 不是 flow-stack 的问题，是 **native GetModeRuleSetting 未重建** 的占位数据缺口。
 - 处置：trial 改成 `-trials` opt-in；**默认 smoke 重跑 RESULT 0 fail（恢复全绿）**。
 - 下一步线索：要跑 Tutorials 的 1256+ 路径，得先有真正的 GetModeRuleSetting 数据（RoundsRuleSetting 非空）。
+
+
+## F 第五步：Tutorials 每个 entry 逐进程 trial → 通过/崩 地图（2026-12-17 23:44）
+新增 `-trialentry=N`（只跑一个新对象的一个 Tutorials entry，单独进程，崩了只丢那一条）。
+逐条跑 12 个剩余 entry（UE4Editor-Cmd -run=PBRecompSmoke -trialentry=N）：
+- **通过（TRIAL OK 落盘）**：1000, 2251, 2353, 2368, 2383, 2592 （exit=1，仍是既有 Content malformed 头的错）
+- **崩（exit=3，空指针/越界，ubergraph 内）**：1256, 2112, 2236, 2551, 2587, 2597
+原因归类（对照代码）：
+- 1256：`RoundsRuleSetting[CurrentRoundCount]` → 占位 GetModeRuleSetting 返回空数组 → Array index out of bounds
+- 2587：→ L_325 → `RoundResultWidget->RemoveFromParent()`（null）→ 0x0 AV
+- 2597：→ L_888 → `MatchResultWidget->RemoveFromParent()`（null）→ 0x0 AV（日志确认 EXCEPTION_ACCESS_VIOLATION）
+- 2112：ToggleGameEffectWidget(false) 后 IsDedicatedServer→L_586 → 创建/操作 widget 的链，null
+- 2236：ShowCountDownWidget() → Create CountDown → PBAddWidgetToViewport（无世界）崩
+- 2551：→ L_708 → Create WinBoard/操作，空指针
+→ 结论：flow-stack 语义已 OK（之前崩溃的 1140/2163/2164 等已能过）；剩下崩的都是「无世界/空 widget / 占位数据」
+  的 F 阶段运行时缺口，不是 ubergraph 逻辑本身。

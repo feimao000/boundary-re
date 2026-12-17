@@ -109,6 +109,15 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 		}
 	}
 
+	// single-entry trial mode: -trialentry=N (own process per entry; a crash then only loses that entry)
+	int32 OnlyEntry = 0;
+	if (FParse::Value(*Params, TEXT("trialentry="), OnlyEntry))
+	{
+		APBGameState_Tutorials_BP_C* TT = NewObject<APBGameState_Tutorials_BP_C>(GetTransientPackage(), NAME_None, RF_Transient);
+		TT->ExecuteUbergraph_PBGameState_Tutorials_BP(OnlyEntry);
+		Out += FString::Printf(TEXT("TRIAL OK PBGameState_Tutorials_BP::ExecuteUbergraph(%d)\n"), OnlyEntry);
+	}
+
 	Out += FString::Printf(TEXT("\nRESULT: %d fail(s)\n"), Fail);
 	FFileHelper::SaveStringToFile(Out, *(FPaths::ProjectSavedDir() / TEXT("PBRecompSmoke.txt")));
 	UE_LOG(LogPBRecompSmoke, Display, TEXT("%s"), *Out);
