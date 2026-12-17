@@ -355,3 +355,16 @@ UE4.27 的 `UObject::execPushExecutionFlow` / `execPopExecutionFlow`（ScriptCor
 → Saved/PBRecompSmoke.txt 追加 `CALL OK PBGameState_Tutorials_BP::ExecuteUbergraph(1140),(2163),(2164),(2398),(2449),(2500)`，
    commandlet 没崩，RESULT 0 fail；build exit 0。
 （这些 path 里 IsValid(null)→Pop→回到 2602→return，正是 flow 语义修复才不崩。）
+
+
+## F 第四步：Tutorials 更多 entry 的 trial（-trials opt-in）→ 撞到占位数据缺口（2026-12-17 23:35）
+把 commandlet 的剩余 Tutorials entry trial 加成一个 opt-in 开关（`-trials` 才额外跑）：
+entries 1000, 1256, 2112, 2236, 2251, 2353, 2368, 2383, 2551, 2587, 2592, 2597（每次 NewObject 新对象，逐条 Save 结果）。
+- 实测：`1000` 通过（`TRIAL OK ... (1000)` 落盘），**1256 崩**。
+- 崩溃日志：`Assertion failed: (Index >= 0) & (Index < ArrayNum)` → `Array index out of bounds: 0 from an array of size 0`
+  callsite PBRecompSmokeCommandlet.cpp:104（TT->ExecuteUbergraph(E)）。原因：entry 1256 走到
+  `CallFunc_GetModeRuleSetting_ReturnValue.RoundsRuleSetting[CurrentRoundCount]`，
+  而我们的占位 `PBGetModeRuleSettingTutorials()` 返回默认 FPBModeRuleSetting（RoundsRuleSetting 是空数组）。
+  → 不是 flow-stack 的问题，是 **native GetModeRuleSetting 未重建** 的占位数据缺口。
+- 处置：trial 改成 `-trials` opt-in；**默认 smoke 重跑 RESULT 0 fail（恢复全绿）**。
+- 下一步线索：要跑 Tutorials 的 1256+ 路径，得先有真正的 GetModeRuleSetting 数据（RoundsRuleSetting 非空）。

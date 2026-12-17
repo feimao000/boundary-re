@@ -94,6 +94,19 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 		T->ExecuteUbergraph_PBGameState_Tutorials_BP(2449);
 		T->ExecuteUbergraph_PBGameState_Tutorials_BP(2500);
 		Out += TEXT("CALL OK PBGameState_Tutorials_BP::ExecuteUbergraph(1140),(2163),(2164),(2398),(2449),(2500)\n");
+
+		if (Params.Contains(TEXT("trials")))
+		{
+			// TRIAL: remaining Tutorials entries, each on a fresh object; save after each call
+			const int32 TrialEntries[] = { 1000, 1256, 2112, 2236, 2251, 2353, 2368, 2383, 2551, 2587, 2592, 2597 };
+			for (int32 E : TrialEntries)
+			{
+				APBGameState_Tutorials_BP_C* TT = NewObject<APBGameState_Tutorials_BP_C>(GetTransientPackage(), NAME_None, RF_Transient);
+				TT->ExecuteUbergraph_PBGameState_Tutorials_BP(E);
+				Out += FString::Printf(TEXT("TRIAL OK PBGameState_Tutorials_BP::ExecuteUbergraph(%d)\n"), E);
+				FFileHelper::SaveStringToFile(Out + TEXT("\nRESULT: partial\n"), *(FPaths::ProjectSavedDir() / TEXT("PBRecompSmoke.txt")));
+			}
+		}
 	}
 
 	Out += FString::Printf(TEXT("\nRESULT: %d fail(s)\n"), Fail);
