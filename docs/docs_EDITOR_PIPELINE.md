@@ -87,7 +87,7 @@ character rows modified = 6
 - `work/mod_weapon_final.pak`（171,469 字节，8 文件）已签名并部署为
   `pakchunk1000-WindowsClient.{pak,sig}`
 - cooked 验证：武器表 23 行含 NOVA-01、角色表 6 行、两张表的**名字表都含 NOVA-01**
-- **游戏未启动**，等用户回来验证
+- **游戏未启动**，待验证
 
 ## 六、待验证
 

@@ -5,7 +5,7 @@
 ✅ **里程碑达成**：原版客户端 → 困难 → lobby(beacon) → travel 7777 → 进局（PlayerCount=2, match_started）。
 （细节见 docs/FIRST-VANILLA-MATCH.md）
 
-❌ **"无法正常对局"根因定位**（用户一直是对的，DS 每局必崩）：
+❌ **"无法正常对局"根因定位**（DS 每局必崩）：
 - **DS 在 match_started 后精确 10 秒崩溃，3/3 复现**（崩溃报告 14:09:23 / 14:26:43 / 14:35:22）
 - 崩溃读取 null+0x118；调用栈穿过我们的 ProcessEvent 钩子（payload+0x14dea，BP 事件记录器 detour）
 - 崩溃函数链（游戏 native）：
@@ -13,9 +13,9 @@
   → `CallFunctionByName(PC, FName@0x145c86310)`（`FUN_141bc43e0`）**返回 null** → `vtable+0x220(ProcessEvent)`
   → **PC::ProcessEvent override `FUN_15c8d00` 读 `[null+0x118]` → AV**
 - `FUN_15a86d0` 逻辑概要：`HasSelectedRole(PlayerState,0x143)`；未选→强制状态；**最后无条件**做
-  `CallFunctionByName(FName@0x145c86310)` + ProcessEvent。⇒ 崩溃与选人分支无关（用户实测选人 UI 正常）。
+  `CallFunctionByName(FName@0x145c86310)` + ProcessEvent。⇒ 崩溃与选人分支无关（实测选人 UI 正常）。
 - FName 槽实测**已初始化**：idx=154041 num=0（不是 None）→ 是"PC 类上找不到该函数"而 null。
-- 用户反馈：**选人 UI 正常；两把枪弹药相同是正常的**（没改枪没开枪）——"枪械 UI 问题"尚未具象化（待截图/描述）。
+- 反馈：**选人 UI 正常；两把枪弹药相同是正常的**（没改枪没开枪）——"枪械 UI 问题"尚未具象化（待截图/描述）。
 
 ## 已就绪/未部署
 
@@ -35,7 +35,7 @@
    UFunction 全名" → 决定修法（补函数/绕分支/让 PC 类正确）。
 3. 备选：ROOM-DIAG 里加 `SDK::FName{154041,0}.ToString()` 直接解析 idx（SDK FName::ToString 走
    `AppendString` 0x19D82B0，安全）。DS 侧 `FNameSlot@5c86310` 槽地址 = imagebase+0x5C86310。
-4. 用户答应给"枪械 UI 问题"截图——那个"小问题"尚未描述清楚。
+4. 待补"枪械 UI 问题"截图——那个"小问题"尚未描述清楚。
 
 ## 今天新增的坑/教训（重要）
 

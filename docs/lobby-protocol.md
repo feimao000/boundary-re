@@ -43,7 +43,7 @@
 
 ## 下一步（一键清单）
 
-1. 用户开一下"自动电脑操作-系统输入"（或在客户端点一下 QUICK MATCH）。
+1. 需要开一下"自动电脑操作-系统输入"（或在客户端点一下 QUICK MATCH）。
 2. 客户端搜索 → join#2 → DS 原生应答 → 栈候选自动打印到 ds_clean_stdout.log。
 3. 用 func_starts.tsv 定位候选所属函数，Ghidra 反编译 → 找"分配/开局"消息构造。
 4. 在诊断 DLL 实现 assignment 注入（或发现 DS 原生就发，只差某个状态位）。
@@ -66,7 +66,7 @@
    StartUnityMatchmaking 只响应**真实硬件点击**（游戏过滤 injected/Synthetic 输入——
    SendInput/mouse_event/postmessage 全部无效）。
 8. **UI 输入结论**：按空格登录页可用合成输入（登录成功多次验证）；
-   主菜单页只认真实输入。若用户开启 DSH Computer Use 的系统输入（systemInput）
+   主菜单页只认真实输入。若开启 DSH Computer Use 的系统输入（systemInput）
    或亲手点击 QUICK MATCH，链路立即闭合。
 
 ## 2026-12-16 上午会话

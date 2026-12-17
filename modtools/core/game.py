@@ -22,7 +22,7 @@ def _try_root(p: Path) -> Path | None:
 
 
 def detect_game_dir() -> str:
-    """尽力自动探测；失败返回空串（UI 会让用户手动选）。"""
+    """尽力自动探测；失败返回空串（UI 里手动选）。"""
     tried: list[Path] = []
     # 1) Steam libraries
     try:

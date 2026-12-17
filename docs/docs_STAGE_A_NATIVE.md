@@ -86,11 +86,11 @@ PropertyConfigID → DT_WeaponConfigDefinition 行 → 数值
 `GetItemDescription("NOVA-01")` 查 `DT_ItemType` / `DT_RawItemType` 查不到
 → 返回默认构造的空 `FPBItemDescription`
 → 按钮的 `DisplayName` / 图标为空
-→ **按钮可能出现但是空白的**，用户在密集列表里看不出来
+→ **按钮可能出现但是空白的**，在密集列表里看不出来
 
 ## 五、未完成
 
 - [ ] 反编译 `GetItemDescription` 本体确认它查哪张表、查不到返回什么
       （符号表地址 0x1BD5980 对应的反编译文件不存在，thunk 0x17D7220 反编译出来是 FName 相关，符号映射不准）
-- [ ] 确认空白按钮假设（需要用户看游戏截图）
+- [ ] 确认空白按钮假设（需要看游戏截图）
 - [ ] `FPBWeaponCustomScope` 的用途（0xF0 字节，配件映射？）

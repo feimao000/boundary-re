@@ -380,7 +380,7 @@ verify_sig.py → VERDICT: PASS
 3. 需要 Steam 客户端配合（Steam 在运行，但游戏可能等待别的条件）
 
 **下一步**：改用 `-FullStdOutLogOutput` + 更长窗口 + 直接查 `Saved/Logs` 下的主日志；
-或请用户手动启动确认。
+或手动启动确认。
 
 ## 十五、实机 A/B 结果（重要，含一次系统死机）
 
@@ -403,7 +403,7 @@ cwd : Binaries\Win64
 
 ### B 侧（把我们 pak 里 DT 的 rowCount 改成 0x7FFFFFFF）——崩溃/死机
 - 第 1 次：进程在到达 listening 前退出
-- 第 2 次：**整台机器死机**（用户报告"刚才死机了"）
+- 第 2 次：**整台机器死机**（实测"刚才死机了"）
 
 原因判断：引擎按 rowCount 去读 21 亿行 → 内存爆炸，
 这**只可能发生在引擎真的打开并解析了我们 pak 里的 DT** 的前提下。
@@ -464,7 +464,7 @@ mod_full.sig   580 字节 / 13 blocks / verify_sig VERDICT: PASS
 
 ### 仍未完成
 客户端内"新武器在武器列表可见"的**直接观察**。
-需要用户启动客户端进对局确认（服务器模式看不到 UI）。
+需要启动客户端进对局确认（服务器模式看不到 UI）。
 
 ## 十七、图鉴数据源确认 + 客户端不读我们的包（关键结论）
 
@@ -477,10 +477,10 @@ mod_full.sig   580 字节 / 13 blocks / verify_sig VERDICT: PASS
 | SPIDER | 92 | — |
 | BILL / RECON-HC / ASSAULT-HC / SUPPORT-HC | 各 46 | — |
 
-**PEACE 的 46 把基础武器与用户截图完全一致**（GSW-AMR、GSW-AR、GSW-CARKIT…）。
+**PEACE 的 46 把基础武器与截图完全一致**（GSW-AMR、GSW-AR、GSW-CARKIT…）。
 `PEACE_GSW-AR` → `WeaponDefinitionID = 'GSW-AR'`。
 
-→ 用户猜测正确：**武器是按角色配置的**，新增武器必须在这张表里给每个角色加行。
+→ 猜想正确：**武器是按角色配置的**，新增武器必须在这张表里给每个角色加行。
 
 ### 完整注册链（已全部实现）
 | 表 | 路径 | 新增 |
@@ -650,7 +650,7 @@ cook（`-cookall`）→ 取 `Saved\Cooked` 的：`DT_WeaponDefinition_Release`�
 - 本地存档 `OwnedItems` ≈ `DT_ItemType` 全表（40459/40462 重合），不是“拥有列表”
 - `DT_ProgressionItem` 里角色前缀行只有 3 个角色有 (PEACE/PROBE/FORT)，隐藏武器为 0 行也照样解锁 → 排除
 
-NOVA-01 仍缺、隐藏武器都有的数据（按用户判断：解锁应与皮肤/配件/涂装无关）：
+NOVA-01 仍缺、隐藏武器都有的数据（按判断：解锁应与皮肤/配件/涂装无关）：
 
 - `DT_WeaponPartSlotPaintingScope` 行
 - `DT_WeaponSuitDefinition` 皮肤（`SkinKP9Original` 等）
@@ -789,7 +789,7 @@ NOVA-01 仍缺、隐藏武器都有的数据（按用户判断：解锁应与皮
 ### 验证
 
 - 把 `PBArmoryManager::HasItem`（实现 `0x1416cdda0`，文件偏移 `0x16CD3A0`）入口改成
-  `mov al,1; ret`（`b0 01 c3`）后启动游戏：**NOVA-01 显示为已解锁**（用户确认）
+  `mov al,1; ret`（`b0 01 c3`）后启动游戏：**NOVA-01 显示为已解锁**（已确认）
 - 说明判定链 `bIsLocked = !HasItem(ItemId)` 正确，唯一问题就是那个默认 OwnedItems 清单里没有 NOVA-01
 
 ### 交付
@@ -810,7 +810,7 @@ NOVA-01 仍缺、隐藏武器都有的数据（按用户判断：解锁应与皮
    改存档/改表均无效，来源未找到（`DefaultConfig` 非磁盘资产、无 ini、无 exe 硬编码）
 5. 打 HasItem 补丁后 NOVA-01 解锁 ✅
 
-## 二十三、新武器不能改装配件（用户实测报告，2026-12-15，暂缓）
+## 二十三、新武器不能改装配件（实测，2026-12-15，暂缓）
 
 现象：NOVA-01、NOVA-02 以及放出来的三把废案武器（RU-KP9/VAP-9、RU-PTRD、RU-TP82）
 都能选中/解锁，但**都不能安装配件**；原版 19 把正常。
@@ -827,4 +827,4 @@ NOVA-01 仍缺、隐藏武器都有的数据（按用户判断：解锁应与皮
 - 验证路径：解 `DT_WeaponPartDefinition` 某行，看武器引用是 FName 字符串还是整数索引；
   若是索引，尝试把新武器插进对应位置（或改配件表条目）
 
-状态：用户明确暂缓，优先推进服务器复刻主线（见 ONLINE_RPC_INVENTORY.md）。
+状态：暂缓，优先推进服务器复刻主线（见 ONLINE_RPC_INVENTORY.md）。

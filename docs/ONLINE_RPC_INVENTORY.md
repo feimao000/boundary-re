@@ -20,7 +20,7 @@
 | 方法 | 状态 | 推测用途 |
 |---|---|---|
 | GetAceId | ❌ | 账号→Ace 反作弊 ID 映射 |
-| GetUserId | ❌ | 账号→平台用户 ID |
+| GetUserId | ❌ | 账号→平台账户 ID |
 
 ### assets.Assets（9）
 | 方法 | 状态 | 备注 |
@@ -119,7 +119,7 @@ CheckVCFromPSN ❌ / UseRedeemCode ❌
 ## 汇总
 
 - 客户端面 69 个：已实现 **25**（36%），缺失 **44**
-- 缺失里剔除内部/遥测/旧版后，**用户可见的功能缺口 ≈ 34 个**：
+- 缺失里剔除内部/遥测/旧版后，**可见的功能缺口 ≈ 34 个**：
   商城 4、聊天频道 7、组队管理 7、对局记录/生涯 4、签到日常 2、挑战 2、兑换码 2、
   账号映射 2、反馈举报 2、局内资产查询 1、专服统计上报 1
 - 已覆盖最好的：匹配（HTTP 面 5/5）、档案/资产（4/9 核心全在）、任务查询、通知
@@ -146,7 +146,7 @@ CheckVCFromPSN ❌ / UseRedeemCode ❌
 
 ## 已知相关 bug（记录）
 
-- 新增武器（NOVA-01/02、废案 RU-KP9/RU-PTRD/RU-TP82）**不能改装配件**（用户实测，2026-12-15）。
+- 新增武器（NOVA-01/02、废案 RU-KP9/RU-PTRD/RU-TP82）**不能改装配件**（实测，2026-12-15）。
   初步怀疑：配件兼容表按武器 ID 或 ini 列表索引匹配，新增武器没有对应条目
   （`DT_WeaponPartDefinition` / `DT_WeaponPartRedirection` / `DT_WeaponSuitDefinition`）。
   已在 docs_WEAPON_ADD_PROGRESS.md 二十三节记录，暂缓。

@@ -235,7 +235,7 @@ Sleep(8000);                      // 等地图加载
 - 注意：`ListenPort` 默认被游戏设成 **1**（`_wtoi(L"Unknown")+1`）。给 DS 命令行加 **`-BeaconPort=15000`**
   后 `ListenPort=15000`，netstat 确认 `0.0.0.0:15000` UDP 被 DS 绑定（`ds_regsrv2_stdout.log`，当前就运行在这套参数下）。
   那个 `BeaconPort=` 字符串在 exe 里确实存在（宽字符串 0x145023...区）→ 引擎的 `AOnlineBeaconHost::GetPort()` 认它。
-- 客户端启动（原版 exe，配置仍是 Mock+LAN），用户点了「困难」：
+- 客户端启动（原版 exe，配置仍是 Mock+LAN），点了「困难」：
   - 自定义 UDP 流程重走：join→ack→roster→**135478 成员同步** 又发了一次（`send local=47584 peer=64326 len=135478`）
   - 但 host 侧 `clients=0` / `pbBeaconClient=0` → **客户端没有连到 beacon**；UI 仍「连接超时」。
 - 结论：RegisterServer 补上后 LobbyBeacon 主机活了（这是第一块骨头），但客户端还不知道/没有去连它。

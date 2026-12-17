@@ -12,8 +12,8 @@
 - 环境：Windows x64、Python 3.12（capstone、pefile、pycryptodome 等）、
   UE 4.27.2（`C:\Users\<你>\Epic Games\UE_4.27`）、Ghidra 12.2 + JDK、Node.js（跑本地 meta 服务器）、
   repak（V11 打包，见 `thirdparty/README.md`）
-- 本仓库脚本里有些写死的本机路径，已用占位符 `C:\Users\USER\...` 表示（`USER` = 你的 Windows 用户名）。
-  复现前请把 `USER` 替换成你自己的用户名（例如 `C:\Users\Alice\Desktop\Daily\RE`）。
+- 本仓库脚本里有些写死的本机路径，已用占位符 `C:\Users\USER\...` 表示（`USER` = 你的 Windows 账户名）。
+  复现前请把 `USER` 替换成你自己的账户名（例如 `C:\Users\Alice\Desktop\Daily\RE`）。
   涉及：`tools/`、`ghidra/` 的批处理、`docs/` 里的示例路径。
 
 ## 1. 解包 / 分析（可选）

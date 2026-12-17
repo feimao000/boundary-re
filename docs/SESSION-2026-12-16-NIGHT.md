@@ -7,7 +7,7 @@
    (`0x1841C80`: `jmp [Object->vtable+0x1000]`) → `FUN_15a86d0`（client 写法：读 PC->InputComponent
    `AActor+0xF8`，DS 上为 null）→ AV 读 null+0x118。
 3. 已排除的伪原因（都实测过）：
-   - 选人超时（用户确认选人 UI 正常）
+   - 选人超时（已确认选人 UI 正常）
    - LateJoin 误触发（`LATEJOIN-DIAG window=0`；且改 strict RoundState 判定）
    - FunctionFlags 异常（读到的 0x01020CC0 是原值左移 2 位的假象，>>2 是正常 NetClient 标志）
    - NetMode 错误（实测局内 PC GetNetMode=1 DedicatedServer）
@@ -19,7 +19,7 @@
 
 ## 当前拦路石：客户端低氧/濒死崩溃
 
-- 进局正常、HUD/武器/倒计时都出来了；**低氧（或濒死）时客户端崩**（用户确认）。
+- 进局正常、HUD/武器/倒计时都出来了；**低氧（或濒死）时客户端崩**（已确认）。
 - 崩溃报告（多个）：GameThread AV（0x4400000328 / 0x0 / 0x30），栈 61 帧全是引擎；
   **无 Payload 帧**（不是我们 DLL 直接调崩）。
 - 栈顶帧在 0x1c49182 / 0x1ccd93a / 0x1ccd96f 等（UMG/tick 相关），共同深栈：
@@ -104,7 +104,7 @@
 
 ## 20:20 ROOT CAUSE FIX（待验证）— 双复制系统打架
 
-用户观察到：名牌不随实体移动、钉在出生点（倒计时结束可移动起）；F 救援无效；低氧崩。
+观察到：名牌不随实体移动、钉在出生点（倒计时结束可移动起）；F 救援无效；低氧崩。
 统一解释成立：**两套复制系统同时跑在同一批连接上**。
 
 - 原版 TickFlush(0x33E05F0) 反编译 L189：`ReplicationDriver->vtable+0x2d8`（= ServerReplicateActors）
@@ -126,7 +126,7 @@
 SDK 全文搜索确认：没有任何类的 0x1A8/0x1C0 同时是 TArray（之前 UCharacterMovementComponent
 类型错位假设不成立——那个对象内存整体是坏的，是引用失效不是字段错位）。
 
-验证预期（用户方便时开一把）：
+验证预期（方便时开一把）：
 - 名牌跟随实体；低氧死亡不崩；F 救援生效
 - 若反而全坏（不出角色/大量东西缺失）→ 说明官方复制没跑（ReplicationDriver 空）→
   保留批处理但修竞态（本帧销毁的 actor 跳过；不与官方抢 channel）

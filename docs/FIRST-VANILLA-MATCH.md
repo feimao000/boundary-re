@@ -92,7 +92,7 @@ PBPlayerState.ClientInitFieldMod            → 配装（field mod）下发
      null 传进 PC::ProcessEvent 覆写（`FUN_15c8d00` 读 null+0x118）→ **DS 进程崩溃**。
    - 客户端从未确认选人：DS 日志 0 条选人相关事件（CanPlayerSelectRole/ServerConfirmRoleSelection 等）。
    - 该分支官方几乎不会走到（玩家会及时选人）→ 游戏自身缺陷路径；我们环境的触发器 =
-     **选人 UI 无法完成确认**（即用户观察到的"枪械 UI 小问题"，实为选人/配装 UI 功能性问题）。
+     **选人 UI 无法完成确认**（即之前观察到的"枪械 UI 小问题"，实为选人/配装 UI 功能性问题）。
    - 修复方向：让选人在 10 秒内完成（排查选人 UI 需要的数据链——DS 的 ModeInfo/PresetName 复制 +
      metaserver 侧 loadout/asset RPC），或 DS 侧补上缺失函数/绕过超时分支。
 2. 枪械 UI（与 1 同源，选人/配装链路）。
@@ -105,7 +105,7 @@ PBPlayerState.ClientInitFieldMod            → 配装（field mod）下发
   的状态机细节未逆向完。
 - 我们的：DS 自兼 lobby（beacon host 与对局同进程）。单房间已可用；多房间/匹配池/重连等未做。
 
-## BRT 房间的反例（用户实测，仅参考不可照抄，2026-12-16）
+## BRT 房间的反例（实测，仅参考不可照抄，2026-12-16）
 BRT 的房间**换角色/换枪的时机**与**自动复活计时**是两条独立计算的线，实测后果：
 1. 玩家死亡后按 ESC 换角色，**换到一半就复活了**（复活定时器不等换装完成）；
 2. 即使换装完成，复活后仍是**死亡前的装备和角色**（换装结果没有绑定到下一次出生）。

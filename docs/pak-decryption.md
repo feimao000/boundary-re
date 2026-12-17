@@ -92,10 +92,10 @@ UpdateGameServerJoinability   ← BP 内直接调用（与 diag 反射实验对�
 
 ## 6. UE-Explorer 运行注意（2026-12-16 实测）
 
-- **必须右键"以管理员身份运行"**（用户实测结论）。exe manifest 本身是 asInvoker，
+- **必须右键"以管理员身份运行"**（实测结论）。exe manifest 本身是 asInvoker，
   但 DSH 沙箱派生的受限 token 直接跑会崩（LogManager 写 `%APPDATA%\EliotVU\UE Explorer\...\Log.txt`
   抛 UnauthorizedAccessException，静态构造失败即退）。
 - DSH/pwsh 的 Start-Process 拉起同样崩（子进程拿到的是未代理的受限 token，写不了 Roaming）。
 - 预创建目录/Log.txt 也救不了（open-for-write 同样被拒）。
-- 唯一可行路径：**用户从 Explorer 以管理员启动**，启动后 AI 通过 CUA 附着操作。
+- 唯一可行路径：**从 Explorer 以管理员启动**，启动后用 CUA 附着操作。
 - 若 CUA 对提权窗口的 UIA 操作被 UIPI 拦截 → 回退：Python 手写 K2 字节码解析器（离线解析 uexp）。
