@@ -423,3 +423,19 @@ entries 1000, 1256, 2112, 2236, 2251, 2353, 2368, 2383, 2551, 2587, 2592, 2597�
 - 现在 `-world` 模式（world + spawn Tutorials GameState + PBGameplayEventManager + rule fixture）下：
   2164/2236/2112/2551/2587/2597/1256 全 OK，RESULT 0 fail。
 - 仍 synthetic：fixture 的 RoundsRuleSetting 是我们造的（RoundTime=120）；真实 ModeRuleSetting 数据（ModeRule 资产/配置）尚未接。
+
+
+## F 第八步：world 模式再验其它类：Range GameState 99/176、GameInstance 300 通过（2026-12-17 23:57）
+- `-world` 模式里加：
+  - `W->SpawnActor<APBGameState_Range_BP_C>()` → `ExecuteUbergraph_PBGameState_Range_BP(99)` → OK
+    （走 UWidgetBlueprintLibrary::Create(this, UUMG_ShootingRangeWidget_C::StaticClass(), nullptr) →
+      ShootingRangeWidget 赋值 → PBAddWidgetToViewport(HUD,0) → 181 return）
+    → 再 `ExecuteUbergraph(176)` → L_10 `ShootingRangeWidget->RemoveFromParent()` → OK（此时非空，world 下 99 创建的）
+  - `NewObject<UPB_GameInstance_C>()` → `ExecuteUbergraph_PB_GameInstance(300)` → OK（L_300 直接 return）
+- 输出：`WORLD Range(99) OK / Range(176) OK / GameInstance(300) OK`，`RESULT: 0 fail(s)`。
+- 未试：
+  - PB_GameInstance 295：ubergraph L_245 的 `local final ReceiveInit()` 很可能调回本类 ReceiveInit 的 UFunction
+    （UGameInstance::ReceiveInit 是 BlueprintImplementableEvent）→ 递归风险；没敢试。
+  - PBPlayerController_Range_BP 213：world 里 PC->Player 为空 → `GetLocalPlayerSubsystem` 返回 null →
+    下一步 `->ExitRange(1.0f)` 会 null 解引用（看 UE 的 USubsystemBlueprintLibrary::GetLocalPlayerSubsystem 实现确认）。
+    需要给世界挂一个 LocalPlayer/GameInstance 才能试。

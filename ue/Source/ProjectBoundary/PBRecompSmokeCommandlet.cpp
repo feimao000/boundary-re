@@ -160,6 +160,17 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 				GS->ExecuteUbergraph_PBGameState_Tutorials_BP(1256);
 				Out += TEXT("WORLD ubergraph(1256) OK (synthetic rule fixture)\n");
 				GPBRecompModeRuleSettingFixtureSet = false;
+				APBGameState_Range_BP_C* RG = W->SpawnActor<APBGameState_Range_BP_C>();
+				if (RG)
+				{
+					RG->ExecuteUbergraph_PBGameState_Range_BP(99);
+					Out += TEXT("WORLD Range(99) OK\n");
+					RG->ExecuteUbergraph_PBGameState_Range_BP(176);
+					Out += TEXT("WORLD Range(176) OK\n");
+				}
+				UPB_GameInstance_C* GI = NewObject<UPB_GameInstance_C>(GetTransientPackage());
+				GI->ExecuteUbergraph_PB_GameInstance(300);
+				Out += TEXT("WORLD GameInstance(300) OK\n");
 			}
 			GEngine->DestroyWorldContext(W);
 			W->DestroyWorld(true);
