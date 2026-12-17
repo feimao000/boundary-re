@@ -452,3 +452,12 @@ entries 1000, 1256, 2112, 2236, 2251, 2353, 2368, 2383, 2551, 2587, 2592, 2597�
   真实 BP 语义（UGameInstance::ReceiveInit 是 BlueprintImplementableEvent；BP override 与 parent 调用的区别）
   还没搞清 —— 疑似这里应当走 parent/基类事件而不是本类 stub。**保持未修**，295 仍然是唯一走不通的 GameInstance entry。
   (300 已通过。)
+
+
+## F 第十步（试后回退）：UPBLocalPlayer 基类 UObject→ULocalPlayer 引起 smoke 回归 → 回退（2026-12-18 00:1x）
+- 想把 PBGenerated 的 `UPBLocalPlayer : UObject` 改成 SDK 的 `ULocalPlayer`（并加 -lp 试 Get_Fader_Widget）。
+- 构建 OK，但 `-world` 回归跑 → **崩**：callstack 在 smoke 的 Check lambda 第 51 行
+  （`NewObject<UObject>(TransientPackage, PBLocalPlayer_BP_C)`）→ ULocalPlayer 子类需要 player/ViewportClient 上下文，
+  在 TransientPackage 下 NewObject 直接崩。UDemoPlayer 的 GetWorld() 也只能经 ViewportClient（null→null）。
+- 处置：**回退**（UPBLocalPlayer 基类改回 UObject；删掉 -lp 试验块）→ 重建 → `-world` 回到 RESULT 0 fail。
+- 结论：ULocalPlayer 这条路要先有 GameViewportClient/LocalPlayer 上下文才行；今天先不动。
