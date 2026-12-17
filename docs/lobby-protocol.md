@@ -66,8 +66,7 @@
    StartUnityMatchmaking 只响应**真实硬件点击**（游戏过滤 injected/Synthetic 输入——
    SendInput/mouse_event/postmessage 全部无效）。
 8. **UI 输入结论**：按空格登录页可用合成输入（登录成功多次验证）；
-   主菜单页只认真实输入。若开启 DSH Computer Use 的系统输入（systemInput）
-   或亲手点击 QUICK MATCH，链路立即闭合。
+   主菜单页只认真实输入。用系统级键鼠输入，或亲手点击 QUICK MATCH，就可以继续。
 
 ## 2026-12-16 上午会话
 
