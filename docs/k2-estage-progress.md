@@ -1,0 +1,357 @@
+# E 阶段：K2 rewrite 进 UE4.27 工程（第一次真工程编译通过）
+
+2026-12-17 22:46。接 `k2-sdkcompile-summary.md`（8 类 / 59 函数对 Dumper SDK 头编译通过）。
+
+## 环境（本轮实测）
+- UE 4.27：`C:\Users\33735\Epic Games\UE_4.27\`（Engine/Build/BatchFiles/Build.bat 存在）
+- 工程：`C:\UEProjects\ProjectBoundary\ProjectBoundary.uproject`
+  模块：`ProjectBoundary`（Engine, UMG, Slate, SlateCore, CommonUI, GameplayAbilities, Niagara, Json …）
+  + `PBDataTable`。`PBGenerated.h`（412 KB，mod 工具自动生成）把 Dumper SDK 的原生类型
+  转成 UCLASS：有 `APBPlayerState`、`APBGameState`、`UPBUserWidget`、`APBGameMode_Menu` …
+  **只有 UPROPERTY 字段，没有方法 / UFUNCTION**（`GetRemainingTime` 等 = 0 命中）。
+  APBPlayerState 在 PBGenerated 里基类是 AActor（SDK 里是 APlayerState）→ 生成器的简化，E 阶段要用时得补。
+- 改动前先跑了一次 UBT：exit 0，`Target is up to date`（1.04 s）→ 管线本身可用。
+
+## 第一个 E 移植：PBGameMode_Menu_BP
+新增（在工程模块 `Source\ProjectBoundary\`）：
+- `PBRecompGameModeMenuBP.h`
+- `PBRecompGameModeMenuBP.cpp`
+
+内容（来自 `RE/out/k2cpp/sdk_compile_test_PBGameMode_Menu_BP_ubergraph.cpp` 的 SDK 类型版）：
+```cpp
+UCLASS()
+class APBGameMode_Menu_BP_C : public APBGameMode_Menu
+{
+    GENERATED_BODY()
+public:
+    APBGameMode_Menu_BP_C();
+    UPROPERTY(EditAnywhere, BlueprintReadWrite) float SkyColor = 0;
+    UPROPERTY(EditAnywhere, BlueprintReadWrite) float SkyColorCache = 0;
+    UPROPERTY(EditAnywhere, BlueprintReadWrite) UMaterialParameterCollection* SkyColorMPC = nullptr;
+    UPROPERTY(Transient) float K2Node_Event_DeltaSeconds = 0;   // BP 持久帧变量 → 成员
+    virtual void BeginPlay() override;     // BP ReceiveBeginPlay → BeginPlay 虚钩子
+    virtual void Tick(float DeltaSeconds) override;  // BP ReceiveTick → Tick 虚钩子
+    void ExecuteUbergraph_PBGameMode_Menu_BP(int32 EntryPoint);
+};
+```
+- `BeginPlay()` → `Super::BeginPlay(); ExecuteUbergraph_PBGameMode_Menu_BP(312);`
+- `Tick(DeltaSeconds)` → `Super::Tick(...); K2Node_Event_DeltaSeconds = DeltaSeconds; ExecuteUbergraph(...255);`
+- 构造函数 `PrimaryActorTick.bCanEverTick = true;`
+- ubergraph 身区：switch(EntryPoint) + labels（从 SDK 版直接搬）。
+
+### E 阶段的改动点（和 SDK 版的差异）
+1. **BP 事件不能用同名 C++ 函数重定义**：UE4.27 AActor 的 `ReceiveBeginPlay()/ReceiveTick(float)`
+   是 `UFUNCTION(BlueprintImplementableEvent)`，protected 且**非 virtual** → 改用原生虚钩子
+   `BeginPlay()` / `Tick(DeltaSeconds)`（UWidget 类同理用 `NativeConstruct/NativeTick`）。
+2. 持久帧变量 `K2Node_Event_DeltaSeconds` → `UPROPERTY(Transient)` 成员。
+3. `SDK_FName("…")` → `FName(TEXT("…"))`（真 UE FName 有 TCHAR* 构造）。
+4. SDK 里 `UGameplayStatics::GetAllActorsWithTag(..., TArray<AActor*>* OutActors)` 的指针参数
+   → 真 UE 是 `TArray<AActor*>& OutActors`（**传引用**，不取地址）。
+5. `UKismetArrayLibrary::Array_IsValidIndex/Array_Get` 在真 UE 里同样是 `TArray<int32>&` 通配声明
+   （custom thunk）→ C++ 里直接换成 `TArray` 自己的 `IsValidIndex(0)` / `operator[0]`（语义等价）。
+6. `(EViewTargetBlendFunction)0` → `EViewTargetBlendFunction::VTBlend_Linear`。
+7. `SkyColorMPC` 对象常量 → `UPROPERTY UMaterialParameterCollection* = nullptr`（资产未接）。
+8. 加了一个 `if (PC != nullptr)` 守卫再调 `SetViewTargetWithBlend`（BP 原版没有；行为边界，要记）。
+
+## 实测证据
+```
+Build.bat ProjectBoundaryEditor Win64 Development -Project=... -WaitMutex -FromMsBuild
+exit=0
+Parsing headers for ProjectBoundaryEditor
+  Running UnrealHeaderTool ... (installed)
+Reflection code generated for ProjectBoundaryEditor in 5.6643859 seconds
+Building ProjectBoundaryEditor...
+ [1/6] ProjectBoundary.init.gen.cpp
+ [2/6] PBRecompGameModeMenuBP.gen.cpp
+ [3/6] PBRecompGameModeMenuBP.cpp
+ [4/6] UE4Editor-ProjectBoundary.lib
+ [5/6] UE4Editor-ProjectBoundary.dll
+ [6/6] ProjectBoundaryEditor.target
+Total execution time: 42.56 seconds
+```
+产物：
+- `Intermediate/Build/Win64/UE4Editor/Inc/ProjectBoundary/PBRecompGameModeMenuBP.gen.cpp` (8991 B)
+  + `PBRecompGameModeMenuBP.generated.h` (4780 B) — UHT 生成了反射代码
+- `Intermediate/Build/Win64/UE4Editor/Development/ProjectBoundary/PBRecompGameModeMenuBP.cpp.obj`
+  （13.7 MB）+ `.gen.cpp.obj`
+- `Binaries/Win64/UE4Editor-ProjectBoundary.dll` 重链接（6,345,728 B，22:46:52）
+
+## 诚实边界
+- 只是**编译通过**（UHT + MSVC + 链接）。**没有**在编辑器里加载/实例化这个类，没有运行时行为验证。
+- `SkyColorMPC = nullptr`，资产没接 → 运行时 GetScalarParameterValue(nullptr, …) 没验证（可能不工作）。
+- `BeginPlay/Tick` 是否真被引擎调用、入口值是否一致，都还没测。
+- 只有 1 个类（3 个函数：ExecuteUbergraph + BeginPlay + Tick）。8 个 SDK 类中其余 7 个还没进 UE 工程。
+- PBGenerated.h 的基类简化（APBPlayerState : AActor）等与 SDK 有差。
+
+## 下一步
+1. 继续把其余 7 个 SDK 类（KillerInfoShowDemo、WaitingToRestartProgress、PBGameState_Range_BP…）
+   按同样方式进 `Source\ProjectBoundary\PBRecomp*.h/.cpp` 编译。
+2. 补 PBGenerated 的缺口（方法/UFUNCTION、APBPlayerState 基类）或在自己的类里补。
+3. F 阶段：进编辑器 / PIE 里实例化、验证事件是否触发、入口值、资源（SkyColorMPC 等资产引用）。
+
+
+## 第二轮 E 移植：WaitingToRestartProgress（2026-12-17 23:0x）
+新增 `Source\ProjectBoundary\PBRecompWaitingToRestartProgress.h/.cpp`：
+`UCLASS() class UWaitingToRestartProgress_C : public UPBUserWidget`
+- UPROPERTY: CountDownText(UTextBlock*), ProgressBar(UImage*), TheTimeOfWaitToRestart, InitTheTimeOfWaitToRestart, DestTime, RemainingTime
+- 持久帧变量：`FGeometry K2Node_Event_MyGeometry; float K2Node_Event_InDeltaTime;`（普通成员）
+- BP Construct → `NativeConstruct()` → ExecuteUbergraph(189)；BP Tick → `NativeTick(MyGeometry, InDeltaTime)` → 存变量 → 699
+- 占位/近似：
+  - native `UPBGameplayStatics::GetModeRuleSetting` 没重建 → `PBGetModeRuleSettingPlaceholder()`（返回默认 FPBModeRuleSetting）
+  - `APBGameState::GetRemainingTime()`（未生成）→ 直接读 `APBGameState::RemainingTime` 字段
+  - 本地化文本 → `FText::FromString(TEXT(" {Time}s"))`；ArgumentName `FString(TEXT("Time"))`；
+    `EFormatArgumentType::Float`、`ETextGender::Masculine`；`TArray.Reset()` 用真 TArray 的 Reset()
+- **构建中发现**：PBGenerated.h 里 `GENERATED_BODY()` 之后的字段是 class 默认 private → 编译报
+  “APBGameState::RemainingTime 无法访问 private 成员”。
+  修复：给 PBGenerated.h 每个 `GENERATED_BODY()` 后加 `public:`（1263 处），仅改访问权限、不改布局。
+- 重建结果：exit 0，10 actions，Total 101.91 s（PBGenerated.gen.cpp 等因头文件改动重编）。
+  产物：PBRecompWaitingToRestartProgress.gen.cpp + obj + DLL 重链接。
+
+
+## 第三轮 E 移植：KillerInfoShowDemo（2026-12-17 23:0x）
+新增：
+- `PBRecompKillerInfoShowDemo.h/.cpp` — `UCLASS() UKillerInfoShowDemo_C : UPBUserWidget`
+  UPROPERTY: MemberBGImage(UImage*), Num(UTextBlock*), RoleIcon(UImage*), UMG_STD_Text(UUMG_STD_Text_C*)
+  `NativeConstruct()` → ExecuteUbergraph_KillerInfoShowDemo(10)；UpdateContent(APBPlayerState*)
+- `PBRecompUMGSTDText.h/.cpp` — 最小 stub `UUMG_STD_Text_C : UPBUserWidget`，只声明
+  `UpdateText(const FText&, bool)`（空实现占位；该 BP 类不在 31 类 rewrite 集里）
+- UpdateContent 的 UE 版：`IsValid(KillerPlayerState)`（UE 全局）、`KillerPlayerState->GetPlayerName()`、
+  `UKismetTextLibrary::Conv_StringToText`、`UMG_STD_Text->UpdateText(Text, false)`、
+  `UDataTableFunctionLibrary::GetDataTableRowFromName(Table, RowName, OutRow)`（真 UE 是**引用**）、
+  `RoleIcon->SetBrushFromSoftTexture(OutRow.Description.SmallTexture, false)`
+- 对象常量 `DT_CharacterDefinition` → `static UDataTable* = nullptr` 占位
+
+### PBGenerated.h 的两个修复（E 移植发现生成器缺口）
+1. `class APBPlayerState : public AActor` → `: public APlayerState`（SDK 里是 APlayerState；改后才有
+   `APlayerState::GetPlayerName()`）。编译通过（APlayerState 派生自 AActor，不影响其它引用）。
+2. APBPlayerState 补了 `UPROPERTY FName PossessedCharacterId;`（SDK 有、生成器漏了）。
+
+构建：exit 0，14 actions，106.77 s（PBGenerated.gen.cpp 等重编）。现在 UE 工程里有 3 个 BP 类：
+PBGameMode_Menu_BP、WaitingToRestartProgress、KillerInfoShowDemo + 1 个 stub widget UMG_STD_Text_C。
+
+### 诚实边界
+- KillerInfoShowDemo：DT_CharacterDefinition=nullptr、UMG_STD_Text::UpdateText 是空占位 → 运行时行为未验证/不完整
+- 仍只是编译级；没有实例化/运行时测试。
+
+
+## 第四轮 E 移植：PBGameState_Range_BP（2026-12-17 23:0x）
+新增：
+- `PBRecompPBGameStateRangeBP.h/.cpp` — `UCLASS() APBGameState_Range_BP_C : APBGameState_Range`
+  - UPROPERTY `UUMG_ShootingRangeWidget_C* ShootingRangeWidget`; 持久帧变量 `EEndPlayReason::Type K2Node_Event_EndPlayReason`
+  - `BeginPlay()` → ExecuteUbergraph(99)；`EndPlay(EndPlayReason)` → 存变量 → ExecuteUbergraph(176)
+  - ubergraph 身区：99 → UWidgetBlueprintLibrary::Create(this, UUMG_ShootingRangeWidget_C::StaticClass(), nullptr)
+    → cast → 51 → PBAddWidgetToViewport(EWidgetContainerType::HUD, 0) → 181；176 → 10 → RemoveFromParent
+- `PBRecompUMGShootingRangeWidget.h` — stub `UUMG_ShootingRangeWidget_C : UPBUserWidget`（空类）
+- `PBRecompUserWidgetExt.cpp` — 补 native 方法实现 `UPBUserWidget::PBAddWidgetToViewport(ContainerType, ZOrder)`
+  （占位：近似成 AddToViewport(ZOrder)，忽略 ContainerType）
+- **PBGenerated.h patch**：给 UPBUserWidget 加回 `void PBAddWidgetToViewport(EWidgetContainerType, int32);` 声明
+  （SDK 有、生成器漏方法）；EWidgetContainerType 枚举在 PBGenerated 里本来就有（HUD=0…）
+
+构建：exit 0，18 actions，107.04 s。E 阶段已有 4 个 BP 类进 UE 工程：
+PBGameMode_Menu_BP、WaitingToRestartProgress、KillerInfoShowDemo、PBGameState_Range_BP
+(+ UMG_STD_Text_C、UMG_ShootingRangeWidget_C 两个 stub widget 类)。
+
+
+## 第五轮 E 移植：PB_GameInstance（2026-12-17 23:03）
+新增：
+- `PBRecompPBGameInstance.h/.cpp` — `UCLASS() UPB_GameInstance_C : UPBGameInstance`
+  - UPROPERTY `UUMG_WaterMark_C* WaterMarkWidget`
+  - 函数：ExecuteUbergraph_PB_GameInstance、ReceiveInit()(→295)、WaterMarkValidityCheck()(→300)
+  - ubergraph: 295→245: ReceiveInit() → IsDedicatedServer → 否→164: BindUFunction("WaterMarkValidityCheck")
+    + K2_SetTimerDelegate(delegate,0.25f,true,0,0) → 10: GetPlayerController(0) →
+    UWidgetBlueprintLibrary::Create(this, UUMG_WaterMark_C::StaticClass(), PC) → WaterMarkWidget →
+    PBAddWidgetToViewport(EWidgetContainerType::Menu, 500) → 300
+- `PBRecompUMGWaterMark.h` — stub `UUMG_WaterMark_C : UPBUserWidget`
+- **真 UE delegate**：SDK 版的 TDelegate<void()> + BindUFunctionProxy 占位 → UE 版 `FTimerDynamicDelegate`
+  + 真 `BindUFunction(this, FName(TEXT("WaterMarkValidityCheck")))`；
+  `UKismetSystemLibrary::K2_SetTimerDelegate(FTimerDynamicDelegate, float, bool, float, float)` 真签名一致
+- `(EWidgetContainerType)1` → `EWidgetContainerType::Menu`
+
+构建：exit 0，7 actions，38.46 s。E 阶段 5 个 BP 类进 UE 工程（PBGameMode_Menu_BP、WaitingToRestartProgress、
+KillerInfoShowDemo、PBGameState_Range_BP、PB_GameInstance）+ 3 个 stub widget 类（UMG_STD_Text_C、
+UMG_ShootingRangeWidget_C、UMG_WaterMark_C）。
+剩 3 个 SDK 类：PBPlayerController_Range_BP（基类 APlayerController_BP_C 不在 PBGenerated）、
+PBLocalPlayer_BP、PBGameState_Tutorials_BP。
+
+
+## 第六轮 E 移植：PBPlayerController_Range_BP（2026-12-17 23:1x）
+新增：
+- `PBRecompPBPlayerControllerRangeBP.h/.cpp` — `UCLASS() APBPlayerController_Range_BP_C : APlayerController_BP_C`
+  UPROPERTY: FaderWidget(UBlackFader_C*), ShootingRangePanel(UUMG_ShootingRangeWidget_C*),
+  SettingPanel(UUMG_CommonSetting_C*), HitTargetFeedbackForkWidget(UUMG_InGameUI_HitTargetFeedbackFork_C*), IsExitingRange
+  函数：ExecuteUbergraph(entries 208/213), K2_InputKeyToExitRange(→213), K2_ToggleSettingPanel(→208),
+  PBPlayerController_Range_BP_AutoGenFunc → SettingPanel->SetVisibility(ESlateVisibility::Collapsed)（=1）,
+  UWidgetBlueprintLibrary::SetInputMode_GameOnly(this), bShowMouseCursor=false
+  ubergraph: 10 → USubsystemBlueprintLibrary::GetLocalPlayerSubsystem(this, UPBCustomizeUIManager_BP_C::StaticClass())
+    → Cast → ExitRange(1.0f) → 248；82 → UFL_PlaySoundFunction_C::TriggerEventUISound(FName("UI_Switch_ToSetting"), this)
+    → GetLocalPlayerSubsystem(..., UPBMainMenuManager_BP_C::StaticClass()) → Cast → PushInGameMenu(UUMG_CommonSetting_InRange_C::StaticClass())
+    → 248；208 → 82；213 → if(!IsExitingRange) → 232: IsExitingRange=true → 10
+- `PBRecompStubs.h/.cpp`（**8 个 stub 类**，PBPlayerController 依赖、不在 31 类集里）：
+  APlayerController_BP_C : APBPlayerController；
+  UBlackFader_C : UPBUserWidget (Fade)；
+  UUMG_CommonSetting_C : UPBCommonSettingWidget；
+  UUMG_CommonSetting_InRange_C : UPBCommonSettingWidget；
+  UUMG_InGameUI_HitTargetFeedbackFork_C : UPBUserWidget；
+  UPBCustomizeUIManager_BP_C : ULocalPlayerSubsystem (ExitRange)；
+  UPBMainMenuManager_BP_C : ULocalPlayerSubsystem (PushInGameMenu(TSubclassOf<UCommonActivatableWidget>))；
+  UFL_PlaySoundFunction_C : UBlueprintFunctionLibrary (static TriggerEventUISound)
+  方法都是空实现占位。
+### 修复（PBGenerated 生成器简化）
+- `class APBPlayerController : public AActor` → `: public APlayerController`（SDK 里是 APlayerController）。
+  否则 `SetInputMode_GameOnly(this)`/`GetLocalPlayerSubsystem(this,…)`（要 UObject*）都编不过，bShowMouseCursor 也没有。
+- 首次编译错：PBRecompPBPlayerControllerRangeBP.h 忘了 include "PBRecompStubs.h"（基类 APlayerController_BP_C 的定义）。
+### 构建
+- 中途 tool call 被中断（无结果）→ 重跑 UBT，exit 0，4 actions，91.42 s（PBGenerated.gen.cpp 因基类改动重编），DLL 重链接。
+### 诚实边界
+- 8 个 stub 的方法全是空实现；USubsystemBlueprintLibrary::GetLocalPlayerSubsystem 可能返回 null，
+  `->ExitRange`/`->PushInGameMenu` 没做 null 检查（BP 原样）→ 运行时未验证。
+- `APBPlayerController` 基类一改，PBGenerated 里所有引用该类的其它生成代码也一起重编通过（编译级）。
+
+
+## 第七轮 E 移植：PBLocalPlayer_BP（2026-12-17 23:1x）
+新增 `PBRecompPBLocalPlayerBP.h/.cpp` — `UCLASS() UPBLocalPlayer_BP_C : UPBLocalPlayer`（PBGenerated 里基类是 UObject，
+SDK 是 ULocalPlayer，暂未改），11 个函数全部：
+- 9 个 stub：CustomEvent_0()(→1115)、K2_UpdateChatUIVisibility(ESlateVisibility)(→1065)、
+  K2_GoToShowRoom/Range/MainMenu(float)(→991/917/843)、K2_MatchHasEnded(838)、K2_MatchHasStarted(833)、
+  OnConfirmFromUI(bool bYES)(→809)、K2_SetConfirmPage(684)
+- Get_Fader_Widget()：UWidgetBlueprintLibrary::Create(this, UBlackFader_C::StaticClass(), nullptr) →
+  FaderWidget->PBAddWidgetToViewport(EWidgetContainerType::Loading, 0) → return FaderWidget
+- ExecuteUbergraph（9 entries 684/809/833/838/843/917/991/1065/1115）
+- 持久帧变量 4 个 float + bool bYes + ESlateVisibility → 成员
+- **delegate**：SDK 的 TDelegate<void()/void(bool)> + proxy 占位 → UE 的 `FScriptDelegate` +
+  真 `BindUFunction(this, FName(TEXT("OnConfirmFromUI")))`；`ConfirmPage->JustClose.Add(delegate)`
+
+### 新增 stub/补丁
+- `PBRecompStubs.h/.cpp`：`UCard_ConfirmPage_C : UPBCommonActivatableWidget`（Set_Info 8 参 + `TArray<FScriptDelegate> JustClose` 占位）、
+  `UUMG_Chat_InMatching_C : UPBUserWidget`
+- PBGenerated 的 UPBLocalPlayer 补：`UPROPERTY FConfirmInfo CurrentConfirmInfo;` + 方法声明
+  `void OnlyCloseConfirmPage();` `void ClickButton(bool bClickConfirm);`
+- `PBRecompLocalPlayerExt.cpp`：这两个 native 方法空实现占位
+- EWidgetContainerType::InGameMenu(2) / Loading(5)
+
+构建：exit 0，28 actions，116.76 s（PBGenerated 改动 → 大规模重编）。
+E 阶段现 **7/8 个 SDK 类**进 UE 工程；只剩 `PBGameState_Tutorials_BP`（29 函数，最大）。
+### 诚实边界
+- UCard_ConfirmPage_C / UUMG_Chat_InMatching_C / UBlackFader_C 的 BP 逻辑都没重建（方法空占位）
+- JustClose 用 TArray<FScriptDelegate> 近似（SDK 是 multicast delegate）；真实绑定/触发未验证
+- UPBLocalPlayer 基类仍是 UObject（SDK=ULocalPlayer），运行时 GetWorld 相关可能不对
+
+
+## 第八轮 E 移植：PBGameState_Tutorials_BP — 8/8 SDK 类全部进 UE4.27 工程（2026-12-17 23:23）
+新增 `PBRecompPBGameStateTutorialsBP.h/.cpp` — `UCLASS() APBGameState_Tutorials_BP_C : APBGameState`
+- 本地 UENUM `Enum_GameStateLastMusicTime` (0,1,2,3)（SDK 的 BP 用户枚举）
+- UPROPERTY 成员：TopScoreBoardWidgetClass(UClass*), TopScoreBoardWidget(UPBTopScoreBoardWidget*),
+  RoundResultWidget(UEffect_SubWinBoard_C*), CountDownWidget(UCountDown_C*), CurrentGameStateWidget(UPBUserWidget*),
+  SelectStartSpotsViewWidget(UUserWidget*), FinishAnimationNameInRoundResultWidget(FName),
+  SoundConfig(Enum_GameStateLastMusicTime), MatchResultWidget(UEffect_WinBoard_C*)
+- 29 个函数全：ubergraph (18 entries, 135 条语句)，9 个 K2_* stubs，PlaySoundAtLast30s/60s/90s，
+  ClientInit/CommonInit/CreateWidgets/ServerInit，IsLastRound(bool*) const，
+  RemoveMatchState/ShowCurrentGameStateWidget/ShowCountDownWidget/ToggleGameEffectWidget，
+  Prohibit_Players_from_Joining_the_Match，4 个 Remove*WhenStateChanged(FName)
+  （ReceiveBeginPlay → BeginPlay override；ReceiveDestroyed → Destroyed override）
+- delegate: ubergraph 的 8 个 delegate 变量 → FScriptDelegate（BindUFunction 真 UE），
+  其中 K2Node_CreateDelegate_OutputDelegate_8 用于 K2_SetTimerDelegate → **FTimerDynamicDelegate**
+- `StateHasChangedEvent` → PBGenerated 的 UPBGameplayEventManager 补字段 `TArray<FScriptDelegate> StateHasChangedEvent`
+  （Add/Remove → TArray 方法；SDK 是 multicast delegate）
+- PBGenerated 补：UPBWidget::UpdateMemberIcons() 声明、APBGameMode::UpdateGameServerJoinability(bool) 声明
+  → `PBRecompNativeExt2.cpp` 空实现
+- 新 stub 类：UCountDown_C, UEffect_SubWinBoard_C(Init(FName), StartShow()), UEffect_WinBoard_C
+  （含 UFL_PlaySoundFunction_C 加 StopCurrentBGMusic/ClearAllSoundsAndVoices/TriggerEvent_GameMusic 静态方法）
+- 占位 helper：PBGetModeRuleSettingTutorials（FPBModeRuleSetting 默认）、PushExecutionFlow/PopExecutionFlow、
+  K2_SetRoundEventTimerDelegate(FScriptDelegate,...)
+- 编译修：未用 label L_1412/L_2602（flow-stack 目标）删掉；删 SDK stubs 里 ReceiveBeginPlay/ReceiveDestroyed 旧定义；
+  logic 里 delegate 声明 `TDelegate<void(FName)>` 漏替换 → FScriptDelegate
+
+构建：首轮 exit 6（4 类错误），修后 exit 0，4 actions，27.60 s。
+**E 阶段达成：8/8 个 SDK 覆盖类（59 函数）都在 C:\UEProjects\ProjectBoundary 的 UE4.27 Editor target 里编译通过。**
+
+### 诚实边界（E 完成 = 编译级）
+- 全部是编译通过；没有任何运行时/编辑器实例化验证（F 阶段尚未开始）。
+- 大量 stub 空实现：UFL_PlaySoundFunction_C, UCard_ConfirmPage_C, UCountDown_C, UEffect_* 等；PBAddWidgetToViewport→AddToViewport 近似；
+  PBGetModeRuleSetting 返回默认；Push/Pop/PBGetModeRuleSetting/K2_SetRoundEventTimerDelegate 都是占位；
+  StateHasChangedEvent 是 TArray<FScriptDelegate> 近似（Add 添加，Remove 按相等移除）。
+- PBGenerated.h 被我们改过：public:（1263 处）、APBPlayerState 基类+PossessedCharacterId、APBPlayerController 基类、
+  APBPlayerState→APlayerState、UPBUserWidget::PBAddWidgetToViewport 声明、UPBLocalPlayer CurrentConfirmInfo/OnlyCloseConfirmPage/ClickButton、
+  UPBGameplayEventManager::StateHasChangedEvent、UPBWidget::UpdateMemberIcons、APBGameMode::UpdateGameServerJoinability。
+  这些是生成器的缺口，我们自己补回（不一定与真实引擎一致）。
+- UPBLocalPlayer 基类仍是 UObject（SDK=ULocalPlayer），未修。
+
+
+## F 起步：UE4Editor-Cmd 真跑 reflection smoke test（2026-12-17 23:25）
+新增 `PBRecompSmokeCommandlet.h/.cpp`（`UPBRecompSmokeCommandlet : UCommandlet`）：
+对 8 个移植类各做 `XXX::StaticClass()` → `GetDefaultObject()` → `NewObject<UObject>(GetTransientPackage(), C)`
+→ `IsA(C)`，结果写 `C:\UEProjects\ProjectBoundary\Saved\PBRecompSmoke.txt`。
+
+执行：
+```
+UE4Editor-Cmd.exe C:\UEProjects\ProjectBoundary\ProjectBoundary.uproject -run=PBRecompSmoke -stdout -unattended -nosplash -log
+```
+结果（Saved/PBRecompSmoke.txt，实测）：
+```
+OK   PBGameMode_Menu_BP : class=PBGameMode_Menu_BP_C cdo=Default__PBGameMode_Menu_BP_C instance=... isA=1 super=PBGameMode_Menu
+OK   WaitingToRestartProgress : class=WaitingToRestartProgress_C ... super=PBUserWidget
+OK   KillerInfoShowDemo : ... super=PBUserWidget
+OK   PBGameState_Range_BP : ... super=PBGameState_Range
+OK   PB_GameInstance : ... super=PBGameInstance
+OK   PBPlayerController_Range_BP : ... super=PlayerController_BP_C
+OK   PBLocalPlayer_BP : ... super=PBLocalPlayer
+OK   PBGameState_Tutorials_BP : ... super=PBGameState
+RESULT: 0 fail(s)
+```
+→ 8/8 UClass 反射注册成功、CDO 创建成功、NewObject 实例创建成功、IsA 为真。
+
+注意：进程 exit code=1，不是 smoke 失败（RESULT 0 fail）；日志显示 `Failure - 1053 error(s)`
+来自引擎启动时扫描 Content 的 `LogAssetRegistry: Error: ... has malformed tag`（既有的 mod 工程内容问题，与本次改动无关）。
+
+### 诚实边界
+- 只做了类加载/实例化 smoke：没有调用任何移植后的函数（NativeConstruct/Tick/事件/委托/资产绑定全未跑）。
+- 这些类没有在世界里被 spawn，没有 GameMode/PlayerController 挂钩 → 「可启动、可进对局」(F) 还远。
+- Content 里 1053 个 malformed tag 原因是既有的（资产来自 mod 实验），不是这轮引入。
+
+
+## F 第二步：函数级调用 smoke（2026-12-17 23:3x）
+扩展 `PBRecompSmokeCommandlet`：在新建实例上调用「无世界上下文也安全早退」的 ubergraph 入口：
+- APBGameMode_Menu_BP_C::ExecuteUbergraph_PBGameMode_Menu_BP(255)
+- UKillerInfoShowDemo_C::ExecuteUbergraph_KillerInfoShowDemo(10)；UpdateContent(nullptr)
+- UPBLocalPlayer_BP_C::ExecuteUbergraph_PBLocalPlayer_BP(1115)；(838)
+- UWaitingToRestartProgress_C::ExecuteUbergraph_WaitingToRestartProgress(189)；(699)
+（这些路径走 EqualEqual_FloatFloat(0,0)→return / IsValid(null)→return / GetGameState→Cast(null)→return）
+实测 Saved/PBRecompSmoke.txt 追加：
+```
+CALL OK PBGameMode_Menu_BP::ExecuteUbergraph(255)
+CALL OK KillerInfoShowDemo::ExecuteUbergraph(10), UpdateContent(nullptr)
+CALL OK PBLocalPlayer_BP::ExecuteUbergraph(1115), (838)
+CALL OK WaitingToRestartProgress::ExecuteUbergraph(189), (699)
+RESULT: 0 fail(s)
+```
+→ commandlet 进程没崩（cmd exit 1 仍是既有 Content malformed tag 的启动错误）。
+
+### 未敢调用的入口（会崩/语义不对，原因）
+- PBGameState_Range_BP 99/176：Create/RemoveFromParent 要世界/控件为空；会 nullptr 解引用
+- PBPlayerController_Range_BP 208/213：GetLocalPlayerSubsystem 返回空后 `->ExitRange`/`->PushInGameMenu` 直接解引用
+- PBGameState_Tutorials_BP 各入口：`PopExecutionFlow` 占位是空函数 → IsValid 失败后不会跳出，继续 null 解引用
+- PB_GameInstance 295/300：ubergraph 245 行调用 ReceiveInit() → 会被我们 stub 的 ReceiveInit 再次 ExecuteUbergraph(295) → 递归
+- 这些说明 PushExecutionFlow/PopExecutionFlow 的语义在 E 阶段是被占位掉的（真实的 BP flow 栈跳转没有还原）
+
+
+## F 第三步：还原 PushExecutionFlow / PopExecutionFlow 的语义（2026-12-17 23:4x）
+UE4.27 的 `UObject::execPushExecutionFlow` / `execPopExecutionFlow`（ScriptCore.cpp 2445-2469）：
+- FlowStack 就是 `TArray<int32>` 偏移栈：Push 把 code offset 压栈继续执行；Pop 弹栈并 `Code = &Script[Offset]` 跳过去；
+  空栈 → Error 日志后继续。
+- BP ubergraph 入口先 `PushExecutionFlow(2602)` 再 ComputedJump(EntryPoint)；早退时 PopExecutionFlow 回到 2602。
+  中间还有 `PushExecutionFlow(1412)`。
+
+我们在 C++ 里建模（改 PBRecompPBGameStateTutorialsBP.cpp 的 ExecuteUbergraph）：
+- `TArray<int32> FlowStack; int32 FlowPC = EntryPoint; FlowStack.Push(2602); goto Dispatch;`
+  `Dispatch: switch (FlowPC) { …entries + case 1412: goto L_1412; case 2602: goto L_2602; default: return; }`
+- `PushExecutionFlow(N)` → `FlowStack.Push(N);`
+- `PopExecutionFlow();` → `if (FlowStack.Num() > 0) { FlowPC = FlowStack.Pop(); goto Dispatch; }`
+- 补回之前因「unused label」删掉的 `L_1412:`（Before EqualEqual_IntInt(CurrentRoundCount,0)）和 `L_2602:`（final return）
+- 删掉原先空的 Push/Pop 占位函数
+- 修正顺序：原 SDK 生成时把 switch 放在 Push(2602) 之前（错），现在先 Push 再 Dispatch。
+
+**实测**（同轮）：在 PBRecompSmokeCommandlet 里加 Tutorials 的 6 个安全 entry 调用：
+1140(ReceiveBeginPlay 路径), 2163(ReceiveDestroyed), 2164(K2_UpdateTeamMemberInfo), 2398/2449/2500(PlaySoundAtLast30s/60s/90s)
+→ Saved/PBRecompSmoke.txt 追加 `CALL OK PBGameState_Tutorials_BP::ExecuteUbergraph(1140),(2163),(2164),(2398),(2449),(2500)`，
+   commandlet 没崩，RESULT 0 fail；build exit 0。
+（这些 path 里 IsValid(null)→Pop→回到 2602→return，正是 flow 语义修复才不崩。）

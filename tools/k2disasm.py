@@ -358,8 +358,9 @@ def main():
     n = 0
     try:
         while dis.r.pos < dis.r.limit:
+            p0 = dis.r.pos                      # [RE 2026-12-17] label is the START offset, was end pos
             s = dis.expr(0)
-            dis.lines.append("[%04d] %s" % (dis.r.pos, s))
+            dis.lines.append("[%04d] %s" % (p0, s))
             n += 1
             if n > 4000: break
     except Exception as e:

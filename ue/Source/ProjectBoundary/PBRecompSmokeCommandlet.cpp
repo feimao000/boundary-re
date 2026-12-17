@@ -1,0 +1,103 @@
+// F-stage start: reflection-loading smoke test for the 8 ported BP classes.
+#include "PBRecompSmokeCommandlet.h"
+
+#include "Misc/FileHelper.h"
+#include "Misc/Paths.h"
+
+#include "PBRecompGameModeMenuBP.h"
+#include "PBRecompWaitingToRestartProgress.h"
+#include "PBRecompKillerInfoShowDemo.h"
+#include "PBRecompPBGameStateRangeBP.h"
+#include "PBRecompPBGameInstance.h"
+#include "PBRecompPBPlayerControllerRangeBP.h"
+#include "PBRecompPBLocalPlayerBP.h"
+#include "PBRecompPBGameStateTutorialsBP.h"
+
+DEFINE_LOG_CATEGORY_STATIC(LogPBRecompSmoke, Log, All);
+
+UPBRecompSmokeCommandlet::UPBRecompSmokeCommandlet()
+{
+	IsClient = false;
+	IsServer = false;
+	IsEditor = true;
+	LogToConsole = true;
+}
+
+int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
+{
+	FString Out;
+	int32 Fail = 0;
+
+	auto Check = [&](const TCHAR* Label, UClass* C)
+	{
+		if (!C)
+		{
+			Out += FString::Printf(TEXT("FAIL %s : StaticClass() == nullptr\n"), Label);
+			++Fail;
+			return;
+		}
+		UObject* CDO = C->GetDefaultObject();
+		if (!CDO)
+		{
+			Out += FString::Printf(TEXT("FAIL %s : GetDefaultObject() == nullptr\n"), Label);
+			++Fail;
+			return;
+		}
+		UObject* Inst = NewObject<UObject>(GetTransientPackage(), C, NAME_None, RF_Transient);
+		if (!Inst)
+		{
+			Out += FString::Printf(TEXT("FAIL %s : NewObject() returned nullptr\n"), Label);
+			++Fail;
+			return;
+		}
+		const bool bIsA = Inst->IsA(C);
+		Out += FString::Printf(TEXT("OK   %s : class=%s cdo=%s instance=%s isA=%d super=%s\n"),
+			Label, *C->GetName(), *CDO->GetName(), *Inst->GetName(), bIsA ? 1 : 0,
+			C->GetSuperClass() ? *C->GetSuperClass()->GetName() : TEXT("null"));
+	};
+
+	Check(TEXT("PBGameMode_Menu_BP"), APBGameMode_Menu_BP_C::StaticClass());
+	Check(TEXT("WaitingToRestartProgress"), UWaitingToRestartProgress_C::StaticClass());
+	Check(TEXT("KillerInfoShowDemo"), UKillerInfoShowDemo_C::StaticClass());
+	Check(TEXT("PBGameState_Range_BP"), APBGameState_Range_BP_C::StaticClass());
+	Check(TEXT("PB_GameInstance"), UPB_GameInstance_C::StaticClass());
+	Check(TEXT("PBPlayerController_Range_BP"), APBPlayerController_Range_BP_C::StaticClass());
+	Check(TEXT("PBLocalPlayer_BP"), UPBLocalPlayer_BP_C::StaticClass());
+	Check(TEXT("PBGameState_Tutorials_BP"), APBGameState_Tutorials_BP_C::StaticClass());
+
+	// ---- function-level smoke: call ubergraph entries that safely early-return on null state ----
+	{
+		APBGameMode_Menu_BP_C* O = NewObject<APBGameMode_Menu_BP_C>(GetTransientPackage(), NAME_None, RF_Transient);
+		O->ExecuteUbergraph_PBGameMode_Menu_BP(255);
+		Out += TEXT("CALL OK PBGameMode_Menu_BP::ExecuteUbergraph(255)\n");
+
+		UKillerInfoShowDemo_C* K = NewObject<UKillerInfoShowDemo_C>(GetTransientPackage(), NAME_None, RF_Transient);
+		K->ExecuteUbergraph_KillerInfoShowDemo(10);
+		K->UpdateContent(nullptr);
+		Out += TEXT("CALL OK KillerInfoShowDemo::ExecuteUbergraph(10), UpdateContent(nullptr)\n");
+
+		UPBLocalPlayer_BP_C* L = NewObject<UPBLocalPlayer_BP_C>(GetTransientPackage(), NAME_None, RF_Transient);
+		L->ExecuteUbergraph_PBLocalPlayer_BP(1115);
+		L->ExecuteUbergraph_PBLocalPlayer_BP(838);
+		Out += TEXT("CALL OK PBLocalPlayer_BP::ExecuteUbergraph(1115), (838)\n");
+
+		UWaitingToRestartProgress_C* W = NewObject<UWaitingToRestartProgress_C>(GetTransientPackage(), NAME_None, RF_Transient);
+		W->ExecuteUbergraph_WaitingToRestartProgress(189);
+		W->ExecuteUbergraph_WaitingToRestartProgress(699);
+		Out += TEXT("CALL OK WaitingToRestartProgress::ExecuteUbergraph(189), (699)\n");
+
+		APBGameState_Tutorials_BP_C* T = NewObject<APBGameState_Tutorials_BP_C>(GetTransientPackage(), NAME_None, RF_Transient);
+		T->ExecuteUbergraph_PBGameState_Tutorials_BP(1140);
+		T->ExecuteUbergraph_PBGameState_Tutorials_BP(2163);
+		T->ExecuteUbergraph_PBGameState_Tutorials_BP(2164);
+		T->ExecuteUbergraph_PBGameState_Tutorials_BP(2398);
+		T->ExecuteUbergraph_PBGameState_Tutorials_BP(2449);
+		T->ExecuteUbergraph_PBGameState_Tutorials_BP(2500);
+		Out += TEXT("CALL OK PBGameState_Tutorials_BP::ExecuteUbergraph(1140),(2163),(2164),(2398),(2449),(2500)\n");
+	}
+
+	Out += FString::Printf(TEXT("\nRESULT: %d fail(s)\n"), Fail);
+	FFileHelper::SaveStringToFile(Out, *(FPaths::ProjectSavedDir() / TEXT("PBRecompSmoke.txt")));
+	UE_LOG(LogPBRecompSmoke, Display, TEXT("%s"), *Out);
+	return Fail == 0 ? 0 : 1;
+}
