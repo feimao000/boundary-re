@@ -384,3 +384,26 @@ entries 1000, 1256, 2112, 2236, 2251, 2353, 2368, 2383, 2551, 2587, 2592, 2597�
 - 2551：→ L_708 → Create WinBoard/操作，空指针
 → 结论：flow-stack 语义已 OK（之前崩溃的 1140/2163/2164 等已能过）；剩下崩的都是「无世界/空 widget / 占位数据」
   的 F 阶段运行时缺口，不是 ubergraph 逻辑本身。
+
+
+## F 第六步：-world 模式 — 造真 UWorld + spawn GameState，之前崩的 widget 链现在过了（2026-12-17 23:47）
+给 smoke 加 `-world` opt-in：按 AudioMixerCommandlet 的范例
+`UWorld::CreateWorld(EWorldType::Game,true)` → `GEngine->CreateNewWorldContext(Game)` → `SetCurrentWorld(W)`
+→ `FURL URL; W->InitializeActorsForPlay(URL)` → `W->SpawnActor<APBGameState_Tutorials_BP_C>()` → `W->BeginPlay()`
+→ 调用 ubergraph 入口 → `GEngine->DestroyWorldContext(W); W->DestroyWorld(true);`
+
+进展：
+- 初次 -world：`WORLD spawned PBGameState_Tutorials_BP_C_0 world=Untitled` → BeginPlay 跑完（1140 路径）→ 2164 OK。
+- 随后试 2236（ShowCountDownWidget → Create widget → PBAddWidgetToViewport → 绑定 delegate）→ 崩，callstack 落在
+  `ShowCountDownWidget()`；异常地址 **0x30**，即 `PBGameplayEventManager == nullptr` 时访问 `StateHasChangedEvent` 字段。
+  → 说明 widget Create / AddToViewport 在真 world 下已经能过。
+- 修：world 模式里 spawn 后 `GS->PBGameplayEventManager = NewObject<UPBGameplayEventManager>(GS);` → 2236 OK。
+- 再试原先无 world 时崩的 2112 / 2551 / 2587 / 2597 → **全部 OK**（在 world+eventmanager 之后）。
+  最终的 world 模式输出：`WORLD ubergraph(2164) OK / (2236) OK / (2112) OK / (2551) OK / (2587) OK / (2597) OK`，
+  `RESULT: 0 fail(s)`，cmd exit=1（仍是既有 Content malformed tag 的启动错）。
+
+结论：F 阶段「无世界」的 widget 空指针缺口已经被一个真 UWorld + PBGameplayEventManager 填掉了。
+剩：**1256** 仍会崩（`RoundsRuleSetting[CurrentRoundCount]`，占位 GetModeRuleSetting 返回空数组）。
+检查：SDK 里 `APBGameMode::ModeRuleSetting`（protected,0x380）/ `UPBModeRule::ModeRuleSetting`（0x30）是真实数据源，
+但 PBGenerated.h 只有 `struct FPBModeRuleSetting` 定义，**APBGameMode/UPBModeRule 的 ModeRuleSetting 字段没被生成**。
+→ 下一步：补字段 + 让占位 GetModeRuleSetting 读 GameMode 的 ModeRuleSetting；再去跑 1256。

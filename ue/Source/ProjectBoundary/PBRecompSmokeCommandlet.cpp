@@ -2,6 +2,8 @@
 #include "PBRecompSmokeCommandlet.h"
 
 #include "Misc/FileHelper.h"
+#include "Engine/World.h"
+#include "Engine/Engine.h"
 #include "Misc/Paths.h"
 
 #include "PBRecompGameModeMenuBP.h"
@@ -116,6 +118,41 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 		APBGameState_Tutorials_BP_C* TT = NewObject<APBGameState_Tutorials_BP_C>(GetTransientPackage(), NAME_None, RF_Transient);
 		TT->ExecuteUbergraph_PBGameState_Tutorials_BP(OnlyEntry);
 		Out += FString::Printf(TEXT("TRIAL OK PBGameState_Tutorials_BP::ExecuteUbergraph(%d)\n"), OnlyEntry);
+	}
+
+	// -world mode: create a real UWorld and spawn the ported Tutorials GameState, so GetWorld()/GetGameState are valid
+	if (Params.Contains(TEXT("world")))
+	{
+		UWorld* W = UWorld::CreateWorld(EWorldType::Game, true);
+		if (W)
+		{
+			FWorldContext& WC = GEngine->CreateNewWorldContext(EWorldType::Game);
+			WC.SetCurrentWorld(W);
+			FURL URL;
+			W->InitializeActorsForPlay(URL);
+			APBGameState_Tutorials_BP_C* GS = W->SpawnActor<APBGameState_Tutorials_BP_C>();
+			if (GS) GS->PBGameplayEventManager = NewObject<UPBGameplayEventManager>(GS);
+			Out += FString::Printf(TEXT("WORLD spawned %s world=%s\n"), GS ? *GS->GetName() : TEXT("null"), (GS && GS->GetWorld()) ? *GS->GetWorld()->GetName() : TEXT("null"));
+			W->BeginPlay();
+			Out += TEXT("WORLD BeginPlay done\n");
+			if (GS)
+			{
+				GS->ExecuteUbergraph_PBGameState_Tutorials_BP(2164);
+				Out += TEXT("WORLD ubergraph(2164) OK\n");
+				GS->ExecuteUbergraph_PBGameState_Tutorials_BP(2236);
+				Out += TEXT("WORLD ubergraph(2236) OK\n");
+				GS->ExecuteUbergraph_PBGameState_Tutorials_BP(2112);
+				Out += TEXT("WORLD ubergraph(2112) OK\n");
+				GS->ExecuteUbergraph_PBGameState_Tutorials_BP(2551);
+				Out += TEXT("WORLD ubergraph(2551) OK\n");
+				GS->ExecuteUbergraph_PBGameState_Tutorials_BP(2587);
+				Out += TEXT("WORLD ubergraph(2587) OK\n");
+				GS->ExecuteUbergraph_PBGameState_Tutorials_BP(2597);
+				Out += TEXT("WORLD ubergraph(2597) OK\n");
+			}
+			GEngine->DestroyWorldContext(W);
+			W->DestroyWorld(true);
+		}
 	}
 
 	Out += FString::Printf(TEXT("\nRESULT: %d fail(s)\n"), Fail);
