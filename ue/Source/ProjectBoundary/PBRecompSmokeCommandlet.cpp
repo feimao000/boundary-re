@@ -171,6 +171,12 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 				UPB_GameInstance_C* GI = NewObject<UPB_GameInstance_C>(GetTransientPackage());
 				GI->ExecuteUbergraph_PB_GameInstance(300);
 				Out += TEXT("WORLD GameInstance(300) OK\n");
+				W->SetGameInstance(GI);
+				if (Params.Contains(TEXT("gi295")))
+				{
+					GI->ExecuteUbergraph_PB_GameInstance(295);
+					Out += TEXT("WORLD GameInstance(295) OK\n");
+				}
 			}
 			GEngine->DestroyWorldContext(W);
 			W->DestroyWorld(true);

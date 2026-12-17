@@ -439,3 +439,16 @@ entries 1000, 1256, 2112, 2236, 2251, 2353, 2368, 2383, 2551, 2587, 2592, 2597�
   - PBPlayerController_Range_BP 213：world 里 PC->Player 为空 → `GetLocalPlayerSubsystem` 返回 null →
     下一步 `->ExitRange(1.0f)` 会 null 解引用（看 UE 的 USubsystemBlueprintLibrary::GetLocalPlayerSubsystem 实现确认）。
     需要给世界挂一个 LocalPlayer/GameInstance 才能试。
+
+
+## F 第九步：UPBGameInstance 基类修正（UObject→UGameInstance）+ gi295 证实 ReceiveInit 递归（2026-12-18 00:06）
+- SDK: `class UPBGameInstance : public UGameInstance`；PBGenerated 里被生成成 `: public UObject` → 改成 UGameInstance
+  （PBGenerated 已 include Engine/GameInstance.h，无编译问题）。同步更新 `apply_pbgenerated_patches.py`（第 10 处）。
+- commandlet：`W->SetGameInstance(GI)`（GI = NewObject<UPB_GameInstance_C>），`-world` 回归跑 → RESULT 0 fail。
+- 新增 `-gi295` opt-in：`GI->ExecuteUbergraph_PB_GameInstance(295)` → **EXCEPTION_STACK_OVERFLOW**，
+  callstack 反复 `UPB_GameInstance_C::ExecuteUbergraph_PB_GameInstance()` @ PBRecompPBGameInstance.cpp:51 / :29。
+  → 证实 `local final ReceiveInit()` 在我们的直译里递归：我们的 `ReceiveInit()` 又 ExecuteUbergraph(295) →
+  L_245 → ReceiveInit() → ... 无限。
+  真实 BP 语义（UGameInstance::ReceiveInit 是 BlueprintImplementableEvent；BP override 与 parent 调用的区别）
+  还没搞清 —— 疑似这里应当走 parent/基类事件而不是本类 stub。**保持未修**，295 仍然是唯一走不通的 GameInstance entry。
+  (300 已通过。)

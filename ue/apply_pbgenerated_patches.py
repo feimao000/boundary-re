@@ -105,6 +105,9 @@ def main():
         s,
     )
 
+    # 10) UPBGameInstance: base class simplified to UObject (SDK: UGameInstance)
+    s = s.replace("class UPBGameInstance : public UObject", "class UPBGameInstance : public UGameInstance")
+
     if s != before:
         open(path, "w", encoding="utf-8").write(s)
         print("patched:", path)
