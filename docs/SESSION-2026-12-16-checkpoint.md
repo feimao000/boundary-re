@@ -14,7 +14,7 @@
 - Service=Mock 是 native 应答/成员同步前提；`UpdateGameServerJoinability(true)` 反射调用成功（joinability 是真门槛）。
 - UI 输入：主菜单只认真实硬件点击（合成输入被过滤）；登录页可 Space。
 
-## 本轮成果（都已进仓库 commit 818913b）
+## 这次成果（都已进仓库）
 
 ### 1. AES key + pak 解密（docs/pak-decryption.md）
 - 正式版 key `3E7BD41F8400267816B5949C2C19B300200F4CC256C39D6252C06F53D5231F6E`（旧版 `2AD908A6BE1F5BFAF35B1CAE0FB49D9AC53E971B4C280CC0948E5A1A716EB603`）

@@ -86,7 +86,7 @@ a) 复刻 BRT 的 DS 启动管线（room-spawn 凭据 + joinIpc room 文件 + �
 b) 直接采用 BRT 的方式启动 DS（经 BRT.exe 房主流程），我们的服务器只做匹配/档案/社交层
 c) 继续逆向客户端 join 的触发条件（K2_OnReciveLogicServerCall 的 BP 逻辑）
 
-## 调试工具（本轮沉淀）
+## 调试工具（这次沉淀）
 
 - `RE/tools/test_gate_match.py` — 门服协议测试客户端（Start/Query/Stop）
 - `RE/tools/udp7777_probe.py` — DS 端口 UDP 探针（验证 travel 尝试）

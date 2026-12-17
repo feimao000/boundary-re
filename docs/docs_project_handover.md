@@ -121,7 +121,7 @@ sig 结构体   +0x00 version / +0x08+0x10+0x14 签名TArray
 
 ---
 
-## 3. 本轮实验矩阵（全部无探针、单变量、先基线）
+## 3. 这次实验矩阵（全部无探针、单变量、先基线）
 
 | # | exe 改动 | sig/pak | 结果 |
 |---|---|---|---|
@@ -159,7 +159,7 @@ sig 结构体   +0x00 version / +0x08+0x10+0x14 签名TArray
 | 全部 sig 校验失败 → 崩 | 12 个官方 sig 全失败 → 0 pak 挂载 → 引擎早期 fatal | 由 cave2/jg 两个实验归纳 |
 | jle NOP 后走恢复块 → 崩 | RSA 失败路径上 out->ptr 已释放，恢复块读 [ptr-20] 空指针 | 已定性，是"jne3+jle 全 NOP"崩的原因 |
 
-**教训**：改短跳转必须按实际指令长度（2 字节 75 xx ≠ 6 字节 0F 8x）；上一任 AI 的"jne 三处 NOP"字节长度就是错的（写了 6 字节，覆盖了后续指令），本轮已修正为 2 字节并验证。
+**教训**：改短跳转必须按实际指令长度（2 字节 75 xx ≠ 6 字节 0F 8x）；上一任 AI 的"jne 三处 NOP"字节长度就是错的（写了 6 字节，覆盖了后续指令），这次已修正为 2 字节并验证。
 
 ---
 
@@ -229,7 +229,7 @@ pak 句柄数（psutil open_files 过滤 .pak）→ 健康基线 = 12，目标 =
 │  ├─ symbol_map.tsv        2,034 条已命名映射
 │  ├─ xrefs.tsv             871,733 条 RIP 相对引用
 │  ├─ index_pakchunk5.bin / toc_pakchunk5.bin   官方 index 明文
-│  └─ patched_*.exe         本轮各种补丁 exe（jleonly 为当前部署版）
+│  └─ patched_*.exe         这次各种补丁 exe（jleonly 为当前部署版）
 ├─ tools\                   verify_pak.py / make_sig.py / verify_key.py /
 │                           verify_oursigs.py / build_stub.py / patch_cave.py /
 │                           stub.bin / vt_check.py / dump_pubkey.py …
@@ -254,7 +254,7 @@ pak 句柄数（psutil open_files 过滤 .pak）→ 健康基线 = 12，目标 =
 │  └─ *.log / *.err         历次运行日志（数百个）
 ├─ _dev\sigprobe\           上一任的探针工具链（Payload 代理 DLL）
 ├─ HANDOFF-换公钥-交接.md   上一任交接
-├─ PLAN-换公钥方案.md       （该方案已被本轮实验证伪）
+├─ PLAN-换公钥方案.md       （该方案已被这次实验证伪）
 └─ TASK-完全开源.md         主线任务书
 ```
 

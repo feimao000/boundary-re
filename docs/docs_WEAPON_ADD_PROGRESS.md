@@ -74,7 +74,7 @@ struct FPBWeaponDefinitionRow : FTableRowBase {   // size 0x210 (528)
 };
 ```
 
-## 四、FPropertyTag 格式（本轮关键发现）
+## 四、FPropertyTag 格式（这次关键发现）
 
 **实测格式（两个资产交叉验证通过）**：
 
@@ -113,7 +113,7 @@ struct FPBWeaponDefinitionRow : FTableRowBase {   // size 0x210 (528)
 | `work/dtr.*` | Release 表原始字节 |
 | `work/itemtype.*` | 小表（用于格式逆向） |
 
-## 七、行格式（本轮进展）
+## 七、行格式（这次进展）
 
 ### 已确认的整体布局
 ```
@@ -217,7 +217,7 @@ WeaponClass(0x1C0)/DefaultConfig(0x1E8)。
   按嵌套 tag 解析会跑飞，说明结构体内部不是纯 tag 流（可能含 unversioned 段）
 - 下一步：用 SDK 里 `FPBItemDescription` 的字段列表 + 已知值做对齐
 
-## 十、Description 结构体内部（本轮突破）
+## 十、Description 结构体内部（这次突破）
 
 ### 关键：结构体内容确实是 tag 流
 
@@ -423,7 +423,7 @@ PropertyConfigID 改成不存在的值），并限制运行时间。
   （SHA256 `9616F80AAF5FD8CC...`）
 - 无残留游戏进程
 
-## 十六、跨表依赖发现 + 完整 mod（本轮）
+## 十六、跨表依赖发现 + 完整 mod（这次）
 
 ### BoolProperty 解析修复
 `FPropertyTag` 里 BoolProperty 的 `BoolVal` 是 **1 字节内联在标签中**（不是 FName）。
@@ -516,7 +516,7 @@ pak 命名试过三种：`pakchunk1000` / `pakchunk99999` / `aaa`（order=-1）�
 2. `FPakFile+0x249` 读取门在客户端路径是否被置 1
 3. 是否只接受 `pakchunkN` 且 N 在某个清单内
 
-## 十八、**重大突破：找到正确的表，新增武器成功**（本轮）
+## 十八、**重大突破：找到正确的表，新增武器成功**（这次）
 
 ### 关键发现：游戏读父表，不读复合表
 `DT_WeaponDefinition` 是 **CompositeDataTable**，有 3 个父表：
