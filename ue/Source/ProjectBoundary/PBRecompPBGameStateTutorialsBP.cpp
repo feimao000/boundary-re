@@ -9,8 +9,18 @@
 #include "Engine/World.h"
 
 // TODO(E): native UPBGameplayStatics::GetModeRuleSetting not reconstructed; placeholder returns default.
+// E-stage: synthetic test fixture (set only by the smoke commandlet; NOT game data)
+FPBModeRuleSetting GPBRecompModeRuleSettingFixture;
+bool GPBRecompModeRuleSettingFixtureSet = false;
+
 static FPBModeRuleSetting PBGetModeRuleSettingTutorials(const UObject* WorldContextObject)
 {
+	if (WorldContextObject)
+	{
+		if (APBGameMode* GM = Cast<APBGameMode>(UGameplayStatics::GetGameMode(WorldContextObject)))
+			return GM->ModeRuleSetting;
+	}
+	if (GPBRecompModeRuleSettingFixtureSet) return GPBRecompModeRuleSettingFixture;
 	return FPBModeRuleSetting();
 }
 static FTimerHandle K2_SetRoundEventTimerDelegate(FScriptDelegate Delegate, float Time, bool bLooping, float InitialStartDelay, float InitialStartDelayVariance)

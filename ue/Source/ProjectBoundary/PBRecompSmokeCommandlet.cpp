@@ -17,6 +17,9 @@
 
 DEFINE_LOG_CATEGORY_STATIC(LogPBRecompSmoke, Log, All);
 
+extern FPBModeRuleSetting GPBRecompModeRuleSettingFixture;
+extern bool GPBRecompModeRuleSettingFixtureSet;
+
 UPBRecompSmokeCommandlet::UPBRecompSmokeCommandlet()
 {
 	IsClient = false;
@@ -149,6 +152,14 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 				Out += TEXT("WORLD ubergraph(2587) OK\n");
 				GS->ExecuteUbergraph_PBGameState_Tutorials_BP(2597);
 				Out += TEXT("WORLD ubergraph(2597) OK\n");
+				// synthetic fixture: fill RoundsRuleSetting so entry 1256's RoundsRuleSetting[CurrentRoundCount] is in range
+				GPBRecompModeRuleSettingFixture = FPBModeRuleSetting();
+				GPBRecompModeRuleSettingFixture.RoundsRuleSetting.SetNum(1);
+				GPBRecompModeRuleSettingFixture.RoundsRuleSetting[0].RoundTime = 120;
+				GPBRecompModeRuleSettingFixtureSet = true;
+				GS->ExecuteUbergraph_PBGameState_Tutorials_BP(1256);
+				Out += TEXT("WORLD ubergraph(1256) OK (synthetic rule fixture)\n");
+				GPBRecompModeRuleSettingFixtureSet = false;
 			}
 			GEngine->DestroyWorldContext(W);
 			W->DestroyWorld(true);

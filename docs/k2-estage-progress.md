@@ -407,3 +407,19 @@ entries 1000, 1256, 2112, 2236, 2251, 2353, 2368, 2383, 2551, 2587, 2592, 2597�
 检查：SDK 里 `APBGameMode::ModeRuleSetting`（protected,0x380）/ `UPBModeRule::ModeRuleSetting`（0x30）是真实数据源，
 但 PBGenerated.h 只有 `struct FPBModeRuleSetting` 定义，**APBGameMode/UPBModeRule 的 ModeRuleSetting 字段没被生成**。
 → 下一步：补字段 + 让占位 GetModeRuleSetting 读 GameMode 的 ModeRuleSetting；再去跑 1256。
+
+
+## F 第七步：恢复 APBGameMode::ModeRuleSetting 字段 + 占位 GetModeRuleSetting 读 GameMode/测试 fixture → 1256 过（2026-12-17 23:54）
+- PBGenerated APBGameMode 补 `UPROPERTY FPBModeRuleSetting ModeRuleSetting;`（SDK: APBGameMode::ModeRuleSetting 0x380；生成器漏了字段）。
+  同步更新 `ue/apply_pbgenerated_patches.py`（第 9 处）
+- Tutorials.cpp 的 `PBGetModeRuleSettingTutorials` 改成：先从 `UGameplayStatics::GetGameMode(Context)` 的
+  `APBGameMode::ModeRuleSetting` 读；没有 GameMode 时用一个**synthetic test fixture**
+  `GPBRecompModeRuleSettingFixture`（只有 smoke commandlet 设置；明确不是游戏数据）。
+- world 模式下在 2597 之后：设 fixture（RoundsRuleSetting.SetNum(1)；[0].RoundTime=120）→
+  `ExecuteUbergraph_PBGameState_Tutorials_BP(1256)` → **OK**（`WORLD ubergraph(1256) OK (synthetic rule fixture)`）。
+  → 之前 1256 的越界崩，现在在 fixture 下能过；真实数据仍未接线。
+- 构建小波折：PBGenerated 改动触发的全量重编时 MSVC 报 C3859/C1076（PCH 内存不足）→ 用
+  `Build.bat ... -MaxParallelActions=2` 重试 → exit 0（57.71 s）。以后大重编可用这个参数。
+- 现在 `-world` 模式（world + spawn Tutorials GameState + PBGameplayEventManager + rule fixture）下：
+  2164/2236/2112/2551/2587/2597/1256 全 OK，RESULT 0 fail。
+- 仍 synthetic：fixture 的 RoundsRuleSetting 是我们造的（RoundTime=120）；真实 ModeRuleSetting 数据（ModeRule 资产/配置）尚未接。

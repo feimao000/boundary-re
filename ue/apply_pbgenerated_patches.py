@@ -96,6 +96,15 @@ def main():
         s,
     )
 
+    # 9) APBGameMode: ModeRuleSetting field dropped (SDK: APBGameMode::ModeRuleSetting 0x380)
+    s = _insert_after(
+        "class APBGameMode : public AActor\n{\n\tGENERATED_BODY()\npublic:\n",
+        "\t// E-stage: restored from Dumper SDK (generator omitted field)\n"
+        "\tUPROPERTY(EditAnywhere)\n"
+        "\tFPBModeRuleSetting ModeRuleSetting;\n",
+        s,
+    )
+
     if s != before:
         open(path, "w", encoding="utf-8").write(s)
         print("patched:", path)
