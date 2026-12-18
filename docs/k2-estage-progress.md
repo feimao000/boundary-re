@@ -1649,3 +1649,15 @@ MaxAirTightnessPtr、AirTightnessPercentageFactor、WeaponPartMgr、CurrentBGMus
 ### 状态
 - 本轮回归：UBT exit 0，`-world` smoke RESULT 0 fail。
 - goal 保持 active，剩 5 轮继续（下一轮可回大件 OnConfirm / ExitTutorialPopUp，或用 capstone 继续挖小函数）。
+
+## native 占位真实化 round 16：IsInCharacterLifeStatus 实装（2026-12-18 23:0x）
+
+- `APBCharacter::IsInCharacterLifeStatus(EPBCharacterLifeStatus)`：exec thunk 0x17BB830 → **0x156B8F0**：
+  `cmp byte ptr [rcx+0x20e0], dl ; sete al ; ret` → `return CharacterLifeStatus == InStatus;`
+  （SDK schema：0x20e0 = `CharacterLifeStatus : EPBCharacterLifeStatus` ✓ 枚举 Alive/KnockedDown/Dead ✓）
+- 坑：`APBCharacter_BP_C` 在 PCDeps 里有一个 **BP 级同名 override**（占位 return false，BP asset 缺失）→
+  SmokeChar 是 BP 子类，第一次 smoke 调到的不是我们改的 native 基类实现，断言=0。改法：smoke 用
+  `W->SpawnActor<APBCharacter>()` 的**原生基类**实例测（设 Dead → Dead true / Alive false）。
+  BP 子上那个 override 仍是占位（PCDeps，BP asset 缺失），未动。
+- smoke：`WORLD native-round16 is-in-character-life-status=1 (want 1)`。
+- 实测：UBT exit 0；`-world` smoke RESULT 0 fail。

@@ -642,6 +642,18 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 						}
 					}
 					Out += FString::Printf(TEXT("WORLD native-round12 getpbcharacter=%d (want 1)\n"), bGetPBCharOK ? 1 : 0);
+					// native round16: IsInCharacterLifeStatus (0x156B8F0: cmp byte [rcx+0x20e0], dl) -> CharacterLifeStatus == InStatus
+					// NB: APBCharacter_BP_C has its own BP-level override (PCDeps, still placeholder) — test on the native base class.
+					bool bLifeStatusOK = false;
+					if (APBCharacter* BaseChar = W->SpawnActor<APBCharacter>())
+					{
+						BaseChar->CharacterLifeStatus = EPBCharacterLifeStatus::Dead;
+						const bool b1 = BaseChar->IsInCharacterLifeStatus(EPBCharacterLifeStatus::Dead);
+						const bool b2 = BaseChar->IsInCharacterLifeStatus(EPBCharacterLifeStatus::Alive);
+						bLifeStatusOK = b1 && !b2;
+						BaseChar->Destroy();
+					}
+					Out += FString::Printf(TEXT("WORLD native-round16 is-in-character-life-status=%d (want 1)\n"), bLifeStatusOK ? 1 : 0);
 					// round 15: LaunchFreeCam possess toggle (pawn is currently SmokeChar)
 					bool bFreeCamLaunchOK = false;
 					if (SmokeChar && PCB->GetPawn() == SmokeChar)

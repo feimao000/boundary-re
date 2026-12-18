@@ -426,9 +426,9 @@ APBCharacter* APBPlayerController::GetPBCharacter() const
 
 bool APBCharacter::IsInCharacterLifeStatus(EPBCharacterLifeStatus InStatus) const
 {
-	// TODO(F): native life-status model not reconstructed; matches the established getter boundary.
-	(void)InStatus;
-	return false;
+	// native: exec thunk 0x17BB830 -> 0x156B8F0 = `cmp byte ptr [rcx+0x20e0], dl ; sete al ; ret`
+	// 0x20e0 = APBCharacter::CharacterLifeStatus (SDK schema, EPBCharacterLifeStatus)
+	return CharacterLifeStatus == InStatus;
 }
 
 float UPBOptions::GetFloatOption(FName OptionName)
