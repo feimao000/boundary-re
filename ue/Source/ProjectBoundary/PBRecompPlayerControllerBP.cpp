@@ -442,7 +442,7 @@ void APlayerController_BP_C::BackMainWidget()
 	}
 	UE_LOG(LogPBRecompPCBP, Log, TEXT("BackMainWidget"));
 }
-void APlayerController_BP_C::ShowCursor() {}
+void APlayerController_BP_C::ShowCursor() { ExecuteUbergraph_PlayerController_BP(7423); }
 void APlayerController_BP_C::EventOnMatchEnd() {}
 void APlayerController_BP_C::Event_CheckInput() {}
 void APlayerController_BP_C::K2_BeginRoleSelection() {}
@@ -549,6 +549,9 @@ void APlayerController_BP_C::ExecuteUbergraph_PlayerController_BP(int32 EntryPoi
 	}
 	case 3595: // InpActEvt_AddCameraSensitivity (button released)
 		UKismetSystemLibrary::K2_ClearTimer(this, FString(TEXT("SetCameraSensitivityUp")));
+		break;
+	case 7423: // ShowCursor (block [7383]: bShowMouseCursor := true)
+		bShowMouseCursor = true;
 		break;
 	default:
 		break;

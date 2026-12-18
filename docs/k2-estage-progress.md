@@ -1030,3 +1030,9 @@ k2disasm_all.script_of 的导出头解析直接取 script。
 - PBRecompPCDeps.h：APBCharacter_BP_C 补 SpringArmHitDownCamera 成员（USceneComponent*）。
 - UBT exit 0；-world smoke RESULT 0 fail。
 - 剩余：44 个 ubergraph entry 待接线。
+
+## F 深水区 round 9：ShowCursor entry 接线（2026-12-18 19:1x）
+- ubergraph entry 7423 ShowCursor → 块 [7383] bShowMouseCursor := true（按语义对齐，非 PC 相等）。
+- ShowCursor() 路由函数改为 ExecuteUbergraph_PlayerController_BP(7423)。
+- UBT exit 0；-world smoke RESULT 0 fail。
+- 剩余：43 个 ubergraph entry 待接线（notes 有映射与块摘要）。
