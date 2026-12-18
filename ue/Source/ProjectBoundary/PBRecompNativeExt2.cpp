@@ -21,3 +21,8 @@ void UPBMainMenuManager::InGameReturnPrevious(UCommonActivatableWidget* CurrentW
 {
 	// TODO(E): native UPBMainMenuManager::InGameReturnPrevious not reconstructed; navigation back is a no-op.
 }
+
+void UPBMainMenuManager::ReturnPrevious(UCommonActivatableWidget* CurrentWidget)
+{
+	// TODO(E): native UPBMainMenuManager::ReturnPrevious not reconstructed; navigation back is a no-op.
+}

@@ -16,12 +16,6 @@ class APlayerController_BP_C : public APBPlayerController
 };
 
 UCLASS()
-class UUMG_CommonSetting_C : public UPBCommonSettingWidget
-{
-	GENERATED_BODY()
-};
-
-UCLASS()
 class UUMG_InGameUI_HitTargetFeedbackFork_C : public UPBUserWidget
 {
 	GENERATED_BODY()
@@ -99,11 +93,19 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	class UPBAdvancedSwitcher* MainSwitcher = nullptr;
 
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	class UPBAdvancedSwitcher* SettingSwitcher = nullptr;
+
+	// BP multicast delegates on the settings base (TArray<FScriptDelegate> approximation, same as Card)
+	TArray<FScriptDelegate> OnShowControllerButtonSettingEvent;
+	TArray<FScriptDelegate> OnTryBackEvent;
+
 	void InitializeSwitcher();
 	void RestoreFocus();
-	void CheckNeedToSave(TDelegate<void()> InHoldEvent);
+	void CheckNeedToSave(const FScriptDelegate& InHoldEvent);
 	void CallNotifyShowReset();
 	void CallNotifyTrySave();
+	void TrySave();
 };
 
 UCLASS()
@@ -114,4 +116,6 @@ class UUMG_SettingPageBase_C : public UPBUserWidget
 public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	UWidget* FocusOptionWidget = nullptr;
+
+	void InitializeFocus();
 };

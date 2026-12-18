@@ -593,3 +593,23 @@ entries 1000, 1256, 2112, 2236, 2251, 2353, 2368, 2383, 2551, 2587, 2592, 2597�
 - UMG_WaterMark 扫描：无逻辑字节码（纯布局 widget）→ 现有空壳即忠实，无需移植（记录在案）。
 - CountDown_C 侦察：148 语句 ubergraph（比赛状态/计分板/VS 动画，依赖 GetAllActorsOfClass/MatchState/IsInPlayerLifeStatus），
   是下一个大块，留待后续轮次。
+
+
+## F 第十七步：UMG_CommonSetting 真实现（主菜单设置页，37 语句 ubergraph）（2026-12-18 13:1x）
+- 字节码全还原（19 函数）：Construct(10) 解绑/重绑 UMG_SettingBase_3 的 OnShowControllerButtonSettingEvent /
+  OnTryBackEvent 两个 multicast（绑 OnShowControllerButtonSetting / BackToPreviousPage）；
+  BP_OnActivated(356)→InitializeSwitcher→RestoreFocus(327)；HandleSave(663→271 TrySave)；
+  HandleResetThisPage(622 CallNotifyShowReset)；HandleExit(553 CheckNeedToSave(ReturnPrevious))；
+  K2_RestoreFocus(397/351 两份 override，C++ 合为一个→397，351 空壳版丢失如实记录)；
+  OnRemovedFromFocusPath(438)：FocusEvent.Cause≠0 → RestoreFocus；
+  ReturnPrevious(5)：BindUFunction("ReturnToPreviousEvent") + K2_SetTimerDelegate(0.2s)（真 UE 定时器）；
+  ReturnToPreviousEvent(7)：MainMenuManager.ReturnPrevious + InGameReturnPrevious（stub）；
+  OnKeyDown(8)：PBOptions "Back" 键检查但从不置 Handled → C++ 直接 return Unhandled（BP 语义如此）；
+  InitButtonTips：非主菜单 → SetVisibility(1)
+- **commonsetting 的 removemulticast/addmulticast（context 包装）在 C++ 里用 stub 的
+  `TArray<FScriptDelegate>` multicast Remove/Add 还原**（Card 同款近似）
+- PBGenerated 补丁 #15 扩展：UPBMainMenuManager 加 ReturnPrevious(UCommonActivatableWidget*) 声明（占位实现）
+- stub 扩展：UUMG_SettingBase_C 加 SettingSwitcher + OnShowControllerButtonSettingEvent/OnTryBackEvent
+  （TArray<FScriptDelegate> 近似）+ TrySave；UUMG_SettingPageBase_C 加 InitializeFocus()
+- **行为 smoke 实测**：`BP_OnActivated / K2_HandleSave / K2_HandleExit / ReturnPrevious(定时器挂接)` 全链不崩，
+  RESULT 0 fail。

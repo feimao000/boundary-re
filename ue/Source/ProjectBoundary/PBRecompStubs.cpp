@@ -59,7 +59,7 @@ void UUMG_SettingBase_C::RestoreFocus()
 	// TODO(E): placeholder only.
 }
 
-void UUMG_SettingBase_C::CheckNeedToSave(TDelegate<void()> InHoldEvent)
+void UUMG_SettingBase_C::CheckNeedToSave(const FScriptDelegate& InHoldEvent)
 {
 	// TODO(E): native UPBSettingWidget::CheckNeedToSave not reconstructed; the save-hold callback is dropped.
 }
@@ -72,4 +72,14 @@ void UUMG_SettingBase_C::CallNotifyShowReset()
 void UUMG_SettingBase_C::CallNotifyTrySave()
 {
 	// TODO(E): placeholder only.
+}
+
+void UUMG_SettingPageBase_C::InitializeFocus()
+{
+	// TODO(E): UMG_SettingPageBase_C BP logic not reconstructed; placeholder only.
+}
+
+void UUMG_SettingBase_C::TrySave()
+{
+	// TODO(E): native UPBSettingWidget::TrySave not reconstructed; save is a no-op.
 }

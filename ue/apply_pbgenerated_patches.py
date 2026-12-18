@@ -138,6 +138,12 @@ def main():
         "\tvoid InGameReturnPrevious(class UCommonActivatableWidget* CurrentWidget);\n",
         s,
     )
+    s = _insert_after(
+        "class UPBMainMenuManager : public ULocalPlayerSubsystem\n{\n\tGENERATED_BODY()\npublic:\n",
+        "\t// E-stage: restored from Dumper SDK (generator omitted methods; placeholder impl)\n"
+        "\tvoid ReturnPrevious(class UCommonActivatableWidget* CurrentWidget);\n",
+        s,
+    )
 
     if s != before:
         open(path, "w", encoding="utf-8").write(s)

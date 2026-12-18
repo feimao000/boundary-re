@@ -24,7 +24,7 @@ void UUMG_CommonSetting_InRange_C::NativePreConstruct()
 
 void UUMG_CommonSetting_InRange_C::ExecuteUbergraph_UMG_CommonSetting_InRange(int32 EntryPoint)
 {
-	TDelegate<void()> K2Node_CreateDelegate_OutputDelegate;
+	FScriptDelegate K2Node_CreateDelegate_OutputDelegate;
 
 	switch (EntryPoint)
 	{

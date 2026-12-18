@@ -18107,6 +18107,7 @@ class UPBMainMenuManager : public ULocalPlayerSubsystem
 public:
 	// E-stage: restored from Dumper SDK (generator omitted methods; placeholder impl)
 	void InGameReturnPrevious(class UCommonActivatableWidget* CurrentWidget);
+	void ReturnPrevious(class UCommonActivatableWidget* CurrentWidget);
 	UPROPERTY(EditAnywhere)
 	TSubclassOf<UPBPageWidget> MainMenuClass;
 	UPROPERTY(EditAnywhere)
