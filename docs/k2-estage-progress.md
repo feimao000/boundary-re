@@ -1452,3 +1452,18 @@ k2disasm_all.script_of 的导出头解析直接取 script。
   =DualShock4 时 true/false 都返回 DualShock4；最后恢复原值。
 - 实测：UBT exit 0；`-world` smoke RESULT 0 fail。
 - 附带：capstone 可用（tool 里新增了 RVA→文件偏移反汇编的套路）——不在 .pdata 的 mid-code 片段也能读了，后续碰到 src_index 没有的 callee 可用同样方法。
+
+## native 占位真实化 round 4：TryBack/TryReset/TrySave 结构解读（2026-12-18 21:0x）
+
+- `UPBSettingWidget::TryBack` native 0x16F8880 是 `jmp 0x141861990`；TryReset 0x16F88D0 → jmp 0x141861890；
+  TrySave 0x16F88E0 本体（capstone 反汇编 0x1416F88E0，135B）。三者尾巴同一形状：
+  `this->vtable[0x220](this, FUN_141bc43e0(this, <FName 全局>), nullptr)` ——
+  FUN_141bc43e0 = 在 widget 的 class 上按 FName 找 UFunction（内部 FUN_141a64030 是 UFunction lookup，
+  找不到会走 FUN_141961f50 报警）→ 即 **按名字找 UFunction 再 ProcessEvent(this, fn, nullptr)**，
+  调的是 BP 侧可实现的 event（对应三个按钮的 BP 事件）。
+- TrySave 多一段 gate：`[GEngine+0xc50] map` 按 UPBOptions 的 class 查（FUN_143642550 是 TMap 查找）→
+  `UPBOptions::HasAnyChanged`（symbols_verified：thunk 0x18349C0 → native 0x169A980）为真才走上面的调用。
+  即 `if (Opt && Opt->HasAnyChanged()) → ProcessEvent(BP TrySave event)`。
+- 阻塞点：三个 FName 全局（0x145C889D0 / 0x145C889E0 / 0x145C889A8，文件里读出来的 8 字节不像 FName 也不像指针，
+  应是运行时初始化的）无法解析出 event 名字；没有 name pool dump。→ 暂不能写实现（写出来只能猜名字）。
+- 无源码改动；UBT exit 0 + -world smoke RESULT 0 fail 回归。
