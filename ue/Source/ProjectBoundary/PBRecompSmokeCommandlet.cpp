@@ -19,6 +19,7 @@
 #include "PBRecompUMGSTDText.h"
 #include "PBRecompUMGChatInMatching.h"
 #include "PBRecompCardConfirmPage.h"
+#include "PBRecompUMGCommonSettingInRange.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogPBRecompSmoke, Log, All);
 
@@ -214,6 +215,18 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 					CP->RemoveFromParent();
 				}
 				else { Out += TEXT("WORLD ConfirmPage Create -> null\n"); }
+				UUMG_CommonSetting_InRange_C* CS = (UUMG_CommonSetting_InRange_C*)UWidgetBlueprintLibrary::Create(W, UUMG_CommonSetting_InRange_C::StaticClass(), nullptr);
+				if (CS)
+				{
+					CS->OnShowControllerButtonSetting(true);
+					int32 v1 = (int32)CS->GetVisibility();
+					CS->OnShowControllerButtonSetting(false);
+					int32 v2 = (int32)CS->GetVisibility();
+					CS->BP_OnActivated();   // runs show + InitializeSwitcher + RestoreFocus + SetGameData chain (SettingBase stubs)
+					CS->RemoveFromParent();
+					Out += FString::Printf(TEXT("WORLD CSIR OnShowControllerButtonSetting: true->%d (want 1 Collapsed), false->%d (want 0 Visible); BP_OnActivated OK\n"), v1, v2);
+				}
+				else { Out += TEXT("WORLD CSIR Create -> null\n"); }
 				W->SetGameInstance(GI);
 				if (Params.Contains(TEXT("gi295")))
 				{

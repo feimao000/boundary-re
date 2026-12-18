@@ -1,6 +1,7 @@
 // E-stage port of BP class PBPlayerController_Range_BP (from K2 rewrite / SDK type map).
 #include "PBRecompPBPlayerControllerRangeBP.h"
 #include "PBRecompStubs.h"
+#include "PBRecompUMGCommonSettingInRange.h"
 
 #include "Subsystems/SubsystemBlueprintLibrary.h"
 #include "Blueprint/WidgetBlueprintLibrary.h"

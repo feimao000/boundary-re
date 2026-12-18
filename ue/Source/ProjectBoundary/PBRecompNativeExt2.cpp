@@ -11,3 +11,13 @@ void APBGameMode::UpdateGameServerJoinability(bool bJoinable)
 {
 	// TODO(E): native APBGameMode::UpdateGameServerJoinability not reconstructed. Placeholder only.
 }
+
+void UPBSystemLibrary::SetGameData(UObject* WorldContextObject, const FString& Key, const FString& Value)
+{
+	// TODO(E): native UPBSystemLibrary::SetGameData not reconstructed; game-data store is a no-op.
+}
+
+void UPBMainMenuManager::InGameReturnPrevious(UCommonActivatableWidget* CurrentWidget)
+{
+	// TODO(E): native UPBMainMenuManager::InGameReturnPrevious not reconstructed; navigation back is a no-op.
+}

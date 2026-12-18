@@ -48,3 +48,28 @@ void UUI_MenuTitle_Small_C::SetTitle(const FText& InTitle)
 {
 	// TODO(E): UUI_MenuTitle_Small_C BP logic not reconstructed; placeholder only.
 }
+
+void UUMG_SettingBase_C::InitializeSwitcher()
+{
+	// TODO(E): UMG_SettingBase_C BP logic not reconstructed (outside the ported set); placeholder only.
+}
+
+void UUMG_SettingBase_C::RestoreFocus()
+{
+	// TODO(E): placeholder only.
+}
+
+void UUMG_SettingBase_C::CheckNeedToSave(TDelegate<void()> InHoldEvent)
+{
+	// TODO(E): native UPBSettingWidget::CheckNeedToSave not reconstructed; the save-hold callback is dropped.
+}
+
+void UUMG_SettingBase_C::CallNotifyShowReset()
+{
+	// TODO(E): placeholder only.
+}
+
+void UUMG_SettingBase_C::CallNotifyTrySave()
+{
+	// TODO(E): placeholder only.
+}

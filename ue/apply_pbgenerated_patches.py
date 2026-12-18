@@ -36,6 +36,9 @@ def main():
     s = open(path, "r", encoding="utf-8", errors="ignore").read()
     before = s
 
+    # 0) include for the UPBAdvancedSwitcher base class (UHT include block lacks it)
+    s = s.replace('#include "CommonActivatableWidget.h"', '#include "CommonActivatableWidget.h"\n#include "CommonActivatableWidgetSwitcher.h"')
+
     # 1) class members after GENERATED_BODY() are private by default in a class -> add public:
     if "\tGENERATED_BODY()\npublic:\n" not in s:
         s = s.replace("\tGENERATED_BODY()\n", "\tGENERATED_BODY()\npublic:\n")
@@ -113,6 +116,26 @@ def main():
         "class APBPlayerController : public APlayerController\n{\n\tGENERATED_BODY()\npublic:\n",
         "\t// E-stage: restored from Dumper SDK (generator omitted field; SDK: TMulticastInlineDelegate<void(FName)> 0x760)\n"
         "\tTArray<FScriptDelegate> OnStateNameChange;\n",
+        s,
+    )
+
+    # 12) UPBAdvancedSwitcher: base simplified to UObject (SDK: UCommonActivatableWidgetSwitcher)
+    s = s.replace("class UPBAdvancedSwitcher : public UObject", "class UPBAdvancedSwitcher : public UCommonActivatableWidgetSwitcher")
+    # 13) UPBMainMenuManager: base simplified to UObject (SDK: ULocalPlayerSubsystem)
+    s = s.replace("class UPBMainMenuManager : public UObject", "class UPBMainMenuManager : public ULocalPlayerSubsystem")
+
+    # 14) UPBSystemLibrary: SetGameData method dropped (impl placeholder)
+    s = _insert_after(
+        "class UPBSystemLibrary : public UBlueprintFunctionLibrary\n{\n\tGENERATED_BODY()\npublic:\n",
+        "\t// E-stage: restored from Dumper SDK (generator omitted methods; placeholder impl)\n"
+        "\tstatic void SetGameData(class UObject* WorldContextObject, const FString& Key, const FString& Value);\n",
+        s,
+    )
+    # 15) UPBMainMenuManager: InGameReturnPrevious method dropped (impl placeholder)
+    s = _insert_after(
+        "class UPBMainMenuManager : public ULocalPlayerSubsystem\n{\n\tGENERATED_BODY()\npublic:\n",
+        "\t// E-stage: restored from Dumper SDK (generator omitted methods; placeholder impl)\n"
+        "\tvoid InGameReturnPrevious(class UCommonActivatableWidget* CurrentWidget);\n",
         s,
     )
 

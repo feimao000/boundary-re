@@ -23,6 +23,7 @@
 #include "Camera/CameraShakeBase.h"
 #include "Camera/PlayerCameraManager.h"
 #include "CommonActivatableWidget.h"
+#include "CommonActivatableWidgetSwitcher.h"
 #include "CommonButtonBase.h"
 #include "CommonRichTextBlock.h"
 #include "CommonUserWidget.h"
@@ -13924,7 +13925,7 @@ public:
 };
 
 UCLASS()
-class UPBAdvancedSwitcher : public UObject
+class UPBAdvancedSwitcher : public UCommonActivatableWidgetSwitcher
 {
 	GENERATED_BODY()
 public:
@@ -18100,10 +18101,12 @@ public:
 };
 
 UCLASS()
-class UPBMainMenuManager : public UObject
+class UPBMainMenuManager : public ULocalPlayerSubsystem
 {
 	GENERATED_BODY()
 public:
+	// E-stage: restored from Dumper SDK (generator omitted methods; placeholder impl)
+	void InGameReturnPrevious(class UCommonActivatableWidget* CurrentWidget);
 	UPROPERTY(EditAnywhere)
 	TSubclassOf<UPBPageWidget> MainMenuClass;
 	UPROPERTY(EditAnywhere)
@@ -20121,6 +20124,8 @@ class UPBSystemLibrary : public UBlueprintFunctionLibrary
 {
 	GENERATED_BODY()
 public:
+	// E-stage: restored from Dumper SDK (generator omitted methods; placeholder impl)
+	static void SetGameData(class UObject* WorldContextObject, const FString& Key, const FString& Value);
 };
 
 UCLASS()

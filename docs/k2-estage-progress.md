@@ -569,3 +569,27 @@ entries 1000, 1256, 2112, 2236, 2251, 2353, 2368, 2383, 2551, 2587, 2592, 2597�
 - 卡片 ubergraph 尾部（2653 之后）因 k2mem 分析器 +4 越界截断 —— 尾部 flow 目标 2663/2668/2673 按 +20 偏移
   对到 2643(goto L_2339=refocus)/2648(goto L_1143=hide)/2653(return)（经验证语义自洽）。
 - Delay(0.0) latent 近似为立即继续（真实挂起-恢复跨帧语义未还原，记录在案）。
+
+
+## F 第十六步：UMG_CommonSetting_InRange 真实现（PCR PushInGameMenu 的目标页）（2026-12-18 12:5x）
+- 字节码全还原（19 函数，ubergraph 23 语句无 flow-stack）：
+  - BP_OnActivated(205)→L_15：UMG_SettingBase→SetVisibility(1) + UMG_SettingBase_3→InitializeSwitcher + RestoreFocus
+    + SetGameData(this, GetDisplayName, GetDisplayName)
+  - K2_HandleSave(361)/ResetThisPage(320)/HandleExit(251：BindUFunction("ReturnPrevious") + CheckNeedToSave)/
+    K2_RestoreFocus(210：UMG_SettingBase_3→RestoreFocus)；PreConstruct(10)/Construct(195) 空分支
+  - ReturnPrevious(9)：GetLocalPlayerSubsystem(this, PBMainMenuManager)→InGameReturnPrevious(this)
+    → SetInputMode_GameOnly → bShowMouseCursor=false（conv-err 那条 = PC 成员写入，已按语义还原）
+  - ShowWidget/RestoreFocus(13)/IsMainMenu(10)/OnShowControllerButtonSetting/BP_GetDesiredFocusTarget 等
+- PBGenerated 补丁（patch 脚本 #0/#12/#13/#14/#15）：
+  - CommonActivatableWidgetSwitcher.h include；UPBAdvancedSwitcher 基类 UObject→UCommonActivatableWidgetSwitcher
+  - UPBMainMenuManager 基类 UObject→ULocalPlayerSubsystem + InGameReturnPrevious(UCommonActivatableWidget*) 声明
+  - UPBSystemLibrary::SetGameData(UObject*, FString Key, FString Value) 声明
+  - 占位实现：SetGameData 无操作（数据不落盘）、InGameReturnPrevious 无操作（导航返回未还原）、
+    CheckNeedToSave 丢弃保存回调 —— 都注明 TODO(E)
+- 新 stub：UUMG_SettingBase_C(MainSwitcher UPBAdvancedSwitcher* + 5 方法占位)、UUMG_SettingPageBase_C(FocusOptionWidget)
+- `PBRecompUMGCommonSettingInRange.h/.cpp` 替换 PBRecompStubs 空壳；PCR 的 PushInGameMenu 引用改到真类。
+- **行为 smoke 实测**：`OnShowControllerButtonSetting(true)→visibility 1 (Collapsed)、(false)→0 (Visible)` ✓；
+  `BP_OnActivated()` 全链（含 stub SettingBase）不崩 ✓。RESULT 0 fail。
+- UMG_WaterMark 扫描：无逻辑字节码（纯布局 widget）→ 现有空壳即忠实，无需移植（记录在案）。
+- CountDown_C 侦察：148 语句 ubergraph（比赛状态/计分板/VS 动画，依赖 GetAllActorsOfClass/MatchState/IsInPlayerLifeStatus），
+  是下一个大块，留待后续轮次。

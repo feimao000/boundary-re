@@ -22,12 +22,6 @@ class UUMG_CommonSetting_C : public UPBCommonSettingWidget
 };
 
 UCLASS()
-class UUMG_CommonSetting_InRange_C : public UPBCommonSettingWidget
-{
-	GENERATED_BODY()
-};
-
-UCLASS()
 class UUMG_InGameUI_HitTargetFeedbackFork_C : public UPBUserWidget
 {
 	GENERATED_BODY()
@@ -94,4 +88,30 @@ class UUI_MenuTitle_Small_C : public UPBUserWidget
 
 public:
 	void SetTitle(const FText& InTitle);
+};
+
+UCLASS()
+class UUMG_SettingBase_C : public UPBSettingWidget
+{
+	GENERATED_BODY()
+
+public:
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	class UPBAdvancedSwitcher* MainSwitcher = nullptr;
+
+	void InitializeSwitcher();
+	void RestoreFocus();
+	void CheckNeedToSave(TDelegate<void()> InHoldEvent);
+	void CallNotifyShowReset();
+	void CallNotifyTrySave();
+};
+
+UCLASS()
+class UUMG_SettingPageBase_C : public UPBUserWidget
+{
+	GENERATED_BODY()
+
+public:
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	UWidget* FocusOptionWidget = nullptr;
 };
