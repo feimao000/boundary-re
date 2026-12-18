@@ -1511,3 +1511,15 @@ k2disasm_all.script_of 的导出头解析直接取 script。
 - 本轮也看了没落地的：PopUp 真实 callee 0x172A560（1100B 复杂）；ReturnPrevious / InGameReturnPrevious →
   MainMenuLayout 的 stacks（MenuStack 0x288 / PromptStack 0x298 / InGameMenuStack 0x290）active 检查后转发到
   CommonUI helper（符号缺失，语义未完全确定）。
+
+## native 占位真实化 round 8：GetAimingRatio 实装（2026-12-18 21:4x）
+
+- `APBCharacter::GetAimingRatio()`：exec thunk 0x17BA340 → **0x1562D50**：
+  `al = CurrentHandsState(0x1881) - 5 ; if (al <= 2 && CurrentWeapon(0x18a8)) return *(float*)(CurrentWeapon+0x15d0) ; else 0`
+  · 5..7 = UndeployingWeapon / DeployedWeapon / DeployingWeapon（EPBHandsState）。
+- 0x15d0 在我们 PBGenerated 的 APBWeapon（精简骨架）里没有对应字段 → 在 APBWeapon 类补
+  `UPROPERTY(EditAnywhere) float AimingRatio;`（repo + UE 工程两份 PBGenerated.h 都改）。
+- 实现：`if (CurrentHandsState in 5..7 && CurrentWeapon) return CurrentWeapon->AimingRatio; return 0.0f;`
+- smoke：`WORLD native-round8 aiming-ratio=1 (want 1)`：DeployedWeapon + weapon->AimingRatio=0.37 → 0.37；
+  EmptyHand → 0；CurrentWeapon 置 null → 0。用完恢复原值、Destroy 临时 weapon。
+- 实测：UBT exit 0；`-world` smoke RESULT 0 fail。

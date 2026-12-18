@@ -288,7 +288,13 @@ APBWeapon* APBCharacter::GetCurrentWeapon() const
 
 float APBCharacter::GetAimingRatio() const
 {
-	// TODO(F): native aiming state not reconstructed; zero aim offset keeps the hit fork centered.
+	// native 0x1562D50 (from GetAimingRatio exec thunk 0x17BA340):
+	//   al = CurrentHandsState(0x1881) - 5 ; if (al <= 2 && CurrentWeapon(0x18a8)) return *(float*)(CurrentWeapon+0x15d0) ; else 0
+	// states 5..7 = UndeployingWeapon / DeployedWeapon / DeployingWeapon.
+	if ((uint8)CurrentHandsState >= 5 && (uint8)CurrentHandsState <= 7 && CurrentWeapon)
+	{
+		return CurrentWeapon->AimingRatio;   // field @0x15d0 in native, added to PBGenerated APBWeapon
+	}
 	return 0.0f;
 }
 

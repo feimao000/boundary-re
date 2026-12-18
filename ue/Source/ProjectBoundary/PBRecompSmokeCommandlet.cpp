@@ -504,6 +504,30 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 					const bool bWarmUpOK = (PCB->bWarmupEnd == true) && (GPBRecompSetNormalNavCalls == Nav0);
 					Out += FString::Printf(TEXT("WORLD PC_BP round14 firsttime=%d closeoption-bcast=%d warmup-start-noop=%d warmup-end=%d (want 1)\n"),
 						bFirstTimeOK ? 1 : 0, bCloseOptionOK ? 1 : 0, bWarmUpStartOK ? 1 : 0, bWarmUpOK ? 1 : 0);
+					// native round8: GetAimingRatio (native 0x1562D50): state in {5,6,7} && CurrentWeapon -> weapon->AimingRatio else 0
+					bool bAimingRatioOK = false;
+					{
+						APBWeapon* SmokeWeapon = W->SpawnActor<APBWeapon>();
+						if (SmokeWeapon)
+						{
+							SmokeWeapon->AimingRatio = 0.37f;
+							const EPBHandsState SavedState = SmokeChar->CurrentHandsState;
+							APBWeapon* SavedWeapon = SmokeChar->CurrentWeapon;
+							SmokeChar->CurrentWeapon = SmokeWeapon;
+							SmokeChar->CurrentHandsState = EPBHandsState::DeployedWeapon;
+							const float r1 = SmokeChar->GetAimingRatio();
+							SmokeChar->CurrentHandsState = EPBHandsState::EmptyHand;
+							const float r2 = SmokeChar->GetAimingRatio();
+							SmokeChar->CurrentWeapon = nullptr;
+							SmokeChar->CurrentHandsState = EPBHandsState::DeployedWeapon;
+							const float r3 = SmokeChar->GetAimingRatio();
+							SmokeChar->CurrentHandsState = SavedState;
+							SmokeChar->CurrentWeapon = SavedWeapon;
+							bAimingRatioOK = FMath::IsNearlyEqual(r1, 0.37f) && (r2 == 0.f) && (r3 == 0.f);
+							SmokeWeapon->Destroy();
+						}
+					}
+					Out += FString::Printf(TEXT("WORLD native-round8 aiming-ratio=%d (want 1)\n"), bAimingRatioOK ? 1 : 0);
 					// round 15: LaunchFreeCam possess toggle (pawn is currently SmokeChar)
 					bool bFreeCamLaunchOK = false;
 					if (SmokeChar && PCB->GetPawn() == SmokeChar)

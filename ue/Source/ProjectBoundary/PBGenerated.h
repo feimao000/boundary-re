@@ -13702,6 +13702,11 @@ public:
 	AActor* TopOwner;
 	UPROPERTY(EditAnywhere)
 	TArray<TSubclassOf<UPBInteractionConfig>> InteractionConfigClassArray;
+	// native round8: float read by APBCharacter::GetAimingRatio (native 0x1562D50 reads float [weapon+0x15d0])
+	// 0x15d0 not present in our generated APBWeapon skeleton -> added as AimingRatio.
+	UPROPERTY(EditAnywhere)
+	float AimingRatio;
+
 };
 
 UCLASS()
