@@ -686,3 +686,41 @@ entries 1000, 1256, 2112, 2236, 2251, 2353, 2368, 2383, 2551, 2587, 2592, 2597�
   引擎 GI WorldContext 无公开 setter、ULocalPlayer::Player 成员名不符 → 路线放弃（记录），
   真实 LocalPlayer 上下文留待 F 后期（配 GameViewportClient 的完整 PIE 链路）。
 - 至此目标清单里的全部被调用类收尾：**10 个类 stub→真实现 + UMG_WaterMark（无逻辑忠实空壳）**。
+
+
+## F 阶段小结：目标清单内的 stub 全部收尾（2026-12-18 13:5x，全量回归通过）
+
+### 完成清单（10 类 stub→真实现）
+BlackFader · UMG_STD_Text · UMG_Chat_InMatching · ConfirmPageButton · Card_ConfirmPage ·
+UMG_CommonSetting_InRange · UMG_CommonSetting · Effect_WinBoard · Effect_SubWinBoard · CountDown_C
+（UMG_WaterMark 确认无逻辑字节码——空壳即忠实）
+
+### 全量回归（实测）
+| 模式 | 结果 |
+|---|---|
+| 默认 smoke | RESULT: 0 fail |
+| -world（真 UWorld + GameState + 子系统链） | RESULT: 0 fail |
+| -world -pcr（PCR 213/208/AutoGenFunc，isExitingRange 置位验证） | RESULT: 0 fail |
+| -trials（诊断模式，撞已知占位数据缺口） | 预期崩溃（1256 等入口），默认不开 |
+
+### 剩余 stub 盘点（被引用但未在还原清单内）
+- `APlayerController_BP_C`：空基类（忠实，BP 无字段）
+- `UUMG_InGameUI_HitTargetFeedbackFork_C`：PCR 成员类型，未调用方法
+- `UPBCustomizeUIManager_BP_C` / `UPBMainMenuManager_BP_C`：native 管理器占位（ExitRange/PushInGameMenu/ReturnPrevious 等空实现）
+- `UFL_PlaySoundFunction_C`：音效占位（无音频资产/后端，全部静音，do-once 语义保留）
+- `UUI_MenuTitle_Small_C` / `UUMG_SettingBase_C` / `UUMG_SettingPageBase_C`：设置页依赖 BP（SetTitle/InitializeSwitcher/CheckNeedToSave 等占位）
+
+### 诚实边界汇总（详见上文各节）
+- 子控件/动画 UPROPERTY 为 null（无 widget 树），全部调用点 null 保护；真实控件树需要重建 BP 资产或 UMG 编辑器资产
+- native 占位 getter：GetRemainingTime/GetTeamNum/GetTeamID/GetTeamMatchScores（字段近似）、GetMatchResult（恒 0）、
+  GetLastRoundResult（恒 Win）、IsInPlayerLifeStatus（恒 false）、GetModeRuleSetting（默认 + Tutorials synthetic fixture）
+- MatchState 经引擎 GetMatchState()；CountDown ShowVS 的 Format 命名替换未生效（待查）
+- Effect_SubWinBoard ubergraph 尾区（4105..4348）字节码截断，相关 entry 路由空分支
+- PB_GameInstance 295 直译递归（ReceiveInit 语义未还原）；Push/PopExecutionFlow 已在 Tutorials/ConfirmPageButton
+  用真语义建模，其它类未统一
+
+### 下一步候选
+1. 剩余 8 个 stub 的还原（需先解它们的 BP 资产：UMG_SettingBase/SettingPageBase/MenuTitle/InGameUI_HitTargetFeedbackFork、
+   ConfirmPageButton 已解、FL_PlaySoundFunction 是函数库需音频表、两个 Manager 是 native 需反编译）
+2. CountDown ShowVS Format 待查；Effect_SubWinBoard 尾区跳转表提取
+3. F 深水区：PIE 实例化、真 LocalPlayer 链路、PB_GameInstance 295 递归修复
