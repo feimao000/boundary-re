@@ -28,6 +28,9 @@
 #include "PBRecompUMGCommonSetting.h"
 #include "PBRecompCountDown.h"
 #include "PBRecompPBGameInstance.h"
+#include "Framework/Application/SlateApplication.h"
+#include "CommonInputSubsystem.h"
+#include "Input/CommonUIActionRouterBase.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogPBRecompSmoke, Log, All);
 
@@ -205,7 +208,9 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 					RG->ExecuteUbergraph_PBGameState_Range_BP(176);
 					Out += TEXT("WORLD Range(176) OK\n");
 				}
-				UPB_GameInstance_C* GI = NewObject<UPB_GameInstance_C>(GetTransientPackage());
+				// outer = GEngine (like the real engine's CreateGameInstance): CreateLocalPlayer does
+				// Cast<UEngine>(GetOuter()), a transient-package outer would check-fail
+				UPB_GameInstance_C* GI = NewObject<UPB_GameInstance_C>(GEngine);
 				GI->ExecuteUbergraph_PB_GameInstance(300);
 				Out += TEXT("WORLD GameInstance(300) OK\n");
 				UBlackFader_C* BF = (UBlackFader_C*)UWidgetBlueprintLibrary::Create(W, UBlackFader_C::StaticClass(), nullptr);
@@ -577,6 +582,64 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 				}
 				else { Out += TEXT("WORLD PC_BP spawn -> null\n"); }
 			}
+				// ---- F deep-water round 22: real LocalPlayer chain (-lp opt-in) ----
+				// Creates a real ULocalPlayer on the smoke GameInstance (auto-instantiates every
+				// ULocalPlayerSubsystem subclass), binds it to a fresh PC, and re-runs the paths that
+				// need a LocalPlayer: CreateWidget(PC) and GetLocalPlayerSubsystem resolution.
+				if (Params.Contains(TEXT("lp")))
+				{
+					// headless smoke has no Slate: CommonUI's UCommonInputSubsystem::Initialize calls
+					// FSlateApplication::Get() and would assert during the LP subsystem collection init.
+					// Mark it abstract so the collection skips its auto-creation (smoke-only hack; the
+					// subsystems we exercise here - PromptManager / MainMenuManager_BP_C - are Slate-free).
+					const bool bHadSlate = FSlateApplication::IsInitialized();
+					// headless smoke has no Slate: the two CommonUI LP subsystems touch FSlateApplication in
+					// Initialize (FSlateApplication::Get() -> assert). Mark them abstract so the collection
+					// skips auto-creation (smoke-only hack; our target subsystems are Slate-free).
+					UCommonInputSubsystem::StaticClass()->ClassFlags |= CLASS_Abstract;
+					UCommonUIActionRouterBase::StaticClass()->ClassFlags |= CLASS_Abstract;
+					APlayerController_BP_C* PCL = W->SpawnActor<APlayerController_BP_C>();
+					bool bLPCreateOK = false, bSetPlayerOK = false, bWidgetOK = false, bSubsystemOK = false;
+					bool bExitTutOK = false, bRoleselWidgetOK = false, bWarmupStartNoopOK = false, bEndWarmOK = false;
+					FString LPError;
+					if (PCL)
+					{
+						ULocalPlayer* LP = GI->CreateLocalPlayer(0, LPError, /*bSpawnPlayerController*/false);
+						bLPCreateOK = (LP != nullptr);
+						if (LP)
+						{
+							PCL->SetPlayer(LP);
+							bSetPlayerOK = (PCL->Player == LP);
+							// CreateWidget(PC) needs PC->Player != null -> now succeeds
+							USetMouseInput_C* Wdg = Cast<USetMouseInput_C>(
+								UWidgetBlueprintLibrary::Create(PCL, USetMouseInput_C::StaticClass(), PCL));
+							bWidgetOK = (Wdg != nullptr);
+							// real local-player subsystem resolution (MainMenuManager_BP_C / PromptManager auto-created)
+							UPBPromptManager* PM = Cast<UPBPromptManager>(
+								USubsystemBlueprintLibrary::GetLocalPlayerSubsystem(PCL, UPBPromptManager::StaticClass()));
+							bSubsystemOK = (PM != nullptr);
+							const int32 ExitT1 = GPBRecompExitTutorialPopUpCalls;
+							if (PM)
+							{
+								PM->ExitTutorialPopUp();
+							}
+							bExitTutOK = (GPBRecompExitTutorialPopUpCalls == ExitT1 + 1);
+							// 4626/4627 mapping on the real chain: BeginRoleSelection -> SetMouseSensitivity widget non-null
+							PCL->K2_BeginRoleSelection();
+							bRoleselWidgetOK = (PCL->SetMouseSensitivity != nullptr);
+							// 5894/5895 on the real chain
+							PCL->bWarmupEnd = false;
+							PCL->NotifyStartWarmUp();
+							bWarmupStartNoopOK = (PCL->bWarmupEnd == false);
+							PCL->NotifyEndWarmUp();
+							bEndWarmOK = PCL->bWarmupEnd;
+							PCL->Destroy();
+						}
+					}
+					Out += FString::Printf(TEXT("WORLD LP slate=%d lp-create=%d setplayer=%d widget=%d subsystem=%d exitTut=%d rolesel-widget=%d warmup-start-noop=%d endwarm=%d (want all 1)\n"),
+						bHadSlate ? 1 : 0, bLPCreateOK ? 1 : 0, bSetPlayerOK ? 1 : 0, bWidgetOK ? 1 : 0, bSubsystemOK ? 1 : 0,
+						bExitTutOK ? 1 : 0, bRoleselWidgetOK ? 1 : 0, bWarmupStartNoopOK ? 1 : 0, bEndWarmOK ? 1 : 0);
+				}
 				W->SetGameInstance(GI);
 				if (Params.Contains(TEXT("gi295")))
 				{

@@ -1343,3 +1343,35 @@ k2disasm_all.script_of 的导出头解析直接取 script。
   2. 4626/4627 的块对位是低置信（两 entry 相邻 1 字节落同一块）。
   3. HandleVoxel 尾部（IsValidIndex 之后的真正放/拆块逻辑）字节码未恢复，现为 guard+计数。
   4. 5190 的 Delay 0.05 按既有惯例近似为立即继续。
+
+## F 深水区 round 22：真 LocalPlayer 链（-lp）解锁 widget/subsystem 验证（2026-12-18 20:0x）
+
+- PBRecompSmoke 新增 opt-in `-lp` 段（`-run=PBRecompSmoke -world -lp`）：
+  - GI 的 outer 从 TransientPackage 改成 **GEngine**（UGameInstance::CreateLocalPlayer 里
+    `CastChecked<UEngine>(GetOuter())`，否则 check-fail —— 真引擎里 GameInstance 的 outer 本就是 Engine）。
+  - `ULocalPlayer* LP = GI->CreateLocalPlayer(0, Err, /*bSpawnPlayerController*/false)` ——
+    经 AddLocalPlayer → PlayerAdded → `SubsystemCollection.Initialize(this)`，
+    引擎源码确认会 `GetDerivedClasses(ULocalPlayerSubsystem)` 为**每个**子类 AddAndInitializeSubsystem。
+  - `PCL->SetPlayer(LP)`（PC->Player = LP）→ `GetLocalPlayerSubsystem(PCL, ...)` 就能解析到子系统实例。
+- **无 Slate 的障碍与处理**：ULocalPlayer 的子系统集合会自动实例化所有 ULocalPlayerSubsystem 子类，其中 CommonUI 的
+  `UCommonInputSubsystem::Initialize` 和 `UCommonUIActionRouterBase::Initialize` 都调 `FSlateApplication::Get()`
+  → 在 headless commandlet 里 assert（先崩在 CommonInput，再崩在 ActionRouter）。处理：LP 创建前把这两个
+  UClass 打上 `CLASS_Abstract`（`StaticClass()->ClassFlags |= CLASS_Abstract`），collection 的
+  `HasAllClassFlags(CLASS_Abstract)` 检查就会跳过它们（只跳过这两家的自动创建；我们的
+  UPBPromptManager / UPBMainMenuManager_BP_C 照常自动创建）。smoke-only hack，已注明。
+  另：`UE4Editor.exe -run=` 同样不建 Slate（只有 editor token/regular client 才 FSlateApplication::Create()）。
+- Build.cs 加 **CommonInput** 模块依赖（CommonUIActionRouterBase 的 include 是 `Input/CommonUIActionRouterBase.h`，
+  CommonInputSubsystem 是 `CommonInputSubsystem.h`）。
+- **实测结果**（-world -lp，headless 无 Slate）：
+  `WORLD LP slate=0 lp-create=1 setplayer=1 widget=1 subsystem=1 exitTut=1 rolesel-widget=1 warmup-start-noop=1 endwarm=1 (want all 1)`
+  `RESULT: 0 fail(s)`。含义：
+  - `widget=1`：`UWidgetBlueprintLibrary::Create(PCL, USetMouseInput_C::StaticClass(), PCL)`（OwningPlayer=PC）→
+    `CreateWidget(PC)` 在有 LocalPlayer 时**真的成功**（此前 headless 恒 null）。
+  - `subsystem=1` + `exitTut=1`：`GetLocalPlayerSubsystem(PCL, UPBPromptManager::StaticClass())` 返回真实自动创建的
+    UPBPromptManager 实例 → `ExitTutorialPopUp()` 计数 +1。
+  - `rolesel-widget=1`：**低置信对位 4626/4627**（K2_Begin/EndRoleSelection → [4620]→[4281] SetMouseInput widget）
+    在真实链上跑通（SetMouseSensitivity 非 null）。
+  - `warmup-start-noop=1 endwarm=1`：5894/5895 在真实链上仍是 no-op / bWarmupEnd=true。
+- 回归：`-world`（无 -lp）、默认模式、`-world -pcr` 三模式全部 **RESULT: 0 fail**（exit=1 是既有 Content malformed-tag 基线）。
+- 边界：这是「headless commandlet + 真 ULocalPlayer 链」的**实例化验证**（真 CreateWidget + 真 LP 子系统解析），
+  **不是编辑器 PIE**；真机/真地图仍没跑。

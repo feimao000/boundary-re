@@ -193,3 +193,12 @@ popexec 之后通常是下一个独立 flow 的起点（很多入口块 ≤ 3 �
 - 共用 helper：TeardownDeathCameraActor / BeginPlaySetup / CreateAndShowBattleMatchBoard。
 - 审计 46/46 case 全真实；smoke round21 全 1；RESULT 0 fail。
 - 边界：CreateWidget(PC) 需 LocalPlayer（headless null，null-safe）；4626/4627 低置信；HandleVoxel 尾部未恢复。
+
+## round 22 更新：真 LocalPlayer 链（-lp smoke mode）
+- GI outer 改 GEngine（CreateLocalPlayer 的 CastChecked<UEngine>(GetOuter()) 需要）；CreateLocalPlayer(0,Err,false) →
+  AddLocalPlayer → PlayerAdded → SubsystemCollection.Initialize → 自动创建所有 ULocalPlayerSubsystem 子类；PCL->SetPlayer(LP)。
+- 无 Slate：CommonUI 的 UCommonInputSubsystem / UCommonUIActionRouterBase 的 Initialize 调 FSlateApplication::Get() 会 assert →
+  LP 创建前把这两个 UClass 打 CLASS_Abstract 跳过自动创建（smoke-only hack）。Build.cs 加 CommonInput 模块。
+- 结果：WORLD LP slate=0 lp-create=1 setplayer=1 widget=1 subsystem=1 exitTut=1 rolesel-widget=1 warmup-start-noop=1 endwarm=1
+  （真 CreateWidget(PC) 成功；真 UPBPromptManager 子系统实例 ExitTutorialPopUp 计数 +1；4626/4627 低置信对位在真链上跑通）。
+- 回归三模式（默认/-world/-world -pcr）全 RESULT 0 fail。边界：headless 实例化验证，不是编辑器 PIE。
