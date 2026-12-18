@@ -39,6 +39,10 @@ def main():
     # 0) include for the UPBAdvancedSwitcher base class (UHT include block lacks it)
     s = s.replace('#include "CommonActivatableWidget.h"', '#include "CommonActivatableWidget.h"\n#include "CommonActivatableWidgetSwitcher.h"')
 
+    # -1) APBGameState: base simplified to AActor (SDK: AGameState); include GameState.h
+    s = s.replace('#include "CommonActivatableWidgetSwitcher.h"', '#include "CommonActivatableWidgetSwitcher.h"\n#include "GameFramework/GameState.h"')
+    s = s.replace("class APBGameState : public AActor", "class APBGameState : public AGameState")
+
     # 1) class members after GENERATED_BODY() are private by default in a class -> add public:
     if "\tGENERATED_BODY()\npublic:\n" not in s:
         s = s.replace("\tGENERATED_BODY()\n", "\tGENERATED_BODY()\npublic:\n")

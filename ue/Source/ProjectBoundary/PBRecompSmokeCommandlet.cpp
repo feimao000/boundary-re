@@ -21,6 +21,7 @@
 #include "PBRecompCardConfirmPage.h"
 #include "PBRecompUMGCommonSettingInRange.h"
 #include "PBRecompUMGCommonSetting.h"
+#include "PBRecompCountDown.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogPBRecompSmoke, Log, All);
 
@@ -239,6 +240,20 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 					Out += TEXT("WORLD CS Main BP_OnActivated/HandleSave/HandleExit/ReturnPrevious OK\n");
 				}
 				else { Out += TEXT("WORLD CS Main Create -> null\n"); }
+				UCountDown_C* CD = (UCountDown_C*)UWidgetBlueprintLibrary::Create(W, UCountDown_C::StaticClass(), nullptr);
+				if (CD)
+				{
+					CD->MyTeamNum = 3; CD->OtherTeamNum = 1;
+					CD->ShowVS();
+					FText VS = FText();
+					if (CD->TextBlock_VS) VS = CD->TextBlock_VS->GetText();
+					bool bHasVS = VS.ToString().Contains(TEXT("3")); // formatted with MyTeam=3
+					CD->ExecuteUbergraph_CountDown(2034); // countdown text update region (GS null-safe)
+					CD->CommanderSoundEvent();
+					CD->RemoveFromParent();
+					Out += FString::Printf(TEXT("WORLD CountDown ShowVS text-has-3=%d, ubergraph(2034)+CommanderSoundEvent OK\n"), bHasVS ? 1 : 0);
+				}
+				else { Out += TEXT("WORLD CountDown Create -> null\n"); }
 				W->SetGameInstance(GI);
 				if (Params.Contains(TEXT("gi295")))
 				{

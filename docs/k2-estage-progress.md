@@ -654,3 +654,21 @@ entries 1000, 1256, 2112, 2236, 2251, 2353, 2368, 2383, 2551, 2587, 2592, 2597�
   路由到空分支 L_4316_empty 并注明；Init(3944) 尾部按 BP 语义显式链接到结果序列（L_15），已注明推断。
 - 连带：PBRecompStubs 里 UEffect_SubWinBoard_C 空壳与占位实现删除；Tutorials cpp 引用真类头。
 - 构建 exit 0；world smoke RESULT 0 fail（Tutorials 2164 路径 Create + Init(FinishAnimationName) 全链不崩）。
+
+
+## F 第二十步：CountDown_C 真实现（倒计时/VS/指挥官语音，148+40+28 语句）（2026-12-18 13:4x）
+- 字节码全还原（ ubergraph 148 语句 + ShowVS 28 + CommanderSoundEvent ~40 + EventVSUpdate/Tick stubs→3951/3956）：
+  - 主循环区：NewAnimation 播放 + TimeLine 重置 + 游戏 mode 音效分支（skirmish+SelectRole / domination+WaitingToStart
+    → WaitTime≤5 用 Final 音效；GS DisplayName/MatchState 判定——MatchState 用 AGameState::GetMatchState()（引擎
+    MatchState 成员是 protected，PBGenerated 补丁 #-1：APBGameState 基类 AActor→AGameState + GameState.h include））
+  - PBCharacter 遍历循环（GetAllActorsOfClass(PBCharacter) → PlayerState → IsInPlayerLifeStatus(2) 占位 false →
+    队伍计数 Temp/My/Other）→ 计数变更提交 → ShowVS()/VS 隐藏 → TimeLine 累加 → 倒计时文本更新
+    （WaitTime≠GetRemainingTime 时刷新；GetRemainingTime 占位读 RemainingTime 字段）→ IsTimerPaused（bTimerPaused 字段近似）
+    → FINAL_ROUND / Round N 文案（StringTable）
+  - ShowVS：Format(" {MyTeam} {VS} {OtherTeam}", [VS, OtherTeam, MyTeam]) → CommanderSoundEvent → Anim_VS 播放
+  - CommanderSoundEvent：指挥官语音 do-once 阈值逻辑（Flag 消费保留；TriggerOtherSoundEvent 经 FL stub 静音，注明）
+- PBGenerated 补丁 #-1（APBGameState 基类 AActor→AGameState + include）已并入 patch 脚本。
+- **行为 smoke 实测**：`ShowVS() 后 ubergraph(2034) + CommanderSoundEvent 不崩`，RESULT 0 fail；
+  ShowVS 的 Format 命名替换未生效（text-has-3=0，返回了模式串）——**待查项**（FFormatArgumentData 命名匹配），
+  如实记录。
+- 连带：PBRecompStubs 里 UCountDown_C 空壳删除；Tutorials cpp 引用真类头。

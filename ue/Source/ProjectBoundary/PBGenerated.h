@@ -12323,7 +12323,7 @@ public:
 };
 
 UCLASS()
-class APBGameState : public AActor
+class APBGameState : public AGameState
 {
 	GENERATED_BODY()
 public:
