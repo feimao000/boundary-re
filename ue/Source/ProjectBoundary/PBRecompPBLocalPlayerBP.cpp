@@ -2,6 +2,7 @@
 #include "PBRecompPBLocalPlayerBP.h"
 #include "PBRecompStubs.h"
 #include "PBRecompBlackFader.h"
+#include "PBRecompUMGChatInMatching.h"
 
 #include "Kismet/GameplayStatics.h"
 #include "Blueprint/UserWidget.h"

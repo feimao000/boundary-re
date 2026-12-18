@@ -108,6 +108,14 @@ def main():
     # 10) UPBGameInstance: base class simplified to UObject (SDK: UGameInstance)
     s = s.replace("class UPBGameInstance : public UObject", "class UPBGameInstance : public UGameInstance")
 
+    # 11) APBPlayerController: OnStateNameChange multicast field dropped (SDK 0x760; approximated as TArray<FScriptDelegate>)
+    s = _insert_after(
+        "class APBPlayerController : public APlayerController\n{\n\tGENERATED_BODY()\npublic:\n",
+        "\t// E-stage: restored from Dumper SDK (generator omitted field; SDK: TMulticastInlineDelegate<void(FName)> 0x760)\n"
+        "\tTArray<FScriptDelegate> OnStateNameChange;\n",
+        s,
+    )
+
     if s != before:
         open(path, "w", encoding="utf-8").write(s)
         print("patched:", path)

@@ -500,3 +500,22 @@ entries 1000, 1256, 2112, 2236, 2251, 2353, 2368, 2383, 2551, 2587, 2592, 2597�
   - UpdateContent(nullptr) → IsValid 早退（content-has-value=0，符合字节码语义）
   - 直接 `UpdateText(NSLOCTEXT(...,"killer name"), true)` → **has-value=1 upper-ok=1**（TextToUpper 真跑）
   - build exit 0，RESULT 0 fail
+
+
+## F 第十三步：UMG_Chat_InMatching 完整还原并替换 stub（2026-12-18 12:1x）
+- 字节码全还原（3 函数 + ubergraph 18 语句）：
+  - Construct(188)：GetPlayerController(0) → Cast<APBPlayerController> → BindUFunction("OnStateNameChange")
+    → 加进 PC 的 OnStateNameChange multicast
+  - OnStateNameChange(StateName)：存持久帧变量 → ubergraph(10)
+  - ubergraph(10)：StateName == "InGameMenu" || "RoleSelection" → SetVisibility(Collapsed=1)；
+    否则 → SetVisibility(SelfHitTestInvisible=4)
+- PBGenerated 补丁第 11 处：APBPlayerController 加 `TArray<FScriptDelegate> OnStateNameChange`
+  （SDK: TMulticastInlineDelegate<void(FName)> 0x760，生成器漏字段；Add/Remove 用 TArray 近似）；
+  apply_pbgenerated_patches.py 同步更新。
+- `PBRecompUMGChatInMatching.h/.cpp` 替换 PBRecompStubs 空壳；OnStateNameChange 标 UFUNCTION（BindUFunction 需要）。
+- **行为级 smoke 实测**（world 内真实创建 + 调用）：
+  `OnStateNameChange("InGameMenu") → GetVisibility()==1 (Collapsed)`；
+  `OnStateNameChange("Other") → ==4 (SelfHitTestInvisible)` —— 与字节码语义一致；RESULT 0 fail。
+- 这是第一个有「行为级」断言的移植类（不只是不崩，而是验证可见性真的按语义切换）。
+- Card_ConfirmPage 已扫描（214 语句/20 函数/ubergraph 105 条 + 11 处 k2cpp conv-err + 依赖未解的
+  ConfirmPageButton_C），是下一个中型块，记录后按先小后大继续。

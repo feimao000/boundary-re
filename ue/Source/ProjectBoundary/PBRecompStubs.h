@@ -76,12 +76,6 @@ public:
 	TArray<FScriptDelegate> JustClose;
 };
 
-UCLASS()
-class UUMG_Chat_InMatching_C : public UPBUserWidget
-{
-	GENERATED_BODY()
-};
-
 
 UCLASS()
 class UCountDown_C : public UPBUserWidget

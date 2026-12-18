@@ -17,6 +17,7 @@
 #include "PBRecompPBGameStateTutorialsBP.h"
 #include "PBRecompBlackFader.h"
 #include "PBRecompUMGSTDText.h"
+#include "PBRecompUMGChatInMatching.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogPBRecompSmoke, Log, All);
 
@@ -189,6 +190,17 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 					Out += TEXT("WORLD BlackFader Fade/Fade_In/Fade_Out/CustomEvent_0 OK\n");
 				}
 				else { Out += TEXT("WORLD BlackFader Create -> null\n"); }
+				UUMG_Chat_InMatching_C* CH = (UUMG_Chat_InMatching_C*)UWidgetBlueprintLibrary::Create(W, UUMG_Chat_InMatching_C::StaticClass(), nullptr);
+				if (CH)
+				{
+					CH->OnStateNameChange(FName(TEXT("InGameMenu")));
+					int32 v1 = (int32)CH->GetVisibility();
+					CH->OnStateNameChange(FName(TEXT("SomethingElse")));
+					int32 v2 = (int32)CH->GetVisibility();
+					CH->RemoveFromParent();
+					Out += FString::Printf(TEXT("WORLD Chat OnStateNameChange: InGameMenu->%d (want 1 Collapsed), Other->%d (want 4 SelfHitTest)\n"), v1, v2);
+				}
+				else { Out += TEXT("WORLD Chat Create -> null\n"); }
 				W->SetGameInstance(GI);
 				if (Params.Contains(TEXT("gi295")))
 				{
