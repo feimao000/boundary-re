@@ -17,6 +17,7 @@
 #include "PBRecompPBGameStateTutorialsBP.h"
 #include "PBRecompUMGSettingPageBase.h"
 #include "PBRecompUMGSettingBase.h"
+#include "PBRecompUMGHitTargetFeedbackFork.h"
 #include "PBRecompFLPlaySoundFunction.h"
 #include "PBRecompBlackFader.h"
 #include "PBRecompUMGSTDText.h"
@@ -34,6 +35,8 @@ extern bool GPBRecompModeRuleSettingFixtureSet;
 extern int32 GPBRecompSoundUISoundCalls;
 extern FName GPBRecompLastUISoundID;
 extern int32 GPBRecompPopUpCalls;
+extern int32 GPBRecompHitSoundFXCalls;
+extern uint8 GPBRecompLastHitZone;
 
 UPBRecompSmokeCommandlet::UPBRecompSmokeCommandlet()
 {
@@ -327,6 +330,29 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 				CM->ExitRange(1.0f);
 				MM->PushInGameMenu(UUMG_CommonSetting_InRange_C::StaticClass());
 				Out += FString::Printf(TEXT("WORLD FL-Sound null-subsystem skips OK; direct SM TriggerEvent_UISound recorded=%d (want 1); MenuMgr GetTopPromptWidget null=%d; Customize ExitRange + PushInGameMenu OK\n"), bUISoundOK ? 1 : 0, Top == nullptr ? 1 : 0);
+			}
+			// ---- F deep-water round 3: hit-target feedback fork ----
+			{
+				UUMG_InGameUI_HitTargetFeedbackFork_C* HF = (UUMG_InGameUI_HitTargetFeedbackFork_C*)UWidgetBlueprintLibrary::Create(W, UUMG_InGameUI_HitTargetFeedbackFork_C::StaticClass(), nullptr);
+				if (HF)
+				{
+					const int32 Calls0 = GPBRecompHitSoundFXCalls;
+					HF->HitTargetHandle(25.0f, false, false, false); // plain hit -> HitEnemy + zone-0 sound
+					bool bPlainOK = (GPBRecompHitSoundFXCalls == Calls0 + 1) && GPBRecompLastHitZone == 0;
+					HF->HitTargetHandle(50.0f, true, false, false);  // kill shot -> KillEnemy + zone-1 sound (timer never fires before exit)
+					bool bKillOK = (GPBRecompHitSoundFXCalls == Calls0 + 2) && GPBRecompLastHitZone == 1;
+					HF->HitArmot();                                   // zone 13 armor branch
+					bool bArmorOK = (GPBRecompHitSoundFXCalls == Calls0 + 3) && GPBRecompLastHitZone == 13;
+					// UpdateHitForkMaterialSize without material -> early return (null guard)
+					HF->UpdateHitDamageTemp(25.0f);
+					bool bDamageOK = (HF->CurrentDamage == 0.25f);
+					FPBEventAttackDetailInfo Info;
+					HF->Hit_Target_Handle(Info);                      // VictimObject null -> no branch taken
+					HF->RemoveFromParent();
+					Out += FString::Printf(TEXT("WORLD HitFork HitTargetHandle zone0=%d zone1=%d armor13=%d damage-mult=%d (want 0.25) Hit_Target_Handle(null-victim) OK\n"),
+						bPlainOK ? 1 : 0, bKillOK ? 1 : 0, bArmorOK ? 1 : 0, bDamageOK ? 1 : 0);
+				}
+				else { Out += TEXT("WORLD HitFork Create -> null\n"); }
 			}
 			if (Params.Contains(TEXT("pcr")))
 				{

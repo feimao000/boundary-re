@@ -241,6 +241,113 @@ def main():
             s,
         )
 
+    # ---- F deep-water stage (round 3): HitTargetFeedbackFork dependencies ----
+
+    # 22) APBCharacter methods (GetCurrentWeapon/GetAimingRatio/air tightness pair)
+    if "APBWeapon* GetCurrentWeapon();" not in s:
+        s = _insert_after(
+            "class APBCharacter : public AActor\n{\n\tGENERATED_BODY()\npublic:\n",
+            "\t// F-stage: restored from Dumper SDK (generator omitted methods; impls in PBRecompNativeExt2.cpp)\n"
+            "\tAPBWeapon* GetCurrentWeapon() const;\n"
+            "\tfloat GetAimingRatio() const;\n"
+            "\tfloat GetAirTightness() const;\n"
+            "\tfloat GetMaxAirTightness() const;\n",
+            s,
+        )
+
+    # 23) UPBDamageNormalComponent air-tightness getters
+    if "float GetMaxAirTightness() const;" not in s.split("class UPBDamageNormalComponent")[1][:2000]:
+        s = _insert_after(
+            "class UPBDamageNormalComponent : public UActorComponent\n{\n\tGENERATED_BODY()\npublic:\n",
+            "\t// F-stage: restored from Dumper SDK (generator omitted methods; placeholder impls)\n"
+            "\tfloat GetAirTightness() const;\n"
+            "\tfloat GetMaxAirTightness() const;\n",
+            s,
+        )
+
+    # 24) APBWeapon::GetWeaponPartMgr
+    if "UPBWeaponPartManager* GetWeaponPartMgr() const;" not in s:
+        s = _insert_after(
+            "class APBWeapon : public AActor\n{\n\tGENERATED_BODY()\npublic:\n",
+            "\t// F-stage: restored from Dumper SDK (generator omitted methods; placeholder impl)\n"
+            "\tUPBWeaponPartManager* GetWeaponPartMgr() const;\n",
+            s,
+        )
+
+    # 25) UPBWeaponPartManager::GetWeaponSlotPartMap
+    if "GetWeaponSlotPartMap(const class APBWeapon* InWeapon);" not in s:
+        s = _insert_after(
+            "class UPBWeaponPartManager : public UObject\n{\n\tGENERATED_BODY()\npublic:\n",
+            "\t// F-stage: restored from Dumper SDK (generator omitted methods; placeholder impl)\n"
+            "\tTMap<EPBPartSlotType, UPartDataHolderComponent*> GetWeaponSlotPartMap(const class APBWeapon* InWeapon);\n",
+            s,
+        )
+
+    # 26) UPartDataHolderComponent::GetPartMesh1P
+    if "UMeshComponent* GetPartMesh1P() const;" not in s:
+        s = _insert_after(
+            "class UPartDataHolderComponent : public UActorComponent\n{\n\tGENERATED_BODY()\npublic:\n",
+            "\t// F-stage: restored from Dumper SDK (generator omitted methods; placeholder impl)\n"
+            "\tUMeshComponent* GetPartMesh1P() const;\n",
+            s,
+        )
+
+    # 27) APBPlayerController::OnClientInstigatedAnyDamage multicast (approximated, same as patch 11)
+    s = _insert_after(
+        "class APBPlayerController : public APlayerController\n{\n\tGENERATED_BODY()\npublic:\n",
+        "\t// F-stage: restored from Dumper SDK (generator omitted multicast; SDK: OnClientInstigatedAnyDamage,"
+        " approximated as TArray<FScriptDelegate>)\n"
+        "\tTArray<FScriptDelegate> OnClientInstigatedAnyDamage;\n",
+        s,
+    )
+
+    # 28) UBlueprintFunctions::GetScreenPositionFromWorldLocation (PB native lib; placeholder impl)
+    if "static bool GetScreenPositionFromWorldLocation(" not in s:
+        s = _insert_after(
+            "class UBlueprintFunctions : public UBlueprintFunctionLibrary\n{\n\tGENERATED_BODY()\npublic:\n",
+            "\t// F-stage: restored from Dumper SDK (generator omitted methods; placeholder impl)\n"
+            "\tstatic bool GetScreenPositionFromWorldLocation(class UObject* WorldContextObject, const FVector& WorldLocation, FVector2D& ScreenPosition);\n",
+            s,
+        )
+
+    # 29) generator-missing classes used by HitTargetFeedbackFork casts / gameplay-event listening
+    if "class APBShieldHover :" not in s:
+        s = s.replace(
+            "UCLASS()\nclass APBDeployableADS : public APBProjectile",
+            "UCLASS()\n"
+            "// F-stage: restored from Dumper SDK (generator omitted the class; dyncast target in HitTargetFeedbackFork)\n"
+            "class APBShieldHover : public APBProjectile\n"
+            "{\n\tGENERATED_BODY()\npublic:\n"
+            "};\n\n"
+            "UCLASS()\nclass APBDeployableADS : public APBProjectile",
+            1,
+        )
+    if "class UGESAsyncAction_ListenForGameplayEvent :" not in s:
+        s = _insert_after(
+            '#include "PBGenerated.generated.h"',
+            "\n// F-stage: restored from Dumper SDK (generator omitted the class; no gameplay-event backend, impls record-only)\n"
+            "UCLASS()\n"
+            "class UGESAsyncAction_ListenForGameplayEvent : public UObject\n"
+            "{\n\tGENERATED_BODY()\npublic:\n"
+            "\tUPROPERTY(EditAnywhere)\n"
+            "\tbool bOnlyTriggerOnce = false;\n"
+            "\t// SDK: TMulticastDelegate<void(FGameplayEvent)>; FScriptDelegate is the port approximation\n"
+            "\tTArray<FScriptDelegate> OnMessageReceived;\n"
+            "\tstatic UGESAsyncAction_ListenForGameplayEvent* ListenForGameplayEvent(class UObject* WorldContextObject, const struct FGameplayTag& EventName, bool bOnlyTriggerOnce);\n"
+            "\tvoid Activate();\n"
+            "\tbool GetPayload(int32& OutPayload);\n"
+            "};",
+            s,
+            must=True,
+        )
+
+    # 30) FPBEventAttackDetailInfo needs BlueprintType for the hit-fork UFUNCTION signatures
+    #     (all members are BP-supported: floats / EPBHitZone / TSubclassOf<UDamageType> / object pointers)
+    s = s.replace(
+        "USTRUCT()\nstruct FPBEventAttackDetailInfo",
+        "USTRUCT(BlueprintType)\nstruct FPBEventAttackDetailInfo",
+    )
+
     if s != before:
         open(path, "w", encoding="utf-8").write(s)
         print("patched:", path)

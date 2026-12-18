@@ -872,3 +872,46 @@ k2disasm_all.script_of 的导出头解析直接取 script。
 1. HitTargetFeedbackFork 全 20 函数还原 + PCR 成员接线。
 2. PlayerController_BP 90 函数还原（PCR 父类，含恢复的 ubergraph 411 语句/三相机/击杀镜头/输入绑定）。
 3. CountDown ShowVS Format 命名替换失效排查（text-has-3=0 仍复现）。
+
+## F 深水区 round 3：HitTargetFeedbackFork_C 还原完成（7/8，2026-12-18 18:0x）
+
+### 构建 / 回归（实测）
+- UBT 构建 **exit 0**；默认 / -world / -world -pcr smoke 全部 **RESULT: 0 fail**。
+
+### 还原内容（PBRecompUMGHitTargetFeedbackFork.h/.cpp，20 函数）
+- 伤害入口：HitTargetHandle(Damage,KillShot,HeadShot,ArmorShot)（KillShot→KillEnemy+zone1+0.3s ClientKillSound 计时；
+  HeadShot→zone2；ArmorShot→HitArmot；否则 zone0）；OnClientInstigatedAnyDamage_Event(AttachInfo: FPBEventAttackDetailInfo)
+  →Hit_Target_Handle（victim 三段 cast：APBCharacter→HitEnemy+伤害+音效+气密超限 SpawnKillLock 动画；APBVehicle/APBShieldHover→HitArmot）。
+- 视觉链：HitEnemy(anim)/HitArmot(AnimHitFeedback_Armor+zone13)/KillEnemy(FOCKMID texture[2]+StopFeedBackAnimation+AnimKillColorTrans)/
+  StopFeedBackAnimation/PlayHitEnemyAnim；材质链 UpdateHitDamageTemp(×0.01)→UpdateHitForkMaterialSize(动态材质懒创建+SetBrushFromMaterial)→
+  SetTexByDamage(三段贴图)。
+- 瞄具跟踪：FindSightMesh（owning pawn→GetCurrentWeapon→WP_GSW_LP/MSP 类相等→Sight1PMesh=null；否则 part-slot map slot6→GetPartMesh1P）+
+  UpdateLocation（FrontSight socket→屏幕投影→widget local→按 GetAimingRatio lerp→SetRenderTranslation；无瞄具归零）。
+- OnInitialized：owning PBPlayerController 的 OnClientInstigatedAnyDamage multicast 绑定 + gameplay-event 监听注册。
+- gameplay-event 路径（KillEnemy/ArmorDestroy 消息）：后端缺失，ListenForGameplayEvent 返回 null 走判空守卫，消息处理器为死路径（注明）。
+
+### PBGenerated 补丁 22–30
+- 22 APBCharacter::GetCurrentWeapon/GetAimingRatio/GetAirTightness/GetMaxAirTightness（前两占位；气密路由到 DamageNormalComponent 字段）。
+- 23 UPBDamageNormalComponent 气密对（占位 0.0）。24 APBWeapon::GetWeaponPartMgr（null）。
+- 25 UPBWeaponPartManager::GetWeaponSlotPartMap（空 map→瞄具链降级为 null 瞄具+归零平移，行为等价 fallback）。
+- 26 UPartDataHolderComponent::GetPartMesh1P（null）。27 APBPlayerController::OnClientInstigatedAnyDamage multicast（FScriptDelegate 近似）。
+- 28 UBlueprintFunctions::GetScreenPositionFromWorldLocation（false→投影走 fallback）。
+- 29 生成器缺类补齐：APBShieldHover(:APBProjectile)、UGESAsyncAction_ListenForGameplayEvent（record-only；插入位置必须在
+  PBGenerated.generated.h include 之后，之前锚在 include 区里 UHT 会拒）。
+- 30 FPBEventAttackDetailInfo → USTRUCT(BlueprintType)（成员全 BP 安全；否则 HitFork 的 UFUNCTION 签名被 UHT 拒）。
+
+### 行为级 smoke 断言（-world，全绿）
+- HitTargetHandle 普通命中 zone0=1、击杀 zone1=1、护甲 zone13=1；UpdateHitDamageTemp(25)→CurrentDamage==0.25；
+  Hit_Target_Handle(空 VictimObject) 三段 cast 全跳过无异常。
+
+### 诚实边界（新增）
+- UNormalFunctionLibrary_C（NormalFunctionLibrary 资产未解）：PlaySoundFXOnHitEnemy record-only（计数+末值可断言）。
+- 武器部件系统（GetWeaponPartMgr/GetWeaponSlotPartMap/GetPartMesh1P）占位：FindSightMesh 恒降级 null 瞄具，UpdateLocation 恒归零平移
+  ——与真实 fallback 分支（Sight1PMesh 无效时归零）行为一致。
+- 游戏事件后端（GESAsyncAction）占位：两个 OnMessageReceived 死路径；载荷结构 FGameplayEvent 未建模。
+- 投影占位：GetScreenPositionFromWorldLocation 恒 false→ScreenPosition 归零（fallback 分支行为）。
+- PBCharacter_BP_C dyncast 以 APBCharacter 近似（BP 子类未解；所调 GetCurrentWeapon/GetAimingRatio 均为 native 成员）。
+
+### 下一步（round 4）
+1. PlayerController_BP 90 函数还原（最后一个 stub 类；含恢复的 ubergraph 411 语句、三相机、击杀镜头、SetInputValue、输入绑定）。
+2. CountDown ShowVS Format 命名替换失效排查。

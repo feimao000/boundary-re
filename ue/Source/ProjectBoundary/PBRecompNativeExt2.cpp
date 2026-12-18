@@ -186,3 +186,84 @@ void UPBMainMenuManager::PushInGameMenu(TSubclassOf<UCommonActivatableWidget> Ac
 	// TODO(F): native UPBMainMenuManager::PushInGameMenu not reconstructed; placeholder.
 	UE_LOG(LogPBRecompNativeExt, Log, TEXT("UPBMainMenuManager::PushInGameMenu %s (placeholder)"), ActivatableWidgetClass ? *ActivatableWidgetClass->GetName() : TEXT("null"));
 }
+
+// ---- F deep-water stage round 3 (HitTargetFeedbackFork dependencies) ----
+
+APBWeapon* APBCharacter::GetCurrentWeapon() const
+{
+	// TODO(F): native weapon inventory not reconstructed; no current weapon.
+	return nullptr;
+}
+
+float APBCharacter::GetAimingRatio() const
+{
+	// TODO(F): native aiming state not reconstructed; zero aim offset keeps the hit fork centered.
+	return 0.0f;
+}
+
+float APBCharacter::GetAirTightness() const
+{
+	return DamageNormalComponent ? DamageNormalComponent->GetAirTightness() : 0.0f;
+}
+
+float APBCharacter::GetMaxAirTightness() const
+{
+	return DamageNormalComponent ? DamageNormalComponent->GetMaxAirTightness() : 0.0f;
+}
+
+float UPBDamageNormalComponent::GetAirTightness() const
+{
+	// TODO(F): native damage model not reconstructed.
+	return 0.0f;
+}
+
+float UPBDamageNormalComponent::GetMaxAirTightness() const
+{
+	// TODO(F): native damage model not reconstructed.
+	return 0.0f;
+}
+
+UPBWeaponPartManager* APBWeapon::GetWeaponPartMgr() const
+{
+	// TODO(F): weapon part system not reconstructed.
+	return nullptr;
+}
+
+TMap<EPBPartSlotType, UPartDataHolderComponent*> UPBWeaponPartManager::GetWeaponSlotPartMap(const APBWeapon* InWeapon)
+{
+	// TODO(F): weapon part system not reconstructed; empty slot map (FindSightMesh degrades to null sight mesh).
+	(void)InWeapon;
+	return TMap<EPBPartSlotType, UPartDataHolderComponent*>();
+}
+
+UMeshComponent* UPartDataHolderComponent::GetPartMesh1P() const
+{
+	// TODO(F): weapon part system not reconstructed.
+	return nullptr;
+}
+
+bool UBlueprintFunctions::GetScreenPositionFromWorldLocation(UObject* WorldContextObject, const FVector& WorldLocation, FVector2D& ScreenPosition)
+{
+	// TODO(F): PB projection helper not reconstructed; reports off-screen so the hit fork keeps its fallback layout.
+	(void)WorldContextObject; (void)WorldLocation;
+	ScreenPosition = FVector2D::ZeroVector;
+	return false;
+}
+
+UGESAsyncAction_ListenForGameplayEvent* UGESAsyncAction_ListenForGameplayEvent::ListenForGameplayEvent(UObject* WorldContextObject, const FGameplayTag& EventName, bool bOnlyTriggerOnce)
+{
+	// TODO(F): gameplay-event backend absent; null return keeps the BP guard path faithful.
+	(void)WorldContextObject; (void)EventName; (void)bOnlyTriggerOnce;
+	return nullptr;
+}
+
+void UGESAsyncAction_ListenForGameplayEvent::Activate()
+{
+	// TODO(F): gameplay-event backend absent; no-op.
+}
+
+bool UGESAsyncAction_ListenForGameplayEvent::GetPayload(int32& OutPayload)
+{
+	OutPayload = 0;
+	return false;
+}

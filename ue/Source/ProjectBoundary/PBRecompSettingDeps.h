@@ -46,3 +46,15 @@ public:
 	void RefreshItemValue(); // placeholder (asset not extracted)
 };
 
+// BP NormalFunctionLibrary_C: hit/kill sound-FX helper used by the hit-target feedback fork.
+// (BP asset not extracted; record-only impl in PBRecompSettingDeps.cpp - no audio backend)
+UCLASS()
+class UNormalFunctionLibrary_C : public UBlueprintFunctionLibrary
+{
+	GENERATED_BODY()
+
+public:
+	UFUNCTION(BlueprintCallable, Category = "PBRecomp|Sound")
+	static void PlaySoundFXOnHitEnemy(EPBHitZone HitZone, UObject* __WorldContext);
+};
+
