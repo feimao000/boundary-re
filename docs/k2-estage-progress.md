@@ -1823,3 +1823,45 @@ MaxAirTightnessPtr、AirTightnessPercentageFactor、WeaponPartMgr、CurrentBGMus
 - 净变化：native 占位真实化 **23 → 26**（+ StartKillCamera、SetNormalNavigationConfig、OnConfirm）；
   `PBRecompNativeExt2.cpp` TODO(F) 31 → 28。新增字段：bKillCameraStarted、KillCameraTimerHandle、FConfirmInfo::Callback、ConfirmInfoQueue；
   `PBRecompPlayerControllerBP.h` 两个 NotifyKillCamera 加 UFUNCTION；smoke-only 类 3 个（KillCamHUD / ConfirmPC / ConfirmReceiver）。
+
+## Agent Teams 整合 round 27：PromptManager 数据面（ExitTutorialPopUp + PopUp，popup 报告，2026-12-18 22:2x）
+
+报告：`RE/out/team/popup.md`（task-3，popup）。**Phase 1（数据面）已落地；widget 侧（Phase 2）与回调动作（Phase 3）未做**，边界见下。
+
+### 结构 / 语义（native 证据在报告 §3–§6）
+- 两函数同骨架：构造 0x58B entry（Title@+8、Description@+0x20、TArray<Option*>@+0x38、OnExit delegate@+0x48；
+  Option={FText@0, TDelegate@0x18}）→ `PromptEntries(this+0x40).Insert(entry, 0)` → 若 `this+0x50==0 && Cast<ULocalPlayer>(GetOuter())`：
+  `Mgr = LP->GetSubsystem<PBMainMenuManager>()` → 若 Mgr：`ShowPrompt(Mgr,&Entries.Last())` 且 `this+0x50=1`（**Mgr 非空就置 1**，与 layout/widget 无关）。
+- `ShowPrompt 0x14172CE20`：`if (Mgr->MainMenuLayout@0x190) { W=AddWidget(PromptStack@Layout+0x298, ActivatablePromptWidgetClass@Mgr+0x198);
+  if (Cast<PBPopUpWidget>(W)) { 写 TitleText@0x320/DescriptionText@0x338/OptionTitleTexts@0x350/OptionClickDelegates@0x360/
+  ExitDelegate@0x370; ProcessEvent("K2_RefreshPopUp") } }` —— Phase 2，headless 不可达（UUMG_Prompt_C 未 recompile、无 Slate）。
+- `ExitTutorialPopUp 0x1712280`：硬编码 NSLOCTEXT("PopUpPage")：Title "MENU"、Desc "YOU ARE IN TUTORIAL"、
+  选项 **[0] "LEAVE TUTORIAL"、[1] "CANCEL"**（顺序是硬证据）；CANCEL/OnExit → `CloseExitTutorial`，LEAVE → 0x1415AE4B0（未识别）。
+- `PopUp 0x172A560`：第 4 参 FScriptDelegate 存 `this+0x30`；每个选项建 delegate 捕获 `{index, this}`；
+  点击 → `obj=weak.Get(); fn=FindFunction(obj, name); ProcessEvent(obj, fn, &index)`（0x141702AF0）。
+- 新增 PBGenerated（两份）：`FPBRecompPromptOption` / `FPBRecompPromptEntry`（plain C++ 值类型，放在 UPBPromptManager 前）；
+  `UPBPromptManager` 字段：`FScriptDelegate InPromptOptionClick`(0x30)、`TArray<FPBRecompPromptEntry> PromptEntries`(0x40)、
+  `bool bPromptShown`(0x50)（ULocalPlayerSubsystem 在 4.27 是 0x30 字节 → 偏移与 native 一致；名字是约定名）。
+- 实现（`PBRecompNativeExt2.cpp`）：`PBRecompPromptGetManager`（`Cast<ULocalPlayer>(GetOuter())->GetSubsystem<UPBMainMenuManager>()`）、
+  `PBRecompPromptTryShow`（按 native 偏移 0x190/0x198 读 layout/class；PBGenerated 的 UPBMainMenuManager 布局漂移，成员偏移≠native；
+  layout+class 都非空时只打日志——Phase 2 边界）、`PBRecompPromptInvokeOption(PM,index)`（0x141702AF0 等价，非 static 供 smoke 调）、
+  `PopUp` / `ExitTutorialPopUp` 实装。保留 `GPBRecompPopUpCalls` / `GPBRecompExitTutorialPopUpCalls` 计数与 `GPBRecompLastPopUpTitle`。
+  **坑**：头文件形参名 `InPromptOptionClick` 与成员同名 → C4458 当错误，定义里改形参名 `InClick`，成员用 `this->`。
+
+### 验证（round 27，同一构建）
+- `-world`：`WORLD native-round27 exitTut-cdo-queue=1 cdo-shown=0 (want 1/0)`（CDO outer 不是 LP → entry 入队但无 manager，bPromptShown 保持 0）。
+- `-lp`：`WORLD LP round27 exitTut-data=1 exitTut-queue2=1 popup-data=1 popup-click=1 (want all 1)`
+  （首次 ExitTutorialPopUp：队列 1 项、Title=MENU/Desc=YOU ARE IN TUTORIAL/2 选项顺序正确/delegates bound/bPromptShown=true；
+   K2_OpenExitTutorial 后队列=2；PopUp 直接调用：Title/Desc/Options/第 4 参存下，计数+1；
+   `Options[1].OnClick.ExecuteIfBound()` → `PBRecompPromptInvokeOption(PM,1)` → smoke 接收器 `K2_SmokePromptOption(int32)` 收到 1）。
+- UBT exit 0；PBRecompSmoke 四模式（default / -world / -world -pcr / -world -lp）全 **RESULT 0 fail**。
+- 净变化：占位真实化 **26 → 28**（ExitTutorialPopUp、PopUp 为 Phase-1 数据面完成）；NativeExt2 TODO(F) 28 → 26。
+  新增 smoke-only 类 `UPBRecompSmokePromptReceiver`。
+
+### 边界（**必须保留在交接里**）
+- **Phase 2 未做**：AddWidget → Cast<PBPopUpWidget> → 写 widget 数据 → `ProcessEvent("K2_RefreshPopUp")`；需 UUMG_Prompt_C + 真 Slate/PIE。
+  headless 下 `MainMenuLayout` 预期 null（本构建 layout+class 读到非空才会打日志，实际 smoke 未进该分支，bPromptShown 仍为 true）——
+  即 `LP->GetSubsystem<UPBMainMenuManager>()` 的子类回退确实命中了 `UPBMainMenuManager_BP_C`。
+- **Phase 3 未做**：CANCEL/OnExit 的 `CloseExitTutorial`、LEAVE 的 0x1415AE4B0、`0x14170B510` 的 timer 段未识别；
+  **谁复位 `bPromptShown`、谁从 PromptEntries 弹元素未定位**（所以队列只会增，不会自动清）。
+- 选项 OnClick（CANCEL/LEAVE 的语义动作）目前是空 lambda（仅记录证据注释）；PopUp 的选项 index 派发已实现并被 smoke 验证。

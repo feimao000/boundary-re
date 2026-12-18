@@ -109,3 +109,15 @@ E. **维持现状 + 文档/复盘**：不再加码，把 handoff 文档交接。
   smoke 手工构队验证 `onconfirm-empty=1 lifo-callback-tail=1 second=1 unbound=1`。
 - 四模式 smoke 全 RESULT 0 fail；native 実装 **23 → 26**；NativeExt2 TODO(F) 31 → 28。
 - 仍在跑：popup（刚交报告，待整合）、pie。task-7 继续。
+
+## 九、round 27 更新（popup Phase 1 落地，2026-12-18 22:2x）
+
+- **popup（task-3）**：`UPBPromptManager::ExitTutorialPopUp 0x1712280` + `PopUp 0x172A560` 的 **Phase 1 数据面**已实装：
+  `PromptEntries`(TArray<FPBRecompPromptEntry>, 0x40)、`InPromptOptionClick`(0x30)、`bPromptShown`(0x50)；
+  manager 经 `LP->GetSubsystem<PBMainMenuManager>()` 解析（子类回退命中 `UPBMainMenuManager_BP_C`）；
+  选项点击按 0x141702AF0 派发 int32 index。smoke：`exitTut-cdo-queue=1 cdo-shown=0`、
+  `WORLD LP round27 exitTut-data=1 exitTut-queue2=1 popup-data=1 popup-click=1`。
+- **未做**：Phase 2 widget 侧（AddWidget→Apply→`K2_RefreshPopUp`，需 UUMG_Prompt_C + Slate/PIE）、
+  Phase 3 回调动作（CloseExitTutorial / 0x1415AE4B0 / timer；bPromptShown 复位与队列弹出方未定位）。
+- 四模式 smoke 全 RESULT 0 fail；native 実装 **26 → 28**；NativeExt2 TODO(F) 28 → 26。
+- 只剩 pie（task-5）在跑；其余 5 名队员报告均已整合。

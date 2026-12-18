@@ -5,6 +5,7 @@
 #include "PBGenerated.h"
 #include "Engine/Engine.h"
 #include "Engine/World.h"
+#include "Engine/LocalPlayer.h"
 #include "TimerManager.h"
 #include "Framework/Application/SlateApplication.h"
 #include "Framework/Application/NavigationConfig.h"
@@ -146,19 +147,142 @@ void UPBSettingWidget::CheckNeedToSave(const FScriptDelegate& InHoldEvent)
 	// TODO(F): native UPBSettingWidget::CheckNeedToSave not reconstructed; the save-hold callback is dropped.
 }
 
-void UPBPromptManager::PopUp(const FText& MenuTitle, const FText& MenuDescription, const TArray<FText>& OptionTexts, const FScriptDelegate& InPromptOptionClick)
+// ---- native round 27 (popup report): UPBPromptManager data plane (Phase 1 of 3) ----
+//
+// Native skeleton shared by ExitTutorialPopUp (0x1712280) and PopUp (0x172A560):
+//   build the 0x58B entry (Title@+8, Description@+0x20, TArray<Option*>@+0x38, TDelegate OnExit@+0x48;
+//   Option = {FText@0, TDelegate@0x18}) -> PromptEntries(this+0x40).Insert(entry, 0)
+//   -> if (this+0x50 == 0 && Cast<ULocalPlayer>(GetOuter()):
+//        Mgr = LP->GetSubsystem<PBMainMenuManager>()   [GetSubsystemInternal(LP+0xd8, class)]
+//        if (Mgr) { ShowPrompt(Mgr, &Entries.Last()); this+0x50 = 1; } }
+// ShowPrompt 0x14172CE20: if (Mgr->MainMenuLayout @0x190) { AddWidget(PromptStack @Layout+0x298,
+//   ActivatablePromptWidgetClass @Mgr+0x198); if (Cast<PBPopUpWidget>(W)) apply data -> ProcessEvent("K2_RefreshPopUp"); }
+//   (this+0x50 is set whenever Mgr != null, even when no layout/widget exists.)
+// Phase 1 implemented here: entries + InPromptOptionClick(+0x30) + manager resolution + bPromptShown(+0x50)
+// + the option-click dispatch (0x141702AF0). Phase 2 (AddWidget -> apply -> K2_RefreshPopUp) needs
+// UUMG_Prompt_C + Slate and is NOT reconstructed (headless cannot reach it; documented boundary).
+static UPBMainMenuManager* PBRecompPromptGetManager(UPBPromptManager* Self)
 {
-	// TODO(F): native UPBPromptManager::PopUp not reconstructed; records the call for smoke evidence.
-	++GPBRecompPopUpCalls;
+	if (!Self)
+	{
+		return nullptr;
+	}
+	ULocalPlayer* LP = Cast<ULocalPlayer>(Self->GetOuter());   // [this+0x20] OuterPrivate
+	if (!LP)
+	{
+		return nullptr;
+	}
+	return LP->GetSubsystem<UPBMainMenuManager>();              // native GetSubsystemInternal(LP+0xd8, class)
+}
+
+static void PBRecompPromptTryShow(UPBPromptManager* Self)
+{
+	UPBMainMenuManager* Mgr = PBRecompPromptGetManager(Self);
+	if (!Mgr)
+	{
+		return;
+	}
+	// native ShowPrompt reads Mgr->MainMenuLayout (+0x190) and ActivatablePromptWidgetClass (+0x198).
+	// PBGenerated's UPBMainMenuManager layout is shifted (SDK fields missing) -> read the native offsets.
+	UPBMainMenuLayout* Layout = *reinterpret_cast<UPBMainMenuLayout**>(reinterpret_cast<uint8*>(Mgr) + 0x190);
+	UClass* WidgetClass = *reinterpret_cast<UClass**>(reinterpret_cast<uint8*>(Mgr) + 0x198);
+	if (Layout && WidgetClass)
+	{
+		// Phase 2 boundary: PromptStack = Layout+0x298 -> AddWidget(WidgetClass) -> Cast<PBPopUpWidget> ->
+		// apply Title/Description/Options/Delegates -> ProcessEvent("K2_RefreshPopUp"). Not reconstructed.
+		UE_LOG(LogPBRecompNativeExt, Log, TEXT("UPBPromptManager: layout present; widget-side show not reconstructed (Phase 2 boundary)"));
+	}
+	Self->bPromptShown = true;   // native: set whenever Mgr != null (even without layout/widget)
+}
+
+// native 0x141702AF0 (PopUp option lambda capture {index, manager}):
+//   obj = TWeakObjectPtr::Get(this+0x30); fn = FindFunction(obj, *(FName*)(this+0x38));
+//   ProcessEvent(obj, fn, &index).  Exposed (non-static) so smoke can drive the index dispatch.
+void PBRecompPromptInvokeOption(UPBPromptManager* PM, int32 Index)
+{
+	if (!PM || PM->InPromptOptionClick.GetFunctionName().IsNone())
+	{
+		return;
+	}
+	if (UObject* Obj = PM->InPromptOptionClick.GetUObject())
+	{
+		if (UFunction* Fn = Obj->FindFunction(PM->InPromptOptionClick.GetFunctionName()))
+		{
+			int32 Idx = Index;
+			Obj->ProcessEvent(Fn, &Idx);
+		}
+	}
+}
+
+void UPBPromptManager::PopUp(const FText& MenuTitle, const FText& MenuDescription, const TArray<FText>& OptionTexts, const FScriptDelegate& InClick)
+{
+	// native 0x172A560 (real body reached from exec thunk 0x185A330 tail call).
+	++GPBRecompPopUpCalls;   // keep the smoke-visible record
 	GPBRecompLastPopUpTitle = MenuTitle;
-	UE_LOG(LogPBRecompNativeExt, Log, TEXT("UPBPromptManager::PopUp '%s' options=%d (placeholder)"), *MenuTitle.ToString(), OptionTexts.Num());
+	// NB: the header names this parameter InPromptOptionClick, which would shadow the member (C4458 as error) -> InClick.
+	this->InPromptOptionClick = InClick;   // native: this+0x30 <- 4th arg (FScriptDelegate, 16B)
+
+	FPBRecompPromptEntry E;
+	E.Title = MenuTitle;
+	E.Description = MenuDescription;
+	for (int32 i = 0; i < OptionTexts.Num(); ++i)
+	{
+		FPBRecompPromptOption O;
+		O.Text = OptionTexts[i];
+		O.OnClick = TDelegate<void()>::CreateLambda([this, i]() { PBRecompPromptInvokeOption(this, i); });
+		E.Options.Add(O);
+	}
+	E.OnExit = TDelegate<void(class UWidget*)>::CreateLambda([this](class UWidget* W)
+	{
+		// native 0x141711510 -> 0x14170B510 (OnPromptClosed): remove widget from Menu/Prompt stack, then
+		// if entries remain arm timer 0x1436562C0 (unidentified). Phase 3 boundary: not reconstructed.
+		(void)W;
+	});
+
+	PromptEntries.Insert(E, 0);   // native: TArray<Entry>::Insert(entry, 0)
+	if (!bPromptShown)
+	{
+		PBRecompPromptTryShow(this);
+	}
 }
 
 void UPBPromptManager::ExitTutorialPopUp()
 {
-	// TODO(F): native UPBPromptManager::ExitTutorialPopUp not reconstructed (ubergraph [2201]); record-only.
-	++GPBRecompExitTutorialPopUpCalls;
-	UE_LOG(LogPBRecompNativeExt, Log, TEXT("UPBPromptManager::ExitTutorialPopUp (placeholder)"));
+	// native 0x1712280: hard-coded NSLOCTEXT("PopUpPage", ...) texts; option order is LEAVE TUTORIAL then CANCEL.
+	++GPBRecompExitTutorialPopUpCalls;   // keep the smoke-visible record
+	FPBRecompPromptEntry E;
+	E.Title = NSLOCTEXT("PopUpPage", "MENU", "MENU");
+	E.Description = NSLOCTEXT("PopUpPage", "YOU ARE IN TUTORIAL", "YOU ARE IN TUTORIAL");
+	{
+		FPBRecompPromptOption O;
+		O.Text = NSLOCTEXT("PopUpPage", "LEAVE TUTORIAL", "LEAVE TUTORIAL");
+		O.OnClick = TDelegate<void()>::CreateLambda([this]()
+		{
+			// native 0x141711620 -> APBPlayerController-related 0x1415AE4B0 (leave-tutorial action; unidentified).
+			// Phase 3 boundary: not reconstructed.
+		});
+		E.Options.Add(O);
+	}
+	{
+		FPBRecompPromptOption O;
+		O.Text = NSLOCTEXT("PopUpPage", "CANCEL", "CANCEL");
+		O.OnClick = TDelegate<void()>::CreateLambda([this]()
+		{
+			// native 0x141711700 -> APBPlayerController::CloseExitTutorial (0x15A9280). Phase 3 boundary.
+		});
+		E.Options.Add(O);
+	}
+	E.OnExit = TDelegate<void(class UWidget*)>::CreateLambda([this](class UWidget* W)
+	{
+		// native 0x141711480 -> 0x14170B510 + CloseExitTutorial. Phase 3 boundary: not reconstructed.
+		(void)W;
+	});
+
+	PromptEntries.Insert(E, 0);
+	if (!bPromptShown)
+	{
+		PBRecompPromptTryShow(this);
+	}
 }
 
 void APBPlayerController::OnConfirm(bool bConfirm)

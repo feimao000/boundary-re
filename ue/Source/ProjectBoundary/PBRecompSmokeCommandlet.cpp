@@ -62,6 +62,7 @@ extern int32 GPBRecompPCCloseOptionCalls;
 extern int32 GPBRecompPCHandleVoxelCalls;
 extern bool GPBRecompPCHandleVoxelLastAdd;
 extern void PBRecompApplyNormalNavRules(FNavigationConfig& Nav);
+extern void PBRecompPromptInvokeOption(UPBPromptManager* PM, int32 Index);
 
 UPBRecompSmokeCommandlet::UPBRecompSmokeCommandlet()
 {
@@ -91,6 +92,12 @@ void APBRecompSmokeConfirmPC::NotifyOnConfirmMessageShowUp(const FConfirmInfo& I
 {
 	++ShowCalls;
 	LastShow = Info;
+}
+
+void UPBRecompSmokePromptReceiver::K2_SmokePromptOption(int32 Index)
+{
+	++Calls;
+	LastIndex = Index;
 }
 
 int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
@@ -506,8 +513,14 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 					const bool bScoreboardDestructOK = (PCB->bShowScoreboard == false);
 					const int32 ExitT0 = GPBRecompExitTutorialPopUpCalls;
 					UPBPromptManager* PromptCdo = (UPBPromptManager*)UPBPromptManager::StaticClass()->GetDefaultObject();
-					if (PromptCdo) PromptCdo->ExitTutorialPopUp(); // native placeholder record (ubergraph [2201])
+					if (PromptCdo) PromptCdo->ExitTutorialPopUp(); // real data-plane impl (round27); outer is not a LocalPlayer -> no show
 					const bool bPromptExitOK = (GPBRecompExitTutorialPopUpCalls == ExitT0 + 1);
+					// round 27 (popup): CDO path — entry queued at index 0, manager lookup fails (outer != ULocalPlayer) -> bPromptShown stays false
+					const bool bPromptCdoOK = PromptCdo && (PromptCdo->PromptEntries.Num() == 1) && !PromptCdo->bPromptShown
+						&& (PromptCdo->PromptEntries[0].Title.ToString() == TEXT("MENU"))
+						&& (PromptCdo->PromptEntries[0].Options.Num() == 2);
+					Out += FString::Printf(TEXT("WORLD native-round27 exitTut-cdo-queue=%d cdo-shown=%d (want 1/0)\n"),
+						bPromptCdoOK ? 1 : 0, (PromptCdo && PromptCdo->bPromptShown) ? 1 : 0);
 					PCB->K2_OpenFeedback();                       // subsystem null -> guarded PushInGameMenu
 					PCB->K2_OpenExitTutorial();                   // subsystem null -> guarded ExitTutorialPopUp
 					PCB->K2_EnterObserverState();                 // null-safe sound wrapper + ClearScreenFX
@@ -1041,11 +1054,26 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 								USubsystemBlueprintLibrary::GetLocalPlayerSubsystem(PCL, UPBPromptManager::StaticClass()));
 							bSubsystemOK = (PM != nullptr);
 							const int32 ExitT1 = GPBRecompExitTutorialPopUpCalls;
+							const int32 Entries0 = PM ? PM->PromptEntries.Num() : -1;
 							if (PM)
 							{
 								PM->ExitTutorialPopUp();
 							}
 							bExitTutOK = (GPBRecompExitTutorialPopUpCalls == ExitT1 + 1);
+							// round 27 (popup): ExitTutorialPopUp data plane — entry queued at index 0 with the native texts,
+							// manager resolved via LP -> GetSubsystem<PBMainMenuManager>() -> bPromptShown = true.
+							bool bExitTutDataOK = false;
+							if (PM && PM->PromptEntries.Num() == Entries0 + 1 && PM->PromptEntries.Num() >= 1)
+							{
+								const FPBRecompPromptEntry& ET = PM->PromptEntries[0];
+								bExitTutDataOK = (ET.Title.ToString() == TEXT("MENU"))
+									&& (ET.Description.ToString() == TEXT("YOU ARE IN TUTORIAL"))
+									&& (ET.Options.Num() == 2)
+									&& (ET.Options[0].Text.ToString() == TEXT("LEAVE TUTORIAL"))
+									&& (ET.Options[1].Text.ToString() == TEXT("CANCEL"))
+									&& (ET.Options[0].OnClick.IsBound()) && (ET.Options[1].OnClick.IsBound())
+									&& (ET.OnExit.IsBound()) && PM->bPromptShown;
+							}
 							// 4626/4627 mapping on the real chain: BeginRoleSelection -> SetMouseSensitivity widget non-null
 							PCL->K2_BeginRoleSelection();
 							bRoleselWidgetOK = (PCL->SetMouseSensitivity != nullptr);
@@ -1059,9 +1087,37 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 							const int32 ExitT2 = GPBRecompExitTutorialPopUpCalls;
 							PCL->K2_OpenExitTutorial();                // -> 7513 -> GetLocalPlayerSubsystem(PCL, PBPromptManager) -> ExitTutorialPopUp
 							bExitTutRouteOK = (GPBRecompExitTutorialPopUpCalls == ExitT2 + 1);
+							const bool bExitTutQueue2OK = PM && (PM->PromptEntries.Num() == Entries0 + 2)
+								&& (PM->PromptEntries[0].Title.ToString() == TEXT("MENU"));
 							UPBMainMenuManager_BP_C* Mgr = Cast<UPBMainMenuManager_BP_C>(
 								USubsystemBlueprintLibrary::GetLocalPlayerSubsystem(PCL, UPBMainMenuManager_BP_C::StaticClass()));
 							bMgrOK = (Mgr != nullptr);
+							// round 27 (popup): PopUp data plane + option-index dispatch (native 0x141702AF0)
+							bool bPopUpDataOK = false, bPopUpClickOK = false;
+							if (PM)
+							{
+								UPBRecompSmokePromptReceiver* Recv = NewObject<UPBRecompSmokePromptReceiver>(GetTransientPackage());
+								TArray<FText> Opts2;
+								Opts2.Add(FText::FromString(TEXT("A")));
+								Opts2.Add(FText::FromString(TEXT("B")));
+								FScriptDelegate Del;
+								Del.BindUFunction(Recv, FName(TEXT("K2_SmokePromptOption")));
+								const int32 N0 = PM->PromptEntries.Num();
+								const int32 C0 = GPBRecompPopUpCalls;
+								PM->PopUp(FText::FromString(TEXT("T")), FText::FromString(TEXT("D")), Opts2, Del);
+								const FPBRecompPromptEntry& LE = PM->PromptEntries[0];
+								bPopUpDataOK = (PM->PromptEntries.Num() == N0 + 1)
+									&& (LE.Title.ToString() == TEXT("T")) && (LE.Description.ToString() == TEXT("D"))
+									&& (LE.Options.Num() == 2)
+									&& (LE.Options[0].Text.ToString() == TEXT("A")) && (LE.Options[1].Text.ToString() == TEXT("B"))
+									&& (GPBRecompPopUpCalls == C0 + 1)
+									&& (PM->InPromptOptionClick.GetFunctionName() == FName(TEXT("K2_SmokePromptOption")))
+									&& (PM->InPromptOptionClick.GetUObject() == Recv);
+								LE.Options[1].OnClick.ExecuteIfBound();   // -> PBRecompPromptInvokeOption(PM, 1) -> ProcessEvent(index=1)
+								bPopUpClickOK = (Recv->Calls == 1) && (Recv->LastIndex == 1);
+							}
+							Out += FString::Printf(TEXT("WORLD LP round27 exitTut-data=%d exitTut-queue2=%d popup-data=%d popup-click=%d (want all 1)\n"),
+								bExitTutDataOK ? 1 : 0, bExitTutQueue2OK ? 1 : 0, bPopUpDataOK ? 1 : 0, bPopUpClickOK ? 1 : 0);
 							// ---- round 24: FName globals resolved -> TryReset/TrySave/TryBack/UpdateMemberIcons real impls ----
 							bool bFnameNamesOK = false, bTryResetOK = false, bTrySaveGatedOK = false, bTrySaveDirtyOK = false;
 							bool bUpdateIconsOK = false, bUpdateIconsNoReceiverOK = false;

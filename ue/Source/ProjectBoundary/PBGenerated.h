@@ -19170,6 +19170,22 @@ public:
 	EPBProgressionWeaponItemStatus Status;
 };
 
+// native round27 (popup report): prompt queue data-plane types. Plain C++ value types (nothing outside
+// our code reads these objects; the recompiled layout does not mirror the 0x58B native entry).
+struct FPBRecompPromptOption
+{
+	FText Text;                  // native option+0x00
+	TDelegate<void()> OnClick;   // native option+0x18 (native captures {index, manager})
+};
+
+struct FPBRecompPromptEntry
+{
+	FText Title;                             // native entry+0x08
+	FText Description;                       // native entry+0x20
+	TArray<FPBRecompPromptOption> Options;   // native entry+0x38 (TArray<Option*>)
+	TDelegate<void(class UWidget*)> OnExit;  // native entry+0x48
+};
+
 UCLASS()
 class UPBPromptManager : public UObject
 {
@@ -19178,6 +19194,11 @@ public:
 	// F-stage: restored from Dumper SDK (generator omitted methods; placeholder impl)
 	// F-stage: SDK signature is TDelegate<void(int32)>; FScriptDelegate is the port approximation
 	void PopUp(const class FText& MenuTitle, const class FText& MenuDescription, const TArray<class FText>& OptionTexts, const class FScriptDelegate& InPromptOptionClick);
+	// native round27 (popup): native fields at +0x30 / +0x40 / +0x50 (see UE-side PBGenerated.h note;
+	// this repo copy is the stale skeleton where UPBPromptManager still derives from UObject).
+	FScriptDelegate InPromptOptionClick;
+	TArray<FPBRecompPromptEntry> PromptEntries;
+	bool bPromptShown = false;
 };
 
 UCLASS()

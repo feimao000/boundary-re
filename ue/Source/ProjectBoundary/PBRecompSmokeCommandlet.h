@@ -73,3 +73,17 @@ public:
 	int32 ShowCalls = 0;
 	FConfirmInfo LastShow;
 };
+
+// round 27 (popup): smoke-only receiver for the PopUp 4th-argument FScriptDelegate (option index dispatch).
+UCLASS()
+class UPBRecompSmokePromptReceiver : public UObject
+{
+	GENERATED_BODY()
+
+public:
+	UFUNCTION()
+	void K2_SmokePromptOption(int32 Index);
+
+	int32 Calls = 0;
+	int32 LastIndex = -1;
+};
