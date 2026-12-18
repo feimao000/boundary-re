@@ -1286,3 +1286,19 @@ k2disasm_all.script_of 的导出头解析直接取 script。
   （5907 用 SmokeChar pawn → ChangeToSeeMesh 计数+1 且 false；5912 → SetNormalNav 计数+1 且 bWaitToStart=true；
   7298/7335 在 smoke world 里 BattleMatchInfor null / local player subsystem null → guarded 无副作用，只证明不崩）。
 - UBT exit 0；-world smoke RESULT 0 fail。审计 switch 31 case 全合法。31/46，剩 15。
+
+## F 深水区 round 20：尾区 4 entry（7460/7475/7600/7601）+ PBGenerated 补丁 45（2026-12-18 19:2x）
+
+- 7460 K2_PawnReplicatedUnpossess → entry−40=[7420] ClearScreenFX()。
+- 7475 ServerVoxelReady → entry−40=[7435] popexec → 空 flow（立即返回）。
+- 7600 K2_PawnReplicatedPossess → entry−40=[7560] popexec → 空 flow（立即返回）。
+- 7601 K2_ControllerClientRestart → entry−40=[7561] jump 2439 → 2439−20=[2419..2595] DeathCameraActor 拆除块：
+  IsValid → K2_DestroyActor()；再 IsValid → SetActorTickEnabled(false) +
+  K2_DetachFromActor(KeepWorld×3)（BP byte 1,1,1）+ K2_SetActorLocation(vec 字面量省略→零向量, false, hit, false)
+  → jump 15 ClearScreenFX()。（引擎源码确认 K2_DetachFromActor 对无 RootComponent 的 actor 是空安全。）
+- PBGenerated 补丁 45：APBPlayerController::StartKillCamera(float DelayTime)（SDK header 8355，生成器漏）
+  + NativeExt2 占位（record-only：GPBRecompStartKillCameraCalls / GPBRecompLastStartKillCameraDelay）。
+  该方法被 ubergraph 块 [0030] StartKillCamera(0) 引用（尚未归属 entry 的早期块）。
+- smoke：`round20 unpossess/possess/voxelready OK clientrestart-destroy=1 (want 1)`
+  （Spawn ABP_CameraActorDeath_C → K2_ControllerClientRestart() → IsValid==false，证明拆除路径真的跑了）。
+- UBT exit 0；-world smoke RESULT 0 fail。switch 35 case 全为真实 entry。35/46，剩 11。

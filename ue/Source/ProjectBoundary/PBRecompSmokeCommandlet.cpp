@@ -511,6 +511,19 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 					PCB->K2_OpenInGameSelectRole();                // -> [1901] local subsystem (null in smoke) -> guarded PushInGameMenu
 					Out += FString::Printf(TEXT("WORLD PC_BP round19 mvpstop=%d showselect=%d closeboard/inroleselect-called OK\n"),
 						bMVPStopOK ? 1 : 0, bShowSelectOK ? 1 : 0);
+					// round 20: replicated-possess / voxel-ready / client-restart teardown
+					PCB->K2_PawnReplicatedUnpossess();             // -> [7420] ClearScreenFX
+					PCB->K2_PawnReplicatedPossess();               // -> [7560] empty flow
+					PCB->ServerVoxelReady();                       // -> [7435] empty flow
+					bool bRestartOK = false;
+					ABP_CameraActorDeath_C* DeathCam = W->SpawnActor<ABP_CameraActorDeath_C>();
+					if (DeathCam)
+					{
+						PCB->DeathCameraActor = DeathCam;
+						PCB->K2_ControllerClientRestart();         // -> [7561] jump 2439 teardown -> ClearScreenFX
+						bRestartOK = !IsValid(PCB->DeathCameraActor); // K2_DestroyActor marks pending-kill immediately
+					}
+					Out += FString::Printf(TEXT("WORLD PC_BP round20 unpossess/possess/voxelready OK clientrestart-destroy=%d (want 1)\n"), bRestartOK ? 1 : 0);
 					PCB->BP_NotifyStopThreePersonCamera();        // GetPBCharacter placeholder null -> guards skip
 					TSubclassOf<UUserWidget> BoardOut = nullptr;
 					PCB->GetBattleMatchBoardClass(BoardOut);      // GS null-safe

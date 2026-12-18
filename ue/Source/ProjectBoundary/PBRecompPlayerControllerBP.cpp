@@ -455,7 +455,7 @@ void APlayerController_BP_C::EventOnMatchEnd() {}
 void APlayerController_BP_C::Event_CheckInput() {}
 void APlayerController_BP_C::K2_BeginRoleSelection() {}
 void APlayerController_BP_C::K2_CloseScoreBoardForKeyboard() { ExecuteUbergraph_PlayerController_BP(7298); }
-void APlayerController_BP_C::K2_ControllerClientRestart() {}
+void APlayerController_BP_C::K2_ControllerClientRestart() { ExecuteUbergraph_PlayerController_BP(7601); }
 void APlayerController_BP_C::K2_EndRoleSelection() {}
 void APlayerController_BP_C::K2_EnterObserverState() { ExecuteUbergraph_PlayerController_BP(7530); }
 void APlayerController_BP_C::K2_ExitObserverState() { ExecuteUbergraph_PlayerController_BP(7535); }
@@ -465,8 +465,8 @@ void APlayerController_BP_C::K2_OnMVPShowStop_Experiment() { ExecuteUbergraph_Pl
 void APlayerController_BP_C::K2_OpenExitTutorial() { ExecuteUbergraph_PlayerController_BP(7513); }
 void APlayerController_BP_C::K2_OpenFeedback() { ExecuteUbergraph_PlayerController_BP(7476); }
 void APlayerController_BP_C::K2_OpenInGameSelectRole() { ExecuteUbergraph_PlayerController_BP(7335); }
-void APlayerController_BP_C::K2_PawnReplicatedPossess() {}
-void APlayerController_BP_C::K2_PawnReplicatedUnpossess() {}
+void APlayerController_BP_C::K2_PawnReplicatedPossess() { ExecuteUbergraph_PlayerController_BP(7600); }
+void APlayerController_BP_C::K2_PawnReplicatedUnpossess() { ExecuteUbergraph_PlayerController_BP(7460); }
 void APlayerController_BP_C::K2_PressedScoreBoard() {}
 void APlayerController_BP_C::K2_StartThirdPersonCamera() { ExecuteUbergraph_PlayerController_BP(7450); }
 void APlayerController_BP_C::K2_StopThirdPersonCamera() { ExecuteUbergraph_PlayerController_BP(7455); }
@@ -518,7 +518,7 @@ void APlayerController_BP_C::InpActEvt_U_K2Node_InputKeyEvent() {}
 void APlayerController_BP_C::InpActEvt_Y_K2Node_InputKeyEvent() {}
 void APlayerController_BP_C::ServerHasInput() { ExecuteUbergraph_PlayerController_BP(6312); }
 void APlayerController_BP_C::ServerHaveNoInput() { ExecuteUbergraph_PlayerController_BP(6324); }
-void APlayerController_BP_C::ServerVoxelReady() {}
+void APlayerController_BP_C::ServerVoxelReady() { ExecuteUbergraph_PlayerController_BP(7475); }
 
 void APlayerController_BP_C::InpActEvt_AddCameraSensitivity_K2Node_InputActionEvent()
 {
@@ -672,6 +672,30 @@ void APlayerController_BP_C::ExecuteUbergraph_PlayerController_BP(int32 EntryPoi
 		}
 		break;
 	}
+	// ---- round 20: replicated-possess / voxel-ready / client-restart teardown (entry-40 model) ----
+	case 7460: // K2_PawnReplicatedUnpossess -> [7420] ClearScreenFX()
+		ClearScreenFX();
+		break;
+	case 7475: // ServerVoxelReady -> [7435] popexec -> empty flow (immediate return)
+		break;
+	case 7600: // K2_PawnReplicatedPossess -> [7560] popexec -> empty flow (immediate return)
+		break;
+	case 7601: // K2_ControllerClientRestart -> [7561] jump 2439 -> [2419..2595] DeathCameraActor teardown -> [15] ClearScreenFX
+		if (IsValid(DeathCameraActor))
+		{
+			DeathCameraActor->K2_DestroyActor();
+		}
+		if (IsValid(DeathCameraActor))
+		{
+			// BP: SetActorTickEnabled(false); K2_DetachFromActor(1,1,1) = KeepWorld x3;
+			//     K2_SetActorLocation(vec, false, SweepHitResult, false) (literal elided -> zero)
+			DeathCameraActor->SetActorTickEnabled(false);
+			DeathCameraActor->K2_DetachFromActor(EDetachmentRule::KeepWorld, EDetachmentRule::KeepWorld, EDetachmentRule::KeepWorld);
+			FHitResult SweepHitResult;
+			DeathCameraActor->K2_SetActorLocation(FVector::ZeroVector, false, SweepHitResult, false);
+		}
+		ClearScreenFX();
+		break;
 	// ---- round 16: input-state flag setters ----
 	case 6312: // ServerHasInput -> [6272..6283] HasInput := true
 		HasInput = true;

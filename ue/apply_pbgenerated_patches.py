@@ -495,6 +495,15 @@ def main():
             s,
         )
 
+    # 45) APBPlayerController::StartKillCamera(float) (SDK header 8355; generator omitted)
+    if "void StartKillCamera(float DelayTime);" not in s:
+        s = _insert_after(
+            "\tvoid SetNormalNavigationConfig();\n",
+            "\t// F-stage round 20: restored from SDK header (generator omitted method; placeholder impl)\n"
+            "\tvoid StartKillCamera(float DelayTime);\n",
+            s,
+        )
+
     if s != before:
         open(path, "w", encoding="utf-8").write(s)
         print("patched:", path)

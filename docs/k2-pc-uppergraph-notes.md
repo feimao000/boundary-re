@@ -176,3 +176,11 @@ popexec 之后通常是下一个独立 flow 的起点（很多入口块 ≤ 3 �
 - 7335 K2_OpenInGameSelectRole → [1901] UPBMainMenuManager->PushInGameMenu(UInGameOption_V2_C)（native manager，非 _BP_C）
 - UInGameOption_V2_C base UUserWidget→UPBCommonActivatableWidget（SDK schema）
 - smoke round19 mvpstop=1 showselect=1 OK；剩 15: 4626,4627,4720,4725,4830,5190,5933,6230,6336,7095,7293,7460,7475,7600,7601
+
+## round 20 更新（35/46，剩 11）
+- 7460 K2_PawnReplicatedUnpossess → [7420] ClearScreenFX()（entry−40）
+- 7475 ServerVoxelReady → [7435] popexec（空）
+- 7600 K2_PawnReplicatedPossess → [7560] popexec（空）
+- 7601 K2_ControllerClientRestart → [7561] jump 2439 → [2419] DeathCameraActor teardown（Destroy/TickOff/Detach KeepWorld×3/SetActorLocation 零）→ [15] ClearScreenFX
+- PBGenerated 补丁 45：APBPlayerController::StartKillCamera(float)（SDK 8355）+ record-only 占位
+- smoke round20 clientrestart-destroy=1；剩 11: 4626,4627,4720,4725,4830,5190,5933,6230,6336,7095,7293

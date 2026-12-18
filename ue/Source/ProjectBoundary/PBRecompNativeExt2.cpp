@@ -19,6 +19,8 @@ int32 GPBRecompExitTutorialPopUpCalls = 0;
 int32 GPBRecompOnConfirmCalls = 0;
 bool GPBRecompLastOnConfirm = false;
 int32 GPBRecompSetNormalNavCalls = 0;
+int32 GPBRecompStartKillCameraCalls = 0;
+float GPBRecompLastStartKillCameraDelay = 0.0f;
 
 void UPBWidget::UpdateMemberIcons()
 {
@@ -103,6 +105,14 @@ void APBPlayerController::SetNormalNavigationConfig()
 	// TODO(F): native PBPlayerController::SetNormalNavigationConfig not reconstructed (SDK method); record-only.
 	++GPBRecompSetNormalNavCalls;
 	UE_LOG(LogPBRecompNativeExt, Log, TEXT("APBPlayerController::SetNormalNavigationConfig (placeholder)"));
+}
+
+void APBPlayerController::StartKillCamera(float DelayTime)
+{
+	// TODO(F): native PBPlayerController::StartKillCamera not reconstructed (SDK method); record-only.
+	++GPBRecompStartKillCameraCalls;
+	GPBRecompLastStartKillCameraDelay = DelayTime;
+	UE_LOG(LogPBRecompNativeExt, Log, TEXT("APBPlayerController::StartKillCamera(%.2f) (placeholder)"), DelayTime);
 }
 
 EInputDevice UPBOptions::GetCurrentActivateInputDevice(bool bOnlyGamepad)
