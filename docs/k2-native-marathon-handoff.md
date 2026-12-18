@@ -39,6 +39,8 @@
 （17 个函数 / 16 处实现；IsInCharacterLifeStatus 是 round16。）
 
 ## 剩余候选（附已定位的 callee，接手可直接切）
+> ⚠ round 24–27（Agent Teams 整合）已做掉下面若干候选（Try* 家族、UpdateMemberIcons、GetWeaponSlotPartMap、GetFloatOption、
+> StartKillCamera、SetNormalNavigationConfig、OnConfirm、ExitTutorialPopUp/PopUp Phase 1）——见文末「round 24–27 更新」。
 - ExitTutorialPopUp 0x1712280（1368B，大）；PopUp 0x172A560（1100B，大）。
 - OnConfirm → FUN_1415B7250（100 行反编译）：`this+0x7f8` 的 0x78 字节 confirm-queue（count 0x800）pop → `HasSelectedRole(FName?)`
   → GetActiveCameraComponent → FindFunction(FName) → vtable[0x220](ProcessEvent, &bConfirm)；尾部 FUN_14183F980。
@@ -57,3 +59,21 @@
 - UPBSoundManager 其余 TriggerEvent_* ：走共享 dispatcher 无独立本体，audio backend absent → record-only。
 - UPBDamageNormalComponent 自己的 GetAirTightness/GetMaxAirTightness 占位（无 symbol 行，无 native 依据）。
 - PCDeps 的 BP 占位（ChangeToSeeMesh 等）与 BP 子类 override（如 APBCharacter_BP_C::IsInCharacterLifeStatus）—— BP asset 缺失。
+
+## round 24–27 更新（Agent Teams 整合后，2026-12-18 22:2x）
+
+详见 `k2-estage-progress.md` 的 round 24–27 各节与 `RE/out/team/*.md` 报告。新增 **11 个**占位真实化（17 → 28）：
+
+| 函数 | native / 要点 |
+|---|---|
+| TrySave / TryBack / TryReset / UpdateMemberIcons | FName 全局解出（`fname_global_map.tsv` 3071 条）：`K2_ShowSaveConfirmPage`/`K2_TryBack`/`K2_ShowResetConfirmPage`/`K2_UpdateMemberIcons`；`FindFunction`+null 安全 → `ProcessEvent`；新增 `UPBOptions::HasAnyChanged`；TrySave 有 dirty gate。UpdateMemberIcons 接收者 `GameEffect_BP_C` 未 recompile → 安全 no-op（smoke-only 子类验证 dispatch） |
+| GetWeaponSlotPartMap | 0x15F4260：`WeaponSlotMap.Find(weapon)` → `TypePartMap` 拷贝；miss 空 map（0x1BAE710 是 TLS 假目标） |
+| GetFloatOption | 0x1697650 → 0x175C640：`PBGameUserSettings` 的 39 字段 FName 链（`MouseSpeed` 等不在表内，原版也返 0） |
+| StartKillCamera | 0x15C55E0（真体 500B，5 分片；`FUN_15c55e0.cpp` 0x15C57E0 起是别的函数）；flag 0x6B8/FTimerHandle 0x6C0（`bKillCameraStarted`/`KillCameraTimerHandle` 猜名）；回调 0x15A0050；`NotifyStartKillCamera`/`NotifyStopKillCamera` 加 UFUNCTION |
+| SetNormalNavigationConfig | 0x15C2570：FNavigationConfig 8 条默认导航规则；`PBRecompApplyNormalNavRules` helper；`!FSlateApplication::IsInitialized()` guard |
+| OnConfirm | 0x1415B7250：LIFO `TArray<FConfirmInfo>`（`ConfirmInfoQueue`@0x7F8）；`FConfirmInfo::Callback` = FScriptDelegate（不能 UPROPERTY）；尾 `NotifyOnConfirmMessageShowUp`（FindFunction+null）；PC/HUD 队列无 native producer |
+| ExitTutorialPopUp / PopUp | Phase 1 数据面（`PromptEntries`/`InPromptOptionClick`/`bPromptShown`，manager=LP->GetSubsystem<PBMainMenuManager>()，option index 派发）；Phase 2 widget 侧 + Phase 3 回调动作未做（headless/Slate 边界） |
+
+剩余 TODO(F)：`PBRecompNativeExt2.cpp` 26 个（截至 round 27）。未做的主要：CheckNeedToSave、ExitRange、ReturnPrevious/InGameReturnPrevious、
+GetKeysOfInput、ResetInputKey、ResetGameUserSettings、SetFloatOption、SaveOptions、GetScreenPositionFromWorldLocation、GetPayload、
+SetGameData、BackLastFocus、audio backend 一组、`UPBPromptManager` Phase 2/3、`UPBDamageNormalComponent` 两个、`GetBoolOption`/`GetEnumOption`（未声明）。

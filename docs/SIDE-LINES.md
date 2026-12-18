@@ -57,5 +57,6 @@
 - 分析：306,465 函数反编译 + 18,433 命名 + 27,982 matching + SDK 4,397 类 + 3,652 BP 函数解码 + pak 解包 35,431 文件。
 - K2：E 阶段 8 个 SDK BP 类进 UE4.27 工程；F 阶段 10 个 stub 类 + 深水区 8 类（含 PlayerController_BP 46/46 entry）；
   smoke 4 模式全绿；-lp 真 LocalPlayer 链。
-- native 占位真实化：17 个实装（commits ff943a6 … 35af147）。
-- 当前：Agent Teams 6 人攻关中（task-1..6）+ lead 整合。
+- native 占位真实化：17 个实装（commits ff943a6 … 35af147）→ **28 个**（round24–27 整合 task-1/2/3/4/6 报告：
+  FName 家族、GetWeaponSlotPartMap/GetFloatOption、StartKillCamera/SetNormalNavigationConfig、OnConfirm、PromptManager Phase 1）。
+- 当前：6 名队员中 5 名已交报告并整合；pie（Slate/PIE）仍在跑。任务板 task-1..6 完成、task-7 整合收尾中。
