@@ -31,6 +31,7 @@
 #include "Framework/Application/SlateApplication.h"
 #include "CommonInputSubsystem.h"
 #include "Input/CommonUIActionRouterBase.h"
+#include "Components/InputComponent.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogPBRecompSmoke, Log, All);
 
@@ -574,6 +575,22 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 					const int32 sens0 = GPBRecompPBOptionsFloatSetCalls;
 					PCB->SetCameraSensitivityUp();                // PBOptions engine subsystem
 					const bool bSensOK = (GPBRecompPBOptionsFloatSetCalls == sens0 + 1);
+					// native round2: UnBindGameInputComponetKey (native 0x15C9C30) removes exactly the
+					// "Scoreboard" action bindings, leaves others alone.
+					bool bUnbindScoreboardOK = false;
+					{
+						UInputComponent* TestIC = NewObject<UInputComponent>(PCB);
+						TestIC->AddActionBinding(FInputActionBinding(FName(TEXT("Jump")), IE_Pressed));
+						TestIC->AddActionBinding(FInputActionBinding(FName(TEXT("Scoreboard")), IE_Pressed));
+						TestIC->AddActionBinding(FInputActionBinding(FName(TEXT("Scoreboard")), IE_Released));
+						UInputComponent* SavedIC = PCB->InputComponent;
+						PCB->InputComponent = TestIC;
+						PCB->UnBindGameInputComponetKey();
+						bUnbindScoreboardOK = (TestIC->GetNumActionBindings() == 1)
+							&& (TestIC->GetActionBinding(0).GetActionName() == FName(TEXT("Jump")));
+						PCB->InputComponent = SavedIC;
+					}
+					Out += FString::Printf(TEXT("WORLD PC_BP native-round2 unbind-Scoreboard=%d (want 1)\n"), bUnbindScoreboardOK ? 1 : 0);
 					PCB->Destroy();
 					Out += FString::Printf(TEXT("WORLD PC_BP IsGamePlaying=%d IsShowGameOption=%d KillCamTarget-zero=%d outline-toggle=%d/%d killcam-cluster=%d/%d startTP=%d scoreboard-destruct=%d prompt-exit-record=%d freecam-multicast=%d onconfirm-route=%d sensitivity-record=%d (want 1) StopThreePerson+GetBattleMatchBoard OK\n"),
 						bPlayingOK ? 1 : 0, bOptionOK ? 1 : 0, bTargetOK ? 1 : 0, bOutlineOK ? 1 : 0, bOutlineOK2 ? 1 : 0,

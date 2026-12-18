@@ -1422,3 +1422,18 @@ k2disasm_all.script_of 的导出头解析直接取 script。
   - `GetOnDeathWidget` (0x15B0EA0) / `SaveGameData` (0x86AFF0) 不在 src_index。
 - 本轮没有完成替换（先把可信度问题搞清楚）；产出 `RE/out/native_lookup.py`（repo 副本 `ue/native_lookup.py`）。
 - UBT exit 0 + PBRecompSmoke RESULT 0 fail 回归；无源码改动。
+
+## native 占位真实化 round 2：UnBindGameInputComponetKey 实装（2026-12-18 20:4x）
+
+- native 本体 0x15C9C30（25B，`src_pdata/FUN_15c9c30.cpp`）：`this+0xf8`（= AActor::InputComponent）非空时，
+  倒序遍历 InputComponent 的 action-bindings TArray（data +0x110 / count +0x118，16B 元素 = TSharedPtr<FInputActionBinding>）：
+  元素结构 `+2 = bPaired bit`、`+4 = FName ActionName`（与 UE4.27 FInputActionBinding 布局吻合），
+  与 FName 常量比较（rdata 0x144979ff0 处的内联 ASCII 串 = `"Scoreboard"`，后跟 RotationRate/OpenFeedback…），
+  匹配则 `RemoveAt(i)`。
+- 对应 UE API：`UInputComponent::GetNumActionBindings()` / `GetActionBinding(i).GetActionName()` /
+  `RemoveActionBinding(i)`（ActionBindings 是 private，但公有访问器齐全）。→ 替换 PBRecompNativeExt2.cpp 里的
+  record-only 占位；含 `Components/InputComponent.h`。
+- smoke 断言：造 `UInputComponent`，AddActionBinding Jump(Pressed)、Scoreboard(Pressed)、Scoreboard(Released) →
+  `UnBindGameInputComponetKey()` → 只剩 Jump → `WORLD PC_BP native-round2 unbind-Scoreboard=1 (want 1)`。
+- 实测：UBT exit 0；`-world` smoke RESULT 0 fail。
+- 边界：FName 常量名由 rdata 字节判读（"Scoreboard"）；bPaired 条件按 Ghidra 简化后等价「名字匹配即删」。

@@ -4,6 +4,7 @@
 #include "CoreMinimal.h"
 #include "PBGenerated.h"
 #include "Engine/Engine.h"
+#include "Components/InputComponent.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogPBRecompNativeExt, Log, All);
 
@@ -129,8 +130,23 @@ void APBPlayerController::SaveGameData()
 
 void APBPlayerController::UnBindGameInputComponetKey()
 {
-	// TODO(F): native PBPlayerController::UnBindGameInputComponetKey not reconstructed (SDK 8364); record-only no-op.
-	UE_LOG(LogPBRecompNativeExt, Log, TEXT("APBPlayerController::UnBindGameInputComponetKey (placeholder)"));
+	// native 0x15C9C30 (25B, FUN_15c9c30): walk InputComponent's action bindings backwards and
+	// remove those whose ActionName equals the FName literal whose string is at rdata 0x144979ff0.
+	// That address points at the inline "Scoreboard" string (next: RotationRate/OpenFeedback/...).
+	// The decompiled field layout matches UE4.27 FInputActionBinding: +2 = bPaired bit, +4 = FName.
+	UInputComponent* IC = InputComponent;
+	if (!IC)
+	{
+		return;
+	}
+	static const FName ScoreboardActionName(TEXT("Scoreboard"));
+	for (int32 i = IC->GetNumActionBindings() - 1; i >= 0; --i)
+	{
+		if (IC->GetActionBinding(i).GetActionName() == ScoreboardActionName)
+		{
+			IC->RemoveActionBinding(i);
+		}
+	}
 }
 
 EInputDevice UPBOptions::GetCurrentActivateInputDevice(bool bOnlyGamepad)
