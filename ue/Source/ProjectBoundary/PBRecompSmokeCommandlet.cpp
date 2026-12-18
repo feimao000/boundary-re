@@ -1026,6 +1026,15 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 					// FSlateApplication::Get() and would assert during the LP subsystem collection init.
 					// Mark it abstract so the collection skips its auto-creation (smoke-only hack; the
 					// subsystems we exercise here - PromptManager / MainMenuManager_BP_C - are Slate-free).
+					// round 28 (pie report): -lpconfirm needs Slate. FSlateApplication::Create() alone is
+					// enough; do NOT pass -AllowCommandletRendering (it crashes engine boot in
+					// LoadSpecialMaterial). Must run before CreateLocalPlayer so bHadSlate==1.
+					bool bSlateCreateAttempted = false;
+					if (Params.Contains(TEXT("lpconfirm")) && !FSlateApplication::IsInitialized())
+					{
+						FSlateApplication::Create();
+						bSlateCreateAttempted = true;
+					}
 					const bool bHadSlate = FSlateApplication::IsInitialized();
 					// headless smoke has no Slate: the two CommonUI LP subsystems touch FSlateApplication in
 					// Initialize (FSlateApplication::Get() -> assert). Mark them abstract so the collection
@@ -1161,16 +1170,11 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 							Out += FString::Printf(TEXT("WORLD LP round24 fname-names=%d tryreset=%d tryback=1 trysave-gated=%d trysave-dirty=%d updateicons=%d updateicons-noreceiver=%d (want all 1)\n"),
 								bFnameNamesOK ? 1 : 0, bTryResetOK ? 1 : 0, bTrySaveGatedOK ? 1 : 0, bTrySaveDirtyOK ? 1 : 0,
 								bUpdateIconsOK ? 1 : 0, bUpdateIconsNoReceiverOK ? 1 : 0);
-							// round 23: retry the 6624 ConfirmPage flow now that CreateWidget(PC) works (-lpconfirm opt-in:
-							// AddToViewport->Construct->HasFocusedDescendants historically asserted without Slate)
+							// round 23/28: 6624 ConfirmPage flow (-lpconfirm opt-in). round 23 failed at
+							// AddToViewport->Construct->HasFocusedDescendants->FSlateApplication::Get() because no
+							// Slate existed; round 28 creates FSlateApplication at the top of this -lp block.
 							if (Params.Contains(TEXT("lpconfirm")))
 							{
-								// KNOWN CRASH REPRO (opt-in, do not enable in CI): with a real LP, 6624's
-								// Create(this, Card_ConfirmPage_C, GetPlayerController(0)) now succeeds, but
-								// AddToViewport -> TakeWidget -> Construct -> ShowIn -> HasFocusedDescendants ->
-								// FSlateApplication::Get() asserts (no Slate in a commandlet). Tried instead
-								// FSlateApplication::Create() + -AllowCommandletRendering: engine boot fails in
-								// LoadSpecialMaterial (material compile assert), before the commandlet runs.
 								PCL->ConfirmPage = nullptr;               // let 6624 create it: Create(this, Card_ConfirmPage_C, GetPlayerController(this,0))
 								FConfirmInfo CI;
 								CI.Title = FText::FromString(TEXT("smoke-title"));
@@ -1183,12 +1187,22 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 								PCL->NotifyOnConfirmMessageShowUp(CI);    // -> 6624: Create -> IsInViewport -> AddToViewport(0) -> Set_Info
 								const bool bConfirmFlowOK = (PCL->ConfirmPage != nullptr) && (PCL->ConfirmPage->Ret_bool_.Num() >= 1);
 								Out += FString::Printf(TEXT("WORLD LP round23 confirmflow=%d (want 1)\n"), bConfirmFlowOK ? 1 : 0);
+								// round 28 (pie report round23b): Set_Info bound a delegate, and clicking "yes" reaches
+								// OnConfirm via Confirm(true) -> BroadcastRetBool -> PC::OnConfirmFromUI(true) -> OnConfirm(true).
+								// (IsInViewport/GetCachedWidget are NOT asserted: no GameViewport in a commandlet -> 0 expected.)
+								const bool bConfirmDelegateBoundOK = (PCL->ConfirmPage != nullptr)
+									&& (PCL->ConfirmPage->Ret_bool_.Num() == 1) && PCL->ConfirmPage->Ret_bool_[0].IsBound();
+								const int32 OCBefore = GPBRecompOnConfirmCalls;
+								if (PCL->ConfirmPage) { PCL->ConfirmPage->OnYesClicked(); }
+								const bool bConfirmCallbackOK = (GPBRecompOnConfirmCalls == OCBefore + 1) && GPBRecompLastOnConfirm;
+								Out += FString::Printf(TEXT("WORLD LP round28 confirm-delegate-bound=%d confirm-callback=%d (want both 1)\n"),
+									bConfirmDelegateBoundOK ? 1 : 0, bConfirmCallbackOK ? 1 : 0);
 							}
 							PCL->Destroy();
 						}
 					}
-					Out += FString::Printf(TEXT("WORLD LP slate=%d lp-create=%d setplayer=%d widget=%d subsystem=%d exitTut=%d exitTut-route=%d mgr=%d rolesel-widget=%d warmup-start-noop=%d endwarm=%d (want all 1)\n"),
-						bHadSlate ? 1 : 0, bLPCreateOK ? 1 : 0, bSetPlayerOK ? 1 : 0, bWidgetOK ? 1 : 0, bSubsystemOK ? 1 : 0,
+					Out += FString::Printf(TEXT("WORLD LP slate-create-attempt=%d slate=%d lp-create=%d setplayer=%d widget=%d subsystem=%d exitTut=%d exitTut-route=%d mgr=%d rolesel-widget=%d warmup-start-noop=%d endwarm=%d (want all 1)\n"),
+						bSlateCreateAttempted ? 1 : 0, bHadSlate ? 1 : 0, bLPCreateOK ? 1 : 0, bSetPlayerOK ? 1 : 0, bWidgetOK ? 1 : 0, bSubsystemOK ? 1 : 0,
 						bExitTutOK ? 1 : 0, bExitTutRouteOK ? 1 : 0, bMgrOK ? 1 : 0, bRoleselWidgetOK ? 1 : 0, bWarmupStartNoopOK ? 1 : 0, bEndWarmOK ? 1 : 0);
 				}
 				W->SetGameInstance(GI);

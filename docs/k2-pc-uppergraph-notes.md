@@ -208,3 +208,4 @@ popexec 之后通常是下一个独立 flow 的起点（很多入口块 ≤ 3 �
 - 试 FSlateApplication::Create()+ -AllowCommandletRendering：引擎启动 LoadSpecialMaterial 材质编译 assert，走不到 smoke。已撤回。
 - -lp 新增 exitTut-route=1（7513 经真 PromptManager→计数+1）、mgr=1（真 PBMainMenuManager_BP_C 实例）；plain -world 回归 0 fail。
 - -lpconfirm 保留为已知崩溃 repro（默认关，勿在 CI 开）。
+  > round 28 已推翻：只 `FSlateApplication::Create()`（不带 `-AllowCommandletRendering`）即可跑通 6624；见 k2-estage-progress round 28。

@@ -1378,6 +1378,9 @@ k2disasm_all.script_of 的导出头解析直接取 script。
 
 ## F 深水区 round 23：真 LP 链下重试 6624 ConfirmPage 流程 —— 仍被 Slate 挡住（2026-12-18 20:1x）
 
+> ⚠ **round 28（pie）已推翻本节的 Slate 结论**：只调 `FSlateApplication::Create()`（**不带**
+> `-AllowCommandletRendering`）即可让 `-lpconfirm` 跑通 6624。见文末 round 28。
+
 - 在 `-lp` 块里加了 `-lpconfirm` opt-in（默认关，已知会崩）：对真实 LP 的 PCL 调
   `NotifyOnConfirmMessageShowUp(CI)` → 6624：`Create(this, Card_ConfirmPage_C, GetPlayerController(this,0))`
   现在 **Create 成功**（LP 存在 → GetPlayerController(this,0) 解析到 LP 的 controller → CreateWidget(PC) 可用了）。
@@ -1865,3 +1868,34 @@ MaxAirTightnessPtr、AirTightnessPercentageFactor、WeaponPartMgr、CurrentBGMus
 - **Phase 3 未做**：CANCEL/OnExit 的 `CloseExitTutorial`、LEAVE 的 0x1415AE4B0、`0x14170B510` 的 timer 段未识别；
   **谁复位 `bPromptShown`、谁从 PromptEntries 弹元素未定位**（所以队列只会增，不会自动清）。
 - 选项 OnClick（CANCEL/LEAVE 的语义动作）目前是空 lambda（仅记录证据注释）；PopUp 的选项 index 派发已实现并被 smoke 验证。
+
+## Agent Teams 整合 round 28：`-lpconfirm` + `FSlateApplication::Create()` → 6624 ConfirmPage 跑通（pie 报告，2026-12-18 22:3x）
+
+报告：`RE/out/team/pie.md`（task-5，pie）；补丁 `RE/out/pie/slate_lpconfirm_minimal.patch`。**验证能力突破，非 native 実装数变化。**
+
+- **关键发现**：round23 的失败是把 `FSlateApplication::Create()` 与 `-AllowCommandletRendering` 绑在一起（后者的启动崩在
+  `LoadSpecialMaterial`，根本走不到 smoke）。**只调 `FSlateApplication::Create()`、不带该 flag 即可**：commandlet 下
+  `FSlateApplication::Create()` 不要求 renderer/window（`EKeys::Initialize` + `FCoreStyle` + 平台应用 + `CurrentApplication = new FSlateApplication()`）。
+  于是 `HasFocusedDescendants → FSlateApplication::Get()` 不再 assert，6624 的 `AddToViewport → AddToScreen → TakeWidget →
+  Construct → ShowIn → Set_Info` 整条跑通。
+- 补丁（`PBRecompSmokeCommandlet.cpp`，`-lp` 块开头、`bHadSlate` 之前；`-lpconfirm` 仍 opt-in）：
+  `if (Params.Contains(TEXT("lpconfirm")) && !FSlateApplication::IsInitialized()) { FSlateApplication::Create(); }`
+  并新增输出字段 `slate-create-attempt`；`-lp`（无 lpconfirm）保持 `slate-create-attempt=0 slate=0`。
+- round23b 断言（折进 `-lpconfirm` 块）：
+  - `confirm-delegate-bound`：`PCL->ConfirmPage->Ret_bool_.Num()==1 && Ret_bool_[0].IsBound()`（Set_Info 绑上了 delegate）
+  - `confirm-callback`：`ConfirmPage->OnYesClicked()` → `Confirm(true)` → `BroadcastRetBool` → `PC::OnConfirmFromUI(true)` →
+    `OnConfirm(true)`：`GPBRecompOnConfirmCalls` +1 且 `GPBRecompLastOnConfirm==true`。
+- 实测（真实工程、round28 构建）：
+  `UE4Editor-Cmd.exe <uproject> -run=PBRecompSmoke -world -lp -lpconfirm -stdout -unattended -nosplash -log` →
+  `WORLD LP slate-create-attempt=1 slate=1 lp-create=1 ... endwarm=1 (want all 1)`、
+  `WORLD LP round23 confirmflow=1 (want 1)`、`WORLD LP round28 confirm-delegate-bound=1 confirm-callback=1 (want both 1)`、
+  `RESULT: 0 fail(s)`；日志无 `Assertion failed` / `HasFocusedDescendants` 崩。
+- 回归：default / `-world` / `-world -pcr` / `-world -lp` 全 **RESULT 0 fail**（`-lp`：`slate-create-attempt=0 slate=0`，round24–27 断言全 1）。
+- **边界（诚实）**：这是 commandlet + 真 `FSlateApplication` 对象（无 renderer / 无窗口 / 无 `UGameViewportClient`），**不是 PIE**；
+  `World->GetGameViewport()==nullptr` → `AddToScreen` 的 canvas 无强引用 → 事后 `IsInViewport()==0`、`GetCachedWidget()` 失效
+  （**不要当断言**）；`UCard_ConfirmPage_C` 子控件/动画指针全 null → 视觉/焦点/动画未验。
+  完整编辑器能启动（pie/editor_probe1.log）但 Python 触达不到非 UFUNCTION 的 6624 入口、工程无 `.umap` → PIE 路线未继续。
+  `-AllowCommandletRendering` 仍是禁区（沿用 round23 结论，本轮未重跑）。
+- 队友副作用（pie 报告 §9）：曾放临时 `Content/Python/init_unreal.py`（已删、未执行）；一次副本构建因 UBT 继承真实工程
+  Intermediate action history 误用真实工程**自身未改源码**重编了一次；`C:\PieScratch\ProjectBoundary` 保留（~3–4GB，可删）；repo 未被 pie 写入。
+- 状态：**6 名队员报告全部整合完毕**（task-1..6 完成）；native 実装 28 个；四模式 + `-lpconfirm` 全绿。

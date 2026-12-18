@@ -121,3 +121,14 @@ E. **维持现状 + 文档/复盘**：不再加码，把 handoff 文档交接。
   Phase 3 回调动作（CloseExitTutorial / 0x1415AE4B0 / timer；bPromptShown 复位与队列弹出方未定位）。
 - 四模式 smoke 全 RESULT 0 fail；native 実装 **26 → 28**；NativeExt2 TODO(F) 28 → 26。
 - 只剩 pie（task-5）在跑；其余 5 名队员报告均已整合。
+
+## 十、round 28 更新（pie：6624 ConfirmPage 跑通，2026-12-18 22:3x）
+
+- **pie（task-5）**：找到了 round23 的 Slate 阻塞的解法——**只调 `FSlateApplication::Create()`（不带 `-AllowCommandletRendering`）**
+  即可让 `-lpconfirm` 跑通 6624：`AddToViewport → AddToScreen → TakeWidget → Construct → ShowIn → Set_Info` 不再 assert。
+- 已在真实工程打补丁并验证：`-world -lp -lpconfirm` → `slate-create-attempt=1 slate=1 ...`、
+  `round23 confirmflow=1`、`round28 confirm-delegate-bound=1 confirm-callback=1`、`RESULT: 0 fail(s)`；
+  四模式回归全 0 fail（`-lp` 无 lpconfirm 仍 `slate=0`）。
+- 边界：commandlet + 真 Slate 对象，**不是 PIE**；无 renderer/窗口/GameViewport → `IsInViewport()==0`（勿当断言）、
+  子控件全 null → 视觉/焦点/动画未验。`-AllowCommandletRendering` 仍是禁区。
+- **6 名队员（task-1..6）报告全部整合完毕**；native 実装 28 个；task-7（lead 整合）收尾。

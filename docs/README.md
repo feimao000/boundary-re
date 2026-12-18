@@ -49,6 +49,6 @@
 
 ## 近期快照
 
-- 最新 HEAD：见 git log；总状态 = **K2 E/F 子集 + native 28 実装（round24–27 由 Agent Teams 报告整合）+ 团队收尾（pie 在跑）**。
+- 最新 HEAD：见 git log；总状态 = **K2 E/F 子集 + native 28 実装 + 6624 ConfirmPage 在 `-lpconfirm`+Slate 下跑通（round24–28 Agent Teams 全部整合完毕）**。
 - 早期阶段（A–F, 2026-12-14）和上面 docs_STAGE_*.md 不是同一编号体系：
   那些是「物品/meta/AssetRegistry」的 A–F 侦察里程碑；K2 的 E/F 是「UE 工程/收尾」。

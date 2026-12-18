@@ -59,4 +59,4 @@
   smoke 4 模式全绿；-lp 真 LocalPlayer 链。
 - native 占位真实化：17 个实装（commits ff943a6 … 35af147）→ **28 个**（round24–27 整合 task-1/2/3/4/6 报告：
   FName 家族、GetWeaponSlotPartMap/GetFloatOption、StartKillCamera/SetNormalNavigationConfig、OnConfirm、PromptManager Phase 1）。
-- 当前：6 名队员中 5 名已交报告并整合；pie（Slate/PIE）仍在跑。任务板 task-1..6 完成、task-7 整合收尾中。
+- 当前：6 名队员（task-1..6）报告**全部整合完毕**（round24–28；含 pie 的 6624 ConfirmPage 在 `-lpconfirm` + `FSlateApplication::Create()` 下跑通）。task-7 收尾。
