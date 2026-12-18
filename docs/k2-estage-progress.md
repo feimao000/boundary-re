@@ -1661,3 +1661,15 @@ MaxAirTightnessPtr、AirTightnessPercentageFactor、WeaponPartMgr、CurrentBGMus
   BP 子上那个 override 仍是占位（PCDeps，BP asset 缺失），未动。
 - smoke：`WORLD native-round16 is-in-character-life-status=1 (want 1)`。
 - 实测：UBT exit 0；`-world` smoke RESULT 0 fail。
+
+## native 占位真实化 round 17：全模式回归确认（2026-12-18 23:1x）
+
+17 个 native 实现落地后，把 PBRecompSmoke 四个模式全跑一遍（同一构建，非增量）：
+- default → RESULT: 0 fail(s)（exit=1 = 既有 Content malformed-tag 基线）
+- `-world` → RESULT: 0 fail(s)
+- `-world -pcr` → RESULT: 0 fail(s)
+- `-world -lp` → RESULT: 0 fail(s)；`WORLD LP slate=0 lp-create=1 ... exitTut=1 exitTut-route=1 mgr=1 rolesel-widget=1 ...` 全 1
+- 旧边界行不变：`popup-calls=0 (subsystem null ... want 0)`、`push-in-game ... num=0 (headless widget-pool null ...)`、`slate=0`。
+→ 这轮 native 真实化没有破坏任何既有断言（含 round22/23 的 -lp 链）。
+
+（本轮无源码改动。）
