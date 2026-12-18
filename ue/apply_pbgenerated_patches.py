@@ -451,6 +451,18 @@ def main():
             s,
         )
 
+    # 41) APBPlayerController camera start fields (StartKillCamLocation / StartTPCameraLocation)
+    if "FVector StartKillCamLocation;" not in s:
+        s = _insert_after(
+            "\tFVector KillCamFocusLocation;\n",
+            "\t// F-stage: restored from the BP bytecode (generator omitted the fields)\n"
+            "\tUPROPERTY(EditAnywhere)\n"
+            "\tFVector StartKillCamLocation;\n"
+            "\tUPROPERTY(EditAnywhere)\n"
+            "\tFVector StartTPCameraLocation;\n",
+            s,
+        )
+
     if s != before:
         open(path, "w", encoding="utf-8").write(s)
         print("patched:", path)

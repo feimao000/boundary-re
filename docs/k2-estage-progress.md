@@ -1005,3 +1005,16 @@ k2disasm_all.script_of 的导出头解析直接取 script。
 - 剩余 44 个 ubergraph entry（按语义块归属继续逐个对齐接线）+ BP_NotifyStartKillCamera / BP_NotifyStartThreePersonCamera
   两个相机大函数（disasm 已读，控制流为 pushexec 链，待写）。
 - SetInputValue 等接了新断言吗？—— smoke 本轮未新增（行为断言沿用 round 4 的 PC_BP 块）。
+
+## F 深水区 round 7：BP_NotifyStartKillCamera 真体（2026-12-18 18:4x）
+
+- **BP_NotifyStartKillCamera** 从字节码转写（push 链顺序）：
+  FOV 105 → StopControlledPawnThirdPersonCamera → GetKillCameraTargetPoint →
+  Dir = StartKillCamLocation − TargetPoint → EndPoint = StartKillCamLocation + Normal(Dir,0.0001)*500 + UpVector*120 →
+  LineTraceSingle(self, Start, End, ETraceTypeQuery(1), false, [Pawn], None, OutHit, true) → hit? EndPoint=OutHit.Location →
+  K2_AttachToComponent(AllyCameraComponent, None, KeepRelative×3, true) → SetWorldLocation(EndPoint)。
+- PBGenerated 补丁 41：APBPlayerController 补 StartKillCamLocation / StartTPCameraLocation 两个 FVector 字段（生成器漏）。
+- UBT exit 0；-world smoke RESULT 0 fail。
+- 待续（round 8）：BP_NotifyStartThreePersonCamera（84 语句，结构已读：pushexec 链 FOV105→SetRelativeRotation→SetViewTarget(self,0.3)→
+  ChangeToSeeMesh(true)→K2_AttachToComponent→SetWorldLocation(StartTPCameraLocation)→KillCamFocusActor socket / actor location 分支→
+  同样的 aim 数学→LineTrace→SetWorldLocation）；剩余 44 个 ubergraph entry。

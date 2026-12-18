@@ -330,7 +330,30 @@ void APlayerController_BP_C::LeaveTestWeaponLevel()
 
 // ---- round 5 deferred bodies (ubergraph-routed flows; recovered bytecode on disk) ----
 
-void APlayerController_BP_C::BP_NotifyStartKillCamera() {}
+void APlayerController_BP_C::BP_NotifyStartKillCamera()
+{
+	// BP bytecode (flow-stack order):
+	//   FOV 105 -> StopControlledPawnThirdPersonCamera -> KillCameraTargetPoint
+	//   Dir = StartKillCamLocation - TargetPoint
+	//   EndPoint = StartKillCamLocation + Normal(Dir, 0.0001)*500 + Up*120
+	//   LineTraceSingle(self, Start, EndPoint, channel 1, false, [pawn], None, OutHit) -> hit ? EndPoint=Hit.Location
+	//   K2_AttachToComponent(AllyCameraComponent, None, KeepRelative x3, true) -> SetWorldLocation(EndPoint)
+	if (!AllyCameraComponent) return;
+	AllyCameraComponent->SetFieldOfView(105.0f);
+	StopControlledPawnThirdPersonCamera();
+	FVector TargetPoint(ForceInit);
+	GetKillCameraTargetPoint(TargetPoint);
+	const FVector Dir = StartKillCamLocation - TargetPoint;
+	FVector EndPoint = StartKillCamLocation + Dir.GetSafeNormal(0.0001f) * 500.0f + AllyCameraComponent->GetUpVector() * 120.0f;
+	TArray<AActor*> IgnoreActors;
+	IgnoreActors.Add(K2_GetPawn());
+	FHitResult OutHit;
+	const bool bHit = UKismetSystemLibrary::LineTraceSingle(this, StartKillCamLocation, EndPoint,
+		ETraceTypeQuery(1), false, IgnoreActors, EDrawDebugTrace::None, OutHit, true);
+	if (bHit) EndPoint = OutHit.Location;
+	K2_AttachToComponent(AllyCameraComponent, NAME_None, EAttachmentRule::KeepRelative, EAttachmentRule::KeepRelative, EAttachmentRule::KeepRelative, true);
+	AllyCameraComponent->SetWorldLocation(EndPoint, false, nullptr, ETeleportType::None);
+}
 void APlayerController_BP_C::BP_NotifyStartThreePersonCamera() {}
 void APlayerController_BP_C::SetInputValue(float F, float U, float R)
 {
