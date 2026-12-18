@@ -1,11 +1,11 @@
 # k2gen_8stub.py -- per-function k2cpp drafts for the 8 remaining stub classes
 import sys, os, re
-sys.path.insert(0, r"C:\Users\33735\Desktop\Daily\RE\out")
-sys.path.insert(0, r"C:\Users\33735\Desktop\Daily\RE\tools")
+sys.path.insert(0, r"C:\Users\USER\Desktop\Daily\RE\out")
+sys.path.insert(0, r"C:\Users\USER\Desktop\Daily\RE\tools")
 import k2disasm as K, k2mem, k2scan, k2struct, k2cpp
 import uasset_parse as UP, uasset_exports as UE
 
-R = r"C:\Users\33735\Desktop\Daily\RE"
+R = r"C:\Users\USER\Desktop\Daily\RE"
 CLASSES = [
     "FL_PlaySoundFunction",
     "PBCustomizeUIManager_BP",

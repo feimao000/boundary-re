@@ -1,6 +1,6 @@
 # k2cpp.py -- draft translator: k2mem statements (text) -> C++-ish code lines
 import re, sys
-sys.path.insert(0, r"C:\Users\33735\Desktop\Daily\RE\out")
+sys.path.insert(0, r"C:\Users\USER\Desktop\Daily\RE\out")
 
 def clean(s):
     s=re.sub(r'\s*\[owner=[^\]]*\]','',s)

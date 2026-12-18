@@ -1,11 +1,11 @@
 # k2disasm_stub8.py -- raw PC-tagged disasm of every script-bearing function for the 8 stub classes
 import sys, os, re
-sys.path.insert(0, r"C:\Users\33735\Desktop\Daily\RE\out")
-sys.path.insert(0, r"C:\Users\33735\Desktop\Daily\RE\tools")
+sys.path.insert(0, r"C:\Users\USER\Desktop\Daily\RE\out")
+sys.path.insert(0, r"C:\Users\USER\Desktop\Daily\RE\tools")
 import k2disasm as K, k2mem, k2scan
 import uasset_parse as UP, uasset_exports as UE
 
-R = r"C:\Users\33735\Desktop\Daily\RE"
+R = r"C:\Users\USER\Desktop\Daily\RE"
 CLASSES = [
     "FL_PlaySoundFunction",
     "PBCustomizeUIManager_BP",

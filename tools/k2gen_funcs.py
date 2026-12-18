@@ -1,9 +1,9 @@
 ﻿# k2gen_funcs.py -- generate C++ drafts for ALL function scripts of the 10 harness classes
 import sys,os,re
-sys.path.insert(0, r"C:\Users\33735\Desktop\Daily\RE\out"); sys.path.insert(0, r"C:\Users\33735\Desktop\Daily\RE\tools")
+sys.path.insert(0, r"C:\Users\USER\Desktop\Daily\RE\out"); sys.path.insert(0, r"C:\Users\USER\Desktop\Daily\RE\tools")
 import k2disasm as K, k2mem, k2scan, k2struct, k2cpp
 import uasset_parse as UP, uasset_exports as UE
-R=r"C:\Users\33735\Desktop\Daily\RE"
+R=r"C:\Users\USER\Desktop\Daily\RE"
 res=k2scan.scan_dir(R+r"\out\bp_extract", k2mem)
 want={"PBPlayerController_Range_BP","PBGameState_Range_BP","PBGameState_Rush_BP","PBGameMode_High-Noon_BP","PBGameMode_Jousting_BP","PBGameMode_SpecOps_BP","PBGameMode_Capture_BP","PB_GameInstance","StartSpotButton"}
 byclass={os.path.splitext(os.path.basename(r['uasset']))[0]:r for r in res if os.path.splitext(os.path.basename(r['uasset']))[0] in want}

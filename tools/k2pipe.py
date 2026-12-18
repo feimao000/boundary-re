@@ -1,11 +1,11 @@
 ﻿# k2pipe.py — generic per-asset K2 ubergraph rewrite driver
 import sys, os
-sys.path.insert(0, r"C:\Users\33735\Desktop\Daily\RE\out")
-sys.path.insert(0, r"C:\Users\33735\Desktop\Daily\RE\tools")
+sys.path.insert(0, r"C:\Users\USER\Desktop\Daily\RE\out")
+sys.path.insert(0, r"C:\Users\USER\Desktop\Daily\RE\tools")
 import uasset_parse as UP, uasset_exports as UE
 import k2disasm as K, k2mem, k2struct, k2cpp
 
-OUTD=r"C:\Users\33735\Desktop\Daily\RE\out\k2cpp"
+OUTD=r"C:\Users\USER\Desktop\Daily\RE\out\k2cpp"
 def set_ctx(uasset):
     d=open(uasset,"rb").read(); o=UP.parse_summary(d); names=UP.read_names(d,o)
     imps=UP.read_imports(d,o,names); exps=UE.read_exports(d,o,names)
@@ -32,7 +32,7 @@ def rewrite(uasset, uexp, off, ser, name):
     return ms,labels
 
 if __name__=="__main__":
-    R=r"C:\Users\33735\Desktop\Daily\RE"
+    R=r"C:\Users\USER\Desktop\Daily\RE"
     rewrite(R+r"\_handoff\05-assets\pakchunk1\Blueprints\Environments\BP_PBLensflare.uasset", None, 0,0,"skip") if False else None
     rewrite(R+r"\work\game\ProjectBoundary\Content\Paks\pakchunk1-WindowsClient\ProjectBoundary\Content\Maps\EA\Domination\Warehouse\SEQ\Warehouse_Sequence.umap",
             R+r"\work\game\ProjectBoundary\Content\Paks\pakchunk1-WindowsClient\ProjectBoundary\Content\Maps\EA\Domination\Warehouse\SEQ\Warehouse_Sequence.uexp", 232, 246, "Warehouse_Sequence")

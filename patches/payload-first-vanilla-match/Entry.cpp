@@ -46,7 +46,7 @@ static safetyhook::InlineHook gProbeBeaconSpawn;
 static void ProbeLog(const char *msg)
 {
     FILE *f = nullptr;
-    if (fopen_s(&f, "C:\\Users\\33735\\Desktop\\Daily\\RE\\out\\client_probe.log", "a") == 0 && f)
+    if (fopen_s(&f, "C:\\Users\\USER\\Desktop\\Daily\\RE\\out\\client_probe.log", "a") == 0 && f)
     {
         fprintf(f, "%s\n", msg);
         fclose(f);

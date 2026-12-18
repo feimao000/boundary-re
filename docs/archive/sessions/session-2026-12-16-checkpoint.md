@@ -79,7 +79,7 @@
 - **Mock 下改枪配件生效**（BRT 下不生效）→ docs/side-lines/metaserver/mock-vs-brt-loadout.md：服务端 RPC 下发比 BRT profile hook 靠谱。
 
 ## 关键文件/路径
-- 仓库：`C:\Users\33735\Desktop\Daily\boundary-re`（main，818913b 已推）
+- 仓库：`C:\Users\USER\Desktop\Daily\boundary-re`（main，818913b 已推）
   - `docs/side-lines/pak-signing/pak-decryption.md`、`docs/k2/bytecode-reversing.md`、`docs/side-lines/metaserver/mock-vs-brt-loadout.md`、`docs/k2/disasm/`
   - `tools/k2disasm.py`、`tools/k2disasm_all.py`
 - 大产物（不在仓库）：`RE/out/` — `bp_extract/`、`disasm/`、`uelsrc/`、`cue4/`、`ue427src/`、`paklists/`、`proto_schema_strings.txt`

@@ -1,6 +1,6 @@
 ﻿# k2struct.py -- structured (label/CFG) view of a K2 script using MEMORY offsets (k2mem)
 import re, sys
-sys.path.insert(0, r"C:\Users\33735\Desktop\Daily\RE\out")
+sys.path.insert(0, r"C:\Users\USER\Desktop\Daily\RE\out")
 import k2disasm as K, k2mem
 
 def targets_of(text):
@@ -38,4 +38,4 @@ if __name__=="__main__":
     txt,labels,unres=structure(ms)
     print("statements",len(ms),"labels",len(labels),"unresolved targets",unres[:10],len(unres))
     print(txt[:1500])
-    open(r"C:\Users\33735\Desktop\Daily\RE\out\k2struct_pbstate.txt","w",encoding="utf-8").write(txt)
+    open(r"C:\Users\USER\Desktop\Daily\RE\out\k2struct_pbstate.txt","w",encoding="utf-8").write(txt)

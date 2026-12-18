@@ -1,5 +1,5 @@
 ﻿import sys, bisect
-sys.path.insert(0, r"C:\Users\33735\Desktop\Daily\RE\out")
+sys.path.insert(0, r"C:\Users\USER\Desktop\Daily\RE\out")
 import k2disasm as K
 IDX={0x20,0x68,0x1c,0x63,0x2e,0x13,0x46}
 def analyze(sc):

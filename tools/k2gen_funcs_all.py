@@ -1,9 +1,9 @@
 ﻿# k2gen_funcs_all.py -- all-function drafts for all 31 scanned classes
 import sys,os,re
-sys.path.insert(0, r"C:\Users\33735\Desktop\Daily\RE\out"); sys.path.insert(0, r"C:\Users\33735\Desktop\Daily\RE\tools")
+sys.path.insert(0, r"C:\Users\USER\Desktop\Daily\RE\out"); sys.path.insert(0, r"C:\Users\USER\Desktop\Daily\RE\tools")
 import k2disasm as K, k2mem, k2scan, k2struct, k2cpp
 import uasset_parse as UP, uasset_exports as UE
-R=r"C:\Users\33735\Desktop\Daily\RE"
+R=r"C:\Users\USER\Desktop\Daily\RE"
 res=k2scan.scan_dir(R+r"\out\bp_extract", k2mem)
 outroot=R+r"\out\k2cpp\funcs"
 usedmap={}

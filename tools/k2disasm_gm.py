@@ -6,7 +6,7 @@ Inputs: PBGameState_BP uasset (names), .uexp, exportsizes list.
 """
 import struct, sys, io
 
-OUT = r"C:\Users\33735\Desktop\Daily\RE\out"
+OUT = r"C:\Users\USER\Desktop\Daily\RE\out"
 UASSET = OUT + r"\PBGameMode_Rush_BP_v518.uasset"
 UEXP = OUT + r"\bp_extract\ProjectBoundary\Content\Online\GameMode\PBGameMode_Rush_BP.uexp"
 SIZES = OUT + r"\PBGameMode_Rush_BP.v518.exportsizes.txt"

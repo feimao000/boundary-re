@@ -1,5 +1,5 @@
 ﻿import re,os
-d=r"C:\Users\33735\Desktop\Daily\RE\out\k2cpp\stub8_disasm\PlayerController_BP"
+d=r"C:\Users\USER\Desktop\Daily\RE\out\k2cpp\stub8_disasm\PlayerController_BP"
 entry={}
 for f in os.listdir(d):
     if not f.endswith('.dis.txt'): continue
@@ -7,7 +7,7 @@ for f in os.listdir(d):
     m=re.search(r'ExecuteUbergraph_PlayerController_BP\(int (\d+)\)', t)
     if m: entry[f[:-8]]=int(m.group(1))
 print("entries with literal:",len(entry))
-cpp=open(r"C:\Users\33735\Desktop\Daily\boundary-re\ue\Source\ProjectBoundary\PBRecompPlayerControllerBP.cpp",encoding='utf-8').read()
+cpp=open(r"C:\Users\USER\Desktop\Daily\boundary-re\ue\Source\ProjectBoundary\PBRecompPlayerControllerBP.cpp",encoding='utf-8').read()
 cases=sorted(set(int(x) for x in re.findall(r'case (\d+):', cpp)))
 print("switch cases:",cases)
 bad=[c for c in cases if c not in entry.values()]

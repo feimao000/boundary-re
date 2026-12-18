@@ -3,7 +3,7 @@
 2026-12-17 22:46。接 `docs/k2/sdkcompile-summary.md`（8 类 / 59 函数对 Dumper SDK 头编译通过）。
 
 ## 环境（本轮实测）
-- UE 4.27：`C:\Users\33735\Epic Games\UE_4.27\`（Engine/Build/BatchFiles/Build.bat 存在）
+- UE 4.27：`C:\Users\USER\Epic Games\UE_4.27\`（Engine/Build/BatchFiles/Build.bat 存在）
 - 工程：`C:\UEProjects\ProjectBoundary\ProjectBoundary.uproject`
   模块：`ProjectBoundary`（Engine, UMG, Slate, SlateCore, CommonUI, GameplayAbilities, Niagara, Json …）
   + `PBDataTable`。`PBGenerated.h`（412 KB，mod 工具自动生成）把 Dumper SDK 的原生类型
@@ -1928,5 +1928,7 @@ MaxAirTightnessPtr、AirTightnessPercentageFactor、WeaponPartMgr、CurrentBGMus
 - 同步后 repo `ue/Source/ProjectBoundary/*` 与 `C:\UEProjects\ProjectBoundary\Source\ProjectBoundary\*` **完全一致**（逐文件 hash 相等）。
 - 重编 + smoke：UBT exit 0；`-world -lp` RESULT 0 fail（round24–27 断言全 1）；去重复 include 前后行为不变。
 - 删除 repo 里 `__pycache__`（5 个目录，本就被 .gitignore 忽略）。
+- 路径占位符：残留的 44 处 `C:\Users\33735\...`（25 个文件：tools/、ue/ 两脚本、patches/、docs 3 处）
+  统一改为 `C:\Users\USER\...`——与 `REPRODUCE.md` 约定一致；仓库里不再有账户名。
 - 外部：`C:\PieScratch\ProjectBoundary`（pie 的 3–4GB 隔离副本）保留未删，可删。
 - 验证：`docs/` 引用检查 0 条失效（`docs/...` 路径全部存在；仅剩下代码片段里 `[x](y)` 的误报）。

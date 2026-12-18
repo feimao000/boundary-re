@@ -1,6 +1,6 @@
 ﻿# k2sdklookup.py -- find the SDK owner class of a UFunction/method name from the Dumper-7 headers
 import os, re, sys
-SDK = r"C:\Users\33735\Desktop\Daily\RE\work\ProjectRebound-src\ProjectReboundMainDLL\SDK"
+SDK = r"C:\Users\USER\Desktop\Daily\RE\work\ProjectRebound-src\ProjectReboundMainDLL\SDK"
 _cache={}
 def _load(fn):
     if fn not in _cache: _cache[fn]=open(os.path.join(SDK,fn),encoding="utf-8",errors="ignore").read()

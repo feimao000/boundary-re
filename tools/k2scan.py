@@ -1,6 +1,6 @@
 ﻿# k2scan.py -- find ExecuteUbergraph scripts in a directory of (uasset,uexp) pairs
 import sys,os,struct
-sys.path.insert(0, r"C:\Users\33735\Desktop\Daily\RE\tools")
+sys.path.insert(0, r"C:\Users\USER\Desktop\Daily\RE\tools")
 import uasset_parse as UP, uasset_exports as UE
 
 def find_script(seg):

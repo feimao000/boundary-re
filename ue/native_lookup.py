@@ -4,7 +4,7 @@
 # Lesson (round 1 audit): native_rva often points at a 164-byte TLS lazy-init stub (e.g. 0x1BADA00
 # for OnConfirm); the real body is the callee inside the exec thunk (thunk_rva file).
 import sys, re, os
-OUT = r"C:\Users\33735\Desktop\Daily\RE\out"
+OUT = r"C:\Users\USER\Desktop\Daily\RE\out"
 IDX = {}
 for ln in open(os.path.join(OUT, "src_index.tsv"), encoding="utf-8", errors="ignore"):
     p = ln.rstrip("\n").split("\t")

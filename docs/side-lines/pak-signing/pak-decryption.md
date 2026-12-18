@@ -16,7 +16,7 @@
 ## 2. repak 常用命令
 
 ```powershell
-$repak = "C:\Users\33735\Desktop\Daily\RE\thirdparty\repak\repak.exe"
+$repak = "C:\Users\USER\Desktop\Daily\RE\thirdparty\repak\repak.exe"
 $key   = "3E7BD41F8400267816B5949C2C19B300200F4CC256C39D6252C06F53D5231F6E"
 $paks  = "C:\Games\Boundary\ProjectBoundary\Content\Paks"
 

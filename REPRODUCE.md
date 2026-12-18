@@ -16,6 +16,7 @@
 - 本仓库脚本里有些写死的本机路径，已用占位符 `C:\Users\USER\...` 表示（`USER` = 你的 Windows 账户名）。
   复现前请把 `USER` 替换成你自己的账户名（例如 `C:\Users\Alice\Desktop\Daily\RE`）。
   涉及：`tools/`、`ghidra/` 的批处理、`docs/` 里的示例路径。
+  （2026-12-18 整理：残留的账户名已全部统一为 `USER` 占位符；`RE/out`、`RE/work` 等是工作区外部路径，不在仓库内。）
 
 ## 1. 解包 / 分析（可选）
 
