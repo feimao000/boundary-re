@@ -146,3 +146,12 @@ popexec 之后通常是下一个独立 flow 的起点（很多入口块 ≤ 3 �
   IsValid 后 Possess(FreeCamChar)；若 pawn 已是 FreeCamChar → Possess(OriginalPlayerCharacter)。
 - AFreeCamChar_C 的 base 从 AActor 改为 APBCharacter（SDK schema base=APBCharacter；Possess 要 APawn）。
 - smoke: round15 launchfreecam=1（双向 possess toggle）。23/46 wired，剩 23。
+
+## round 16 更新：6312/6324 HasInput setters + 偏移规律 +40（需复核既有对位）
+- 6312 ServerHasInput → [6272] HasInput=true；6324 ServerHaveNoInput → [6284] HasInput=false。smoke round16 hasinput=1 havenoinput=1。
+- 观察：6xxx-7xxx 区 entry = 块首 + 40（6235→6195 … 7638→7598 共 18 个锚点一致）；早期区 +16/+28（922→906, 3429→3401, 2819→2791）。
+- 待复核：7450/7455（round10/13 选了 7395/7368 偏移 +55/+87）按 +40 应为 [7410]/[7415]；
+  5894/5895→[5890]（+4）、5602→[5570]（+32）、5741→[5729]（+12）也可疑。
+- 若 +40 成立：7455→[7415] jump 7408→[7395] StartControlledPawnThridPersonCamera（Stop→Start?可疑）；
+  7450→[7410] jump 7435→popexec（空）；7460→[7420] ClearScreenFX；7475→[7435] popexec；
+  5907/5912→[5863] bWarmupEnd=true；5933→[5890] SetNormalNavigationConfig。

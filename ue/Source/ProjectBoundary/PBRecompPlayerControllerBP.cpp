@@ -511,8 +511,8 @@ void APlayerController_BP_C::InpActEvt_AddAimSensitivity_K2Node_InputActionEvent
 void APlayerController_BP_C::InpActEvt_ReduceAimSensitivity_K2Node_InputActionEvent() {}
 void APlayerController_BP_C::InpActEvt_U_K2Node_InputKeyEvent() {}
 void APlayerController_BP_C::InpActEvt_Y_K2Node_InputKeyEvent() {}
-void APlayerController_BP_C::ServerHasInput() {}
-void APlayerController_BP_C::ServerHaveNoInput() {}
+void APlayerController_BP_C::ServerHasInput() { ExecuteUbergraph_PlayerController_BP(6312); }
+void APlayerController_BP_C::ServerHaveNoInput() { ExecuteUbergraph_PlayerController_BP(6324); }
 void APlayerController_BP_C::ServerVoxelReady() {}
 
 void APlayerController_BP_C::InpActEvt_AddCameraSensitivity_K2Node_InputActionEvent()
@@ -620,6 +620,13 @@ void APlayerController_BP_C::ExecuteUbergraph_PlayerController_BP(int32 EntryPoi
 	case 5894: // NotifyStartWarmUp -> [5890..5900] SetNormalNavigationConfig()
 	case 5895: // NotifyEndWarmUp   -> same block [5890] SetNormalNavigationConfig()
 		SetNormalNavigationConfig();
+		break;
+	// ---- round 16: input-state flag setters ----
+	case 6312: // ServerHasInput -> [6272..6283] HasInput := true
+		HasInput = true;
+		break;
+	case 6324: // ServerHaveNoInput -> [6284..6295] HasInput := false
+		HasInput = false;
 		break;
 	// ---- round 15: LaunchFreeCam (free-cam possess toggle) ----
 	case 2819: // LaunchFreeCam -> [2791..3400]: PBCharacter pawn? -> spawn/possess FreeCamChar : FreeCamChar pawn -> Possess Original

@@ -479,6 +479,14 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 						bFreeCamLaunchOK = bLaunch1 && bLaunch2;
 					}
 					Out += FString::Printf(TEXT("WORLD PC_BP round15 launchfreecam=%d (want 1)\n"), bFreeCamLaunchOK ? 1 : 0);
+					// round 16: HasInput flag setters
+					PCB->HasInput = false;
+					PCB->ServerHasInput();                        // -> 6312 HasInput := true
+					const bool bHasInputOK = (PCB->HasInput == true);
+					PCB->ServerHaveNoInput();                     // -> 6324 HasInput := false
+					const bool bHaveNoInputOK = (PCB->HasInput == false);
+					Out += FString::Printf(TEXT("WORLD PC_BP round16 hasinput=%d havenoinput=%d (want 1)\n"),
+						bHasInputOK ? 1 : 0, bHaveNoInputOK ? 1 : 0);
 					PCB->BP_NotifyStopThreePersonCamera();        // GetPBCharacter placeholder null -> guards skip
 					TSubclassOf<UUserWidget> BoardOut = nullptr;
 					PCB->GetBattleMatchBoardClass(BoardOut);      // GS null-safe

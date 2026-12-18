@@ -1210,3 +1210,22 @@ k2disasm_all.script_of 的导出头解析直接取 script。
   再调一次 → GetPawn() 回到 SmokeChar（toggle 双向成立）。
 - UBT exit 0；-world smoke RESULT 0 fail。审计：switch 23 个 case 全为真实 entry。
 - 现状 23/46，剩 23。
+
+## F 深水区 round 16：HasInput 旗标 setter（6312/6324）+ 偏移规律新观察（2026-12-18 19:4x）
+
+- 接线 6312 ServerHasInput → [6272..6283] `HasInput := true`；6324 ServerHaveNoInput → [6284..6295] `HasInput := false`。
+  （语义完美：ServerHasInput→HasInput=true，ServerHaveNoInput→HasInput=false）
+- **新观察：entry 值与块首的偏移近似 +40（6xxx/7xxx 区）**。抽查 6235→[6195]、6312→[6272]、6324→[6284]、
+  6336→[6296]、6624→[6584]、7075→[7035]、7095→[7055]、7340→[7300]、7355→[7315]、7384→[7344]、
+  7423→[7383]、7476→[7436]、7481→[7441]、7513→[7473]、7518→[7478]、7530→[7490]、7535→[7495]、
+  7638→[7598]：全部 = 块首 + 40。早期区偏移更小（922→[906] +16；3429→[3401] +28；2819→[2791] +28），
+  说明是「随地址累积」的偏移（k2mem 的 memory offset 估计误差），不是随机。
+- **因此要复核**：round 10/13 的 7450/7455（K2_Start/StopThirdPersonCamera）当时按语义选了
+  [7395]/[7368]（偏移 +55/+87，不符合 +40 规律）。按 +40 应为 7450→[7410]（jump 7435→popexec）、
+  7455→[7415]（jump 7408）。本轮**没有改它们**，在 docs 记为待复核项：
+  下一轮应判定到底哪组对（或是否 7410/7415 这两个小块才是真入口）。
+  同理 5894/5895→[5890]（+4）与 5602→[5570]（+32）、5741→[5729]（+12）也需复核，
+  可能真实块分别是 5907/5912→[5863] bWarmupEnd=true、5933→[5890] 等 —— 见 notes。
+- smoke：`round16 hasinput=1 havenoinput=1 (want 1)`（HasInput false→ServerHasInput→true→ServerHaveNoInput→false）。
+- UBT exit 0；-world smoke RESULT 0 fail。switch 25 个 case 全为真实 entry。
+- 现状 25/46，剩 21。
