@@ -45,6 +45,7 @@ extern int32 GPBRecompHitSoundFXCalls;
 extern uint8 GPBRecompLastHitZone;
 extern int32 GPBRecompPBOptionsFloatSetCalls;
 extern int32 GPBRecompExitTutorialPopUpCalls;
+extern int32 GPBRecompSettingTrySaveCalls;
 extern int32 GPBRecompFreeCamEnterCalls;
 extern int32 GPBRecompFreeCamLeaveCalls;
 extern int32 GPBRecompOnConfirmCalls;
@@ -360,6 +361,15 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 					bBgMusicFadeOK = b1 && b2;
 				}
 				Out += FString::Printf(TEXT("WORLD native-round13 bgmusic-fade-continue-pause=%d (want 1)\n"), bBgMusicFadeOK ? 1 : 0);
+				// native round14: HandleLeaveOptionList (0x16CDAB0) == jmp TrySave body (0x16F88E0)
+				bool bLeaveOptionOK = false;
+				{
+					UPBSettingWidget* TmpSetting = NewObject<UPBSettingWidget>(GetTransientPackage());
+					const int32 TrySave0 = GPBRecompSettingTrySaveCalls;
+					TmpSetting->HandleLeaveOptionList();
+					bLeaveOptionOK = (GPBRecompSettingTrySaveCalls == TrySave0 + 1);
+				}
+				Out += FString::Printf(TEXT("WORLD native-round14 handle-leave-option->TrySave=%d (want 1)\n"), bLeaveOptionOK ? 1 : 0);
 				// managers: getters null-safe, ExitRange/PushInGameMenu placeholders callable
 				// (MainMenuManager is a ULocalPlayerSubsystem - NewObject outside a LocalPlayer
 				//  asserts, so the stateless calls run on the CDO)

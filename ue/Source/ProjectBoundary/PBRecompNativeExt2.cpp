@@ -22,6 +22,7 @@ bool GPBRecompLastOnConfirm = false;
 int32 GPBRecompSetNormalNavCalls = 0;
 int32 GPBRecompStartKillCameraCalls = 0;
 float GPBRecompLastStartKillCameraDelay = 0.0f;
+int32 GPBRecompSettingTrySaveCalls = 0;
 
 void UPBWidget::UpdateMemberIcons()
 {
@@ -55,7 +56,10 @@ void UPBMainMenuManager::ReturnPrevious(UCommonActivatableWidget* CurrentWidget)
 
 void UPBSettingWidget::TrySave()
 {
-	// TODO(F): native UPBSettingWidget::TrySave not reconstructed; save is a no-op.
+	// TODO(F): native UPBSettingWidget::TrySave still not reconstructed (see round4: FindFunction(FName)
+	// -> vtable[0x220](ProcessEvent) gated by UPBOptions::HasAnyChanged; the FName is unreadable). Save stays
+	// a no-op; only the call is counted so HandleLeaveOptionList's tail-jump can be asserted.
+	++GPBRecompSettingTrySaveCalls;
 	UE_LOG(LogPBRecompNativeExt, Log, TEXT("UPBSettingWidget::TrySave (placeholder)"));
 }
 
@@ -73,7 +77,8 @@ void UPBSettingWidget::TryReset()
 
 void UPBSettingWidget::HandleLeaveOptionList()
 {
-	// TODO(F): native UPBSettingWidget::HandleLeaveOptionList not reconstructed; placeholder.
+	// native 0x16CDAB0 = `jmp 0x1416F88E0` — the very same body as TrySave, so it IS TrySave.
+	TrySave();
 }
 
 void UPBSettingWidget::CheckNeedToSave(const FScriptDelegate& InHoldEvent)

@@ -1589,3 +1589,18 @@ k2disasm_all.script_of 的导出头解析直接取 script。
   Pause → v=0.25/s=4/flags=3。
 - 实测：UBT exit 0；`-world` smoke RESULT 0 fail。
 - 其余 sound 占位（TriggerEvent_* 等）没有独立 native 体（walk 到共享 dispatcher 0x1BC15D0/0x1BAE500），仍 record-only，边界照旧（audio backend absent）。
+
+## native 占位真实化 round 14：HandleLeaveOptionList == TrySave（尾部跳转同一本体）（2026-12-18 22:4x）
+
+- `UPBSettingWidget::HandleLeaveOptionList` native 0x16CDAB0 = **`jmp 0x1416F88E0`** —— 和 TrySave 的本体
+  （0x16F88E0）是同一个目标 → 语义就是 TrySave。
+- 实现：`HandleLeaveOptionList() { TrySave(); }`（替换空 placeholder）。
+- TrySave 本体依旧是 placeholder（round4 的阻塞：FindFunction(FName)→vtable[0x220] ProcessEvent 受 HasAnyChanged
+  门控，但 FName 读不出）→ 只给它加了个计数 `GPBRecompSettingTrySaveCalls` 用来断言这次尾跳。
+- smoke：`WORLD native-round14 handle-leave-option->TrySave=1 (want 1)`：NewObject<UPBSettingWidget> →
+  调 HandleLeaveOptionList → TrySave 计数 +1。
+- 实测：UBT exit 0；`-world` smoke RESULT 0 fail。
+- 本轮也看了没落地的：`UPBCustomizeUIManager::ExitRange` callee 0x16C9DE0（读 this+0x20 → IsA 检查 →
+  FUN_14166E250(lVar1, delay, 0)；field 0x20 不在 schema，helper 未识别名）；`UPBSystemLibrary::SetGameData`
+  → 0x1792BB0 → jmp 0x1418CC4D0（字符串/映射查表，复杂）；`UPBOptions::SaveOptions` → this+0x270
+  (PBGameUserSettings) 虚表+0x270 调用(0)，虚表槽未识别。
