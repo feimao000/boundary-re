@@ -4,6 +4,11 @@
 #include "CoreMinimal.h"
 #include "PBGenerated.h"
 #include "Engine/Engine.h"
+#include "Engine/World.h"
+#include "TimerManager.h"
+#include "Framework/Application/SlateApplication.h"
+#include "Framework/Application/NavigationConfig.h"
+#include "InputCoreTypes.h"
 #include "Components/InputComponent.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogPBRecompNativeExt, Log, All);
@@ -158,25 +163,170 @@ void UPBPromptManager::ExitTutorialPopUp()
 
 void APBPlayerController::OnConfirm(bool bConfirm)
 {
-	// TODO(F): native PBPlayerController::OnConfirm not reconstructed (SDK method, symbol 0x1BADA00); record-only.
+	// native 0x1842B50 (exec thunk) -> 0x1415B7250 (body ~0x1C6B; funclet 0x15B7280 is the same function).
+	//   0x1415B7267..0x1415B7350: if (Queue.Num()>0) E = Queue.Last(); Queue.RemoveAt(Num-1,1,true)
+	//   0x1415B7355..0x1415B73B6: Callback.ExecuteIfBound(bConfirm)
+	//   0x1415B73BD..0x1415B73EA: if (Queue.Num()>0) ProcessEvent(this, "NotifyOnConfirmMessageShowUp", &Queue.Last())
+	//   (the decompiler "HasSelectedRole"/"GetActiveCameraComponent" names were false: they are FName!=None
+	//    and FWeakObjectPtr::Get inside TDelegate::ExecuteIfBound.)
+	// Keep the call counters: smoke round12 asserts OnConfirmFromUI(true) -> +1 and LastOnConfirm==true.
 	++GPBRecompOnConfirmCalls;
 	GPBRecompLastOnConfirm = bConfirm;
-	UE_LOG(LogPBRecompNativeExt, Log, TEXT("APBPlayerController::OnConfirm(%d) (placeholder)"), bConfirm ? 1 : 0);
+	UE_LOG(LogPBRecompNativeExt, Log, TEXT("APBPlayerController::OnConfirm(%d) queue=%d"), bConfirm ? 1 : 0, ConfirmInfoQueue.Num());
+
+	if (ConfirmInfoQueue.Num() <= 0)
+	{
+		return;
+	}
+
+	// LIFO pop of the last FConfirmInfo (copy ctor / RemoveAt semantics).
+	FConfirmInfo Info = ConfirmInfoQueue.Last();
+	ConfirmInfoQueue.RemoveAt(ConfirmInfoQueue.Num() - 1, 1, true);
+
+	// TDelegate::ExecuteIfBound(bConfirm): name != None -> obj=weak.Get() -> obj->FindFunction(name)
+	// -> ProcessEvent(fn, &bConfirm). (native calls FindFunction then FindFunctionChecked; a single
+	// FindFunction + ProcessEvent is equivalent and null-safe in the recompiled build.)
+	if (!Info.Callback.GetFunctionName().IsNone())
+	{
+		if (UObject* Target = Info.Callback.GetUObject())
+		{
+			if (UFunction* Fn = Target->FindFunction(Info.Callback.GetFunctionName()))
+			{
+				Target->ProcessEvent(Fn, &bConfirm);
+			}
+		}
+	}
+
+	// Queue still has pending entries -> re-show the new top via the PC's BP event
+	// (FindFunctionChecked("NotifyOnConfirmMessageShowUp") + ProcessEvent(this, fn, &Next)).
+	if (ConfirmInfoQueue.Num() > 0)
+	{
+		FConfirmInfo Next = ConfirmInfoQueue.Last();
+		if (UFunction* Fn = FindFunction(FName(TEXT("NotifyOnConfirmMessageShowUp"))))
+		{
+			ProcessEvent(Fn, &Next);
+		}
+	}
+}
+
+// ---- native round 25 (killcam report): SetNormalNavigationConfig + StartKillCamera ----
+
+// native 0x15C2570 (785B): 8 x TMap<FKey, EUINavigation>::Add on
+//   FSlateApplication::Get().GetNavigationConfig()->KeyEventRules.
+// Shipping: FSlateApplication::CurrentApplication (global 0x145D74488) -> NavigationConfig TSharedRef
+// (@+0x4A8, controller @+0x4B0) -> FNavigationConfig::KeyEventRules @+0x58.
+// FKey globals (resolved from the _initterm ASCII-literal thunks) and values:
+//   Left->Left(0), Gamepad_DPad_Left->Left, Right->Right(1), Gamepad_DPad_Right->Right,
+//   Up->Up(2), Gamepad_DPad_Up->Up, Down->Down(3), Gamepad_DPad_Down->Down
+// = exactly FNavigationConfig's constructor defaults (NavigationConfig.cpp); the mirror
+// SetOptionsNavigationConfig (0x15C2890) removes the 4 horizontal ones, so this restores "normal".
+void PBRecompApplyNormalNavRules(FNavigationConfig& Nav)
+{
+	TMap<FKey, EUINavigation>& Rules = Nav.KeyEventRules;
+	Rules.Add(EKeys::Left,               EUINavigation::Left);
+	Rules.Add(EKeys::Gamepad_DPad_Left,  EUINavigation::Left);
+	Rules.Add(EKeys::Right,              EUINavigation::Right);
+	Rules.Add(EKeys::Gamepad_DPad_Right, EUINavigation::Right);
+	Rules.Add(EKeys::Up,                 EUINavigation::Up);
+	Rules.Add(EKeys::Gamepad_DPad_Up,    EUINavigation::Up);
+	Rules.Add(EKeys::Down,               EUINavigation::Down);
+	Rules.Add(EKeys::Gamepad_DPad_Down,  EUINavigation::Down);
 }
 
 void APBPlayerController::SetNormalNavigationConfig()
 {
-	// TODO(F): native PBPlayerController::SetNormalNavigationConfig not reconstructed (SDK method); record-only.
+	// KEEP: smoke asserts GPBRecompSetNormalNavCalls (warmup=no increment; ShowSelectWeaponWidget +1).
 	++GPBRecompSetNormalNavCalls;
-	UE_LOG(LogPBRecompNativeExt, Log, TEXT("APBPlayerController::SetNormalNavigationConfig (placeholder)"));
+
+	// native derefs CurrentApplication without a null check; headless commandlets have no Slate.
+	if (!FSlateApplication::IsInitialized())
+	{
+		return;
+	}
+	TSharedRef<FNavigationConfig> Nav = FSlateApplication::Get().GetNavigationConfig();
+	PBRecompApplyNormalNavRules(*Nav);
+}
+
+// StartKillCamera native body: 0x15C55E0..0x15C57D4 (500B, five .pdata chunks). NOTE: the Ghidra
+// decompile file FUN_15c55e0.cpp spills into the next unrelated function at 0x15C57E0 — ignore that.
+//   if (bKillCameraStarted[0x6B8]) return;
+//   TM = GetWorld()->GetTimerManager(); if (TM.IsTimerActive(handle[0x6C0])) return;
+//   if (Delay > 0) TM.SetTimer(handle, TFunction{[this]{Body}}, Delay, loop=false, FirstDelay=-1.0f);
+//   else Body();
+// Body (0x15A0050, 255B): flag=1; StartKillCamLocation(0x6A0) := Pawn ? Pawn->GetActorLocation()
+//   : PlayerCameraManager->GetCameraLocation(); if (!KillCamFocusActor[0x698]) Z += 600.0f;
+//   if (MyPBHUD[0x5A8]) MyPBHUD->ProcessEvent("K2_StartKillCamera");
+//   ProcessEvent("NotifyStartKillCamera");  (FName globals resolved via fname map)
+static void PBRecompKillCameraTimer(APBPlayerController* PC)
+{
+	if (!PC)
+	{
+		return;
+	}
+	PC->bKillCameraStarted = true;
+
+	FVector Loc = FVector::ZeroVector;
+	if (APawn* P = PC->GetPawn())                 // AController::Pawn @0x250
+	{
+		Loc = P->GetActorLocation();              // Root @0x130 -> ComponentToWorld.Translation @0x1D0
+	}
+	else if (PC->PlayerCameraManager)             // @0x2B8; native derefs without a check
+	{
+		Loc = PC->PlayerCameraManager->GetCameraLocation();   // vtable+0x718
+	}
+	PC->StartKillCamLocation = Loc;               // @0x6A0
+
+	if (PC->KillCamFocusActor == nullptr)         // @0x698
+	{
+		PC->StartKillCamLocation.Z += 600.0f;     // 0x14437E128
+	}
+
+	if (PC->MyPBHUD)                              // @0x5A8
+	{
+		if (UFunction* Fn = PBRecompFindBPFunctionOrLog(PC->MyPBHUD, TEXT("K2_StartKillCamera")))
+		{
+			PC->MyPBHUD->ProcessEvent(Fn, nullptr);
+		}
+	}
+	if (UFunction* Fn = PBRecompFindBPFunctionOrLog(PC, TEXT("NotifyStartKillCamera")))
+	{
+		PC->ProcessEvent(Fn, nullptr);
+	}
 }
 
 void APBPlayerController::StartKillCamera(float DelayTime)
 {
-	// TODO(F): native PBPlayerController::StartKillCamera not reconstructed (SDK method); record-only.
+	// smoke-visible call record (kept)
 	++GPBRecompStartKillCameraCalls;
 	GPBRecompLastStartKillCameraDelay = DelayTime;
-	UE_LOG(LogPBRecompNativeExt, Log, TEXT("APBPlayerController::StartKillCamera(%.2f) (placeholder)"), DelayTime);
+
+	if (bKillCameraStarted)                       // 0x15C5603: cmp byte [rcx+0x6B8],0 ; jne return
+	{
+		return;
+	}
+	UWorld* KillWorld = GetWorld();
+	if (!KillWorld)
+	{
+		return;                                   // native derefs GetWorld() unchecked; guard for headless
+	}
+	FTimerManager& TM = KillWorld->GetTimerManager();
+	if (TM.IsTimerActive(KillCameraTimerHandle))  // 0x143651F10 FindTimer + Status != Paused(2)
+	{
+		return;
+	}
+
+	if (DelayTime > 0.0f)
+	{
+		// 0x1436562C0 InternalSetTimer(handle, delegate, Rate=Delay, bLoop=0, FirstDelay=-1.0f @0x1441E1B54)
+		TM.SetTimer(KillCameraTimerHandle,
+			TFunction<void()>([this]() { PBRecompKillCameraTimer(this); }),
+			DelayTime, /*bLoop*/ false, /*FirstDelay*/ -1.0f);
+	}
+	else
+	{
+		// 0x15C5686..0x15C56A7: invoker thunk 0x1415A5D10 -> body 0x15A0050, executed immediately
+		PBRecompKillCameraTimer(this);
+	}
 }
 
 UPBUserWidget* APBPlayerController::GetOnDeathWidget()

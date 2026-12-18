@@ -29,3 +29,47 @@ public:
 
 	int32 K2UpdateMemberIconsCalls = 0;
 };
+
+// round 25: smoke-only HUD receiver proving the MyPBHUD -> ProcessEvent("K2_StartKillCamera") branch of
+// StartKillCamera's callback (the shipping receiver PlayerHUD_BP_C is not recompiled).
+UCLASS()
+class APBRecompSmokeKillCamHUD : public APBHUD
+{
+	GENERATED_BODY()
+
+public:
+	UFUNCTION()
+	void K2_StartKillCamera();
+
+	int32 K2StartKillCameraCalls = 0;
+};
+
+// round 26 (onconfirm): smoke-only callback receiver (UFUNCTION so FindFunction("K2_SmokeConfirm") hits),
+// and a smoke-only PC subclass receiving the tail event NotifyOnConfirmMessageShowUp. The shipping BP
+// method on APlayerController_BP_C is a plain C++ method (not a UFUNCTION) and its ubergraph 6624 would
+// enter the known Slate ConfirmPage boundary, so the tail dispatch is proven on this test subclass.
+UCLASS()
+class UPBRecompSmokeConfirmReceiver : public UObject
+{
+	GENERATED_BODY()
+
+public:
+	UFUNCTION()
+	void K2_SmokeConfirm(bool bConfirm);
+
+	int32 Calls = 0;
+	bool Last = false;
+};
+
+UCLASS()
+class APBRecompSmokeConfirmPC : public APBPlayerController
+{
+	GENERATED_BODY()
+
+public:
+	UFUNCTION()
+	void NotifyOnConfirmMessageShowUp(const FConfirmInfo& Info);
+
+	int32 ShowCalls = 0;
+	FConfirmInfo LastShow;
+};

@@ -29,10 +29,13 @@
 #include "PBRecompCountDown.h"
 #include "PBRecompPBGameInstance.h"
 #include "Framework/Application/SlateApplication.h"
+#include "Framework/Application/NavigationConfig.h"
 #include "CommonInputSubsystem.h"
 #include "Input/CommonUIActionRouterBase.h"
 #include "Components/InputComponent.h"
 #include "Components/StaticMeshComponent.h"
+#include "TimerManager.h"
+#include "InputCoreTypes.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogPBRecompSmoke, Log, All);
 
@@ -58,6 +61,7 @@ extern int32 GPBRecompPCAimSensClearDownCalls;
 extern int32 GPBRecompPCCloseOptionCalls;
 extern int32 GPBRecompPCHandleVoxelCalls;
 extern bool GPBRecompPCHandleVoxelLastAdd;
+extern void PBRecompApplyNormalNavRules(FNavigationConfig& Nav);
 
 UPBRecompSmokeCommandlet::UPBRecompSmokeCommandlet()
 {
@@ -70,6 +74,23 @@ UPBRecompSmokeCommandlet::UPBRecompSmokeCommandlet()
 void UPBRecompSmokeK2Widget::K2_UpdateMemberIcons()
 {
 	++K2UpdateMemberIconsCalls;
+}
+
+void APBRecompSmokeKillCamHUD::K2_StartKillCamera()
+{
+	++K2StartKillCameraCalls;
+}
+
+void UPBRecompSmokeConfirmReceiver::K2_SmokeConfirm(bool bConfirm)
+{
+	++Calls;
+	Last = bConfirm;
+}
+
+void APBRecompSmokeConfirmPC::NotifyOnConfirmMessageShowUp(const FConfirmInfo& Info)
+{
+	++ShowCalls;
+	LastShow = Info;
 }
 
 int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
@@ -853,6 +874,127 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 						bOnDeathWidgetOK = bOnDeathWidgetOK && (PCB->GetOnDeathWidget() == nullptr);
 					}
 					Out += FString::Printf(TEXT("WORLD PC_BP native-round5 getondeathwidget=%d (want 1)\n"), bOnDeathWidgetOK ? 1 : 0);
+					// ---- native round 25 (killcam report): StartKillCamera 0x15C55E0 + SetNormalNavigationConfig 0x15C2570 ----
+					bool bKillCamImmediateOK = false, bKillCamTimerOK = false, bKillCamEventOK = false;
+					{
+						// immediate body (Delay<=0) on the native base class: no Pawn/PCM -> zero + 600
+						if (APBPlayerController* KillPC = W->SpawnActor<APBPlayerController>())
+						{
+							KillPC->bKillCameraStarted = false;
+							KillPC->KillCamFocusActor = nullptr;
+							KillPC->KillCameraTimerHandle.Invalidate();
+							KillPC->StartKillCamLocation = FVector(1.0f, 2.0f, 3.0f);
+							const int32 KC0 = GPBRecompStartKillCameraCalls;
+							KillPC->StartKillCamera(0.0f);
+							bKillCamImmediateOK = (KillPC->bKillCameraStarted == true)
+								&& KillPC->StartKillCamLocation.Equals(FVector(0.0f, 0.0f, 600.0f))
+								&& !KillPC->KillCameraTimerHandle.IsValid()
+								&& (GPBRecompStartKillCameraCalls == KC0 + 1);
+							KillPC->Destroy();
+						}
+						// timer branch (Delay>0): handle valid + active + rate 0.5, flag still false;
+						// a second StartKillCamera while active early-returns (handle/rate unchanged)
+						if (APBPlayerController* KillPC2 = W->SpawnActor<APBPlayerController>())
+						{
+							KillPC2->bKillCameraStarted = false;
+							KillPC2->KillCamFocusActor = nullptr;
+							KillPC2->KillCameraTimerHandle.Invalidate();
+							KillPC2->StartKillCamera(0.5f);
+							FTimerManager& KTM = W->GetTimerManager();
+							FTimerHandle H1 = KillPC2->KillCameraTimerHandle;
+							bKillCamTimerOK = H1.IsValid()
+								&& KTM.IsTimerActive(H1)
+								&& FMath::IsNearlyEqual(KTM.GetTimerRate(H1), 0.5f)
+								&& (KillPC2->bKillCameraStarted == false);
+							KillPC2->StartKillCamera(1.0f);
+							bKillCamTimerOK = bKillCamTimerOK && (KillPC2->KillCameraTimerHandle == H1)
+								&& FMath::IsNearlyEqual(KTM.GetTimerRate(H1), 0.5f);
+							KTM.ClearTimer(H1);
+							KillPC2->Destroy();
+						}
+					}
+					{
+						// BP event end-to-end on the BP controller: StartKillCamera(0) -> body -> HUD K2 receiver
+						// + NotifyStartKillCamera UFUNCTION -> ubergraph 7340 -> bIsInDyingCameraState = true.
+						APBRecompSmokeKillCamHUD* Hud = W->SpawnActor<APBRecompSmokeKillCamHUD>();
+						APBHUD* SavedHUD = PCB->MyPBHUD;
+						PCB->bKillCameraStarted = false;
+						PCB->KillCamFocusActor = nullptr;
+						PCB->KillCameraTimerHandle.Invalidate();
+						PCB->bIsInDyingCameraState = false;
+						PCB->MyPBHUD = Hud;
+						PCB->StartKillCamera(0.0f);
+						bKillCamEventOK = (PCB->bKillCameraStarted == true)
+							&& (PCB->bIsInDyingCameraState == true)
+							&& (Hud != nullptr) && (Hud->K2StartKillCameraCalls == 1);
+						PCB->MyPBHUD = SavedHUD;
+						if (Hud) Hud->Destroy();
+						PCB->NotifyStopKillCamera();      // ubergraph 7355 -> bIsInDyingCameraState = false (restore)
+						bKillCamEventOK = bKillCamEventOK && (PCB->bIsInDyingCameraState == false);
+					}
+					Out += FString::Printf(TEXT("WORLD PC_BP native-round25 startkillcam-immediate=%d timer-armed=%d event-dispatch=%d (want 1/1/1)\n"),
+						bKillCamImmediateOK ? 1 : 0, bKillCamTimerOK ? 1 : 0, bKillCamEventOK ? 1 : 0);
+					// native round25: SetNormalNavigationConfig — Slate guard + 8-rule helper (headless has no Slate)
+					bool bSetNormalNavGuardOK = false, bSetNormalNavRulesOK = false;
+					{
+						const int32 Nav2 = GPBRecompSetNormalNavCalls;
+						PCB->SetNormalNavigationConfig();     // counts, then Slate guard returns (no Slate in commandlet)
+						bSetNormalNavGuardOK = (GPBRecompSetNormalNavCalls == Nav2 + 1);
+						TSharedRef<FNavigationConfig> Cfg = MakeShared<FNavigationConfig>();
+						Cfg->KeyEventRules.Remove(EKeys::Left);
+						Cfg->KeyEventRules.Remove(EKeys::Gamepad_DPad_Left);
+						Cfg->KeyEventRules.Remove(EKeys::Right);
+						Cfg->KeyEventRules.Remove(EKeys::Gamepad_DPad_Right);
+						const bool bRemoved = (Cfg->KeyEventRules.Num() == 4);
+						PBRecompApplyNormalNavRules(*Cfg);
+						auto Rule = [&Cfg](const FKey& K) -> int32 { const EUINavigation* V = Cfg->KeyEventRules.Find(K); return V ? (int32)*V : -1; };
+						bSetNormalNavRulesOK = bRemoved && (Cfg->KeyEventRules.Num() == 8)
+							&& Rule(EKeys::Left) == 0 && Rule(EKeys::Gamepad_DPad_Left) == 0
+							&& Rule(EKeys::Right) == 1 && Rule(EKeys::Gamepad_DPad_Right) == 1
+							&& Rule(EKeys::Up) == 2 && Rule(EKeys::Gamepad_DPad_Up) == 2
+							&& Rule(EKeys::Down) == 3 && Rule(EKeys::Gamepad_DPad_Down) == 3;
+					}
+					Out += FString::Printf(TEXT("WORLD PC_BP native-round25 setnormalnav-guard=%d setnormalnav-rules=%d (want 1/1)\n"),
+						bSetNormalNavGuardOK ? 1 : 0, bSetNormalNavRulesOK ? 1 : 0);
+					// ---- native round 26 (onconfirm report): OnConfirm 0x1415B7250: LIFO queue -> Callback -> tail event ----
+					bool bOnConfirmEmptyOK = false, bOnConfirmLifoOK = false, bOnConfirmSecondOK = false, bOnConfirmUnboundOK = false;
+					{
+						if (APBRecompSmokeConfirmPC* TestPC = W->SpawnActor<APBRecompSmokeConfirmPC>())
+						{
+							// empty queue: only the counters (round12's OnConfirmFromUI(true) path relies on this)
+							const int32 OC0 = GPBRecompOnConfirmCalls;
+							TestPC->OnConfirm(true);
+							bOnConfirmEmptyOK = (TestPC->ConfirmInfoQueue.Num() == 0) && (TestPC->ShowCalls == 0)
+								&& (GPBRecompOnConfirmCalls == OC0 + 1) && (GPBRecompLastOnConfirm == true);
+							UPBRecompSmokeConfirmReceiver* RA = NewObject<UPBRecompSmokeConfirmReceiver>(GetTransientPackage());
+							UPBRecompSmokeConfirmReceiver* RB = NewObject<UPBRecompSmokeConfirmReceiver>(GetTransientPackage());
+							FConfirmInfo A;
+							A.Title = FText::FromString(TEXT("A"));
+							A.Callback.BindUFunction(RA, FName(TEXT("K2_SmokeConfirm")));
+							FConfirmInfo B = A;
+							B.Title = FText::FromString(TEXT("B"));
+							B.Callback.BindUFunction(RB, FName(TEXT("K2_SmokeConfirm")));
+							TestPC->ConfirmInfoQueue.Add(A);
+							TestPC->ConfirmInfoQueue.Add(B);
+							TestPC->OnConfirm(false);   // LIFO: pop B -> RB(false); queue still has A -> tail event shows A
+							bOnConfirmLifoOK = (RB->Calls == 1) && (RB->Last == false) && (RA->Calls == 0)
+								&& (TestPC->ConfirmInfoQueue.Num() == 1)
+								&& (TestPC->ShowCalls == 1) && (TestPC->LastShow.Title.ToString() == TEXT("A"));
+							TestPC->OnConfirm(true);    // pop A -> RA(true); queue empty -> no second tail event
+							bOnConfirmSecondOK = (RA->Calls == 1) && (RA->Last == true) && (RB->Calls == 1)
+								&& (TestPC->ConfirmInfoQueue.Num() == 0) && (TestPC->ShowCalls == 1)
+								&& (GPBRecompLastOnConfirm == true);
+							// unbound callback: pops, skips dispatch, no crash
+							FConfirmInfo C;
+							C.Title = FText::FromString(TEXT("C"));
+							TestPC->ConfirmInfoQueue.Add(C);
+							TestPC->OnConfirm(false);
+							bOnConfirmUnboundOK = (TestPC->ConfirmInfoQueue.Num() == 0) && (GPBRecompLastOnConfirm == false);
+							TestPC->Destroy();
+						}
+					}
+					Out += FString::Printf(TEXT("WORLD PC_BP native-round26 onconfirm-empty=%d lifo-callback-tail=%d second=%d unbound=%d (want all 1)\n"),
+						bOnConfirmEmptyOK ? 1 : 0, bOnConfirmLifoOK ? 1 : 0, bOnConfirmSecondOK ? 1 : 0, bOnConfirmUnboundOK ? 1 : 0);
 					PCB->Destroy();
 					Out += FString::Printf(TEXT("WORLD PC_BP IsGamePlaying=%d IsShowGameOption=%d KillCamTarget-zero=%d outline-toggle=%d/%d killcam-cluster=%d/%d startTP=%d scoreboard-destruct=%d prompt-exit-record=%d freecam-multicast=%d onconfirm-route=%d sensitivity-record=%d (want 1) StopThreePerson+GetBattleMatchBoard OK\n"),
 						bPlayingOK ? 1 : 0, bOptionOK ? 1 : 0, bTargetOK ? 1 : 0, bOutlineOK ? 1 : 0, bOutlineOK2 ? 1 : 0,

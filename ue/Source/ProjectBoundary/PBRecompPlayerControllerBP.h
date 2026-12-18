@@ -317,8 +317,10 @@ public:
 	void NotifyEndWarmUp();
 	void NotifyFirstTimeInGame();
 	void NotifyOnConfirmMessageShowUp(const FConfirmInfo& info);
+	UFUNCTION(BlueprintCallable, Category = "PBRecomp")
 	void NotifyStartKillCamera();
 	void NotifyStartWarmUp();
+	UFUNCTION(BlueprintCallable, Category = "PBRecomp")
 	void NotifyStopKillCamera();
 	void NotifyUpdateKillCamera(float DeltaTime);
 	UFUNCTION(BlueprintCallable, Category = "PBRecomp")

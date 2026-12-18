@@ -1757,3 +1757,69 @@ MaxAirTightnessPtr、AirTightnessPercentageFactor、WeaponPartMgr、CurrentBGMus
   （已同步 `C:\UEProjects\ProjectBoundary\Source\ProjectBoundary` 副本）。
   ⚠ 已知既有差距：`PBGenerated.h` 的 UE 侧副本仍比 repo 副本多 round10 之后补的字段/声明（repo 副本是旧骨架）；
   本轮 `HasAnyChanged` 两边都加了，UE 侧仍是构建实际使用的那份。
+
+## Agent Teams 整合 round 25：StartKillCamera + SetNormalNavigationConfig（killcam 报告，2026-12-18 22:0x）
+
+报告：`RE/out/team/killcam.md`（task-2，killcam）。
+
+### StartKillCamera 0x15C55E0（thunk 0x1844160）
+- **不是大件**：`FUN_15c55e0.cpp` 是 Ghidra 串流，真体 = `0x15C55E0..0x15C57D4`（500B，5 个 .pdata 分片；0x15C57E0 起是下一个函数）。
+- 语义：`if (byte[this+0x6B8]) return;` → `TM=GetWorld()->GetTimerManager(); if (TM.IsTimerActive(handle@0x6C0)) return;` →
+  `Delay>0`：`TM.SetTimer(handle, TFunction{[this]{Body}}, Delay, loop=false, FirstDelay=-1.0f)`；否则立即 `Body()`。
+- 回调 `0x15A0050`：flag=1 → `StartKillCamLocation(0x6A0) = Pawn ? Pawn->GetActorLocation() : PlayerCameraManager->GetCameraLocation()`；
+  `KillCamFocusActor(0x698)==null` → `Z += 600.0f`；`MyPBHUD(0x5A8)` 非空 → `ProcessEvent("K2_StartKillCamera")`；
+  尾 → `ProcessEvent("NotifyStartKillCamera")`。
+- 新增 PBGenerated 字段（native-only，SDK 空洞，名字猜）：`bKillCameraStarted`(0x6B8)、`KillCameraTimerHandle`(0x6C0)
+  （两份 PBGenerated 都加；UE 侧在 `StartTPCameraLocation` 后，repo 侧在 `OnStateNameChange` 前）。
+- `PBRecompPlayerControllerBP.h`：给 `NotifyStartKillCamera` / `NotifyStopKillCamera` 补 `UFUNCTION(...)`
+  （原为普通 C++ 方法 → `FindFunction` 找不到；UHT 重生成）。`MyPBHUD` 的 `K2_StartKillCamera` 接收者
+  `PlayerHUD_BP_C` 仍未 recompile → null-safe 跳过；smoke 用 `APBRecompSmokeKillCamHUD` 子类证明该分支。
+- 与 native 的**偏差（已记录）**：`else if (PC->PlayerCameraManager)` 判空保护（native 会解引用空指针），
+  `GetWorld()` 判空；`TFunction` 裸 `this` 捕获与 native 一致。
+
+### SetNormalNavigationConfig 0x15C2570（thunk 0x1843E70）
+- 操作 `FSlateApplication::Get().GetNavigationConfig()->KeyEventRules`：8 条默认规则
+  `Left→Left, Gamepad_DPad_Left→Left, Right→Right, Gamepad_DPad_Right→Right, Up→Up, Gamepad_DPad_Up→Up, Down→Down, Gamepad_DPad_Down→Down`
+  （= 引擎 `FNavigationConfig` 构造默认；镜像 `SetOptionsNavigationConfig` 只删横向 4 条）。
+- 8 个 FKey/FName 全局从 `_initterm` 的 ASCII 字面量 thunk 解出（fname 表是 wide 变体，未收录这 8 条）。
+- 实现：`PBRecompApplyNormalNavRules(FNavigationConfig&)` helper（8 个 `Rules.Add(EKeys::…, EUINavigation::…)`）+
+  `SetNormalNavigationConfig`：**保留 `++GPBRecompSetNormalNavCalls`**，`!FSlateApplication::IsInitialized()` → return（headless 无 Slate）。
+
+### 验证（round 25）
+- smoke 新断言（`-world`/`-world -lp`）：
+  - `WORLD PC_BP native-round25 startkillcam-immediate=1 timer-armed=1 event-dispatch=1 (want 1/1/1)`
+    （0 延迟：flag=true、loc=(0,0,600)、handle invalid；timer：handle valid+IsTimerActive+rate 0.5，二次调用早退；
+     BP 控制器：HUD K2 接收器计数=1 + NotifyStartKillCamera→ubergraph 7340→bIsInDyingCameraState=true，测后 NotifyStop 复位）
+  - `WORLD PC_BP native-round25 setnormalnav-guard=1 setnormalnav-rules=1 (want 1/1)`（guard 计数 + helper 8 条映射）
+- 边界：headless 无 Slate → 实际修改 Slate 的 `KeyEventRules` 只能在 PIE/真 Slate 验；timer 只验 armed（未手动 `TM.Tick` 触发到期）。
+
+## Agent Teams 整合 round 26：OnConfirm 0x1415B7250（onconfirm 报告，2026-12-18 22:1x）
+
+报告：`RE/out/team/onconfirm.md`（task-1，onconfirm）。
+
+- 真体 `0x1415B7250`（thunk 0x1842B50 的 call；symbol native_rva 0x1BADA00 是 TLS guard 假目标；0x15B7280 是同一函数的 funclet）。
+- 语义：`if (ConfirmInfoQueue.Num()>0) { Info=Last(); RemoveAt(Num-1,1,true); }` → **`Callback.ExecuteIfBound(bConfirm)`**
+  → 若队列仍非空：`ProcessEvent(this, "NotifyOnConfirmMessageShowUp", &Last())`。**LIFO**。
+  反编译的 「HasSelectedRole/GetActiveCameraComponent」是假名（0x1419D72D0=FName!=None helper，0x141BE1AA0=FWeakObjectPtr::Get）。
+- `FConfirmInfo`（0x78）：补 `FScriptDelegate Callback;`（SDK `TDelegate<void(bool bConfirm)>` @0x64；16B 同布局）。
+  **坑：`FScriptDelegate` 不能做 `UPROPERTY`（UHT: Unrecognized type）→ 普通成员**（同文件其他 `TArray<FScriptDelegate>` 写法）。
+- `APBPlayerController`：补 `TArray<FConfirmInfo> ConfirmInfoQueue;`（SDK 私有 pad `Pad_7F0[0x120]`；0x7F8/count 0x800/cap 0x804）。
+- 实现：LIFO pop → `Callback.GetFunctionName()!=None` → `GetUObject()` → `FindFunction(name)` → `ProcessEvent(fn,&bConfirm)`；
+  队列仍非空 → `FindFunction("NotifyOnConfirmMessageShowUp")` + null 检查 → `ProcessEvent(fn,&Next)`。
+  保留 `++GPBRecompOnConfirmCalls/GPBRecompLastOnConfirm`（round12 断言）。
+- **生产者穷举**：PC 队列(0x7F8) / HUD 队列(0x310) 无 native 写方；只有 `UPBLocalPlayer` 队列(0x2D8) 有写方
+  （`APBPlayerController::ShowConfirm` → LP、`UPBLocalPlayer::ShowConfirmPage`）。所以实机 OnConfirm 大概率队空只计数；
+  要验必须 smoke 手工 Add 队列（本构建即如此）。LP 三件套（ShowConfirm/ShowConfirmPage/ClickButton/OnlyCloseConfirmPage）
+  是另一任务范围，未做。
+- recomp 坑：`NotifyOnConfirmMessageShowUp` 在 `APlayerController_BP_C` 是非 UFUNCTION（且 ubergraph 6624 会撞 Slate
+  ConfirmPage 边界）→ 生产实现走 `FindFunction`+null（no-op）；smoke 用 `APBRecompSmokeConfirmPC` 子类（同名 UFUNCTION）+
+  `UPBRecompSmokeConfirmReceiver`（`UFUNCTION K2_SmokeConfirm(bool)`）验证弹栈/Callback/尾部事件。
+
+### 验证（round 26）
+- `WORLD PC_BP native-round26 onconfirm-empty=1 lifo-callback-tail=1 second=1 unbound=1 (want all 1)`
+  （空队列只计数；A/B 入队 → OnConfirm(false) 弹 B→RB(false)、队剩 A、tail 传 A；OnConfirm(true) 弹 A→RA(true)、队空不再 tail；
+   未绑 Callback 只弹不崩）。
+- round 25 + 26 同一构建：UBT exit 0；PBRecompSmoke 四模式（default / -world / -world -pcr / -world -lp）全 **RESULT 0 fail**。
+- 净变化：native 占位真实化 **23 → 26**（+ StartKillCamera、SetNormalNavigationConfig、OnConfirm）；
+  `PBRecompNativeExt2.cpp` TODO(F) 31 → 28。新增字段：bKillCameraStarted、KillCameraTimerHandle、FConfirmInfo::Callback、ConfirmInfoQueue；
+  `PBRecompPlayerControllerBP.h` 两个 NotifyKillCamera 加 UFUNCTION；smoke-only 类 3 个（KillCamHUD / ConfirmPC / ConfirmReceiver）。

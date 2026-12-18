@@ -2554,6 +2554,12 @@ public:
 	bool bBackgroundToNo;
 	UPROPERTY(EditAnywhere)
 	bool bShouldHanleFocus;
+	// native round26 (onconfirm): SDK FConfirmInfo 0x0064 (0x10) = TDelegate<void(bool bConfirm)> Callback
+	// (FWeakObjectPtr Object + FName FunctionName). Dumper header ProjectBoundary_structs.hpp:2658.
+	// The recompiled port uses FScriptDelegate (same 16B layout; BindUFunction usage as in CardConfirmPage).
+	// Plain member: UHT does not accept FScriptDelegate as a UPROPERTY type (same as the other
+	// TArray<FScriptDelegate> members in this file).
+	FScriptDelegate Callback;
 };
 
 USTRUCT()
@@ -13012,6 +13018,16 @@ class APBPlayerController : public APlayerController
 {
 	GENERATED_BODY()
 public:
+	// native round25 (killcam): native-only fields (SDK dump hole): bool @0x6B8 = kill camera started/fired,
+	// FTimerHandle @0x6C0 = its timer handle. Names guessed; see UE-side PBGenerated.h note.
+	UPROPERTY(EditAnywhere)
+	bool bKillCameraStarted;
+	FTimerHandle KillCameraTimerHandle;
+	// native round26 (onconfirm): native private (SDK Pad_7F0[0x120]): TArray<FConfirmInfo> at this+0x7F8
+	// (data 0x7F8 / Num 0x800 / Max 0x804, stride 0x78). Evidence: FUN_1415B7250, FUN_1415BE8A0.
+	// Name is a convention (SDK does not expose it). NOTE: no native producer was found for this queue
+	// (only UPBLocalPlayer::ConfirmInfoQueue @0x2D8 has native writers: ShowConfirm/ShowConfirmPage).
+	TArray<FConfirmInfo> ConfirmInfoQueue;
 	// E-stage: restored from Dumper SDK (generator omitted field; SDK: TMulticastInlineDelegate<void(FName)> 0x760)
 	TArray<FScriptDelegate> OnStateNameChange;
 	UPROPERTY(EditAnywhere)

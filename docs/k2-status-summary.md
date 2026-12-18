@@ -96,3 +96,16 @@ E. **维持现状 + 文档/复盘**：不再加码，把 handoff 文档交接。
   6 个占位真实化 → **native 実装 17 → 23**（`PBRecompNativeExt2.cpp` TODO(F) 37 → 31）；smoke 断言全 1；
   四模式（default / -world / -world -pcr / -world -lp）RESULT 0 fail。
 - 剩余队员：onconfirm、killcam、popup、pie 仍在跑（大件 / Slate）。task-7 整合继续。
+
+## 八、round 25–26 更新（killcam + onconfirm 落地，2026-12-18 22:1x）
+
+- **killcam（task-2）**：`StartKillCamera 0x15C55E0`（真体 500B，非大件）+ `SetNormalNavigationConfig 0x15C2570`
+  （FNavigationConfig 8 条默认导航规则）。新增字段 `bKillCameraStarted`/`KillCameraTimerHandle`；
+  `NotifyStartKillCamera`/`NotifyStopKillCamera` 补 UFUNCTION；smoke `startkillcam-immediate=1 timer-armed=1 event-dispatch=1`、
+  `setnormalnav-guard=1 setnormalnav-rules=1`。
+- **onconfirm（task-1）**：`OnConfirm 0x1415B7250`：LIFO `TArray<FConfirmInfo>` 队列（`ConfirmInfoQueue`，SDK 私有 pad）→
+  `Callback.ExecuteIfBound` → 尾部 `NotifyOnConfirmMessageShowUp`。`FConfirmInfo` 补 `FScriptDelegate Callback`
+  （不能 UPROPERTY）。**PC/HUD 队列无 native 生产者**（只有 LP 0x2D8 有）→ 实机 OnConfirm 大概率队空；
+  smoke 手工构队验证 `onconfirm-empty=1 lifo-callback-tail=1 second=1 unbound=1`。
+- 四模式 smoke 全 RESULT 0 fail；native 実装 **23 → 26**；NativeExt2 TODO(F) 31 → 28。
+- 仍在跑：popup（刚交报告，待整合）、pie。task-7 继续。
