@@ -55,3 +55,40 @@ ShowSelectWeaponWidget 5912 | SwitchPossessMultiCast 3429
 ## 下一步（round 6）
 1. 用「entry PC 落在哪个语句区间」的区间归属法生成 entry→chunk 映射表（脚本：对每个 entry PC 找 <=PC 的最近语句起点 + 归属块），人工校核语义后写 ExecuteUbergraph switch。
 2. 4 个恢复的大函数（stub8_fix 37/84/16/18 行）：BP_NotifyStartKillCamera / BP_NotifyStartThreePersonCamera / SetInputValue / BackMainWidget。
+
+## round 10 更新：路由 stub 的参数复制链可反推 entry 归属
+
+stub8_disasm/PlayerController_BP/*.dis.txt 的 stub 首段是
+`letpersistent K2Node_Event_X := 参数 [owner=路由函数]` 再 `local final ExecuteUbergraph_PlayerController_BP(int N)`。
+ubergraph 里读同一名字的语句即该 entry 的块。
+
+| 路由函数 | entry | 写入的持久局部 | ubergraph 里使用它的语句 |
+|---|---|---|---|
+| InpActEvt_ReduceCameraSensitivity | 922 | Key_2 | [0906] |
+| InpActEvt_AddCameraSensitivity | 3595 | Key_8 | [3567] |
+| InpActEvt_ReduceAimSensitivity | 7481 | Key_4 | [7441] → jump 6081 (SetADSSensitivityUp) |
+| InpActEvt_AddAimSensitivity | 7638 | Key_6 | [7598] → jump 5993 (Delay 0.5 起 ADS 定时器块) |
+| InpActEvt_U | 5933 | InputKeyEvent_Key（ubergraph 未读） | — |
+| InpActEvt_Y | 6230 | InputKeyEvent_Key_2（ubergraph 未读） | — |
+| NotifyUpdateKillCamera | 7384 | K2Node_Event_DeltaTime | [7344] BP_UpdateKillCamera |
+| NotifyOnConfirmMessageShowUp | 6624 | K2Node_Event_info | [6768] ConfirmPage->Set_Info(info…) |
+| K2_NotifyBeKilled | 7095 | K2Node_Event_KillerPlayerState 等 6 个 | [7055..7258] |
+| SwitchPossessMultiCast | 3429 | K2Node_CustomEvent_ToFreeCam | [3401] if ToFreeCam goto 3519 |
+| OnConfirmFromUI | 7075 | K2Node_CustomEvent_bYes | [7035] OnConfirm(bYes) |
+| ReceiveTick / ReceiveEndPlay | 6235 / 4725 | DeltaSeconds / EndPlayReason | 未被读 |
+
+ubergraph 内另有 K2Node_InputActionEvent_Key / Key_3 / Key_5 / Key_7 四个 key 局部变量，
+不属于这 46 个路由函数（应是 ubergraph 内 input 节点或 latent resume），不要硬指派。
+
+本轮已接 entry(8/46)：922, 3595, 7340, 7355, 7368, 7384, 7395, 7423。
+连续小块（每块以 popexec 收尾，语义自洽）：
+[7300] EnableOutline → 7340 NotifyStartKillCamera
+[7315] BP_NotifyStopKillCamera + [7329] DisableOutline → 7355 NotifyStopKillCamera
+[7344] BP_UpdateKillCamera → 7384 NotifyUpdateKillCamera
+[7368] BP_NotifyStopThreePersonCamera → 7455? 实为 K2_StopThirdPersonCamera=7368（反名：entry 7368）
+[7383] bShowMouseCursor=true → 7423 ShowCursor
+[7395] StartControlledPawnThridPersonCamera → 7450 K2_StartThirdPersonCamera
+[7441] Key_4 → 7481 InpActEvt_ReduceAimSensitivity
+[7598] Key_6 → 7638 InpActEvt_AddAimSensitivity
+[7436] jump 2119 → PushInGameMenu(UMG_FeedbackWidget_C) → 766? 很可能是 7476 K2_OpenFeedback（待证）
+[7473] jump 2191 → ExitTutorialPopUp → 7513 K2_OpenExitTutorial（待证）

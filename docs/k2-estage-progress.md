@@ -1036,3 +1036,42 @@ k2disasm_all.script_of 的导出头解析直接取 script。
 - ShowCursor() 路由函数改为 ExecuteUbergraph_PlayerController_BP(7423)。
 - UBT exit 0；-world smoke RESULT 0 fail。
 - 剩余：43 个 ubergraph entry 待接线（notes 有映射与块摘要）。
+
+## F 深水区 round 10：killcam / 第三人称 / 光标 cluster 的 5 个 entry 接线（2026-12-18 18:4x）
+
+- 读路由 stub 的 disasm 得到「参数 → ubergraph 持久局部变量」的复制链（例如
+  `NotifyUpdateKillCamera(DeltaTime)` 先把 DeltaTime 写 `K2Node_Event_DeltaTime` 再 `ExecuteUbergraph(7384)`）。
+  给 APlayerController_BP_C 补 `K2Node_Event_DeltaTime` 成员（对齐 HitTargetFeedbackFork 的 K2Node_Event_* 风格）。
+- 用「statement 语义 + 路由 stub 的变量名」对齐（不是 PC 相等），本 round 新增 5 个 ubergraph entry：
+  - 7340 NotifyStartKillCamera → [7300] EnableOutlineWithFocuesCharacter()
+  - 7355 NotifyStopKillCamera → [7315] BP_NotifyStopKillCamera(); [7329] DisableOutlineWithFocuseCharacter()
+  - 7384 NotifyUpdateKillCamera(DeltaTime) → [7344] BP_UpdateKillCamera(K2Node_Event_DeltaTime)
+  - 7368 K2_StopThirdPersonCamera → [7368] BP_NotifyStopThreePersonCamera()
+  - 7395 K2_StartThirdPersonCamera → [7395] StartControlledPawnThridPersonCamera()
+  （block 是连续的一段段 popexec 结尾的小块：7300/7315/7329/7344/7368/7383/7395，语义逐一自洽）
+- 路由函数改为 ExecuteUbergraph(entry)；NotifyUpdateKillCamera 先写 K2Node_Event_DeltaTime。
+- smoke 断言加：killcam-cluster=1/1（NotifyStartKillCamera 后 bIsInDyingCameraState=true，
+  NotifyStopKillCamera 后=false；中间调 NotifyUpdateKillCamera(0.016) 空安全）startTP=1
+  （K2_StartThirdPersonCamera 后 bFocusingControlledCharacter=true；K2_StopThirdPersonCamera 已安全调用）。
+- UBT exit 0；-world smoke RESULT 0 fail（killcam-cluster=1/1 startTP=1）。
+- 已接线 8/46 entry（922, 3595, 7340, 7355, 7368, 7384, 7395, 7423）；剩余 38。
+
+### 本轮的对位笔记（重要，后续可复用）
+- 路由 stub disasm（stub8_disasm/PlayerController_BP）里 `letpersistent K2Node_Event_*/K2Node_InputActionEvent_Key_N := 参数`
+  说明 entry 参数先落到持久局部变量；ubergraph 里读这些名字即可反推 entry：
+  - InpActEvt_ReduceAimSensitivity → Key_4 → ubergraph [7441] → jump 6081 (SetADSSensitivityUp)
+  - InpActEvt_AddAimSensitivity → Key_6 → [7598] → jump 5993 (Delay 0.5 ADS 定时器块)
+  - InpActEvt_ReduceCameraSensitivity → Key_2 → [906]（已接 922）
+  - InpActEvt_AddCameraSensitivity → Key_8 → [3567]（已接 3595）
+  - NotifyUpdateKillCamera → K2Node_Event_DeltaTime → [7344]（已接 7384）
+  - NotifyOnConfirmMessageShowUp → K2Node_Event_info → [6594..] 块（entry 6624，待接）
+  - K2_NotifyBeKilled → 6 个 K2Node_Event_* → [7055..7258]（entry 7095，待接）
+  - SwitchPossessMultiCast → K2Node_CustomEvent_ToFreeCam → [3401..3566]（entry 3429，待接）
+  - OnConfirmFromUI → K2Node_CustomEvent_bYes → [7035]（entry 7075，待接）
+  - ReceiveTick/ReceiveEndPlay 的参数在 ubergraph 里不需要（未被读）。
+- 剩下 ubergraph 里的 input action key 局部变量 Key / Key_3 / Key_5 / Key_7 没有对应 46 个路由函数之一
+  （可能是 ubergraph 内部的 input 节点 / latent resume），不要强行指派给它。
+- 未对位（待续）的候选块：[7263 Key_3→jump 6192]、[7290 jump 6192]、[7295 jump 1921]、[7368..7395 cluster 的残块]、
+  [7410 jump 7435]、[7415 jump 7408]、[7420 ClearScreenFX]、[7436 jump 2119 (→ PushInGameMenu(UMG_FeedbackWidget_C) 很可能是 K2_OpenFeedback)]、
+  [7473 jump 2191 (→ ExitTutorialPopUp，可能是 K2_OpenExitTutorial)]、[7478 bShowScoreboard=false]、
+  [7495 StopInGameSoundByEventGroup("Observe")+ClearScreenFX]、[7566 Key_5→jump 6154]、[7598 Key_6]、[7625 jump 5993]。

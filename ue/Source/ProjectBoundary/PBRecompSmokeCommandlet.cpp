@@ -396,6 +396,15 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 					const bool bOutlineOK = PCB->bIsInDyingCameraState;
 					PCB->DisableOutlineWithFocuseCharacter();     // -> false
 					const bool bOutlineOK2 = (PCB->bIsInDyingCameraState == false);
+					// round 10: ubergraph routing for the kill-camera / third-person cluster
+					PCB->NotifyStartKillCamera();                 // -> [7300] EnableOutlineWithFocuesCharacter
+					const bool bStartKillOK = PCB->bIsInDyingCameraState;
+					PCB->NotifyUpdateKillCamera(0.016f);          // -> [7344] BP_UpdateKillCamera; AllyCam/FOVMap null-safe
+					PCB->NotifyStopKillCamera();                  // -> [7315] BP_NotifyStopKillCamera + DisableOutline
+					const bool bStopKillOK = (PCB->bIsInDyingCameraState == false);
+					PCB->K2_StartThirdPersonCamera();             // -> [7395] StartControlledPawnThridPersonCamera
+					const bool bStartTPOK = PCB->bFocusingControlledCharacter;
+					PCB->K2_StopThirdPersonCamera();              // -> [7368] BP_NotifyStopThreePersonCamera
 					PCB->BP_NotifyStopThreePersonCamera();        // GetPBCharacter placeholder null -> guards skip
 					TSubclassOf<UUserWidget> BoardOut = nullptr;
 					PCB->GetBattleMatchBoardClass(BoardOut);      // GS null-safe
@@ -403,8 +412,9 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 					PCB->SetCameraSensitivityUp();                // PBOptions engine subsystem
 					const bool bSensOK = (GPBRecompPBOptionsFloatSetCalls == sens0 + 1);
 					PCB->Destroy();
-					Out += FString::Printf(TEXT("WORLD PC_BP IsGamePlaying=%d IsShowGameOption=%d KillCamTarget-zero=%d outline-toggle=%d/%d sensitivity-record=%d (want 1) StopThreePerson+GetBattleMatchBoard OK\n"),
-						bPlayingOK ? 1 : 0, bOptionOK ? 1 : 0, bTargetOK ? 1 : 0, bOutlineOK ? 1 : 0, bOutlineOK2 ? 1 : 0, bSensOK ? 1 : 0);
+					Out += FString::Printf(TEXT("WORLD PC_BP IsGamePlaying=%d IsShowGameOption=%d KillCamTarget-zero=%d outline-toggle=%d/%d killcam-cluster=%d/%d startTP=%d sensitivity-record=%d (want 1) StopThreePerson+GetBattleMatchBoard OK\n"),
+						bPlayingOK ? 1 : 0, bOptionOK ? 1 : 0, bTargetOK ? 1 : 0, bOutlineOK ? 1 : 0, bOutlineOK2 ? 1 : 0,
+						bStartKillOK ? 1 : 0, bStopKillOK ? 1 : 0, bStartTPOK ? 1 : 0, bSensOK ? 1 : 0);
 				}
 				else { Out += TEXT("WORLD PC_BP spawn -> null\n"); }
 			}
@@ -425,7 +435,6 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 	UE_LOG(LogPBRecompSmoke, Display, TEXT("%s"), *Out);
 	return Fail == 0 ? 0 : 1;
 }
-
 
 
 

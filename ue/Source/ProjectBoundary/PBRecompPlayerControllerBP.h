@@ -205,6 +205,9 @@ public:
 
 	FTimerHandle LeaveTestWeaponTimerHandle;
 
+	// Persistent ubergraph-local event payload (the BP routing stub writes it before ExecuteUbergraph).
+	float K2Node_Event_DeltaTime = 0.0f;
+
 	// ---- BP functions implemented from bytecode (round 4) ----
 	UFUNCTION(BlueprintCallable, Category = "PBRecomp")
 	void BP_NotifyStopKillCamera();

@@ -460,17 +460,21 @@ void APlayerController_BP_C::K2_OpenInGameSelectRole() {}
 void APlayerController_BP_C::K2_PawnReplicatedPossess() {}
 void APlayerController_BP_C::K2_PawnReplicatedUnpossess() {}
 void APlayerController_BP_C::K2_PressedScoreBoard() {}
-void APlayerController_BP_C::K2_StartThirdPersonCamera() {}
-void APlayerController_BP_C::K2_StopThirdPersonCamera() {}
+void APlayerController_BP_C::K2_StartThirdPersonCamera() { ExecuteUbergraph_PlayerController_BP(7395); }
+void APlayerController_BP_C::K2_StopThirdPersonCamera() { ExecuteUbergraph_PlayerController_BP(7368); }
 void APlayerController_BP_C::LaunchFreeCam() {}
 void APlayerController_BP_C::NotifyClearInterface() {}
 void APlayerController_BP_C::NotifyEndWarmUp() {}
 void APlayerController_BP_C::NotifyFirstTimeInGame() {}
 void APlayerController_BP_C::NotifyOnConfirmMessageShowUp() {}
-void APlayerController_BP_C::NotifyStartKillCamera() {}
+void APlayerController_BP_C::NotifyStartKillCamera() { ExecuteUbergraph_PlayerController_BP(7340); }
 void APlayerController_BP_C::NotifyStartWarmUp() {}
-void APlayerController_BP_C::NotifyStopKillCamera() {}
-void APlayerController_BP_C::NotifyUpdateKillCamera(float DeltaTime) { (void)DeltaTime; }
+void APlayerController_BP_C::NotifyStopKillCamera() { ExecuteUbergraph_PlayerController_BP(7355); }
+void APlayerController_BP_C::NotifyUpdateKillCamera(float DeltaTime)
+{
+	K2Node_Event_DeltaTime = DeltaTime;
+	ExecuteUbergraph_PlayerController_BP(7384);
+}
 void APlayerController_BP_C::OnConfirmFromUI() {}
 void APlayerController_BP_C::OnScoreBoardDestruct() {}
 void APlayerController_BP_C::HandleConfirmLeaveGAME() {}
@@ -550,6 +554,23 @@ void APlayerController_BP_C::ExecuteUbergraph_PlayerController_BP(int32 EntryPoi
 	case 3595: // InpActEvt_AddCameraSensitivity (button released)
 		UKismetSystemLibrary::K2_ClearTimer(this, FString(TEXT("SetCameraSensitivityUp")));
 		break;
+	// ---- round 10: kill-camera / third-person cluster (ubergraph blocks [7300]..[7395]) ----
+	case 7340: // NotifyStartKillCamera -> [7300] EnableOutlineWithFocuesCharacter()
+		EnableOutlineWithFocuesCharacter();
+		break;
+	case 7355: // NotifyStopKillCamera -> [7315] BP_NotifyStopKillCamera(); DisableOutlineWithFocuseCharacter()
+		BP_NotifyStopKillCamera();
+		DisableOutlineWithFocuseCharacter();
+		break;
+	case 7368: // K2_StopThirdPersonCamera -> [7368] BP_NotifyStopThreePersonCamera()
+		BP_NotifyStopThreePersonCamera();
+		break;
+	case 7384: // NotifyUpdateKillCamera(DeltaTime) -> [7344] BP_UpdateKillCamera(DeltaTime)
+		BP_UpdateKillCamera(K2Node_Event_DeltaTime);
+		break;
+	case 7395: // K2_StartThirdPersonCamera -> [7395] StartControlledPawnThridPersonCamera()
+		StartControlledPawnThridPersonCamera();
+		break;
 	case 7423: // ShowCursor (block [7383]: bShowMouseCursor := true)
 		bShowMouseCursor = true;
 		break;
@@ -557,7 +578,6 @@ void APlayerController_BP_C::ExecuteUbergraph_PlayerController_BP(int32 EntryPoi
 		break;
 	}
 }
-
 
 
 
