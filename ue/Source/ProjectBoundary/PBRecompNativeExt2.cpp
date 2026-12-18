@@ -324,3 +324,13 @@ void UPBGameViewportClient::SetLayerVisibility(const UObject* WorldContextObject
 	// TODO(F): PB viewport layer stack not reconstructed; no-op.
 	(void)WorldContextObject; (void)Player; (void)Type; (void)InVisibility;
 }
+
+void UPBMainMenuWidget::BackLastFocus()
+{
+	// TODO(F): native focus-history restore not reconstructed; no-op.
+}
+
+void UPBMainMenuWidget::ToShow()
+{
+	// TODO(F): native menu-widget show animation not reconstructed; no-op.
+}

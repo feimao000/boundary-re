@@ -982,3 +982,26 @@ k2disasm_all.script_of 的导出头解析直接取 script。
 1. 用「语义块归属」重写 ExecuteUbergraph 的 switch（或写 entry→chunk 对齐脚本：按 entry 常量/字符串邻域匹配）。
 2. 转写 4 个恢复的大函数 + 46 个路由真体，然后 UBT + 三模式 smoke + docs + push。
 3. 完成后 8/8 类还原闭环，可标 goal complete。
+
+## F 深水区 round 6：SetInputValue/BackMainWidget 真体 + ubergraph 首批 entry 接线（2026-12-18 18:3x）
+
+### 本轮完成（UBT exit 0，-world smoke RESULT 0 fail）
+- **SetInputValue(float F,U,R)** 从字节码转写：GetInputAxisValue(MoveUp/MoveForward/MoveRight) →
+  LocalInputVector = MakeVector(MoveForward, MoveUp, MoveRight)；MouseX/MouseY = GetInputAxisKeyValue(FKey("MouseX"/"MouseY"))；
+  LookUpRate/TurnRate = GetInputAxisValue(...)。（F/U/R 形参 BP 未用）
+- **BackMainWidget**：SetInputMode_GameAndUIEx(this, null, DoNotLock, true) → IsValid(CSTMWidget) → BackLastFocus /
+  SetVisibility(0) / ToShow / bShowMouseCursor=true / CSTMWidget=null → PrintString("BackMainWidget")。
+- **ubergraph 首批 2 个 entry 接线**（有强语义证据）：
+  - 922 InpActEvt_ReduceCameraSensitivity（松键）：K2_ClearTimer("SetCameraSensitivityDown") → IsGamePlaying →
+    SetCameraSensitivityDown()（BP 后半的 Delay 0.5 latent 以立即继续近似）。
+  - 3595 InpActEvt_AddCameraSensitivity（松键）：K2_ClearTimer("SetCameraSensitivityUp")。
+- 补齐 round-4 头文件中遗漏的 12 个路由函数声明+定义：CloseOptionMenu、4 个 InpActEvt（Add/Reduce Aim/Camera）、
+  InpActEvt_U/Y、ServerHasInput/ServerHaveNoInput/ServerVoxelReady、BeginPlay/EndPlay/Tick（BP ReceiveBeginPlay/
+  ReceiveEndPlay/ReceiveTick 对应 UE4.27 AActor 的 BeginPlay/EndPlay/Tick 虚函数 → 转发 ExecuteUbergraph(4830/4725/6235)，
+  当前 switch default 为 no-op）。
+- PBGenerated 补丁 40：UPBMainMenuWidget::BackLastFocus / ToShow（占位）。
+
+### 待续（round 7）
+- 剩余 44 个 ubergraph entry（按语义块归属继续逐个对齐接线）+ BP_NotifyStartKillCamera / BP_NotifyStartThreePersonCamera
+  两个相机大函数（disasm 已读，控制流为 pushexec 链，待写）。
+- SetInputValue 等接了新断言吗？—— smoke 本轮未新增（行为断言沿用 round 4 的 PC_BP 块）。

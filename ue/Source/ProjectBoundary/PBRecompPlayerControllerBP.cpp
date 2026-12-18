@@ -1,9 +1,10 @@
-﻿// F deep-water round 4 port of BP class PlayerController_BP_C (K2 bytecode restored).
+// F deep-water round 4 port of BP class PlayerController_BP_C (K2 bytecode restored).
 #include "PBRecompPlayerControllerBP.h"
 #include "PBRecompPCDeps.h"
 #include "PBRecompSettingDeps.h"
 
 #include "Camera/CameraComponent.h"
+#include "Blueprint/WidgetBlueprintLibrary.h"
 #include "Components/TextBlock.h"
 #include "Curves/CurveFloat.h"
 #include "Engine/LevelStreaming.h"
@@ -331,8 +332,36 @@ void APlayerController_BP_C::LeaveTestWeaponLevel()
 
 void APlayerController_BP_C::BP_NotifyStartKillCamera() {}
 void APlayerController_BP_C::BP_NotifyStartThreePersonCamera() {}
-void APlayerController_BP_C::SetInputValue(float F, float U, float R) { (void)F; (void)U; (void)R; }
-void APlayerController_BP_C::BackMainWidget() {}
+void APlayerController_BP_C::SetInputValue(float F, float U, float R)
+{
+	// BP SetInputValue (bytecode-verified): 7 axis reads into the BP members.
+	// (F/U/R parameters unused by the BP body.)
+	(void)F; (void)U; (void)R;
+	const float MoveUp = GetInputAxisValue(FName(TEXT("MoveUp")));
+	const float MoveForward = GetInputAxisValue(FName(TEXT("MoveForward")));
+	const float MoveRight = GetInputAxisValue(FName(TEXT("MoveRight")));
+	LocalInputVector = FVector(MoveForward, MoveUp, MoveRight); // MakeVector(Forward, Up, Right)
+	MouseX = GetInputAxisKeyValue(FKey(FName(TEXT("MouseX"))));
+	MouseY = GetInputAxisKeyValue(FKey(FName(TEXT("MouseY"))));
+	LookUpRate = GetInputAxisValue(FName(TEXT("LookUpRate")));
+	TurnRate = GetInputAxisValue(FName(TEXT("TurnRate")));
+}
+
+void APlayerController_BP_C::BackMainWidget()
+{
+	// BP BackMainWidget (bytecode-verified): GameAndUI input mode -> CSTMWidget valid?
+	// BackLastFocus + SetVisibility(0) + ToShow + bShowMouseCursor=true + CSTMWidget=null -> PrintString
+	UWidgetBlueprintLibrary::SetInputMode_GameAndUIEx(this, nullptr, EMouseLockMode::DoNotLock, true);
+	if (IsValid(CSTMWidget))
+	{
+		CSTMWidget->BackLastFocus();
+		CSTMWidget->SetVisibility(ESlateVisibility::Visible);
+		CSTMWidget->ToShow();
+		bShowMouseCursor = true;
+		CSTMWidget = nullptr;
+	}
+	UE_LOG(LogPBRecompPCBP, Log, TEXT("BackMainWidget"));
+}
 void APlayerController_BP_C::ShowCursor() {}
 void APlayerController_BP_C::EventOnMatchEnd() {}
 void APlayerController_BP_C::Event_CheckInput() {}
@@ -376,13 +405,74 @@ void APlayerController_BP_C::PossessOn() {}
 void APlayerController_BP_C::LeaveTutorialLevel() {}
 void APlayerController_BP_C::BP_UpdateThreePersonCamera() {}
 
+// ---- round 6 routing functions (ubergraph entries; two are wired with strongly-mapped blocks) ----
+
+void APlayerController_BP_C::CloseOptionMenu() {}
+void APlayerController_BP_C::InpActEvt_AddAimSensitivity_K2Node_InputActionEvent() {}
+void APlayerController_BP_C::InpActEvt_ReduceAimSensitivity_K2Node_InputActionEvent() {}
+void APlayerController_BP_C::InpActEvt_U_K2Node_InputKeyEvent() {}
+void APlayerController_BP_C::InpActEvt_Y_K2Node_InputKeyEvent() {}
+void APlayerController_BP_C::ServerHasInput() {}
+void APlayerController_BP_C::ServerHaveNoInput() {}
+void APlayerController_BP_C::ServerVoxelReady() {}
+
+void APlayerController_BP_C::InpActEvt_AddCameraSensitivity_K2Node_InputActionEvent()
+{
+	ExecuteUbergraph_PlayerController_BP(3595);
+}
+
+void APlayerController_BP_C::InpActEvt_ReduceCameraSensitivity_K2Node_InputActionEvent()
+{
+	ExecuteUbergraph_PlayerController_BP(922);
+}
+
+void APlayerController_BP_C::BeginPlay()
+{
+	Super::BeginPlay();
+	// BP ReceiveBeginPlay -> ExecuteUbergraph(4830)
+	ExecuteUbergraph_PlayerController_BP(4830);
+}
+
+void APlayerController_BP_C::EndPlay(const EEndPlayReason::Type EndPlayReason)
+{
+	Super::EndPlay(EndPlayReason);
+	// BP ReceiveEndPlay -> ExecuteUbergraph(4725)
+	ExecuteUbergraph_PlayerController_BP(4725);
+}
+
+void APlayerController_BP_C::Tick(float DeltaSeconds)
+{
+	Super::Tick(DeltaSeconds);
+	// BP ReceiveTick -> ExecuteUbergraph(6235)
+	ExecuteUbergraph_PlayerController_BP(6235);
+}
+
 void APlayerController_BP_C::ExecuteUbergraph_PlayerController_BP(int32 EntryPoint)
 {
-	// TODO(F-r5): ubergraph entry transcription (411 statements recovered at
-	// RE/out/k2cpp/stub8_fix/PlayerController_BP__ExecuteUbergraph_PlayerController_BP.dis.txt).
-	// The 46 routed flows keep their per-function bodies pending; entry points dispatched here
-	// once transcribed.
-	(void)EntryPoint;
+	// Round 6: two entries with strong semantic/block evidence are transcribed; the remaining
+	// 44 entries stay TODO(F-r7) (the 411-statement ubergraph is read and noted in
+	// docs/k2-pc-uppergraph-notes.md; entry PC vs statement offsets drift irregularly, so
+	// entries must be aligned by semantic block, not by switch-on-PC).
+	switch (EntryPoint)
+	{
+	case 922: // InpActEvt_ReduceCameraSensitivity (button released)
+		UKismetSystemLibrary::K2_ClearTimer(this, FString(TEXT("SetCameraSensitivityDown")));
+	{
+		bool Display = false;
+		IsGamePlaying(Display);
+		if (Display)
+		{
+			SetCameraSensitivityDown();
+			// BP: Delay(self, 0.5) latent -> immediate continuation (documented approximation)
+		}
+		break;
+	}
+	case 3595: // InpActEvt_AddCameraSensitivity (button released)
+		UKismetSystemLibrary::K2_ClearTimer(this, FString(TEXT("SetCameraSensitivityUp")));
+		break;
+	default:
+		break;
+	}
 }
 
 

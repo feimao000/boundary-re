@@ -327,5 +327,20 @@ public:
 	void LeaveTutorialLevel();
 	void BP_UpdateThreePersonCamera();
 
+	// ---- round 6 additions (routing functions that were missing from the round-4 header) ----
+	void CloseOptionMenu();
+	void InpActEvt_AddAimSensitivity_K2Node_InputActionEvent();
+	void InpActEvt_AddCameraSensitivity_K2Node_InputActionEvent();
+	void InpActEvt_ReduceAimSensitivity_K2Node_InputActionEvent();
+	void InpActEvt_ReduceCameraSensitivity_K2Node_InputActionEvent();
+	void InpActEvt_U_K2Node_InputKeyEvent();
+	void InpActEvt_Y_K2Node_InputKeyEvent();
+	void ServerHasInput();
+	void ServerHaveNoInput();
+	void ServerVoxelReady();
+	virtual void BeginPlay() override;
+	virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override;
+	virtual void Tick(float DeltaSeconds) override;
+
 	void ExecuteUbergraph_PlayerController_BP(int32 EntryPoint);
 };

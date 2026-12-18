@@ -441,6 +441,16 @@ def main():
             s,
         )
 
+    # 40) UPBMainMenuWidget::BackLastFocus / ToShow (BackMainWidget flow)
+    if "void BackLastFocus();" not in s:
+        s = _insert_after(
+            "class UPBMainMenuWidget : public UPBUserWidget\n{\n\tGENERATED_BODY()\npublic:\n",
+            "\t// F-stage: restored from Dumper SDK (generator omitted methods; placeholder impls)\n"
+            "\tvoid BackLastFocus();\n"
+            "\tvoid ToShow();\n",
+            s,
+        )
+
     if s != before:
         open(path, "w", encoding="utf-8").write(s)
         print("patched:", path)
