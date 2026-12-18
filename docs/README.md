@@ -45,6 +45,7 @@
 | `k2-status-summary.md` | 现状总结与讨论稿（17 native 実装、40 TODO、团队任务板）|
 | `k2-gap-to-opensource.md` | 离「可用的开源边境」还有多少路（缺口表）|
 | `SIDE-LINES.md` | **支线索引**（pak 签名 / NOVA-01 / metaserver / 无头 / modtools …）|
+| `fwk-roadmap.md` | **fwk（framework）方向记录**：两条工具产品线（开源化 all-in-one / 服务端+加载器+制造器）、现有资产归属、毕业门槛（方向稿，未开工）|
 
 ## 近期快照
 
