@@ -1267,3 +1267,22 @@ k2disasm_all.script_of 的导出头解析直接取 script。
 - 留给下一轮（按模型候选）：5907→[5875] jump 5761→(5761−32)=5729 GetPawn→ChangeToSeeMesh(false)；
   5912→[5880] pushexec 5922+jump 5602（先跑 FirstTimeInGame 块再 SetNormalNavigationConfig）；
   5933→[5901] jump 4099→[4071] GetVoxelBallBuildSpec 块；6336→[6296] Event_CheckInput 的判定流程。
+
+## F 深水区 round 19：按偏移模型接线 4 个 entry（5907/5912/7298/7335）（2026-12-18 20:1x）
+
+- 5907 K2_OnMVPShowStop_Experiment：entry−32=[5875] `jump 5761` → 5761−32=[5729]
+  GetPawn → Cast PBCharacter_BP_C → ChangeToSeeMesh(false)。
+- 5912 ShowSelectWeaponWidget：entry−32=[5880] block `pushexec 5922; jump 5602` →
+  先跑 [5570] NotifyFirstTimeInGame flow（bWaitToStart=true; IsValid/IsInViewport 门; RemoveFromParent）→
+  pop 回来 5922→−32=[5890] SetNormalNavigationConfig()。
+- 7298 K2_CloseScoreBoardForKeyboard：entry−20=[1973..2084] 取 PBOptions::GetCurrentActivateInputDevice(false)，
+  仅当 == Keyboard(0) → jump 1116→−20=[1096]：BattleMatchInfor 有效且可见 → RemoveFromParent。
+  语义完美：键盘操作时关闭记分板（Mobile/gamepad 不动）。
+- 7335 K2_OpenInGameSelectRole：entry−20=[1901] GetLocalPlayerSubsystem(PBMainMenuManager) →
+  PushInGameMenu(InGameOption_V2_C)。
+  （这里原生的 UPBMainMenuManager，不是 _BP_C；调用我们用同一 API。）
+- **基类纠错**：SDK schema 里 UInGameOption_V2_C 的 base 是 UPBCommonActivatableWidget（原先写 UUserWidget）→ 改。
+- smoke：`round19 mvpstop=1 showselect=1 closeboard/inroleselect-called OK`
+  （5907 用 SmokeChar pawn → ChangeToSeeMesh 计数+1 且 false；5912 → SetNormalNav 计数+1 且 bWaitToStart=true；
+  7298/7335 在 smoke world 里 BattleMatchInfor null / local player subsystem null → guarded 无副作用，只证明不崩）。
+- UBT exit 0；-world smoke RESULT 0 fail。审计 switch 31 case 全合法。31/46，剩 15。

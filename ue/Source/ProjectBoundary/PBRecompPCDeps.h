@@ -73,7 +73,7 @@ public:
 
 // BP InGameOption_V2: in-game settings page.
 UCLASS()
-class UInGameOption_V2_C : public UUserWidget
+class UInGameOption_V2_C : public UPBCommonActivatableWidget
 {
 	GENERATED_BODY()
 };

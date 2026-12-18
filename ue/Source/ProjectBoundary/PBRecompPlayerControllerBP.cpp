@@ -454,17 +454,17 @@ void APlayerController_BP_C::ShowCursor() { ExecuteUbergraph_PlayerController_BP
 void APlayerController_BP_C::EventOnMatchEnd() {}
 void APlayerController_BP_C::Event_CheckInput() {}
 void APlayerController_BP_C::K2_BeginRoleSelection() {}
-void APlayerController_BP_C::K2_CloseScoreBoardForKeyboard() {}
+void APlayerController_BP_C::K2_CloseScoreBoardForKeyboard() { ExecuteUbergraph_PlayerController_BP(7298); }
 void APlayerController_BP_C::K2_ControllerClientRestart() {}
 void APlayerController_BP_C::K2_EndRoleSelection() {}
 void APlayerController_BP_C::K2_EnterObserverState() { ExecuteUbergraph_PlayerController_BP(7530); }
 void APlayerController_BP_C::K2_ExitObserverState() { ExecuteUbergraph_PlayerController_BP(7535); }
 void APlayerController_BP_C::K2_NotifyBeKilled() {}
 void APlayerController_BP_C::K2_OnMVPShowStart_Experiment() {}
-void APlayerController_BP_C::K2_OnMVPShowStop_Experiment() {}
+void APlayerController_BP_C::K2_OnMVPShowStop_Experiment() { ExecuteUbergraph_PlayerController_BP(5907); }
 void APlayerController_BP_C::K2_OpenExitTutorial() { ExecuteUbergraph_PlayerController_BP(7513); }
 void APlayerController_BP_C::K2_OpenFeedback() { ExecuteUbergraph_PlayerController_BP(7476); }
-void APlayerController_BP_C::K2_OpenInGameSelectRole() {}
+void APlayerController_BP_C::K2_OpenInGameSelectRole() { ExecuteUbergraph_PlayerController_BP(7335); }
 void APlayerController_BP_C::K2_PawnReplicatedPossess() {}
 void APlayerController_BP_C::K2_PawnReplicatedUnpossess() {}
 void APlayerController_BP_C::K2_PressedScoreBoard() {}
@@ -496,7 +496,7 @@ void APlayerController_BP_C::OnScoreBoardDestruct() { ExecuteUbergraph_PlayerCon
 void APlayerController_BP_C::HandleConfirmLeaveGAME() {}
 void APlayerController_BP_C::HandleVoxel() {}
 void APlayerController_BP_C::SendVoxelEditHistory() {}
-void APlayerController_BP_C::ShowSelectWeaponWidget() {}
+void APlayerController_BP_C::ShowSelectWeaponWidget() { ExecuteUbergraph_PlayerController_BP(5912); }
 void APlayerController_BP_C::SwitchPossessMultiCast(bool ToFreeCam)
 {
 	K2Node_CustomEvent_ToFreeCam = ToFreeCam;
@@ -634,6 +634,44 @@ void APlayerController_BP_C::ExecuteUbergraph_PlayerController_BP(int32 EntryPoi
 		++GPBRecompPCAimSensClearUpCalls;
 		UKismetSystemLibrary::K2_ClearTimer(this, FString(TEXT("SetADSSensitivityUp")));
 		break;
+	// ---- round 19: shift-model aligned entries (5907/5912/7298/7335) ----
+	case 5907: // K2_OnMVPShowStop_Experiment -> [5875] jump 5761 -> (5761-32=[5729]) GetPawn->Cast->ChangeToSeeMesh(false)
+		if (APBCharacter_BP_C* AsChar = Cast<APBCharacter_BP_C>(K2_GetPawn()))
+		{
+			AsChar->ChangeToSeeMesh(false);
+		}
+		break;
+	case 5912: // ShowSelectWeaponWidget -> [5880] push 5922; jump 5602 -> [5570] firsttime flow; pop -> [5890] SetNormalNavigationConfig
+		bWaitToStart = true;
+		if (IsValid(FinalBattleBoard) && FinalBattleBoard->IsInViewport())
+		{
+			FinalBattleBoard->RemoveFromParent();
+		}
+		SetNormalNavigationConfig();
+		break;
+	case 7298: // K2_CloseScoreBoardForKeyboard -> [1973..2084]: device==Keyboard -> jump 1116 -> [1096] hide BattleMatchInfor
+	{
+		UPBOptions* Opt = (UPBOptions*)GEngine->GetEngineSubsystemBase(UPBOptions::StaticClass());
+		if (!Opt) break;
+		if (Opt->GetCurrentActivateInputDevice(false) == EInputDevice::Keyboard)
+		{
+			if (IsValid(BattleMatchInfor) && BattleMatchInfor->IsVisible())
+			{
+				BattleMatchInfor->RemoveFromParent();
+			}
+		}
+		break;
+	}
+	case 7335: // K2_OpenInGameSelectRole -> [1901] GetLocalPlayerSubsystem(PBMainMenuManager)->PushInGameMenu(InGameOption_V2_C)
+	{
+		UPBMainMenuManager* Mgr = Cast<UPBMainMenuManager>(
+			USubsystemBlueprintLibrary::GetLocalPlayerSubsystem(this, UPBMainMenuManager::StaticClass()));
+		if (Mgr)
+		{
+			Mgr->PushInGameMenu(UInGameOption_V2_C::StaticClass());
+		}
+		break;
+	}
 	// ---- round 16: input-state flag setters ----
 	case 6312: // ServerHasInput -> [6272..6283] HasInput := true
 		HasInput = true;

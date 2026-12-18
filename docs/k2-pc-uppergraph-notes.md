@@ -168,3 +168,11 @@ popexec 之后通常是下一个独立 flow 的起点（很多入口块 ≤ 3 �
 - 5894 NotifyStartWarmUp → [5862] popexec（空 flow）；5895 NotifyEndWarmUp → [5863] bWarmupEnd=true（原 [5890] SetNormalNavigationConfig 作废）
 - smoke round14 改为 firsttime=1 closeoption-bcast=1 warmup-start-noop=1 warmup-end=1
 - 计数仍 27/46（修正 3 个）。下一轮候选：5907→[5875]jump5761、5912→[5880]pushexec5922+jump5602、5933→[5901]jump4099、6336→[6296]。
+
+## round 19 更新（31/46，剩 15）
+- 5907 K2_OnMVPShowStop_Experiment → [5875] jump 5761 → [5729] GetPawn→Cast→ChangeToSeeMesh(false)
+- 5912 ShowSelectWeaponWidget → [5880] push 5922; jump 5602 → [5570] firsttime flow → [5890] SetNormalNavigationConfig
+- 7298 K2_CloseScoreBoardForKeyboard → [1973] device==Keyboard→[1096] hide BattleMatchInfor（RemoveFromParent）
+- 7335 K2_OpenInGameSelectRole → [1901] UPBMainMenuManager->PushInGameMenu(UInGameOption_V2_C)（native manager，非 _BP_C）
+- UInGameOption_V2_C base UUserWidget→UPBCommonActivatableWidget（SDK schema）
+- smoke round19 mvpstop=1 showselect=1 OK；剩 15: 4626,4627,4720,4725,4830,5190,5933,6230,6336,7095,7293,7460,7475,7600,7601

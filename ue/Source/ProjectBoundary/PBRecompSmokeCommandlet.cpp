@@ -499,6 +499,18 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 					const bool bAimSensOK = (GPBRecompPCAimSensClearUpCalls == AimUp0 + 1) && (GPBRecompPCAimSensClearDownCalls == AimDown0 + 1);
 					Out += FString::Printf(TEXT("WORLD PC_BP round17 aimsens-clear up=%d down=%d ok=%d (want 1/1/1)\n"),
 						(GPBRecompPCAimSensClearUpCalls - AimUp0), (GPBRecompPCAimSensClearDownCalls - AimDown0), bAimSensOK ? 1 : 0);
+					// round 19: shift-model entries (5907/5912/7298/7335)
+					const int32 See1 = GPBRecompChangeToSeeMeshCalls;
+					PCB->K2_OnMVPShowStop_Experiment();            // -> [5875] jump 5761 -> [5729] ChangeToSeeMesh(false)
+					const bool bMVPStopOK = (GPBRecompChangeToSeeMeshCalls == See1 + 1) && (GPBRecompLastChangeToSeeMesh == false);
+					PCB->bWaitToStart = false;
+					const int32 Nav1 = GPBRecompSetNormalNavCalls;
+					PCB->ShowSelectWeaponWidget();                 // -> [5880] push 5922; jump 5602 -> [5570] flow -> [5890] SetNormalNavigationConfig
+					const bool bShowSelectOK = (GPBRecompSetNormalNavCalls == Nav1 + 1) && (PCB->bWaitToStart == true);
+					PCB->K2_CloseScoreBoardForKeyboard();          // -> [1973] PBOptions device gate; BattleMatchInfor null -> no UI change
+					PCB->K2_OpenInGameSelectRole();                // -> [1901] local subsystem (null in smoke) -> guarded PushInGameMenu
+					Out += FString::Printf(TEXT("WORLD PC_BP round19 mvpstop=%d showselect=%d closeboard/inroleselect-called OK\n"),
+						bMVPStopOK ? 1 : 0, bShowSelectOK ? 1 : 0);
 					PCB->BP_NotifyStopThreePersonCamera();        // GetPBCharacter placeholder null -> guards skip
 					TSubclassOf<UUserWidget> BoardOut = nullptr;
 					PCB->GetBattleMatchBoardClass(BoardOut);      // GS null-safe
