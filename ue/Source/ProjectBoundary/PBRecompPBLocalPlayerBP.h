@@ -6,6 +6,7 @@
 #include "PBRecompStubs.h"
 #include "PBRecompPBLocalPlayerBP.generated.h"
 
+class UBlackFader_C;
 class UCard_ConfirmPage_C;
 class UUMG_Chat_InMatching_C;
 

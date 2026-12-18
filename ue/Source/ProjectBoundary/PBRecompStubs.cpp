@@ -1,11 +1,6 @@
 // E-stage stubs for BP classes that PBPlayerController_Range_BP depends on.
 #include "PBRecompStubs.h"
 
-void UBlackFader_C::Fade(float PlaybackSpeed)
-{
-	// TODO(E): UBlackFader_C is not in the 31-class rewrite set; placeholder only.
-}
-
 void UPBCustomizeUIManager_BP_C::ExitRange(float Time)
 {
 	// TODO(E): UPBCustomizeUIManager_BP_C::ExitRange not reconstructed; placeholder only.

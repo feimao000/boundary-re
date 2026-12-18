@@ -1,6 +1,7 @@
 // E-stage port of BP class PBLocalPlayer_BP (from K2 rewrite / SDK type map).
 #include "PBRecompPBLocalPlayerBP.h"
 #include "PBRecompStubs.h"
+#include "PBRecompBlackFader.h"
 
 #include "Kismet/GameplayStatics.h"
 #include "Blueprint/UserWidget.h"

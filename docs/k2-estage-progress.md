@@ -461,3 +461,24 @@ entries 1000, 1256, 2112, 2236, 2251, 2353, 2368, 2383, 2551, 2587, 2592, 2597�
   在 TransientPackage 下 NewObject 直接崩。UDemoPlayer 的 GetWorld() 也只能经 ViewportClient（null→null）。
 - 处置：**回退**（UPBLocalPlayer 基类改回 UObject；删掉 -lp 试验块）→ 重建 → `-world` 回到 RESULT 0 fail。
 - 结论：ULocalPlayer 这条路要先有 GameViewportClient/LocalPlayer 上下文才行；今天先不动。
+
+
+## F 第十一步：开始填 stub —— BlackFader 完整还原并替换 stub（2026-12-18 12:0x）
+- 从 pakchunk0 用 repak（`get` + AES key）解出 9 个 widget BP 资产（Card_ConfirmPage, UMG_WaterMark,
+  UMG_STD_Text, UMG_Chat_InMatching, UMG_CommonSetting_InRange, Effect_SubWinBoard, Effect_WinBoard,
+  BlackFader, UMG_CommonSetting）到 bp_extract。
+  （注意：pakindex.py 的 entries() 对部分文件 entry 索引漂移（12B 记录错位），改用 repak 稳定。）
+- BlackFader（ Maps/TrainingStage/BlackFader ）字节码全部还原（8 函数 + ubergraph 13 语句）：
+  - Fade(speed)：SetVisibility(Visible) + PlayAnimation(FadeOut, 0, 1, Forward, speed, false)
+  - Fade_In：PlayAnimationTimeRange(FadeIn, 0→1)；Fade_Out：PlayAnimation(FadeOut, 1.0)
+  - ubergraph：Construct(102)→BindToAnimationFinished(FadeOut→CustomEvent_1)；
+    CustomEvent_1(163)→SetVisibility(Hidden)+PrintString("close fader")（映射为 UE_LOG Verbose）；
+    PreConstruct(97)/Tick(158) 空分支。entry→label 恰好 +4 偏移（97/102/158/163 → 93/98/154/159）。
+- 新增 `PBRecompBlackFader.h/.cpp`（真实现，替换 PBRecompStubs 里的空壳）；FadeIn/FadeOut 动画为
+  UPROPERTY（BP 里是 widget 的子对象动画，C++ 移植后为 null，调用处加了 null 保护并注明）；
+  CustomEvent_1 标 UFUNCTION（BindUFunction 需要）。
+- smoke：`-world` 里 `UWidgetBlueprintLibrary::Create(W, UBlackFader_C::StaticClass(), nullptr)` 创建成功，
+  调 Fade(1.0f)/Fade_In/Fade_Out/CustomEvent_0 → 全 OK（动画 null 走保护），RESULT 0 fail。
+  （Create 用 GI 做 context 会返回 null，用 UWorld 做 context 正常。）
+- 这是第一个从「空壳 stub」变成「真实现」的被调用类；同法可继续：UMG_STD_Text（6KB，最小）、
+  CountDown、Card_ConfirmPage、Effect_*、UMG_WaterMark、UMG_CommonSetting(_InRange)、UMG_Chat_InMatching。

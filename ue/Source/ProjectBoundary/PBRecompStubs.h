@@ -16,15 +16,6 @@ class APlayerController_BP_C : public APBPlayerController
 };
 
 UCLASS()
-class UBlackFader_C : public UPBUserWidget
-{
-	GENERATED_BODY()
-
-public:
-	void Fade(float PlaybackSpeed);
-};
-
-UCLASS()
 class UUMG_CommonSetting_C : public UPBCommonSettingWidget
 {
 	GENERATED_BODY()

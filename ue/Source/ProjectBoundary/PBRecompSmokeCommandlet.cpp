@@ -3,6 +3,7 @@
 
 #include "Misc/FileHelper.h"
 #include "Engine/World.h"
+#include "Blueprint/WidgetBlueprintLibrary.h"
 #include "Engine/Engine.h"
 #include "Misc/Paths.h"
 
@@ -14,6 +15,7 @@
 #include "PBRecompPBPlayerControllerRangeBP.h"
 #include "PBRecompPBLocalPlayerBP.h"
 #include "PBRecompPBGameStateTutorialsBP.h"
+#include "PBRecompBlackFader.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogPBRecompSmoke, Log, All);
 
@@ -171,6 +173,17 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 				UPB_GameInstance_C* GI = NewObject<UPB_GameInstance_C>(GetTransientPackage());
 				GI->ExecuteUbergraph_PB_GameInstance(300);
 				Out += TEXT("WORLD GameInstance(300) OK\n");
+				UBlackFader_C* BF = (UBlackFader_C*)UWidgetBlueprintLibrary::Create(W, UBlackFader_C::StaticClass(), nullptr);
+				if (BF)
+				{
+					BF->Fade(1.0f);
+					BF->Fade_In();
+					BF->Fade_Out();
+					BF->CustomEvent_0();
+					BF->RemoveFromParent();
+					Out += TEXT("WORLD BlackFader Fade/Fade_In/Fade_Out/CustomEvent_0 OK\n");
+				}
+				else { Out += TEXT("WORLD BlackFader Create -> null\n"); }
 				W->SetGameInstance(GI);
 				if (Params.Contains(TEXT("gi295")))
 				{
