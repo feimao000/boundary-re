@@ -601,6 +601,7 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 					APlayerController_BP_C* PCL = W->SpawnActor<APlayerController_BP_C>();
 					bool bLPCreateOK = false, bSetPlayerOK = false, bWidgetOK = false, bSubsystemOK = false;
 					bool bExitTutOK = false, bRoleselWidgetOK = false, bWarmupStartNoopOK = false, bEndWarmOK = false;
+					bool bExitTutRouteOK = false, bMgrOK = false;
 					FString LPError;
 					if (PCL)
 					{
@@ -633,12 +634,42 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 							bWarmupStartNoopOK = (PCL->bWarmupEnd == false);
 							PCL->NotifyEndWarmUp();
 							bEndWarmOK = PCL->bWarmupEnd;
+							// round 23: the PC ubergraph route through the real local-player subsystem
+							const int32 ExitT2 = GPBRecompExitTutorialPopUpCalls;
+							PCL->K2_OpenExitTutorial();                // -> 7513 -> GetLocalPlayerSubsystem(PCL, PBPromptManager) -> ExitTutorialPopUp
+							bExitTutRouteOK = (GPBRecompExitTutorialPopUpCalls == ExitT2 + 1);
+							UPBMainMenuManager_BP_C* Mgr = Cast<UPBMainMenuManager_BP_C>(
+								USubsystemBlueprintLibrary::GetLocalPlayerSubsystem(PCL, UPBMainMenuManager_BP_C::StaticClass()));
+							bMgrOK = (Mgr != nullptr);
+							// round 23: retry the 6624 ConfirmPage flow now that CreateWidget(PC) works (-lpconfirm opt-in:
+							// AddToViewport->Construct->HasFocusedDescendants historically asserted without Slate)
+							if (Params.Contains(TEXT("lpconfirm")))
+							{
+								// KNOWN CRASH REPRO (opt-in, do not enable in CI): with a real LP, 6624's
+								// Create(this, Card_ConfirmPage_C, GetPlayerController(0)) now succeeds, but
+								// AddToViewport -> TakeWidget -> Construct -> ShowIn -> HasFocusedDescendants ->
+								// FSlateApplication::Get() asserts (no Slate in a commandlet). Tried instead
+								// FSlateApplication::Create() + -AllowCommandletRendering: engine boot fails in
+								// LoadSpecialMaterial (material compile assert), before the commandlet runs.
+								PCL->ConfirmPage = nullptr;               // let 6624 create it: Create(this, Card_ConfirmPage_C, GetPlayerController(this,0))
+								FConfirmInfo CI;
+								CI.Title = FText::FromString(TEXT("smoke-title"));
+								CI.Description = FText::FromString(TEXT("smoke-desc"));
+								CI.ConfirmButtonText = FText::FromString(TEXT("yes"));
+								CI.CancleButtonText = FText::FromString(TEXT("no"));
+								CI.bOnlyYesButton = false;
+								CI.bBackgroundToNo = false;
+								CI.bShouldHanleFocus = false;
+								PCL->NotifyOnConfirmMessageShowUp(CI);    // -> 6624: Create -> IsInViewport -> AddToViewport(0) -> Set_Info
+								const bool bConfirmFlowOK = (PCL->ConfirmPage != nullptr) && (PCL->ConfirmPage->Ret_bool_.Num() >= 1);
+								Out += FString::Printf(TEXT("WORLD LP round23 confirmflow=%d (want 1)\n"), bConfirmFlowOK ? 1 : 0);
+							}
 							PCL->Destroy();
 						}
 					}
-					Out += FString::Printf(TEXT("WORLD LP slate=%d lp-create=%d setplayer=%d widget=%d subsystem=%d exitTut=%d rolesel-widget=%d warmup-start-noop=%d endwarm=%d (want all 1)\n"),
+					Out += FString::Printf(TEXT("WORLD LP slate=%d lp-create=%d setplayer=%d widget=%d subsystem=%d exitTut=%d exitTut-route=%d mgr=%d rolesel-widget=%d warmup-start-noop=%d endwarm=%d (want all 1)\n"),
 						bHadSlate ? 1 : 0, bLPCreateOK ? 1 : 0, bSetPlayerOK ? 1 : 0, bWidgetOK ? 1 : 0, bSubsystemOK ? 1 : 0,
-						bExitTutOK ? 1 : 0, bRoleselWidgetOK ? 1 : 0, bWarmupStartNoopOK ? 1 : 0, bEndWarmOK ? 1 : 0);
+						bExitTutOK ? 1 : 0, bExitTutRouteOK ? 1 : 0, bMgrOK ? 1 : 0, bRoleselWidgetOK ? 1 : 0, bWarmupStartNoopOK ? 1 : 0, bEndWarmOK ? 1 : 0);
 				}
 				W->SetGameInstance(GI);
 				if (Params.Contains(TEXT("gi295")))

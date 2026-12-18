@@ -1375,3 +1375,26 @@ k2disasm_all.script_of 的导出头解析直接取 script。
 - 回归：`-world`（无 -lp）、默认模式、`-world -pcr` 三模式全部 **RESULT: 0 fail**（exit=1 是既有 Content malformed-tag 基线）。
 - 边界：这是「headless commandlet + 真 ULocalPlayer 链」的**实例化验证**（真 CreateWidget + 真 LP 子系统解析），
   **不是编辑器 PIE**；真机/真地图仍没跑。
+
+## F 深水区 round 23：真 LP 链下重试 6624 ConfirmPage 流程 —— 仍被 Slate 挡住（2026-12-18 20:1x）
+
+- 在 `-lp` 块里加了 `-lpconfirm` opt-in（默认关，已知会崩）：对真实 LP 的 PCL 调
+  `NotifyOnConfirmMessageShowUp(CI)` → 6624：`Create(this, Card_ConfirmPage_C, GetPlayerController(this,0))`
+  现在 **Create 成功**（LP 存在 → GetPlayerController(this,0) 解析到 LP 的 controller → CreateWidget(PC) 可用了）。
+  但接下来 `AddToViewport(0)` → `UUserWidget::AddToScreen` → `TakeWidget()` → `Construct` → BP Construct →
+  `ShowIn` → `UWidget::HasFocusedDescendants()` → `SWidget::HasFocusedDescendants()` → `FSlateApplication::Get()`
+  assert（shared pointer invalid）→ 崩。
+  源码确认：UWidget::HasFocusedDescendants 本身 null-safe（SafeWidget 无效会 return false），崩的是
+  `SafeWidget->HasFocusedDescendants()` 内部的 FSlateApplication::Get() —— **是 Slate 缺失，不是 LocalPlayer 问题**。
+- 又试了 `FSlateApplication::Create()`（在 -lpconfirm 里）＋ `-AllowCommandletRendering`：
+  引擎启动阶段就崩 —— `UEngine::Init → InitializeObjectReferences → LoadSpecialMaterial` →
+  `FHLSLMaterialTranslator::TextureParameter` assert `TextureReferenceIndex != INDEX_NONE`，
+  根本没走到 smoke。→ 此路不通，已撤回该尝试（-lpconfirm 里只留注释）。
+- 结论：**6624 的 widget 生命周期断言在 headless commandlet 下仍不可跑**；要真跑只能编辑器 PIE（有 Slate+Viewport 的会话）。
+- 本轮仍得到的真 LP 链新断言（-lp，不需 lpconfirm，通过）：
+  `exitTut-route=1`：`PCL->K2_OpenExitTutorial()` 走 PC ubergraph(7513) → GetLocalPlayerSubsystem(PCL, PBPromptManager)
+  → 真实例 → ExitTutorialPopUp（计数 +1）。
+  `mgr=1`：`GetLocalPlayerSubsystem(PCL, UPBMainMenuManager_BP_C)` 返回自动创建的实例（非 null）。
+  输出：`WORLD LP slate=0 lp-create=1 setplayer=1 widget=1 subsystem=1 exitTut=1 exitTut-route=1 mgr=1 rolesel-widget=1 warmup-start-noop=1 endwarm=1 (want all 1)`
+- 回归：plain `-world` 仍 RESULT 0 fail（round21 等旧断言不变）。
+- 边界更新：widget 创建类断言（CreateWidget 非空、真子系统）解锁；widget 生命周期/焦点（AddToViewport→Construct→ShowIn）仍需要 Slate/PIE，headless 不可达。

@@ -202,3 +202,9 @@ popexec 之后通常是下一个独立 flow 的起点（很多入口块 ≤ 3 �
 - 结果：WORLD LP slate=0 lp-create=1 setplayer=1 widget=1 subsystem=1 exitTut=1 rolesel-widget=1 warmup-start-noop=1 endwarm=1
   （真 CreateWidget(PC) 成功；真 UPBPromptManager 子系统实例 ExitTutorialPopUp 计数 +1；4626/4627 低置信对位在真链上跑通）。
 - 回归三模式（默认/-world/-world -pcr）全 RESULT 0 fail。边界：headless 实例化验证，不是编辑器 PIE。
+
+## round 23：-lpconfirm 重试 6624 → 仍崩在 HasFocusedDescendants→FSlateApplication::Get()
+- Create(PC) 在真 LP 下成功，但 AddToViewport→AddToScreen→TakeWidget→Construct→ShowIn→HasFocusedDescendants 需要 Slate app → assert。
+- 试 FSlateApplication::Create()+ -AllowCommandletRendering：引擎启动 LoadSpecialMaterial 材质编译 assert，走不到 smoke。已撤回。
+- -lp 新增 exitTut-route=1（7513 经真 PromptManager→计数+1）、mgr=1（真 PBMainMenuManager_BP_C 实例）；plain -world 回归 0 fail。
+- -lpconfirm 保留为已知崩溃 repro（默认关，勿在 CI 开）。
