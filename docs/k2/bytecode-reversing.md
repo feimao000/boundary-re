@@ -63,20 +63,20 @@ EX_IntConstByte=0x2C, EX_StructConst=0x2F, EX_EndStructConst=0x30, EX_SetArray=0
 EX_Int64Const=0x35, EX_DoubleConst=0x37, EX_StructMemberContext=0x42, EX_LocalVirtualFunction=0x45,
 EX_LocalFinalFunction=0x46, EX_LocalOutVariable=0x48, EX_PushExecutionFlow=0x4C, EX_PopExecutionFlow=0x4D,
 EX_ComputedJump=0x4E, EX_EndOfScript=0x53, EX_SwitchValue=0x69, EX_ArrayGetByRef=0x6B, EX_FieldPathConst=0x6D`
-（全枚举见 `RE/out/cue4/EExprToken.cs`）
+（全枚举见 `out/cue4/EExprToken.cs`）
 
 ## 2. 工具（全部自制，可重复）
 
-- `RE/out/UELibDump*.cs` + `.exe`（在 `RE/thirdparty/UE-Explorer/` 里跑，需要同名 .config 带
+- `out/UELibDump*.cs` + `.exe`（在 `thirdparty/UE-Explorer/` 里跑，需要同名 .config 带
   `loadFromRemoteSources enabled=true` + binding redirect）：
   - UELibDump：对象表 + UClass.Decompile（对 UE4 空壳）
   - UELibDump6：列 UFunction export 的 SerialOffset/SerialSize
-- 补丁后的 uasset：`RE/out/PBGameState_BP_v518.uasset`（+原 .uexp）
-- `RE/out/PBGameState_BP.v518.exportsizes.txt`：name | offset | size
+- 补丁后的 uasset：`out/PBGameState_BP_v518.uasset`（+原 .uexp）
+- `out/PBGameState_BP.v518.exportsizes.txt`：name | offset | size
 - 参考源码（已下载）：
-  - `RE/out/uelsrc/`：UELib master 的 UnrealPackage.cs / PackageSerializer.UE4.cs / UStruct.cs / UFunction.cs
-  - `RE/out/cue4/`：CUE4Parse 的 UFunction.cs / UStruct.cs / UField.cs / EExprToken.cs / KismetExpression.cs
-  - `RE/out/ue427src/`：UE Class.cpp / StructScriptLoader.cpp / ObjectMacros.h（folgerwang/UnrealEngine fork，接近 4.27）
+  - `out/uelsrc/`：UELib master 的 UnrealPackage.cs / PackageSerializer.UE4.cs / UStruct.cs / UFunction.cs
+  - `out/cue4/`：CUE4Parse 的 UFunction.cs / UStruct.cs / UField.cs / EExprToken.cs / KismetExpression.cs
+  - `out/ue427src/`：UE Class.cpp / StructScriptLoader.cpp / ObjectMacros.h（folgerwang/UnrealEngine fork，接近 4.27）
 
 ## 3. 下一步
 1. 解析 ChildProperties（FField）定位真实 `SerializedScriptSize` 位置 → 拿到 ExecuteUbergraph 的 4634B 脚本
@@ -103,8 +103,8 @@ EX_ComputedJump=0x4E, EX_EndOfScript=0x53, EX_SwitchValue=0x69, EX_ArrayGetByRef
   → buf=2495, script=3111 → script = d[1511:1511+3111] (= d = uexp[47:47+4634]) ✓
   3111 字节恰好 decribed到 ENDOFSCRIPT@3111。
 - 全部 **28 个 UFunction 导出** 均完整反汇编成功（每个都消费到 ENDOFSCRIPT）。
-- 反汇编输出：`RE/out/disasm/NN_<name>.dis.txt`；汇总 `PBGameState_BP.all.dis.summary.txt`；
-  全 28 函数反汇编脚本 `RE/out/k2disasm.py` + `k2disasm_all.py`。
+- 反汇编输出：`out/disasm/NN_<name>.dis.txt`；汇总 `PBGameState_BP.all.dis.summary.txt`；
+  全 28 函数反汇编脚本 `out/k2disasm.py` + `k2disasm_all.py`。
 
 ### 已读到的关键逻辑
 - `K2_StartWaitingToJoin` stub: `EX_LocalFinalFunction(export#2=ExecuteUbergraph) EX_IntConst(1789) ...` →
@@ -130,7 +130,8 @@ EX_ComputedJump=0x4E, EX_EndOfScript=0x53, EX_SwitchValue=0x69, EX_ArrayGetByRef
 - 真正的「状态机枚举 switch」（K2Node_SwitchEnum_CmpSuccess 出现的那段 2401-2553）读的是 SoundConfig 枚举
   (FightEnd30/60/90)，不是 match 状态。
 - 找 `UpdateGameServerJoinability(true)` 的 BP 调用点：目前仅发现 false 的（Prohibit...）。
-  另一处可能是 native 调用（diag 反射验证过 true 能开 joinability）。
+  另一处可能是 native 调用（diag 反射验证过 true 能开 joinability）。
+
 
 ## 5. 2026-12-16 下午：offset 语义未解，转 native
 
@@ -154,82 +155,154 @@ EX_ComputedJump=0x4E, EX_EndOfScript=0x53, EX_SwitchValue=0x69, EX_ArrayGetByRef
    OnLobbyPlayersUpdate/OnStartWaitingPlayer/OnPrepareToEngageTimeOut/OnDeployingTimeOut/OnOutdatedClient），
   beacon 指针 0x110/0x118/0x120（已证永远 null）。UPBLobbyManager 的 UFUNCTION 只暴露
   GetLobbyInfo/GetArea/GetLobbyTimeRemainingText/GetPlayerNum/... 没有网络发送函数（说明发送逻辑在非反射的实现里）。
-- SDK 在 `RE/_handoff/01-sdk/ProjectBoundary_classes.hpp` / `_functions.cpp`。
+- SDK 在 `_handoff/01-sdk/ProjectBoundary_classes.hpp` / `_functions.cpp`。
+
 
 ## 6. 2026-12-16 晚：native 侧两条新线索（未解）
 - sendto 调用点 7 个全是 TFTP 状态机（字符串 Connected for receive / TFTP file name too long）——lobby 的发送是间接调用，Ghidra 没标成 sendto。
-- exe 内嵌 libprotobuf（路径 D:\git\ProjectYin\Utility\proto\src\google\protobuf\...）；可枚举 432 个 message 名 / 913 个字段全名（account/chat/matchmaking/party/store/...），但**没有 lobby 模块** → lobby UDP 协议不是这套 proto 生成（可能手写序列化）。全量名单在 RE/out/proto_schema_strings.txt。
-
-
-
-## 2026-12-17 晚 — offset 语义排查（未解，系统性）
-
-- 修了 k2disasm.py / k2disasm_gm.py 的 label bug：`[%04d]` 用的是 `dis.expr(0)` 之后的 `dis.r.pos`（END），改为解析前的 `p0`（START）。dis.txt 要重跑才变。
-- 确认 `EExprToken`: 0x4E = EX_ComputedJump（ue427src/Script.h）；`execComputedJump` 用 uint32 字节偏移
-  `Stack.Code = &Stack.Node->Script[ComputedOffset]`。stub 反汇编 `local final ExecuteUbergraph_PBGameState_BP(int 1789)` 无误。
-- 修标签后重新核对：**不止 entry**——
-  - 21 个 `goto N` / `jump -> N`（19 个不同值）：in allpos 仅 2/21，in 顶层 starts 0/21；
-  - `pushexec` 的目标 2492、1352 也不在边界上；
-  - 15 个 entry 仅 1401 命中（allpos 345 个位置里也一样）。
-- 试过并排除：全局位移 Δ（-300..300，最好 7/19）；相对（end+N/end-N/start+N/start-N，0~2/21）；
-  缩放 ×2/×3/×4/×8/×16；从末尾倒算 3111-e（2/15）；直接从目标地址解析（135→unknown token ff，
-  242/449/1789→out of data，265 恰好是边界）；script 里没有 entry 常量的字面量。
-- 观察：target 距最近 boundary 0~28 字节（多 1~3）——"几乎对上"，但不是固定位移。
-- 只有一个 ExecuteUbergraph 导出（没有父类/第二个 ubergraph 搞混）。
-- 下一步：运行时 hook execComputedJump（符号表无此名，要 pattern scan）看真实 ComputedOffset；
-  或找第二个 ubergraph 对照（gm_disasm 的 PBGameMode_Rush_BP 结构几乎同构，待验）。
-
-
-## 2026-12-17 晚 (2) — execComputedJump 地址已定位
-
-- exe 里 ASCII "execComputedJump" 在 RVA 0x4bb0fb0（opcode 名串表：execBreakpoint…execJump…execComputedJump…）。
-- xrefs: 0x7112E3 lea → 注册点函数 0x7112d0: `lea r8,[0x1bd98d0]; lea rdx,["execComputedJump"]; jmp 0x1a6c2a0`。
-- **execComputedJump RVA = 0x1bd98d0**。反汇编确认：读 Stack.Code 的 opcode → `call [GNatives+rax*8]` 求 Expression → 取 int32 结果
-  `movsxd rcx,[rsp+0x38]` → `add rcx,[Stack.Node+0x60]`（+Script 数据指针）→ `Stack.Code = rcx`。无任何变换/检查。
-- GNatives 表 = 0x5d64bb0（在 .data 的 BSS 段：VirtualSize 0x5c8084 > raw 0x2e1200，文件里读不到，运行时才填）。
-- 4.27 源码核对：ScriptPointerType=uint64（ObjectMacros.h），XFERPTR 8 字节。本地 ue427src 的 ScriptSerialization.h 是
-  UProperty* 版本（无 FFieldPath）；而数据实测是 FFieldPath 格式（n + n*FName + owner，name 解析都对）→ 本地这份源是 4.27.0 前的口径，别当准绳。
-
-
-## 2026-12-17 晚 (3) — **已解决**：偏移对不上的根因 = 序列化版 vs 内存版 Script
-
-**结论**：Bytecode 里的 entry / jump / pushexec 数值是**加载后的内存版 Script 的字节偏移**，
-不是磁盘上 SerializedScript 的偏移。我们一直在拿「序列化解析的边界」比，所以全对不上。
-
-### 证据链
-1. `FStructScriptLoader::LoadStructWithScript`（StructScriptLoader.cpp）：加载时
-   `Script.Empty(BytecodeBufferSize); AddUninitialized(BytecodeBufferSize); BytecodeIndex=0;
-    while(BytecodeIndex<BytecodeBufferSize) SerializeExpr(BytecodeIndex,Ar);`
-   → 内存版长度 = **BytecodeBufferSize**，≠ SerializedScriptSize。
-   实例：PBGameState 3111→**2495**；gm 664→480；Menu_BP 756→568；WhSeq 246→198。
-2. 运行时实测（hook execComputedJump RVA 0x1bd98d0，日志 RE/out/computedjump.log）：
-   dump 到的内存版 Script 长度 == BytecodeBufferSize；200 条 CJUMP 记录的 off/off0-1
-   全部 200/200 落在内存版语句边界上（6 个 ubergraph）。
-3. VM 侧：`FFrame::ReadProperty()`→`ReadObject()` 读 8 字节 ScriptPointerType；
-   游戏二进制 execLocalVariable 0x1bdb030：`mov rcx,[rax]; add rax,8` → 操作数 8 字节指针。
-
-### 内存版布局变换（实测反推，已验尺寸）
-- **FFieldPath**（序列化变长，n 个 FName + owner；16B/8B）→ **8 字节**解析后指针；
-- **4 字节 package-index 操作数** → **8 字节指针**（+4）：
-  `0x20 ObjectConst`, `0x68 CallMath`, `0x1C FinalFunction`, `0x63 CallMulticastDelegate`,
-  `0x2E DynamicCast`, `0x13 MetaCast`；
-- **FName 操作数** → **12 字节**（8B FName + 4B 附加，+4）：NameConst/VirtualFunction/
-  LocalVirtualFunction/BindDelegate 等的 fname；
-- 变换后总长必须 == BytecodeBufferSize：PBGameState 3111−928+4×38+4×40=**2495 ✓**；
-  gm 664−232+4×8+4×4=**480 ✓**；Menu 756−256+4×13+4×4=**568 ✓**；WhSeq 246−72+4×5+4×1=**198 ✓**。
-- 映射：对每个 delta（fieldpath 结束处 −(len−8)、idx token 起点 +4、fname 起点 +4），
-  `tomem(x) = x + Σ_{pos <= x} delta`（注意是 **<=**：边界恰好位于 fieldpath 结束处也要计入）。
-
-### 验证结果（k2mem.py，RE/out/k2mem.py）
-- PBGameState ExecuteUbergraph：125 条语句，mem 总长 2495；
-  entry 15/15 命中（1789,1708,...,1012 全部 ∈ mem starts）、jump 19/19 命中。
-- 6 个运行时 dump 的内存版脚本用 k2disasm_mem3（8 字节指针 + FName 12B）全部解析到 ENDOFSCRIPT。
-- 内存版语句例：`[5] computedjump EntryPoint` → mem 5+10=15 = 第一个实际语句起点（jump 15 命中）。
-
-### 工具
-- `RE/out/k2mem.py`：`analyze(sc) -> [(mem_off, text)], tomem, total`（上面规则）。
-- `RE/out/k2disasm_mem.py` / `k2disasm_mem3.py`：内存版解析器变体（mem3 = 正确版：i64 指针、FName 12B）。
-- payload hook：HookCore.cpp 的 `ComputedJumpDetour`（日志 computedjump.log / cjump_scripts.log）。
+- exe 内嵌 libprotobuf（第三方 ProjectYin 仓库的 `Utility\proto\src\google\protobuf\...`）；可枚举 432 个 message 名 / 913 个字段全名（account/chat/matchmaking/party/store/...），但**没有 lobby 模块** → lobby UDP 协议不是这套 proto 生成（可能手写序列化）。全量名单在 out/proto_schema_strings.txt。
+
+
+
+
+
+
+## 2026-12-17 晚 — offset 语义排查（未解，系统性）
+
+
+
+- 修了 k2disasm.py / k2disasm_gm.py 的 label bug：`[%04d]` 用的是 `dis.expr(0)` 之后的 `dis.r.pos`（END），改为解析前的 `p0`（START）。dis.txt 要重跑才变。
+
+- 确认 `EExprToken`: 0x4E = EX_ComputedJump（ue427src/Script.h）；`execComputedJump` 用 uint32 字节偏移
+
+  `Stack.Code = &Stack.Node->Script[ComputedOffset]`。stub 反汇编 `local final ExecuteUbergraph_PBGameState_BP(int 1789)` 无误。
+
+- 修标签后重新核对：**不止 entry**——
+
+  - 21 个 `goto N` / `jump -> N`（19 个不同值）：in allpos 仅 2/21，in 顶层 starts 0/21；
+
+  - `pushexec` 的目标 2492、1352 也不在边界上；
+
+  - 15 个 entry 仅 1401 命中（allpos 345 个位置里也一样）。
+
+- 试过并排除：全局位移 Δ（-300..300，最好 7/19）；相对（end+N/end-N/start+N/start-N，0~2/21）；
+
+  缩放 ×2/×3/×4/×8/×16；从末尾倒算 3111-e（2/15）；直接从目标地址解析（135→unknown token ff，
+
+  242/449/1789→out of data，265 恰好是边界）；script 里没有 entry 常量的字面量。
+
+- 观察：target 距最近 boundary 0~28 字节（多 1~3）——"几乎对上"，但不是固定位移。
+
+- 只有一个 ExecuteUbergraph 导出（没有父类/第二个 ubergraph 搞混）。
+
+- 下一步：运行时 hook execComputedJump（符号表无此名，要 pattern scan）看真实 ComputedOffset；
+
+  或找第二个 ubergraph 对照（gm_disasm 的 PBGameMode_Rush_BP 结构几乎同构，待验）。
+
+
+
+
+
+## 2026-12-17 晚 (2) — execComputedJump 地址已定位
+
+
+
+- exe 里 ASCII "execComputedJump" 在 RVA 0x4bb0fb0（opcode 名串表：execBreakpoint…execJump…execComputedJump…）。
+
+- xrefs: 0x7112E3 lea → 注册点函数 0x7112d0: `lea r8,[0x1bd98d0]; lea rdx,["execComputedJump"]; jmp 0x1a6c2a0`。
+
+- **execComputedJump RVA = 0x1bd98d0**。反汇编确认：读 Stack.Code 的 opcode → `call [GNatives+rax*8]` 求 Expression → 取 int32 结果
+
+  `movsxd rcx,[rsp+0x38]` → `add rcx,[Stack.Node+0x60]`（+Script 数据指针）→ `Stack.Code = rcx`。无任何变换/检查。
+
+- GNatives 表 = 0x5d64bb0（在 .data 的 BSS 段：VirtualSize 0x5c8084 > raw 0x2e1200，文件里读不到，运行时才填）。
+
+- 4.27 源码核对：ScriptPointerType=uint64（ObjectMacros.h），XFERPTR 8 字节。本地 ue427src 的 ScriptSerialization.h 是
+
+  UProperty* 版本（无 FFieldPath）；而数据实测是 FFieldPath 格式（n + n*FName + owner，name 解析都对）→ 本地这份源是 4.27.0 前的口径，别当准绳。
+
+
+
+
+
+## 2026-12-17 晚 (3) — **已解决**：偏移对不上的根因 = 序列化版 vs 内存版 Script
+
+
+
+**结论**：Bytecode 里的 entry / jump / pushexec 数值是**加载后的内存版 Script 的字节偏移**，
+
+不是磁盘上 SerializedScript 的偏移。我们一直在拿「序列化解析的边界」比，所以全对不上。
+
+
+
+### 证据链
+
+1. `FStructScriptLoader::LoadStructWithScript`（StructScriptLoader.cpp）：加载时
+
+   `Script.Empty(BytecodeBufferSize); AddUninitialized(BytecodeBufferSize); BytecodeIndex=0;
+
+    while(BytecodeIndex<BytecodeBufferSize) SerializeExpr(BytecodeIndex,Ar);`
+
+   → 内存版长度 = **BytecodeBufferSize**，≠ SerializedScriptSize。
+
+   实例：PBGameState 3111→**2495**；gm 664→480；Menu_BP 756→568；WhSeq 246→198。
+
+2. 运行时实测（hook execComputedJump RVA 0x1bd98d0，日志 out/computedjump.log）：
+
+   dump 到的内存版 Script 长度 == BytecodeBufferSize；200 条 CJUMP 记录的 off/off0-1
+
+   全部 200/200 落在内存版语句边界上（6 个 ubergraph）。
+
+3. VM 侧：`FFrame::ReadProperty()`→`ReadObject()` 读 8 字节 ScriptPointerType；
+
+   游戏二进制 execLocalVariable 0x1bdb030：`mov rcx,[rax]; add rax,8` → 操作数 8 字节指针。
+
+
+
+### 内存版布局变换（实测反推，已验尺寸）
+
+- **FFieldPath**（序列化变长，n 个 FName + owner；16B/8B）→ **8 字节**解析后指针；
+
+- **4 字节 package-index 操作数** → **8 字节指针**（+4）：
+
+  `0x20 ObjectConst`, `0x68 CallMath`, `0x1C FinalFunction`, `0x63 CallMulticastDelegate`,
+
+  `0x2E DynamicCast`, `0x13 MetaCast`；
+
+- **FName 操作数** → **12 字节**（8B FName + 4B 附加，+4）：NameConst/VirtualFunction/
+
+  LocalVirtualFunction/BindDelegate 等的 fname；
+
+- 变换后总长必须 == BytecodeBufferSize：PBGameState 3111−928+4×38+4×40=**2495 ✓**；
+
+  gm 664−232+4×8+4×4=**480 ✓**；Menu 756−256+4×13+4×4=**568 ✓**；WhSeq 246−72+4×5+4×1=**198 ✓**。
+
+- 映射：对每个 delta（fieldpath 结束处 −(len−8)、idx token 起点 +4、fname 起点 +4），
+
+  `tomem(x) = x + Σ_{pos <= x} delta`（注意是 **<=**：边界恰好位于 fieldpath 结束处也要计入）。
+
+
+
+### 验证结果（k2mem.py，out/k2mem.py）
+
+- PBGameState ExecuteUbergraph：125 条语句，mem 总长 2495；
+
+  entry 15/15 命中（1789,1708,...,1012 全部 ∈ mem starts）、jump 19/19 命中。
+
+- 6 个运行时 dump 的内存版脚本用 k2disasm_mem3（8 字节指针 + FName 12B）全部解析到 ENDOFSCRIPT。
+
+- 内存版语句例：`[5] computedjump EntryPoint` → mem 5+10=15 = 第一个实际语句起点（jump 15 命中）。
+
+
+
+### 工具
+
+- `out/k2mem.py`：`analyze(sc) -> [(mem_off, text)], tomem, total`（上面规则）。
+
+- `out/k2disasm_mem.py` / `k2disasm_mem3.py`：内存版解析器变体（mem3 = 正确版：i64 指针、FName 12B）。
+
+- payload hook：HookCore.cpp 的 `ComputedJumpDetour`（日志 computedjump.log / cjump_scripts.log）。
+
 
 
 ## 2026-12-17 夜 — delta 附着规则修正 + 31 类批量重写验证

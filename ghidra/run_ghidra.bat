@@ -1,9 +1,10 @@
 @echo off
-set JAVA_HOME=C:\Users\USER\Desktop\Daily\RE\thirdparty\jdk-25.0.5.1+2
+set "RE_ROOT=%~dp0.."
+set JAVA_HOME=%RE_ROOT%\thirdparty\jdk-25.0.5.1+2
 set GHIDRA_MAXMEM=20G
 set GHIDRA_HEADLESS_MAXMEM=20G
-set TEMP=C:\Users\USER\Desktop\Daily\RE\work\tmp
+set TEMP=%RE_ROOT%\work\tmp
 set TMP=%TEMP%
-set APPDATA=C:\Users\USER\Desktop\Daily\RE\work\appdata
-set LOCALAPPDATA=C:\Users\USER\Desktop\Daily\RE\work\appdata\Local
-"C:\Users\USER\Desktop\Daily\RE\thirdparty\ghidra_12.2_PUBLIC\support\analyzeHeadless.bat" "C:\Users\USER\Desktop\Daily\RE\work\ghidra" Boundary -import "C:\Users\USER\Desktop\Daily\RE\_handoff\06-exe\ProjectBoundarySteam-Win64-Shipping.exe" -max-cpu 28 -analysisTimeoutPerFile 21600 -scriptPath "C:\Users\USER\Desktop\Daily\RE\scripts" -postScript DumpFunctions.java "C:\Users\USER\Desktop\Daily\RE\out\functions.tsv" > "C:\Users\USER\Desktop\Daily\RE\work\ghidra\out.log" 2>&1
+set APPDATA=%RE_ROOT%\work\appdata
+set LOCALAPPDATA=%RE_ROOT%\work\appdata\Local
+"%RE_ROOT%\thirdparty\ghidra_12.2_PUBLIC\support\analyzeHeadless.bat" "%RE_ROOT%\work\ghidra" Boundary -import "%RE_ROOT%\_handoff\06-exe\ProjectBoundarySteam-Win64-Shipping.exe" -max-cpu 28 -analysisTimeoutPerFile 21600 -scriptPath "%RE_ROOT%\ghidra" -postScript DumpFunctions.java "%RE_ROOT%\out\functions.tsv" > "%RE_ROOT%\work\ghidra\out.log" 2>&1

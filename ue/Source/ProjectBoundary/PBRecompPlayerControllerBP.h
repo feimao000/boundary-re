@@ -2,7 +2,7 @@
 // SDK: APlayerController_BP_C : APBPlayerController.  Field list from the Dumper-7 SDK dump.
 // Round 4 covers the 40 real-body functions; the 46 ubergraph-routed flows (K2_*/Notify*/camera starts/
 // SetInputValue/BackMainWidget) keep TODO(F-r5) bodies pending the ubergraph entry transcription
-// (recovered bytecode on disk: RE/out/k2cpp/stub8_fix/PlayerController_BP__*.dis.txt).
+// (recovered bytecode on disk: out/k2cpp/stub8_fix/PlayerController_BP__*.dis.txt).
 #pragma once
 
 #include "CoreMinimal.h"

@@ -4,7 +4,7 @@
 # 用法（管理员不需要；防火墙放行 7777/udp）：
 #   powershell -ExecutionPolicy Bypass -File ds-host.ps1 `
 #     -LogicUrl "http://你的逻辑服:8000" `
-#     -GameDir  "C:\Games\Boundary" `
+#     -GameDir  "..\boundary-game" `   （游戏根目录；见 REPRODUCE.md「路径约定」）
 #     -PublicIp "本机的公网或局域网IP" `
 #     -Map "warehouse" -Port 7777
 param(

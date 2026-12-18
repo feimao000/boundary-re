@@ -45,11 +45,14 @@ def detect_game_dir() -> str:
             r = _try_root(common / name)
             if r:
                 return str(r)
-    # 2) BRT 旁边 / 常见位置
-    for guess in [
-        Path(os.environ.get("USERPROFILE", "")) / "Desktop" / "边境项目" / "boundary-game",
-        Path(os.environ.get("USERPROFILE", "")) / "Desktop" / "boundary-game",
-    ]:
+    # 2) 环境变量 / 仓库旁边的常见位置（clone 约定：boundary-game 放在仓库同级或内部；见 REPRODUCE.md「路径约定」）
+    guesses: list[Path] = []
+    env_dir = os.environ.get("BOUNDARY_GAME_DIR")
+    if env_dir:
+        guesses.append(Path(env_dir))
+    repo = Path(__file__).resolve().parents[2]
+    guesses += [repo.parent / "boundary-game", repo.parent / "Boundary", repo / "boundary-game"]
+    for guess in guesses:
         r = _try_root(guess)
         if r:
             return str(r)

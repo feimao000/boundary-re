@@ -12,7 +12,7 @@
 ## 无头自动化（当前 DLL 里的）
 
 - 客户端启动参数：`-nullrhi -nosplash -clientdebuglog -autoopen=127.0.0.1:7777`
-  （`RE\out\headless_run.ps1` 一键：build → 杀 guardian/游戏 → 拷贝 → 起 guardian → 等22s → 起无头客户端）
+  （`out\headless_run.ps1` 一键：build → 杀 guardian/游戏 → 拷贝 → 起 guardian → 等22s → 起无头客户端）
 - `-autoopen=` → Entry.cpp 起个 worker thread：Sleep 20s → `gHeadlessFlowRequest=1` → Sleep 12s → `=2`
 - **所有 UE 调用在游戏线程**：`ClientHooks.cpp: HeadlessFlowTick()`（挂在 ProcessEventHookClient 尾部）
   - req==1：`UKismetSystemLibrary::ExecuteConsoleCommand(w, L"open 127.0.0.1:7777")`（之前先 store(0) 防递归）
@@ -33,7 +33,7 @@
 - 试了：HKCU WER LocalDumps（没产生 dump；HKLM 无权限）；
   hook `ucrtbase!abort` 导出入口（没命中 → 不是走导出进去的？）；
 - **有效招法**：把 ucrtbase!abort 的 `int 0x29`（CD 29, abort+0x4e）原位改成 `int 3`（CC），
-  断点异常走正常分发 → 我们的 ServerCrashVeh 收到 code=80000003 → 写 `RE/out/srv_bt.log`（同步 fopen）。
+  断点异常走正常分发 → 我们的 ServerCrashVeh 收到 code=80000003 → 写 `out/srv_bt.log`（同步 fopen）。
   - InitServerHooks 里：找 abort 前 0x70 字节内的 `B9 07 00 00 00 CD 29` 模式 → VirtualProtect → p[i+5]=0xCC。
   - 命中过一次（但**不稳定**，多次运行只有部分能拿到 srv_bt.log）。
 - srv_bt.log 里捕获的栈：`ucrtbase!terminate`（+0x1e）、`_execute_onexit_table`、
@@ -51,9 +51,9 @@
 - `ProjectReboundMainDLL/Hooking/ClientHooks.cpp`：`gHeadlessFlowRequest`、`HeadlessFlowTick()`（游戏线程）。
 - `ProjectReboundMainDLL/Hooking/HookCore.cpp`：`ServerCrashVeh`、`ServerBtReadStack`、abort hook、
   int3 补丁、`ServerTerminateHandler`、`InitServerHooks` 尾部。
-- 日志：`RE/out/client_probe.log`（headless: 行）、`RE/out/srv_bt.log`（breakpoint 栈）、
-  `RE/out/ds_clean_stdout.log`、`ds_clean_history_*.log`、`ds_autorestart.log`。
-- 工具：`RE/out/headless_run.ps1`（-SkipBuild 可选）。
+- 日志：`out/client_probe.log`（headless: 行）、`out/srv_bt.log`（breakpoint 栈）、
+  `out/ds_clean_stdout.log`、`ds_clean_history_*.log`、`ds_autorestart.log`。
+- 工具：`out/headless_run.ps1`（-SkipBuild 可选）。
 
 ## 注意 / 坑
 
@@ -63,7 +63,7 @@
 - `ServerLog` 是异步的（队列 + worker）→ 崩溃瞬间不能用于取证；用 `fopen/fprintf/fflush` 同步写文件
   （`srv_bt.log`）。
 - 曾把 HKCU LocalDumps 注册表项写了（`HKCU\Software\Microsoft\Windows\Windows Error Reporting\LocalDumps\ProjectBoundarySteam-Win64-Shipping.exe`
-  → DumpFolder `RE\out\werdumps`, DumpType 2），没见效果；留着无害。
+  → DumpFolder `out\werdumps`, DumpType 2），没见效果；留着无害。
 - 时间线证据：client_msg_trace 里 261779453 `ClientBeKilled` 后 PC 的 Client RPC（InstigatedAnyDamage 等）在
   261779562 还有；之后到 ServerQuickRespawn(261782875) 没收到 `ClientRestart` 等；
   respawn 后 `OnRep_Pawn` 到了、`AcknowledgedPawn`(客户端内存) 仍 0 → 客户端没执行 ClientRestart_Implementation。
@@ -88,7 +88,7 @@
   - 其余相同：ClientRestart / ClientSetCameraMode x2 / ClientSetRotation / ClientRestartAtStartSpot / ClientMatchHasStarted
 - 下一步：查「是谁让 main 返回」——UE4 里多半是 GIsRequestingExit 被置（RequestExit / FatalError / 游戏自己的退出逻辑），
   可考虑 hook `FPlatformMisc::RequestExit` 或在 GEngine/GameInstance 退出路径上找调用者；也看 PBGameState_BP
-  ubergraph（`RE/out/src_pdata` 反编译）里 match_started 后本该做什么（手点流程是 ClientStartRoleSelection）。
+  ubergraph（`out/src_pdata` 反编译）里 match_started 后本该做什么（手点流程是 ClientStartRoleSelection）。
 
 ## 00:35 — 等 ClientSelectRole 修正后，match_started 前 RPC 序列与手点流程一致
 
@@ -417,15 +417,15 @@
 
 ## 12:33 — 试把 k2 反汇编流程搬到 PBGameMode_Rush_BP（未成功，进行中）
 
-- 素材：`RE/out/bp_extract/ProjectBoundary/Content/Online/GameMode/PBGameMode_Rush_BP.{uasset,uexp}`（uasset 7124B）。
+- 素材：`out/bp_extract/ProjectBoundary/Content/Online/GameMode/PBGameMode_Rush_BP.{uasset,uexp}`（uasset 7124B）。
 - 复刻 v518 补丁：复制为 `PBGameMode_Rush_BP_v518.uasset`，字节 8..9=0x360(864 LegacyUE3Version)，12..13=0x206(518 UE4Version)
   （GameState 的 v518 就是这样改的：原 head 全 0）。
-- 跑 `RE/thirdparty/UE-Explorer/UELibDump6.exe <patched.uasset> <out>`：
+- 跑 `thirdparty/UE-Explorer/UELibDump6.exe <patched.uasset> <out>`：
   能读头：`Names Count:133 Names Offset:193 Exports Count:13 Exports Offset:5340 Imports Count:53 Imports Offset:3856`；
   但**反序列化 BlueprintGeneratedClass 报错**：UDefaultProperty.DeserializeTagUE3 解析枚举值
   `/Game/Online/GameMode/PBGameMode_BP` 失败 → exit 1，没写出 exportsizes。
   （GameState BP 那次能过——可能它没有这种 default property，或者当时用了别的处理。）
-- 下一步：改 UELib 跳过/宽容该默认值解析，或用 CUE4Parse 源码自己读 export 表（cue4 src 在 RE/out/cue4）。
+- 下一步：改 UELib 跳过/宽容该默认值解析，或用 CUE4Parse 源码自己读 export 表（cue4 src 在 out/cue4）。
 
 ## 13:00 — PBGameMode_Rush_BP 字节码已反汇编（自解析 export 表）
 

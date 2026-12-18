@@ -58,16 +58,16 @@ AirTightnessPercentageFactor、WeaponPartMgr、CurrentBGMusicFadeVolume/Speed、
 
 | id | 负责 | 任务 | 产出 | 写作用域 |
 |---|---|---|---|---|
-| task-1 | onconfirm | OnConfirm (FUN_1415B7250) 还原方案（confirm queue 结构、push 方、helper 语义、FName） | RE/out/team/onconfirm.md | RE/out/team/onconfirm.md |
-| task-2 | killcam | StartKillCamera (0x15C55E0) + SetNormalNavigationConfig (0x15C2570) | RE/out/team/killcam.md | RE/out/team/killcam.md |
-| task-3 | popup | ExitTutorialPopUp (0x1712280) + PopUp (0x172A560) | RE/out/team/popup.md | RE/out/team/popup.md |
-| task-4 | fname | 解出 4 个 FName 阻塞（name pool / 候选名 / 探针） | RE/out/team/fname.md | RE/out/team/fname.md |
-| task-5 | pie | Slate/PIE 路径：6624 ConfirmPage（HasFocusedDescendants 崩） | RE/out/team/pie.md | RE/out/team/pie.md |
-| task-6 | misc | 剩余小件扫尾，挑最可行 1–2 个 | RE/out/team/misc.md | RE/out/team/misc.md |
+| task-1 | onconfirm | OnConfirm (FUN_1415B7250) 还原方案（confirm queue 结构、push 方、helper 语义、FName） | out/team/onconfirm.md | out/team/onconfirm.md |
+| task-2 | killcam | StartKillCamera (0x15C55E0) + SetNormalNavigationConfig (0x15C2570) | out/team/killcam.md | out/team/killcam.md |
+| task-3 | popup | ExitTutorialPopUp (0x1712280) + PopUp (0x172A560) | out/team/popup.md | out/team/popup.md |
+| task-4 | fname | 解出 4 个 FName 阻塞（name pool / 候选名 / 探针） | out/team/fname.md | out/team/fname.md |
+| task-5 | pie | Slate/PIE 路径：6624 ConfirmPage（HasFocusedDescendants 崩） | out/team/pie.md | out/team/pie.md |
+| task-6 | misc | 剩余小件扫尾，挑最可行 1–2 个 | out/team/misc.md | out/team/misc.md |
 | task-7 | lead | 整合：review 报告 → 改代码 → UBT/smoke → docs → commit/push | ue/…, docs/… | ue/Source/ProjectBoundary/, docs/ |
 | task-8 | lead | 本总结 + 讨论稿 | docs/archive/k2-status-summary.md | docs/ |
 
-协作规则：队员只做只读分析 + 写自己的 RE/out/team/<name>.md，**不改 ue/ 源码**（避免共享文件冲突）；
+协作规则：队员只做只读分析 + 写自己的 out/team/<name>.md，**不改 ue/ 源码**（避免共享文件冲突）；
 Lead 串行整合、构建、断言、commit。任务用 team_task_update claim/complete；缺的写清边界。
 
 ## 六、下一步选项（供讨论）
@@ -90,7 +90,7 @@ E. **维持现状 + 文档/复盘**：不再加码，把 handoff 文档交接。
 
 - **fname（task-4）完成**：4 个 FName 全局解出——TrySave=`K2_ShowSaveConfirmPage`、TryBack=`K2_TryBack`、
   TryReset=`K2_ShowResetConfirmPage`、UpdateMemberIcons=`K2_UpdateMemberIcons`（BSS 尾部 + `_initterm` 初始化 thunk）。
-  另产出 3071 条 `RE/out/team/fname_global_map.tsv` 全量 FName 地图。
+  另产出 3071 条 `out/team/fname_global_map.tsv` 全量 FName 地图。
 - **misc（task-6）完成**：`GetWeaponSlotPartMap`、`GetFloatOption` 两个可落地 + 其它 TODO 的边界证据。
 - Lead 已整合：新增 `UPBOptions::HasAnyChanged`；`TrySave/TryBack/TryReset/UpdateMemberIcons/GetWeaponSlotPartMap/GetFloatOption`
   6 个占位真实化 → **native 実装 17 → 23**（`PBRecompNativeExt2.cpp` TODO(F) 37 → 31）；smoke 断言全 1；

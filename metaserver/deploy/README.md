@@ -55,7 +55,7 @@ docker run -d -p 8000:8000 -p 6969:6969 -p 9000:9000/udp -p 9000:9000/tcp \
 
 ### 形态 B：全内置（Windows 机器，游戏文件就在本机）
 
-额外设置 `BOUNDARY_GAME_DIR=C:\Games\Boundary`，即可用 `/api/launch-match`
+额外设置 `BOUNDARY_GAME_DIR=<游戏根目录>`（如 `..\boundary-game`），即可用 `/api/launch-match`
 与房间流程在本机拉起 DS/客户端（原"本地一体化"形态，联机内测方便）。
 启动脚本见 `start-logic.cmd`。
 

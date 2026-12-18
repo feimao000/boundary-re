@@ -1,14 +1,21 @@
-﻿import struct, zlib, shutil, os, re, base64
+import os
+_REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+_RE = os.environ.get("RE_ROOT") or _REPO
+_GAME = os.environ.get("BOUNDARY_GAME_DIR") or os.path.normpath(os.path.join(_REPO, "..", "boundary-game"))
+_UE = os.path.join(_REPO, "ue")
+_UE427 = os.environ.get("UE427_ROOT") or os.path.join(os.environ.get("ProgramFiles", r"C:\Program Files"), "Epic Games", "UE_4.27")
+_BRT = os.environ.get("BRT_DIR") or os.path.join(_RE, "BRT")
+import struct, zlib, shutil, os, re, base64
 from cryptography.hazmat.primitives.asymmetric import rsa, padding
 from cryptography.hazmat.primitives import hashes
-g=r"C:\Users\USER\Desktop\边境项目\boundary-game\ProjectBoundary\Content\Paks"
-xml=open(r"C:\Users\USER\Desktop\边境项目\_work\pb\ours-key.xml", encoding="utf-8-sig").read()
+g=os.path.join(_GAME, "ProjectBoundary", "Content", "Paks")
+xml=open(os.path.join(_REPO, "patches", "ours-key.xml"), encoding="utf-8-sig").read()
 def xval(tag):
     m=re.search(r"<%s>([^<]+)</%s>" % (tag,tag), xml)
     return int.from_bytes(base64.b64decode(m.group(1)),'big')
 n,e,d_,p,q,dp,dq,iq = (xval(t) for t in ("Modulus","Exponent","D","P","Q","DP","DQ","InverseQ"))
 priv=rsa.RSAPrivateNumbers(p,q,d_,dp,dq,iq, rsa.RSAPublicNumbers(e,n)).private_key()
-src=r"C:\Users\USER\Desktop\Daily\RE\work\backup_pakchunk1002\pakchunk1002-WindowsClient.pak"
+src=os.path.join(_RE, "work", "backup_pakchunk1002", "pakchunk1002-WindowsClient.pak")
 dst=os.path.join(g,"pakchunk99999-WindowsClient.pak")
 shutil.copyfile(src,dst)
 size=os.path.getsize(dst)

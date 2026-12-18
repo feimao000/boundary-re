@@ -1,10 +1,17 @@
 # match_check.py -- C 阶段匹配校验器
 # 用法: python match_check.py <rva> <source.cpp> [--size N]
 # 流程: cl.exe /O2 编译 -> 提取 .text 字节 -> 与原始函数字节比对（掩码 rel32 位移）
+import os
+_REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+_RE = os.environ.get("RE_ROOT") or _REPO
+_GAME = os.environ.get("BOUNDARY_GAME_DIR") or os.path.normpath(os.path.join(_REPO, "..", "boundary-game"))
+_UE = os.path.join(_REPO, "ue")
+_UE427 = os.environ.get("UE427_ROOT") or os.path.join(os.environ.get("ProgramFiles", r"C:\Program Files"), "Epic Games", "UE_4.27")
+_BRT = os.environ.get("BRT_DIR") or os.path.join(_RE, "BRT")
 import subprocess, sys, os, re, tempfile, struct
 
-CL = r"C:\BuildTools\VC\Tools\MSVC\14.29.30133\bin\HostX64\x64\cl.exe"
-DUMPBIN = r"C:\BuildTools\VC\Tools\MSVC\14.29.30133\bin\HostX64\x64\dumpbin.exe"
+CL = (os.environ.get("PB_CL") or "cl.exe")
+DUMPBIN = (os.environ.get("PB_DUMPBIN") or "dumpbin.exe")
 EXE = r"_handoff\06-exe\ProjectBoundarySteam-Win64-Shipping.exe"
 
 def orig_bytes(rva, size):

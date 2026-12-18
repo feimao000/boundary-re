@@ -1,4 +1,11 @@
-﻿import hashlib
+import os
+_REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+_RE = os.environ.get("RE_ROOT") or _REPO
+_GAME = os.environ.get("BOUNDARY_GAME_DIR") or os.path.normpath(os.path.join(_REPO, "..", "boundary-game"))
+_UE = os.path.join(_REPO, "ue")
+_UE427 = os.environ.get("UE427_ROOT") or os.path.join(os.environ.get("ProgramFiles", r"C:\Program Files"), "Epic Games", "UE_4.27")
+_BRT = os.environ.get("BRT_DIR") or os.path.join(_RE, "BRT")
+import hashlib
 EXE=r"_handoff\06-exe\ProjectBoundarySteam-Win64-Shipping.exe"
 d=open(EXE,'rb').read()
 KEYOFF=0x49B8A80
@@ -7,8 +14,8 @@ N_be=int.from_bytes(raw[::-1],'big')     # 反转后当大端
 N_le=int.from_bytes(raw,'big')
 print("exe 内 512 字节前16:", raw[:16].hex(' '))
 
-g=r"C:\Users\USER\Desktop\边境项目\_handoff" # 占位
-paks=r"C:\Users\USER\Desktop\边境项目\boundary-game\ProjectBoundary\Content\Paks"
+g=os.path.join(_RE, "_handoff") # 占位
+paks=os.path.join(_GAME, "ProjectBoundary", "Content", "Paks")
 sig=open(paks+r"\pakchunk5-WindowsClient.sig",'rb').read()
 s=int.from_bytes(sig[12:524],'big')
 def pkcs1_ok(m, n):

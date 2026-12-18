@@ -18,9 +18,9 @@
 
 ### 1. AES key + pak 解密（docs/side-lines/pak-signing/pak-decryption.md）
 - 正式版 key `3E7BD41F8400267816B5949C2C19B300200F4CC256C39D6252C06F53D5231F6E`（旧版 `2AD908A6BE1F5BFAF35B1CAE0FB49D9AC53E971B4C280CC0948E5A1A716EB603`）
-- repak v0.2.3 13/13 pak 全解；清单 `RE/out/paklists/*.txt`。
+- repak v0.2.3 13/13 pak 全解；清单 `out/paklists/*.txt`。
 
-### 2. 资产提取（RE/out/bp_extract/…）
+### 2. 资产提取（out/bp_extract/…）
 - `PB_GameInstance` 是空壳（只有 BGM/加载屏/水印）。
 - 核心 = `PBGameState_BP`（`Content/Online/GameState/`，pakchunk0）。
 - `Online/` 全树已提取（pakchunk0+2）；菜单 GameMode/PlayerController 全是薄壳；lobby 逻辑在 native。
@@ -30,8 +30,8 @@
 - UELib(UE-Explorer 同库) 读不了它；**补丁副本** `PBGameState_BP_v518.uasset`：
   - `0x08` LegacyUE3Version=864
   - `0x0C` UE4Version=518（522 会触发 UELib 假设的额外 import 字段并崩）
-- 产物：`RE/out/PBGameState_BP.v518.exportsizes.txt`（UELibDump6 生成：name|offset|size；**导出表 1-based 顺序**）
-- UELib dump 工具：`RE/thirdparty/UE-Explorer/UELibDump*.exe` + 同名 `.config`（需 loadFromRemoteSources）。UE-Explorer GUI 因 UIPI 只读；**用它的 Eliot.UELib.dll 写 C# 程序**（`RE/out/UELibDump*.cs`，csc 编译）。
+- 产物：`out/PBGameState_BP.v518.exportsizes.txt`（UELibDump6 生成：name|offset|size；**导出表 1-based 顺序**）
+- UELib dump 工具：`thirdparty/UE-Explorer/UELibDump*.exe` + 同名 `.config`（需 loadFromRemoteSources）。UE-Explorer GUI 因 UIPI 只读；**用它的 Eliot.UELib.dll 写 C# 程序**（`out/UELibDump*.cs`，csc 编译）。
 - 导出数据：`SerialOffset` 是相对 "uasset+uexp 拼接" 的口径 → `uexpOff = SerialOffset − 13435`。
 
 ### 4. UFunction 导出布局（实测）
@@ -70,8 +70,8 @@
 - `UPBLobbyManager`(UGameInstanceSubsystem, 0x148)：OnLobby* 多播、beacon 指针 0x110/0x118/0x120 恒 null；公开 UFUNCTION 无发送函数。
 - sendto 调用点 7 个 → 追进去是 **TFTP**（"Connected for receive"/"TFTP file name too long"）→ 死路。lobby 发送是间接调用。
 - socket 簇 0x1e2xxxx–0x1e3xxxx（recvfrom=0x1e33e10，sendto=0x1e342e0，setsockopt/ioctlsocket…）→ 疑似 socket 抽象层。
-- exe 内嵌 **libprotobuf**（`D:\git\ProjectYin\Utility\proto\…`）；枚举出 **432 message / 913 字段**（account/chat/matchmaking/party/…），
-  **没有 lobby 模块** → lobby UDP 不是这套 proto 生成。名单 `RE/out/proto_schema_strings.txt`。
+- exe 内嵌 **libprotobuf**（第三方 ProjectYin 仓库的 `Utility\proto\…`）；枚举出 **432 message / 913 字段**（account/chat/matchmaking/party/…），
+  **没有 lobby 模块** → lobby UDP 不是这套 proto 生成。名单 `out/proto_schema_strings.txt`。
 - 常量锚（47585/1364020）在反编译源码里查不到；`MockGameServerURL`/`LogicServerURL` 不在 exe 字符串里。
 - 新线索：构造函数 `FUN_1416530e0` 给 `param_1[0x49]` 赋 FName **"LobbyNetDriver"**，其类 vtable=0x14499c400
   （25+ 项，NetDriver 风格，0x3002c40 像 TickDispatch）；vtable 只被构造函数引用；SDK 里无此类。
@@ -79,15 +79,15 @@
 - **Mock 下改枪配件生效**（BRT 下不生效）→ docs/side-lines/metaserver/mock-vs-brt-loadout.md：服务端 RPC 下发比 BRT profile hook 靠谱。
 
 ## 关键文件/路径
-- 仓库：`C:\Users\USER\Desktop\Daily\boundary-re`（main，818913b 已推）
+- 仓库：`boundary-re`（main，818913b 已推）
   - `docs/side-lines/pak-signing/pak-decryption.md`、`docs/k2/bytecode-reversing.md`、`docs/side-lines/metaserver/mock-vs-brt-loadout.md`、`docs/k2/disasm/`
   - `tools/k2disasm.py`、`tools/k2disasm_all.py`
-- 大产物（不在仓库）：`RE/out/` — `bp_extract/`、`disasm/`、`uelsrc/`、`cue4/`、`ue427src/`、`paklists/`、`proto_schema_strings.txt`
-- SDK：`RE/_handoff/01-sdk/ProjectBoundary_classes.hpp` / `_functions.cpp`
-- 反编译源码：`RE/out/src_pdata`（306465 个，FUN_<rva>.cpp，函数名是 VA 含 0x140000000：FUN_14<rva>）、`RE/out/src_named`
-- xrefs：`RE/out/xrefs.tsv`（只有 RIP 数据引用，**没有 call 目标**）
+- 大产物（不在仓库）：`out/` — `bp_extract/`、`disasm/`、`uelsrc/`、`cue4/`、`ue427src/`、`paklists/`、`proto_schema_strings.txt`
+- SDK：`_handoff/01-sdk/ProjectBoundary_classes.hpp` / `_functions.cpp`
+- 反编译源码：`out/src_pdata`（306465 个，FUN_<rva>.cpp，函数名是 VA 含 0x140000000：FUN_14<rva>）、`out/src_named`
+- xrefs：`out/xrefs.tsv`（只有 RIP 数据引用，**没有 call 目标**）
 - 反编译源码里字符串是 `&UNK_<VA>` 形式（不是字面量）→ 找字符串引用：先 exe 里找 VA，再搜 hex 地址
-- DS 日志：`RE/out/ds_log_20261216_091424.log` 等；diag DLL 在游戏目录
+- DS 日志：`out/ds_log_20261216_091424.log` 等；diag DLL 在游戏目录
 - 环境：DS/客户端当前不在跑；metaserver node 状态未知；本次全是静态工作。
 
 ## 下一步
@@ -105,4 +105,4 @@
   它的 this 不是 UPBLobbyManager（偏移到 0x330，manager 只有 0x148），待定类。
 - **修正**：beacon 不是死代码（有真实创建/初始化路径）；但 Mock 匹配抓包流程里 listener/host 仍为 null → 该路径没被触发。
   与自研 UDP 大厅（47584）是两套。`LobbyNetDriver` 两个构造函数(vtable 0x14499bc88 / 0x14499c400)无任何静态引用 → 走反射/工厂。
-- 新工具：RE/out/va_read.py（VA→串）、vtable_scan.py（数据指针引用）、annotate_vtable.py、rtti_scan.py（UE 无 RTTI）。
+- 新工具：out/va_read.py（VA→串）、vtable_scan.py（数据指针引用）、annotate_vtable.py、rtti_scan.py（UE 无 RTTI）。

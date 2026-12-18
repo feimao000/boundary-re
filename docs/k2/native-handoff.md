@@ -1,6 +1,6 @@
 # K2 native 占位真实化 · 手接文档（goal-53f6060a，rounds 1–17）
 
-## 工具（RE/out/ 下，repo 有 native_lookup.py 一份）
+## 工具（out/ 下，repo 有 native_lookup.py 一份）
 - `native_lookup.py <regex on class.method>` — 查 symbols_verified.tsv 的 thunk/native 行，打印对应反编译文件头与 call 列表。
 - `disasm_rva.py <addr> [len]` — capstone 反汇编（地址是 0x140000000 基准的 VA）。用于 src_index 里没有的 mid-code callee。
 - 数据：`symbols_verified.tsv`（class, method, name, thunk_rva, native_rva, hop, confidence, source）、`src_index.tsv`（start_rva → size, FUN_xxx.cpp）、`src_pdata/`、`sdk_schema.json`（props: name/type/off/size）、`functions_pdata.tsv`。
@@ -62,7 +62,7 @@
 
 ## round 24–27 更新（Agent Teams 整合后，2026-12-18 22:2x）
 
-详见 `docs/k2/progress.md` 的 round 24–27 各节与 `RE/out/team/*.md` 报告。新增 **11 个**占位真实化（17 → 28）：
+详见 `docs/k2/progress.md` 的 round 24–27 各节与 `out/team/*.md` 报告。新增 **11 个**占位真实化（17 → 28）：
 
 | 函数 | native / 要点 |
 |---|---|

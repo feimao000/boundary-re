@@ -1,6 +1,6 @@
 # UE 4.27 工程源码（commandlet）
 
-这是 `C:\UEProjects\ProjectBoundary` 的源码部分（不含从游戏解出的 `Content/`、`Intermediate/`、`Saved/`、`Binaries/`）。
+这就是 UE 4.27 工程目录 `ue/`（`ProjectBoundary.uproject` + `Source/` + `DefaultEngine.ini`；不含从游戏解出的 `Content/`、`Intermediate/`、`Saved/`、`Binaries/`）。
 
 ## 目录
 
@@ -28,21 +28,21 @@
 4. 之后各轮的补充（F 阶段 patch 16–46、深水区、native 字段……）**没有全部进补丁脚本**——重生成后需对照
    `docs/k2/progress.md` 各轮手动补回（或直接以仓库这份为准）。
 
-> 注：UE 工程侧 `C:\UEProjects\ProjectBoundary\Source\ProjectBoundary\PBGenerated.h` 与本仓库这份已同步
-> （2026-12-18 整理时对齐，并去掉了重复 include）。
+> 注：2026-12-18 整理时已把本仓库这份与当时 UE 工程侧副本对齐（并去掉了重复 include）；此后仓库 `ue/` 即源。
 
 ## 构建
 
 ```powershell
-# 需要把本目录放进一个本地短路径工程目录（如 C:\UEProjects\ProjectBoundary）
-# 并把解包出的 Content/GameData 相关资源放进去，再：
-& "C:\Users\<你>\Epic Games\UE_4.27\Engine\Build\BatchFiles\Build.bat" `
-    ProjectBoundaryEditor Win64 Development "C:\UEProjects\ProjectBoundary\ProjectBoundary.uproject" -waitmutex
+# 在仓库根执行；本目录就是 UE 工程（若路径过长/含中文，可把 ue\ 拷到短路径再建）
+# 先把解包出的 Content/GameData 相关资源放进 ue\Content\...
+$UE = $env:UE427_ROOT   # 默认 %ProgramFiles%\Epic Games\UE_4.27
+& "$UE\Engine\Build\BatchFiles\Build.bat" `
+    ProjectBoundaryEditor Win64 Development ue\ProjectBoundary.uproject -WaitMutex
 ```
 
 运行时（新增武器）：
 ```
-UE4Editor-Cmd.exe <uproject> -run=PBNewWeapon -stdout -log -unattended -nosplash
+%UE427_ROOT%\Engine\Binaries\Win64\UE4Editor-Cmd.exe ue\ProjectBoundary.uproject -run=PBNewWeapon -stdout -log -unattended -nosplash
 ```
 
 cook 参考 `docs/side-lines/nova-01/editor-pipeline.md`（注意：cook 前需把 `Content\UI` 挪走）。

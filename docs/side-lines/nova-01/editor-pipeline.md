@@ -6,8 +6,8 @@
 
 | 项 | 路径 |
 |---|---|
-| UE4.27.2 | `C:\Users\USER\Epic Games\UE_4.27` |
-| 工程 | `C:\UEProjects\ProjectBoundary` |
+| UE4.27.2 | `%UE427_ROOT%`（默认 `%ProgramFiles%\Epic Games\UE_4.27`）|
+| 工程 | `ue/`（仓库内；`.uproject` / `Source` 都在这里）|
 | 模块 | `Source/ProjectBoundary`（含 PBTypes.h + PBNewWeaponCommandlet）|
 | 编译 | `Engine\Build\BatchFiles\Build.bat ProjectBoundaryEditor Win64 Development <uproject>` |
 | cook | `UE4Editor-Cmd.exe <uproject> -run=cook -targetplatform=WindowsNoEditor -cookall -unversioned` |

@@ -9,7 +9,7 @@
 
 - **无头自动化环境**：`-nullrhi -autoopen=127.0.0.1:7777` + 游戏线程 `HeadlessFlowTick`
   （`ExecuteConsoleCommand("open ...")` → 等 `ClientSelectRole` → `ConfirmRoleSelection(FName("Vodka"))`）。
-  一键脚本 `RE/out/headless_run.ps1`。
+  一键脚本 `out/headless_run.ps1`。
 - 无头流程能走到 **match_started**，并把状态机推进到
   **RoleSelection → CountdownToStart → InProgress → WaitingPostRound**
   （需把 `FWindowsPlatformMisc::RequestExit / RequestExitWithStatus` 吞掉不让它退进程）。
@@ -22,7 +22,7 @@
   - `closesocket` 栈 hook（抓到 match 时 close 的栈）；`NtQueryInformationThread` 查线程起始地址；
     `thread_start.log` 线程清单。
   - `UEngine::Browse`/`UEngine::LoadMap` hook+计数（bc=1, lm=1 → 全程只在 DS 启动时被调）。
-  - GameMode BP 字节码反汇编：手写解析 export 表 → `k2disasm_gm.py` → `RE/out/gm_disasm/`（13 exports）。
+  - GameMode BP 字节码反汇编：手写解析 export 表 → `k2disasm_gm.py` → `out/gm_disasm/`（13 exports）。
     `K2_OnSetRoundState` = `local final ReceiveEndPlay(2482)` stub（主 ubergraph 在 ReceiveEndPlay 里）。
     （反汇编里 FName 很多没解析出来 → 可读性差。）
 

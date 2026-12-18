@@ -24,17 +24,17 @@
 
 | 项 | 值 |
 |---|---|
-| 游戏 | `C:\Users\USER\Desktop\边境项目\boundary-game\ProjectBoundary\` |
+| 游戏 | `<BOUNDARY_GAME_DIR>\ProjectBoundary\`（默认 `..\boundary-game`；环境变量见 `REPRODUCE.md`）|
 | 主 exe | `Binaries\Win64\ProjectBoundarySteam-Win64-Shipping.exe`（102,362,112 B，SHA256 `181C49FF…5843`）|
 | pak 目录 | `Content\Paks\`（12 官方 pak + 12 官方 sig）|
 | BRT DLL | `Binaries\Win64\Payload.dll`（1,703,936 B，BRT 联机房间系统，非反作弊，但 hook 大量函数）|
-| exe 备份 | `边境项目\_work\pb\exe-pristine.bak` |
-| sig 备份 | `C:\sig-backup\*.sig`（12 个官方）、`C:\bk\…\Paks\` |
-| Payload 备份 | `C:\payload-backup\Payload.dll` |
-| 我们的 RSA-4096 密钥 | `边境项目\_work\pb\ours-key.xml`；模数（小端 512B）`C:\BRT\ourmod.bin` |
-| 我们重签的 12 个 sig | `边境项目\_work\pb\*.sig` |
-| 逆向工作区 | `C:\Users\USER\Desktop\Daily\RE\`（纯 ASCII 路径）|
-| 上一任 AI 交接 | `边境项目\HANDOFF-换公钥-交接.md` |
+| exe 备份 | 游戏侧 `_work\pb\exe-pristine.bak`（历史布局；下同）|
+| sig 备份 | `<备份目录>\sig-backup\*.sig`（12 个官方）|
+| Payload 备份 | `<备份目录>\payload-backup\Payload.dll` |
+| 我们的 RSA-4096 密钥 | `patches\ours-key.xml`；模数（小端 512B）`<RE_ROOT>\BRT\ourmod.bin`（即 `BRT_DIR`）|
+| 我们重签的 12 个 sig | 游戏侧 `_work\pb\*.sig` |
+| 逆向工作区 | 仓库根（纯 ASCII 路径；见 `REPRODUCE.md`「路径约定」）|
+| 上一任 AI 交接 | 游戏侧 `HANDOFF-换公钥-交接.md` |
 
 分析工具：Ghidra 12.2 + JDK25、capstone、keystone、lief、pefile、Python 3.12、MSVC 14.44、x64dbg、rizin。
 
@@ -52,7 +52,7 @@ index 加密 AES-256-ECB
 key = 3E7BD41F8400267816B5949C2C19B300200F4CC256C39D6252C06F53D5231F6E
 footer 位于 EOF-204；indexSize 必须保持 repak 原值；bEncryptedIndex 在 EOF-205
 ```
-工具：`RE\tools\verify_pak.py`（可完整自检一个 pak）。
+工具：`tools\verify_pak.py`（可完整自检一个 pak）。
 
 ### 2.2 `.sig` 文件格式（完全解出）
 
@@ -117,7 +117,7 @@ sig 结构体   +0x00 version / +0x08+0x10+0x14 签名TArray
 ### 2.6 我们的重签能力（数学上完全正确）
 
 自建 RSA-4096 密钥对，对 12 个官方 pak 重签 sig：
-**12/12 通过 PKCS#1 结构检查 + 摘要匹配检查**（`RE\tools\verify_oursigs.py` 可复现）。
+**12/12 通过 PKCS#1 结构检查 + 摘要匹配检查**（`tools\verify_oursigs.py` 可复现）。
 
 ---
 
@@ -146,7 +146,7 @@ sig 结构体   +0x00 version / +0x08+0x10+0x14 签名TArray
 | — | jle 翻转成 jg（1 字节） | 官方 | ❌ 崩（同上：官方全走失败分支）|
 | — | **仅 NOP jle（6 字节）** | 官方 | ✅ 正常（当前部署态）|
 
-**当前部署**：`RE\out\patched_jleonly.exe`（仅 NOP jle，哈希 564DB72F…），官方 sig ×12，无 pakchunk99，无残留进程。
+**当前部署**：`out\patched_jleonly.exe`（仅 NOP jle，哈希 564DB72F…），官方 sig ×12，无 pakchunk99，无残留进程。
 
 ---
 
@@ -217,55 +217,46 @@ pak 句柄数（psutil open_files 过滤 .pak）→ 健康基线 = 12，目标 =
 
 ## 7. 目录结构
 
-### `C:\Users\USER\Desktop\Daily\RE\`（逆向主工作区，纯 ASCII）
+### 逆向工作区（仓库根；纯 ASCII；当前布局见 `REPRODUCE.md`「路径约定」）
+
+> 下面是 2026-12-13 当时的布局；现在 `tools/` `ghidra/` `patches/` `docs/` 已收进仓库，
+> `out/` `work/` `_handoff/` `thirdparty/` 仍是仓库根下的不入库目录。
 
 ```
-├─ _handoff\06-exe\ProjectBoundarySteam-Win64-Shipping.exe   分析用副本
-├─ out\
-│  ├─ src_pdata\            逐函数反编译 .cpp（中断于 ~201,728 个，可续跑）
-│  ├─ src_pdata_51859.zip   首批留档（51,859 函数 / 9.19M 行 / 80MB）
-│  ├─ functions_pdata.tsv   306,465 条权威函数边界（.pdata）
-│  ├─ symbols_verified.tsv  19,213 条 类::方法 符号
-│  ├─ symbol_map.tsv        2,034 条已命名映射
-│  ├─ xrefs.tsv             871,733 条 RIP 相对引用
-│  ├─ index_pakchunk5.bin / toc_pakchunk5.bin   官方 index 明文
-│  └─ patched_*.exe         这次各种补丁 exe（jleonly 为当前部署版）
-├─ tools\                   verify_pak.py / make_sig.py / verify_key.py /
-│                           verify_oursigs.py / build_stub.py / patch_cave.py /
-│                           stub.bin / vt_check.py / dump_pubkey.py …
-├─ scripts\                 Ghidra 导出脚本（PdataExport.java 等，可续跑导出）
-├─ work\                    Ghidra 工程、日志、临时
-├─ thirdparty\              Ghidra 12.2 / JDK 25 / rizin / x64dbg
-├─ docs/side-lines/pak-signing/toc-findings.md     pak 容器结论
-├─ docs/side-lines/pak-signing/sig-findings.md     sig 格式与验签链结论
-├─ docs/side-lines/pak-signing/key-swap-result.md  换公钥失败实验记录
-└─ db\ orig\ reports\       空/备用
+├─ _handoff/06-exe/ProjectBoundarySteam-Win64-Shipping.exe   分析用副本（自行放置）
+├─ out/                     逐函数反编译 / 符号 / 中间产物（不入库）
+├─ tools/                   verify_pak.py / make_sig.py / verify_key.py / …
+├─ ghidra/                  Ghidra 导出脚本（PdataExport.java 等）
+├─ patches/                 apply_patch.py / sign_pak.py / ours-key.xml
+├─ work/                    Ghidra 工程、日志、临时（不入库）
+├─ thirdparty/              Ghidra 12.2 / JDK 25 / rizin / x64dbg（自行放置）
+├─ docs/side-lines/pak-signing/…   pak 容器 / sig / 换公钥结论
+└─ scripts/ → ghidra/       （旧名；现在叫 ghidra/）
 ```
 
-### `C:\Users\USER\Desktop\边境项目\`（游戏侧，中文路径）
+### 游戏侧 `<BOUNDARY_GAME_DIR>`（当时的目录，中文路径）
 
 ```
 ├─ boundary-game\ProjectBoundary\
-│  ├─ Binaries\Win64\       Shipping.exe（当前=patched_jleonly）+ Payload.dll
+│  ├─ Binaries\Win64\       Shipping.exe（当时=patched_jleonly）+ Payload.dll
 │  └─ Content\Paks\         12 官方 pak + 12 官方 sig
 ├─ _work\
-│  ├─ pb\                   ours-key.xml / 重签 sig ×12 / exe-pristine.bak
+│  ├─ pb\                   ours-key.xml（已收进 patches/）/ 重签 sig ×12 / exe-pristine.bak
 │  ├─ packtest\ stageprobe\ 上一任的自制 pak 试验场
 │  └─ *.log / *.err         历次运行日志（数百个）
 ├─ _dev\sigprobe\           上一任的探针工具链（Payload 代理 DLL）
 ├─ HANDOFF-换公钥-交接.md   上一任交接
-├─ PLAN-换公钥方案.md       （该方案已被这次实验证伪）
-└─ docs/k2/task-full-opensource.md         主线任务书
+└─ PLAN-换公钥方案.md       （该方案已被这次实验证伪）
 ```
 
-### 其它盘符
+### 其它历史备份（原在别的盘符；非仓库内容）
 
 ```
-C:\payload-backup\Payload.dll      原版 BRT DLL
-C:\sig-backup\*.sig                12 官方 sig
-C:\bk\ProjectBoundary\Content\Paks\  原始备份（勿动）
-C:\BRT\ourmod.bin                  我们的模数（小端 512B）
-C:\BRT\openlog.txt / bypass.flag   探针日志/开关
+<备份目录>\payload-backup\Payload.dll      原版 BRT DLL
+<备份目录>\sig-backup\*.sig                12 官方 sig
+<备份目录>\bk\ProjectBoundary\Content\Paks\  原始备份（勿动）
+<RE_ROOT>\BRT\ourmod.bin                  我们的模数（小端 512B；BRT_DIR）
+<RE_ROOT>\BRT\openlog.txt / bypass.flag   探针日志/开关
 ```
 
 ---
@@ -273,14 +264,15 @@ C:\BRT\openlog.txt / bypass.flag   探针日志/开关
 ## 8. 环境恢复命令（每次实验后必做）
 
 ```powershell
-$g="C:\Users\USER\Desktop\边境项目\boundary-game\ProjectBoundary\Binaries\Win64"
-$p="C:\Users\USER\Desktop\边境项目\boundary-game\ProjectBoundary\Content\Paks"
-$pb="C:\Users\USER\Desktop\边境项目\_work\pb"
+$g="$env:BOUNDARY_GAME_DIR\ProjectBoundary\Binaries\Win64"
+$p="$env:BOUNDARY_GAME_DIR\ProjectBoundary\Content\Paks"
+$pb="$env:BOUNDARY_GAME_DIR\_work\pb"      # 历史：旧的 exe-pristine.bak 等备份
+$bk="<备份目录>"                            # 历史：payload-backup / sig-backup 所在目录
 Get-Process -Name "ProjectBoundarySteam-Win64-Shipping" -EA SilentlyContinue | Stop-Process -Force
 Start-Sleep -Seconds 3
 Remove-Item "$g\Payload_real.dll" -Force -EA SilentlyContinue
-Copy-Item "C:\payload-backup\Payload.dll" "$g\Payload.dll" -Force
-Get-ChildItem "C:\sig-backup\*.sig" | ForEach-Object { Copy-Item $_.FullName "$p\$($_.Name)" -Force }
+Copy-Item "$bk\payload-backup\Payload.dll" "$g\Payload.dll" -Force
+Get-ChildItem "$bk\sig-backup\*.sig" | ForEach-Object { Copy-Item $_.FullName "$p\$($_.Name)" -Force }
 Copy-Item "$pb\exe-pristine.bak" "$g\ProjectBoundarySteam-Win64-Shipping.exe" -Force
 Remove-Item "$p\pakchunk99-*" -Force -EA SilentlyContinue
 # 校验: exe SHA256 == 181C49FFB522B3EB01014C84FD9D3A2A5C0B66AE80A6A6ADDFF4BDD6F8125843

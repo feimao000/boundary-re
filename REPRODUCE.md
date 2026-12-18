@@ -4,19 +4,41 @@
 但**所有能重新生成它们的脚本都在这里**。下面是完整链路。
 文档入口见 [`docs/README.md`](docs/README.md)；当前状态见 [`docs/STATUS.md`](docs/STATUS.md)。
 
-## 0. 前提
+## 0. 前提与路径约定
 
 - 自备《边境》(Boundary) 正版游戏，Steam Build 14530908
   - 主 exe: `ProjectBoundarySteam-Win64-Shipping.exe`
   - 大小 102,362,112 B，SHA256 `181C49FFB522B3EB01014C84FD9D3A2A5C0B66AE80A6A6ADDFF4BDD6F8125843`
   - 校验脚本/清单见 `patches/` 与 `docs/reference/project-report.md`
-- 环境：Windows x64、Python 3.12（capstone、pefile、pycryptodome 等）、
-  UE 4.27.2（`C:\Users\<你>\Epic Games\UE_4.27`）、Ghidra 12.2 + JDK、Node.js（跑本地 meta 服务器）、
-  repak（V11 打包，见 `thirdparty/README.md`）
-- 本仓库脚本里有些写死的本机路径，已用占位符 `C:\Users\USER\...` 表示（`USER` = 你的 Windows 账户名）。
-  复现前请把 `USER` 替换成你自己的账户名（例如 `C:\Users\Alice\Desktop\Daily\RE`）。
-  涉及：`tools/`、`ghidra/` 的批处理、`docs/` 里的示例路径。
-  （2026-12-18 整理：残留的账户名已全部统一为 `USER` 占位符；`RE/out`、`RE/work` 等是工作区外部路径，不在仓库内。）
+- 环境：Windows x64、Python 3.12（capstone、pefile、pycryptodome 等）、UE 4.27.2、Ghidra 12.2 + JDK、
+  Node.js（跑本地 meta 服务器）、repak（V11 打包，见 `thirdparty/README.md`）
+
+### 路径约定（clone 后直接可用；没有写死的绝对路径）
+
+**仓库根 = 工作区根**；本仓库文档与脚本里的相对路径都相对仓库根。
+
+| 路径 | 用途 | 是否入库 |
+|---|---|---|
+| `out/` | 反编译 / 符号 / SDK 衍生 / kismet / 中间产物 | 不入库（.gitignore）|
+| `work/` | Ghidra 工程、临时、备份 | 不入库 |
+| `_handoff/` | 手工放置的输入：`01-sdk/`（Dumper-7 SDK）、`06-exe/ProjectBoundarySteam-Win64-Shipping.exe` 等 | 不入库 |
+| `thirdparty/` | 第三方工具（Ghidra / JDK / repak / …，见 `thirdparty/README.md`）| 不入库 |
+| `ue/` | UE 4.27 工程（`.uproject` + `Source/` + `DefaultEngine.ini`）；构建产物 `ue/Saved`、`ue/Intermediate`、`ue/Binaries` | **入库**（`Source` 等）|
+| `tools/` `ghidra/` `patches/` `modtools/` `metaserver/` | 源码与脚本 | **入库** |
+
+外置路径走环境变量（都有默认值，通常不用设）：
+
+| 环境变量 | 含义 | 默认 |
+|---|---|---|
+| `RE_ROOT` | 工作区根 | 仓库根 |
+| `BOUNDARY_GAME_DIR` | 游戏根目录（`ProjectBoundary\Binaries\Win64\…exe` 所在）| `<仓库>/../boundary-game` |
+| `UE427_ROOT` | UE 4.27 安装目录 | `%ProgramFiles%\Epic Games\UE_4.27` |
+| `BRT_DIR` | BRT 相关外部文件（`ourmod.bin` 等）| `<RE_ROOT>/BRT` |
+| `PB_CL` / `PB_DUMPBIN` / `PB_LLVM_OBJDUMP` | C 阶段编译对拍工具（可选）| `cl.exe` / `dumpbin.exe` / `llvm-objdump.exe`（PATH）|
+
+- 若生成物/工具在别的目录（例如旧工作区 `../RE`）：`set RE_ROOT=..\RE` 即可，无需改代码（仍是相对路径）。
+- Ghidra 批处理假定 `thirdparty/ghidra_12.2_PUBLIC`、`thirdparty/jdk-25.0.5.1+2`（按实际版本改 `ghidra/*.bat` 顶部即可）。
+- 脚本里的 `C:\Program Files` 只是 `ProgramFiles` 环境变量取不到时的兜底系统路径，不是个人路径。
 
 ## 1. 解包 / 分析（可选）
 
@@ -44,16 +66,17 @@
 - 给游戏 exe 打 12 字节补丁（换公钥/验签旁路）：`patches/apply_patch.py`（先校验 SHA256）
 - 打包后签名：`python patches/sign_pak.py <pak> --key patches/ours-key.xml`
 - 验签/部署：`patches/verify_sig.py`、`patches/verify_deploy.py`、`patches/deploy.ps1`
-- 格式与补丁语义：`docs/side-lines/pak-signing/branch-package/SIG_FORMAT.md`、`PATCHES.md`、`docs/side-lines/pak-signing/toc-findings.md`、`docs/side-lines/pak-signing/sig-findings.md`
+- 格式与补丁语义：`docs/side-lines/pak-signing/branch-package/SIG_FORMAT.md`、`PATCHES.md`、
+  `docs/side-lines/pak-signing/toc-findings.md`、`docs/side-lines/pak-signing/sig-findings.md`
 
 ## 5. 编辑资源（UE 4.27）
 
-- 工程：`ue/`（`.uproject`、`Source/`、`DefaultEngine.ini`）
+- 工程：`ue/`（`ProjectBoundary.uproject`、`Source/`、`DefaultEngine.ini`）——它本身就是一个可构建的 UE 工程目录
 - 参考 `docs/side-lines/nova-01/editor-pipeline.md`：
-  - 建 `C:\UEProjects\ProjectBoundary`（本地短路径），把 `ue/Source` 等拷进去
-  - 把解包出来的 `Content/GameData/...` 需要的表放进去
-  - Build：`Engine\Build\BatchFiles\Build.bat ProjectBoundaryEditor Win64 Development <uproject>`
-  - 新增武器：`UE4Editor-Cmd.exe <uproject> -run=PBNewWeapon -stdout -log -unattended -nosplash`
+  - 直接用 `ue\ProjectBoundary.uproject` 当工程；若路径太长/含中文，可把 `ue\` 拷到本地短路径（如 `<你的目录>\UEProjects\ProjectBoundary`）
+  - 把解包出来的 `Content/GameData/...` 需要的表放到 `ue\Content\...`
+  - Build：`%UE427_ROOT%\Engine\Build\BatchFiles\Build.bat ProjectBoundaryEditor Win64 Development ue\ProjectBoundary.uproject -WaitMutex`
+  - 新增武器：`%UE427_ROOT%\Engine\Binaries\Win64\UE4Editor-Cmd.exe ue\ProjectBoundary.uproject -run=PBNewWeapon -stdout -log -unattended -nosplash`
   - Cook：`UE4Editor-Cmd.exe <uproject> -run=cook -targetplatform=WindowsNoEditor -cookall -unversioned ...`
     （cook 前把 `Content\UI` 挪走，否则可能失败）
   - 用 repak 打包 + `sign_pak.py` 签名 + 部署到游戏 `Content\Paks\pakchunk1000-WindowsClient.pak`(+`.sig`)
@@ -70,7 +93,8 @@
 
 新武器在 UI 显示“未解锁”是因为原生 `HasItem` 查的默认 `OwnedItems` 清单里没有新 ID。
 把 `PBArmoryManager::HasItem` 入口（exe 偏移 `0x16CD3A0`）改成 `mov al,1; ret`
-（`b0 01 c3`）即可让所有物品都判定为已拥有。工具：`tools/patch_unlock_hasitem.py`。
+（`b0 01 c3`）即可让所有物品都判定为已拥有。工具：`tools/patch_unlock_hasitem.py`
+（默认找 `<BOUNDARY_GAME_DIR>/ProjectBoundary/Binaries/Win64/...exe`，也可传路径参数）。
 原版 exe 备份：exe 同目录 `.orig` 与 `work/exe_backup_shipping_original.exe`（不在仓库内）。
 
 ## 8. 本地 meta 服务器

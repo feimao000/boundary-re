@@ -88,9 +88,9 @@ c) 继续逆向客户端 join 的触发条件（K2_OnReciveLogicServerCall 的 B
 
 ## 调试工具（这次沉淀）
 
-- `RE/tools/test_gate_match.py` — 门服协议测试客户端（Start/Query/Stop）
-- `RE/tools/udp7777_probe.py` — DS 端口 UDP 探针（验证 travel 尝试）
-- `RE/out/poll_client.ps1` — 客户端全端口连接轮询器
+- `tools/test_gate_match.py` — 门服协议测试客户端（Start/Query/Stop）
+- `tools/udp7777_probe.py` — DS 端口 UDP 探针（验证 travel 尝试）
+- `out/poll_client.ps1` — 客户端全端口连接轮询器
 - metaserver `/api/debug/gate-push` — 向在线客户端推送任意 ServerCall（黑盒试探）
 - metaserver `captures/` — 门服全 RPC 字节抓包
 

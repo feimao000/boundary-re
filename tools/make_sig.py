@@ -1,4 +1,11 @@
-﻿# -*- coding: utf-8 -*-
+import os
+_REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+_RE = os.environ.get("RE_ROOT") or _REPO
+_GAME = os.environ.get("BOUNDARY_GAME_DIR") or os.path.normpath(os.path.join(_REPO, "..", "boundary-game"))
+_UE = os.path.join(_REPO, "ue")
+_UE427 = os.environ.get("UE427_ROOT") or os.path.join(os.environ.get("ProgramFiles", r"C:\Program Files"), "Epic Games", "UE_4.27")
+_BRT = os.environ.get("BRT_DIR") or os.path.join(_RE, "BRT")
+# -*- coding: utf-8 -*-
 """make_sig.py - 为任意 pak 生成结构合法的 .sig
 格式: [12字节头: magic 0x73832DAA | ver 1 | 0x200] [516字节未知/保留] [cnt x u32 CRC32(64KB块)]
 cnt = ceil(pakSize / 65536)
@@ -26,7 +33,7 @@ def make(pak, out, fill=b'\x00', template=None):
     print("  %s: pak=%d  chunks=%d  表=%d B  sig总长=%d" % (os.path.basename(out), size, n, len(tbl), HDR_TOTAL+len(tbl)))
 
 if __name__ == '__main__':
-    g = r"C:\Users\USER\Desktop\边境项目\boundary-game\ProjectBoundary\Content\Paks"
+    g = os.path.join(_GAME, "ProjectBoundary", "Content", "Paks")
     print("=== 验证：用生成器复现官方 CRC 表 ===")
     for name in ('pakchunk5-WindowsClient','pakchunk2optional-WindowsClient'):
         tbl,n,size = crc_table(os.path.join(g,name+'.pak'))

@@ -1,7 +1,14 @@
-﻿import hashlib, glob, os
-pb = r"C:\Users\USER\Desktop\边境项目\_work\pb"
-paks = r"C:\Users\USER\Desktop\边境项目\boundary-game\ProjectBoundary\Content\Paks"
-our = open(r"C:\BRT\ourmod.bin",'rb').read()
+import os
+_REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+_RE = os.environ.get("RE_ROOT") or _REPO
+_GAME = os.environ.get("BOUNDARY_GAME_DIR") or os.path.normpath(os.path.join(_REPO, "..", "boundary-game"))
+_UE = os.path.join(_REPO, "ue")
+_UE427 = os.environ.get("UE427_ROOT") or os.path.join(os.environ.get("ProgramFiles", r"C:\Program Files"), "Epic Games", "UE_4.27")
+_BRT = os.environ.get("BRT_DIR") or os.path.join(_RE, "BRT")
+import hashlib, glob, os
+pb = os.path.join(_RE, "work", "pb")
+paks = os.path.join(_GAME, "ProjectBoundary", "Content", "Paks")
+our = open(os.path.join(_BRT, "ourmod.bin"),'rb').read()
 print("ourmod.bin: %d 字节, 前16=%s" % (len(our), our[:16].hex(' ')))
 N = int.from_bytes(our[::-1],'big')   # 反转→大端
 print("N bit 长度:", N.bit_length())

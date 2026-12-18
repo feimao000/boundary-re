@@ -50,7 +50,7 @@ beacon 登录后，客户端 `APBGameState` 的 0.5s 重试 tick（`FUN_165e5b0`
   `FUN_165d8a0`（ConnectToLobby：attempt + DestSessionId 成败）、`FUN_165e5b0`（GameState 重试 tick，含 null-this guard）。
 - DS 侧 ROOM-DIAG（LobbyDiagnostics.cpp）：每 tick 记录 APBGameState 的
   MatchSubState/RoundState/round/SelectedRoleRemainingTime/AssignedMatchID + FName 槽 0x145c86310 原始值。
-- 日志：`RE/out/client_probe.log`（+client_timeline.log 带时间戳）；DS：`RE/out/ds_clean_stdout.log`（+ds_timeline.log）。
+- 日志：`out/client_probe.log`（+client_timeline.log 带时间戳）；DS：`out/ds_clean_stdout.log`（+ds_timeline.log）。
 
 ## 官方房间时间线（首次完整测量，2026-12-16 14:34-14:35 一局）
 ```
@@ -124,8 +124,8 @@ BRT 的房间**换角色/换枪的时机**与**自动复活计时**是两条独�
   （即"谁持有计时器"这个问题的官方答案：**挂在状态对象上，随状态对象生命周期走**）
 
 ## 工程位置
-- DS 侧改动：`RE/work/ProjectRebound-src/ProjectReboundMainDLL/Server/RoundManager.cpp`（RegisterServer 补丁）
-- 客户端侧改动：`RE/work/ProjectRebound-src/ProjectReboundMainDLL/Core/Entry.cpp`（探针 + null-this guard）
+- DS 侧改动：`work/ProjectRebound-src/ProjectReboundMainDLL/Server/RoundManager.cpp`（RegisterServer 补丁）
+- 客户端侧改动：`work/ProjectRebound-src/ProjectReboundMainDLL/Core/Entry.cpp`（探针 + null-this guard）
 - 构建：`MSBuild Payload.vcxproj /p:Configuration=Release /p:Platform=x64 /p:PlatformToolset=v143`
   （工程写 v145 但机器只有 v143=MSVC 14.44，需覆盖）；产物 `x64/Release/Payload.dll` 经 dxgi 代理注入。
 - 静态逆向依据：docs/side-lines/metaserver/lobby-beacon-path.md（vtable 定位 / RegisterServer 链 / ConnectToLobby / 端口+1）。

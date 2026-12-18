@@ -1,4 +1,11 @@
 # -*- coding: utf-8 -*-
+import os
+_REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+_RE = os.environ.get("RE_ROOT") or _REPO
+_GAME = os.environ.get("BOUNDARY_GAME_DIR") or os.path.normpath(os.path.join(_REPO, "..", "boundary-game"))
+_UE = os.path.join(_REPO, "ue")
+_UE427 = os.environ.get("UE427_ROOT") or os.path.join(os.environ.get("ProgramFiles", r"C:\Program Files"), "Epic Games", "UE_4.27")
+_BRT = os.environ.get("BRT_DIR") or os.path.join(_RE, "BRT")
 """UE4.27 Kismet bytecode disassembler for Boundary (unversioned cook).
 
 Port of CUE4Parse's Kismet expression reader (EExprToken.cs / KismetExpression.cs / FKismetArchive.cs).
@@ -6,7 +13,7 @@ Inputs: PBGameState_BP uasset (names), .uexp, exportsizes list.
 """
 import struct, sys, io
 
-OUT = r"C:\Users\USER\Desktop\Daily\RE\out"
+OUT = os.path.join(_RE, "out")
 UASSET = OUT + r"\PBGameMode_Rush_BP_v518.uasset"
 UEXP = OUT + r"\bp_extract\ProjectBoundary\Content\Online\GameMode\PBGameMode_Rush_BP.uexp"
 SIZES = OUT + r"\PBGameMode_Rush_BP.v518.exportsizes.txt"

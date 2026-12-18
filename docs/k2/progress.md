@@ -3,8 +3,8 @@
 2026-12-17 22:46。接 `docs/k2/sdkcompile-summary.md`（8 类 / 59 函数对 Dumper SDK 头编译通过）。
 
 ## 环境（本轮实测）
-- UE 4.27：`C:\Users\USER\Epic Games\UE_4.27\`（Engine/Build/BatchFiles/Build.bat 存在）
-- 工程：`C:\UEProjects\ProjectBoundary\ProjectBoundary.uproject`
+- UE 4.27：`%UE427_ROOT%`（默认 `%ProgramFiles%\Epic Games\UE_4.27`；`Engine/Build/BatchFiles/Build.bat` 存在）
+- 工程：`ue/ProjectBoundary.uproject`
   模块：`ProjectBoundary`（Engine, UMG, Slate, SlateCore, CommonUI, GameplayAbilities, Niagara, Json …）
   + `PBDataTable`。`PBGenerated.h`（412 KB，mod 工具自动生成）把 Dumper SDK 的原生类型
   转成 UCLASS：有 `APBPlayerState`、`APBGameState`、`UPBUserWidget`、`APBGameMode_Menu` …
@@ -17,7 +17,7 @@
 - `PBRecompGameModeMenuBP.h`
 - `PBRecompGameModeMenuBP.cpp`
 
-内容（来自 `RE/out/k2cpp/sdk_compile_test_PBGameMode_Menu_BP_ubergraph.cpp` 的 SDK 类型版）：
+内容（来自 `out/k2cpp/sdk_compile_test_PBGameMode_Menu_BP_ubergraph.cpp` 的 SDK 类型版）：
 ```cpp
 UCLASS()
 class APBGameMode_Menu_BP_C : public APBGameMode_Menu
@@ -263,7 +263,7 @@ E 阶段现 **7/8 个 SDK 类**进 UE 工程；只剩 `PBGameState_Tutorials_BP`
   logic 里 delegate 声明 `TDelegate<void(FName)>` 漏替换 → FScriptDelegate
 
 构建：首轮 exit 6（4 类错误），修后 exit 0，4 actions，27.60 s。
-**E 阶段达成：8/8 个 SDK 覆盖类（59 函数）都在 C:\UEProjects\ProjectBoundary 的 UE4.27 Editor target 里编译通过。**
+**E 阶段达成：8/8 个 SDK 覆盖类（59 函数）都在 `ue/` 的 UE4.27 Editor target 里编译通过。**
 
 ### 诚实边界（E 完成 = 编译级）
 - 全部是编译通过；没有任何运行时/编辑器实例化验证（F 阶段尚未开始）。
@@ -280,11 +280,11 @@ E 阶段现 **7/8 个 SDK 类**进 UE 工程；只剩 `PBGameState_Tutorials_BP`
 ## F 起步：UE4Editor-Cmd 真跑 reflection smoke test（2026-12-17 23:25）
 新增 `PBRecompSmokeCommandlet.h/.cpp`（`UPBRecompSmokeCommandlet : UCommandlet`）：
 对 8 个移植类各做 `XXX::StaticClass()` → `GetDefaultObject()` → `NewObject<UObject>(GetTransientPackage(), C)`
-→ `IsA(C)`，结果写 `C:\UEProjects\ProjectBoundary\Saved\PBRecompSmoke.txt`。
+→ `IsA(C)`，结果写 `ue/Saved/PBRecompSmoke.txt`。
 
 执行：
 ```
-UE4Editor-Cmd.exe C:\UEProjects\ProjectBoundary\ProjectBoundary.uproject -run=PBRecompSmoke -stdout -unattended -nosplash -log
+UE4Editor-Cmd.exe ue\ProjectBoundary.uproject -run=PBRecompSmoke -stdout -unattended -nosplash -log
 ```
 结果（Saved/PBRecompSmoke.txt，实测）：
 ```
@@ -744,9 +744,9 @@ UMG_CommonSetting_InRange · UMG_CommonSetting · Effect_WinBoard · Effect_SubW
   UMG_SettingPageBase.InitializeSubPageCard）。
 - 根因：`context(...) → Member += RHS` 的 flatten 分支把整个 tail（含 `+= RHS`）替换成了 `A->Member`。
 - 修复：无调用尾区只消费首个标识符 token（bend=匹配到首 token 为止），保留后续运算符。
-- 已同步 `RE\out\k2cpp.py` → `boundary-re\tools\k2cpp.py`（未提交前即本 commit）。
+- 已同步 `out\k2cpp.py` → `boundary-re\tools\k2cpp.py`（未提交前即本 commit）。
 
-### 草稿产出（`RE\out\k2cpp\stub8\<类>\*.cpp`；PC 标注 disasm 在 `stub8_disasm\<类>\*.dis.txt`）
+### 草稿产出（`out\k2cpp\stub8\<类>\*.cpp`；PC 标注 disasm 在 `stub8_disasm\<类>\*.dis.txt`）
 | 类 | 有字节码函数 | 语句数 | 备注 |
 |---|---|---|---|
 | FL_PlaySoundFunction | 13 | 104 | 全是「GetGameInstanceSubsystem(PBSoundManager)→IsValid→转发同名方法」薄封装 |
@@ -866,7 +866,7 @@ k2disasm_all.script_of 的导出头解析直接取 script。
 - ConfirmOptionArray 的 CONFIRM/CANCEL 用 NSLOCTEXT 近似（reset 页原本是 generic LOCTEXT key），save 页 StringTable key 忠实。
 - PopUp/TrySave/TryReset/ExitRange/PushInGameMenu 等仍为 native 占位（record-only 或 log）——native 反编译不在本轮范围。
 - PlayerController_BP_C（90 函数/619 语句）与 UUMG_InGameUI_HitTargetFeedbackFork_C（20 函数/215 语句）未还原，留 round 3；
-  5 个大函数（两 ubergraph 等）已用放宽判据（ENDOFSCRIPT 收尾）恢复字节码（RE\out\k2cpp\stub8_fix）。
+  5 个大函数（两 ubergraph 等）已用放宽判据（ENDOFSCRIPT 收尾）恢复字节码（out\k2cpp\stub8_fix）。
 
 ### 下一步（round 3）
 1. HitTargetFeedbackFork 全 20 函数还原 + PCR 成员接线。
@@ -1162,7 +1162,7 @@ k2disasm_all.script_of 的导出头解析直接取 script。
   `ExecuteUbergraph(int 7450)`、K2_StopThirdPersonCamera 是 7455；round 10 误把「块语句偏移」7395/7368
   当成 entry 写进 switch case 和路由函数。本轮改回 `case 7450 / case 7455`，
   `K2_StartThirdPersonCamera() -> ExecuteUbergraph(7450)`、`K2_StopThirdPersonCamera() -> ExecuteUbergraph(7455)`。
-  新增审计脚本 `RE/out/pc_entry_audit.py`：从 stub disasm 抓 46 个 entry 字面量，核对 switch case 与
+  新增审计脚本 `out/pc_entry_audit.py`：从 stub disasm 抓 46 个 entry 字面量，核对 switch case 与
   路由函数里的 ExecuteUbergraph 实参（当前 0 个不在真实 entry 集合的 case、0 个路由实参错误）。
 - **SetInputValue 签名纠错**：stub disasm 无 `letpersistent … := 参数`（没有入参）→ 把
   `SetInputValue(float F,float U,float R)` 改成 `SetInputValue()`，去掉未用参数。
@@ -1410,7 +1410,7 @@ k2disasm_all.script_of 的导出头解析直接取 script。
   0x1BADA00（OnConfirm / GetCurrentActivateInputDevice 第二行 / UpdateGameServerJoinability）、
   0x1BADD70（StartKillCamera）、0x1BAE710（PushInGameMenu / SetGameData）。它不是函数体，只是 exec thunk 里
   static-init 的调用目标。→ **真正实现要看 thunk_rva 对应的 exec thunk 反编译里 call 的 callee**。
-- 抽样审计（用新工具 RE/out/native_lookup.py，可给 class.method 正则找 thunk/native 的反编译文件）：
+- 抽样审计（用新工具 out/native_lookup.py，可给 class.method 正则找 thunk/native 的反编译文件）：
   - `APBPlayerController::OnConfirm`：thunk 0x1842B50 (135B) → callee `FUN_1415b7250(this, parsed_bool)` 是真实体
     （其文件 size 标 48 但 Ghidra 反编译超过百行，判断为跨函数合并，需手工切）。
   - `UPBOptions::GetCurrentActivateInputDevice`：thunk 0x1833FA0 → callee 0x16971D0 **不在 .pdata/src_index**
@@ -1423,7 +1423,7 @@ k2disasm_all.script_of 的导出头解析直接取 script。
   - `PBSettingWidget::TrySave`：native 0x16F88E0 (135B，在 index)。
   - `SetNormalNavigationConfig`：0x15C2570 (785B，在 index)；`PushInGameMenu` 的 native 行是 0x1BAE710 (guard stub)。
   - `GetOnDeathWidget` (0x15B0EA0) / `SaveGameData` (0x86AFF0) 不在 src_index。
-- 本轮没有完成替换（先把可信度问题搞清楚）；产出 `RE/out/native_lookup.py`（repo 副本 `ue/native_lookup.py`）。
+- 本轮没有完成替换（先把可信度问题搞清楚）；产出 `out/native_lookup.py`（repo 副本 `ue/native_lookup.py`）。
 - UBT exit 0 + PBRecompSmoke RESULT 0 fail 回归；无源码改动。
 
 ## native 占位真实化 round 2：UnBindGameInputComponetKey 实装（2026-12-18 20:4x）
@@ -1690,7 +1690,7 @@ MaxAirTightnessPtr、AirTightnessPercentageFactor、WeaponPartMgr、CurrentBGMus
 - 净成果：**17 个 native 占位按反汇编还原实现**（清单见 docs/k2/native-handoff.md），每个都有 smoke 行为断言
   `native-roundN ...=1`，每轮 UBT exit 0 + `-world` smoke RESULT 0 fail；round 17 还跑了 default / -world / -world -pcr /
   -world -lp 四模式全 RESULT 0 fail。
-- 产出工具：RE/out/native_lookup.py（repo 有副本）；capstone 反汇编套路（disasm_rva.py）。
+- 产出工具：out/native_lookup.py（repo 有副本）；capstone 反汇编套路（disasm_rva.py）。
 - 补齐的 PBGenerated 字段（名字按语义猜，注释注明 offset）：bGameServerJoinable、AimingRatio、
   MaxAirTightnessPtr、AirTightnessPercentageFactor、WeaponPartMgr、CurrentBGMusicFadeVolume/Speed/BGMusicFadeFlags。
 - 剩余 40 个 TODO 占位分 4 类阻塞（FName 不可解 / 大本体未切 / 音频依赖缺失 / BP asset 缺失），已全部写进
@@ -1701,7 +1701,7 @@ MaxAirTightnessPtr、AirTightnessPercentageFactor、WeaponPartMgr、CurrentBGMus
 
 ## Agent Teams 整合 round 24：FName 家族 + GetWeaponSlotPartMap + GetFloatOption（2026-12-18 21:5x）
 
-队员只读报告落地（task-4 `fname`、task-6 `misc`；lead 整合/构建/断言）。报告在 `RE/out/team/fname.md`、`RE/out/team/misc.md`。
+队员只读报告落地（task-4 `fname`、task-6 `misc`；lead 整合/构建/断言）。报告在 `out/team/fname.md`、`out/team/misc.md`。
 
 ### 1. FName 全局解出（fname）
 
@@ -1713,7 +1713,7 @@ MaxAirTightnessPtr、AirTightnessPercentageFactor、WeaponPartMgr、CurrentBGMus
   - TryReset → **`K2_ShowResetConfirmPage`**（0x145C889A8）
   - UpdateMemberIcons → **`K2_UpdateMemberIcons`**（0x145C8C530）
   - 0x141BC43E0 = `UObject::FindFunctionChecked`（找不到 Fatal：「Failed to find function %s in %s」）→ vtable[0x220] ProcessEvent。
-- 附带全量 **3071 个 `.data` FName 全局 → 字符串** 表：`RE/out/team/fname_global_map.tsv`（+ `.json`、`fname_resolve.py`）。
+- 附带全量 **3071 个 `.data` FName 全局 → 字符串** 表：`out/team/fname_global_map.tsv`（+ `.json`、`fname_resolve.py`）。
   以后 native 里 `mov rdx,[rip+…]` 的 `.data` FName 可直接查表。
 - 实现（`PBRecompNativeExt2.cpp`）：
   - 新增 `UPBOptions::HasAnyChanged()`（PBGenerated 声明；遍历 `SettingOptionMap`，任一 option `bIsDirty` 即 true；
@@ -1757,13 +1757,13 @@ MaxAirTightnessPtr、AirTightnessPercentageFactor、WeaponPartMgr、CurrentBGMus
 - 净变化：native 占位真实化 **17 → 23**（+ TrySave、TryBack、TryReset、UpdateMemberIcons、GetWeaponSlotPartMap、GetFloatOption）；
   另新增 helper `UPBOptions::HasAnyChanged`。`PBRecompNativeExt2.cpp` 的 TODO(F) 37 → 31。
 - 改动文件：`ue/Source/ProjectBoundary/{PBGenerated.h, PBRecompNativeExt2.cpp, PBRecompSmokeCommandlet.h, PBRecompSmokeCommandlet.cpp}`
-  （已同步 `C:\UEProjects\ProjectBoundary\Source\ProjectBoundary` 副本）。
+  （已同步 `ue/Source/ProjectBoundary` 副本）。
   ⚠ 已知既有差距：`PBGenerated.h` 的 UE 侧副本仍比 repo 副本多 round10 之后补的字段/声明（repo 副本是旧骨架）；
   本轮 `HasAnyChanged` 两边都加了，UE 侧仍是构建实际使用的那份。**→ round 29 整理时已同步（repo 副本 = UE 侧副本）。**
 
 ## Agent Teams 整合 round 25：StartKillCamera + SetNormalNavigationConfig（killcam 报告，2026-12-18 22:0x）
 
-报告：`RE/out/team/killcam.md`（task-2，killcam）。
+报告：`out/team/killcam.md`（task-2，killcam）。
 
 ### StartKillCamera 0x15C55E0（thunk 0x1844160）
 - **不是大件**：`FUN_15c55e0.cpp` 是 Ghidra 串流，真体 = `0x15C55E0..0x15C57D4`（500B，5 个 .pdata 分片；0x15C57E0 起是下一个函数）。
@@ -1798,7 +1798,7 @@ MaxAirTightnessPtr、AirTightnessPercentageFactor、WeaponPartMgr、CurrentBGMus
 
 ## Agent Teams 整合 round 26：OnConfirm 0x1415B7250（onconfirm 报告，2026-12-18 22:1x）
 
-报告：`RE/out/team/onconfirm.md`（task-1，onconfirm）。
+报告：`out/team/onconfirm.md`（task-1，onconfirm）。
 
 - 真体 `0x1415B7250`（thunk 0x1842B50 的 call；symbol native_rva 0x1BADA00 是 TLS guard 假目标；0x15B7280 是同一函数的 funclet）。
 - 语义：`if (ConfirmInfoQueue.Num()>0) { Info=Last(); RemoveAt(Num-1,1,true); }` → **`Callback.ExecuteIfBound(bConfirm)`**
@@ -1829,7 +1829,7 @@ MaxAirTightnessPtr、AirTightnessPercentageFactor、WeaponPartMgr、CurrentBGMus
 
 ## Agent Teams 整合 round 27：PromptManager 数据面（ExitTutorialPopUp + PopUp，popup 报告，2026-12-18 22:2x）
 
-报告：`RE/out/team/popup.md`（task-3，popup）。**Phase 1（数据面）已落地；widget 侧（Phase 2）与回调动作（Phase 3）未做**，边界见下。
+报告：`out/team/popup.md`（task-3，popup）。**Phase 1（数据面）已落地；widget 侧（Phase 2）与回调动作（Phase 3）未做**，边界见下。
 
 ### 结构 / 语义（native 证据在报告 §3–§6）
 - 两函数同骨架：构造 0x58B entry（Title@+8、Description@+0x20、TArray<Option*>@+0x38、OnExit delegate@+0x48；
@@ -1871,7 +1871,7 @@ MaxAirTightnessPtr、AirTightnessPercentageFactor、WeaponPartMgr、CurrentBGMus
 
 ## Agent Teams 整合 round 28：`-lpconfirm` + `FSlateApplication::Create()` → 6624 ConfirmPage 跑通（pie 报告，2026-12-18 22:3x）
 
-报告：`RE/out/team/pie.md`（task-5，pie）；补丁 `RE/out/pie/slate_lpconfirm_minimal.patch`。**验证能力突破，非 native 実装数变化。**
+报告：`out/team/pie.md`（task-5，pie）；补丁 `out/pie/slate_lpconfirm_minimal.patch`。**验证能力突破，非 native 実装数变化。**
 
 - **关键发现**：round23 的失败是把 `FSlateApplication::Create()` 与 `-AllowCommandletRendering` 绑在一起（后者的启动崩在
   `LoadSpecialMaterial`，根本走不到 smoke）。**只调 `FSlateApplication::Create()`、不带该 flag 即可**：commandlet 下
@@ -1897,7 +1897,7 @@ MaxAirTightnessPtr、AirTightnessPercentageFactor、WeaponPartMgr、CurrentBGMus
   完整编辑器能启动（pie/editor_probe1.log）但 Python 触达不到非 UFUNCTION 的 6624 入口、工程无 `.umap` → PIE 路线未继续。
   `-AllowCommandletRendering` 仍是禁区（沿用 round23 结论，本轮未重跑）。
 - 队友副作用（pie 报告 §9）：曾放临时 `Content/Python/init_unreal.py`（已删、未执行）；一次副本构建因 UBT 继承真实工程
-  Intermediate action history 误用真实工程**自身未改源码**重编了一次；`C:\PieScratch\ProjectBoundary` 保留（~3–4GB，可删）；repo 未被 pie 写入。
+  Intermediate action history 误用真实工程**自身未改源码**重编了一次；pie 的隔离副本（仓库外，~3–4GB，可删）保留；repo 未被 pie 写入。
 - 状态：**6 名队员报告全部整合完毕**（task-1..6 完成）；native 実装 28 个；四模式 + `-lpconfirm` 全绿。
 
 ## 仓库整理 round 29：docs 重组 + 源同步（2026-12-18 22:2x）
@@ -1925,10 +1925,37 @@ MaxAirTightnessPtr、AirTightnessPercentageFactor、WeaponPartMgr、CurrentBGMus
 - `ue/Source/ProjectBoundary/PBGenerated.h`：UE 工程侧（构建实际使用，含 round10–28 全部手补）→ 同步进 repo
   （此前 repo 是旧骨架，差 ~300 行）；并去掉重复 include（`GameFramework/GameState.h`×190、
   `CommonActivatableWidgetSwitcher.h`×19，共删 207 行）。
-- 同步后 repo `ue/Source/ProjectBoundary/*` 与 `C:\UEProjects\ProjectBoundary\Source\ProjectBoundary\*` **完全一致**（逐文件 hash 相等）。
+- 同步后 repo `ue/Source/ProjectBoundary/*` 与 UE 工程侧副本 **完全一致**（逐文件 hash 相等）。
 - 重编 + smoke：UBT exit 0；`-world -lp` RESULT 0 fail（round24–27 断言全 1）；去重复 include 前后行为不变。
 - 删除 repo 里 `__pycache__`（5 个目录，本就被 .gitignore 忽略）。
-- 路径占位符：残留的 44 处 `C:\Users\33735\...`（25 个文件：tools/、ue/ 两脚本、patches/、docs 3 处）
-  统一改为 `C:\Users\USER\...`——与 `REPRODUCE.md` 约定一致；仓库里不再有账户名。
-- 外部：`C:\PieScratch\ProjectBoundary`（pie 的 3–4GB 隔离副本）保留未删，可删。
+- 路径：占位符 `C:\Users\USER\...` 统一改为**相对路径 / 环境变量**（见下一节「round 30」）。
+- 外部：pie 的隔离副本（仓库外 3–4GB）保留未删，可删。
 - 验证：`docs/` 引用检查 0 条失效（`docs/...` 路径全部存在；仅剩下代码片段里 `[x](y)` 的误报）。
+
+## 仓库整理 round 30：全部改相对路径（clone 即可复现）（2026-12-18 22:3x）
+
+目标：仓库里**不再有写死的绝对路径**；别人 clone 下来按 `REPRODUCE.md` 就能复现。
+
+### 约定（写进 `REPRODUCE.md` §0「路径约定」）
+- **仓库根 = 工作区根**；生成物在 `out/`、`work/`、`_handoff/`、`thirdparty/`（都不入库）；
+  `ue/` 就是 UE 工程目录；`tools/` `ghidra/` `patches/` `modtools/` `metaserver/` 入库。
+- 外置路径走环境变量：`RE_ROOT`（默认仓库根）、`BOUNDARY_GAME_DIR`（默认 `../boundary-game`）、
+  `UE427_ROOT`（默认 `%ProgramFiles%\Epic Games\UE_4.27`）、`BRT_DIR`（默认 `<RE_ROOT>/BRT`）、
+  `PB_CL` / `PB_DUMPBIN` / `PB_LLVM_OBJDUMP`（可选，默认走 PATH）。
+- 旧工作区若想继续用：`set RE_ROOT=..\RE`（仍是相对路径），代码不用改。
+
+### 改了什么
+- **48 个 Python 脚本**（`tools/` 45 个 + `ue/` 2 个 + gen_ue_types 等）：顶部统一注入
+  `_REPO/_RE/_GAME/_UE/_UE427/_BRT` 解析；`r"C:\Users\...\RE\out"` → `os.path.join(_RE, "out")`……
+  （`tools/` 与 `ue/` 的脚本都用 `dirname(dirname(__file__))` 当仓库根）。
+- **12 个 Ghidra .bat**：顶部 `set "RE_ROOT=%~dp0.."`，路径用 `%RE_ROOT%\...`；`-scriptPath` 改指 `%RE_ROOT%\ghidra`。
+- **3 个 Ghidra watcher .ps1 + env.ps1**：`$root = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path`；`scripts\` → `ghidra\`。
+- `patches/.../Entry.cpp`：探针日志改 `PB_PROBE_LOG` 环境变量（默认相对 `client_probe.log`）。
+- `modtools/core/game.py`：游戏目录探测去掉 `Desktop\边境项目\...` 猜测，改 `BOUNDARY_GAME_DIR` + 仓库同级/内部 `boundary-game`。
+- `.gitignore` 增补 `ue/Binaries|Intermediate|Saved|DerivedDataCache|Content`、`thirdparty/ghidra_*|jdk*|repak|rizin|x64dbg`。
+- 文档：`RE/out`→`out`、`RE/work`→`work`、`RE/tools`→`tools`、`RE/_handoff`→`_handoff`、`RE/thirdparty`→`thirdparty`
+  等全局替换（20 个 md）；`C:\UEProjects\ProjectBoundary`→`ue/`；`C:\Users\...\RE`→仓库根相对路径；
+  外置路径改 `%UE427_ROOT%` / `<BOUNDARY_GAME_DIR>` / `<MSVC>` / `<备份目录>` 等占位/环境变量；
+  `REPRODUCE.md` §0/§5 重写为「路径约定 + clone 流程」；`ue/README.md` 构建命令改为相对 `ue/` 工程。
+- 验证：全仓扫描 `[A-Za-z]:\` 只剩 48 处 `_UE427` 的 `%ProgramFiles%` 兜底（标准系统路径）与 1 处 `Program Files (x86)` 兜底；
+  改过的 48 个 py 全 `py_compile` 通过（含一次 BOM 清理：26 个文件去 BOM）。

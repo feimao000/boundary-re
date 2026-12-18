@@ -19,11 +19,11 @@
 | WaitingToRestartProgress | 3 |
 
 这些是 31 个 bp_extract 类里**仅有**的 8 个在 Dumper-7 SDK 里有类定义的类（其余 23 个 SDK 没有）。
-产物：`RE/out/k2cpp/sdk_compile_test_*.cpp` + `.obj`（19 个 .cpp / 19 个 .obj，`sdk_compile_test*` 共 38 个文件）。
+产物：`out/k2cpp/sdk_compile_test_*.cpp` + `.obj`（19 个 .cpp / 19 个 .obj，`sdk_compile_test*` 共 38 个文件）。
 
 编译命令（每个文件）：
 ```
-call C:\BuildTools\VC\Auxiliary\Build\vcvars64.bat
+call "<MSVC>\VC\Auxiliary\Build\vcvars64.bat"
 cl /nologo /c /std:c++latest /EHsc /bigobj /Fo:<x>.obj <x>.cpp
 ```
 必须 `/std:c++latest`（c++17 下 SDK Basic.hpp 用 std::invocable 会报不是 std 成员）。
@@ -100,7 +100,7 @@ e.g. `static float K2Node_Event_DeltaSeconds;`、`static FName K2Node_CustomEven
 - `McRemove` no-op；delegate proxy 只填字段不改行为（真正绑定需要引擎 FScriptDelegate 的语义）
 
 ## 工具
-- `RE/out/k2sdklookup.py` — 给函数名，扫 SDK 头找所属类 + 声明（例如 EqualEqual_IntInt→UKismetMathLibrary，
+- `out/k2sdklookup.py` — 给函数名，扫 SDK 头找所属类 + 声明（例如 EqualEqual_IntInt→UKismetMathLibrary，
   IsValid 有多个候选按签名挑 UKismetSystemLibrary）。半自动化的第一步。
 - 手工映射脚本不是逐函数自动的：每个类都是按上述规则手写 + 编译器报错迭代。
 - 编译产物见 `out/k2cpp/sdk_compile_test_*`。

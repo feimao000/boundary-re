@@ -1,6 +1,13 @@
-﻿# k2scan.py -- find ExecuteUbergraph scripts in a directory of (uasset,uexp) pairs
+import os
+_REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+_RE = os.environ.get("RE_ROOT") or _REPO
+_GAME = os.environ.get("BOUNDARY_GAME_DIR") or os.path.normpath(os.path.join(_REPO, "..", "boundary-game"))
+_UE = os.path.join(_REPO, "ue")
+_UE427 = os.environ.get("UE427_ROOT") or os.path.join(os.environ.get("ProgramFiles", r"C:\Program Files"), "Epic Games", "UE_4.27")
+_BRT = os.environ.get("BRT_DIR") or os.path.join(_RE, "BRT")
+# k2scan.py -- find ExecuteUbergraph scripts in a directory of (uasset,uexp) pairs
 import sys,os,struct
-sys.path.insert(0, r"C:\Users\USER\Desktop\Daily\RE\tools")
+sys.path.insert(0, os.path.join(_RE, "tools"))
 import uasset_parse as UP, uasset_exports as UE
 
 def find_script(seg):

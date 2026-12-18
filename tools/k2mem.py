@@ -1,5 +1,12 @@
-﻿import sys, bisect
-sys.path.insert(0, r"C:\Users\USER\Desktop\Daily\RE\out")
+import os
+_REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+_RE = os.environ.get("RE_ROOT") or _REPO
+_GAME = os.environ.get("BOUNDARY_GAME_DIR") or os.path.normpath(os.path.join(_REPO, "..", "boundary-game"))
+_UE = os.path.join(_REPO, "ue")
+_UE427 = os.environ.get("UE427_ROOT") or os.path.join(os.environ.get("ProgramFiles", r"C:\Program Files"), "Epic Games", "UE_4.27")
+_BRT = os.environ.get("BRT_DIR") or os.path.join(_RE, "BRT")
+import sys, bisect
+sys.path.insert(0, os.path.join(_RE, "out"))
 import k2disasm as K
 IDX={0x20,0x68,0x1c,0x63,0x2e,0x13,0x46}
 def analyze(sc):

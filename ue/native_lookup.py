@@ -1,10 +1,17 @@
-﻿# native_lookup.py -- locate the decompiled native body for a PBRecomp placeholder name.
+import os
+_REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+_RE = os.environ.get("RE_ROOT") or _REPO
+_GAME = os.environ.get("BOUNDARY_GAME_DIR") or os.path.normpath(os.path.join(_REPO, "..", "boundary-game"))
+_UE = os.path.join(_REPO, "ue")
+_UE427 = os.environ.get("UE427_ROOT") or os.path.join(os.environ.get("ProgramFiles", r"C:\Program Files"), "Epic Games", "UE_4.27")
+_BRT = os.environ.get("BRT_DIR") or os.path.join(_RE, "BRT")
+# native_lookup.py -- locate the decompiled native body for a PBRecomp placeholder name.
 # usage: python native_lookup.py <regex over class.method> [--lines N]
 # symbols_verified.tsv columns: class method name thunk_rva native_rva hop confidence source
 # Lesson (round 1 audit): native_rva often points at a 164-byte TLS lazy-init stub (e.g. 0x1BADA00
 # for OnConfirm); the real body is the callee inside the exec thunk (thunk_rva file).
 import sys, re, os
-OUT = r"C:\Users\USER\Desktop\Daily\RE\out"
+OUT = os.path.join(_RE, "out")
 IDX = {}
 for ln in open(os.path.join(OUT, "src_index.tsv"), encoding="utf-8", errors="ignore"):
     p = ln.rstrip("\n").split("\t")

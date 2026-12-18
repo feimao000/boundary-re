@@ -1,6 +1,6 @@
 # 静态逆向：UPBLobbyManager 的 LobbyBeacon 启动路径（2026-12-16 续）
 
-> 结论全部来自 exe 反编译（`RE/out/src_pdata`）+ SDK 布局 + 直接读 exe 常量，未开游戏。
+> 结论全部来自 exe 反编译（`out/src_pdata`）+ SDK 布局 + 直接读 exe 常量，未开游戏。
 > 意义：**修正了此前「beacon 死代码/指针永远 null」的说法**——beacon 相关类在 exe 里确有构造/初始化代码，
 > 只是诊断日志显示 **Mock 匹配流程里没有走到它**。它和捕获到的自研 UDP 大厅（join/ack/roster/同步）不是同一套东西。
 
@@ -95,7 +95,7 @@ SDK 里其实有这些类（之前只搜了 spawner 名字没搜到）：
   （Dumper-7 从 GObjects 枚举所有 UClass，没出现 = 不是 UCLASS 反射类）。
 - `FUN_167c640` / `FUN_167bb20` / `FUN_165c830` 等也会 dyncast 到 `PBLobbyBeaconClient` 类 —— 客户端侧 beacon 也有代码。
 
-配置层面（`RE/work/unpack_cfg/ProjectBoundary/Config/DefaultGame.ini`）：
+配置层面（`work/unpack_cfg/ProjectBoundary/Config/DefaultGame.ini`）：
 `[/Script/Lobby.LobbyBeaconState] WaitForPlayersTimeRemaining=10.0`、`[/Script/Engine.GameSession] MaxPlayers=10`
 → Lobby 插件确实是默认启用的（虽然这条只是引擎默认配置）。
 
@@ -189,7 +189,7 @@ if (iVar8 != 0) {
 
 ### 为什么我们实机里从没调用到它
 DS 不是引擎正常的 `-server` 开局，而是 **ProjectRebound 的 server DLL 启的**：
-`RE/work/ProjectRebound-src/ProjectReboundMainDLL/Server/RoundManager.cpp::StartServer()`：
+`work/ProjectRebound-src/ProjectReboundMainDLL/Server/RoundManager.cpp::StartServer()`：
 
 ```
 ServerLog("[SERVER] Executing open command");
@@ -222,7 +222,7 @@ Sleep(8000);                      // 等地图加载
 之后加一段（`getObjectsOfClass(APBGameSession::StaticClass())` 找到 1 个对象 → `vtable[218](gs)`）。
 - 编译：`MSBuild Payload.vcxproj /p:Configuration=Release /p:Platform=x64 /p:PlatformToolset=v143`（工程里写 v145 没有，
   机器上是 14.44=v143）；产物 `x64/Release/Payload.dll`；部署前备份为 `Payload.dll.pre-regsrv.bak`。
-- **实机日志**（`RE/out/ds_regsrv_stdout.log`）：
+- **实机日志**（`out/ds_regsrv_stdout.log`）：
   ```
   [REGISTER-SERVER] found APBGameSession objects=1
   [REGISTER-SERVER] vtable[218]=140701992410624
@@ -287,7 +287,7 @@ Sleep(8000);                      // 等地图加载
 
 ## 6. 工具
 
-- `RE/out/va_read.py` — VA→文件偏移 + 宽/ASCII 串读取（PE 段表在脚本里）。
-- `RE/out/vtable_scan.py` — 扫 .rdata/.data 里指向给定 RVA 的 qword（函数指针表引用）。
-- `RE/out/annotate_vtable.py` — 把一段 qword 表按 `symbols.tsv` 注释成 名字。
-- `RE/out/rtti_scan.py` — MSVC RTTI 扫描（只扫到 524 个第三方 lib 的 COL；UE 类无 RTTI，此路不通）。
+- `out/va_read.py` — VA→文件偏移 + 宽/ASCII 串读取（PE 段表在脚本里）。
+- `out/vtable_scan.py` — 扫 .rdata/.data 里指向给定 RVA 的 qword（函数指针表引用）。
+- `out/annotate_vtable.py` — 把一段 qword 表按 `symbols.tsv` 注释成 名字。
+- `out/rtti_scan.py` — MSVC RTTI 扫描（只扫到 524 个第三方 lib 的 COL；UE 类无 RTTI，此路不通）。

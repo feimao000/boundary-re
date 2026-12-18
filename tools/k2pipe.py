@@ -1,11 +1,18 @@
-﻿# k2pipe.py — generic per-asset K2 ubergraph rewrite driver
+import os
+_REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+_RE = os.environ.get("RE_ROOT") or _REPO
+_GAME = os.environ.get("BOUNDARY_GAME_DIR") or os.path.normpath(os.path.join(_REPO, "..", "boundary-game"))
+_UE = os.path.join(_REPO, "ue")
+_UE427 = os.environ.get("UE427_ROOT") or os.path.join(os.environ.get("ProgramFiles", r"C:\Program Files"), "Epic Games", "UE_4.27")
+_BRT = os.environ.get("BRT_DIR") or os.path.join(_RE, "BRT")
+# k2pipe.py — generic per-asset K2 ubergraph rewrite driver
 import sys, os
-sys.path.insert(0, r"C:\Users\USER\Desktop\Daily\RE\out")
-sys.path.insert(0, r"C:\Users\USER\Desktop\Daily\RE\tools")
+sys.path.insert(0, os.path.join(_RE, "out"))
+sys.path.insert(0, os.path.join(_RE, "tools"))
 import uasset_parse as UP, uasset_exports as UE
 import k2disasm as K, k2mem, k2struct, k2cpp
 
-OUTD=r"C:\Users\USER\Desktop\Daily\RE\out\k2cpp"
+OUTD=os.path.join(_RE, "out", "k2cpp")
 def set_ctx(uasset):
     d=open(uasset,"rb").read(); o=UP.parse_summary(d); names=UP.read_names(d,o)
     imps=UP.read_imports(d,o,names); exps=UE.read_exports(d,o,names)
@@ -32,7 +39,7 @@ def rewrite(uasset, uexp, off, ser, name):
     return ms,labels
 
 if __name__=="__main__":
-    R=r"C:\Users\USER\Desktop\Daily\RE"
+    R=_RE
     rewrite(R+r"\_handoff\05-assets\pakchunk1\Blueprints\Environments\BP_PBLensflare.uasset", None, 0,0,"skip") if False else None
     rewrite(R+r"\work\game\ProjectBoundary\Content\Paks\pakchunk1-WindowsClient\ProjectBoundary\Content\Maps\EA\Domination\Warehouse\SEQ\Warehouse_Sequence.umap",
             R+r"\work\game\ProjectBoundary\Content\Paks\pakchunk1-WindowsClient\ProjectBoundary\Content\Maps\EA\Domination\Warehouse\SEQ\Warehouse_Sequence.uexp", 232, 246, "Warehouse_Sequence")

@@ -1,6 +1,6 @@
 # PlayerController_BP ubergraph 工作笔记（round 5 读完后落盘）
 
-disasm 源: RE/out/k2cpp/stub8_fix/PlayerController_BP__ExecuteUbergraph_PlayerController_BP.dis.txt (411 stmts, 7632 bytes)
+disasm 源: out/k2cpp/stub8_fix/PlayerController_BP__ExecuteUbergraph_PlayerController_BP.dis.txt (411 stmts, 7632 bytes)
 入口 7670 = return；[0000] pushexec 7670; [0005] computedjump EntryPoint
 
 ## 46 路由函数 → entry PC
@@ -95,7 +95,7 @@ ubergraph 内另有 K2Node_InputActionEvent_Key / Key_3 / Key_5 / Key_7 四个 k
 
 ## round 11 更新：block 切分 + 第 2 批 entry（7476/7513/7518/7530/7535）
 
-基本块切分：popexec / 无条件 jump / return 为终止符 → 159 块（脚本 RE/out/pc_blocks2.py）。
+基本块切分：popexec / 无条件 jump / return 为终止符 → 159 块（脚本 out/pc_blocks2.py）。
 popexec 之后通常是下一个独立 flow 的起点（很多入口块 ≤ 3 条语句，以 popexec 结束），
 所以「entry → 某块首条语句」语义对位可行；entry 值与该块首句 offset 有 0..60 字节差（内存偏移膨胀），
 不能相等 switch。
@@ -128,7 +128,7 @@ popexec 之后通常是下一个独立 flow 的起点（很多入口块 ≤ 3 �
 
 ## round 13 更新：entry 编号审计 + ReceiveTick(6235) / NotifyClearInterface(5534)
 - 纠错：K2_StartThirdPersonCamera 真 entry=7450、K2_StopThirdPersonCamera 真 entry=7455（round10 误写 7395/7368 是块偏移）。
-  已改 routing + case；新增 RE/out/pc_entry_audit.py 全量审计（0 mismatch）。
+  已改 routing + case；新增 out/pc_entry_audit.py 全量审计（0 mismatch）。
 - SetInputValue 改为无参（stub 无参数复制）。
 - 6235 ReceiveTick → [6195..6271] if(IsLocalController){ SetInputValue(); Event_CheckInput(); UpdateControlledPawnThirdPersonCamera(); }
 - 5534 NotifyClearInterface → [5502..5569] GetPlayerController(0)->SetCinematicMode(false,false,false,true,true)

@@ -89,3 +89,5 @@ docs/
 3. 新文件名用 kebab-case；不再用 `docs_` / `SESSION-` 前缀（那些已归档到 `archive/`）。
 4. 归档区不改内容；引用时注明「历史快照」。
 5. 旧数字提醒：`k2/gap-to-opensource.md`、`archive/k2-status-summary.md` 里的实装数（17 等）是当时快照；最新看 `STATUS.md`。
+6. **路径**：全部用相对路径 / 环境变量（无写死绝对路径）——约定见 `REPRODUCE.md` §0「路径约定」；
+   仓库根 = 工作区根，生成物在 `out/` `work/` `_handoff/` `thirdparty/`（不入库）。

@@ -35,7 +35,7 @@
 
 ## 支线 4 · 无头客户端自动化 / 复活链调查（2026-12-16 ~ 12-17）
 
-- `-nullrhi -autoopen=127.0.0.1:7777` + `HeadlessFlowTick`，一键脚本 `RE/out/headless_run.ps1`（不入仓）；
+- `-nullrhi -autoopen=127.0.0.1:7777` + `HeadlessFlowTick`，一键脚本 `out/headless_run.ps1`（不入仓）；
   run 到 match_started → RoleSelection → CountdownToStart → InProgress → WaitingPostRound。
 - **目标**（低氧死亡后 QuickRespawn 不复活 / 镜头停在死亡态）**未达成**。
 - **流水**（已归档）：`../archive/sessions/session-2026-12-16-checkpoint.md`、`-evening`、`-night`、

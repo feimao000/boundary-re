@@ -34,7 +34,7 @@
 - stub entry 常量（各事件函数 `local final ExecuteUbergraph(int N)` 的 N）：**135/135 落在对应类的内存版语句起点**（31 类）。
 - 运行时 hook 时还发现：`Stack.Code` 在 handler 入口已经 +1（`*Stack.Code++` 读过 opcode）→ off0=1 ⇔ token 在 0。
 
-## 2. 工具链（RE/out/）
+## 2. 工具链（out/）
 
 | 文件 | 作用 |
 |---|---|

@@ -1,11 +1,18 @@
 # k2noscript_stub8.py -- list exports WITHOUT captured scripts per class
+import os
+_REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+_RE = os.environ.get("RE_ROOT") or _REPO
+_GAME = os.environ.get("BOUNDARY_GAME_DIR") or os.path.normpath(os.path.join(_REPO, "..", "boundary-game"))
+_UE = os.path.join(_REPO, "ue")
+_UE427 = os.environ.get("UE427_ROOT") or os.path.join(os.environ.get("ProgramFiles", r"C:\Program Files"), "Epic Games", "UE_4.27")
+_BRT = os.environ.get("BRT_DIR") or os.path.join(_RE, "BRT")
 import sys, os, re
-sys.path.insert(0, r"C:\Users\USER\Desktop\Daily\RE\out")
-sys.path.insert(0, r"C:\Users\USER\Desktop\Daily\RE\tools")
+sys.path.insert(0, os.path.join(_RE, "out"))
+sys.path.insert(0, os.path.join(_RE, "tools"))
 import k2disasm as K, k2mem, k2scan
 import uasset_parse as UP, uasset_exports as UE
 
-R = r"C:\Users\USER\Desktop\Daily\RE"
+R = _RE
 CLASSES = ["UMG_SettingBase", "UMG_SettingPageBase", "UI_MenuTitle_Small",
            "UMG_InGameUI_HitTargetFeedbackFork", "PlayerController_BP",
            "FL_PlaySoundFunction", "PBMainMenuManager_BP"]

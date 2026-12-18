@@ -30,7 +30,7 @@
 ## 恢复后第一件事
 
 1. 部署新 DLL：杀 client(37556)+DS(25012) 释放锁 → 拷贝 dll → 守护自动拉新 DS → 重启客户端
-   （前台 pid 记录：`RE/out/ds_clean_pid.txt` / 守护 `pwsh-4622cd0c81714a6d`、两条 tail 任务）。
+   （前台 pid 记录：`out/ds_clean_pid.txt` / 守护 `pwsh-4622cd0c81714a6d`、两条 tail 任务）。
 2. 点困难打到 10 秒崩点 → 读 `[PE-SEH] ... during ProcessEvent of 'XXX' on 'YYY'` → 拿到那个"找不到的
    UFunction 全名" → 决定修法（补函数/绕分支/让 PC 类正确）。
 3. 备选：ROOM-DIAG 里加 `SDK::FName{154041,0}.ToString()` 直接解析 idx（SDK FName::ToString 走
@@ -56,5 +56,5 @@
 
 - 进程：DS pid 25012（守护拉起，ROOM-DIAG DLL）、客户端 37556；守护/时间线 tail 后台任务等
   （停工已停掉——见下）。
-- 守护脚本：`RE/out/ds_autorestart_v2.ps1`；历史日志 `RE/out/ds_clean_history_*.log`；
+- 守护脚本：`out/ds_autorestart_v2.ps1`；历史日志 `out/ds_clean_history_*.log`；
   本次崩溃报告 `%LOCALAPPDATA%\ProjectBoundary\Saved\Crashes\UE4CC-Windows-AA0B...0000`（38300）。

@@ -1,6 +1,13 @@
-﻿# k2struct.py -- structured (label/CFG) view of a K2 script using MEMORY offsets (k2mem)
+import os
+_REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+_RE = os.environ.get("RE_ROOT") or _REPO
+_GAME = os.environ.get("BOUNDARY_GAME_DIR") or os.path.normpath(os.path.join(_REPO, "..", "boundary-game"))
+_UE = os.path.join(_REPO, "ue")
+_UE427 = os.environ.get("UE427_ROOT") or os.path.join(os.environ.get("ProgramFiles", r"C:\Program Files"), "Epic Games", "UE_4.27")
+_BRT = os.environ.get("BRT_DIR") or os.path.join(_RE, "BRT")
+# k2struct.py -- structured (label/CFG) view of a K2 script using MEMORY offsets (k2mem)
 import re, sys
-sys.path.insert(0, r"C:\Users\USER\Desktop\Daily\RE\out")
+sys.path.insert(0, os.path.join(_RE, "out"))
 import k2disasm as K, k2mem
 
 def targets_of(text):
@@ -38,4 +45,4 @@ if __name__=="__main__":
     txt,labels,unres=structure(ms)
     print("statements",len(ms),"labels",len(labels),"unresolved targets",unres[:10],len(unres))
     print(txt[:1500])
-    open(r"C:\Users\USER\Desktop\Daily\RE\out\k2struct_pbstate.txt","w",encoding="utf-8").write(txt)
+    open(os.path.join(_RE, "out", "k2struct_pbstate.txt"),"w",encoding="utf-8").write(txt)

@@ -1,11 +1,12 @@
 @echo off
-set JAVA_HOME=C:\Users\USER\Desktop\Daily\RE\thirdparty\jdk-25.0.5.1+2
+set "RE_ROOT=%~dp0.."
+set JAVA_HOME=%RE_ROOT%\thirdparty\jdk-25.0.5.1+2
 set GHIDRA_MAXMEM=20G
 set GHIDRA_HEADLESS_MAXMEM=20G
-set GHIDRA_HEADLESS_JAVA_OPTIONS=-Djava.io.tmpdir=C:\Users\USER\Desktop\Daily\RE\work\tmp -Dapplication.settingsdir=C:\Users\USER\Desktop\Daily\RE\work\ghidra_user
-set TEMP=C:\Users\USER\Desktop\Daily\RE\work\tmp
+set GHIDRA_HEADLESS_JAVA_OPTIONS=-Djava.io.tmpdir=%RE_ROOT%\work\tmp -Dapplication.settingsdir=%RE_ROOT%\work\ghidra_user
+set TEMP=%RE_ROOT%\work\tmp
 set TMP=%TEMP%
-set APPDATA=C:\Users\USER\Desktop\Daily\RE\work\appdata
-set LOCALAPPDATA=C:\Users\USER\Desktop\Daily\RE\work\appdata\Local
-set USERPROFILE=C:\Users\USER\Desktop\Daily\RE\work\profile
-"C:\Users\USER\Desktop\Daily\RE\thirdparty\ghidra_12.2_PUBLIC\support\analyzeHeadless.bat" "C:\Users\USER\Desktop\Daily\RE\work\ghidra" Boundary -process ProjectBoundarySteam-Win64-Shipping.exe -noanalysis -scriptPath "C:\Users\USER\Desktop\Daily\RE\scripts" -postScript BuildFuncs.java "C:\Users\USER\Desktop\Daily\RE\out\func_starts.tsv" "C:\Users\USER\Desktop\Daily\RE\out\functions.tsv" > "C:\Users\USER\Desktop\Daily\RE\work\buildfuncs.log" 2>&1
+set APPDATA=%RE_ROOT%\work\appdata
+set LOCALAPPDATA=%RE_ROOT%\work\appdata\Local
+set USERPROFILE=%RE_ROOT%\work\profile
+"%RE_ROOT%\thirdparty\ghidra_12.2_PUBLIC\support\analyzeHeadless.bat" "%RE_ROOT%\work\ghidra" Boundary -process ProjectBoundarySteam-Win64-Shipping.exe -noanalysis -scriptPath "%RE_ROOT%\ghidra" -postScript BuildFuncs.java "%RE_ROOT%\out\func_starts.tsv" "%RE_ROOT%\out\functions.tsv" > "%RE_ROOT%\work\buildfuncs.log" 2>&1

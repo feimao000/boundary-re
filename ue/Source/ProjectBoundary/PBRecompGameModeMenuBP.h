@@ -1,5 +1,5 @@
 // E-stage port of BP class PBGameMode_Menu_BP (from K2 rewrite / SDK type map).
-// Source: RE/out/k2cpp/sdk_compile_test_PBGameMode_Menu_BP_ubergraph.cpp (SDK-typed version).
+// Source: out/k2cpp/sdk_compile_test_PBGameMode_Menu_BP_ubergraph.cpp (SDK-typed version).
 #pragma once
 
 #include "CoreMinimal.h"

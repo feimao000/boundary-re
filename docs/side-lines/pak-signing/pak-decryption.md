@@ -16,9 +16,9 @@
 ## 2. repak 常用命令
 
 ```powershell
-$repak = "C:\Users\USER\Desktop\Daily\RE\thirdparty\repak\repak.exe"
+$repak = "thirdparty\repak\repak.exe"   # 相对仓库根
 $key   = "3E7BD41F8400267816B5949C2C19B300200F4CC256C39D6252C06F53D5231F6E"
-$paks  = "C:\Games\Boundary\ProjectBoundary\Content\Paks"
+$paks  = "$env:BOUNDARY_GAME_DIR\ProjectBoundary\Content\Paks"   # 设 BOUNDARY_GAME_DIR，或改成你的游戏目录
 
 # 查看信息（不需 key）
 & $repak info "$paks\pakchunk0-WindowsClient.pak"
@@ -33,7 +33,7 @@ $paks  = "C:\Games\Boundary\ProjectBoundary\Content\Paks"
 - `-i` 过滤匹配 list 输出里的路径（不含 `../../../` 前缀）。
 - 注意 fpak info：`encrypted index: true`, `encrytion guid: 000...0`, `path hash seed: 8B887D3E`。
 
-## 3. 全部 pak 清单（已生成，见 `RE/out/paklists/*.txt`）
+## 3. 全部 pak 清单（已生成，见 `out/paklists/*.txt`）
 
 | pak | 条目数 |
 |---|---|
@@ -59,7 +59,7 @@ $paks  = "C:\Games\Boundary\ProjectBoundary\Content\Paks"
 - 全部 pak 中**没有**按名字命名的 Session/Presence/Beacon/Travel 蓝图 → 印证"beacon 未链接、
   lobby 会话逻辑在 native（PBLobbyManager 等）"的既有结论。
 
-### `Content/Online/` 目录树 = 游戏框架 BP（已提取到 `RE/out/bp_extract/`）
+### `Content/Online/` 目录树 = 游戏框架 BP（已提取到 `out/bp_extract/`）
 - pakchunk0：PBGameMode_Range/Tutorials、PBGameStateMenu_BP、PBGameState_Range/Tutorials_BP、
   PBLocalPlayer_BP、PBPlayerState_BP、PBPlayerController_Menu/Range_BP、PBTeamManager_BP
 - pakchunk2：**PBGameMode_BP（基础）**、PBGameMode_Menu_BP、**PBGameState_BP（基础）**、
@@ -88,7 +88,7 @@ UpdateGameServerJoinability   ← BP 内直接调用（与 diag 反射实验对�
 1. BP 层拥有的是 **进局后的对局状态机**（WaitingToJoin→Countdown→Intro→RoleSelection→Round→Result）。
 2. **assignment（开局分配）消息的构造不在 BP 里** —— 在 native lobby 代码。
    下一步静态逆向对象是 native 侧（Ghidra），BP 字节码用于理解状态机时机（何时调 joinability、何时广播状态）。
-3. UE-Explorer 打开方式：加载 `RE/out/bp_extract` 下的提取目录即可反汇编 K2 字节码。
+3. UE-Explorer 打开方式：加载 `out/bp_extract` 下的提取目录即可反汇编 K2 字节码。
 
 ## 6. UE-Explorer 运行注意（2026-12-16 实测）
 

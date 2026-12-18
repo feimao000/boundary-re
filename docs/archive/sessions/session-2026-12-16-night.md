@@ -30,8 +30,8 @@
 ### 已做的客户端诊断设施（当前 DLL 里）
 
 - `ProcessEventHookClient` 里 **事件环形缓冲**：最近 600 条 ProcessEvent 全名，每 200ms 整份写
-  `RE/out/client_event_trace.log`（可看死前最后一瞬）。BrushBinding 事件另带 Object 全名。
-- **免重建 skip 列表**：`RE/out/client_skip_events.txt` 每行一个子串，命中则跳过该 ProcessEvent 的
+  `out/client_event_trace.log`（可看死前最后一瞬）。BrushBinding 事件另带 Object 全名。
+- **免重建 skip 列表**：`out/client_skip_events.txt` 每行一个子串，命中则跳过该 ProcessEvent 的
   原始调用并在 trace 记 `[SKIP] ...`。（改文件+重启客户端即生效）
 - 客户端探针/日志：client_probe.log 之前被句柄锁（已解除，hooks installed 恢复）。
 
@@ -46,9 +46,9 @@
 
 - 18:53:39 一次 **DS** 崩：`TickFlushHook → LibReplicate::CallFromTickFlushHook → UActorChannel::ReplicateActor`
   （0x31F0070+0x2D，`mov rcx,[rcx+0x68]` 垃圾指针）→ 客户端显示 HostHasLeftTheGame。
-  PDB 验证映射：PDB 地址 + 0x1000 = RVA。工具 `llvm-pdbutil`（C:\Program Files\LLVM\bin）。
+  PDB 验证映射：PDB 地址 + 0x1000 = RVA。工具 `llvm-pdbutil`（`%ProgramFiles%\LLVM\bin`）。
   之后未再复现。
-- 关键工具：RE/out/payload_symbols.txt 等（PDB dump）。
+- 关键工具：out/payload_symbols.txt 等（PDB dump）。
 
 ## 恢复后下一步候选
 

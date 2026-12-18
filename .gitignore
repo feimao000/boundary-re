@@ -31,3 +31,19 @@ metaserver/captures/
 metaserver/game/definitions/
 metaserver/node_modules/
 metaserver/boundary-progress.db
+
+
+# UE 工程（ue/ 为工程目录）：构建/运行产物（来源见 REPRODUCE.md 路径约定）
+ue/Binaries/
+ue/Intermediate/
+ue/Saved/
+ue/DerivedDataCache/
+ue/.vs/
+ue/Content/
+
+# thirdparty 本地工具（不放二进制入库；建议放这些目录，见 thirdparty/README.md）
+thirdparty/ghidra_*/
+thirdparty/jdk*/
+thirdparty/repak/
+thirdparty/rizin/
+thirdparty/x64dbg/

@@ -59,11 +59,11 @@
 3. 重跑 650 表验证，目标 ≥90%
 
 ## 文件位置
-- 生成器：`RE/tools/gen_ue_types.py`
-- 引擎映射：`RE/out/engine_type_includes.json`、`engine_ustruct_names.json`、`engine_uclass_names.json`
-- 生成头文件：`C:/UEProjects/ProjectBoundary/Source/ProjectBoundary/PBGenerated.h`
-- 650 表解包：`RE/work/dt_dump/`
-- 验证结果：`C:/UEProjects/dt_verify2.json`、`RE/ue/dt_verify2.log`
+- 生成器：`tools/gen_ue_types.py`
+- 引擎映射：`out/engine_type_includes.json`、`engine_ustruct_names.json`、`engine_uclass_names.json`
+- 生成头文件：`ue/Source/ProjectBoundary/PBGenerated.h`
+- 650 表解包：`work/dt_dump/`
+- 验证结果：`out/dt_verify2.json`、`ue/dt_verify2.log`
 
 
 ---

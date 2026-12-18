@@ -1,7 +1,14 @@
+import os
+_REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+_RE = os.environ.get("RE_ROOT") or _REPO
+_GAME = os.environ.get("BOUNDARY_GAME_DIR") or os.path.normpath(os.path.join(_REPO, "..", "boundary-game"))
+_UE = os.path.join(_REPO, "ue")
+_UE427 = os.environ.get("UE427_ROOT") or os.path.join(os.environ.get("ProgramFiles", r"C:\Program Files"), "Epic Games", "UE_4.27")
+_BRT = os.environ.get("BRT_DIR") or os.path.join(_RE, "BRT")
 import io, re, os, json
 
-SDK = r"C:\Users\USER\Desktop\Daily\RE\_handoff\01-sdk"
-OUT = r"C:\UEProjects\ProjectBoundary\Source\ProjectBoundary"
+SDK = os.path.join(_RE, "_handoff", "01-sdk")
+OUT = os.path.join(_UE, "Source", "ProjectBoundary")
 
 def read(p): return io.open(p, encoding="utf-8", errors="replace").read()
 
@@ -43,7 +50,7 @@ def parse_structs(text):
             out[name] = (base, members)
     return out
 
-_CM = json.load(io.open(r"C:\Users\USER\Desktop\Daily\RE\out\class_members.json"))
+_CM = json.load(io.open(os.path.join(_RE, "out", "class_members.json")))
 CLASS_RE = re.compile(r"^class ([UA]\w+)(?: final)?(?:\s*:\s*public ([\w:]+))?", re.M)
 def parse_classes(text):
     out = {}
@@ -90,7 +97,7 @@ ENGINE_F = {"FTableRowBase","FText","FString","FName","FLinearColor","FColor","F
  "FGameplayTag","FGameplayTagContainer","FMargin","FSlateBrush","FVector_NetQuantize",
  "FVector_NetQuantize100","FVector_NetQuantizeNormal","FVector_NetQuantize10",
  "FSlateWidgetStyle","FSlateColor","FSlateFontInfo","FSlateRect","FSlateBackground"}
-ENGINE_F = ENGINE_F | set(json.load(io.open(r"C:\Users\USER\Desktop\Daily\RE\out\engine_ustruct_names.json")))
+ENGINE_F = ENGINE_F | set(json.load(io.open(os.path.join(_RE, "out", "engine_ustruct_names.json"))))
 
 F_INC = {"FTableRowBase":"Engine/DataTable.h","FTransform":"Math/Transform.h","FColor":"Math/Color.h",
  "FLinearColor":"Math/Color.h","FRotator":"Math/Rotator.h","FVector2D":"Math/Vector2D.h",
@@ -98,9 +105,9 @@ F_INC = {"FTableRowBase":"Engine/DataTable.h","FTransform":"Math/Transform.h","F
  "FGameplayTag":"GameplayTagContainer.h","FGameplayTagContainer":"GameplayTagContainer.h",
  "FSlateBrush":"Styling/SlateBrush.h","FSlateWidgetStyle":"Styling/SlateWidgetStyle.h","FSlateColor":"Styling/SlateColor.h","FSlateFontInfo":"Fonts/SlateFontInfo.h","FSlateRect":"Layout/Visibility.h","FMargin":"Styling/SlateBrush.h"}
 
-ENGINE_UC = set(json.load(io.open(r"C:\Users\USER\Desktop\\Daily\\RE\\out\\engine_uclass_names.json")))
+ENGINE_UC = set(json.load(io.open(os.path.join(_RE, "out", "engine_uclass_names.json"))))
 
-_map = json.load(io.open(r"C:\Users\USER\Desktop\\Daily\\RE\\out\\engine_type_includes.json"))
+_map = json.load(io.open(os.path.join(_RE, "out", "engine_type_includes.json")))
 _fmap = _map["F"]; _umap = _map["UA"]
 ENGINE_F = ENGINE_F | set(_fmap) | set(_umap)
 
@@ -136,7 +143,7 @@ for _cn, _cd in _CM.items():
             if _tok.startswith("F"): ref_f.add(_tok)
             elif _tok.startswith(("U", "A")): ref_u.add(_tok)
 
-_PUBH = set(json.load(io.open(r"C:\Users\USER\Desktop\\Daily\\RE\\out\\engine_public_headers.json")))
+_PUBH = set(json.load(io.open(os.path.join(_RE, "out", "engine_public_headers.json"))))
 _CORE_HDR_OK = set(["Internationalization/Text.h","Containers/UnrealString.h","UObject/NameTypes.h","Math/Vector.h","Math/Vector2D.h","Math/Vector4.h","Math/Rotator.h","Math/Quat.h","Math/Transform.h","Math/Guid.h","Math/Color.h","Math/IntPoint.h","Math/IntVector.h","Math/Box.h","Math/Sphere.h","Math/Matrix.h","Math/Plane.h","Misc/DateTime.h","Misc/Timespan.h","Math/Range.h","Layout/Margin.h","Styling/SlateBrush.h","Styling/SlateColor.h","Fonts/SlateFontInfo.h","Styling/SlateWidgetStyle.h","GameplayTagContainer.h","Engine/DataTable.h","UObject/Object.h","Engine/Texture2D.h","Engine/EngineTypes.h","Engine/DataAsset.h","Blueprint/UserWidget.h","GameFramework/Actor.h","Components/ActorComponent.h","NiagaraSystem.h","Abilities/GameplayAbilityTargetTypes.h","BehaviorTree/BehaviorTree.h","Curves/CurveVector.h","Curves/CurveFloat.h","Curves/CurveLinearColor.h",
  "CommonActivatableWidget.h","CommonUserWidget.h","CommonButtonBase.h","CommonTextBlock.h","CommonRichTextBlock.h","CommonBorder.h"])
 inc_engine = set()
@@ -269,8 +276,8 @@ for name in order:
     hdr.append("};")
     hdr.append("")
 
-ENGINE_UC_REFL = set(json.load(io.open(r"C:\Users\USER\Desktop\\Daily\\RE\\out\\engine_uclass_names.json")))
-ENGINE_UC = ENGINE_UC | set(json.load(io.open(r"C:\Users\USER\Desktop\\Daily\\RE\\out\\engine_class_names_all.json")))
+ENGINE_UC_REFL = set(json.load(io.open(os.path.join(_RE, "out", "engine_uclass_names.json"))))
+ENGINE_UC = ENGINE_UC | set(json.load(io.open(os.path.join(_RE, "out", "engine_class_names_all.json"))))
 EXCLUDE_SHELL = {"UClass", "UNiagaraSystem"}
 ENGINE_UC |= EXCLUDE_SHELL
 

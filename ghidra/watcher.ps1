@@ -1,4 +1,4 @@
-$root = "C:\Users\USER\Desktop\Daily\RE"
+$root = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
 Set-Location $root
 $log="$root\work\watcher.log"; $stateF="$root\work\state.txt"
 function Say($m){ Add-Content $log "[$(Get-Date -Format HH:mm:ss)] $m" }
@@ -12,7 +12,7 @@ switch ($st) {
    elseif ($cpp -ge $target) { Set-Content $stateF "DONE" -Encoding ascii; Say "B 阶段完成 cpp=$cpp" }
    else {
      Say "启动下一批 (已有 $cpp)"
-     Start-Process cmd.exe -ArgumentList "/c","`"$root\scripts\run_pdata.bat`"" -WindowStyle Hidden
+     Start-Process cmd.exe -ArgumentList "/c","`"$root\ghidra\run_pdata.bat`"" -WindowStyle Hidden
    }
  }
  default { Say "空闲 state=$st cpp=$cpp" }

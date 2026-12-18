@@ -71,6 +71,6 @@
 2. 若崩 → 验签返回值被下游当数据消费，需伪造验签产物，回到结构体层面
 
 ## 六、环境备忘
-- boundary-game 完好；Payload.dll 备份在 C:\payload-backup，实验后必须恢复
+- boundary-game 完好；Payload.dll 原始备份放在 `<备份目录>\payload-backup`（历史），实验后必须恢复
 - 探针工具链在 _dev\sigprobe（入口钩 + relay + VEH + PAGE_GUARD）
 - PAGE_GUARD 有副作用（反复异常会拖慢加载），判定前务必确认上一进程完全退出

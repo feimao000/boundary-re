@@ -1,5 +1,12 @@
-﻿import struct
-p=r"C:\Users\USER\AppData\Local\ProjectBoundary\Saved\Crashes\_0000\UE4Minidump.dmp"
+import os
+_REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+_RE = os.environ.get("RE_ROOT") or _REPO
+_GAME = os.environ.get("BOUNDARY_GAME_DIR") or os.path.normpath(os.path.join(_REPO, "..", "boundary-game"))
+_UE = os.path.join(_REPO, "ue")
+_UE427 = os.environ.get("UE427_ROOT") or os.path.join(os.environ.get("ProgramFiles", r"C:\Program Files"), "Epic Games", "UE_4.27")
+_BRT = os.environ.get("BRT_DIR") or os.path.join(_RE, "BRT")
+import struct
+p=os.path.join(_RE, "work", "crash", "UE4Minidump.dmp")
 d=open(p,'rb').read()
 assert d[:4]==b'MDMP'
 nstreams=struct.unpack_from('<I',d,8)[0]

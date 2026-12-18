@@ -8,6 +8,7 @@
 #include <iostream>
 #include <memory>
 #include <mutex>
+#include <cstdlib>
 
 #include "../SDK.hpp"
 #include "../SDK/Engine_parameters.hpp"
@@ -46,7 +47,10 @@ static safetyhook::InlineHook gProbeBeaconSpawn;
 static void ProbeLog(const char *msg)
 {
     FILE *f = nullptr;
-    if (fopen_s(&f, "C:\\Users\\USER\\Desktop\\Daily\\RE\\out\\client_probe.log", "a") == 0 && f)
+    // 路径约定（见 REPRODUCE.md）：优先用环境变量 PB_PROBE_LOG；未设置时写到进程工作目录下的 client_probe.log
+    const char *logPath = std::getenv("PB_PROBE_LOG");
+    if (!logPath || !*logPath) logPath = "client_probe.log";
+    if (fopen_s(&f, logPath, "a") == 0 && f)
     {
         fprintf(f, "%s\n", msg);
         fclose(f);

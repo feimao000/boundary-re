@@ -1,6 +1,13 @@
-﻿# k2sdklookup.py -- find the SDK owner class of a UFunction/method name from the Dumper-7 headers
+import os
+_REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+_RE = os.environ.get("RE_ROOT") or _REPO
+_GAME = os.environ.get("BOUNDARY_GAME_DIR") or os.path.normpath(os.path.join(_REPO, "..", "boundary-game"))
+_UE = os.path.join(_REPO, "ue")
+_UE427 = os.environ.get("UE427_ROOT") or os.path.join(os.environ.get("ProgramFiles", r"C:\Program Files"), "Epic Games", "UE_4.27")
+_BRT = os.environ.get("BRT_DIR") or os.path.join(_RE, "BRT")
+# k2sdklookup.py -- find the SDK owner class of a UFunction/method name from the Dumper-7 headers
 import os, re, sys
-SDK = r"C:\Users\USER\Desktop\Daily\RE\work\ProjectRebound-src\ProjectReboundMainDLL\SDK"
+SDK = os.path.join(_RE, "work", "ProjectRebound-src", "ProjectReboundMainDLL", "SDK")
 _cache={}
 def _load(fn):
     if fn not in _cache: _cache[fn]=open(os.path.join(SDK,fn),encoding="utf-8",errors="ignore").read()

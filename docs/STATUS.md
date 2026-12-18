@@ -25,12 +25,12 @@
 
 ## 验证基座（怎么跑）
 
-- 构建：`Build.bat ProjectBoundaryEditor Win64 Development -Project=<uproject> -WaitMutex -FromMsBuild`
-  （本机工程在 `C:\UEProjects\ProjectBoundary`，其 `Source` 是仓库 `ue/Source` 的同步副本；UBT exit 0）。
-  （2026-12-18 整理后：repo `ue/Source/ProjectBoundary/*` 与 UE 工程 `Source/ProjectBoundary/*` 逐文件一致。）
+- 构建：`%UE427_ROOT%\Engine\Build\BatchFiles\Build.bat ProjectBoundaryEditor Win64 Development -Project=ue\ProjectBoundary.uproject -WaitMutex -FromMsBuild`
+  （工程目录 = 仓库 `ue/`；`ue/Source/ProjectBoundary` 就是构建源；UBT exit 0）。
+  （`ue/Source/ProjectBoundary/*` 与当时本机 UE 工程副本逐文件一致。）
 - smoke：
-  `UE4Editor-Cmd.exe <uproject> -run=PBRecompSmoke [-world] [-pcr] [-lp] [-lpconfirm] -stdout -unattended -nosplash -log`
-  → 看 `Saved/PBRecompSmoke.txt` 的 `RESULT: N fail(s)`；`exit=1` 是既有的 Content malformed-tag 基线（~1080 errors），不代表 smoke 失败。
+  `%UE427_ROOT%\Engine\Binaries\Win64\UE4Editor-Cmd.exe ue\ProjectBoundary.uproject -run=PBRecompSmoke [-world] [-pcr] [-lp] [-lpconfirm] -stdout -unattended -nosplash -log`
+  → 看 `ue/Saved/PBRecompSmoke.txt` 的 `RESULT: N fail(s)`；`exit=1` 是既有的 Content malformed-tag 基线（~1080 errors），不代表 smoke 失败。
 - round 28 实测：
   - `-world -lp -lpconfirm` → `slate-create-attempt=1 slate=1 lp-create=1 ... endwarm=1`、
     `round23 confirmflow=1`、`round28 confirm-delegate-bound=1 confirm-callback=1`、`RESULT: 0 fail(s)`；

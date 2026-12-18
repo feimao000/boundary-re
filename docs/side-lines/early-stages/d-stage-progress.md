@@ -408,7 +408,7 @@ b5 ff ff ff 16 19 01 01   → 前 4 字节 = -75（负包索引），后跟 0x16
 ## 更新 (00:05) — C 阶段前置调查
 
 ### 工具链
-- **clang-cl 可用**: `C:\Program Files\LLVM\bin\clang-cl.exe`（LLVM）
+- **clang-cl 可用**: `%ProgramFiles%\LLVM\bin\clang-cl.exe`（LLVM）
 - **MSVC 未安装**（`where cl` 无结果）→ 字节级 matching 若要 MSVC 需另装 Build Tools
 
 ### 重要发现: .pdata 含"片段"条目
@@ -483,7 +483,7 @@ jmp EditableText_GetText     ; TAILCALL
 唯一差异是 `call` 的 rel32 位移（重定位，链接期解析）。
 
 ### 工具链发现（重要）
-- **MSVC 已安装**: `C:\BuildTools\VC\Tools\MSVC\14.44.35207`（VS 2022 Build Tools 17.14）
+- **MSVC 已安装**: `<MSVC>\14.44.35207`（VS 2022 Build Tools 17.14）
 - 游戏 PE LinkerVersion = 14.29，但 **14.44 在本函数上生成了完全相同的字节**
 - `dumpbin.exe` 可用于对象反汇编与字节提取
 
@@ -580,7 +580,7 @@ add rcx,rax        ← 原始 add r9,rax
 ### 安装结果
 - 组件 ID: `Microsoft.VisualStudio.Component.VC.14.29.16.11.x86.x64`
   （注意: 非版本化的 `VC.v142.x86.x64` 在 VS2022 17.14 目录中已不可用）
-- 安装位置: `C:\BuildTools\VC\Tools\MSVC\14.29.30133\bin\HostX64\x64\cl.exe`
+- 安装位置: `<MSVC>\14.29.30133\bin\HostX64\x64\cl.exe`
 - 编译器版本: **19.29.30159**（VS 2019 16.11 工具集）
 
 ### 验证

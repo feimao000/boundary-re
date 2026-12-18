@@ -1,4 +1,11 @@
-﻿# -*- coding: utf-8 -*-
+import os
+_REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+_RE = os.environ.get("RE_ROOT") or _REPO
+_GAME = os.environ.get("BOUNDARY_GAME_DIR") or os.path.normpath(os.path.join(_REPO, "..", "boundary-game"))
+_UE = os.path.join(_REPO, "ue")
+_UE427 = os.environ.get("UE427_ROOT") or os.path.join(os.environ.get("ProgramFiles", r"C:\Program Files"), "Epic Games", "UE_4.27")
+_BRT = os.environ.get("BRT_DIR") or os.path.join(_RE, "BRT")
+# -*- coding: utf-8 -*-
 """match.py - C 阶段逐函数匹配对拍
 用法: python tools/match.py <source.cpp> <native_rva> [--symbol NAME]
 流程: cl.exe 编译 -> 从 .obj 取该函数机器码 -> 与 exe 原函数按指令序列归一化比对
@@ -7,10 +14,10 @@ import subprocess, os, sys, struct, tempfile, json, re, io, argparse
 import pefile
 from capstone import Cs, CS_ARCH_X86, CS_MODE_64
 
-ROOT = r"C:\Users\USER\Desktop\Daily\RE"
+ROOT = _RE
 EXE  = os.path.join(ROOT, r"_handoff\06-exe\ProjectBoundarySteam-Win64-Shipping.exe")
-CL   = r"C:\BuildTools\VC\Tools\MSVC\14.44.35207\bin\Hostx64\x64\cl.exe"
-LLVMOBJDUMP = r"C:\Program Files\LLVM\bin\llvm-objdump.exe"
+CL   = (os.environ.get("PB_CL") or "cl.exe")
+LLVMOBJDUMP = (os.environ.get("PB_LLVM_OBJDUMP") or "llvm-objdump.exe")
 
 def exe_bytes(rva, n):
     d = open(EXE,'rb').read()

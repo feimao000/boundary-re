@@ -1,4 +1,11 @@
 # -*- coding: utf-8 -*-
+import os
+_REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+_RE = os.environ.get("RE_ROOT") or _REPO
+_GAME = os.environ.get("BOUNDARY_GAME_DIR") or os.path.normpath(os.path.join(_REPO, "..", "boundary-game"))
+_UE = os.path.join(_REPO, "ue")
+_UE427 = os.environ.get("UE427_ROOT") or os.path.join(os.environ.get("ProgramFiles", r"C:\Program Files"), "Epic Games", "UE_4.27")
+_BRT = os.environ.get("BRT_DIR") or os.path.join(_RE, "BRT")
 """
 把游戏 exe 里的 `PBArmoryManager::HasItem` 改成"永远返回 true"，使所有物品（含新增的 NOVA-01）
 在 UI 里都显示为已解锁。
@@ -12,8 +19,8 @@
 
 用法（游戏需先关闭）：
     python patch_unlock_hasitem.py [exe 路径]
-  不带参数默认用:
-    C:\Users\USER\Desktop\边境项目\boundary-game\ProjectBoundary\Binaries\Win64\ProjectBoundarySteam-Win64-Shipping.exe
+  不带参数默认用: <BOUNDARY_GAME_DIR>/ProjectBoundary/Binaries/Win64/ProjectBoundarySteam-Win64-Shipping.exe
+  （BOUNDARY_GAME_DIR 默认 = <仓库>/../boundary-game；也可用环境变量指定）
   脚本会先备份 exe 为 <exe>.orig（只备份一次），再打补丁；可重复运行（幂等）。
 
 备注：这会让所有"未解锁"物品（皮肤/涂装等）也都显示为可用。
@@ -22,7 +29,7 @@ import os
 import shutil
 import sys
 
-DEFAULT_EXE = r"C:\Users\USER\Desktop\边境项目\boundary-game\ProjectBoundary\Binaries\Win64\ProjectBoundarySteam-Win64-Shipping.exe"
+DEFAULT_EXE = os.path.join(_GAME, "ProjectBoundary", "Binaries", "Win64", "ProjectBoundarySteam-Win64-Shipping.exe")
 # HasItem 实现（FUN_1416cdda0）在 .text 的文件偏移
 PATCH_OFFSET = 0x16CD3A0
 ORIG_PREFIX = bytes.fromhex("48895c2408")   # mov [rsp+8], rbx ; 原函数入口
