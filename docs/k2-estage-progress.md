@@ -613,3 +613,21 @@ entries 1000, 1256, 2112, 2236, 2251, 2353, 2368, 2383, 2551, 2587, 2592, 2597�
   （TArray<FScriptDelegate> 近似）+ TrySave；UUMG_SettingPageBase_C 加 InitializeFocus()
 - **行为 smoke 实测**：`BP_OnActivated / K2_HandleSave / K2_HandleExit / ReturnPrevious(定时器挂接)` 全链不崩，
   RESULT 0 fail。
+
+
+## F 第十八步：Effect_WinBoard 真实现（Tutorials 结算面板，111 语句 ubergraph）（2026-12-18 13:2x）
+- 字节码全还原（111 语句，手写转写自完整 dump）：
+  - Construct(1307) 级联：Push(15)→SetGameData(显示名)、Push(2499)→队徽选择(GetTeamID)+结算音乐、
+    Push(1282)→默认 IsSelfWin=0 → 比分/队名文本
+  - Push(2067)→按 GetTeamNum 选 Ally/Enemy 比分（GetTeamMatchScores[0]/[1] 或反）
+  - L_74：PlayAnimationForward(Summary) → GetOwningPlayer→PlayerState → GetMatchResult → Push(537)/Push(318)
+  - 318：按 IsSelfWin(0/1/2) 绑 MatchWon/MatchLost/MatchDraw 音效到 Win/Lose/Draw 动画 started
+  - 537：Summary finished → WinOrLost；755：反向播对应动画
+  - 2906：TriggerEvent_GameMusic(ResultSoundName)
+- 新增 `PBRecompNativeGetters.h`：占位 native getter（PBGetMatchResult/GetTeamEnum/GetTeamNum/GetTeamID/
+  GetTeamMatchScores——真实 native 逻辑未重建，TeamNum/TeamID 用 MyCampID 字段近似，MatchResult 恒 0(胜)，注明 TODO(E)）
+- `PBRecompEffectWinBoard.h/.cpp` 替换 stubs 空壳；全部子控件/动画调用加 null 保护（C++ 无控件树）
+- StringTable 文案 → FText::FromStringTable(FName("/Game/...Match.Match"), "System_Match_ForceX.Title") 真引擎 API
+- 过程工具产物：gen_winboard_v2.py 生成器（语句表→C++），后因多层转义问题改为手写转写（生成器保留在 out/ 备查）
+- 构建 exit 0；world smoke RESULT 0 fail（Tutorials 2164 路径会 Create 本类并 AddToViewport → NativeConstruct
+  → Construct 级联全走通不崩）。

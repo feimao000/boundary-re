@@ -70,12 +70,6 @@ public:
 };
 
 UCLASS()
-class UEffect_WinBoard_C : public UPBUserWidget
-{
-	GENERATED_BODY()
-};
-
-UCLASS()
 class UUI_MenuTitle_Small_C : public UPBUserWidget
 {
 	GENERATED_BODY()
