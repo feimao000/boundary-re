@@ -22,6 +22,7 @@
 #include "PBRecompUMGCommonSettingInRange.h"
 #include "PBRecompUMGCommonSetting.h"
 #include "PBRecompCountDown.h"
+#include "PBRecompPBGameInstance.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogPBRecompSmoke, Log, All);
 
@@ -254,6 +255,21 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 					Out += FString::Printf(TEXT("WORLD CountDown ShowVS text-has-3=%d, ubergraph(2034)+CommanderSoundEvent OK\n"), bHasVS ? 1 : 0);
 				}
 				else { Out += TEXT("WORLD CountDown Create -> null\n"); }
+				if (Params.Contains(TEXT("pcr")))
+				{
+					APBPlayerController_Range_BP_C* PCRX = W->SpawnActor<APBPlayerController_Range_BP_C>();
+					if (PCRX)
+					{
+						// without a LocalPlayer the subsystem lookups resolve null and are guarded;
+						// control flow 213 -> 232 -> L_10 -> 248 and 208 -> L_82 -> 248 still runs.
+						PCRX->K2_InputKeyToExitRange();  // 213
+						PCRX->K2_ToggleSettingPanel();    // 208
+						PCRX->PBPlayerController_Range_BP_AutoGenFunc();
+						Out += FString::Printf(TEXT("WORLD PCR 213/208/AutoGenFunc OK isExitingRange=%d\n"), PCRX->IsExitingRange ? 1 : 0);
+						PCRX->Destroy();
+					}
+					else { Out += TEXT("WORLD PCR spawn -> null\n"); }
+				}
 				W->SetGameInstance(GI);
 				if (Params.Contains(TEXT("gi295")))
 				{

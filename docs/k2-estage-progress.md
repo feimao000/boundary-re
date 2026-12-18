@@ -672,3 +672,17 @@ entries 1000, 1256, 2112, 2236, 2251, 2353, 2368, 2383, 2551, 2587, 2592, 2597�
   ShowVS 的 Format 命名替换未生效（text-has-3=0，返回了模式串）——**待查项**（FFormatArgumentData 命名匹配），
   如实记录。
 - 连带：PBRecompStubs 里 UCountDown_C 空壳删除；Tutorials cpp 引用真类头。
+
+
+## F 第二十一步：PCR（PBPlayerController_Range_BP）收尾 —— 子系统调用保护 + 行为 smoke（2026-12-18 13:5x）
+- PCR ubergraph 213/208 的 `GetLocalPlayerSubsystem(...)->ExitRange/PushInGameMenu` 加 null 保护
+  （BP 保证 LocalPlayer 子系统必然存在；world smoke 无 LocalPlayer 上下文时跳过，注明）；
+  AutoGenFunc 的 `SettingPanel->SetVisibility` 同样加保护（smoke 崩点抓出：SettingPanel null）。
+- smoke（`-pcr`）：world spawn PCR → K2_InputKeyToExitRange(213)→232→IsExitingRange=true→L_10→
+  子系统保护跳过→248；K2_ToggleSettingPanel(208)；AutoGenFunc。
+  **实测**：`WORLD PCR 213/208/AutoGenFunc OK isExitingRange=1`（213 的 232 分支语义验证：IsExitingRange 置位 ✓），
+  RESULT 0 fail。
+- 曾尝试完整 GameInstance 生命周期（GI->SetWorldContext/Init/CreateLocalPlayer → LP->Player=PCR）：
+  引擎 GI WorldContext 无公开 setter、ULocalPlayer::Player 成员名不符 → 路线放弃（记录），
+  真实 LocalPlayer 上下文留待 F 后期（配 GameViewportClient 的完整 PIE 链路）。
+- 至此目标清单里的全部被调用类收尾：**10 个类 stub→真实现 + UMG_WaterMark（无逻辑忠实空壳）**。

@@ -2,6 +2,7 @@
 #include "PBRecompPBPlayerControllerRangeBP.h"
 #include "PBRecompStubs.h"
 #include "PBRecompUMGCommonSettingInRange.h"
+#include "PBRecompUMGCommonSetting.h"
 
 #include "Subsystems/SubsystemBlueprintLibrary.h"
 #include "Blueprint/WidgetBlueprintLibrary.h"
@@ -22,7 +23,11 @@ void APBPlayerController_Range_BP_C::K2_ToggleSettingPanel()
 
 void APBPlayerController_Range_BP_C::PBPlayerController_Range_BP_AutoGenFunc()
 {
-	SettingPanel->SetVisibility(ESlateVisibility::Collapsed);
+	// BP guarantees SettingPanel is its compiled sub-widget; the C++ port leaves it null until wired.
+	if (SettingPanel)
+	{
+		SettingPanel->SetVisibility(ESlateVisibility::Collapsed);
+	}
 	UWidgetBlueprintLibrary::SetInputMode_GameOnly(this);
 	bShowMouseCursor = false;
 }
@@ -40,14 +45,21 @@ void APBPlayerController_Range_BP_C::ExecuteUbergraph_PBPlayerController_Range_B
 	}
 
 L_10:
+	// BP guarantees the LocalPlayer subsystem exists; the C++ port has no LocalPlayer context in smoke -> guard.
 	CallFunc_GetLocalPlayerSubsystem_ReturnValue = Cast<UPBCustomizeUIManager_BP_C>(USubsystemBlueprintLibrary::GetLocalPlayerSubsystem(this, UPBCustomizeUIManager_BP_C::StaticClass()));
-	CallFunc_GetLocalPlayerSubsystem_ReturnValue->ExitRange(1.0f);
+	if (CallFunc_GetLocalPlayerSubsystem_ReturnValue)
+	{
+		CallFunc_GetLocalPlayerSubsystem_ReturnValue->ExitRange(1.0f);
+	}
 	goto L_248;
 
 L_82:
 	UFL_PlaySoundFunction_C::TriggerEventUISound(FName(TEXT("UI_Switch_ToSetting")), this);
 	CallFunc_GetLocalPlayerSubsystem_ReturnValue_2 = Cast<UPBMainMenuManager_BP_C>(USubsystemBlueprintLibrary::GetLocalPlayerSubsystem(this, UPBMainMenuManager_BP_C::StaticClass()));
-	CallFunc_GetLocalPlayerSubsystem_ReturnValue_2->PushInGameMenu(UUMG_CommonSetting_InRange_C::StaticClass());
+	if (CallFunc_GetLocalPlayerSubsystem_ReturnValue_2)
+	{
+		CallFunc_GetLocalPlayerSubsystem_ReturnValue_2->PushInGameMenu(UUMG_CommonSetting_InRange_C::StaticClass());
+	}
 	goto L_248;
 
 L_208:
