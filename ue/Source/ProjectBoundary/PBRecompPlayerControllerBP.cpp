@@ -354,7 +354,64 @@ void APlayerController_BP_C::BP_NotifyStartKillCamera()
 	K2_AttachToComponent(AllyCameraComponent, NAME_None, EAttachmentRule::KeepRelative, EAttachmentRule::KeepRelative, EAttachmentRule::KeepRelative, true);
 	AllyCameraComponent->SetWorldLocation(EndPoint, false, nullptr, ETeleportType::None);
 }
-void APlayerController_BP_C::BP_NotifyStartThreePersonCamera() {}
+void APlayerController_BP_C::BP_NotifyStartThreePersonCamera()
+{
+	// BP bytecode (flow-stack order):
+	//   IsLocalPlayerController gate -> (KillCamFocusActor valid) FOV105 + SetRelativeRotation + SetViewTarget(self,0.3) +
+	//   ChangeToSeeMesh(true) -> K2_AttachToComponent(SpringArmHitDownCamera) -> SetWorldLocation(StartTPCameraLocation) ->
+	//   TargetPoint = spine_03 socket (char) or actor location -> aim -> Normal(dir)*500 + Up*120 -> LineTrace -> SetWorldLocation
+	if (!IsLocalPlayerController()) return;
+	if (IsValid(KillCamFocusActor))
+	{
+		if (AllyCameraComponent)
+		{
+			AllyCameraComponent->SetFieldOfView(105.0f);
+			// BP K2_SetRelativeRotation(rot(...)): the literal rotator is elided in the k2cpp draft (TODO exact)
+			AllyCameraComponent->SetRelativeRotation(FRotator::ZeroRotator, false, nullptr, ETeleportType::None);
+		}
+		bool Result = false;
+		const bool bOptionShown = IsShowGameOption(Result);
+		if (!bOptionShown) SetViewTargetWithBlend(this, 0.3f, EViewTargetBlendFunction::VTBlend_Cubic, 0.0f, false);
+		APBCharacter* PBChar = GetPBCharacter();
+		if (PBChar)
+		{
+			APBCharacter_BP_C* AsBP = Cast<APBCharacter_BP_C>(PBChar);
+			if (AsBP) AsBP->ChangeToSeeMesh(true);
+		}
+	}
+	APBCharacter_BP_C* AsBP2 = Cast<APBCharacter_BP_C>(K2_GetPawn());
+	if (AsBP2 && AsBP2->SpringArmHitDownCamera)
+	{
+		AsBP2->K2_AttachToComponent(AsBP2->SpringArmHitDownCamera, NAME_None,
+			EAttachmentRule::KeepRelative, EAttachmentRule::KeepRelative, EAttachmentRule::KeepRelative, true);
+	}
+	if (AllyCameraComponent) AllyCameraComponent->SetWorldLocation(StartTPCameraLocation, false, nullptr, ETeleportType::None);
+
+	FVector TargetPoint(ForceInit);
+	if (APBCharacter* FocusChar = Cast<APBCharacter>(KillCamFocusActor))
+	{
+		TargetPoint = (FocusChar->GetMesh() && FocusChar->GetMesh()->DoesSocketExist(FName(TEXT("spine_03"))))
+			? FocusChar->GetMesh()->GetSocketLocation(FName(TEXT("spine_03")))
+			: FocusChar->GetActorLocation();
+	}
+	else if (KillCamFocusActor)
+	{
+		TargetPoint = KillCamFocusActor->GetActorLocation();
+	}
+	if (AllyCameraComponent)
+	{
+		AllyCameraComponent->SetWorldRotation(PBForwardToRotator(TargetPoint - StartTPCameraLocation));
+		const FVector Dir = StartTPCameraLocation - TargetPoint;
+		FVector EndPoint = StartTPCameraLocation + Dir.GetSafeNormal(0.0001f) * 500.0f + AllyCameraComponent->GetUpVector() * 120.0f;
+		TArray<AActor*> IgnoreActors;
+		IgnoreActors.Add(K2_GetPawn());
+		FHitResult OutHit;
+		const bool bHit = UKismetSystemLibrary::LineTraceSingle(this, StartTPCameraLocation, EndPoint,
+			ETraceTypeQuery(0), false, IgnoreActors, EDrawDebugTrace::None, OutHit, true);
+		if (bHit) EndPoint = OutHit.Location;
+		AllyCameraComponent->SetWorldLocation(EndPoint, false, nullptr, ETeleportType::None);
+	}
+}
 void APlayerController_BP_C::SetInputValue(float F, float U, float R)
 {
 	// BP SetInputValue (bytecode-verified): 7 axis reads into the BP members.

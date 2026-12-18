@@ -18,6 +18,10 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	bool bIsRescueLocked = false;
 
+	// BP member read by the third-person camera flow (K2_AttachToComponent parent)
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	USceneComponent* SpringArmHitDownCamera = nullptr;
+
 	UFUNCTION(BlueprintCallable, Category = "PBRecomp")
 	void ChangeToSeeMesh(bool bSee); // placeholder (asset not extracted)
 

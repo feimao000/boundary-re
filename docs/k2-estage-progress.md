@@ -1018,3 +1018,15 @@ k2disasm_all.script_of 的导出头解析直接取 script。
 - 待续（round 8）：BP_NotifyStartThreePersonCamera（84 语句，结构已读：pushexec 链 FOV105→SetRelativeRotation→SetViewTarget(self,0.3)→
   ChangeToSeeMesh(true)→K2_AttachToComponent→SetWorldLocation(StartTPCameraLocation)→KillCamFocusActor socket / actor location 分支→
   同样的 aim 数学→LineTrace→SetWorldLocation）；剩余 44 个 ubergraph entry。
+
+## F 深水区 round 8：BP_NotifyStartThreePersonCamera 真体（2026-12-18 19:0x）
+
+- **BP_NotifyStartThreePersonCamera** 从字节码转写：
+  IsLocalPlayerController 门 → KillCamFocusActor 有效时：FOV105 → SetRelativeRotation（rot 字面量被 draft 省略 → 用零旋转 TODO）→
+  IsShowGameOption 否 → SetViewTargetWithBlend(self, 0.3, Cubic) → GetPBCharacter cast PBCharacter_BP_C → ChangeToSeeMesh(true) →
+  K2_AttachToComponent(SpringArmHitDownCamera, KeepRelative×3, true) → SetWorldLocation(StartTPCameraLocation) →
+  TargetPoint = spine_03 socket（char）或 KillCamFocusActor 位置 → aim 数学（PBForwardToRotator）→
+  EndPoint = StartTP + Normal(dir,0.0001)*500 + Up*120 → LineTraceSingle(ch 0, ignore Pawn) → hit 取 Location → SetWorldLocation(EndPoint)。
+- PBRecompPCDeps.h：APBCharacter_BP_C 补 SpringArmHitDownCamera 成员（USceneComponent*）。
+- UBT exit 0；-world smoke RESULT 0 fail。
+- 剩余：44 个 ubergraph entry 待接线。
