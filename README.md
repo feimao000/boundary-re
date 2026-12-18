@@ -42,10 +42,10 @@
 
 ## 快速开始
 
-详见 `REPRODUCE.md`。概括：
+只验证本地服务通信时，按 [本机复验步骤](metaserver/README.md) 运行即可。其余工作需要的外部工具和数据见 [复现指南](REPRODUCE.md)。
 
 0. **路径约定**：仓库根 = 工作区根；生成物放 `out/`、`work/`、`_handoff/`、`thirdparty/`；外置路径用环境变量
-   （`RE_ROOT` / `BOUNDARY_GAME_DIR` / `UE427_ROOT`）——仓库里没有写死的绝对路径；细节见 `REPRODUCE.md` §0。
+   （`RE_ROOT` / `BOUNDARY_GAME_DIR` / `UE427_ROOT`），各脚本的适用范围见 `REPRODUCE.md` §0。
 1. 自备游戏（Steam Build 14530908），核验 exe SHA256（`docs/reference/project-report.md`）。
 2. 按 `docs/` 的阶段报告准备环境（UE 4.27.2、Ghidra 12.2、Python 3.12 + 依赖、Node.js）。
 3. 用本仓库工具重新生成被排除的衍生数据（反编译、SDK、数据表、kismet 语料等）。

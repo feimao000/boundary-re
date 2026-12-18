@@ -1,8 +1,6 @@
 # 边境社区版 · 中心逻辑服部署指南
 
-本目录的 `index.js` 是一个**可公网部署的中心逻辑服**（复刻官方 Logic Server 的功能语义）。
-它不是 BRT 那种"全跑在玩家本机"的工具箱：部署到一台服务器后，任何玩家只要用
-`-LogicServerURL=<服务器地址>` 启动游戏即可连入。
+中心逻辑服的入口是 [metaserver/index.js](../index.js)。仅做本机通信测试时，参见 [本机复验](../README.md)。
 
 ## 架构与端口
 
@@ -22,6 +20,7 @@
 | `BOUNDARY_PUBLIC_HOST` | `127.0.0.1` | **必配**（公网部署）：对外宣告的主机名/IP，客户端被引导到这里连 6969/9000 |
 | `BOUNDARY_PUBLIC_HTTP_PORT` | =`PORT` | 反代/端口映射时对外宣告的 HTTP 端口 |
 | `PORT` / `RPC_PORT` / `MATCHMAKING_PORT` | 8000/6969/9000 | 监听端口 |
+| `BOUNDARY_BIND_HOST` | 未设置 | HTTP、门服 TCP 和匹配 TCP/UDP 的监听地址。仅在本机运行时设为 `127.0.0.1`，对外公布的地址仍由 `BOUNDARY_PUBLIC_HOST` 指定 |
 | `BOUNDARY_GAME_DIR` | 空 | **仅本机托管 DS 时配置**（Windows+游戏文件）。留空 = 纯逻辑服，`/api/launch-*` 返回 409 |
 | `BOUNDARY_DS_HOST` / `BOUNDARY_DS_PORT` | =PUBLIC_HOST/7777 | 兜底 DS 地址（池为空时下发） |
 | `BOUNDARY_DS_CAPACITY` | 4 | 本机 DS 容量占位 |
@@ -34,10 +33,10 @@
 ### 形态 A：纯逻辑服（Linux VPS，推荐起步）
 
 只跑 Node 服务，对局服务器由玩家的 Windows 机器（或 Windows VPS）担任，
-通过 `/api/ds/register` + 心跳注册进 DS 池。
+通过 `/api/ds/register` + 心跳注册进 DS 池。下面的命令均从 `metaserver/` 目录运行。
 
 ```bash
-# 需要 Node.js >= 22.5（用到内置 node:sqlite）
+# 建议 Node.js 24，直接运行需要支持免开关 node:sqlite 的版本（22.x 至少 22.13）
 npm ci --omit=dev
 BOUNDARY_PUBLIC_HOST=你的公网IP node index.js
 ```
@@ -48,7 +47,7 @@ systemd：见 `boundary-logic.service`（改好路径后放到
 Docker：见 `Dockerfile`。
 
 ```bash
-docker build -t boundary-logic ./deploy/..
+docker build -f deploy/Dockerfile -t boundary-logic .
 docker run -d -p 8000:8000 -p 6969:6969 -p 9000:9000/udp -p 9000:9000/tcp \
   -e BOUNDARY_PUBLIC_HOST=你的公网IP --name boundary-logic boundary-logic
 ```

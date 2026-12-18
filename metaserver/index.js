@@ -2,6 +2,7 @@ const express = require('express');
 const bodyParser = require('body-parser');
 const path = require('path');
 const progress = require('./boundary-progress.js');
+const { frameReader } = require('./gate-stream.js');
 const app = express();
 
 // ══════════════════════════════════════════════════════════════
@@ -30,6 +31,7 @@ const MmPort = Number(process.env.MATCHMAKING_PORT || 9000);
 //                         exe；纯逻辑服部署（Linux VPS）留空即禁用这些功能。
 // ══════════════════════════════════════════════════════════════
 const PublicHost = String(process.env.BOUNDARY_PUBLIC_HOST || "127.0.0.1").trim();
+const BindHost = process.env.BOUNDARY_BIND_HOST || undefined;
 const HttpPort = Number(process.env.PORT || 8000);
 const PublicHttpPort = Number(process.env.BOUNDARY_PUBLIC_HTTP_PORT || HttpPort);
 const LogicPublicUrl = `http://${PublicHost}:${PublicHttpPort}`;
@@ -1126,12 +1128,20 @@ const protobuf = require("protobufjs");
 
 const crypto = require("crypto");
 
-function WrapMessageAndSerialize(MessageId, RPCPath, ResponseBytes){
-  let Root = protobuf.loadSync("./game/proto/Response/ResponseWrapper.proto");
+const gateSchemas = new Map();
+function loadGateProto(relative) {
+  if (!gateSchemas.has(relative)) {
+    gateSchemas.set(relative, protobuf.loadSync(path.join(__dirname, 'game', 'proto', relative)));
+  }
+  return gateSchemas.get(relative);
+}
+
+function WrapMessageAndSerialize(MessageId, RPCPath, ResponseBytes, ErrorCode = 0){
+  let Root = loadGateProto("Response/ResponseWrapper.proto");
 
   let ResponseWrapperType = Root.lookupType("ProjectBoundary.ResponseWrapper");
 
-  let ResponseWrapper = ResponseWrapperType.create({MessageId: MessageId, RPCPath: RPCPath, ErrorCode: 0, Message: ResponseBytes});
+  let ResponseWrapper = ResponseWrapperType.create({MessageId, RPCPath, ErrorCode, Message: ResponseBytes});
   let ResponsePayload = ResponseWrapperType.encode(ResponseWrapper).finish();
   let ResponseLengthHeader = Buffer.alloc(4);
   ResponseLengthHeader.writeUint32BE(ResponsePayload.length);
@@ -1252,7 +1262,7 @@ function buildWeaponConfig(blobs) {
 }
 
 function WrapJSONMessageAndSerialize(MessageId, RPCPath, ResponseJSON){
-  let Root = protobuf.loadSync("./game/proto/Response/JSONResponseWrapper.proto");
+  let Root = loadGateProto("Response/JSONResponseWrapper.proto");
 
   let ResponseWrapperType = Root.lookupType("ProjectBoundary.JSONResponseWrapper");
 
@@ -1342,8 +1352,6 @@ const PLAYLISTS_JSON = {
 
 const TEMP_USER_ID = "76561198211631084"
 
-let PartyPresence = "InMatching";
-
 // 已连接的门服客户端 socket（调试推送用）
 const GateSockets = new Set();
 
@@ -1385,41 +1393,22 @@ function BuildRegionList() {
 let fs = require("fs");
 
 const server = net.createServer((socket) => {
+  let PartyPresence = "InMatching";
   GateSockets.add(socket);
   socket.on('close', () => GateSockets.delete(socket));
   console.log('\n=== Client connected ===');
   console.log(`From: ${socket.remoteAddress}:${socket.remotePort}\n`);
 
-  socket.on('data', (rawdata) => {
-    if(rawdata.length == 6 && rawdata.toString("hex") === "000000022f2f"){
-      //console.log("[RECV] Keepalive");
-
-      socket.write(rawdata);
-      return;
-    }
-
-    while(rawdata.length > 0){
-      let Length = rawdata.readUint32BE(0);
-
-      let data = rawdata.subarray(0, Length + 4);
-
-      rawdata = rawdata.subarray(4 + Length);
-
-      let Root = protobuf.loadSync("./game/proto/Request/RequestWrapper.proto");
-
-      let RequestWrapperType = Root.lookupType("ProjectBoundary.RequestWrapper");
-
-      let RequestWrapper;
-      
-      try{
-        RequestWrapper = RequestWrapperType.decode(data.subarray(4));
+  const receive = frameReader(data => {
+      if (data.length === 6 && data.readUInt16BE(4) === 0x2f2f) {
+        socket.write(data);
+        return;
       }
-      catch(e){
 
-      }
-      
-      if(RequestWrapper != undefined){
-      let RequestObj = RequestWrapperType.toObject(RequestWrapper, ObjectOptions);
+      let Root = loadGateProto("Request/RequestWrapper.proto");
+      const RequestWrapperType = Root.lookupType("ProjectBoundary.RequestWrapper");
+      const RequestWrapper = RequestWrapperType.decode(new protobuf.Reader(data.subarray(4)));
+      const RequestObj = RequestWrapperType.toObject(RequestWrapper, ObjectOptions);
 
       const MessageId = RequestObj.MessageId;
       const RPCPath = RequestObj.RPCPath;
@@ -1448,7 +1437,7 @@ const server = net.createServer((socket) => {
         
         //console.log(data.toString("hex"));
 
-        Root = protobuf.loadSync("./game/proto/Response/UpdateRoleArchiveV2.proto");
+        Root = loadGateProto("Response/UpdateRoleArchiveV2.proto");
 
         let UpdateRoleArchiveV2Type = Root.lookupType("ProjectBoundary.UpdateRoleArchiveV2Response");
 
@@ -1465,7 +1454,7 @@ const server = net.createServer((socket) => {
 
         // 解析并保存改枪配置
         try {
-          const ReqRoot = protobuf.loadSync("./game/proto/Request/UpdateWeaponArchiveV2Request.proto");
+          const ReqRoot = loadGateProto("Request/UpdateWeaponArchiveV2Request.proto");
           const ReqType = ReqRoot.lookupType("ProjectBoundary.UpdateWeaponArchiveV2Request");
           const req = ReqType.toObject(ReqType.decode(MessageBytes), ObjectOptions);
           const weapons = req.Weapons || [];
@@ -1519,7 +1508,7 @@ const server = net.createServer((socket) => {
           console.log("[WEAPON-ARCHIVE] parse/save failed: " + e.message);
         }
 
-        Root = protobuf.loadSync("./game/proto/Response/UpdateRoleArchiveV2.proto");
+        Root = loadGateProto("Response/UpdateRoleArchiveV2.proto");
 
         let UpdateRoleArchiveV2Type = Root.lookupType("ProjectBoundary.UpdateRoleArchiveV2Response");
 
@@ -1535,7 +1524,7 @@ const server = net.createServer((socket) => {
 
         console.log(data.toString("hex"));
 
-        Root = protobuf.loadSync("./game/proto/Request/GetPlayerArchiveV2Request.proto");
+        Root = loadGateProto("Request/GetPlayerArchiveV2Request.proto");
 
         let PlayerArchiveV2RequestType = Root.lookupType("ProjectBoundary.GetPlayerArchiveV2Request");
 
@@ -1632,7 +1621,7 @@ const server = net.createServer((socket) => {
         console.log("[LOADOUT] returned " + ResponseObj.PlayerRoleDatas.length + " roles: " +
                     ResponseObj.PlayerRoleDatas.map(r => r.RoleID + "=" + r.PrimaryWeapon).join(", "));
 
-        Root = protobuf.loadSync("./game/proto/Response/GetPlayerArchiveV2Response.proto");
+        Root = loadGateProto("Response/GetPlayerArchiveV2Response.proto");
 
         let PlayerArchiveV2ResponseType = Root.lookupType("ProjectBoundary.GetPlayerArchiveV2Response");
 
@@ -1646,7 +1635,7 @@ const server = net.createServer((socket) => {
       else if(RPCPath === "/assets.Assets/QueryAssets"){
         console.log("[RECV] Query Assets!");
 
-        Root = protobuf.loadSync("./game/proto/Response/QueryAssetsResponse.proto");
+        Root = loadGateProto("Response/QueryAssetsResponse.proto");
 
         let QueryAssetsResponseType = Root.lookupType("ProjectBoundary.QueryAssetsResponse");
 
@@ -1673,7 +1662,7 @@ const server = net.createServer((socket) => {
       }
 
       else if(RPCPath === "/event.Event/QueryOperatingEvent"){
-        Root = protobuf.loadSync("./game/proto/Response/QueryOperatingEventResponse.proto");
+        Root = loadGateProto("Response/QueryOperatingEventResponse.proto");
         let QueryOperatingEventResponseType = Root.lookupType("ProjectBoundary.QueryOperatingEventResponse");
         let QueryOperatingEventResponse = QueryOperatingEventResponseType.create({StatusCode: 0});
         let ResponseBytes = QueryOperatingEventResponseType.encode(QueryOperatingEventResponse).finish();
@@ -1694,7 +1683,7 @@ const server = net.createServer((socket) => {
       else if(RPCPath === "/notification.Notification/QueryNotification"){
         //console.log("[RECV] Query Notification!");
 
-        Root = protobuf.loadSync("./game/proto/Request/QueryNotificationRequest.proto");
+        Root = loadGateProto("Request/QueryNotificationRequest.proto");
 
         let QueryNotificationRequestType = Root.lookupType("ProjectBoundary.QueryNotificationRequest");
 
@@ -1708,7 +1697,7 @@ const server = net.createServer((socket) => {
 
         // translate it or smth idfk
 
-        Root = protobuf.loadSync("./game/proto/Response/QueryNotificationResponse.proto");
+        Root = loadGateProto("Response/QueryNotificationResponse.proto");
 
         let QueryNotificationResponseType = Root.lookupType("ProjectBoundary.QueryNotificationResponse");
 
@@ -1721,7 +1710,7 @@ const server = net.createServer((socket) => {
       else if(RPCPath === "/party.party/Create"){
         //console.log("[RECV] Party Create!");
         
-        Root = protobuf.loadSync("./game/proto/Response/CreatePartyResponse.proto");
+        Root = loadGateProto("Response/CreatePartyResponse.proto");
 
         let CreatePartyResponseType = Root.lookupType("ProjectBoundary.CreatePartyResponse");
 
@@ -1734,7 +1723,7 @@ const server = net.createServer((socket) => {
       else if(RPCPath === "/party.party/Ready"){
         //console.log("[RECV] Party Ready!");
 
-        Root = protobuf.loadSync("./game/proto/Request/PartyReadyRequest.proto");
+        Root = loadGateProto("Request/PartyReadyRequest.proto");
 
         let PartyReadyRequestType = Root.lookupType("ProjectBoundary.PartyReadyRequest");
 
@@ -1744,7 +1733,7 @@ const server = net.createServer((socket) => {
 
         const PartyId = PartyReadyRequestObj.PartyId;
         
-        Root = protobuf.loadSync("./game/proto/Response/PartyReadyResponse.proto");
+        Root = loadGateProto("Response/PartyReadyResponse.proto");
 
         let PartyReadyResponseType = Root.lookupType("ProjectBoundary.PartyReadyResponse");
 
@@ -1763,21 +1752,25 @@ const server = net.createServer((socket) => {
       else if(RPCPath === "/party.party/SetPresence"){
         //console.log("[RECV] Set Party Presence!");
         
-        Root = protobuf.loadSync("./game/proto/Request/SetPartyPresenceRequest.proto");
+        Root = loadGateProto("Request/SetPartyPresenceRequest.proto");
 
         let SetPartyPresenceRequestType = Root.lookupType("ProjectBoundary.SetPartyPresenceRequest");
 
-        let SetPartyPresenceRequest = SetPartyPresenceRequestType.decode(MessageBytes);
-
-        let SetPartyPresenceRequestObj = SetPartyPresenceRequestType.toObject(SetPartyPresenceRequest, ObjectOptions);
-
-        const DecodedPartyPresence = SetPartyPresenceRequestObj.Presence;
+        let DecodedPartyPresence;
+        try {
+          // BufferReader 会把超长字符串裁到包尾。通用 Reader 会先检查声明长度。
+          const reader = new protobuf.Reader(MessageBytes || Buffer.alloc(0));
+          DecodedPartyPresence = SetPartyPresenceRequestType.decode(reader).Presence;
+        } catch {
+          socket.write(WrapMessageAndSerialize(MessageId, RPCPath, Buffer.alloc(0), 5));
+          return;
+        }
 
         console.log(`[PARTY] Presence ${PartyPresence} => ${DecodedPartyPresence}`);
 
         PartyPresence = DecodedPartyPresence;
 
-        Root = protobuf.loadSync("./game/proto/Response/SetPartyPresenceResponse.proto");
+        Root = loadGateProto("Response/SetPartyPresenceResponse.proto");
 
         let SetPartyPresenceResponseType = Root.lookupType("ProjectBoundary.SetPartyPresenceResponse");
 
@@ -1790,7 +1783,7 @@ const server = net.createServer((socket) => {
       else if(RPCPath === "/party.party/QueryPresence"){
         //console.log("[RECV] Query Party Presence!");
 
-        Root = protobuf.loadSync("./game/proto/Response/QueryPartyPresenceResponse.proto");
+        Root = loadGateProto("Response/QueryPartyPresenceResponse.proto");
 
         let QueryPartyPresenceResponseType = Root.lookupType("ProjectBoundary.QueryPartyPresenceResponse");
 
@@ -1808,7 +1801,7 @@ const server = net.createServer((socket) => {
       else if(RPCPath === "/matchmaking.Matchmaking/QueryUnityMatchmakingRegion"){
         console.log("[RECV] Query Matchmaking Region!");
 
-        Root = protobuf.loadSync("./game/proto/Response/QueryMatchmakingRegionResponse.proto");
+        Root = loadGateProto("Response/QueryMatchmakingRegionResponse.proto");
 
         let QueryMatchmakingRegionResponseType = Root.lookupType("ProjectBoundary.QueryMatchmakingRegionResponse");
 
@@ -1821,7 +1814,7 @@ const server = net.createServer((socket) => {
       else if(RPCPath === "/matchmaking.Matchmaking/StartUnityMatchmaking"){
         console.log("[RECV] Start Matchmaking!");
 
-        Root = protobuf.loadSync("./game/proto/Request/StartMatchmakingRequest.proto");
+        Root = loadGateProto("Request/StartMatchmakingRequest.proto");
 
         let StartMatchmakingRequestType = Root.lookupType("ProjectBoundary.StartMatchmakingRequest");
 
@@ -1851,7 +1844,7 @@ const server = net.createServer((socket) => {
         if (assigned) assigned.players += 1;
         console.log(`[MATCH] ticket=${ticket.ticketId} user=${ticket.userId} mode=${mmGameMode} status=${ticket.status} ds=${ticket.dsHost}:${ticket.dsPort}`);
 
-        Root = protobuf.loadSync("./game/proto/Response/StartMatchmakingResponse.proto");
+        Root = loadGateProto("Response/StartMatchmakingResponse.proto");
 
         let StartMatchmakingResponseType = Root.lookupType("ProjectBoundary.StartMatchmakingResponse");
 
@@ -1884,7 +1877,7 @@ const server = net.createServer((socket) => {
         // BRT 的 matchmaking_ext.proto 命名是反的，这里按客户端实测解析
         let qTicketId = "", qUserId = "";
         try {
-          Root = protobuf.loadSync("./game/proto/Response/matchmaking_ext.proto");
+          Root = loadGateProto("Response/matchmaking_ext.proto");
           let QReqType = Root.lookupType("ProjectBoundary.QueryUnityMatchmakingReq");
           let qreq = QReqType.toObject(QReqType.decode(MessageBytes), ObjectOptions);
           // proto 字段名保持 BRT 的（ticketId=1/userId=2），但语义对调：
@@ -1900,7 +1893,7 @@ const server = net.createServer((socket) => {
 
         // 先回空二进制响应（与 BRT 一致），16ms 后 JSON 推送分配：
         // QueryTicketServerCall {errorCode:0, gameServerIP:"ip:port"}
-        Root = protobuf.loadSync("./game/proto/Response/matchmaking_ext.proto");
+        Root = loadGateProto("Response/matchmaking_ext.proto");
         let QueryUnityMatchmakingResType = Root.lookupType("ProjectBoundary.QueryUnityMatchmakingRes");
         let QueryUnityMatchmakingRes = QueryUnityMatchmakingResType.create({});
         let ResponseBytes = QueryUnityMatchmakingResType.encode(QueryUnityMatchmakingRes).finish();
@@ -1929,7 +1922,7 @@ const server = net.createServer((socket) => {
       else if(RPCPath === "/matchmaking.Matchmaking/StopUnityMatchmaking"){
         let sTicketId = "";
         try {
-          Root = protobuf.loadSync("./game/proto/Response/matchmaking_ext.proto");
+          Root = loadGateProto("Response/matchmaking_ext.proto");
           let SReqType = Root.lookupType("ProjectBoundary.StopUnityMatchmakingReq");
           let sreq = SReqType.toObject(SReqType.decode(MessageBytes), ObjectOptions);
           // 字段语义对调同 Query：field1=userId(steamid)，field2=ticketId(uuid)
@@ -1946,7 +1939,7 @@ const server = net.createServer((socket) => {
           MatchTickets.delete(sTicketId);
         }
         console.log(`[MATCH] Stop ticket=${sTicketId} (${st ? "released" : "unknown"})`);
-        Root = protobuf.loadSync("./game/proto/Response/matchmaking_ext.proto");
+        Root = loadGateProto("Response/matchmaking_ext.proto");
         let StopUnityMatchmakingResType = Root.lookupType("ProjectBoundary.StopUnityMatchmakingRes");
         let StopUnityMatchmakingRes = StopUnityMatchmakingResType.create({});
         let ResponseBytes = StopUnityMatchmakingResType.encode(StopUnityMatchmakingRes).finish();
@@ -1955,7 +1948,7 @@ const server = net.createServer((socket) => {
       else if(RPCPath === "/playerdata.PlayerDataClient/GetDataStatisticsInfo"){
         //console.log("[RECV] Get Data Statistics!");
 
-        Root = protobuf.loadSync("./game/proto/Response/GetDataStatisticsInfoResponse.proto");
+        Root = loadGateProto("Response/GetDataStatisticsInfoResponse.proto");
 
         let GetDataStatisticsInfoResponseType = Root.lookupType("ProjectBoundary.GetDataStatisticsInfoResponse");
 
@@ -1968,7 +1961,7 @@ const server = net.createServer((socket) => {
       else if(RPCPath === "/matchmaking.Matchmaking/QueryPlayList"){
         console.log("[RECV] Query Playlists!");
 
-        Root = protobuf.loadSync("./game/proto/Response/QueryPlaylistResponse.proto");
+        Root = loadGateProto("Response/QueryPlaylistResponse.proto");
 
         let QueryPlaylistResponseType = Root.lookupType("ProjectBoundary.QueryPlaylistResponse");
 
@@ -1981,7 +1974,7 @@ const server = net.createServer((socket) => {
       else if(RPCPath === "/profile.Profile/QueryCurrency"){
         //console.log("[RECV] Query Currency!");
 
-        Root = protobuf.loadSync("./game/proto/Response/QueryCurrencyResponse.proto");
+        Root = loadGateProto("Response/QueryCurrencyResponse.proto");
 
         let QueryCurrencyResponseType = Root.lookupType("ProjectBoundary.QueryCurrencyResponse");
 
@@ -1996,14 +1989,17 @@ const server = net.createServer((socket) => {
           path: RequestObj.RPCPath,
           MessageId: RequestObj.MessageId
         });
-
-        //socket.write(data);
       }
-    }
-    }
-    
+  });
 
-
+  socket.on('data', chunk => {
+    try {
+      receive(chunk);
+    } catch (error) {
+      // 解析或处理失败时保留诊断信息，只关闭这条连接。
+      console.warn('[RPC] closing connection:', error.name, error.code || '', error.stack?.split('\n')[1]?.trim() || '');
+      socket.destroy();
+    }
   });
 
   socket.on('end', () => {
@@ -2059,7 +2055,7 @@ matchmakingUDPServer.on("message", (message, info) => {
 });
 
 matchmakingUDPServer.on("listening", () => {
-  console.log(`mrooooow >.< - ${9000}`);
+  console.log(`[MM] UDP listening on ${matchmakingUDPServer.address().port}`);
 });
 
 const matchmakingTCPServer = net.createServer((socket) => {
@@ -2078,14 +2074,14 @@ const matchmakingTCPServer = net.createServer((socket) => {
   socket.on('error', () => {});
 });
 
-app.listen(process.env.PORT || 8000, () => {
+app.listen(HttpPort, BindHost, () => {
     console.log(`mrow :3 - ${process.env.PORT || 8000}`);
 
-    server.listen(RpcPort, () => {
+    server.listen(RpcPort, BindHost, () => {
       console.log(`miau >:3 - ${RpcPort}`);
 
-      matchmakingUDPServer.bind(MatchmakingPort);
+      matchmakingUDPServer.bind(MatchmakingPort, BindHost);
 
-      matchmakingTCPServer.listen(MatchmakingPort);
+      matchmakingTCPServer.listen(MatchmakingPort, BindHost);
     })
 });

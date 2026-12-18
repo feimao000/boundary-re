@@ -1,7 +1,8 @@
 # 复现指南（REPRODUCE）
 
-本仓库不含版权内容（游戏本体、反编译源码、SDK、数据表、解包资源），
-但**所有能重新生成它们的脚本都在这里**。下面是完整链路。
+本仓库不含游戏本体、反编译源码、SDK、数据表和解包资源。各项工作需要的外部输入不同。
+只想确认本地服务能收发消息时，可以直接看第 8 节，无需准备游戏或 UE。
+UE 工程中已有手工维护的生成头文件，重新生成的限制见 [工程说明](ue/README.md)。
 文档入口见 [`docs/README.md`](docs/README.md)；当前状态见 [`docs/STATUS.md`](docs/STATUS.md)。
 
 ## 0. 前提与路径约定
@@ -13,9 +14,9 @@
 - 环境：Windows x64、Python 3.12（capstone、pefile、pycryptodome 等）、UE 4.27.2、Ghidra 12.2 + JDK、
   Node.js（跑本地 meta 服务器）、repak（V11 打包，见 `thirdparty/README.md`）
 
-### 路径约定（clone 后直接可用；没有写死的绝对路径）
+### 路径约定
 
-**仓库根 = 工作区根**；本仓库文档与脚本里的相对路径都相对仓库根。
+文档默认从仓库根目录执行命令。单独运行子目录中的脚本时，请核对它使用的工作目录。
 
 | 路径 | 用途 | 是否入库 |
 |---|---|---|
@@ -36,7 +37,7 @@
 | `BRT_DIR` | BRT 相关外部文件（`ourmod.bin` 等）| `<RE_ROOT>/BRT` |
 | `PB_CL` / `PB_DUMPBIN` / `PB_LLVM_OBJDUMP` | C 阶段编译对拍工具（可选）| `cl.exe` / `dumpbin.exe` / `llvm-objdump.exe`（PATH）|
 
-- 若生成物/工具在别的目录（例如旧工作区 `../RE`）：`set RE_ROOT=..\RE` 即可，无需改代码（仍是相对路径）。
+- `RE_ROOT` 仅影响读取该变量的脚本。建议指定绝对路径，避免更换工作目录后相对路径指向不同位置。
 - Ghidra 批处理假定 `thirdparty/ghidra_12.2_PUBLIC`、`thirdparty/jdk-25.0.5.1+2`（按实际版本改 `ghidra/*.bat` 顶部即可）。
 - 脚本里的 `C:\Program Files` 只是 `ProgramFiles` 环境变量取不到时的兜底系统路径，不是个人路径。
 
@@ -99,9 +100,15 @@
 
 ## 8. 本地 meta 服务器
 
-`metaserver/`（Node.js）。需要 `npm install`，并在 `metaserver/game/definitions/` 放入
-由数据表导出的 JSON（本仓库不含，按 `docs/side-lines/early-stages/stage-f-metaserver.md` 生成）。
-启动：`node index.js`。客户端：`ProjectBoundarySteam-Win64-Shipping.exe -LogicServerURL=http://127.0.0.1:8000`。
+在仓库根目录打开 PowerShell，建议使用 Node.js 24。下列命令使用锁文件安装依赖并启动临时服务，测试结束后自动退出。
+
+```powershell
+npm.cmd ci --prefix metaserver --omit=dev --ignore-scripts --no-audit --no-fund
+npm.cmd test --prefix metaserver
+```
+
+成功时测试报告显示全部通过，失败数为 0。手动启动、监听地址和测试范围见 [本地服务说明](metaserver/README.md)。
+装备相关功能另需 `metaserver/game/definitions/` 中的 JSON，本仓库未附带这些数据。基础通信测试不读取玩家存档，也不验证真实登录或对局。
 
 ## 9. 验证点（对照是否复现成功）
 

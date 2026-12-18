@@ -12,7 +12,7 @@
   - `ProjectBoundary.Build.cs`、`ProjectBoundary.cpp/.h`
 - `Source/PBDataTable/` —— 数据表模块（自定义 DataTable 行为）
 - `Source/*.Target.cs`
-- `DefaultEngine.ini` —— 编辑器/cook 所需的关键开关（`cook.AllowCookedDataInEditorBuilds=1` 等）
+- `DefaultEngine.ini` 是放在工程根目录的示例。UE 项目通常从 `Config/DefaultEngine.ini` 读取配置，仓库未附带该路径下的文件。复验时需单独核对编辑器实际加载的配置。
 
 ## 关于 `PBGenerated.h`
 
@@ -35,9 +35,11 @@
 ```powershell
 # 在仓库根执行；本目录就是 UE 工程（若路径过长/含中文，可把 ue\ 拷到短路径再建）
 # 先把解包出的 Content/GameData 相关资源放进 ue\Content\...
-$UE = $env:UE427_ROOT   # 默认 %ProgramFiles%\Epic Games\UE_4.27
+$UE = $env:UE427_ROOT
+if (-not $UE) { $UE = Join-Path $env:ProgramFiles 'Epic Games\UE_4.27' }
+$Project = (Resolve-Path -LiteralPath 'ue\ProjectBoundary.uproject' -ErrorAction Stop).Path
 & "$UE\Engine\Build\BatchFiles\Build.bat" `
-    ProjectBoundaryEditor Win64 Development ue\ProjectBoundary.uproject -WaitMutex
+    ProjectBoundaryEditor Win64 Development "-Project=$Project" -WaitMutex
 ```
 
 运行时（新增武器）：

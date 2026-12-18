@@ -14,7 +14,7 @@ rem ─────────────────────────�
 
 where node >nul 2>nul
 if errorlevel 1 (
-  echo [!] PATH 里没有 node.exe，请安装 Node.js 22+ 或把本脚本里的 node 换成完整路径
+  echo [!] PATH 里没有 node.exe，请安装 Node.js 24 或把本脚本里的 node 换成完整路径
   pause
   exit /b 1
 )
