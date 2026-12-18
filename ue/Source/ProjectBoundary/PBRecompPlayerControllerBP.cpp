@@ -14,6 +14,9 @@
 #include "Kismet/GameplayStatics.h"
 #include "Kismet/KismetSystemLibrary.h"
 #include "Kismet/KismetMathLibrary.h"
+#include "Subsystems/SubsystemBlueprintLibrary.h"
+#include "PBRecompFLPlaySoundFunction.h"
+#include "PBRecompPBMainMenuManagerBP.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogPBRecompPCBP, Log, All);
 
@@ -449,13 +452,13 @@ void APlayerController_BP_C::K2_BeginRoleSelection() {}
 void APlayerController_BP_C::K2_CloseScoreBoardForKeyboard() {}
 void APlayerController_BP_C::K2_ControllerClientRestart() {}
 void APlayerController_BP_C::K2_EndRoleSelection() {}
-void APlayerController_BP_C::K2_EnterObserverState() {}
-void APlayerController_BP_C::K2_ExitObserverState() {}
+void APlayerController_BP_C::K2_EnterObserverState() { ExecuteUbergraph_PlayerController_BP(7530); }
+void APlayerController_BP_C::K2_ExitObserverState() { ExecuteUbergraph_PlayerController_BP(7535); }
 void APlayerController_BP_C::K2_NotifyBeKilled() {}
 void APlayerController_BP_C::K2_OnMVPShowStart_Experiment() {}
 void APlayerController_BP_C::K2_OnMVPShowStop_Experiment() {}
-void APlayerController_BP_C::K2_OpenExitTutorial() {}
-void APlayerController_BP_C::K2_OpenFeedback() {}
+void APlayerController_BP_C::K2_OpenExitTutorial() { ExecuteUbergraph_PlayerController_BP(7513); }
+void APlayerController_BP_C::K2_OpenFeedback() { ExecuteUbergraph_PlayerController_BP(7476); }
 void APlayerController_BP_C::K2_OpenInGameSelectRole() {}
 void APlayerController_BP_C::K2_PawnReplicatedPossess() {}
 void APlayerController_BP_C::K2_PawnReplicatedUnpossess() {}
@@ -476,7 +479,7 @@ void APlayerController_BP_C::NotifyUpdateKillCamera(float DeltaTime)
 	ExecuteUbergraph_PlayerController_BP(7384);
 }
 void APlayerController_BP_C::OnConfirmFromUI() {}
-void APlayerController_BP_C::OnScoreBoardDestruct() {}
+void APlayerController_BP_C::OnScoreBoardDestruct() { ExecuteUbergraph_PlayerController_BP(7518); }
 void APlayerController_BP_C::HandleConfirmLeaveGAME() {}
 void APlayerController_BP_C::HandleVoxel() {}
 void APlayerController_BP_C::SendVoxelEditHistory() {}
@@ -574,11 +577,44 @@ void APlayerController_BP_C::ExecuteUbergraph_PlayerController_BP(int32 EntryPoi
 	case 7423: // ShowCursor (block [7383]: bShowMouseCursor := true)
 		bShowMouseCursor = true;
 		break;
+	// ---- round 11: feedback / observer / scoreboard cluster (tail blocks [7436]..[7559] and their jump targets) ----
+	case 7476: // K2_OpenFeedback -> [7436] jump 2119 -> [2099..2170] PushInGameMenu(UMG_FeedbackWidget_C)
+	{
+		UPBMainMenuManager_BP_C* Mgr = Cast<UPBMainMenuManager_BP_C>(
+			USubsystemBlueprintLibrary::GetLocalPlayerSubsystem(this, UPBMainMenuManager_BP_C::StaticClass()));
+		if (Mgr)
+		{
+			Mgr->PushInGameMenu(UUMG_FeedbackWidget_C::StaticClass());
+		}
+		break;
+	}
+	case 7513: // K2_OpenExitTutorial -> [7473] jump 2191 -> [2171..2233] PBPromptManager::ExitTutorialPopUp()
+	{
+		UPBPromptManager* Prompt = Cast<UPBPromptManager>(
+			USubsystemBlueprintLibrary::GetLocalPlayerSubsystem(this, UPBPromptManager::StaticClass()));
+		if (Prompt)
+		{
+			Prompt->ExitTutorialPopUp();
+		}
+		break;
+	}
+	case 7518: // OnScoreBoardDestruct -> [7478] bShowScoreboard := false
+		bShowScoreboard = false;
+		break;
+	case 7530: // K2_EnterObserverState -> [7490] jump 2254 -> [2234..2342] sound "ObserveNoise" + ClearScreenFX
+		UFL_PlaySoundFunction_C::TriggerEventInGameSoundAttached(
+			FName(TEXT("ObserveNoise")), FName(TEXT("Observe")), GetRootComponent(),
+			EAttachLocation::SnapToTarget, this);
+		ClearScreenFX();
+		break;
+	case 7535: // K2_ExitObserverState -> [7495..7559] stop "Observe" sound group + ClearScreenFX
+		UFL_PlaySoundFunction_C::StopInGameSoundByEventGroup(FName(TEXT("Observe")), this);
+		ClearScreenFX();
+		break;
 	default:
 		break;
 	}
 }
-
 
 
 

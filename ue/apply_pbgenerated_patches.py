@@ -463,6 +463,17 @@ def main():
             s,
         )
 
+    # 42) UPBPromptManager: SDK base is ULocalPlayerSubsystem (generator wrote UObject);
+    #     + ExitTutorialPopUp (used by PlayerController_BP ubergraph block [2201])
+    s = s.replace("class UPBPromptManager : public UObject", "class UPBPromptManager : public ULocalPlayerSubsystem")
+    if "void ExitTutorialPopUp();" not in s:
+        s = _insert_after(
+            "\tvoid PopUp(const class FText& MenuTitle, const class FText& MenuDescription, const TArray<class FText>& OptionTexts, const FScriptDelegate& InPromptOptionClick);\n",
+            "\t// F-stage round 11: restored from PlayerController_BP ubergraph (generator omitted method)\n"
+            "\tvoid ExitTutorialPopUp();\n",
+            s,
+        )
+
     if s != before:
         open(path, "w", encoding="utf-8").write(s)
         print("patched:", path)

@@ -110,6 +110,14 @@ class UMG_BattleBoard_InGame_Panel_C : public UPBUserWidget
 	GENERATED_BODY()
 };
 
+// BP UMG_FeedbackWidget_C: in-game feedback page (SDK base UPBFeedbackWidget). Minimal port:
+// only its class object is needed by K2_OpenFeedback -> PushInGameMenu(UMG_FeedbackWidget_C).
+UCLASS()
+class UUMG_FeedbackWidget_C : public UPBFeedbackWidget
+{
+	GENERATED_BODY()
+};
+
 UCLASS()
 class UBattleMatchBoard_FFA_V2_C : public UPBUserWidget
 {

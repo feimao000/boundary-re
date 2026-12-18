@@ -1075,3 +1075,52 @@ k2disasm_all.script_of 的导出头解析直接取 script。
   [7410 jump 7435]、[7415 jump 7408]、[7420 ClearScreenFX]、[7436 jump 2119 (→ PushInGameMenu(UMG_FeedbackWidget_C) 很可能是 K2_OpenFeedback)]、
   [7473 jump 2191 (→ ExitTutorialPopUp，可能是 K2_OpenExitTutorial)]、[7478 bShowScoreboard=false]、
   [7495 StopInGameSoundByEventGroup("Observe")+ClearScreenFX]、[7566 Key_5→jump 6154]、[7598 Key_6]、[7625 jump 5993]。
+
+## F 深水区 round 11：feedback / observer / scoreboard cluster 5 entry（2026-12-18 18:5x）
+
+- 把 ubergraph 按「popexec / 无条件 jump / return 为终止符」切成 159 个基本块（`pc_blocks2.py`），
+  再按「语义 + 紧邻 jump 目标 + 路由 stub 变量名」对齐。本轮接线 5 个 entry（13/46，剩 33）：
+  - 7476 K2_OpenFeedback → [7436] jump 2119 → [2099..2170] GetLocalPlayerSubsystem(PBMainMenuManager_BP_C)
+    → PushInGameMenu(UMG_FeedbackWidget_C)。
+  - 7513 K2_OpenExitTutorial → [7473] jump 2191 → [2171..2233] GetLocalPlayerSubsystem(PBPromptManager)
+    → ExitTutorialPopUp()。
+  - 7518 OnScoreBoardDestruct → [7478] bShowScoreboard := false。
+  - 7530 K2_EnterObserverState → [7490] jump 2254 → [2234..2342]
+    FL::TriggerEventInGameSoundAttached("ObserveNoise","Observe", GetRootComponent(), 0, this); ClearScreenFX()。
+  - 7535 K2_ExitObserverState → [7495..7559] FL::StopInGameSoundByEventGroup("Observe", this); ClearScreenFX()。
+- 新发现的类型缺口：
+  - PBGenerated 补丁 42：SDK schema 里 `UPBPromptManager` 的 base 是 `ULocalPlayerSubsystem`（生成器写成 UObject）→ 改正
+    + 补 `void ExitTutorialPopUp();`（ubergraph [2201] 用，SDK 方法表缺失）。
+  - 新最小类型 `UUMG_FeedbackWidget_C : UPBFeedbackWidget`（SDK base=UPBFeedbackWidget；只有类对象被
+    PushInGameMenu 用到，无 widget 树），放 PBRecompPCDeps.h。
+  - PBRecompNativeExt2.cpp：`UPBPromptManager::ExitTutorialPopUp` 占位（record-only，计数
+    GPBRecompExitTutorialPopUpCalls）。
+- smoke 断言加：`scoreboard-destruct=1`（bShowScoreboard true→false）、`prompt-exit-record=1`（CDO 直调占位计数）；
+  K2_OpenFeedback / K2_OpenExitTutorial / K2_EnterObserverState / K2_ExitObserverState 在无 LocalPlayer 的
+  smoke world 里子系统为 null → 各分支 guarded、不崩（与 SettingBase 的 popup-calls=0 同一情况）。
+- UBT exit 0；-world smoke RESULT 0 fail（新断言 1/1）。
+- 已接 13/46（922,3595,7340,7355,7368,7384,7395,7423,7476,7513,7518,7530,7535）；剩 33。
+
+### 剩余 33 个 entry 的候选对位（待后续 round 证实）
+- 有强变量证据：
+  - 7481 InpActEvt_ReduceAimSensitivity → Key_4 → [7441] → jump 6081 → [6076] SetADSSensitivityUp →
+    [6090] jump 5938（→ [5957] ClearTimer SetADSSensitivityUp?）。
+  - 7638 InpActEvt_AddAimSensitivity → Key_6 → [7598] → jump 5993 → [5990] Delay 0.5（ADS 定时器块）。
+  - 6624 NotifyOnConfirmMessageShowUp → K2Node_Event_info → [6584..6637→6678?] ConfirmPage 块。
+  - 7095 K2_NotifyBeKilled → 6 个参数 → [7055..7258]。
+  - 3429 SwitchPossessMultiCast → ToFreeCam → [3401..3566]。
+  - 7075 OnConfirmFromUI → bYes → [7035] OnConfirm(bYes)（[7035..7054]）。
+  - 4830 ReceiveBeginPlay → [4802..5162]（Bind OnMatchEnd / spawn DeathCameraActor / ShowGameBoardWidget.Broadcast）。
+  - 6235 ReceiveTick → [6195..6271]（IsLocalController → SetInputValue → Event_CheckInput →
+    UpdateControlledPawnThirdPersonCamera）。
+  - 4725 ReceiveEndPlay → [4707?..]（未定；[4697] pushexec 3821 / [4702] pushexec 4811 之后再判）。
+  - 5894 NotifyStartWarmUp / 5895 NotifyEndWarmUp → [5890] SetNormalNavigationConfig? 或 [5863] bWarmupEnd=true；
+  - 5907 K2_OnMVPShowStop_Experiment / 5912 ShowSelectWeaponWidget / 5933 InpActEvt_U → [5906..6190] ADS 敏感性定时器块
+    （Delay/ClearTimer/SetADSSensitivityUp/Down/IsGamePlaying）；需逐条对位。
+- 未定（按名字+邻近 guess）：2819 LaunchFreeCam、4626/4627 RoleSelection begin/end、4720 MVPShowStart、
+  5190 EventOnMatchEnd、5534 NotifyClearInterface、5602 NotifyFirstTimeInGame、5741 CloseOptionMenu、
+  6230 InpActEvt_Y、6312/6324/6336 ServerHasInput/ServerHaveNoInput/Event_CheckInput、
+  7293 K2_PressedScoreBoard、7298 K2_CloseScoreBoardForKeyboard、7335 K2_OpenInGameSelectRole、
+  7450/7455/7460 三人称 start/stop/unpossess、7475 ServerVoxelReady、7600 PawnReplicatedPossess、7601 ControllerClientRestart。
+- 已用但不属于 46 个 entry 的块：B135 [7263] Key_3→jump 6192、B144 [7415] jump 7408、B143 [7410] jump 7435、
+  B155 [7566] Key_5→jump 6154、B153 [7560] popexec、B146 [7435] popexec。

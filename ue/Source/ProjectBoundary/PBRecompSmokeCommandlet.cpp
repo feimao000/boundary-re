@@ -39,6 +39,7 @@ extern int32 GPBRecompPopUpCalls;
 extern int32 GPBRecompHitSoundFXCalls;
 extern uint8 GPBRecompLastHitZone;
 extern int32 GPBRecompPBOptionsFloatSetCalls;
+extern int32 GPBRecompExitTutorialPopUpCalls;
 
 UPBRecompSmokeCommandlet::UPBRecompSmokeCommandlet()
 {
@@ -405,6 +406,18 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 					PCB->K2_StartThirdPersonCamera();             // -> [7395] StartControlledPawnThridPersonCamera
 					const bool bStartTPOK = PCB->bFocusingControlledCharacter;
 					PCB->K2_StopThirdPersonCamera();              // -> [7368] BP_NotifyStopThreePersonCamera
+					// round 11: feedback / observer / scoreboard cluster
+					PCB->bShowScoreboard = true;
+					PCB->OnScoreBoardDestruct();                  // -> [7478] bShowScoreboard := false
+					const bool bScoreboardDestructOK = (PCB->bShowScoreboard == false);
+					const int32 ExitT0 = GPBRecompExitTutorialPopUpCalls;
+					UPBPromptManager* PromptCdo = (UPBPromptManager*)UPBPromptManager::StaticClass()->GetDefaultObject();
+					if (PromptCdo) PromptCdo->ExitTutorialPopUp(); // native placeholder record (ubergraph [2201])
+					const bool bPromptExitOK = (GPBRecompExitTutorialPopUpCalls == ExitT0 + 1);
+					PCB->K2_OpenFeedback();                       // subsystem null -> guarded PushInGameMenu
+					PCB->K2_OpenExitTutorial();                   // subsystem null -> guarded ExitTutorialPopUp
+					PCB->K2_EnterObserverState();                 // null-safe sound wrapper + ClearScreenFX
+					PCB->K2_ExitObserverState();
 					PCB->BP_NotifyStopThreePersonCamera();        // GetPBCharacter placeholder null -> guards skip
 					TSubclassOf<UUserWidget> BoardOut = nullptr;
 					PCB->GetBattleMatchBoardClass(BoardOut);      // GS null-safe
@@ -412,9 +425,9 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 					PCB->SetCameraSensitivityUp();                // PBOptions engine subsystem
 					const bool bSensOK = (GPBRecompPBOptionsFloatSetCalls == sens0 + 1);
 					PCB->Destroy();
-					Out += FString::Printf(TEXT("WORLD PC_BP IsGamePlaying=%d IsShowGameOption=%d KillCamTarget-zero=%d outline-toggle=%d/%d killcam-cluster=%d/%d startTP=%d sensitivity-record=%d (want 1) StopThreePerson+GetBattleMatchBoard OK\n"),
+					Out += FString::Printf(TEXT("WORLD PC_BP IsGamePlaying=%d IsShowGameOption=%d KillCamTarget-zero=%d outline-toggle=%d/%d killcam-cluster=%d/%d startTP=%d scoreboard-destruct=%d prompt-exit-record=%d sensitivity-record=%d (want 1) StopThreePerson+GetBattleMatchBoard OK\n"),
 						bPlayingOK ? 1 : 0, bOptionOK ? 1 : 0, bTargetOK ? 1 : 0, bOutlineOK ? 1 : 0, bOutlineOK2 ? 1 : 0,
-						bStartKillOK ? 1 : 0, bStopKillOK ? 1 : 0, bStartTPOK ? 1 : 0, bSensOK ? 1 : 0);
+						bStartKillOK ? 1 : 0, bStopKillOK ? 1 : 0, bStartTPOK ? 1 : 0, bScoreboardDestructOK ? 1 : 0, bPromptExitOK ? 1 : 0, bSensOK ? 1 : 0);
 				}
 				else { Out += TEXT("WORLD PC_BP spawn -> null\n"); }
 			}
@@ -435,7 +448,6 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 	UE_LOG(LogPBRecompSmoke, Display, TEXT("%s"), *Out);
 	return Fail == 0 ? 0 : 1;
 }
-
 
 
 

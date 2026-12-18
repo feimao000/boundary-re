@@ -92,3 +92,28 @@ ubergraph 内另有 K2Node_InputActionEvent_Key / Key_3 / Key_5 / Key_7 四个 k
 [7598] Key_6 → 7638 InpActEvt_AddAimSensitivity
 [7436] jump 2119 → PushInGameMenu(UMG_FeedbackWidget_C) → 766? 很可能是 7476 K2_OpenFeedback（待证）
 [7473] jump 2191 → ExitTutorialPopUp → 7513 K2_OpenExitTutorial（待证）
+
+## round 11 更新：block 切分 + 第 2 批 entry（7476/7513/7518/7530/7535）
+
+基本块切分：popexec / 无条件 jump / return 为终止符 → 159 块（脚本 RE/out/pc_blocks2.py）。
+popexec 之后通常是下一个独立 flow 的起点（很多入口块 ≤ 3 条语句，以 popexec 结束），
+所以「entry → 某块首条语句」语义对位可行；entry 值与该块首句 offset 有 0..60 字节差（内存偏移膨胀），
+不能相等 switch。
+
+本轮已接（13/46）：
+- 7476 K2_OpenFeedback → [7436] jump 2119 → B26 [2099..2170] PushInGameMenu(UMG_FeedbackWidget_C)
+- 7513 K2_OpenExitTutorial → [7473] jump 2191 → B27 [2171..2233] PBPromptManager::ExitTutorialPopUp()
+- 7518 OnScoreBoardDestruct → B150 [7478] bShowScoreboard := false
+- 7530 K2_EnterObserverState → B151 [7490] jump 2254 → B28 [2234..2342]
+  TriggerEventInGameSoundAttached("ObserveNoise","Observe", root, 0, self); ClearScreenFX()
+- 7535 K2_ExitObserverState → B152 [7495..7559] StopInGameSoundByEventGroup("Observe", self); ClearScreenFX()
+
+对应关系（已确认的 jump 目标 → 块）：
+- 2119 → [2099] 块（Feedback widget）；2191 → [2171]（ExitTutorialPopUp）；2254 → [2234]（ObserveNoise）。
+- 2439 → [2419] 块（IsValid(DeathCameraActor) → destroy/tick off/detach/SetActorLocation → jump 15）
+- 6192 → [6195] 块（IsLocalController → SetInputValue → Event_CheckInput → UpdateControlledPawnThirdPersonCamera）
+- 1921 → [1901] 块（GetLocalPlayerSubsystem(PBMainMenuManager) → PushInGameMenu(InGameOption_V2_C)）
+- 6081 → [6076] SetADSSensitivityUp；5938 → [5957]? ClearTimer Up；6026 → [6041]? ClearTimer Down；6154 → [6152] IsGamePlaying(Display_4)；
+  5993 → [5990] Delay 0.5；6116 → [6114] IsGamePlaying(Display_3)；6135 → [6114]?；4197 → [4197] (Voxel/HasInput 区)
+- 4309 → [4281] 块；4411? ; 4525 → [4497] 块；4664 → [4662] HasInput=true；4099 → [4071] GetVoxelBallBuildSpec；
+  5761 → [5749] dyncast；5602 → [5581] IsValid(FinalBattleBoard)...

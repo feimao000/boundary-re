@@ -15,6 +15,7 @@ FName GPBRecompLastMusicID;
 int32 GPBRecompPBOptionsResetCalls = 0;
 int32 GPBRecompPopUpCalls = 0;
 FText GPBRecompLastPopUpTitle;
+int32 GPBRecompExitTutorialPopUpCalls = 0;
 
 void UPBWidget::UpdateMemberIcons()
 {
@@ -77,6 +78,13 @@ void UPBPromptManager::PopUp(const FText& MenuTitle, const FText& MenuDescriptio
 	++GPBRecompPopUpCalls;
 	GPBRecompLastPopUpTitle = MenuTitle;
 	UE_LOG(LogPBRecompNativeExt, Log, TEXT("UPBPromptManager::PopUp '%s' options=%d (placeholder)"), *MenuTitle.ToString(), OptionTexts.Num());
+}
+
+void UPBPromptManager::ExitTutorialPopUp()
+{
+	// TODO(F): native UPBPromptManager::ExitTutorialPopUp not reconstructed (ubergraph [2201]); record-only.
+	++GPBRecompExitTutorialPopUpCalls;
+	UE_LOG(LogPBRecompNativeExt, Log, TEXT("UPBPromptManager::ExitTutorialPopUp (placeholder)"));
 }
 
 EInputDevice UPBOptions::GetCurrentActivateInputDevice(bool bOnlyGamepad)
