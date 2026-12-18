@@ -1562,3 +1562,15 @@ k2disasm_all.script_of 的导出头解析直接取 script。
   临时 APBWeapon→WeaponPartMgr 设/清 → 返回同指针/null；临时 UPartDataHolderComponent→PartMesh1P=UStaticMeshComponent → 返回同指针，置 null → null。
 - 实测：UBT exit 0；`-world` smoke RESULT 0 fail。
 - 另看但没落地：`UPBWidget::UpdateMemberIcons` native 0x16F9660 → jmp 0x141898590 —— 是 FindFunction(FName)→vtable[0x220] (ProcessEvent) 同款，FName 不可解（同 round4 阻塞）。
+
+## native 占位真实化 round 12：GetPBCharacter 实装（2026-12-18 22:2x）
+
+- `APBPlayerController::GetPBCharacter()`：exec thunk body **0xCA5070**：`mov rax,[rcx+0x5b0]; mov [r8],rax`
+  → `return PBCharacter;`（SDK schema: offset 0x5b0 = `PBCharacter : APBCharacter*`；生成类里字段存在）。
+- 说明：之前 smoke 一直观察到 GetPBCharacter 恒 null，是因为 smoke 从未给 `PCB->PBCharacter` 赋值（不是原函数返回 null）。
+  这解释了 why "null keeps BP guards faithful" 的占位之前能跑通那么多路径。实现后 BP 的 `IsValid(GetPBCharacter())` 守卫
+  在真实游戏里才会走"有角色"分支。
+- smoke：`WORLD native-round12 getpbcharacter=1 (want 1)`：PCB->PBCharacter 设成临时 APBCharacter_BP_C → 返回同指针；
+  置 null → null；恢复原值（原本 null）→ 旧断言不受影响。
+- 实测：UBT exit 0；`-world` smoke RESULT 0 fail。
+- 备注：本轮没有其它 thunk-only 占位剩余（GetAirTightness/GetMaxAirTightness/GetCurrentWeapon/GetPartMesh1P/GetWeaponPartMgr 都已做）。

@@ -407,8 +407,9 @@ float GPBRecompLastFloatOptionValue = 0.0f;
 
 APBCharacter* APBPlayerController::GetPBCharacter() const
 {
-	// TODO(F): native PB-character resolution not reconstructed; null keeps the BP guards faithful.
-	return nullptr;
+	// native exec thunk body 0xCA5070: `mov rax,[rcx+0x5b0]; mov [r8],rax`
+	// -> return PBCharacter (SDK schema offset 0x5b0, APBCharacter*). No null-check, no cast.
+	return PBCharacter;
 }
 
 bool APBCharacter::IsInCharacterLifeStatus(EPBCharacterLifeStatus InStatus) const

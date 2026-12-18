@@ -603,6 +603,22 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 						bPartMeshOK = bPartMeshOK && (TmpHolder->GetPartMesh1P() == nullptr);
 					}
 					Out += FString::Printf(TEXT("WORLD native-round11 getweaponpartmgr=%d getpartmesh1p=%d (want 1)\n"), bPartMgrOK ? 1 : 0, bPartMeshOK ? 1 : 0);
+					// native round12: GetPBCharacter (thunk 0xCA5070: mov rax,[rcx+0x5b0]) -> field PBCharacter
+					bool bGetPBCharOK = false;
+					{
+						APBCharacter* SavedPBC = PCB->PBCharacter;
+						APBCharacter_BP_C* TmpChar = W->SpawnActor<APBCharacter_BP_C>();
+						if (TmpChar)
+						{
+							PCB->PBCharacter = TmpChar;
+							bGetPBCharOK = (PCB->GetPBCharacter() == TmpChar);
+							PCB->PBCharacter = nullptr;
+							bGetPBCharOK = bGetPBCharOK && (PCB->GetPBCharacter() == nullptr);
+							PCB->PBCharacter = SavedPBC;
+							TmpChar->Destroy();
+						}
+					}
+					Out += FString::Printf(TEXT("WORLD native-round12 getpbcharacter=%d (want 1)\n"), bGetPBCharOK ? 1 : 0);
 					// round 15: LaunchFreeCam possess toggle (pawn is currently SmokeChar)
 					bool bFreeCamLaunchOK = false;
 					if (SmokeChar && PCB->GetPawn() == SmokeChar)
