@@ -347,6 +347,19 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 				UPBSoundManager* SM = NewObject<UPBSoundManager>(GetTransientPackage());
 				SM->TriggerEvent_UISound(FName(TEXT("UI_Smoke")));
 				const bool bUISoundOK = (GPBRecompSoundUISoundCalls == Calls0 + 1) && GPBRecompLastUISoundID == FName(TEXT("UI_Smoke"));
+				// native round13: ContinueToPlayCurrentBGMusic / PauseCurrentBGMusic fade-state ops (native 0x1751040 / 0x1771F60)
+				bool bBgMusicFadeOK = false;
+				{
+					SM->FadeInVolume = 0.5f; SM->FadeInSpeed = 2.0f;
+					SM->FadeOutVolume = 0.25f; SM->FadeOutSpeed = 4.0f;
+					SM->BGMusicFadeFlags = 1;
+					SM->ContinueToPlayCurrentBGMusic();
+					const bool b1 = (SM->CurrentBGMusicFadeVolume == 0.5f) && (SM->CurrentBGMusicFadeSpeed == 2.0f) && (SM->BGMusicFadeFlags == 2);
+					SM->PauseCurrentBGMusic();
+					const bool b2 = (SM->CurrentBGMusicFadeVolume == 0.25f) && (SM->CurrentBGMusicFadeSpeed == 4.0f) && (SM->BGMusicFadeFlags == 3);
+					bBgMusicFadeOK = b1 && b2;
+				}
+				Out += FString::Printf(TEXT("WORLD native-round13 bgmusic-fade-continue-pause=%d (want 1)\n"), bBgMusicFadeOK ? 1 : 0);
 				// managers: getters null-safe, ExitRange/PushInGameMenu placeholders callable
 				// (MainMenuManager is a ULocalPlayerSubsystem - NewObject outside a LocalPlayer
 				//  asserts, so the stateless calls run on the CDO)

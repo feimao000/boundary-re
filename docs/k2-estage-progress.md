@@ -1574,3 +1574,18 @@ k2disasm_all.script_of 的导出头解析直接取 script。
   置 null → null；恢复原值（原本 null）→ 旧断言不受影响。
 - 实测：UBT exit 0；`-world` smoke RESULT 0 fail。
 - 备注：本轮没有其它 thunk-only 占位剩余（GetAirTightness/GetMaxAirTightness/GetCurrentWeapon/GetPartMesh1P/GetWeaponPartMgr 都已做）。
+
+## native 占位真实化 round 13：BGM fade 状态操作（ContinueToPlayCurrentBGMusic / PauseCurrentBGMusic）（2026-12-18 22:3x）
+
+- `UPBSoundManager::ContinueToPlayCurrentBGMusic` jmp target 0x1751040：
+  `[0x104]=[0xfc](FadeInVolume); [0x108]=[0x100](FadeInSpeed); flags(0x10c) = (flags & 0xfe) | 2`
+- `UPBSoundManager::PauseCurrentBGMusic` 0x1771F60：
+  `flags(0x10c) |= 3; [0x104]=[0xf4](FadeOutVolume); [0x108]=[0xf8](FadeOutSpeed)`
+- 0x104/0x108/0x10c 不在 dumper schema 里 → 给 UPBSoundManager 补三个字段（两份 PBGenerated.h 都补）：
+  `float CurrentBGMusicFadeVolume; float CurrentBGMusicFadeSpeed; uint8 BGMusicFadeFlags;`（名字按语义猜）。
+  0xf4..0x100 的四个 Fade* 字段 schema 里有（FadeOutVolume/FadeOutSpeed/FadeInVolume/FadeInSpeed）。
+- 实现：照反汇编写状态机（Continue = 用 FadeIn 值去设 current + 清 bit0 置 bit1；Pause = flags|=3 + 用 FadeOut 值）。
+- smoke：`WORLD native-round13 bgmusic-fade-continue-pause=1 (want 1)`：flags=1 → Continue → v=0.5/s=2/flags=2；
+  Pause → v=0.25/s=4/flags=3。
+- 实测：UBT exit 0；`-world` smoke RESULT 0 fail。
+- 其余 sound 占位（TriggerEvent_* 等）没有独立 native 体（walk 到共享 dispatcher 0x1BC15D0/0x1BAE500），仍 record-only，边界照旧（audio backend absent）。

@@ -195,12 +195,19 @@ void UPBSoundManager::ClearAllSoundsAndVoices()
 
 void UPBSoundManager::ContinueToPlayCurrentBGMusic()
 {
-	// TODO(F): audio backend absent; record-only.
+	// native 0x1751040 (jmp target): [0x104]=[0xfc](FadeInVolume); [0x108]=[0x100](FadeInSpeed);
+	// flags byte 0x10c = (flags & 0xfe) | 2  (clear bit0, set bit1).
+	CurrentBGMusicFadeVolume = FadeInVolume;
+	CurrentBGMusicFadeSpeed = FadeInSpeed;
+	BGMusicFadeFlags = (BGMusicFadeFlags & 0xfe) | 2;
 }
 
 void UPBSoundManager::PauseCurrentBGMusic()
 {
-	// TODO(F): audio backend absent; record-only.
+	// native 0x1771F60: flags byte 0x10c |= 3; [0x104]=[0xf4](FadeOutVolume); [0x108]=[0xf8](FadeOutSpeed).
+	BGMusicFadeFlags |= 3;
+	CurrentBGMusicFadeVolume = FadeOutVolume;
+	CurrentBGMusicFadeSpeed = FadeOutSpeed;
 }
 
 void UPBSoundManager::StopCurrentBGMusic()

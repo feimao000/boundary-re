@@ -19894,6 +19894,16 @@ public:
 	UObject* EffectSoundMixModifier;
 	UPROPERTY(EditAnywhere)
 	UObject* EffectSoundClass;
+	// native round13: BG-music fade state touched by ContinueToPlayCurrentBGMusic (0x1751040) /
+	// PauseCurrentBGMusic (0x1771F60): offsets 0x104 (float), 0x108 (float), 0x10c (uint8 flags).
+	// Not in the dumper schema -> names guessed.
+	UPROPERTY(EditAnywhere)
+	float CurrentBGMusicFadeVolume;
+	UPROPERTY(EditAnywhere)
+	float CurrentBGMusicFadeSpeed;
+	UPROPERTY(EditAnywhere)
+	uint8 BGMusicFadeFlags;
+
 };
 
 UCLASS()
