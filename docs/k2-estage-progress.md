@@ -959,3 +959,26 @@ k2disasm_all.script_of 的导出头解析直接取 script。
 - 依赖桩的占位方法（ChangeToSeeMesh/IsInCharacterLifeStatus/FocusActor/sensitivity widget 等）均在文档注明。
 - GetVoxelBallBuildSpec 的 HowFarInfront/HowBig 参数、Stop/StopKillCamera 的固定相机 transform 字面量为近似
   （原始 disasm 未精确取值，TODO(F-r5)）。
+
+## F 深水区 round 5：PlayerController_BP ubergraph 全量读解 + entry 对位分析（2026-12-18 18:4x）
+
+### 本轮产出（分析，已落盘 docs/k2-pc-uppergraph-notes.md）
+- 读完全部 411 语句 ubergraph（7632 bytes）——块摘要逐段记录。
+- 46 个路由函数 → entry PC 映射表（例：ReceiveBeginPlay 4830 / ReceiveTick 6235 / OnConfirmFromUI 7075 /
+  K2_NotifyBeKilled 7095 / NotifyStartKillCamera 7340 …）。
+- **关键发现：entry PC 与 k2mem 语句偏移存在 0~20 字节不规则漂移**
+  （例：ShowCursor 7423 落到 [7420] ClearScreenFX()；InpActEvt_ReduceCameraSensitivity 922 落到 [906] 块内；
+  InpActEvt_AddAimSensitivity 7638 落到 [7632] ENDOFSCRIPT；多个 entry 共落到同一语句）。
+  → ExecuteUbergraph 的 switch **不能按 PC 相等**建；需「语义块归属」对齐（或修 k2mem 的偏移换算）。
+- 语义块识别（部分）：CloseScoreBoardForKeyboard 块 = [7300] EnableOutline→BP_NotifyStopKillCamera→DisableOutline；
+  InpActEvt_ReduceCameraSensitivity 块 = [906] 清定时器→IsGamePlaying→SetCameraSensitivityDown→Delay 0.5；
+  ReceiveBeginPlay 块 = [4802] OnMatchEnd.Add(EventOnMatchEnd) + 生成 DeathCameraActor + ShowGameBoardWidget.Broadcast；
+  OnConfirmFromUI / ConfirmPage 块 = [6594] IsValid(ConfirmPage)→Create→Set Info→AddToViewport→OnConfirm；
+  FreeCam 块 = [2819]+[3429] Possess(FreeCamChar)/Possess(OriginalPlayerCharacter)+Entering/LeavingFreeCam。
+- 4 个恢复的大函数（BP_NotifyStartKillCamera 37 / BP_NotifyStartThreePersonCamera 84 / SetInputValue 16 /
+  BackMainWidget 18 行）仍在 stub8_fix 待读（round 6）。
+
+### 下一步（round 6）
+1. 用「语义块归属」重写 ExecuteUbergraph 的 switch（或写 entry→chunk 对齐脚本：按 entry 常量/字符串邻域匹配）。
+2. 转写 4 个恢复的大函数 + 46 个路由真体，然后 UBT + 三模式 smoke + docs + push。
+3. 完成后 8/8 类还原闭环，可标 goal complete。

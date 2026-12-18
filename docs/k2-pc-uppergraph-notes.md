@@ -1,0 +1,57 @@
+# PlayerController_BP ubergraph 工作笔记（round 5 读完后落盘）
+
+disasm 源: RE/out/k2cpp/stub8_fix/PlayerController_BP__ExecuteUbergraph_PlayerController_BP.dis.txt (411 stmts, 7632 bytes)
+入口 7670 = return；[0000] pushexec 7670; [0005] computedjump EntryPoint
+
+## 46 路由函数 → entry PC
+CloseOptionMenu 5741 | EventOnMatchEnd 5190 | Event_CheckInput 6336
+InpActEvt_AddAimSensitivity 7638 | InpActEvt_AddCameraSensitivity 3595
+InpActEvt_ReduceAimSensitivity 7481 | InpActEvt_ReduceCameraSensitivity 922
+InpActEvt_U 5933 | InpActEvt_Y 6230 | K2_BeginRoleSelection 4626 | K2_EndRoleSelection 4627
+K2_CloseScoreBoardForKeyboard 7298 | K2_ControllerClientRestart 7601
+K2_EnterObserverState 7530 | K2_ExitObserverState 7535 | K2_NotifyBeKilled 7095
+K2_OnMVPShowStart_Experiment 4720 | K2_OnMVPShowStop_Experiment 5907
+K2_OpenExitTutorial 7513 | K2_OpenFeedback 7476 | K2_OpenInGameSelectRole 7335
+K2_PawnReplicatedPossess 7600 | K2_PawnReplicatedUnpossess 7460 | K2_PressedScoreBoard 7293
+K2_StartThirdPersonCamera 7450 | K2_StopThirdPersonCamera 7455 | LaunchFreeCam 2819
+NotifyClearInterface 5534 | NotifyEndWarmUp 5895 | NotifyFirstTimeInGame 5602
+NotifyOnConfirmMessageShowUp 6624 | NotifyStartKillCamera 7340 | NotifyStartWarmUp 5894
+NotifyStopKillCamera 7355 | NotifyUpdateKillCamera 7384 | OnConfirmFromUI 7075
+OnScoreBoardDestruct 7518 | ReceiveBeginPlay 4830 | ReceiveEndPlay 4725 | ReceiveTick 6235
+ServerHasInput 6312 | ServerHaveNoInput 6324 | ServerVoxelReady 7475 | ShowCursor 7423
+ShowSelectWeaponWidget 5912 | SwitchPossessMultiCast 3429
+
+## 关键发现：entry PC 与 k2mem 语句偏移有 0~20 字节漂移
+- ShowCursor 7423 落在 [7420] ClearScreenFX() 语句内部（语义上应属邻近块）
+- InpActEvt_ReduceCameraSensitivity 922 落在 [906] Temp_struct_Variable := K2Node_InputAction 块内（语义吻合：清定时器+减敏+Delay）
+- ⇒ ExecuteUbergraph 的 switch 不能按 PC 相等；要按「entry PC 落在哪个块/语义归属」对齐。
+
+## 块摘要（按 disasm 顺序；[...] 为语句偏移）
+- [15] ClearScreenFX(); [30] StartKillCamera(0); [45] DisableOutlineWithFocuseCharacter();
+- [60] WinnerWidget 有效? PBAddWidgetToViewport(3,0); [147] WidgetBlueprintLibrary::Create(WinnerWidgetClass) -> WinnerWidget; jump 103
+- [224..905] 4 组 IsInputKeyDown(重复事件) + K2_SetTimer(0.5 自动重复) —— 输入长按灵敏度定时器 (4 个 input action)
+- [906..1095] InpActEvt_ReduceCameraSensitivity 块：K2_ClearTimer("SetCameraSensitivityDown") → IsGamePlaying → SetCameraSensitivityDown() → Delay 0.5
+- [1096..1223] BattleMatchInfor IsValid && IsVisible → RemoveFromParent
+- [1224..1900] BattleMatchInfor 有效性/可见性检查 + PBOptions GetCurrentActivateInputDevice 枚举分派 → GetBattleMatchBoardClass → Create → BattleMatchInfor=… → Cast UMG_BattleBoard_InGame_Panel → 绑 OnScoreBoardDestruct → Show_Scoreboard(true/false)
+- [1901..2094] GetLocalPlayerSubsystem(PBMainMenuManager)→PushInGameMenu(InGameOption…); PBOptions device==? → jump 1116
+- [2099..2233] MainMenuManager PushInGameMenu(UMG_RoleSelection…) / PromptManager::ExitTutorialPopUp()
+- [2234..2328] FL TriggerEventInGameSoundAttached("ObserveNoise","Observe",root) → ClearScreenFX()
+- [2343..2595] DeathCameraActor 销毁/停 Tick/Detach/SetActorLocation → jump 15
+- [2600..] StartThirdPersonCamera(0) (Latent Delay 2) … SwitchPossessMultiCast 分支（FreeCam 的 Possess(FreeCamChar)/Possess(OriginalPlayerCharacter)）、EnteringFreeCam/LeavingFreeCam、K2_ClearTimer("SetCameraSensitivityUp") 等
+- [3429..] SwitchPossessMultiCast 区：ToFreeCam? Possess FreeCam / Possess 原角色; EnteringFreeCam/LeavingFreeCam
+- [3630..3848] input 输入状态机: HasInput=false + ServerHaveNoInput(); SetMouseSensitivity RemoveFromParent; … HasInput=true+ServerHasInput();
+- [3853..4697] KillCamFocusActor / PBPlayerState 相关 (UpdateContent) + GetVoxelBallBuildSpec(VoxelSize,100) → HandleVoxel(true/false) → SetMouseSensitivity Create
+- [4702..4800] BattleMatchInfor RemoveFromParent + ClearScreenFX
+- [4802..5162] ReceiveBeginPlay: OnMatchEnd.Add(EventOnMatchEnd); IsLocalController → 生成 DeathCameraActor (BeginDeferredActorSpawnFromClass/FinishSpawning); ShowGameBoardWidget.Broadcast()
+- [5186..5528] OnMatchEnd? 多段 push + GetOnDeathWidget RemoveFromParent; SaveGameData(); Delay 0.05; UnBindGameInputComponetKey(); bWaitToStart=false; bWarmupEnd=false; SetCinematicMode...
+- [5534..5900] NotifyClearInterface: bWaitToStart=false→... FinalBattleBoard RemoveFromParent → CloseWideget.Broadcast → ChangeToSeeMesh(...) ... bWarmupEnd=true ... SetNormalNavigationConfig
+- [5906..6190] 输入灵敏度上下键块：Delay 0.5 + K2_ClearTimer + SetADSSensitivityUp/Down + IsGamePlaying
+- [6195..6300] IsLocalController → SetInputValue() → Event_CheckInput() → UpdateControlledPawnThirdPersonCamera(); HasInput 置位
+- [6301..6579] HasInput 状态机 + VSize(LocalInputVector) 阈值比较
+- [6584..7054] NotifyOnConfirmMessageShowUp / OnConfirmFromUI：ConfirmPage 创建 → Set Info(…) → AddToViewport → OnConfirm(bYes)
+- [7055..7258] K2_NotifyBeKilled：KillerPlayerState IsValid → Cast PBCharacter_BP → …
+- [7263..7630] 尾区：输入事件/CloseScoreboard/PressedScoreBoard(=Game playing?) / NotifyStartKillCamera→BP_UpdateKillCamera / NotifyStopKillCamera→BP_NotifyStopThreePersonCamera / StartControlledPawnThridPersonCamera→bShowMouseCursor=true / ClearScreenFX / OpenFeedback→StopInGameSoundByEventGroup("Observe") / ShowCursor→bShowMouseCursor = true 区
+
+## 下一步（round 6）
+1. 用「entry PC 落在哪个语句区间」的区间归属法生成 entry→chunk 映射表（脚本：对每个 entry PC 找 <=PC 的最近语句起点 + 归属块），人工校核语义后写 ExecuteUbergraph switch。
+2. 4 个恢复的大函数（stub8_fix 37/84/16/18 行）：BP_NotifyStartKillCamera / BP_NotifyStartThreePersonCamera / SetInputValue / BackMainWidget。
