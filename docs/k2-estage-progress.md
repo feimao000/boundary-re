@@ -519,3 +519,26 @@ entries 1000, 1256, 2112, 2236, 2251, 2353, 2368, 2383, 2551, 2587, 2592, 2597�
 - 这是第一个有「行为级」断言的移植类（不只是不崩，而是验证可见性真的按语义切换）。
 - Card_ConfirmPage 已扫描（214 语句/20 函数/ubergraph 105 条 + 11 处 k2cpp conv-err + 依赖未解的
   ConfirmPageButton_C），是下一个中型块，记录后按先小后大继续。
+
+
+## F 第十四步：k2cpp 嵌套 context 修复 + ConfirmPage 全家桶侦察（2026-12-18 12:2x）
+- **k2cpp.conv_stmt 修复**：Card_ConfirmPage 暴露的 11 处嵌套 context 转换失败，根因是
+  `context(context(A,+9,M1) → M1, +19, <nopath>) → final Call(...)` 双层（甚至 obj 是 switch 的三层）结构。
+  新增 `flatten_nested_ctx`（从右往左找最内层、原位替换）：
+  - `context(A,+N,M) → final Call(...)` ⇒ `A->M->Call(...)`
+  - `context(A,+N,M) → M`（注解尾巴）⇒ `A->M`
+  - `context(OBJ) → final Call(...)`（单参/member 已消解）⇒ `OBJ->Call(...)`
+  - 中间注解段（bare member + owner 注释）丢弃；最后一个含 `(` 的段才算调用
+  实测：`context(context(ConfirmPageButton_Yes,+9,SubButton) → SubButton, +19, <nopath>) → final SetUserFocus(PC)`
+  ⇒ `ConfirmPageButton_Yes->SubButton->SetUserFocus(PC);` ✓
+  修复后 ConfirmPage 草稿 236 行仅剩 4 处非自动转换（1 处 switch-as-obj 三层嵌套 → C++ 手写 if/else；
+  3 处 `/*TODO*/ ReturnValue;` → EX_Return 表达式合并，移植时人工处理）。`tools/k2cpp.py` 已同步仓库。
+- **ConfirmPage 全家桶侦察**（下一个移植单元）：
+  - ConfirmPageButton_C 已解出（14.5KB/17KB）：97 语句 ubergraph（OnRegistedButtonClicked.Broadcast、
+    子控件 SetColorAndOpacity/SetRenderOpacity、IsFocus、FInterpTo(BracketsDivideSize…)）+ SetBottonText/
+    SetText/SetColor/Designer_* 等函数；子控件 BackgroundImage/BracketsBox/TextBox/BracketsDivide/SubButton/Botton…
+  - Card_ConfirmPage_C：214 语句（ubergraph 105：HasMadeDesicision/LastFocusToYes/FocusToYes、
+    PlayAnimation(Focus_True/Focus_False)、Set_Info 14 语句、Confirm(8)、GamepadBackKey(8)、
+    BndEvt_* 按钮事件、Delay(latent)、FL_PlaySoundFunction 调用）
+  - 依赖动画/颜色成员较多 → 移植时要 UPROPERTY + null 保护（同 BlackFader 模式）
+- 这轮（round 2）产出：工具链修复 + 侦察 + 草稿落库（docs/confirm-draft.txt）；下一轮开始 ConfirmPage 全家桶移植。

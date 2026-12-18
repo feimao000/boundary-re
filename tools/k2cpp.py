@@ -49,6 +49,83 @@ def conv_expr(e):
 def conv_byte(e):
     return re.sub(r'\bbyte (\d+)', r'\1', e)
 
+
+def _split_top_arrows(s):
+    """split on top-level -> / unicode arrow, honoring parens"""
+    segs=[]; last=0; dep=0; i=0; n=len(s)
+    while i<n:
+        ch=s[i]
+        if ch=='(': dep+=1
+        elif ch==')': dep-=1
+        elif dep==0 and (s.startswith('->',i) or s.startswith('\u2192',i)):
+            ln=2 if s.startswith('->',i) else 1
+            segs.append(s[last:i]); i+=ln; last=i; continue
+        i+=1
+    segs.append(s[last:])
+    return [x.strip() for x in segs]
+
+def _boundary_end(s):
+    """length of the leading expression in s: stops at ';' or depth-0 ')'"""
+    dep=0
+    for q,ch in enumerate(s):
+        if ch=='(': dep+=1
+        elif ch==')':
+            if dep==0: return q
+            dep-=1
+        elif ch==';' and dep==0: return q
+    return len(s)
+
+def _match_paren(s, j):
+    """s[j:] starts with 'context(' -> return index of its matching close paren, or -1"""
+    dep = 0; k = j + len('context(') - 1; n = len(s)
+    while k < n:
+        if s[k] == '(': dep += 1
+        elif s[k] == ')':
+            dep -= 1
+            if dep == 0: return k
+        k += 1
+    return -1
+
+def flatten_nested_ctx(s):
+    """resolve nested context(...) innermost-first (right-to-left).
+    context(A,+N,M) -> segs...  ==>  A->M->call (last arrow seg containing '(' is the call; others are annotations)"""
+    guard = 0
+    while 'context(' in s and guard < 30:
+        guard += 1
+        pos = [m.start() for m in re.finditer(re.escape('context('), s)]
+        done = False
+        for j in reversed(pos):
+            k = _match_paren(s, j)
+            if k < 0: continue
+            inner = s[j + len('context('):k]
+            if 'context(' in inner: continue
+            parts = split_top(inner)
+            if len(parts) != 3 and len(parts) != 1: continue
+            marr = re.match(r'\s*(?:\u2192|->)', s[k+1:])
+            if not marr: continue
+            alen = marr.end()
+            tail_raw = s[k+1+alen:]
+            bend = _boundary_end(tail_raw)
+            hsegs = [x.strip() for x in _split_top_arrows(tail_raw[:bend])]
+            a = conv_byte(conv_expr(parts[0])).strip()
+            if len(parts) == 1:
+                mem = None
+            else:
+                mem = parts[2].strip()
+            if hsegs and '(' in hsegs[-1]:
+                call = hsegs[-1]
+                if call.startswith('final '): call = call[6:].strip()
+                rep = ('%s->%s' % (a, call)) if mem is None else ('%s->%s->%s' % (a, mem, call))
+            else:
+                if mem is None: continue
+                rep = '%s->%s' % (a, mem)
+            endidx = k + 1 + alen + bend
+            s = s[:j] + rep + s[endidx:]
+            done = True
+            break
+        if not done: break
+    return s
+
 def rewrite_ctx_embedded(s):
     """replace FIRST context(...) → tail occurrence with obj->tail; repeat until none."""
     out=[]; i=0; n=len(s)
@@ -101,7 +178,7 @@ def rewrite_ctx_embedded_ph(s):
 
 def conv_stmt(t):
     """return C++ line(s)"""
-    return rewrite_ctx_embedded_ph(conv_stmt_core(t))
+    return rewrite_ctx_embedded_ph(conv_stmt_core(flatten_nested_ctx(t)))
 
 def conv_stmt_core(t):
     c=clean(t)
@@ -140,7 +217,9 @@ def conv_stmt_core(t):
     if c.startswith('context(') and ('→' in c or '->' in c):
         parts=re.split(r'\s*(?:→|->)\s*', c, 1)
         inner=parts[0][len('context('):-1]
-        a,b,d=split_top(inner)
+        ps=split_top(inner)
+        if len(ps)!=3: return '/*context*/ '+c+';'
+        a,b,d=ps
         mem=d.strip()
         tail=conv_expr(parts[1]).strip()
         if tail.startswith('final '): tail=tail[6:].strip()

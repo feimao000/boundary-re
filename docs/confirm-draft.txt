@@ -1,0 +1,236 @@
+=== Ret(bool)__DelegateSignature (3 stmts)
+   0 return;
+   1 ; // nothing
+   2 /* ENDOFSCRIPT */
+=== JustClose__DelegateSignature (3 stmts)
+   0 return;
+   1 ; // nothing
+   2 /* ENDOFSCRIPT */
+=== ExecuteUbergraph_Card_ConfirmPage (105 stmts)
+   0 PushExecutionFlow(2673);
+   5 ComputedJump(EntryPoint);
+  15 HasMadeDesicision = false;
+  26 PushExecutionFlow(66);
+  31 CallFunc_HasFocusedDescendants_ReturnValue = HasFocusedDescendants();
+  51 if (!(CallFunc_HasFocusedDescendants_ReturnValue)) goto L_97;
+  65 PopExecutionFlow();
+  66 SetVisibility(0);
+  82 SetCustomFocus();
+  96 PopExecutionFlow();
+  97 if (!(bShouldHandleFocus)) PopExecutionFlow();
+ 107 PopExecutionFlow();
+ 108 CallFunc_Not_PreBool_ReturnValue = Not_PreBool(HasMadeDesicision);
+ 137 if (!(CallFunc_Not_PreBool_ReturnValue)) PopExecutionFlow();
+ 147 ShowIn();
+ 161 PopExecutionFlow();
+ 162 if (!(LastFocusToYes)) goto L_353;
+ 176 CallFunc_GetAnimationCurrentTime_ReturnValue_4 = GetAnimationCurrentTime(Focus_True);
+ 213 CallFunc_PlayAnimation_ReturnValue_4 = PlayAnimation(Focus_True, CallFunc_GetAnimationCurrentTime_ReturnValue_4, 1, 0, 1.0f, false);
+ 264 CallFunc_GetAnimationCurrentTime_ReturnValue = GetAnimationCurrentTime(Focus_False);
+ 301 CallFunc_PlayAnimation_ReturnValue = PlayAnimation(Focus_False, CallFunc_GetAnimationCurrentTime_ReturnValue, 1, 1, 1.0f, false);
+ 352 PopExecutionFlow();
+ 353 CallFunc_GetAnimationCurrentTime_ReturnValue_2 = GetAnimationCurrentTime(Focus_True);
+ 390 CallFunc_PlayAnimation_ReturnValue_2 = PlayAnimation(Focus_True, CallFunc_GetAnimationCurrentTime_ReturnValue_2, 1, 1, 1.0f, false);
+ 441 CallFunc_GetAnimationCurrentTime_ReturnValue_3 = GetAnimationCurrentTime(Focus_False);
+ 478 CallFunc_PlayAnimation_ReturnValue_3 = PlayAnimation(Focus_False, CallFunc_GetAnimationCurrentTime_ReturnValue_3, 1, 0, 1.0f, false);
+ 529 PopExecutionFlow();
+ 530 CallFunc_NotEqual_BoolBool_ReturnValue = NotEqual_BoolBool(LastFocusToYes, FocusToYes);
+ 568 if (!(CallFunc_NotEqual_BoolBool_ReturnValue)) PopExecutionFlow();
+ 578 LastFocusToYes = FocusToYes;
+ 597 goto L_162;
+ 602 Temp_byte_Variable = 1;
+ 622 Temp_byte_Variable_2 = 4;
+ 642 Temp_bool_Variable = K2Node_CustomEvent_OnlyYes;
+ 661 False-><nopath>->SetVisibility(switch Temp_bool_Variable (2 cases, endgoto 749) case false -> goto 726: Temp_byte_Variable_2 case true -> goto 740: Temp_byte_Variable default: K2Node_Select_Default);
+ 750 PopExecutionFlow();
+ 751 if (!(BackgroundToNo)) goto L_887;
+ 765 Default__FL_PlaySoundFunction_C-><nopath>->TriggerEventUISound(FName("UI_Back_General"), this);
+ 815 Confirm(false);
+ 830 PrintString(this, "No", true, true, structconst<LinearColor,16>(0.0f, 0.66f, 1.0f, 1.0f), 2.0f);
+ 882 PopExecutionFlow();
+ 883 if (!(FocusToYes)) goto L_991;
+ 897 CallFunc_GetPlayerController_ReturnValue_2 = GetPlayerController(this, 0);
+ 923 ConfirmPageButton_Yes->SubButton->SetUserFocus(CallFunc_GetPlayerController_ReturnValue_2);
+ 986 PopExecutionFlow();
+ 987 CallFunc_GetPlayerController_ReturnValue_3 = GetPlayerController(this, 0);
+1013 ConfirmPageButton_No->SubButton->SetUserFocus(CallFunc_GetPlayerController_ReturnValue_3);
+1076 PopExecutionFlow();
+1077 Designer_Focus();
+1091 PopExecutionFlow();
+1092 FocusToYes = false;
+1103 goto L_1081;
+1108 Designer_Focus();
+1122 PopExecutionFlow();
+1123 FocusToYes = true;
+1134 goto L_1112;
+1139 SetVisibility(1);
+1155 if (!(bShouldHandleFocus)) PopExecutionFlow();
+1165 PrintString(this, "HasRemove form parent", true, true, structconst<LinearColor,16>(0.0f, 0.66f, 1.0f, 1.0f), 2.0f);
+1236 PopExecutionFlow();
+1237 ConfirmPageButton_Yes->SubButton->SetNavigationRule(0, 3, FName("None"));
+1308 ConfirmPageButton_No->SubButton->SetNavigationRule(0, 3, FName("None"));
+1379 ConfirmPageButton_No->SubButton->SetNavigationRule(1, 3, FName("None"));
+1450 ConfirmPageButton_Yes->SubButton->SetNavigationRule(1, 3, FName("None"));
+1521 ConfirmPageButton_Yes->SubButton->SetNavigationRule(2, 3, FName("None"));
+1592 ConfirmPageButton_No->SubButton->SetNavigationRule(3, 3, FName("None"));
+1663 ConfirmPageButton_Yes->SubButton->SetNavigationRuleExplicit(3, ConfirmPageButton_No->SubButton);
+1750 ConfirmPageButton_No->SubButton->SetNavigationRuleExplicit(2, ConfirmPageButton_Yes->SubButton);
+1837 ConfirmPageButton_Yes-><nopath>->SetColor(TrueBotton_NormalColor, TrueBotton_FocusColor, structconst<LinearColor,16>(0.0f, 0.0f, 0.0f, 0.0f));
+1921 ConfirmPageButton_No-><nopath>->SetColor(FalseBotton_NormalColor, FalseBotton_FocusColor, structconst<LinearColor,16>(0.0f, 0.0f, 0.0f, 0.0f));
+2005 PopExecutionFlow();
+2006 Default__FL_PlaySoundFunction_C-><nopath>->TriggerEventUISound(FName("UI_Confirm_General"), this);
+2056 Confirm(true);
+2071 PopExecutionFlow();
+2072 if (!(K2Node_ComponentBoundEvent_NewFocused_2)) PopExecutionFlow();
+2082 Default__FL_PlaySoundFunction_C-><nopath>->TriggerEventUISound(FName("UI_Focus_General"), this);
+2132 goto L_1127;
+2137 Default__FL_PlaySoundFunction_C-><nopath>->TriggerEventUISound(FName("UI_Back_General"), this);
+2187 Confirm(false);
+2202 PopExecutionFlow();
+2203 if (!(K2Node_ComponentBoundEvent_NewFocused)) PopExecutionFlow();
+2213 Default__FL_PlaySoundFunction_C-><nopath>->TriggerEventUISound(FName("UI_Focus_General"), this);
+2263 goto L_1096;
+2268 Delay(this, 0.0f, structconst<LatentActionInfo,32>(skipoffset 108, -308171291, FName("ExecuteUbergraph_Card_ConfirmPage"), this));
+2318 PopExecutionFlow();
+2319 CallFunc_GetPlayerController_ReturnValue = GetPlayerController(this, 0);
+2345 Temp_bool_Variable_2 = FocusToYes;
+2364 /*context*/ context(context(switch Temp_bool_Variable_2 (2 cases, endgoto 2439) case false -> goto 2416: ConfirmPageButton_No case true -> goto 2430: ConfirmPageButton_Yes default: K2Node_Select_Default_2, +9, SubButton) → SubButton, +19, <
+2471 PopExecutionFlow();
+2472 if (!(HasMadeDesicision)) goto L_2507;
+2486 PopExecutionFlow();
+2487 ShowIn();
+2501 PopExecutionFlow();
+2502 CallFunc_HasFocusedDescendants_ReturnValue_2 = HasFocusedDescendants();
+2522 CallFunc_Not_PreBool_ReturnValue_2 = Not_PreBool(CallFunc_HasFocusedDescendants_ReturnValue_2);
+2551 CallFunc_Not_PreBool_ReturnValue_3 = Not_PreBool(HasMadeDesicision);
+2580 CallFunc_BooleanAND_ReturnValue = BooleanAND(CallFunc_Not_PreBool_ReturnValue_2, CallFunc_Not_PreBool_ReturnValue_3);
+2618 if (!(CallFunc_BooleanAND_ReturnValue)) PopExecutionFlow();
+2628 ShowIn();
+2642 PopExecutionFlow();
+2643 goto L_2339;
+2648 goto L_1143;
+2653 return;
+2654 ; // nothing
+2655 /* ENDOFSCRIPT */
+=== ShowIn (4 stmts)
+   0 ExecuteUbergraph_Card_ConfirmPage(15);
+  15 return;
+  16 ; // nothing
+  17 /* ENDOFSCRIPT */
+=== ShowOut (4 stmts)
+   0 ExecuteUbergraph_Card_ConfirmPage(2668);
+  15 return;
+  16 ; // nothing
+  17 /* ENDOFSCRIPT */
+=== SetCustomFocus (4 stmts)
+   0 ExecuteUbergraph_Card_ConfirmPage(2663);
+  15 return;
+  16 ; // nothing
+  17 /* ENDOFSCRIPT */
+=== Tick (6 stmts)
+   0 K2Node_Event_MyGeometry = MyGeometry;
+  18 K2Node_Event_InDeltaTime = InDeltaTime;
+  36 ExecuteUbergraph_Card_ConfirmPage(2522);
+  51 return;
+  52 ; // nothing
+  53 /* ENDOFSCRIPT */
+=== Construct (4 stmts)
+   0 ExecuteUbergraph_Card_ConfirmPage(2492);
+  15 return;
+  16 ; // nothing
+  17 /* ENDOFSCRIPT */
+=== OnRemovedFromFocusPath (5 stmts)
+   0 K2Node_Event_InFocusEvent = InFocusEvent;
+  18 ExecuteUbergraph_Card_ConfirmPage(2284);
+  33 return;
+  34 ; // nothing
+  35 /* ENDOFSCRIPT */
+=== BndEvt__ConfirmPageButton_No_K2Node_ComponentBoundEvent_12_FocusChanged__DelegateSignature (5 stmts)
+   0 K2Node_ComponentBoundEvent_NewFocused = NewFocused;
+  18 ExecuteUbergraph_Card_ConfirmPage(2219);
+  33 return;
+  34 ; // nothing
+  35 /* ENDOFSCRIPT */
+=== BndEvt__ConfirmPageButton_No_K2Node_ComponentBoundEvent_11_OnButtonClicked__DelegateSignature (4 stmts)
+   0 ExecuteUbergraph_Card_ConfirmPage(2153);
+  15 return;
+  16 ; // nothing
+  17 /* ENDOFSCRIPT */
+=== BndEvt__ConfirmPageButton_Yes_K2Node_ComponentBoundEvent_10_FocusChanged__DelegateSignature (5 stmts)
+   0 K2Node_ComponentBoundEvent_NewFocused_2 = NewFocused;
+  18 ExecuteUbergraph_Card_ConfirmPage(2088);
+  33 return;
+  34 ; // nothing
+  35 /* ENDOFSCRIPT */
+=== BndEvt__ConfirmPageButton_Yes_K2Node_ComponentBoundEvent_9_OnButtonClicked__DelegateSignature (4 stmts)
+   0 ExecuteUbergraph_Card_ConfirmPage(2022);
+  15 return;
+  16 ; // nothing
+  17 /* ENDOFSCRIPT */
+=== PreConstruct (5 stmts)
+   0 K2Node_Event_IsDesignTime = IsDesignTime;
+  18 ExecuteUbergraph_Card_ConfirmPage(1245);
+  33 return;
+  34 ; // nothing
+  35 /* ENDOFSCRIPT */
+=== BndEvt__BackgroundButton_K2Node_ComponentBoundEvent_0_OnButtonClickedEvent__DelegateSignature (4 stmts)
+   0 ExecuteUbergraph_Card_ConfirmPage(751);
+  15 return;
+  16 ; // nothing
+  17 /* ENDOFSCRIPT */
+=== Designer_OnlyYes (5 stmts)
+   0 K2Node_CustomEvent_OnlyYes = OnlyYes;
+  18 ExecuteUbergraph_Card_ConfirmPage(602);
+  33 return;
+  34 ; // nothing
+  35 /* ENDOFSCRIPT */
+=== Designer_Focus (4 stmts)
+   0 ExecuteUbergraph_Card_ConfirmPage(530);
+  15 return;
+  16 ; // nothing
+  17 /* ENDOFSCRIPT */
+=== Set Info (14 stmts)
+   0 TitleBoard_Sub-><nopath>->SetTitle(MainTitle);
+  45 Text_Discription-><nopath>->SetText(Description);
+  90 ConfirmPageButton_Yes-><nopath>->SetText(YesText);
+ 135 ConfirmPageButton_No-><nopath>->SetText(NoText);
+ 180 OnlyYes = OnlyYesButton;
+ 199 BackgroundToNo = BackgroundToNo;
+ 218 Ret(bool).Clear();
+ 228 Ret(bool).Add(Event(bool Yes));
+ 247 Designer_OnlyYes(OnlyYes);
+ 270 FocusToYes = OnlyYes;
+ 289 bShouldHandleFocus = ShouldHandleFocus;
+ 308 return;
+ 309 ; // nothing
+ 310 /* ENDOFSCRIPT */
+=== GamepadBackKey (8 stmts)
+   0 PrintString(this, "Back", true, true, structconst<LinearColor,16>(0.0f, 0.66f, 1.0f, 1.0f), 2.0f);
+  54 JustClose.Broadcast();
+  73 Default__FL_PlaySoundFunction_C-><nopath>->TriggerEventUISound(FName("UI_Back_General"), this);
+ 123 CallFunc_Handled_ReturnValue = Handled();
+ 151 ReturnValue = CallFunc_Handled_ReturnValue;
+ 178 return;
+ 179 /*TODO*/ ReturnValue;
+ 188 /* ENDOFSCRIPT */
+=== OnKeyDown (5 stmts)
+   0 CallFunc_Handled_ReturnValue = Handled();
+  28 ReturnValue = CallFunc_Handled_ReturnValue;
+  55 return;
+  56 /*TODO*/ ReturnValue;
+  65 /* ENDOFSCRIPT */
+=== OnKeyUp (5 stmts)
+   0 CallFunc_Handled_ReturnValue = Handled();
+  28 ReturnValue = CallFunc_Handled_ReturnValue;
+  55 return;
+  56 /*TODO*/ ReturnValue;
+  65 /* ENDOFSCRIPT */
+=== Confirm (8 stmts)
+   0 HasMadeDesicision = true;
+  11 ShowOut();
+  25 CallFunc_SelectString_ReturnValue = SelectString("ConfirmPage: OK", "ConfirmPage: NO", bYes);
+  96 PrintString(this, CallFunc_SelectString_ReturnValue, true, true, structconst<LinearColor,16>(0.0f, 0.66f, 1.0f, 1.0f), 2.0f);
+ 153 Ret(bool).Broadcast(bYes);
+ 181 return;
+ 182 ; // nothing
+ 183 /* ENDOFSCRIPT */
