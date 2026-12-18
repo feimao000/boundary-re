@@ -31,3 +31,23 @@
 | `branch-package/CORRUPTION_TEST.md` | 篡改/损坏测试 |
 | `branch-package/RESULTS.md` | 分支包验收结果 |
 | `branch-package/PRISTINE_SHA256.txt` | 原版 exe 哈希 |
+
+## K2 重写 / native 马拉松（2026-12-17 ~ 12-18，当前主线）
+
+| 文件 | 内容 |
+|---|---|
+| `k2-bytecode-reversing.md` | D 阶段 K2 字节码提取打通记录 |
+| `k2-rewrite-summary.md` | D 阶段：字节码→C++ 重写总结（offset 修正、33 类草稿、harness）|
+| `k2-sdkcompile-summary.md` | D→E 桥：SDK 类型映射编译 |
+| `k2-estage-progress.md` | **E/F 阶段主进度**（每轮一节：E1-8 / F1-21 / 深水区 round1-23 / native round1-19）|
+| `k2-pc-uppergraph-notes.md` | PlayerController_BP ubergraph 工作笔记（46/46 entry）|
+| `k2-native-marathon-handoff.md` | native 占位真实化 手接文档（工具/方法/陷阱/剩余候选地址）|
+| `k2-status-summary.md` | 现状总结与讨论稿（17 native 実装、40 TODO、团队任务板）|
+| `k2-gap-to-opensource.md` | 离「可用的开源边境」还有多少路（缺口表）|
+| `SIDE-LINES.md` | **支线索引**（pak 签名 / NOVA-01 / metaserver / 无头 / modtools …）|
+
+## 近期快照
+
+- 最新 HEAD：见 git log；总状态 = **K2 E/F 子集 + native 17 実装 + 团队（Agent Teams）攻关中**。
+- 早期阶段（A–F, 2026-12-14）和上面 docs_STAGE_*.md 不是同一编号体系：
+  那些是「物品/meta/AssetRegistry」的 A–F 侦察里程碑；K2 的 E/F 是「UE 工程/收尾」。

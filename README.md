@@ -54,6 +54,10 @@
 见 `docs/MAINLINE_STATUS.md` 与 `docs/PROJECT_REPORT.md`。
 NOVA-01 新增武器：数据层与 UI 解锁已实机验证；进对局尚未验证。
 
+**2026-12-18 更新**：当前主线是 K2 字节码→C++ 重写 + native 占位真实化
+（`docs/k2-status-summary.md`、`docs/k2-gap-to-opensource.md`、`docs/k2-estage-progress.md`）；
+历史支线索引见 `docs/SIDE-LINES.md`。
+
 ## 相关项目 / 致谢
 
 本项目的加载器（BML）与以下工具箱联动；也感谢这些上游社区项目：
