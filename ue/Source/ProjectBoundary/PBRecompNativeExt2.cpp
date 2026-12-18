@@ -313,7 +313,31 @@ float APBCharacter::GetAirTightness() const
 
 float APBCharacter::GetMaxAirTightness() const
 {
-	return DamageNormalComponent ? DamageNormalComponent->GetMaxAirTightness() : 0.0f;
+	// native 0x17BAD50 (exec thunk body):
+	//   if (!DamageNormalComponent(0x1648)) return 80.0f;
+	//   rax = *(float**)(DNC + 0x160); xmm1 = *rax; return max(xmm1, 0)
+	if (!DamageNormalComponent)
+	{
+		return 80.0f;
+	}
+	const float* MaxPtr = DamageNormalComponent->MaxAirTightnessPtr;
+	if (!MaxPtr)
+	{
+		return 0.0f;   // native derefs without null check; guard added for safety
+	}
+	return FMath::Max(*MaxPtr, 0.0f);
+}
+
+float APBCharacter::GetAirTightnessPercentage() const
+{
+	// native 0x17BA440 (exec thunk body):
+	//   if (!DamageNormalComponent(0x1648)) return 1.0f;
+	//   else return *(float*)(DNC + 0x168) * *(float*)(DNC + 0x140)   (0x140 = AirTightness)
+	if (!DamageNormalComponent)
+	{
+		return 1.0f;
+	}
+	return DamageNormalComponent->AirTightnessPercentageFactor * DamageNormalComponent->AirTightness;
 }
 
 float UPBDamageNormalComponent::GetAirTightness() const

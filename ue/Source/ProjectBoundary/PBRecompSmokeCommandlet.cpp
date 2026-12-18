@@ -556,6 +556,29 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 						bAirTightOK = FMath::IsNearlyEqual(At1, 42.5f) && FMath::IsNearlyEqual(At2, 80.0f);
 					}
 					Out += FString::Printf(TEXT("WORLD native-round9 currentweapon=%d airtightness=%d (want 1)\n"), bWeaponGetterOK ? 1 : 0, bAirTightOK ? 1 : 0);
+					// native round10: GetMaxAirTightness (0x17BAD50) + GetAirTightnessPercentage (0x17BA440)
+					bool bMaxAirOK = false, bAirPctOK = false;
+					{
+						UPBDamageNormalComponent* SavedDNC = SmokeChar->DamageNormalComponent;
+						UPBDamageNormalComponent* TmpDNC = NewObject<UPBDamageNormalComponent>(SmokeChar);
+						float MaxVal = 35.5f;
+						float NegVal = -3.0f;
+						TmpDNC->AirTightness = 40.0f;
+						TmpDNC->AirTightnessPercentageFactor = 0.5f;
+						TmpDNC->MaxAirTightnessPtr = &MaxVal;
+						SmokeChar->DamageNormalComponent = TmpDNC;
+						const float M1 = SmokeChar->GetMaxAirTightness();
+						TmpDNC->MaxAirTightnessPtr = &NegVal;
+						const float M2 = SmokeChar->GetMaxAirTightness();
+						const float P1 = SmokeChar->GetAirTightnessPercentage();
+						SmokeChar->DamageNormalComponent = nullptr;
+						const float M3 = SmokeChar->GetMaxAirTightness();
+						const float P2 = SmokeChar->GetAirTightnessPercentage();
+						SmokeChar->DamageNormalComponent = SavedDNC;
+						bMaxAirOK = (M1 == 35.5f) && (M2 == 0.0f) && (M3 == 80.0f);
+						bAirPctOK = FMath::IsNearlyEqual(P1, 20.0f) && FMath::IsNearlyEqual(P2, 1.0f);
+					}
+					Out += FString::Printf(TEXT("WORLD native-round10 max-airtightness=%d airtightness-percentage=%d (want 1)\n"), bMaxAirOK ? 1 : 0, bAirPctOK ? 1 : 0);
 					// round 15: LaunchFreeCam possess toggle (pawn is currently SmokeChar)
 					bool bFreeCamLaunchOK = false;
 					if (SmokeChar && PCB->GetPawn() == SmokeChar)

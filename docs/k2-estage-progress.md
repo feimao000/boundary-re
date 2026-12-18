@@ -1535,3 +1535,18 @@ k2disasm_all.script_of 的导出头解析直接取 script。
 - smoke：`WORLD native-round9 currentweapon=1 airtightness=1 (want 1)`：
   CurrentWeapon 设/清 → GetCurrentWeapon 返回同指针/null；临时 DNC(AirTightness=42.5) → 42.5；DNC=null → 80.0；恢复原值。
 - 实测：UBT exit 0；`-world` smoke RESULT 0 fail。
+
+## native 占位真实化 round 10：GetMaxAirTightness + GetAirTightnessPercentage（2026-12-18 22:0x）
+
+- `APBCharacter::GetMaxAirTightness()` native 0x17BAD50：`if (!DamageNormalComponent(0x1648)) return 80.0f;`
+  `rax=*(float**)(DNC+0x160); xmm1=*rax; return max(xmm1,0)`。
+  实现加了一层 null 保护（原生对 0x160 的指针没判空）→ 空指针分支返回 0。
+- `APBCharacter::GetAirTightnessPercentage()` native 0x17BA440：`if (!DNC) return 1.0f;`
+  `else return *(float*)(DNC+0x168) * *(float*)(DNC+0x140)`（0x140=AirTightness）。
+- 新增（**只在 UE 工程侧 PBGenerated.h 改的**；repo 的 PBGenerated.h 是旧骨架不含这些 getter 声明）：
+  - APBCharacter：补 `float GetAirTightnessPercentage() const;` 声明
+  - UPBDamageNormalComponent：补 `float* MaxAirTightnessPtr;`（0x160）、`float AirTightnessPercentageFactor;`（0x168）
+    —— 两个 offset 都不在 dumper schema 里，名字是猜的（按语义）。
+- smoke：`WORLD native-round10 max-airtightness=1 airtightness-percentage=1 (want 1)`：
+  DNC->MaxAirTightnessPtr→35.5 → 35.5；→ -3 → 0；DNC=null → 80。AirTightness=40 × factor=0.5 → 20；DNC=null → 1.0。
+- 实测：UBT exit 0；`-world` smoke RESULT 0 fail。
