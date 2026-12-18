@@ -151,7 +151,14 @@ void APBPlayerController::UnBindGameInputComponetKey()
 
 EInputDevice UPBOptions::GetCurrentActivateInputDevice(bool bOnlyGamepad)
 {
-	// TODO(F): native device detection not reconstructed; returns the CurrentInputDevice field.
+	// native 0x16971D0 (16B, not in .pdata/src_index — disassembled via capstone):
+	//   test dl,dl ; je ret_field ; cmp byte [rcx+0x40],0 ; mov al,2 ; je ret_2 ; ret_field: movzx eax,[rcx+0x40] ; ret
+	// => bOnlyGamepad && CurrentInputDevice == Keyboard(0) -> XboxController(2); else CurrentInputDevice.
+	// CurrentInputDevice = SDK field at offset 0x40 (EInputDevice) — matches [rcx+0x40].
+	if (bOnlyGamepad && CurrentInputDevice == EInputDevice::Keyboard)
+	{
+		return EInputDevice::XboxController;
+	}
 	return CurrentInputDevice;
 }
 

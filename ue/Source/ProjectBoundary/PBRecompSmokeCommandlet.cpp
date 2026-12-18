@@ -591,6 +591,21 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 						PCB->InputComponent = SavedIC;
 					}
 					Out += FString::Printf(TEXT("WORLD PC_BP native-round2 unbind-Scoreboard=%d (want 1)\n"), bUnbindScoreboardOK ? 1 : 0);
+					// native round3: GetCurrentActivateInputDevice(bOnlyGamepad) native 0x16971D0
+					bool bDeviceOK = false;
+					if (UPBOptions* Opt = (UPBOptions*)GEngine->GetEngineSubsystemBase(UPBOptions::StaticClass()))
+					{
+						const EInputDevice SavedDev = Opt->CurrentInputDevice;
+						Opt->CurrentInputDevice = EInputDevice::Keyboard;
+						const bool bKbFalse = (Opt->GetCurrentActivateInputDevice(false) == EInputDevice::Keyboard);
+						const bool bKbTrue = (Opt->GetCurrentActivateInputDevice(true) == EInputDevice::XboxController);
+						Opt->CurrentInputDevice = EInputDevice::DualShock4;
+						const bool bDsTrue = (Opt->GetCurrentActivateInputDevice(true) == EInputDevice::DualShock4);
+						const bool bDsFalse = (Opt->GetCurrentActivateInputDevice(false) == EInputDevice::DualShock4);
+						Opt->CurrentInputDevice = SavedDev;
+						bDeviceOK = bKbFalse && bKbTrue && bDsTrue && bDsFalse;
+					}
+					Out += FString::Printf(TEXT("WORLD PC_BP native-round3 device-fallback=%d (want 1)\n"), bDeviceOK ? 1 : 0);
 					PCB->Destroy();
 					Out += FString::Printf(TEXT("WORLD PC_BP IsGamePlaying=%d IsShowGameOption=%d KillCamTarget-zero=%d outline-toggle=%d/%d killcam-cluster=%d/%d startTP=%d scoreboard-destruct=%d prompt-exit-record=%d freecam-multicast=%d onconfirm-route=%d sensitivity-record=%d (want 1) StopThreePerson+GetBattleMatchBoard OK\n"),
 						bPlayingOK ? 1 : 0, bOptionOK ? 1 : 0, bTargetOK ? 1 : 0, bOutlineOK ? 1 : 0, bOutlineOK2 ? 1 : 0,

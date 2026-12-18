@@ -1437,3 +1437,18 @@ k2disasm_all.script_of 的导出头解析直接取 script。
   `UnBindGameInputComponetKey()` → 只剩 Jump → `WORLD PC_BP native-round2 unbind-Scoreboard=1 (want 1)`。
 - 实测：UBT exit 0；`-world` smoke RESULT 0 fail。
 - 边界：FName 常量名由 rdata 字节判读（"Scoreboard"）；bPaired 条件按 Ghidra 简化后等价「名字匹配即删」。
+
+## native 占位真实化 round 3：GetCurrentActivateInputDevice 实装（2026-12-18 20:5x）
+
+- `UPBOptions::GetCurrentActivateInputDevice(bool bOnlyGamepad)`：native 行 0x1833FA0 的 exec thunk 里 callee =
+  **0x16971D0**（不在 .pdata/src_index，capstone 直接对 exe 反汇编 16 字节）：
+  `test dl,dl ; je ret_field ; cmp byte [rcx+0x40],0 ; mov al,2 ; je ret_2 ; ret_field: movzx eax,[rcx+0x40] ; ret`
+  → **bOnlyGamepad && CurrentInputDevice == Keyboard(0) 时返回 XboxController(2)，否则返回 CurrentInputDevice**。
+- 交叉验证：SDK schema 里 `UPBOptions::CurrentInputDevice` 的 offset=64(0x40)、类型 EInputDevice，与 `[rcx+0x40]` 吻合；
+  EInputDevice 枚举 Keyboard=0/XboxController=2 ✓。
+- 替换 PBRecompNativeExt2.cpp 占位（原来直接 return field）→ 加上 bOnlyGamepad 分支。
+- smoke：`WORLD PC_BP native-round3 device-fallback=1 (want 1)`：
+  CurrentInputDevice=Keyboard 时 GetCurrentActivateInputDevice(false)=Keyboard、true=XboxController；
+  =DualShock4 时 true/false 都返回 DualShock4；最后恢复原值。
+- 实测：UBT exit 0；`-world` smoke RESULT 0 fail。
+- 附带：capstone 可用（tool 里新增了 RVA→文件偏移反汇编的套路）——不在 .pdata 的 mid-code 片段也能读了，后续碰到 src_index 没有的 callee 可用同样方法。
