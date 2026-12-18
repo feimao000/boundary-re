@@ -354,8 +354,9 @@ float UPBDamageNormalComponent::GetMaxAirTightness() const
 
 UPBWeaponPartManager* APBWeapon::GetWeaponPartMgr() const
 {
-	// TODO(F): weapon part system not reconstructed.
-	return nullptr;
+	// native 0x1887B20 (exec thunk body): mov rax,[rcx+0x1630]; mov [r8],rax -> return field @0x1630
+	// (0x1630 absent from our generated APBWeapon skeleton -> added as WeaponPartMgr in PBGenerated.h).
+	return WeaponPartMgr;
 }
 
 TMap<EPBPartSlotType, UPartDataHolderComponent*> UPBWeaponPartManager::GetWeaponSlotPartMap(const APBWeapon* InWeapon)
@@ -367,8 +368,9 @@ TMap<EPBPartSlotType, UPartDataHolderComponent*> UPBWeaponPartManager::GetWeapon
 
 UMeshComponent* UPartDataHolderComponent::GetPartMesh1P() const
 {
-	// TODO(F): weapon part system not reconstructed.
-	return nullptr;
+	// native 0x1797910 (exec thunk body): mov rax,[rcx+0x1ed0]; mov [r8],rax
+	// 0x1ed0 = UPartDataHolderComponent::PartMesh1P (SDK schema: class UMeshComponent; our generated field is UObject*).
+	return Cast<UMeshComponent>(PartMesh1P);
 }
 
 bool UBlueprintFunctions::GetScreenPositionFromWorldLocation(UObject* WorldContextObject, const FVector& WorldLocation, FVector2D& ScreenPosition)

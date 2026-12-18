@@ -32,6 +32,7 @@
 #include "CommonInputSubsystem.h"
 #include "Input/CommonUIActionRouterBase.h"
 #include "Components/InputComponent.h"
+#include "Components/StaticMeshComponent.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogPBRecompSmoke, Log, All);
 
@@ -579,6 +580,29 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 						bAirPctOK = FMath::IsNearlyEqual(P1, 20.0f) && FMath::IsNearlyEqual(P2, 1.0f);
 					}
 					Out += FString::Printf(TEXT("WORLD native-round10 max-airtightness=%d airtightness-percentage=%d (want 1)\n"), bMaxAirOK ? 1 : 0, bAirPctOK ? 1 : 0);
+					// native round11: GetWeaponPartMgr (0x1887B20 -> field 0x1630) + GetPartMesh1P (0x1797910 -> field 0x1ed0)
+					bool bPartMgrOK = false, bPartMeshOK = false;
+					{
+						APBWeapon* TmpW2 = W->SpawnActor<APBWeapon>();
+						if (TmpW2)
+						{
+							UPBWeaponPartManager* TmpMgr = NewObject<UPBWeaponPartManager>(TmpW2);
+							TmpW2->WeaponPartMgr = TmpMgr;
+							bPartMgrOK = (TmpW2->GetWeaponPartMgr() == TmpMgr);
+							TmpW2->WeaponPartMgr = nullptr;
+							bPartMgrOK = bPartMgrOK && (TmpW2->GetWeaponPartMgr() == nullptr);
+							TmpW2->Destroy();
+						}
+					}
+					{
+						UPartDataHolderComponent* TmpHolder = NewObject<UPartDataHolderComponent>(GetTransientPackage());
+						UStaticMeshComponent* TmpMesh = NewObject<UStaticMeshComponent>(TmpHolder);
+						TmpHolder->PartMesh1P = TmpMesh;
+						bPartMeshOK = (TmpHolder->GetPartMesh1P() == TmpMesh);
+						TmpHolder->PartMesh1P = nullptr;
+						bPartMeshOK = bPartMeshOK && (TmpHolder->GetPartMesh1P() == nullptr);
+					}
+					Out += FString::Printf(TEXT("WORLD native-round11 getweaponpartmgr=%d getpartmesh1p=%d (want 1)\n"), bPartMgrOK ? 1 : 0, bPartMeshOK ? 1 : 0);
 					// round 15: LaunchFreeCam possess toggle (pawn is currently SmokeChar)
 					bool bFreeCamLaunchOK = false;
 					if (SmokeChar && PCB->GetPawn() == SmokeChar)

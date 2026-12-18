@@ -13707,6 +13707,11 @@ public:
 	UPROPERTY(EditAnywhere)
 	float AimingRatio;
 
+	// native round11: field read by APBWeapon::GetWeaponPartMgr (native 0x1887B20: mov rax,[rcx+0x1630])
+	// 0x1630 not present in our generated APBWeapon skeleton -> added as WeaponPartMgr (name from getter).
+	UPROPERTY(EditAnywhere)
+	UPBWeaponPartManager* WeaponPartMgr;
+
 };
 
 UCLASS()

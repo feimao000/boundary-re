@@ -1550,3 +1550,15 @@ k2disasm_all.script_of 的导出头解析直接取 script。
 - smoke：`WORLD native-round10 max-airtightness=1 airtightness-percentage=1 (want 1)`：
   DNC->MaxAirTightnessPtr→35.5 → 35.5；→ -3 → 0；DNC=null → 80。AirTightness=40 × factor=0.5 → 20；DNC=null → 1.0。
 - 实测：UBT exit 0；`-world` smoke RESULT 0 fail。
+
+## native 占位真实化 round 11：GetWeaponPartMgr + GetPartMesh1P 实装（2026-12-18 22:1x）
+
+- `APBWeapon::GetWeaponPartMgr()` native exec thunk 0x1887B20：`mov rax,[rcx+0x1630] ; mov [r8],rax` → `return WeaponPartMgr;`。
+  0x1630 不在我们生成的 APBWeapon 骨架里 → 给 APBWeapon 补 `UPROPERTY(EditAnywhere) UPBWeaponPartManager* WeaponPartMgr;`
+  （repo + UE 工程两份 PBGenerated.h 都补，名字来自 getter 语义）。
+- `UPartDataHolderComponent::GetPartMesh1P()` native 0x1797910：`mov rax,[rcx+0x1ed0] ; mov [r8],rax`。
+  0x1ed0 = SDK schema 的 `PartMesh1P (UMeshComponent)`；PBGenerated 里该字段生成成 UObject* → `return Cast<UMeshComponent>(PartMesh1P);`
+- smoke：`WORLD native-round11 getweaponpartmgr=1 getpartmesh1p=1 (want 1)`：
+  临时 APBWeapon→WeaponPartMgr 设/清 → 返回同指针/null；临时 UPartDataHolderComponent→PartMesh1P=UStaticMeshComponent → 返回同指针，置 null → null。
+- 实测：UBT exit 0；`-world` smoke RESULT 0 fail。
+- 另看但没落地：`UPBWidget::UpdateMemberIcons` native 0x16F9660 → jmp 0x141898590 —— 是 FindFunction(FName)→vtable[0x220] (ProcessEvent) 同款，FName 不可解（同 round4 阻塞）。
