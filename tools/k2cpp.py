@@ -1,4 +1,4 @@
-﻿# k2cpp.py -- draft translator: k2mem statements (text) -> C++-ish code lines
+# k2cpp.py -- draft translator: k2mem statements (text) -> C++-ish code lines
 import re, sys
 sys.path.insert(0, r"C:\Users\33735\Desktop\Daily\RE\out")
 
@@ -119,6 +119,12 @@ def flatten_nested_ctx(s):
             else:
                 if mem is None: continue
                 rep = '%s->%s' % (a, mem)
+                # non-call tail: only the leading member token belongs to the
+                # context; keep any trailing operators (e.g. `+= RHS`, `== X`)
+                m2 = re.match(r'\s*[A-Za-z_][A-Za-z0-9_]*', tail_raw)
+                if m2 and m2.end() < bend:
+                    bend = m2.end()
+                    rep = '%s->%s' % (a, m2.group(0).strip())
             endidx = k + 1 + alen + bend
             s = s[:j] + rep + s[endidx:]
             done = True

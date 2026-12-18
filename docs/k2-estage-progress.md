@@ -724,3 +724,76 @@ UMG_CommonSetting_InRange · UMG_CommonSetting · Effect_WinBoard · Effect_SubW
    ConfirmPageButton 已解、FL_PlaySoundFunction 是函数库需音频表、两个 Manager 是 native 需反编译）
 2. CountDown ShowVS Format 待查；Effect_SubWinBoard 尾区跳转表提取
 3. F 深水区：PIE 实例化、真 LocalPlayer 链路、PB_GameInstance 295 递归修复
+
+## F 深水区 round 1：8 个剩余 stub 类的资产解包 + 字节码草稿（2026-12-18，work 中，未编译）
+
+### 解包（pakchunk0，repak get，16 文件 0 失败）
+- `FL_PlaySoundFunction.uasset/uexp`（Blueprints/FunctionLibrary）
+- `PBCustomizeUIManager_BP`（Systems/CustomizeSystem）、`PBMainMenuManager_BP`（Systems/MenuSystem）
+- `UI_MenuTitle_Small`（UI/Menu_V2/Widgets/1_Currency_Board）
+- `UMG_SettingPageBase`、`UMG_SettingBase`（UI/Menu_V2/Widgets/Setting）
+- `UMG_InGameUI_HitTargetFeedbackFork`（UI/Styles）
+- `PlayerController_BP`（Blueprints/Pawns）→ **存在 50KB/66KB 资产，带 90 个函数 / 619 条语句**
+
+### 重要更正：APlayerController_BP_C 不是空壳
+旧小结写“空基类（忠实，BP 无字段）”。实测 pak 里 `Blueprints/Pawns/PlayerController_BP.uasset` 有
+90 个有字节码函数（含 ExecuteUbergraph 16925B）+ 输入绑定等。**该行结论作废**，列入本轮还原范围。
+
+### k2cpp 修复：flatten_nested_ctx 吞掉非调用尾区
+- 症状：`conv_stmt_core` 的 `addmulticast ... split(' += ',1)` ValueError（UMG_SettingBase.BindSubPageBtnClick、
+  UMG_SettingPageBase.InitializeSubPageCard）。
+- 根因：`context(...) → Member += RHS` 的 flatten 分支把整个 tail（含 `+= RHS`）替换成了 `A->Member`。
+- 修复：无调用尾区只消费首个标识符 token（bend=匹配到首 token 为止），保留后续运算符。
+- 已同步 `RE\out\k2cpp.py` → `boundary-re\tools\k2cpp.py`（未提交前即本 commit）。
+
+### 草稿产出（`RE\out\k2cpp\stub8\<类>\*.cpp`；PC 标注 disasm 在 `stub8_disasm\<类>\*.dis.txt`）
+| 类 | 有字节码函数 | 语句数 | 备注 |
+|---|---|---|---|
+| FL_PlaySoundFunction | 13 | 104 | 全是「GetGameInstanceSubsystem(PBSoundManager)→IsValid→转发同名方法」薄封装 |
+| PBCustomizeUIManager_BP | 0 | 0 | uexp 仅 92B，BP 无逻辑；stub 的 ExitRange 是 native 侧，空壳即忠实 |
+| PBMainMenuManager_BP | 3 | 15 | GetTopPromptWidget/GetTopInGameWidget/GetTopMenuWidget =
+  MainMenuLayout 的 3 个栈 GetActiveWidget() |
+| UI_MenuTitle_Small | 12 | 118 | SetTitle/SetInfo/SetCountBox/SetKeyTipBox/ShowInPanel/ShowOutPanel/FlashOn/Construct/PreConstruct |
+| UMG_SettingPageBase | 13 | 179 | 焦点与子页卡片：InitializeFocus/InitializeFocusOption/InitializeSubPageCard/SelectedSubPageCard/
+  Set_Focus_Option_Widget/ResetOption/ResetOptionBySwitcher |
+| UMG_SettingBase | 23 | 167 | MainSwitcher 翻页/焦点（RestoreFocus）/BindSubPageBtnClick/ResetOption/HandleResetConfirm |
+| UMG_InGameUI_HitTargetFeedbackFork | 20 | 215 | ubergraph 未扫到（见下） |
+| PlayerController_BP | 90 | 619 | ubergraph + 3 大函数未扫到（见下） |
+
+### 扫描未命中的大函数（noscript，待重新提取字节码）
+- UMG_SettingBase: ShowSaveConfirmPage(1022B)、ShowResetConfirmPage(800B)（SDK 也把它们声明在 UUMG_SettingBase_C 上）
+- HitTargetFeedbackFork: ExecuteUbergraph(3748B)
+- PlayerController_BP: ExecuteUbergraph(16925B)、BackMainWidget(422)、BP_NotifyStartKillCamera(3445)、
+  BP_NotifyStartThreePersonCamera(7252)、SetInputValue(1136)
+→ 原因疑似 k2scan.find_script 的启发式（buf/ser≤20000、尾部≤64B）覆盖不到，下一步用
+k2disasm_all.script_of 的导出头解析直接取 script。
+
+### 语义笔记（草稿已核，待转写）
+- MenuTitle: SetTitle→Title_Text=Title; L31: Title->SetText(TextToUpper(Title_Text));
+  SetInfo 顺序 = SizeBox SetMinDesiredWidth → L971 底边两材质参数 Color1/Color2 + Title 色 → L653 KeyTip（可见性/
+  TextToUpper/颜色/图标）→ L114 CountBox 可见性 + Count1/Count2 (Conv_IntToText) + 颜色；SetCountBox/SetKeyTipBox 只跑各自段。
+  FlashOn(On): On→PlayAnimation(Flash,0,loops=0,…)；else→PlayAnimation(Flash,0,1 次,restore=true)。ShowInPanel=SetVisibility(0)/
+  ShowOutPanel=2。
+- SettingBase: 15 OnInitialized→BindSubPageBtnClick；30 K2_TryBack→OnTryBackEvent.Broadcast()；
+  50/65→ShowSaveConfirmPage/ShowResetConfirmPage；80 K2_SwitchPageTab→bToLeft?ActivatePreviousWidget(false):ActivateNextWidget(false)；
+  162 switcher 切页事件：HandleLeaveOptionList → active 转 Card→InitializeFocus → 若 index 变了 SetGameData(self,
+  GetDisplayName(this), GetDisplayName(active))（UPBSystemLibrary::SetGameData WorldContext,Key,Value）+ OnGraphicsSettingsActivatedChanged(true/false)。
+  RestoreFocus: index 0/1/2 → UMG_SettingMouseKeyboard/Graphics/AudioLanguage->InitializeFocus()。
+  ResetOption: IsValid(MainSwitcher)→GetActiveWidget→Cast SettingPageBase→Reset()。
+  IsContainsKey: GetEngineSubsystem(PBOptions)->GetCurrentActivateInputDevice(false)->GetKeysOfInput(...)->Array_Contains(InKey)。
+- SettingPageBase: Construct→InitializeSubPageCard（子卡片 Clicked 绑 SelectedSubPageCard）；BP_OnActivated→FocusOptionWidget?SetFocus():SetFocus()；
+  InitializeFocus→SubPagePanel GetChildAt(SubPageIndex) cast Card_MainOption→Selected()+InitializeFocusOption；
+  InitializeFocusOption→OptionListSwitcher GetChildAt(SubPageIndex) cast PanelWidget→GetAllChildren→Set_Focus_Option_Widget（首个 bIsFocusable UserWidget）
+  →FocusOptionWidget->SetFocus()。ResetOption(Option)：OptionType 1..4→PBOptions->ResetGameUserSettings(Name,Type)；5→ResetInputKey(0,Name)→RefreshItemValue()。
+- FL_PlaySoundFunction: 13 个静态函数全是 `GetGameInstanceSubsystem<UPBSoundManager>(WorldContext)` 判空后调对应方法
+  （TriggerEvent_UISound/TriggerRoleSoundEvent/TriggerOtherSoundEvent/…），还原需给 UPBSoundManager 补方法。
+- MainMenuManager: 3 getter = MainMenuLayout->{PromptStack|MenuStack|InGameMenuStack}->GetActiveWidget()。
+- SDK 归属（k2sdklookup 实测）：SetGameData=UPBSystemLibrary::SetGameData(UObject*,const FString&,const FString&)；
+  GetDisplayName=UKismetSystemLibrary::GetDisplayName；HandleLeaveOptionList/TrySave/TryBack/TryReset/CheckNeedToSave 在
+  UPBSettingWidget（SDK 有声明，我们的 PBGenerated 只有字段）；UPBOptions 有 GetCurrentActivateInputDevice/GetKeysOfInput/
+  ResetGameUserSettings/ResetInputKey；UPBAdvancedSwitcher: UCommonActivatableWidgetSwitcher→GetActiveWidget/ActivateNextWidget 引擎自带。
+
+### 下一步（续做）
+1. 用导出头解析直取上面 noscript 大函数的 script 并 disasm。
+2. 按 F 既有模式写 PBRecomp 新类（8 个），缺的 native 方法按 PBGenerated 补丁机制加（apply_pbgenerated_patches.py）。
+3. UBT 构建 + smoke 回归 + 更新 docs + push。
