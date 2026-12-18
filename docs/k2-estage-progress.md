@@ -1523,3 +1523,15 @@ k2disasm_all.script_of 的导出头解析直接取 script。
 - smoke：`WORLD native-round8 aiming-ratio=1 (want 1)`：DeployedWeapon + weapon->AimingRatio=0.37 → 0.37；
   EmptyHand → 0；CurrentWeapon 置 null → 0。用完恢复原值、Destroy 临时 weapon。
 - 实测：UBT exit 0；`-world` smoke RESULT 0 fail。
+
+## native 占位真实化 round 9：GetCurrentWeapon / GetAirTightness 实装（2026-12-18 21:5x）
+
+- `APBCharacter::GetCurrentWeapon()`：exec thunk body **0x17BA810**：`mov rax,[rcx+0x18a8]; mov [r8],rax` → `return CurrentWeapon;`。
+- `APBCharacter::GetAirTightness()`：**0x17BA400**：`if (DamageNormalComponent(0x1648)) return *(float*)(DNC+0x140)`（0x140 = UPBDamageNormalComponent::AirTightness）；
+  `else return 80.0f`（rodata 0x14496ecf8 = 80.0）。注意：原生是直接读字段，**不调** UPBDamageNormalComponent::GetAirTightness。
+  （原 placeholder 是 `DNC ? DNC->GetAirTightness() : 0.0f` → 两个值都错：0 → 80。）
+- 同批 thunk 里读到的其它两个（未实现，缺字段）：`GetAirTightnessPercentage` 0x17BA440 = DNC ? DNC->[0x168]*DNC->[0x140] : 1.0；
+  `GetMaxAirTightness` 0x17BAD50 = DNC ? max(*(float**)(DNC+0x160), 0) : 80.0（0x160 是指针、0x168 是 float，schema 里都没有）。
+- smoke：`WORLD native-round9 currentweapon=1 airtightness=1 (want 1)`：
+  CurrentWeapon 设/清 → GetCurrentWeapon 返回同指针/null；临时 DNC(AirTightness=42.5) → 42.5；DNC=null → 80.0；恢复原值。
+- 实测：UBT exit 0；`-world` smoke RESULT 0 fail。

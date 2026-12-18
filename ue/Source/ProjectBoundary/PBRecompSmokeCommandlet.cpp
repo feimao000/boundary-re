@@ -528,6 +528,34 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 						}
 					}
 					Out += FString::Printf(TEXT("WORLD native-round8 aiming-ratio=%d (want 1)\n"), bAimingRatioOK ? 1 : 0);
+					// native round9: GetCurrentWeapon (0x17BA810) + GetAirTightness (0x17BA400, null -> 80)
+					bool bWeaponGetterOK = false;
+					bool bAirTightOK = false;
+					{
+						APBWeapon* SavedW = SmokeChar->CurrentWeapon;
+						APBWeapon* TmpW = W->SpawnActor<APBWeapon>();
+						if (TmpW)
+						{
+							SmokeChar->CurrentWeapon = TmpW;
+							bWeaponGetterOK = (SmokeChar->GetCurrentWeapon() == TmpW);
+							SmokeChar->CurrentWeapon = nullptr;
+							bWeaponGetterOK = bWeaponGetterOK && (SmokeChar->GetCurrentWeapon() == nullptr);
+							SmokeChar->CurrentWeapon = SavedW;
+							TmpW->Destroy();
+						}
+					}
+					{
+						UPBDamageNormalComponent* SavedDNC = SmokeChar->DamageNormalComponent;
+						UPBDamageNormalComponent* TmpDNC = NewObject<UPBDamageNormalComponent>(SmokeChar);
+						TmpDNC->AirTightness = 42.5f;
+						SmokeChar->DamageNormalComponent = TmpDNC;
+						const float At1 = SmokeChar->GetAirTightness();
+						SmokeChar->DamageNormalComponent = nullptr;
+						const float At2 = SmokeChar->GetAirTightness();
+						SmokeChar->DamageNormalComponent = SavedDNC;
+						bAirTightOK = FMath::IsNearlyEqual(At1, 42.5f) && FMath::IsNearlyEqual(At2, 80.0f);
+					}
+					Out += FString::Printf(TEXT("WORLD native-round9 currentweapon=%d airtightness=%d (want 1)\n"), bWeaponGetterOK ? 1 : 0, bAirTightOK ? 1 : 0);
 					// round 15: LaunchFreeCam possess toggle (pawn is currently SmokeChar)
 					bool bFreeCamLaunchOK = false;
 					if (SmokeChar && PCB->GetPawn() == SmokeChar)

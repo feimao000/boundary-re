@@ -282,8 +282,9 @@ void UPBMainMenuManager::PushInGameMenu(TSubclassOf<UCommonActivatableWidget> Ac
 
 APBWeapon* APBCharacter::GetCurrentWeapon() const
 {
-	// TODO(F): native weapon inventory not reconstructed; no current weapon.
-	return nullptr;
+	// native 0x17BA810 (exec thunk body): `mov rax,[rcx+0x18a8] ; mov [r8],rax`
+	// => return CurrentWeapon (0x18a8 in the SDK schema).
+	return CurrentWeapon;
 }
 
 float APBCharacter::GetAimingRatio() const
@@ -300,7 +301,14 @@ float APBCharacter::GetAimingRatio() const
 
 float APBCharacter::GetAirTightness() const
 {
-	return DamageNormalComponent ? DamageNormalComponent->GetAirTightness() : 0.0f;
+	// native 0x17BA400 (exec thunk body): if (DamageNormalComponent(0x1648))
+	//   return *(float*)(DNC + 0x140)  (0x140 = UPBDamageNormalComponent::AirTightness)
+	// else return 80.0f (rodata 0x14496ecf8); no call to UPBDamageNormalComponent::GetAirTightness.
+	if (DamageNormalComponent)
+	{
+		return DamageNormalComponent->AirTightness;
+	}
+	return 80.0f;
 }
 
 float APBCharacter::GetMaxAirTightness() const
