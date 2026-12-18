@@ -30,7 +30,10 @@ void UPBWidget::UpdateMemberIcons()
 
 void APBGameMode::UpdateGameServerJoinability(bool bJoinable)
 {
-	// TODO(E): native APBGameMode::UpdateGameServerJoinability not reconstructed. Placeholder only.
+	// native: exec thunk 0x17F7500 -> 0x164CB50 = `mov byte ptr [rcx+0x418], dl ; ret`
+	// (3 instructions) => just store the bool. Field at 0x418 is not in the dumper schema
+	// (hole 0x418..0x430) -> declared as bGameServerJoinable in PBGenerated.h.
+	bGameServerJoinable = bJoinable;
 }
 
 void UPBSystemLibrary::SetGameData(UObject* WorldContextObject, const FString& Key, const FString& Value)

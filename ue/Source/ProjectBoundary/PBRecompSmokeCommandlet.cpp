@@ -371,6 +371,17 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 					MM->MainMenuLayout = SavedLayout;
 				}
 				Out += FString::Printf(TEXT("WORLD FL-Sound null-subsystem skips OK; direct SM TriggerEvent_UISound recorded=%d (want 1); MenuMgr GetTopPromptWidget null=%d; Customize ExitRange + PushInGameMenu OK\n"), bUISoundOK ? 1 : 0, Top == nullptr ? 1 : 0);
+				// native round7: UpdateGameServerJoinability(bool) native 0x164CB50 = mov byte [rcx+0x418], dl ; ret
+				bool bJoinableOK = false;
+				if (APBGameMode* SmokeGM = W->SpawnActor<APBGameMode>())
+				{
+					SmokeGM->UpdateGameServerJoinability(true);
+					const bool bTrue = SmokeGM->bGameServerJoinable;
+					SmokeGM->UpdateGameServerJoinability(false);
+					bJoinableOK = bTrue && !SmokeGM->bGameServerJoinable;
+					SmokeGM->Destroy();
+				}
+				Out += FString::Printf(TEXT("WORLD native-round7 update-gameserver-joinability=%d (want 1)\n"), bJoinableOK ? 1 : 0);
 			}
 			// ---- F deep-water round 3: hit-target feedback fork ----
 			{

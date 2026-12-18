@@ -1496,3 +1496,18 @@ k2disasm_all.script_of 的导出头解析直接取 script。
   num=0 的原因：NewObject 出来的 stack 的 GeneratedWidgetsPool 没有 world → GetOrCreateInstance 返回 null（headless 边界，
   与 widget 生命周期/Slate 同类）；只验证分支可达（stack-cast=1）且不崩。
 - UBT exit 0；`-world` smoke RESULT 0 fail。
+
+## native 占位真实化 round 7：UpdateGameServerJoinability 实装（2026-12-18 21:3x）
+
+- `APBGameMode::UpdateGameServerJoinability(bool bJoinable)`：exec thunk 0x17F7500 → 0x164CB50 =
+  **`mov byte ptr [rcx+0x418], dl ; ret`**（3 条指令）= 只是存 bool 到字段 0x418。
+- 0x418 不在 dumper schema 里（APBGameMode props 在 0x410 RoundState 后直接跳到 0x430 → 空洞）→ 原字段名未知。
+  处理：在 PBGenerated.h 的 APBGameMode 里补一个 `UPROPERTY(EditAnywhere) bool bGameServerJoinable;`
+  （repo 与 UE 工程两份 PBGenerated.h 都直接改了；不是通过 patch 脚本）。注释写明来源与命名由来。
+- 实现：`bGameServerJoinable = bJoinable;`
+- smoke：`WORLD native-round7 update-gameserver-joinability=1 (want 1)`：SpawnActor<APBGameMode>() →
+  true 后字段 true，false 后字段 false。
+- 实测：UBT exit 0；`-world` smoke RESULT 0 fail。
+- 本轮也看了没落地的：PopUp 真实 callee 0x172A560（1100B 复杂）；ReturnPrevious / InGameReturnPrevious →
+  MainMenuLayout 的 stacks（MenuStack 0x288 / PromptStack 0x298 / InGameMenuStack 0x290）active 检查后转发到
+  CommonUI helper（符号缺失，语义未完全确定）。

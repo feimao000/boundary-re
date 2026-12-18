@@ -12219,6 +12219,11 @@ public:
 	UPROPERTY(EditAnywhere)
 	FPBModeRuleSetting ModeRuleSetting;
 	void UpdateGameServerJoinability(bool bJoinable);
+	// native round7: bool written by UpdateGameServerJoinability
+	// (native 0x164CB50 = `mov byte ptr [rcx+0x418], dl ; ret`). The dumper schema has a hole at
+	// 0x418..0x430 (property not dumped) so the original name is unknown -> added as bGameServerJoinable.
+	UPROPERTY(EditAnywhere)
+	bool bGameServerJoinable;
 	UPROPERTY(EditAnywhere)
 	APBGameState* PBGameState;
 	UPROPERTY(EditAnywhere)
