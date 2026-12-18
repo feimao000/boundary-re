@@ -40,4 +40,4 @@ ProjectBoundarySteam-Win64-Shipping.exe -LogicServerURL=http://<服务器>:8000
 
 ## 与官方服务器差距 / 路线
 
-`docs/ONLINE_RPC_INVENTORY.md`：69 个客户端 RPC 实现矩阵 + P1~P4 复刻路线。
+`docs/side-lines/metaserver/online-rpc-inventory.md`：69 个客户端 RPC 实现矩阵 + P1~P4 复刻路线。

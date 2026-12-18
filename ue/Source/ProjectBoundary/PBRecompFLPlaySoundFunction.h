@@ -2,7 +2,7 @@
 // SDK: UFL_PlaySoundFunction_C : UBlueprintFunctionLibrary.  Every function is a thin wrapper:
 //   SM = GetGameInstanceSubsystem(WorldContext, UPBSoundManager); if (SM) SM-><same-name native method>(...);
 // The audio backend is absent in this port, so the native methods only record their calls
-// (PBRecompNativeExt2.cpp) - documented in k2-estage-progress.md.
+// (PBRecompNativeExt2.cpp) - documented in docs/k2/progress.md.
 #pragma once
 
 #include "CoreMinimal.h"

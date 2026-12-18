@@ -1,6 +1,6 @@
 // F deep-water round 4: minimal ports of BP classes that APlayerController_BP_C depends on.
 // Their own widget/actor BP assets are NOT extracted yet - only the surface the PC touches is
-// declared (documented in k2-estage-progress.md).
+// declared (documented in docs/k2/progress.md).
 #pragma once
 
 #include "CoreMinimal.h"

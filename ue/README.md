@@ -14,14 +14,22 @@
 - `Source/*.Target.cs`
 - `DefaultEngine.ini` —— 编辑器/cook 所需的关键开关（`cook.AllowCookedDataInEditorBuilds=1` 等）
 
-## 注意：`PBGenerated.h` 不在仓库里
+## 关于 `PBGenerated.h`
 
-它是 `tools/gen_ue_types.py` 从游戏反射（Dumper-7 SDK）自动生成的类型定义，属于衍生数据。
-复现时：
+`Source/ProjectBoundary/PBGenerated.h`（约 440 KB）**已在仓库里**：它最初由 `tools/gen_ue_types.py`
+从 Dumper-7 SDK 自动生成，之后经过 E/F 阶段、深水区与 native 真实化 round10–28 的大量手补（字段/方法/基类修正），
+与 `docs/k2/progress.md` 的记录一一对应。
+
+若要从 SDK 重新生成：
 
 1. 用 Dumper-7 从游戏生成 SDK（见 `thirdparty/README.md`）。
-2. 改 `tools/gen_ue_types.py` 里的 `SDK` / `OUT` 路径。
-3. 运行它生成 `Source/ProjectBoundary/PBGenerated.h`。
+2. 改 `tools/gen_ue_types.py` 里的 `SDK` / `OUT` 路径，运行生成 `Source/ProjectBoundary/PBGenerated.h`。
+3. 跑 `python ue/apply_pbgenerated_patches.py` 打上 E/F 初期的手修补丁（幂等；见 `PBGENERATED_PATCHES.md`）。
+4. 之后各轮的补充（F 阶段 patch 16–46、深水区、native 字段……）**没有全部进补丁脚本**——重生成后需对照
+   `docs/k2/progress.md` 各轮手动补回（或直接以仓库这份为准）。
+
+> 注：UE 工程侧 `C:\UEProjects\ProjectBoundary\Source\ProjectBoundary\PBGenerated.h` 与本仓库这份已同步
+> （2026-12-18 整理时对齐，并去掉了重复 include）。
 
 ## 构建
 
@@ -37,4 +45,4 @@
 UE4Editor-Cmd.exe <uproject> -run=PBNewWeapon -stdout -log -unattended -nosplash
 ```
 
-cook 参考 `docs/docs_EDITOR_PIPELINE.md`（注意：cook 前需把 `Content\UI` 挪走）。
+cook 参考 `docs/side-lines/nova-01/editor-pipeline.md`（注意：cook 前需把 `Content\UI` 挪走）。

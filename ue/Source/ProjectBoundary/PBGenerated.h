@@ -3,6 +3,7 @@
 #include "CoreMinimal.h"
 #include "Engine/DataTable.h"
 #include "UObject/Object.h"
+#include "UObject/WeakObjectPtr.h"
 #include "Components/ActorComponent.h"
 #include "GameFramework/Actor.h"
 #include "Blueprint/UserWidget.h"
@@ -23,8 +24,6 @@
 #include "Camera/CameraShakeBase.h"
 #include "Camera/PlayerCameraManager.h"
 #include "CommonActivatableWidget.h"
-#include "CommonActivatableWidgetSwitcher.h"
-#include "GameFramework/GameState.h"
 #include "CommonActivatableWidgetSwitcher.h"
 #include "GameFramework/GameState.h"
 #include "CommonButtonBase.h"
@@ -94,7 +93,6 @@
 #include "GameFramework/GameMode.h"
 #include "GameFramework/GameModeBase.h"
 #include "GameFramework/GameSession.h"
-#include "GameFramework/GameState.h"
 #include "GameFramework/GameStateBase.h"
 #include "GameFramework/GameUserSettings.h"
 #include "GameFramework/HUD.h"
@@ -156,6 +154,20 @@
 #include "UObject/SoftObjectPath.h"
 #include "Widgets/CommonActivatableWidgetContainer.h"
 #include "PBGenerated.generated.h"
+// F-stage: restored from Dumper SDK (generator omitted the class; no gameplay-event backend, impls record-only)
+UCLASS()
+class UGESAsyncAction_ListenForGameplayEvent : public UObject
+{
+	GENERATED_BODY()
+public:
+	UPROPERTY(EditAnywhere)
+	bool bOnlyTriggerOnce = false;
+	// SDK: TMulticastDelegate<void(FGameplayEvent)>; FScriptDelegate is the port approximation
+	TArray<FScriptDelegate> OnMessageReceived;
+	static UGESAsyncAction_ListenForGameplayEvent* ListenForGameplayEvent(class UObject* WorldContextObject, const struct FGameplayTag& EventName, bool bOnlyTriggerOnce);
+	void Activate();
+	bool GetPayload(int32& OutPayload);
+};
 UENUM()
 enum class EAccelerationDir : uint8
 {
@@ -2318,7 +2330,7 @@ public:
 	float Scaler;
 };
 
-USTRUCT()
+USTRUCT(BlueprintType)
 struct FPBEventAttackDetailInfo
 {
 	GENERATED_BODY()
@@ -11474,16 +11486,23 @@ public:
 };
 
 UCLASS()
-class APBCharacter : public AActor
+class APBCharacter : public ACharacter
 {
 	GENERATED_BODY()
 public:
+	// F-stage: restored from Dumper SDK (generator omitted methods; impls in PBRecompNativeExt2.cpp)
+	APBWeapon* GetCurrentWeapon() const;
+	float GetAimingRatio() const;
+	float GetAirTightness() const;
+	float GetMaxAirTightness() const;
+	float GetAirTightnessPercentage() const;
+	bool IsInCharacterLifeStatus(EPBCharacterLifeStatus InStatus) const;
 	UPROPERTY(EditAnywhere)
 	UPBCharacterMovement* PBCharacterMovement;
 	UPROPERTY(EditAnywhere)
 	UPBCharacterSkeletalMeshComponent* Mesh1P;
 	UPROPERTY(EditAnywhere)
-	UObject* FirstPersonCameraComponent;
+	UCameraComponent* FirstPersonCameraComponent;
 	UPROPERTY(EditAnywhere)
 	UObject* HeadHitBox;
 	UPROPERTY(EditAnywhere)
@@ -12341,6 +12360,9 @@ class APBGameState : public AGameState
 {
 	GENERATED_BODY()
 public:
+	// F-stage: restored from Dumper SDK (generator omitted the field)
+	UPROPERTY(EditAnywhere)
+	FPBModeInfo ModeInfo;
 	UPROPERTY(EditAnywhere)
 	int32 CurrentRoundCount;
 	UPROPERTY(EditAnywhere)
@@ -13018,8 +13040,32 @@ class APBPlayerController : public APlayerController
 {
 	GENERATED_BODY()
 public:
-	// native round25 (killcam): native-only fields (SDK dump hole): bool @0x6B8 = kill camera started/fired,
-	// FTimerHandle @0x6C0 = its timer handle. Names guessed; see UE-side PBGenerated.h note.
+	// F-stage: restored from Dumper SDK (generator omitted methods; placeholder impl)
+	APBCharacter* GetPBCharacter() const;
+	// F-stage round 12: restored from SDK header (generator omitted method; placeholder impl)
+	void OnConfirm(bool bConfirm);
+	// F-stage round 14: restored from SDK header (generator omitted method; placeholder impl)
+	void SetNormalNavigationConfig();
+	// F-stage round 20: restored from SDK header (generator omitted method; placeholder impl)
+	void StartKillCamera(float DelayTime);
+	// F-stage round 21: restored from SDK header + BP ubergraph (generator omitted; placeholder impl)
+	TArray<FScriptDelegate> OnMatchEnd;
+	class UPBUserWidget* GetOnDeathWidget();
+	void SaveGameData();
+	void UnBindGameInputComponetKey();
+	// F-stage: restored from Dumper SDK (generator omitted multicast; SDK: OnClientInstigatedAnyDamage, approximated as TArray<FScriptDelegate>)
+	TArray<FScriptDelegate> OnClientInstigatedAnyDamage;
+	// F-stage: restored from Dumper SDK (generator omitted the field)
+	UPROPERTY(EditAnywhere)
+	FVector KillCamFocusLocation;
+	// F-stage: restored from the BP bytecode (generator omitted the fields)
+	UPROPERTY(EditAnywhere)
+	FVector StartKillCamLocation;
+	UPROPERTY(EditAnywhere)
+	FVector StartTPCameraLocation;
+	// native round25 (killcam): native-only fields in the SDK dump hole between KillCamFocusLocation
+	// (0x6AC) and StartTPCameraLocation (0x6C8): bool @0x6B8 (kill camera started/fired) +
+	// FTimerHandle @0x6C0. Names are guessed (not reflected); recompiled layout is not offset-matched.
 	UPROPERTY(EditAnywhere)
 	bool bKillCameraStarted;
 	FTimerHandle KillCameraTimerHandle;
@@ -13035,7 +13081,7 @@ public:
 	UPROPERTY(EditAnywhere)
 	UPredictingAimingComponent* PredictingAimmingComponent;
 	UPROPERTY(EditAnywhere)
-	UObject* AllyCameraComponent;
+	UCameraComponent* AllyCameraComponent;
 	UPROPERTY(EditAnywhere)
 	UPBBulletHoleDisplayingComponent* PBBulletHoleDisplayingComponent;
 	UPROPERTY(EditAnywhere)
@@ -13678,6 +13724,8 @@ class APBWeapon : public AActor
 {
 	GENERATED_BODY()
 public:
+	// F-stage: restored from Dumper SDK (generator omitted methods; placeholder impl)
+	UPBWeaponPartManager* GetWeaponPartMgr() const;
 	UPROPERTY(EditAnywhere)
 	UObject* OverheatAudio;
 	UPROPERTY(EditAnywhere)
@@ -13839,6 +13887,9 @@ class UBlueprintFunctions : public UBlueprintFunctionLibrary
 {
 	GENERATED_BODY()
 public:
+	// F-stage: restored from Dumper SDK (generator omitted methods; placeholder impl)
+	static bool GetScreenPositionFromWorldLocation(class UObject* WorldContextObject, const FVector& WorldLocation, FVector2D& ScreenPosition);
+	static void SetLayerVisibility(const UObject* WorldContextObject, class APlayerController* Player, EWidgetContainerType Type, ESlateVisibility InVisibility);
 };
 
 UCLASS()
@@ -15781,6 +15832,9 @@ class UPBDamageNormalComponent : public UActorComponent
 {
 	GENERATED_BODY()
 public:
+	// F-stage: restored from Dumper SDK (generator omitted methods; placeholder impls)
+	float GetAirTightness() const;
+	float GetMaxAirTightness() const;
 	UPROPERTY(EditAnywhere)
 	float OverAirPressureLimit;
 	UPROPERTY(EditAnywhere)
@@ -15789,6 +15843,12 @@ public:
 	float AirTightness;
 	UPROPERTY(EditAnywhere)
 	float AirPressure;
+	// native round10: fields read by APBCharacter::GetMaxAirTightness / GetAirTightnessPercentage
+	// (0x17BAD50: rax=[DNC+0x160]; float v=*rax; max(v,0) ; 0x17BA440: DNC->[0x168] * DNC->AirTightness)
+	// 0x160 / 0x168 are not in the dumper schema -> names guessed.
+	float* MaxAirTightnessPtr;
+	float AirTightnessPercentageFactor;
+
 };
 
 UCLASS()
@@ -17040,6 +17100,8 @@ class UPBGameViewportClient : public UObject
 {
 	GENERATED_BODY()
 public:
+	// F-stage: restored from Dumper SDK (generator omitted methods; placeholder impl)
+	static void SetLayerVisibility(const UObject* WorldContextObject, class APlayerController* Player, EWidgetContainerType Type, ESlateVisibility InVisibility);
 	UPROPERTY(EditAnywhere)
 	UPBUserWidget* LoadingScreenWidget;
 };
@@ -18147,7 +18209,6 @@ public:
 	void PushInGameMenu(TSubclassOf<class UCommonActivatableWidget> ActivatableWidgetClass);
 	// E-stage: restored from Dumper SDK (generator omitted methods; placeholder impl)
 	void InGameReturnPrevious(class UCommonActivatableWidget* CurrentWidget);
-	void ReturnPrevious(class UCommonActivatableWidget* CurrentWidget);
 	UPROPERTY(EditAnywhere)
 	TSubclassOf<UPBPageWidget> MainMenuClass;
 	UPROPERTY(EditAnywhere)
@@ -18197,6 +18258,9 @@ class UPBMainMenuWidget : public UPBUserWidget
 {
 	GENERATED_BODY()
 public:
+	// F-stage: restored from Dumper SDK (generator omitted methods; placeholder impls)
+	void BackLastFocus();
+	void ToShow();
 	UPROPERTY(EditAnywhere)
 	UObject* FocusChangeSound;
 	UPROPERTY(EditAnywhere)
@@ -18698,6 +18762,10 @@ public:
 	// true when any UPBSettingOption in SettingOptionMap has bIsDirty set. Plain method in the
 	// recompiled port (no BP ubergraph calls it yet).
 	bool HasAnyChanged();
+	// F-stage: restored from Dumper SDK (generator omitted methods; placeholder impls)
+	float GetFloatOption(FName OptionName);
+	void SetFloatOption(FName OptionName, float Value);
+	void SaveOptions();
 	UPROPERTY(EditAnywhere)
 	EInputDevice CurrentInputDevice;
 	UPROPERTY(EditAnywhere)
@@ -19187,18 +19255,20 @@ struct FPBRecompPromptEntry
 };
 
 UCLASS()
-class UPBPromptManager : public UObject
+class UPBPromptManager : public ULocalPlayerSubsystem
 {
 	GENERATED_BODY()
 public:
 	// F-stage: restored from Dumper SDK (generator omitted methods; placeholder impl)
 	// F-stage: SDK signature is TDelegate<void(int32)>; FScriptDelegate is the port approximation
-	void PopUp(const class FText& MenuTitle, const class FText& MenuDescription, const TArray<class FText>& OptionTexts, const class FScriptDelegate& InPromptOptionClick);
-	// native round27 (popup): native fields at +0x30 / +0x40 / +0x50 (see UE-side PBGenerated.h note;
-	// this repo copy is the stale skeleton where UPBPromptManager still derives from UObject).
-	FScriptDelegate InPromptOptionClick;
-	TArray<FPBRecompPromptEntry> PromptEntries;
-	bool bPromptShown = false;
+	void PopUp(const class FText& MenuTitle, const class FText& MenuDescription, const TArray<class FText>& OptionTexts, const FScriptDelegate& InPromptOptionClick);
+	// F-stage round 11: restored from PlayerController_BP ubergraph (generator omitted method)
+	void ExitTutorialPopUp();
+	// native round27 (popup): native fields at +0x30 / +0x40 / +0x50 (names are conventions; not in the
+	// SDK dump). ULocalPlayerSubsystem is 0x30 bytes in UE4.27 -> these land at the native offsets.
+	FScriptDelegate InPromptOptionClick;        // 0x30 (PopUp stores its 4th argument here)
+	TArray<FPBRecompPromptEntry> PromptEntries; // 0x40 (TArray<Entry>, stride 0x58, Insert at index 0)
+	bool bPromptShown = false;                  // 0x50 ("shown/attempted"; set when a manager was found)
 };
 
 UCLASS()
@@ -19572,7 +19642,7 @@ public:
 	void TryReset();
 	void HandleLeaveOptionList();
 	// F-stage: SDK signature is TDelegate<void()>; FScriptDelegate is the port approximation
-	void CheckNeedToSave(const class FScriptDelegate& InHoldEvent);
+	void CheckNeedToSave(const FScriptDelegate& InHoldEvent);
 };
 
 UCLASS()
@@ -19871,7 +19941,7 @@ class UPBSoundManager : public UObject
 	GENERATED_BODY()
 public:
 	// F-stage: restored from Dumper SDK (generator omitted methods; record-only impls -
-	// the audio backend is absent in this port, documented in k2-estage-progress.md)
+	// the audio backend is absent in this port, documented in docs/k2/progress.md)
 	void ClearAllSoundsAndVoices();
 	void ContinueToPlayCurrentBGMusic();
 	void PauseCurrentBGMusic();
@@ -19881,10 +19951,11 @@ public:
 	void TriggerEvent_CharacterSoundAttached(const FName InSoundEventID, class USceneComponent* AttachComponent, float VolumeMultiplier, float PitchMultiplier);
 	void TriggerEvent_GameMusic(FName InMusicID);
 	void TriggerEvent_InGameSoundAtLocation(const FName InSoundEventID, FName InEventGroup, const FVector& InLocation);
-	void TriggerEvent_InGameSoundAttached(const FName InSoundEventID, FName InEventGroup, class USceneComponent* AttachComponent, EAttachLocation LocationType);
+	void TriggerEvent_InGameSoundAttached(const FName InSoundEventID, FName InEventGroup, class USceneComponent* AttachComponent, EAttachLocation::Type LocationType);
 	void TriggerEvent_UISound(const FName InSoundEventID);
 	void TriggerOtherSoundEvent(FName InSoundEventID);
 	void TriggerRoleSoundEvent(FName InSoundEventID, EPBRole InRoleType, class APBCharacter* InSpeaker);
+	static void StopFlushingKeysWhenLostFocus(const UObject* WorldContextObject, bool NewStop);
 	UPROPERTY(EditAnywhere)
 	TArray<USoundBase*> AllSounds;
 	UPROPERTY(EditAnywhere)
@@ -20565,6 +20636,8 @@ class UPBWeaponPartManager : public UObject
 {
 	GENERATED_BODY()
 public:
+	// F-stage: restored from Dumper SDK (generator omitted methods; placeholder impl)
+	TMap<EPBPartSlotType, UPartDataHolderComponent*> GetWeaponSlotPartMap(const class APBWeapon* InWeapon);
 	UPROPERTY(EditAnywhere)
 	TMap<APBWeapon*, FWeaponSlotPartInfo> WeaponSlotMap;
 	UPROPERTY(EditAnywhere)
@@ -20739,6 +20812,8 @@ class UPartDataHolderComponent : public UActorComponent
 {
 	GENERATED_BODY()
 public:
+	// F-stage: restored from Dumper SDK (generator omitted methods; placeholder impl)
+	UMeshComponent* GetPartMesh1P() const;
 	UPROPERTY(EditAnywhere)
 	UObject* PartMesh1P;
 	UPROPERTY(EditAnywhere)

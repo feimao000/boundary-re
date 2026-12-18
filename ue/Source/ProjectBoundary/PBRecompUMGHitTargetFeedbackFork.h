@@ -137,7 +137,7 @@ public:
 	void OnClientInstigatedAnyDamage_Event(const FPBEventAttackDetailInfo& AttachInfo);
 
 	// BP OnMessageReceived handlers (gameplay-event backend absent in this port -> never fire;
-	// the FGameplayEvent payload struct is dropped, documented in k2-estage-progress.md)
+	// the FGameplayEvent payload struct is dropped, documented in docs/k2/progress.md)
 	UFUNCTION()
 	void OnMessageReceived_KillEnemy(UObject* ProxyObject);
 

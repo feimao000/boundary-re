@@ -1,0 +1,112 @@
+# 现状一页纸（2026-12-18 · round 28 后）
+
+> 唯一「当前状态」文档；过程细节见 [`k2/progress.md`](k2/progress.md)，方向见 [`ROADMAP.md`](ROADMAP.md)。
+> 数字全部来自实测；主观定位/缺口详见 [`k2/gap-to-opensource.md`](k2/gap-to-opensource.md)。
+
+## 一句话
+
+研究/分析层基本做完；UE4.27 重编译子集可编译、可跑 smoke（26 个 BP 类、native 28 个占位真实化）；
+6624 ConfirmPage 在 `-lpconfirm` + `FSlateApplication::Create()` 下跑通（commandlet + 真 Slate 对象，**不是 PIE**）。
+离「可用的开源版」还差：BP 全量、native 全量、资源可编辑化、关卡重建、组装与可玩验证。**fwk 方向见 `ROADMAP.md`。**
+
+## 已有（实测数字）
+
+| 项 | 数字 |
+|---|---|
+| 函数边界 / 反编译 | 306,465 函数，100% 反编译（703.6 MB，不进仓）|
+| 命名回填 | 18,433 个函数带 类::方法 名 |
+| C 阶段逐字节 matching | 27,982 |
+| SDK | 4,397 类 / 21,335 属性（Dumper-7，本仓不含 SDK 原件）|
+| D 阶段 BP 字节码 | 3,652 函数 / 97.9% 解码；466 assets；ProjectBoundary 166 assets / 1,539 函数 |
+| pak 解包 | 35,431 文件 / 20.11 GB（12 pak，不进仓）|
+| 已重写 BP 类 | **26**（E 阶段 8 SDK 类 + F 阶段 10 stub 类 + 深水区 8 类；PlayerController_BP 46/46 entry）|
+| native 占位真实化 | **28**（基线 17 + round24 6 + round25 2 + round26 1 + round27 2；另 `HandleLeaveOptionList` 为 TrySave 的 jmp 别名，共 29 个函数名）|
+| smoke | default / `-world` / `-world -pcr` / `-world -lp` 四模式全 0 fail；`-world -lp -lpconfirm` 亦 0 fail（opt-in）|
+
+## 验证基座（怎么跑）
+
+- 构建：`Build.bat ProjectBoundaryEditor Win64 Development -Project=<uproject> -WaitMutex -FromMsBuild`
+  （本机工程在 `C:\UEProjects\ProjectBoundary`，其 `Source` 是仓库 `ue/Source` 的同步副本；UBT exit 0）。
+  （2026-12-18 整理后：repo `ue/Source/ProjectBoundary/*` 与 UE 工程 `Source/ProjectBoundary/*` 逐文件一致。）
+- smoke：
+  `UE4Editor-Cmd.exe <uproject> -run=PBRecompSmoke [-world] [-pcr] [-lp] [-lpconfirm] -stdout -unattended -nosplash -log`
+  → 看 `Saved/PBRecompSmoke.txt` 的 `RESULT: N fail(s)`；`exit=1` 是既有的 Content malformed-tag 基线（~1080 errors），不代表 smoke 失败。
+- round 28 实测：
+  - `-world -lp -lpconfirm` → `slate-create-attempt=1 slate=1 lp-create=1 ... endwarm=1`、
+    `round23 confirmflow=1`、`round28 confirm-delegate-bound=1 confirm-callback=1`、`RESULT: 0 fail(s)`；
+    日志无 `Assertion failed` / `HasFocusedDescendants` 崩。
+  - `default` / `-world` / `-world -pcr` / `-world -lp` → 全 `RESULT: 0 fail(s)`；`-lp`（无 lpconfirm）仍 `slate-create-attempt=0 slate=0`。
+- 边界：`-lpconfirm` 是 commandlet + 真 `FSlateApplication` 对象（无 renderer / 无窗口 / 无 `UGameViewportClient`），
+  **不是 PIE**；`IsInViewport()==0`、`GetCachedWidget()` 失效是预期；`-AllowCommandletRendering` 仍是禁区。
+
+## native 実装表（29 个函数名 / 28 个真实化口径）
+
+| 函数 | native | 轮次 |
+|---|---|---|
+| UnBindGameInputComponetKey | 0x15C9C30 | r2 |
+| GetCurrentActivateInputDevice | 0x16971D0 | r3 |
+| SaveGameData | 0x86AFF0（`ret 0` 空函数）| r5 |
+| GetOnDeathWidget | 0x15B0EA0 | r5 |
+| PushInGameMenu | 0x172CDF0 | r6 |
+| UpdateGameServerJoinability | 0x164CB50 | r7 |
+| GetAimingRatio | 0x1562D50 | r8 |
+| GetCurrentWeapon | 0x17BA810 | r9 |
+| GetAirTightness | 0x17BA400 | r9 |
+| GetMaxAirTightness | 0x17BAD50 | r10 |
+| GetAirTightnessPercentage | 0x17BA440 | r10 |
+| GetWeaponPartMgr | 0x1887B20 | r11 |
+| GetPartMesh1P | 0x1797910 | r11 |
+| GetPBCharacter | 0xCA5070 | r12 |
+| ContinueToPlayCurrentBGMusic | 0x1751040 | r13 |
+| PauseCurrentBGMusic | 0x1771F60 | r13 |
+| HandleLeaveOptionList | 0x16CDAB0（jmp → TrySave；别名）| r14 |
+| IsInCharacterLifeStatus | 0x156B8F0 | r16 |
+| TrySave / TryBack / TryReset | 0x16F88E0 / 0x16F8880 / 0x16F88D0 | r24 |
+| UpdateMemberIcons | 0x16F9660 | r24 |
+| GetWeaponSlotPartMap | 0x15F4260 | r24 |
+| GetFloatOption | 0x1697650 | r24 |
+| StartKillCamera | 0x15C55E0 | r25 |
+| SetNormalNavigationConfig | 0x15C2570 | r25 |
+| OnConfirm | 0x1415B7250 | r26 |
+| ExitTutorialPopUp / PopUp | 0x1712280 / 0x172A560 | r27（Phase 1 数据面）|
+
+另有新增 helper `UPBOptions::HasAnyChanged`（0x169A980，TrySave 的 gate）。
+
+## 未完成 / 边界（截至 round 28）
+
+`PBRecompNativeExt2.cpp` 仍有 **26 个 TODO(F)**：
+
+- **大/未切**：`CheckNeedToSave`、`ExitRange`、`ReturnPrevious` / `InGameReturnPrevious`、`GetKeysOfInput`、`ResetInputKey`、
+  `ResetGameUserSettings`、`SetFloatOption`、`SaveOptions`、`GetScreenPositionFromWorldLocation`、`GetPayload`、
+  `SetGameData`、`BackLastFocus`、`SetLayerVisibility`、`StopFlushingKeysWhenLostFocus` 等。
+- **PromptManager**：Phase 1（数据面）已做；**Phase 2**（AddWidget → 写 `PBPopUpWidget` 字段 → `K2_RefreshPopUp`）
+  与 **Phase 3**（`CloseExitTutorial` / 0x1415AE4B0 / `OnPromptClosed` timer；`bPromptShown` 谁复位未定位）未做。
+- **audio backend 缺失**：`UPBSoundManager` 的 `TriggerEvent_*` / `Stop*` / `Clear*` 一组 record-only。
+- **`UPBDamageNormalComponent`** 自有 `GetAirTightness` / `GetMaxAirTightness` 占位（无 native 依据）。
+- **`GetBoolOption` / `GetEnumOption`** 同族未声明、未做。
+- **已知边界**（详见 `k2/progress.md` 各 round）：
+  - `UpdateMemberIcons`：recompiled 里无接收者（`GameEffect_BP_C` 未重编）→ 安全 no-op；smoke 用子类验证 dispatch。
+  - `OnConfirm`：PC 队列 0x7F8 / HUD 队列 0x310 **无 native producer**（只有 LP 0x2D8 有）；smoke 手工构队验证。
+  - `StartKillCamera`：headless 无 Slate 改不到真 `KeyEventRules`；timer 只验 armed（未 tick 到期）。
+  - `playerHUD_BP_C` 的 `K2_StartKillCamera`、`NotifyOnConfirmMessageShowUp` 等 BP 接收者未重编。
+- **BP 逻辑**：~140 assets / ~3,000 函数未重写。
+- **资源 / 关卡 / 组装**：资源可编辑化（模型/材质/动画/UMG 树）未开始；关卡重建未开始；cook/可玩未到。
+- **实机验证**：`-lpconfirm` 已把 6624 的 widget 生命周期跑到「构造/Set_Info/回调」；真 PIE / 真 viewport 未做。
+
+## 最近进展（Agent Teams round 24–28）
+
+6 名队员（task-1..6）报告全部整合完毕；每轮都有 UBT exit 0 + 四模式 smoke RESULT 0 fail：
+
+| round | commit | 内容 |
+|---|---|---|
+| 24 | `3dd88f9` | FName 家族 4 函数（+`HasAnyChanged`）、`GetWeaponSlotPartMap`、`GetFloatOption` |
+| 25+26 | `b091ed8` | `StartKillCamera`、`SetNormalNavigationConfig`、`OnConfirm` |
+| 27 | `9668098` | `ExitTutorialPopUp` / `PopUp` Phase 1 数据面 |
+| 28 | `9f845b4` | `-lpconfirm` + `FSlateApplication::Create()` → 6624 ConfirmPage 跑通 |
+
+## 接下来（待定，供讨论）
+
+1. 剩余 native TODO 按边界继续清（`CheckNeedToSave`、`GetKeysOfInput`、`ResetInputKey` 等）；PromptManager Phase 2/3 需 PIE。
+2. 真 PIE / 真 viewport：给 PC 加 BlueprintCallable 的 6624 入口 + 造 map/GameMode（成本高）。
+3. fwk 两条工具线：等用户定「开源版」限定 + fwk 仓库地址（`ROADMAP.md`）。
+4. 资源可编辑化 / 关卡重建（最大空白，尚未起）。

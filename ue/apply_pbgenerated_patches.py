@@ -210,7 +210,7 @@ def main():
         s = _insert_after(
             "class UPBSoundManager : public UObject\n{\n\tGENERATED_BODY()\npublic:\n",
             "\t// F-stage: restored from Dumper SDK (generator omitted methods; record-only impls -\n"
-            "\t// the audio backend is absent in this port, documented in k2-estage-progress.md)\n"
+            "\t// the audio backend is absent in this port, documented in docs/k2/progress.md)\n"
             "\tvoid ClearAllSoundsAndVoices();\n"
             "\tvoid ContinueToPlayCurrentBGMusic();\n"
             "\tvoid PauseCurrentBGMusic();\n"

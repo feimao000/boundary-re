@@ -96,6 +96,6 @@ Test-NetConnection <服务器> -Port 6969           # True
 
 ## 与官方服务器的差距
 
-见仓库 `docs/ONLINE_RPC_INVENTORY.md`（69 个客户端 RPC 的实现矩阵与 P1~P4 路线）。
+见仓库 `docs/side-lines/metaserver/online-rpc-inventory.md`（69 个客户端 RPC 的实现矩阵与 P1~P4 路线）。
 本部署指南对应 **P1**：中心服可公网部署。P2=房间登记/发现+匹配会话协议，
 P3=商城/生涯/签到等缺失 RPC，P4=专服上报闭环。

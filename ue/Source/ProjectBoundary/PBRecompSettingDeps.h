@@ -1,7 +1,7 @@
 // F deep-water: minimal ports of BP classes that UUMG_SettingPageBase_C depends on.
 // Their own widget BP assets (Card_MainOption, UMG_Option) are NOT extracted yet, so only
 // the surface the ported classes touch is declared here; the rest of their BP logic stays
-// unrestored (documented in k2-estage-progress.md).  UMG_MainMenuLayout needs no port: the
+// unrestored (documented in docs/k2/progress.md).  UMG_MainMenuLayout needs no port: the
 // native UPBMainMenuLayout already carries the three stack fields.
 #pragma once
 

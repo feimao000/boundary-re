@@ -2,13 +2,14 @@
 
 本仓库不含版权内容（游戏本体、反编译源码、SDK、数据表、解包资源），
 但**所有能重新生成它们的脚本都在这里**。下面是完整链路。
+文档入口见 [`docs/README.md`](docs/README.md)；当前状态见 [`docs/STATUS.md`](docs/STATUS.md)。
 
 ## 0. 前提
 
 - 自备《边境》(Boundary) 正版游戏，Steam Build 14530908
   - 主 exe: `ProjectBoundarySteam-Win64-Shipping.exe`
   - 大小 102,362,112 B，SHA256 `181C49FFB522B3EB01014C84FD9D3A2A5C0B66AE80A6A6ADDFF4BDD6F8125843`
-  - 校验脚本/清单见 `patches/` 与 `docs/PROJECT_REPORT.md`
+  - 校验脚本/清单见 `patches/` 与 `docs/reference/project-report.md`
 - 环境：Windows x64、Python 3.12（capstone、pefile、pycryptodome 等）、
   UE 4.27.2（`C:\Users\<你>\Epic Games\UE_4.27`）、Ghidra 12.2 + JDK、Node.js（跑本地 meta 服务器）、
   repak（V11 打包，见 `thirdparty/README.md`）
@@ -27,7 +28,9 @@
 
 - Ghidra：`ghidra/` 下脚本 + `run_*.bat`（导入 → 函数边界 `.pdata` → 逐函数反编译 → 命名回填 → 导出）
 - SDK：用 Dumper-7 从游戏生成（本仓库不含 SDK），放到 `_handoff/01-sdk/` 形态；
-  `tools/gen_ue_types.py` 会把它转成 UE 头文件（**`ue/Source/ProjectBoundary/PBGenerated.h` 被 .gitignore 排除，需自己生成**）
+  `tools/gen_ue_types.py` 把它转成 UE 头文件。**`ue/Source/ProjectBoundary/PBGenerated.h` 已在仓库里**
+  （含 E/F、深水区、native round10–28 的手补）；若重新生成，需再跑 `ue/apply_pbgenerated_patches.py`
+  并按 `docs/k2/progress.md` 补回之后各轮的字段/方法（见 `ue/README.md`）。
 
 ## 3. Blueprint 字节码
 
@@ -40,12 +43,12 @@
 - 给游戏 exe 打 12 字节补丁（换公钥/验签旁路）：`patches/apply_patch.py`（先校验 SHA256）
 - 打包后签名：`python patches/sign_pak.py <pak> --key patches/ours-key.xml`
 - 验签/部署：`patches/verify_sig.py`、`patches/verify_deploy.py`、`patches/deploy.ps1`
-- 格式与补丁语义：`docs/branch-package/SIG_FORMAT.md`、`PATCHES.md`、`docs/docs_toc_findings.md`、`docs/docs_sig_findings.md`
+- 格式与补丁语义：`docs/side-lines/pak-signing/branch-package/SIG_FORMAT.md`、`PATCHES.md`、`docs/side-lines/pak-signing/toc-findings.md`、`docs/side-lines/pak-signing/sig-findings.md`
 
 ## 5. 编辑资源（UE 4.27）
 
 - 工程：`ue/`（`.uproject`、`Source/`、`DefaultEngine.ini`）
-- 参考 `docs/docs_EDITOR_PIPELINE.md`：
+- 参考 `docs/side-lines/nova-01/editor-pipeline.md`：
   - 建 `C:\UEProjects\ProjectBoundary`（本地短路径），把 `ue/Source` 等拷进去
   - 把解包出来的 `Content/GameData/...` 需要的表放进去
   - Build：`Engine\Build\BatchFiles\Build.bat ProjectBoundaryEditor Win64 Development <uproject>`
@@ -56,8 +59,8 @@
 
 ## 6. 新增武器 NOVA-01
 
-完整过程与踩坑见 `docs/docs_WEAPON_ADD_PROGRESS.md`（含第十九/二十/二十一/二十二节）与
-`docs/docs_NOVA-01_交付说明.md`。核心改动表：
+完整过程与踩坑见 `docs/side-lines/nova-01/weapon-add-progress.md`（含第十九/二十/二十一/二十二节）与
+`docs/side-lines/nova-01/delivery.md`。核心改动表：
 `DT_WeaponDefinition_Release`、`DT_ItemType`（7 行）、`DT_RawItemType`、`DT_WeaponDefinitionRedirection`、
 `DT_CharacterDefinition_EarlyAccess` 的 `WeaponScope`、`DT_WeaponPartSlotPaintingScope`、
 `DT_ProgressionItem`、`DT_Progression_Weapon`、StringTable、`DefaultEngine.ini` 的 scope 列表。
@@ -72,7 +75,7 @@
 ## 8. 本地 meta 服务器
 
 `metaserver/`（Node.js）。需要 `npm install`，并在 `metaserver/game/definitions/` 放入
-由数据表导出的 JSON（本仓库不含，按 `docs/docs_STAGE_F_METASERVER.md` 生成）。
+由数据表导出的 JSON（本仓库不含，按 `docs/side-lines/early-stages/stage-f-metaserver.md` 生成）。
 启动：`node index.js`。客户端：`ProjectBoundarySteam-Win64-Shipping.exe -LogicServerURL=http://127.0.0.1:8000`。
 
 ## 9. 验证点（对照是否复现成功）

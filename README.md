@@ -6,10 +6,12 @@
 
 > 仅用于学习、研究与互操作性；请自备正版游戏；与开发商/发行商无关。
 
+> **文档入口：[`docs/README.md`](docs/README.md)** · 现状一页纸：[`docs/STATUS.md`](docs/STATUS.md) · 方向：[`docs/ROADMAP.md`](docs/ROADMAP.md)
+
 > [!WARNING]
 > **项目状态：早期实验阶段（不保证可用）**
 > - 新增武器（NOVA-01 等）**只验证到图鉴/干员界面可见、可选中、不再“未解锁”**；
->   **实际对局（进入对局、使用新武器）未测试**。
+>   **实际对局（进入对局、使用新武器）我们未实测**（用户经验：走 BRT 时可在对局使用，只是不能改枪）。
 > - `modtools/`（BML 加载器 / BMM 制作器）为早期阶段工具，只做过基本流程验证；
 >   **不具备持续开发/长期维护能力**，接口与文件格式可能随时变化。
 > - 可能存在 bug、不完整功能或数据冲突；请勿用于正式用途。
@@ -24,25 +26,25 @@
 | `patches/` | exe 补丁与 pak 签名工具（`apply_patch.py`、`sign_pak.py` 等）、我们的 RSA-4096 密钥（`ours-key.xml`） |
 | `modtools/` | **Boundary Mod Toolkit**：`core`（exe 补丁状态/打包签名/manifest/mod 部署/BRT 探测）、`bml`（Tkinter 加载器）、`bmm`（Tkinter 制作器：打包器 + 新增武器模板） |
 | `metaserver/` | 本地 meta 服务器（Node.js，改写自上游 ProjectRebound，见其 `LICENSE.txt` 为 AGPL-3.0）、proto 定义、Web 控制页 |
-| `docs/` | 全部过程文档：`PROJECT_REPORT.md`、`MAINLINE_STATUS.md`、各阶段（A~F）报告、`docs_WEAPON_ADD_PROGRESS.md`、`docs_NOVA-01_交付说明.md`、pak/签名/toc 发现、分支包文档等 |
+| `docs/` | **全部文档（入口 [`docs/README.md`](docs/README.md)）**：现状 `docs/STATUS.md`、方向 `docs/ROADMAP.md`、主线 `docs/k2/`、支线 `docs/side-lines/`、参考 `docs/reference/`、历史 `docs/archive/` |
 | `thirdparty/` | 第三方工具清单与获取方式（不放二进制） |
 
 ## 重要发现（简）
 
 - 游戏 pak 规范：`.pak` 索引 AES-256-ECB 加密，数据段明文；包 magic 大端 `C1 83 2A 9E`。
-- 自制 pak 需要 `.sig` RSA-4096 PKCS#1 v1.5 SHA-1 签名；签名语义/格式见 `docs/branch-package/SIG_FORMAT.md`。
-- 改游戏资源走 UE4.27 编辑器 cook 链路（`docs/docs_EDITOR_PIPELINE.md`）。
+- 自制 pak 需要 `.sig` RSA-4096 PKCS#1 v1.5 SHA-1 签名；签名语义/格式见 `docs/side-lines/pak-signing/branch-package/SIG_FORMAT.md`。
+- 改游戏资源走 UE4.27 编辑器 cook 链路（`docs/side-lines/nova-01/editor-pipeline.md`）。
 - Blueprint 的"磁盘字节码"和编辑器内存态不同：`FField*` 序列化为 `FFieldPath`（TArray<FName>+owner 包索引），
-  对象引用为 4 字节包索引（见 `tools/kismet_ondisk.py` 与 `docs/docs_WEAPON_ADD_PROGRESS.md` 第二十一节）。
+  对象引用为 4 字节包索引（见 `tools/kismet_ondisk.py` 与 `docs/side-lines/nova-01/weapon-add-progress.md` 第二十一节）。
 - 新增武器"未解锁"的根因：`PBItemCSTM_Base` 的控件刷新处 `bIsLocked = !HasItem(ItemId)`，
   而 `HasItem` 查 `Armorys.OwnedItems` 内存清单（不含新 ID）；最终用 exe 补丁把 `HasItem` 改成恒真解决
-  （见 `docs/docs_NOVA-01_交付说明.md`）。
+  （见 `docs/side-lines/nova-01/delivery.md`）。
 
 ## 快速开始
 
 详见 `REPRODUCE.md`。概括：
 
-1. 自备游戏（Steam Build 14530908），核验 exe SHA256（`docs/PROJECT_REPORT.md`）。
+1. 自备游戏（Steam Build 14530908），核验 exe SHA256（`docs/reference/project-report.md`）。
 2. 按 `docs/` 的阶段报告准备环境（UE 4.27.2、Ghidra 12.2、Python 3.12 + 依赖、Node.js）。
 3. 用本仓库工具重新生成被排除的衍生数据（反编译、SDK、数据表、kismet 语料等）。
 4. 编译 `ue/Source` 里的 commandlet；cook 资产；repak 打包；`patches/sign_pak.py` 签名；部署。
@@ -51,12 +53,14 @@
 
 ## 状态
 
-见 `docs/MAINLINE_STATUS.md` 与 `docs/PROJECT_REPORT.md`。
-NOVA-01 新增武器：数据层与 UI 解锁已实机验证；进对局尚未验证。
+**当前状态看 [`docs/STATUS.md`](docs/STATUS.md)**（2026-12-18 · round 28 后）。
 
-**2026-12-18 更新**：当前主线是 K2 字节码→C++ 重写 + native 占位真实化
-（`docs/k2-status-summary.md`、`docs/k2-gap-to-opensource.md`、`docs/k2-estage-progress.md`）；
-历史支线索引见 `docs/SIDE-LINES.md`。
+- 主线：K2 字节码→C++ 重写 + native 占位真实化 —— 26 个 BP 类重写进 UE4.27 工程、native 28 个実装、
+  smoke 四模式全绿、6624 ConfirmPage 在 `-lpconfirm`+Slate 下跑通（不是 PIE）；
+  细节见 [`docs/k2/progress.md`](docs/k2/progress.md)，缺口见 [`docs/k2/gap-to-opensource.md`](docs/k2/gap-to-opensource.md)。
+- 支线：pak 签名 / NOVA-01 / metaserver / 无头 / modtools 见 [`docs/side-lines/README.md`](docs/side-lines/README.md)。
+- 方向：fwk 框架仓库与两条工具产品线见 [`docs/ROADMAP.md`](docs/ROADMAP.md)（方向稿，未开工）。
+- 旧快照/旧阶段/流水账在 `docs/archive/`（不再更新）。
 
 ## 相关项目 / 致谢
 

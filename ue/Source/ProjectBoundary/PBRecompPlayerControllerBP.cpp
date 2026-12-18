@@ -628,7 +628,7 @@ void APlayerController_BP_C::ExecuteUbergraph_PlayerController_BP(int32 EntryPoi
 {
 	// Round 6: two entries with strong semantic/block evidence are transcribed; the remaining
 	// 44 entries stay TODO(F-r7) (the 411-statement ubergraph is read and noted in
-	// docs/k2-pc-uppergraph-notes.md; entry PC vs statement offsets drift irregularly, so
+	// docs/k2/pc-uppergraph-notes.md; entry PC vs statement offsets drift irregularly, so
 	// entries must be aligned by semantic block, not by switch-on-PC).
 	switch (EntryPoint)
 	{

@@ -14,4 +14,4 @@
 | x64dbg / Cheat Engine 等 | 调试（可选） | 各自站点 | 见各自许可 |
 
 说明：`metaserver/` 改写自上游 ProjectRebound 的本地 meta 服务器实现（AGPL-3.0），
-详见 `metaserver/LICENSE.txt`；上游仓库地址请参考 `docs/docs_STAGE_F_METASERVER.md`。
+详见 `metaserver/LICENSE.txt`；上游仓库地址请参考 `docs/side-lines/early-stages/stage-f-metaserver.md`。

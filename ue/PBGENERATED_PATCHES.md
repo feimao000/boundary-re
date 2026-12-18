@@ -1,7 +1,11 @@
-# PBGenerated.h 的 E 阶段手修补丁（生成头，不在仓库）
+# PBGenerated.h 的 E 阶段手修补丁（历史记录）
+
+> ⚠ **本文是 E 阶段初期的 8 处手修记录（历史快照）**。`ue/Source/ProjectBoundary/PBGenerated.h`
+> **现在已在仓库里**（含之后 F 阶段 / 深水区 / native round10–28 的全部补充；见 `docs/k2/progress.md`）。
+> 下面只列了最早那 8 处；之后的补丁（16–46 等）与字段补充没写进本文件，重新生成 PBGenerated 后需对照 progress 手动补回。
 
 `ue/Source/ProjectBoundary/PBGenerated.h` 由 `tools/gen_ue_types.py` 从 Dumper-7 SDK 自动生成，
-**不入库**（衍生数据，见 `ue/README.md`）。
+之后手修（见 `ue/README.md`）。
 
 E 阶段把 8 个 BP 类移植进 UE4.27 工程时，发现生成头有缺口（字段/方法缺失、基类被简化），
 我们直接手改过它。**重新生成 PBGenerated.h 之后要跑一遍**：
@@ -35,4 +39,4 @@ python ue/apply_pbgenerated_patches.py <path>     # 或指定路径
 - 所有补出来的方法都是**空实现占位**（真正 native 行为未重建）。
 - PBGenerated.h 里还有生成器留的 “property is not initialized properly” 一类 UE 日志（运行 UE4Editor-Cmd 时可见），是生成质量的欠账。
 
-参考：`docs/k2-estage-progress.md`（E 阶段全程记录）、`docs/k2-sdkcompile-summary.md`。
+参考：`docs/k2/progress.md`（E 阶段全程记录）、`docs/k2/sdkcompile-summary.md`。
