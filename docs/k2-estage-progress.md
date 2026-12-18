@@ -1479,3 +1479,20 @@ k2disasm_all.script_of 的导出头解析直接取 script。
   NewObject<UPBUserWidget> 赋给 PCB->OptionWidget → GetOnDeathWidget() 返回同一指针；置 null 后返回 null。
 - 实测：UBT exit 0；`-world` smoke RESULT 0 fail（round21 matchend 断言仍 1——EventOnMatchEnd 里 GetOnDeathWidget
   现在读 OptionWidget（smoke 中为 null）→ 仍走空守卫）。
+
+## native 占位真实化 round 6：PushInGameMenu 实装（2026-12-18 21:2x）
+
+- `UPBMainMenuManager::PushInGameMenu(ActivatableWidgetClass)`：exec thunk 0x1823340 → 0x172CDF0 =
+  `rcx=[this+0x190] ; jmp 0x1416A5040` → `rcx=[rcx+0x290] ; jmp 0x141686A60`。
+  0x141686A60 是 UCommonActivatableWidgetContainerBase::AddWidget(class)（CommonUI 源码 AddWidget 模板 →
+  AddWidgetInternal → GeneratedWidgetsPool.GetOrCreateInstance）。
+- 字段对照（SDK schema）：UPBMainMenuManager +0x190 = `MainMenuLayout (UPBMainMenuLayout*)`；
+  UPBMainMenuLayout +0x290 = `InGameMenuStack (UCommonActivatableWidgetStack*)`。
+  （PBGenerated 把 InGameMenuStack 生成成 UObject* — generator 简化 → 用 Cast<UCommonActivatableWidgetStack>。）
+- 实现：`if (MainMenuLayout) if (stack=Cast<…>(MainMenuLayout->InGameMenuStack)) stack->AddWidget(ActivatableWidgetClass);`
+  替换 record-only 占位。
+- smoke：CDO 调 PushInGameMenu（MainMenuLayout null）安全；另造 MainMenuLayout+UCommonActivatableWidgetStack 走分支：
+  `WORLD native-round6 push-in-game stack-cast=1 num=0 (headless widget-pool null -> AddWidget returns null, documented boundary)`。
+  num=0 的原因：NewObject 出来的 stack 的 GeneratedWidgetsPool 没有 world → GetOrCreateInstance 返回 null（headless 边界，
+  与 widget 生命周期/Slate 同类）；只验证分支可达（stack-cast=1）且不崩。
+- UBT exit 0；`-world` smoke RESULT 0 fail。

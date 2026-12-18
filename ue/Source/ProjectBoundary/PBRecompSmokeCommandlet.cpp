@@ -355,6 +355,21 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 				UPBCustomizeUIManager_BP_C* CM = (UPBCustomizeUIManager_BP_C*)UPBCustomizeUIManager_BP_C::StaticClass()->GetDefaultObject();
 				CM->ExitRange(1.0f);
 				MM->PushInGameMenu(UUMG_CommonSetting_InRange_C::StaticClass());
+				// native round6: PushInGameMenu -> MainMenuLayout->InGameMenuStack->AddWidget(class)
+				// Headless boundary: a NewObject'ed stack's GeneratedWidgetsPool has no world ->
+				// GetOrCreateInstance returns null, so the widget list stays empty. Only the branch
+				// (cast to stack OK, call executes without crash) is checked here.
+				{
+					UPBMainMenuLayout* FakeLayout = NewObject<UPBMainMenuLayout>(W);
+					UCommonActivatableWidgetStack* FakeStack = NewObject<UCommonActivatableWidgetStack>(FakeLayout);
+					FakeLayout->InGameMenuStack = FakeStack;
+					UPBMainMenuLayout* SavedLayout = MM->MainMenuLayout;
+					MM->MainMenuLayout = FakeLayout;
+					MM->PushInGameMenu(UUMG_CommonSetting_InRange_C::StaticClass());
+					Out += FString::Printf(TEXT("WORLD native-round6 push-in-game stack-cast=%d num=%d (headless widget-pool null -> AddWidget returns null, documented boundary)\n"),
+						(Cast<UCommonActivatableWidgetStack>(FakeLayout->InGameMenuStack) == FakeStack) ? 1 : 0, FakeStack->GetNumWidgets());
+					MM->MainMenuLayout = SavedLayout;
+				}
 				Out += FString::Printf(TEXT("WORLD FL-Sound null-subsystem skips OK; direct SM TriggerEvent_UISound recorded=%d (want 1); MenuMgr GetTopPromptWidget null=%d; Customize ExitRange + PushInGameMenu OK\n"), bUISoundOK ? 1 : 0, Top == nullptr ? 1 : 0);
 			}
 			// ---- F deep-water round 3: hit-target feedback fork ----

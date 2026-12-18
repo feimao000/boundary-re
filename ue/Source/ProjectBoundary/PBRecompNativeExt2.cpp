@@ -262,8 +262,17 @@ void UPBCustomizeUIManager::ExitRange(float ExitRangeLevelDelayTime)
 
 void UPBMainMenuManager::PushInGameMenu(TSubclassOf<UCommonActivatableWidget> ActivatableWidgetClass)
 {
-	// TODO(F): native UPBMainMenuManager::PushInGameMenu not reconstructed; placeholder.
-	UE_LOG(LogPBRecompNativeExt, Log, TEXT("UPBMainMenuManager::PushInGameMenu %s (placeholder)"), ActivatableWidgetClass ? *ActivatableWidgetClass->GetName() : TEXT("null"));
+	// native: exec thunk 0x1823340 -> 0x172CDF0 = `rcx=[this+0x190] ; jmp 0x1416A5040`
+	//   -> `rcx=[rcx+0x290] ; jmp 0x141686A60` = UCommonActivatableWidgetContainerBase::AddWidget(class).
+	// SDK: +0x190 = MainMenuLayout (UPBMainMenuLayout*), +0x290 = InGameMenuStack (UCommonActivatableWidgetStack).
+	// (PBGenerated types InGameMenuStack as UObject* — generator simplification.)
+	if (MainMenuLayout)
+	{
+		if (UCommonActivatableWidgetStack* Stack = Cast<UCommonActivatableWidgetStack>(MainMenuLayout->InGameMenuStack))
+		{
+			Stack->AddWidget(ActivatableWidgetClass);
+		}
+	}
 }
 
 // ---- F deep-water stage round 3 (HitTargetFeedbackFork dependencies) ----
