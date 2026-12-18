@@ -1604,3 +1604,48 @@ k2disasm_all.script_of 的导出头解析直接取 script。
   FUN_14166E250(lVar1, delay, 0)；field 0x20 不在 schema，helper 未识别名）；`UPBSystemLibrary::SetGameData`
   → 0x1792BB0 → jmp 0x1418CC4D0（字符串/映射查表，复杂）；`UPBOptions::SaveOptions` → this+0x270
   (PBGameUserSettings) 虚表+0x270 调用(0)，虚表槽未识别。
+
+## native 占位真实化 round 15：马拉松阶段盘点（2026-12-18 22:5x）
+
+（本轮无源码改动，只做盘点 + 回归。goal rounds 2–14 的净成果：**17 个 native 占位替换为反汇编还原的实现**。）
+
+### 已完成（native 依据 → 实现）
+| 占位 | native | 实现要点 |
+|---|---|---|
+| UnBindGameInputComponetKey | 0x15C9C30 | InputComponent ActionBindings 里 ActionName=="Scoreboard" 的 RemoveAt |
+| GetCurrentActivateInputDevice | 0x16971D0 | bOnlyGamepad && Keyboard → XboxController(2)，否则 field |
+| SaveGameData | 0x86AFF0 | `ret 0` 空函数 |
+| GetOnDeathWidget | 0x15B0EA0 | return OptionWidget.Get() (TWeakObjectPtr@0x7b4) |
+| PushInGameMenu | 0x172CDF0 | MainMenuLayout(0x190)->InGameMenuStack(0x290)->AddWidget(class) |
+| UpdateGameServerJoinability | 0x164CB50 | bool field 0x418 := arg（补 bGameServerJoinable） |
+| GetAimingRatio | 0x1562D50 | HandsState 5..7 && weapon → weapon->AimingRatio(0x15d0)，else 0 |
+| GetCurrentWeapon | 0x17BA810 | return CurrentWeapon(0x18a8) |
+| GetAirTightness | 0x17BA400 | DNC ? DNC->AirTightness(0x140) : 80.0 |
+| GetMaxAirTightness | 0x17BAD50 | DNC ? max(*ptr@0x160,0) : 80.0 |
+| GetAirTightnessPercentage | 0x17BA440 | DNC ? factor@0x168 * AirTightness : 1.0 |
+| GetWeaponPartMgr | 0x1887B20 | return WeaponPartMgr(0x1630) |
+| GetPartMesh1P | 0x1797910 | return Cast<UMeshComponent>(PartMesh1P @0x1ed0) |
+| GetPBCharacter | 0xCA5070 | return PBCharacter(0x5b0) |
+| ContinueToPlayCurrentBGMusic | 0x1751040 | fade state: vol/speed←FadeIn*，flags=(flags&0xfe)|2 |
+| PauseCurrentBGMusic | 0x1771F60 | flags|=3，vol/speed←FadeOut* |
+| HandleLeaveOptionList | 0x16CDAB0 | jmp TrySave 本体 → TrySave() |
+
+所有实现都有 smoke 行为断言（每轮 `native-roundN ...=1`），UBT exit 0 + `-world` smoke RESULT 0 fail 每轮已验。
+为字段缺失补进 PBGenerated 的字段（名字多为按语义猜，已在 docs 注明）：bGameServerJoinable、AimingRatio、
+MaxAirTightnessPtr、AirTightnessPercentageFactor、WeaponPartMgr、CurrentBGMusicFadeVolume/Speed/BGMusicFadeFlags。
+
+### 剩余 41 个 TODO 占位（4 类阻塞）
+1. **FName 不可解（BP event 通过 FindFunction 调用真实 UFunction）**：TrySave / TryBack / TryReset / UpdateMemberIcons
+   —— 模式是 FindFunction(this, FName 全局) → vtable[0x220](fn, nullptr)，但 FName 全局(read 0x145C889xx)读不出字符串（无 name pool dump）。
+2. **大 / 复杂本体，尚未切**：ExitTutorialPopUp 0x1712280 (1368B)、PopUp 0x172A560 (1100B)、OnConfirm→FUN_1415b7250、
+   StartKillCamera 0x15C55E0、SetNormalNavigationConfig 0x15C2570、ResetInputKey 0x16B1330、ResetGameUserSettings 0x16B0EE0、
+   GetWeaponSlotPartMap 0x15F4260、GetScreenPositionFromWorldLocation 0x175FB30、GetPayload、SetGameData 0x18CC4D0、
+   Entry: ExitRange 0x16C9DE0 / ReturnPrevious / InGameReturnPrevious（CommonUI helper 语义未定）/ SaveOptions（虚表槽+0x270 未识别）。
+3. **缺依赖（audio backend absent）**：UPBSoundManager 的 TriggerEvent_* / Stop* / Clear* 等 —— native 走共享 dispatcher，
+   无独立本体；仍 record-only。
+4. **BP asset 缺失 / 其它**：PCDeps 里的 FreeCamChar/PBCharacter_BP 等占位；UPBDamageNormalComponent 自己两个 getter
+   （没有 symbol 行，无 native 依据）。
+
+### 状态
+- 本轮回归：UBT exit 0，`-world` smoke RESULT 0 fail。
+- goal 保持 active，剩 5 轮继续（下一轮可回大件 OnConfirm / ExitTutorialPopUp，或用 capstone 继续挖小函数）。
