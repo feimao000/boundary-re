@@ -17,6 +17,7 @@
 #include "Subsystems/SubsystemBlueprintLibrary.h"
 #include "PBRecompFLPlaySoundFunction.h"
 #include "PBRecompPBMainMenuManagerBP.h"
+#include "PBRecompCardConfirmPage.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogPBRecompPCBP, Log, All);
 
@@ -469,7 +470,11 @@ void APlayerController_BP_C::LaunchFreeCam() {}
 void APlayerController_BP_C::NotifyClearInterface() {}
 void APlayerController_BP_C::NotifyEndWarmUp() {}
 void APlayerController_BP_C::NotifyFirstTimeInGame() {}
-void APlayerController_BP_C::NotifyOnConfirmMessageShowUp() {}
+void APlayerController_BP_C::NotifyOnConfirmMessageShowUp(const FConfirmInfo& info)
+{
+	K2Node_Event_info = info;
+	ExecuteUbergraph_PlayerController_BP(6624);
+}
 void APlayerController_BP_C::NotifyStartKillCamera() { ExecuteUbergraph_PlayerController_BP(7340); }
 void APlayerController_BP_C::NotifyStartWarmUp() {}
 void APlayerController_BP_C::NotifyStopKillCamera() { ExecuteUbergraph_PlayerController_BP(7355); }
@@ -478,13 +483,21 @@ void APlayerController_BP_C::NotifyUpdateKillCamera(float DeltaTime)
 	K2Node_Event_DeltaTime = DeltaTime;
 	ExecuteUbergraph_PlayerController_BP(7384);
 }
-void APlayerController_BP_C::OnConfirmFromUI() {}
+void APlayerController_BP_C::OnConfirmFromUI(bool bYes)
+{
+	K2Node_CustomEvent_bYes = bYes;
+	ExecuteUbergraph_PlayerController_BP(7075);
+}
 void APlayerController_BP_C::OnScoreBoardDestruct() { ExecuteUbergraph_PlayerController_BP(7518); }
 void APlayerController_BP_C::HandleConfirmLeaveGAME() {}
 void APlayerController_BP_C::HandleVoxel() {}
 void APlayerController_BP_C::SendVoxelEditHistory() {}
 void APlayerController_BP_C::ShowSelectWeaponWidget() {}
-void APlayerController_BP_C::SwitchPossessMultiCast() {}
+void APlayerController_BP_C::SwitchPossessMultiCast(bool ToFreeCam)
+{
+	K2Node_CustomEvent_ToFreeCam = ToFreeCam;
+	ExecuteUbergraph_PlayerController_BP(3429);
+}
 void APlayerController_BP_C::VoxelReady() {}
 void APlayerController_BP_C::CheckVoxelReady() {}
 void APlayerController_BP_C::BlockedUserInGAME() {}
@@ -611,10 +624,43 @@ void APlayerController_BP_C::ExecuteUbergraph_PlayerController_BP(int32 EntryPoi
 		UFL_PlaySoundFunction_C::StopInGameSoundByEventGroup(FName(TEXT("Observe")), this);
 		ClearScreenFX();
 		break;
+	// ---- round 12: confirm-page / free-cam multicast cluster ----
+	case 3429: // SwitchPossessMultiCast(ToFreeCam) -> [3401] if ToFreeCam -> EnteringFreeCam else LeavingFreeCam
+		if (K2Node_CustomEvent_ToFreeCam)
+		{
+			if (IsValid(FreeCamChar)) FreeCamChar->EnteringFreeCam();
+		}
+		else
+		{
+			if (IsValid(FreeCamChar)) FreeCamChar->LeavingFreeCam();
+		}
+		break;
+	case 6624: // NotifyOnConfirmMessageShowUp(info) -> [6594..7034]: ensure ConfirmPage -> viewport -> bind + Set_Info
+	{
+		const FConfirmInfo& Info = K2Node_Event_info;
+		if (!IsValid(ConfirmPage))
+		{
+			UUserWidget* Created = UWidgetBlueprintLibrary::Create(
+				this, UCard_ConfirmPage_C::StaticClass(), UGameplayStatics::GetPlayerController(this, 0));
+			ConfirmPage = Cast<UCard_ConfirmPage_C>(Created);
+		}
+		if (!ConfirmPage) break;
+		if (!ConfirmPage->IsInViewport())
+		{
+			ConfirmPage->AddToViewport(0);
+		}
+		FScriptDelegate ConfirmDelegate;
+		ConfirmDelegate.BindUFunction(this, FName(TEXT("OnConfirmFromUI")));
+		ConfirmPage->Set_Info(Info.Title, Info.Description, Info.ConfirmButtonText, Info.CancleButtonText,
+			Info.bOnlyYesButton, Info.bBackgroundToNo, Info.bShouldHanleFocus, ConfirmDelegate);
+		break;
+	}
+	case 7075: // OnConfirmFromUI(bYes) -> [7035] OnConfirm(bYes)
+		OnConfirm(K2Node_CustomEvent_bYes);
+		break;
 	default:
 		break;
 	}
 }
-
 
 

@@ -16,6 +16,8 @@ int32 GPBRecompPBOptionsResetCalls = 0;
 int32 GPBRecompPopUpCalls = 0;
 FText GPBRecompLastPopUpTitle;
 int32 GPBRecompExitTutorialPopUpCalls = 0;
+int32 GPBRecompOnConfirmCalls = 0;
+bool GPBRecompLastOnConfirm = false;
 
 void UPBWidget::UpdateMemberIcons()
 {
@@ -85,6 +87,14 @@ void UPBPromptManager::ExitTutorialPopUp()
 	// TODO(F): native UPBPromptManager::ExitTutorialPopUp not reconstructed (ubergraph [2201]); record-only.
 	++GPBRecompExitTutorialPopUpCalls;
 	UE_LOG(LogPBRecompNativeExt, Log, TEXT("UPBPromptManager::ExitTutorialPopUp (placeholder)"));
+}
+
+void APBPlayerController::OnConfirm(bool bConfirm)
+{
+	// TODO(F): native PBPlayerController::OnConfirm not reconstructed (SDK method, symbol 0x1BADA00); record-only.
+	++GPBRecompOnConfirmCalls;
+	GPBRecompLastOnConfirm = bConfirm;
+	UE_LOG(LogPBRecompNativeExt, Log, TEXT("APBPlayerController::OnConfirm(%d) (placeholder)"), bConfirm ? 1 : 0);
 }
 
 EInputDevice UPBOptions::GetCurrentActivateInputDevice(bool bOnlyGamepad)

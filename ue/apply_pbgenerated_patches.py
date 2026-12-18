@@ -169,8 +169,11 @@ def main():
     )
 
     # 17) UPBPromptManager::PopUp (SDK TDelegate<void(int32)> -> FScriptDelegate approximation)
+    _pmp_anchor = "class UPBPromptManager : public ULocalPlayerSubsystem\n{\n\tGENERATED_BODY()\npublic:\n"
+    if _pmp_anchor not in s:
+        _pmp_anchor = "class UPBPromptManager : public UObject\n{\n\tGENERATED_BODY()\npublic:\n"
     s = _insert_after(
-        "class UPBPromptManager : public UObject\n{\n\tGENERATED_BODY()\npublic:\n",
+        _pmp_anchor,
         "\t// F-stage: restored from Dumper SDK (generator omitted methods; placeholder impl)\n"
         "\t// F-stage: SDK signature is TDelegate<void(int32)>; FScriptDelegate is the port approximation\n"
         "\tvoid PopUp(const class FText& MenuTitle, const class FText& MenuDescription, const TArray<class FText>& OptionTexts, const FScriptDelegate& InPromptOptionClick);\n",
@@ -471,6 +474,15 @@ def main():
             "\tvoid PopUp(const class FText& MenuTitle, const class FText& MenuDescription, const TArray<class FText>& OptionTexts, const FScriptDelegate& InPromptOptionClick);\n",
             "\t// F-stage round 11: restored from PlayerController_BP ubergraph (generator omitted method)\n"
             "\tvoid ExitTutorialPopUp();\n",
+            s,
+        )
+
+    # 43) APBPlayerController::OnConfirm (SDK header has it; generator omitted methods) - OnConfirmFromUI ubergraph [7035]
+    if "void OnConfirm(bool bConfirm);" not in s:
+        s = _insert_after(
+            "\t// F-stage: restored from Dumper SDK (generator omitted methods; placeholder impl)\n\tAPBCharacter* GetPBCharacter() const;\n",
+            "\t// F-stage round 12: restored from SDK header (generator omitted method; placeholder impl)\n"
+            "\tvoid OnConfirm(bool bConfirm);\n",
             s,
         )
 

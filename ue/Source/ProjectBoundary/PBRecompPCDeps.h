@@ -83,6 +83,13 @@ UCLASS()
 class AFreeCamChar_C : public AActor
 {
 	GENERATED_BODY()
+
+public:
+	UFUNCTION(BlueprintCallable, Category = "PBRecomp")
+	void EnteringFreeCam(); // placeholder (asset not extracted)
+
+	UFUNCTION(BlueprintCallable, Category = "PBRecomp")
+	void LeavingFreeCam(); // placeholder (asset not extracted)
 };
 
 // BP BP_CameraActorDeath: the death-camera actor.

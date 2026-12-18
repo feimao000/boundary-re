@@ -207,6 +207,9 @@ public:
 
 	// Persistent ubergraph-local event payload (the BP routing stub writes it before ExecuteUbergraph).
 	float K2Node_Event_DeltaTime = 0.0f;
+	FConfirmInfo K2Node_Event_info;
+	bool K2Node_CustomEvent_ToFreeCam = false;
+	bool K2Node_CustomEvent_bYes = false;
 
 	// ---- BP functions implemented from bytecode (round 4) ----
 	UFUNCTION(BlueprintCallable, Category = "PBRecomp")
@@ -311,18 +314,19 @@ public:
 	void NotifyClearInterface();
 	void NotifyEndWarmUp();
 	void NotifyFirstTimeInGame();
-	void NotifyOnConfirmMessageShowUp();
+	void NotifyOnConfirmMessageShowUp(const FConfirmInfo& info);
 	void NotifyStartKillCamera();
 	void NotifyStartWarmUp();
 	void NotifyStopKillCamera();
 	void NotifyUpdateKillCamera(float DeltaTime);
-	void OnConfirmFromUI();
+	UFUNCTION(BlueprintCallable, Category = "PBRecomp")
+	void OnConfirmFromUI(bool bYes);
 	void OnScoreBoardDestruct();
 	void HandleConfirmLeaveGAME();
 	void HandleVoxel();
 	void SendVoxelEditHistory();
 	void ShowSelectWeaponWidget();
-	void SwitchPossessMultiCast();
+	void SwitchPossessMultiCast(bool ToFreeCam);
 	void VoxelReady();
 	void CheckVoxelReady();
 	void BlockedUserInGAME();

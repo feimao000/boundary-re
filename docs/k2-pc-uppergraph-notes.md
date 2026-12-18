@@ -117,3 +117,11 @@ popexec 之后通常是下一个独立 flow 的起点（很多入口块 ≤ 3 �
   5993 → [5990] Delay 0.5；6116 → [6114] IsGamePlaying(Display_3)；6135 → [6114]?；4197 → [4197] (Voxel/HasInput 区)
 - 4309 → [4281] 块；4411? ; 4525 → [4497] 块；4664 → [4662] HasInput=true；4099 → [4071] GetVoxelBallBuildSpec；
   5761 → [5749] dyncast；5602 → [5581] IsValid(FinalBattleBoard)...
+
+## round 12 更新（16/46）：OnConfirmFromUI / SwitchPossessMultiCast / NotifyOnConfirmMessageShowUp
+- 3429 SwitchPossessMultiCast(bool ToFreeCam)：ToFreeCam → IsValid(FreeCamChar)? EnteringFreeCam() : LeavingFreeCam()。
+- 7075 OnConfirmFromUI(bool bYes) → [7035] OnConfirm(bYes)（原生 APBPlayerController::OnConfirm，PBGenerated 补丁 43 + 占位）。
+- 6624 NotifyOnConfirmMessageShowUp(info) → [6594..7034]：确保 ConfirmPage → IsInViewport? AddToViewport(0) →
+  BindUFunction(OnConfirmFromUI) → Set_Info(info 7 字段 + delegate)。（原 pushexec 6785/6980 的顺序语义重排）
+- 6624 smoke 不可跑：AddToViewport→Construct→ShowIn→ExecuteUbergraph_Card_ConfirmPage L_15 HasFocusedDescendants 崩。
+- smoke 顺带修：FPBEventAttackDetailInfo Info = {}（原未初始化，Cast(VictimObject) 0x28 崩）。

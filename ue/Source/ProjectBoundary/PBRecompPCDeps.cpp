@@ -3,6 +3,21 @@
 
 DEFINE_LOG_CATEGORY_STATIC(LogPBRecompPCDeps, Log, All);
 
+int32 GPBRecompFreeCamEnterCalls = 0;
+int32 GPBRecompFreeCamLeaveCalls = 0;
+
+void AFreeCamChar_C::EnteringFreeCam()
+{
+	// TODO(F): FreeCamChar BP asset not extracted; placeholder record.
+	++GPBRecompFreeCamEnterCalls;
+}
+
+void AFreeCamChar_C::LeavingFreeCam()
+{
+	// TODO(F): FreeCamChar BP asset not extracted; placeholder record.
+	++GPBRecompFreeCamLeaveCalls;
+}
+
 void APBCharacter_BP_C::ChangeToSeeMesh(bool bSee)
 {
 	// TODO(F): PBCharacter_BP asset not extracted; placeholder.

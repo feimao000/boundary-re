@@ -1124,3 +1124,34 @@ k2disasm_all.script_of 的导出头解析直接取 script。
   7450/7455/7460 三人称 start/stop/unpossess、7475 ServerVoxelReady、7600 PawnReplicatedPossess、7601 ControllerClientRestart。
 - 已用但不属于 46 个 entry 的块：B135 [7263] Key_3→jump 6192、B144 [7415] jump 7408、B143 [7410] jump 7435、
   B155 [7566] Key_5→jump 6154、B153 [7560] popexec、B146 [7435] popexec。
+
+## F 深水区 round 12：confirm-page / free-cam multicast 3 entry（2026-12-18 19:0x）
+
+- 本轮接线 3 个 entry（16/46，剩 30）：
+  - 3429 SwitchPossessMultiCast(ToFreeCam)（路由 stub 先把 ToFreeCam 写 K2Node_CustomEvent_ToFreeCam）：
+    [3401] if ToFreeCam → [3415..3454] IsValid(FreeCamChar)? FreeCamChar->EnteringFreeCam()：
+    else [3491..3530] IsValid(FreeCamChar)? FreeCamChar->LeavingFreeCam()。
+    PCDeps 给 AFreeCamChar_C 补 EnteringFreeCam/LeavingFreeCam 占位 + 计数器
+    GPBRecompFreeCamEnterCalls/LeaveCalls。
+  - 7075 OnConfirmFromUI(bYes) → [7035] OnConfirm(bYes) = 原生 APBPlayerController::OnConfirm。
+    PBGenerated 补丁 43：SDK 头文件有 `void OnConfirm(bool bConfirm);`（生成器漏方法）→ 补声明 +
+    NativeExt2 占位实现（record-only：GPBRecompOnConfirmCalls / GPBRecompLastOnConfirm）。
+    同时把 OnConfirmFromUI 加上 UFUNCTION（FScriptDelegate.BindUFunction 需要反射）。
+  - 6624 NotifyOnConfirmMessageShowUp(const FConfirmInfo& info) → [6584..7034] 的 pushexec 栈流程：
+    等价于「IsValid(ConfirmPage) 否则 Create(Card_ConfirmPage_C, GetPlayerController(0)) → 若 !IsInViewport
+    则 AddToViewport(0) → bind OnConfirmFromUI → ConfirmPage->Set_Info(info 7 字段 + delegate)」。
+    （pushexec 6785/6980 是实现「若干步后继续」的顺序控制；按语义重排成上面的 if/else 顺序。）
+    成员：FConfirmInfo K2Node_Event_info；签名改成带 const FConfirmInfo&。
+- 附带修一个 smoke 既有隐患：`FPBEventAttackDetailInfo Info;` 未初始化，本轮重新编译后栈垃圾让
+  Hit_Target_Handle 的 Cast<APBCharacter>(VictimObject) 崩（0x28）；改成 `Info = {}` 零初始化。
+- 实测：UBT exit 0；-world smoke RESULT 0 fail；新断言 `freecam-multicast=1`（Entering/Leaving 各 1）、
+  `onconfirm-route=1`（OnConfirmFromUI(true) → 占位计数 +1 且值 true）。
+- 边界：6624 的完整流程在 smoke 里无法安全跑：Create 的 ConfirmPage 调 AddToViewport 会触发
+  UCard_ConfirmPage 的 Construct/ShowIn 路径 → ExecuteUbergraph_Card_ConfirmPage L_15 的
+  HasFocusedDescendants() 在无真实 Slate widget 树的 smoke 里访问违例（崩溃）。所以 6624 只做了编译级
+  与流程语义复原，没在 smoke 里实际调用；这是「无 widget 生命周期」的已知边界，不是接线缺失。
+
+### 补充：本轮之前的两个 patch 脚本坑
+- patch 42 把 UPBPromptManager 的 base 改成 ULocalPlayerSubsystem 后，重跑脚本时 patch 17 的锚点字符串
+  （class UPBPromptManager : public UObject）匹配不到 → 给 patch 17 加 base 兼容（先试 ULocalPlayerSubsystem
+  再试 UObject）。脚本已幂等复跑通过。
