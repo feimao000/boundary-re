@@ -47,6 +47,8 @@ extern bool GPBRecompLastOnConfirm;
 extern int32 GPBRecompChangeToSeeMeshCalls;
 extern bool GPBRecompLastChangeToSeeMesh;
 extern int32 GPBRecompSetNormalNavCalls;
+extern int32 GPBRecompPCAimSensClearUpCalls;
+extern int32 GPBRecompPCAimSensClearDownCalls;
 
 UPBRecompSmokeCommandlet::UPBRecompSmokeCommandlet()
 {
@@ -487,6 +489,14 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 					const bool bHaveNoInputOK = (PCB->HasInput == false);
 					Out += FString::Printf(TEXT("WORLD PC_BP round16 hasinput=%d havenoinput=%d (want 1)\n"),
 						bHasInputOK ? 1 : 0, bHaveNoInputOK ? 1 : 0);
+					// round 17: aim-sensitivity input action release handlers (K2_ClearTimer)
+					const int32 AimUp0 = GPBRecompPCAimSensClearUpCalls;
+					const int32 AimDown0 = GPBRecompPCAimSensClearDownCalls;
+					PCB->InpActEvt_AddAimSensitivity_K2Node_InputActionEvent();    // -> 7638 clear "SetADSSensitivityUp"
+					PCB->InpActEvt_ReduceAimSensitivity_K2Node_InputActionEvent(); // -> 7481 clear "SetADSSensitivityDown"
+					const bool bAimSensOK = (GPBRecompPCAimSensClearUpCalls == AimUp0 + 1) && (GPBRecompPCAimSensClearDownCalls == AimDown0 + 1);
+					Out += FString::Printf(TEXT("WORLD PC_BP round17 aimsens-clear up=%d down=%d ok=%d (want 1/1/1)\n"),
+						(GPBRecompPCAimSensClearUpCalls - AimUp0), (GPBRecompPCAimSensClearDownCalls - AimDown0), bAimSensOK ? 1 : 0);
 					PCB->BP_NotifyStopThreePersonCamera();        // GetPBCharacter placeholder null -> guards skip
 					TSubclassOf<UUserWidget> BoardOut = nullptr;
 					PCB->GetBattleMatchBoardClass(BoardOut);      // GS null-safe

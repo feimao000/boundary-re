@@ -1229,3 +1229,22 @@ k2disasm_all.script_of 的导出头解析直接取 script。
 - smoke：`round16 hasinput=1 havenoinput=1 (want 1)`（HasInput false→ServerHasInput→true→ServerHaveNoInput→false）。
 - UBT exit 0；-world smoke RESULT 0 fail。switch 25 个 case 全为真实 entry。
 - 现状 25/46，剩 21。
+
+## F 深水区 round 17：aim-sensitivity 输入事件 2 entry + 偏移规律交叉验证（2026-12-18 19:5x）
+
+- 接线 7481 InpActEvt_ReduceAimSensitivity → [7441]（Key_4）→ jump 6081 → 按 −40 偏移换算 = [6041]
+  `K2_ClearTimer(this, "SetADSSensitivityDown")`。
+  7638 InpActEvt_AddAimSensitivity → [7598]（Key_6）→ jump 5993 → [5957]
+  `K2_ClearTimer(this, "SetADSSensitivityUp")`。
+  语义与相机灵敏度事件完全对称（922→ClearTimer Down + IsGamePlaying→SetCameraSensitivityDown；
+  3595→ClearTimer Up）✓。smoke 计数 GPBRecompPCAimSensClear{Up,Down}Calls（switch case 里 ++）。
+- **用 −40 偏移交叉验证了 round10/13 的 7450/7455**：按 −40，
+  7450→[7410] = `jump 7435` → 7435−40=7395 = [7395] StartControlledPawnThridPersonCamera（=我们现在的 case 效果）；
+  7455→[7415] = `jump 7408` → 7408−40=7368 = [7368] BP_NotifyStopThreePersonCamera。
+  所以现在的 case 只是把 jump 块内联了，行为等价 ✓（不必改）。
+- 仍待复核：5894/5895（现在对到 [5890]，偏移 +4 不符规律）；5602→[5570]（+32 尚可信）、
+  5741→[5729]（+12 可疑，按 +32~40 可能应落在 [5709] CloseWideget.Broadcast 或 [5672] RemoveFromParent 块）。
+  本轮未改，留待下一轮用 −40 规律逐条判定。
+- smoke：`round17 aimsens-clear up=1 down=1 ok=1 (want 1/1/1)`。
+- UBT exit 0；-world smoke RESULT 0 fail。switch 27 个 case 全为真实 entry。
+- 现状 27/46，剩 19。

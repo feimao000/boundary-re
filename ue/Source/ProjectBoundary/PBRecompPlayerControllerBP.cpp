@@ -21,6 +21,10 @@
 
 DEFINE_LOG_CATEGORY_STATIC(LogPBRecompPCBP, Log, All);
 
+// smoke-visible call records for the round-17 aim-sensitivity input actions
+int32 GPBRecompPCAimSensClearUpCalls = 0;
+int32 GPBRecompPCAimSensClearDownCalls = 0;
+
 // ---- camera helpers shared by the restored bodies ----
 
 static FRotator PBForwardToRotator(const FVector& Forward)
@@ -507,8 +511,8 @@ void APlayerController_BP_C::BP_UpdateThreePersonCamera() {}
 // ---- round 6 routing functions (ubergraph entries; two are wired with strongly-mapped blocks) ----
 
 void APlayerController_BP_C::CloseOptionMenu() { ExecuteUbergraph_PlayerController_BP(5741); }
-void APlayerController_BP_C::InpActEvt_AddAimSensitivity_K2Node_InputActionEvent() {}
-void APlayerController_BP_C::InpActEvt_ReduceAimSensitivity_K2Node_InputActionEvent() {}
+void APlayerController_BP_C::InpActEvt_AddAimSensitivity_K2Node_InputActionEvent() { ExecuteUbergraph_PlayerController_BP(7638); }
+void APlayerController_BP_C::InpActEvt_ReduceAimSensitivity_K2Node_InputActionEvent() { ExecuteUbergraph_PlayerController_BP(7481); }
 void APlayerController_BP_C::InpActEvt_U_K2Node_InputKeyEvent() {}
 void APlayerController_BP_C::InpActEvt_Y_K2Node_InputKeyEvent() {}
 void APlayerController_BP_C::ServerHasInput() { ExecuteUbergraph_PlayerController_BP(6312); }
@@ -620,6 +624,15 @@ void APlayerController_BP_C::ExecuteUbergraph_PlayerController_BP(int32 EntryPoi
 	case 5894: // NotifyStartWarmUp -> [5890..5900] SetNormalNavigationConfig()
 	case 5895: // NotifyEndWarmUp   -> same block [5890] SetNormalNavigationConfig()
 		SetNormalNavigationConfig();
+		break;
+	// ---- round 17: aim-sensitivity input action releases (key var evidence: Key_4/Key_6) ----
+	case 7481: // InpActEvt_ReduceAimSensitivity -> [7441] Key_4 -> jump 6081 -> [6041] K2_ClearTimer("SetADSSensitivityDown")
+		++GPBRecompPCAimSensClearDownCalls;
+		UKismetSystemLibrary::K2_ClearTimer(this, FString(TEXT("SetADSSensitivityDown")));
+		break;
+	case 7638: // InpActEvt_AddAimSensitivity -> [7598] Key_6 -> jump 5993 -> [5957] K2_ClearTimer("SetADSSensitivityUp")
+		++GPBRecompPCAimSensClearUpCalls;
+		UKismetSystemLibrary::K2_ClearTimer(this, FString(TEXT("SetADSSensitivityUp")));
 		break;
 	// ---- round 16: input-state flag setters ----
 	case 6312: // ServerHasInput -> [6272..6283] HasInput := true

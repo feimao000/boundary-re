@@ -155,3 +155,10 @@ popexec 之后通常是下一个独立 flow 的起点（很多入口块 ≤ 3 �
 - 若 +40 成立：7455→[7415] jump 7408→[7395] StartControlledPawnThridPersonCamera（Stop→Start?可疑）；
   7450→[7410] jump 7435→popexec（空）；7460→[7420] ClearScreenFX；7475→[7435] popexec；
   5907/5912→[5863] bWarmupEnd=true；5933→[5890] SetNormalNavigationConfig。
+
+## round 17 更新：7481/7638 aim-sensitivity 输入事件；−40 偏移模型交叉验证
+- 7481 InpActEvt_ReduceAimSensitivity → Key_4 → jump 6081 → (−40) [6041] K2_ClearTimer("SetADSSensitivityDown")
+- 7638 InpActEvt_AddAimSensitivity → Key_6 → jump 5993 → (−40) [5957] K2_ClearTimer("SetADSSensitivityUp")
+- 交叉验证 7450/7455：entry→[7410]/[7415] 两个 jump 块 → 目标−40 分别是 [7395]/[7368]，与现有 case 效果一致（等价内联）✓。
+- 仍待复核：5894/5895→[5890]（+4），5741→[5729]（+12）。
+- smoke round17 aimsens-clear up=1 down=1 ok=1；27/46 wired，剩 19。
