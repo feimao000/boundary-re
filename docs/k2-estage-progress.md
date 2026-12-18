@@ -1467,3 +1467,15 @@ k2disasm_all.script_of 的导出头解析直接取 script。
 - 阻塞点：三个 FName 全局（0x145C889D0 / 0x145C889E0 / 0x145C889A8，文件里读出来的 8 字节不像 FName 也不像指针，
   应是运行时初始化的）无法解析出 event 名字；没有 name pool dump。→ 暂不能写实现（写出来只能猜名字）。
 - 无源码改动；UBT exit 0 + -world smoke RESULT 0 fail 回归。
+
+## native 占位真实化 round 5：SaveGameData（确证空函数）+ GetOnDeathWidget 实装（2026-12-18 21:1x）
+
+- `APBPlayerController::SaveGameData`：native 行给的 0x86AFF0，capstone 反汇编 = **单条 `ret 0`**（空函数）。
+  → shipping 构建里它就是 no-op；去掉 placeholder UE_LOG，保留空实现（注释写明依据）。
+- `APBPlayerController::GetOnDeathWidget`：native 0x15B0EA0 = `add rcx,0x7b4 ; jmp 0x141BE1AA0`，
+  0x141BE1AA0 反汇编是 TWeakObjectPtr::Get（object index/serial 表查找）。SDK schema 里 offset 0x7b4 的字段 =
+  `OptionWidget : TWeakObjectPtr<UPBUserWidget>`（恰好吻合）→ 实现 `return OptionWidget.Get();`。
+- smoke：`WORLD PC_BP native-round5 getondeathwidget=1 (want 1)`：
+  NewObject<UPBUserWidget> 赋给 PCB->OptionWidget → GetOnDeathWidget() 返回同一指针；置 null 后返回 null。
+- 实测：UBT exit 0；`-world` smoke RESULT 0 fail（round21 matchend 断言仍 1——EventOnMatchEnd 里 GetOnDeathWidget
+  现在读 OptionWidget（smoke 中为 null）→ 仍走空守卫）。

@@ -606,6 +606,16 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 						bDeviceOK = bKbFalse && bKbTrue && bDsTrue && bDsFalse;
 					}
 					Out += FString::Printf(TEXT("WORLD PC_BP native-round3 device-fallback=%d (want 1)\n"), bDeviceOK ? 1 : 0);
+					// native round5: GetOnDeathWidget returns OptionWidget (TWeakObjectPtr @0x7b4).Get()
+					bool bOnDeathWidgetOK = false;
+					{
+						UPBUserWidget* FakeDeathWidget = NewObject<UPBUserWidget>(PCB);
+						PCB->OptionWidget = FakeDeathWidget;
+						bOnDeathWidgetOK = (PCB->GetOnDeathWidget() == FakeDeathWidget);
+						PCB->OptionWidget = nullptr;
+						bOnDeathWidgetOK = bOnDeathWidgetOK && (PCB->GetOnDeathWidget() == nullptr);
+					}
+					Out += FString::Printf(TEXT("WORLD PC_BP native-round5 getondeathwidget=%d (want 1)\n"), bOnDeathWidgetOK ? 1 : 0);
 					PCB->Destroy();
 					Out += FString::Printf(TEXT("WORLD PC_BP IsGamePlaying=%d IsShowGameOption=%d KillCamTarget-zero=%d outline-toggle=%d/%d killcam-cluster=%d/%d startTP=%d scoreboard-destruct=%d prompt-exit-record=%d freecam-multicast=%d onconfirm-route=%d sensitivity-record=%d (want 1) StopThreePerson+GetBattleMatchBoard OK\n"),
 						bPlayingOK ? 1 : 0, bOptionOK ? 1 : 0, bTargetOK ? 1 : 0, bOutlineOK ? 1 : 0, bOutlineOK2 ? 1 : 0,

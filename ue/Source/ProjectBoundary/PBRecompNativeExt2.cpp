@@ -118,14 +118,16 @@ void APBPlayerController::StartKillCamera(float DelayTime)
 
 UPBUserWidget* APBPlayerController::GetOnDeathWidget()
 {
-	// TODO(F): native PBPlayerController::GetOnDeathWidget not reconstructed (SDK 8249); null keeps the BP guards faithful.
-	return nullptr;
+	// native 0x15B0EA0: `add rcx,0x7b4 ; jmp 0x141BE1AA0` and 0x141BE1AA0 = TWeakObjectPtr::Get
+	// (object index/serial table lookup). SDK field at offset 0x7b4 = OptionWidget,
+	// TWeakObjectPtr<UPBUserWidget>. => return OptionWidget.Get().
+	return OptionWidget.Get();
 }
 
 void APBPlayerController::SaveGameData()
 {
-	// TODO(F): native PBPlayerController::SaveGameData not reconstructed (SDK 8322); record-only no-op.
-	UE_LOG(LogPBRecompNativeExt, Log, TEXT("APBPlayerController::SaveGameData (placeholder)"));
+	// native 0x86AFF0 = **`ret 0`** (single instruction): this build's SaveGameData is an empty
+	// no-op. Kept empty to match the shipping binary (no placeholder log anymore).
 }
 
 void APBPlayerController::UnBindGameInputComponetKey()
