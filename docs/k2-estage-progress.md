@@ -1680,3 +1680,18 @@ MaxAirTightnessPtr、AirTightnessPercentageFactor、WeaponPartMgr、CurrentBGMus
   方法步骤与陷阱（native_rva 假目标列表、thunk-only 行、PBGenerated 两份差异、BP 子类 shadow）、
   17 个已完成函数清单（含 native 地址）、剩余候选的 callee 地址与已读到的结构。
 - 供后续 session 接力用。本轮无源码改动。
+
+## native 占位真实化 round 19：终章（2026-12-18 23:3x）
+
+马拉松收尾（goal-53f6060a，19/20 轮）：
+- 净成果：**17 个 native 占位按反汇编还原实现**（清单见 docs/k2-native-marathon-handoff.md），每个都有 smoke 行为断言
+  `native-roundN ...=1`，每轮 UBT exit 0 + `-world` smoke RESULT 0 fail；round 17 还跑了 default / -world / -world -pcr /
+  -world -lp 四模式全 RESULT 0 fail。
+- 产出工具：RE/out/native_lookup.py（repo 有副本）；capstone 反汇编套路（disasm_rva.py）。
+- 补齐的 PBGenerated 字段（名字按语义猜，注释注明 offset）：bGameServerJoinable、AimingRatio、
+  MaxAirTightnessPtr、AirTightnessPercentageFactor、WeaponPartMgr、CurrentBGMusicFadeVolume/Speed/BGMusicFadeFlags。
+- 剩余 40 个 TODO 占位分 4 类阻塞（FName 不可解 / 大本体未切 / 音频依赖缺失 / BP asset 缺失），已全部写进
+  docs/k2-estage-progress.md round15 盘点 + docs/k2-native-marathon-handoff.md（含候选 callee 地址）。
+- 下一阶段建议：按 handoff 文档接 OnConfirm（FUN_1415B7250）/ ExitTutorialPopUp / StartKillCamera 等大件；
+  或回到 6624 ConfirmPage 的 Slate/PIE 验证（round22/23 的 -lp 链 + -lpconfirm 崩溃边界）。
+- 本轮无源码改动。goal 收尾。
