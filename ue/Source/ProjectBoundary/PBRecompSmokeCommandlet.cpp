@@ -16,6 +16,7 @@
 #include "PBRecompPBLocalPlayerBP.h"
 #include "PBRecompPBGameStateTutorialsBP.h"
 #include "PBRecompBlackFader.h"
+#include "PBRecompUMGSTDText.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogPBRecompSmoke, Log, All);
 
@@ -80,7 +81,11 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 
 		UKillerInfoShowDemo_C* K = NewObject<UKillerInfoShowDemo_C>(GetTransientPackage(), NAME_None, RF_Transient);
 		K->ExecuteUbergraph_KillerInfoShowDemo(10);
+		K->UMG_STD_Text = NewObject<UUMG_STD_Text_C>(K);
 		K->UpdateContent(nullptr);
+		Out += FString::Printf(TEXT("CALL STD_Text content-has-value=%d\n"), K->UMG_STD_Text->TextContent.IsEmpty() ? 0 : 1);
+		K->UMG_STD_Text->UpdateText(NSLOCTEXT("PBRecomp", "KillerName", "killer name"), true);
+		Out += FString::Printf(TEXT("CALL STD_Text UpdateText(upper) -> has-value=%d upper-ok=%d\n"), K->UMG_STD_Text->TextContent.IsEmpty() ? 0 : 1, K->UMG_STD_Text->TextContent.ToString().Equals(TEXT("KILLER NAME")) ? 1 : 0);
 		Out += TEXT("CALL OK KillerInfoShowDemo::ExecuteUbergraph(10), UpdateContent(nullptr)\n");
 
 		UPBLocalPlayer_BP_C* L = NewObject<UPBLocalPlayer_BP_C>(GetTransientPackage(), NAME_None, RF_Transient);

@@ -482,3 +482,21 @@ entries 1000, 1256, 2112, 2236, 2251, 2353, 2368, 2383, 2551, 2587, 2592, 2597�
   （Create 用 GI 做 context 会返回 null，用 UWorld 做 context 正常。）
 - 这是第一个从「空壳 stub」变成「真实现」的被调用类；同法可继续：UMG_STD_Text（6KB，最小）、
   CountDown、Card_ConfirmPage、Effect_*、UMG_WaterMark、UMG_CommonSetting(_InRange)、UMG_Chat_InMatching。
+
+
+## F 第十二步：UMG_STD_Text 完整还原并替换 stub（2026-12-18 12:2x）
+- 字节码全还原（5 函数 + ubergraph 9 语句）：
+  - UpdateText(InText, ForceUpperCase)：`TextContent = ForceUpperCase ? TextToUpper(InText) : InText; TextMain->SetText(TextContent)`（switch-select 两分支）
+  - UpdateFont(InFontInfo, Justification)：TextMain->SetFont + SetJustification
+  - UpdateShadow(InShadowOffset, InShadowColorAndOpacity)：TextMain->SetShadowOffset + SetShadowColorAndOpacity
+  - ubergraph(10, PreConstruct 进)：按序 UpdateFont → UpdateText → RetainerText->SetRetainRendering(FX_RenderAsLabelWithHollowText) + SetEffectMaterial(HollowLableMat) → UpdateShadow
+  - 成员（SDK 布局）：TextMain(UTextBlock*), RetainerText(URetainerBox*), TextContent(FText), FX_ForceUpperCase, InFontInfo(FSlateFontInfo), FX_RenderAsLabelWithHollowText, HollowLableMat(UMaterialInterface*), TextJustify(ETextJustify), ShadowOffset(FVector2D), ShadowColor(FLinearColor)
+- `PBRecompUMGSTDText.h/.cpp` 从最小 stub 扩成真实现（NativePreConstruct→ubergraph(10)）；
+  UHT 坑：ETextJustify::Type 不能直接做 UPROPERTY → TEnumAsByte；
+  引擎差异：UTextBlock::SetText 按值、SetShadowColorAndOpacity 直接吃 FLinearColor。
+- 连带修正：KillerInfoShowDemo::UpdateContent 里的 `UMG_STD_Text->UpdateText(...)` 加 null 保护
+  （BP 保证它是编译好的子控件；C++ 移植后为 null —— 空壳时代 this=null 也不崩，真实现必须保护）。
+- smoke 实测：
+  - UpdateContent(nullptr) → IsValid 早退（content-has-value=0，符合字节码语义）
+  - 直接 `UpdateText(NSLOCTEXT(...,"killer name"), true)` → **has-value=1 upper-ok=1**（TextToUpper 真跑）
+  - build exit 0，RESULT 0 fail

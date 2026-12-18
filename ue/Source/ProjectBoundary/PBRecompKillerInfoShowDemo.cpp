@@ -41,7 +41,11 @@ void UKillerInfoShowDemo_C::UpdateContent(APBPlayerState* KillerPlayerState)
 	if (!(CallFunc_IsValid_ReturnValue)) goto L_345;
 	CallFunc_GetPlayerName_ReturnValue = KillerPlayerState->GetPlayerName();
 	CallFunc_Conv_StringToText_ReturnValue = UKismetTextLibrary::Conv_StringToText(CallFunc_GetPlayerName_ReturnValue);
-	UMG_STD_Text->UpdateText(CallFunc_Conv_StringToText_ReturnValue, false);
+	// BP guarantees UMG_STD_Text is its compiled sub-widget; the C++ port leaves it null until wired.
+	if (UMG_STD_Text)
+	{
+		UMG_STD_Text->UpdateText(CallFunc_Conv_StringToText_ReturnValue, false);
+	}
 	CallFunc_GetDataTableRowFromName_ReturnValue = UDataTableFunctionLibrary::GetDataTableRowFromName(DT_CharacterDefinition, KillerPlayerState->PossessedCharacterId, CallFunc_GetDataTableRowFromName_OutRow);
 	if (!(CallFunc_GetDataTableRowFromName_ReturnValue)) goto L_345;
 	RoleIcon->SetBrushFromSoftTexture(CallFunc_GetDataTableRowFromName_OutRow.Description.SmallTexture, false);
