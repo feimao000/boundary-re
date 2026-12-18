@@ -24,6 +24,9 @@
 #include "Camera/PlayerCameraManager.h"
 #include "CommonActivatableWidget.h"
 #include "CommonActivatableWidgetSwitcher.h"
+#include "GameFramework/GameState.h"
+#include "CommonActivatableWidgetSwitcher.h"
+#include "GameFramework/GameState.h"
 #include "CommonButtonBase.h"
 #include "CommonRichTextBlock.h"
 #include "CommonUserWidget.h"
@@ -15669,6 +15672,8 @@ class UPBCustomizeUIManager : public UObject
 {
 	GENERATED_BODY()
 public:
+	// F-stage: restored from Dumper SDK (generator omitted methods; placeholder impl)
+	void ExitRange(float ExitRangeLevelDelayTime);
 	UPROPERTY(EditAnywhere)
 	EPBCustomizeLevel CurrentCustomizeLevel;
 };
@@ -18106,6 +18111,10 @@ class UPBMainMenuManager : public ULocalPlayerSubsystem
 	GENERATED_BODY()
 public:
 	// E-stage: restored from Dumper SDK (generator omitted methods; placeholder impl)
+	void ReturnPrevious(class UCommonActivatableWidget* CurrentWidget);
+	// F-stage: restored from Dumper SDK (generator omitted methods; placeholder impl)
+	void PushInGameMenu(TSubclassOf<class UCommonActivatableWidget> ActivatableWidgetClass);
+	// E-stage: restored from Dumper SDK (generator omitted methods; placeholder impl)
 	void InGameReturnPrevious(class UCommonActivatableWidget* CurrentWidget);
 	void ReturnPrevious(class UCommonActivatableWidget* CurrentWidget);
 	UPROPERTY(EditAnywhere)
@@ -18645,10 +18654,15 @@ public:
 };
 
 UCLASS()
-class UPBOptions : public UObject
+class UPBOptions : public UEngineSubsystem
 {
 	GENERATED_BODY()
 public:
+	// F-stage: restored from Dumper SDK (generator omitted methods; placeholder impls)
+	EInputDevice GetCurrentActivateInputDevice(bool bOnlyGamepad);
+	TArray<FKey> GetKeysOfInput(FName Input, float AxisScale, bool bUseSpecificDevice, EInputDevice SpecificInputDevice);
+	void ResetGameUserSettings(FName OptionName, EPBOptionsTypes Type);
+	void ResetInputKey(EInputDevice InputDevice, FName InputName);
 	UPROPERTY(EditAnywhere)
 	EInputDevice CurrentInputDevice;
 	UPROPERTY(EditAnywhere)
@@ -19126,6 +19140,9 @@ class UPBPromptManager : public UObject
 {
 	GENERATED_BODY()
 public:
+	// F-stage: restored from Dumper SDK (generator omitted methods; placeholder impl)
+	// F-stage: SDK signature is TDelegate<void(int32)>; FScriptDelegate is the port approximation
+	void PopUp(const class FText& MenuTitle, const class FText& MenuDescription, const TArray<class FText>& OptionTexts, const class FScriptDelegate& InPromptOptionClick);
 };
 
 UCLASS()
@@ -19493,6 +19510,13 @@ class UPBSettingWidget : public UPBUserWidget
 {
 	GENERATED_BODY()
 public:
+	// F-stage: restored from Dumper SDK (generator omitted methods; placeholder impls)
+	void TrySave();
+	void TryBack();
+	void TryReset();
+	void HandleLeaveOptionList();
+	// F-stage: SDK signature is TDelegate<void()>; FScriptDelegate is the port approximation
+	void CheckNeedToSave(const class FScriptDelegate& InHoldEvent);
 };
 
 UCLASS()
@@ -19790,6 +19814,21 @@ class UPBSoundManager : public UObject
 {
 	GENERATED_BODY()
 public:
+	// F-stage: restored from Dumper SDK (generator omitted methods; record-only impls -
+	// the audio backend is absent in this port, documented in k2-estage-progress.md)
+	void ClearAllSoundsAndVoices();
+	void ContinueToPlayCurrentBGMusic();
+	void PauseCurrentBGMusic();
+	void StopCurrentBGMusic();
+	void StopInGameSoundByEventGroup(FName InEventGroup);
+	void TriggerEvent_CharacterSound2D(const FName InSoundEventID);
+	void TriggerEvent_CharacterSoundAttached(const FName InSoundEventID, class USceneComponent* AttachComponent, float VolumeMultiplier, float PitchMultiplier);
+	void TriggerEvent_GameMusic(FName InMusicID);
+	void TriggerEvent_InGameSoundAtLocation(const FName InSoundEventID, FName InEventGroup, const FVector& InLocation);
+	void TriggerEvent_InGameSoundAttached(const FName InSoundEventID, FName InEventGroup, class USceneComponent* AttachComponent, EAttachLocation LocationType);
+	void TriggerEvent_UISound(const FName InSoundEventID);
+	void TriggerOtherSoundEvent(FName InSoundEventID);
+	void TriggerRoleSoundEvent(FName InSoundEventID, EPBRole InRoleType, class APBCharacter* InSpeaker);
 	UPROPERTY(EditAnywhere)
 	TArray<USoundBase*> AllSounds;
 	UPROPERTY(EditAnywhere)

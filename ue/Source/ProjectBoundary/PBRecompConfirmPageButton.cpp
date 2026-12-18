@@ -1,4 +1,4 @@
-// E-stage port of BP class ConfirmPageButton_C (from K2 rewrite / SDK type map).
+﻿// E-stage port of BP class ConfirmPageButton_C (from K2 rewrite / SDK type map).
 #include "PBRecompConfirmPageButton.h"
 
 #include "Components/Overlay.h"
@@ -10,6 +10,7 @@
 #include "Kismet/GameplayStatics.h"
 #include "GameFramework/PlayerController.h"
 #include "PBRecompStubs.h"
+#include "PBRecompFLPlaySoundFunction.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogPBRecompCPButton, Log, All);
 
@@ -243,3 +244,4 @@ L_2619: // SetBottonText body
 L_2692:
 	return;
 }
+

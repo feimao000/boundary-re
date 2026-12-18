@@ -1,4 +1,4 @@
-// E-stage port of BP class Effect_WinBoard_C (from K2 rewrite / SDK type map).
+﻿// E-stage port of BP class Effect_WinBoard_C (from K2 rewrite / SDK type map).
 // Hand-transcribed from the full 111-statement ubergraph dump (offsets kept as comments).
 #include "PBRecompEffectWinBoard.h"
 
@@ -13,6 +13,7 @@
 #include "GameFramework/PlayerState.h"
 #include "GameFramework/PlayerController.h"
 #include "PBRecompStubs.h"
+#include "PBRecompFLPlaySoundFunction.h"
 #include "PBRecompNativeGetters.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogPBRecompWinBoard, Log, All);
@@ -23,7 +24,7 @@ static void PBSoundWB(UObject* WorldContext, FName EventID)
 	UFL_PlaySoundFunction_C::TriggerEvent_GameMusic(EventID, WorldContext);
 }
 
-static FText PBTeamTitleText(bool bForceTeamA)
+static FText PBTeamTitleTextWin(bool bForceTeamA)
 {
 	// BP: text table /Game/StringTable/Localization/System/Match.Match -> System_Match_ForceA.Title / System_Match_ForceB.Title
 	return FText::FromStringTable(FName(TEXT("/Game/StringTable/Localization/System/Match.Match")),
@@ -165,13 +166,13 @@ L_1307: // [1307] Construct cascade
 		// [1546] team titles depend on the player's team enum (0 vs rest)
 		if (PBGetTeamEnum(PS_Ctx) == 0)
 		{
-			AllyTeamName_Text = PBTeamTitleText(true);
-			EnemyTeamName_Text = PBTeamTitleText(false);
+			AllyTeamName_Text = PBTeamTitleTextWin(true);
+			EnemyTeamName_Text = PBTeamTitleTextWin(false);
 		}
 		else
 		{
-			AllyTeamName_Text = PBTeamTitleText(false);
-			EnemyTeamName_Text = PBTeamTitleText(true);
+			AllyTeamName_Text = PBTeamTitleTextWin(false);
+			EnemyTeamName_Text = PBTeamTitleTextWin(true);
 		}
 		{ if (FlowStack.Num() > 0) { FlowPC = FlowStack.Pop(); goto Dispatch; } goto L_2953; }
 	}
@@ -216,3 +217,5 @@ L_2499: // [2483] logos by team id + result music
 L_2953:
 	return;
 }
+
+

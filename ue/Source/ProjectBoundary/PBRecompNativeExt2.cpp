@@ -1,6 +1,20 @@
 // E-stage: placeholder implementations for native methods omitted by PBGenerated.h (Tutorials port).
+// F deep-water stage: added UPBSettingWidget / UPBPromptManager / UPBOptions / UPBSoundManager /
+// UPBCustomizeUIManager / UPBMainMenuManager surfaces used by the newly ported BP classes.
 #include "CoreMinimal.h"
 #include "PBGenerated.h"
+#include "Engine/Engine.h"
+
+DEFINE_LOG_CATEGORY_STATIC(LogPBRecompNativeExt, Log, All);
+
+// smoke-visible call records (extern'd by PBRecompSmokeCommandlet.cpp)
+int32 GPBRecompSoundUISoundCalls = 0;
+FName GPBRecompLastUISoundID;
+int32 GPBRecompGameMusicCalls = 0;
+FName GPBRecompLastMusicID;
+int32 GPBRecompPBOptionsResetCalls = 0;
+int32 GPBRecompPopUpCalls = 0;
+FText GPBRecompLastPopUpTitle;
 
 void UPBWidget::UpdateMemberIcons()
 {
@@ -25,4 +39,150 @@ void UPBMainMenuManager::InGameReturnPrevious(UCommonActivatableWidget* CurrentW
 void UPBMainMenuManager::ReturnPrevious(UCommonActivatableWidget* CurrentWidget)
 {
 	// TODO(E): native UPBMainMenuManager::ReturnPrevious not reconstructed; navigation back is a no-op.
+}
+
+// ---- F deep-water stage ----
+
+void UPBSettingWidget::TrySave()
+{
+	// TODO(F): native UPBSettingWidget::TrySave not reconstructed; save is a no-op.
+	UE_LOG(LogPBRecompNativeExt, Log, TEXT("UPBSettingWidget::TrySave (placeholder)"));
+}
+
+void UPBSettingWidget::TryBack()
+{
+	// TODO(F): native UPBSettingWidget::TryBack not reconstructed; placeholder.
+	UE_LOG(LogPBRecompNativeExt, Log, TEXT("UPBSettingWidget::TryBack (placeholder)"));
+}
+
+void UPBSettingWidget::TryReset()
+{
+	// TODO(F): native UPBSettingWidget::TryReset not reconstructed; placeholder.
+	UE_LOG(LogPBRecompNativeExt, Log, TEXT("UPBSettingWidget::TryReset (placeholder)"));
+}
+
+void UPBSettingWidget::HandleLeaveOptionList()
+{
+	// TODO(F): native UPBSettingWidget::HandleLeaveOptionList not reconstructed; placeholder.
+}
+
+void UPBSettingWidget::CheckNeedToSave(const FScriptDelegate& InHoldEvent)
+{
+	// TODO(F): native UPBSettingWidget::CheckNeedToSave not reconstructed; the save-hold callback is dropped.
+}
+
+void UPBPromptManager::PopUp(const FText& MenuTitle, const FText& MenuDescription, const TArray<FText>& OptionTexts, const FScriptDelegate& InPromptOptionClick)
+{
+	// TODO(F): native UPBPromptManager::PopUp not reconstructed; records the call for smoke evidence.
+	++GPBRecompPopUpCalls;
+	GPBRecompLastPopUpTitle = MenuTitle;
+	UE_LOG(LogPBRecompNativeExt, Log, TEXT("UPBPromptManager::PopUp '%s' options=%d (placeholder)"), *MenuTitle.ToString(), OptionTexts.Num());
+}
+
+EInputDevice UPBOptions::GetCurrentActivateInputDevice(bool bOnlyGamepad)
+{
+	// TODO(F): native device detection not reconstructed; returns the CurrentInputDevice field.
+	return CurrentInputDevice;
+}
+
+TArray<FKey> UPBOptions::GetKeysOfInput(FName Input, float AxisScale, bool bUseSpecificDevice, EInputDevice SpecificInputDevice)
+{
+	// TODO(F): native input rebind tables not reconstructed; empty key list.
+	return TArray<FKey>();
+}
+
+void UPBOptions::ResetGameUserSettings(FName OptionName, EPBOptionsTypes Type)
+{
+	// TODO(F): native reset not reconstructed; records the call for smoke evidence.
+	++GPBRecompPBOptionsResetCalls;
+	UE_LOG(LogPBRecompNativeExt, Log, TEXT("UPBOptions::ResetGameUserSettings '%s' type=%d (placeholder)"), *OptionName.ToString(), (int32)Type);
+}
+
+void UPBOptions::ResetInputKey(EInputDevice InputDevice, FName InputName)
+{
+	// TODO(F): native reset not reconstructed; records the call for smoke evidence.
+	++GPBRecompPBOptionsResetCalls;
+	UE_LOG(LogPBRecompNativeExt, Log, TEXT("UPBOptions::ResetInputKey dev=%d '%s' (placeholder)"), (int32)InputDevice, *InputName.ToString());
+}
+
+void UPBSoundManager::ClearAllSoundsAndVoices()
+{
+	// TODO(F): audio backend absent; record-only.
+	++GPBRecompSoundUISoundCalls; // any clearing counts as a sound-manager call
+}
+
+void UPBSoundManager::ContinueToPlayCurrentBGMusic()
+{
+	// TODO(F): audio backend absent; record-only.
+}
+
+void UPBSoundManager::PauseCurrentBGMusic()
+{
+	// TODO(F): audio backend absent; record-only.
+}
+
+void UPBSoundManager::StopCurrentBGMusic()
+{
+	// TODO(F): audio backend absent; record-only.
+}
+
+void UPBSoundManager::StopInGameSoundByEventGroup(FName InEventGroup)
+{
+	// TODO(F): audio backend absent; record-only.
+}
+
+void UPBSoundManager::TriggerEvent_CharacterSound2D(const FName InSoundEventID)
+{
+	// TODO(F): audio backend absent; record-only.
+}
+
+void UPBSoundManager::TriggerEvent_CharacterSoundAttached(const FName InSoundEventID, USceneComponent* AttachComponent, float VolumeMultiplier, float PitchMultiplier)
+{
+	// TODO(F): audio backend absent; record-only.
+}
+
+void UPBSoundManager::TriggerEvent_GameMusic(FName InMusicID)
+{
+	++GPBRecompGameMusicCalls;
+	GPBRecompLastMusicID = InMusicID;
+	UE_LOG(LogPBRecompNativeExt, Log, TEXT("UPBSoundManager::TriggerEvent_GameMusic '%s' (record-only, no audio backend)"), *InMusicID.ToString());
+}
+
+void UPBSoundManager::TriggerEvent_InGameSoundAtLocation(const FName InSoundEventID, FName InEventGroup, const FVector& InLocation)
+{
+	// TODO(F): audio backend absent; record-only.
+}
+
+void UPBSoundManager::TriggerEvent_InGameSoundAttached(const FName InSoundEventID, FName InEventGroup, USceneComponent* AttachComponent, EAttachLocation::Type LocationType)
+{
+	// TODO(F): audio backend absent; record-only.
+}
+
+void UPBSoundManager::TriggerEvent_UISound(const FName InSoundEventID)
+{
+	++GPBRecompSoundUISoundCalls;
+	GPBRecompLastUISoundID = InSoundEventID;
+	UE_LOG(LogPBRecompNativeExt, Log, TEXT("UPBSoundManager::TriggerEvent_UISound '%s' (record-only, no audio backend)"), *InSoundEventID.ToString());
+}
+
+void UPBSoundManager::TriggerOtherSoundEvent(FName InSoundEventID)
+{
+	// TODO(F): audio backend absent; record-only.
+}
+
+void UPBSoundManager::TriggerRoleSoundEvent(FName InSoundEventID, EPBRole InRoleType, APBCharacter* InSpeaker)
+{
+	// TODO(F): audio backend absent; record-only.
+}
+
+void UPBCustomizeUIManager::ExitRange(float ExitRangeLevelDelayTime)
+{
+	// TODO(F): native UPBCustomizeUIManager::ExitRange not reconstructed; placeholder.
+	UE_LOG(LogPBRecompNativeExt, Log, TEXT("UPBCustomizeUIManager::ExitRange %.2f (placeholder)"), ExitRangeLevelDelayTime);
+}
+
+void UPBMainMenuManager::PushInGameMenu(TSubclassOf<UCommonActivatableWidget> ActivatableWidgetClass)
+{
+	// TODO(F): native UPBMainMenuManager::PushInGameMenu not reconstructed; placeholder.
+	UE_LOG(LogPBRecompNativeExt, Log, TEXT("UPBMainMenuManager::PushInGameMenu %s (placeholder)"), ActivatableWidgetClass ? *ActivatableWidgetClass->GetName() : TEXT("null"));
 }

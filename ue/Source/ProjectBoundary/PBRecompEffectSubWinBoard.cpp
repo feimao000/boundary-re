@@ -1,4 +1,4 @@
-// E-stage port of BP class Effect_SubWinBoard_C (from K2 rewrite / SDK type map).
+﻿// E-stage port of BP class Effect_SubWinBoard_C (from K2 rewrite / SDK type map).
 // Hand-transcribed from the full 144-statement ubergraph + 92-statement StartShow dump.
 #include "PBRecompEffectSubWinBoard.h"
 
@@ -14,6 +14,7 @@
 #include "GameFramework/PlayerState.h"
 #include "GameFramework/PlayerController.h"
 #include "PBRecompStubs.h"
+#include "PBRecompFLPlaySoundFunction.h"
 #include "PBRecompNativeGetters.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogPBRecompSubWin, Log, All);
@@ -40,7 +41,7 @@ static void PBSoundSub(UObject* WorldContext, const TCHAR* EventID)
 	UFL_PlaySoundFunction_C::TriggerEventUISound(FName(EventID), WorldContext); // still a stub - silent
 }
 
-static FText PBTeamTitleText(bool bForceTeamA)
+static FText PBTeamTitleTextSub(bool bForceTeamA)
 {
 	// BP: text table /Game/StringTable/Localization/System/Match.Match -> System_Match_ForceA/B.Title
 	return FText::FromStringTable(FName(TEXT("/Game/StringTable/Localization/System/Match.Match")),
@@ -275,13 +276,13 @@ void UEffect_SubWinBoard_C::StartShow()
 	// titles by team enum
 	if (PBGetTeamEnum(PS2) == 0)
 	{
-		AllyTeamName_Text = PBTeamTitleText(true);
-		EnemyTeamName_Text = PBTeamTitleText(false);
+		AllyTeamName_Text = PBTeamTitleTextSub(true);
+		EnemyTeamName_Text = PBTeamTitleTextSub(false);
 	}
 	else
 	{
-		AllyTeamName_Text = PBTeamTitleText(false);
-		EnemyTeamName_Text = PBTeamTitleText(true);
+		AllyTeamName_Text = PBTeamTitleTextSub(false);
+		EnemyTeamName_Text = PBTeamTitleTextSub(true);
 	}
 	// round number + scores
 	RoundNum = GS4->CurrentRoundCount;
@@ -341,3 +342,5 @@ void UEffect_SubWinBoard_C::StartShow()
 	if (AllyTeamName) AllyTeamName->SetText(AllyTeamName_Text);
 	if (EnemyTeamName) EnemyTeamName->SetText(EnemyTeamName_Text);
 }
+
+

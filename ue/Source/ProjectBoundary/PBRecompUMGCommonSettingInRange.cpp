@@ -1,6 +1,9 @@
-// E-stage port of BP class UMG_CommonSetting_InRange_C (from K2 rewrite / SDK type map).
+﻿// E-stage port of BP class UMG_CommonSetting_InRange_C (from K2 rewrite / SDK type map).
 #include "PBRecompUMGCommonSettingInRange.h"
 #include "PBRecompStubs.h"
+#include "PBRecompFLPlaySoundFunction.h"
+#include "PBRecompUMGSettingPageBase.h"
+#include "PBRecompUMGSettingBase.h"
 
 #include "Kismet/KismetSystemLibrary.h"
 #include "Kismet/GameplayStatics.h"
@@ -146,3 +149,6 @@ UWidget* UUMG_CommonSetting_InRange_C::BP_GetDesiredFocusTarget()
 {
 	return UMG_SettingBase;
 }
+
+
+

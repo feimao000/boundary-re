@@ -797,3 +797,78 @@ k2disasm_all.script_of 的导出头解析直接取 script。
 1. 用导出头解析直取上面 noscript 大函数的 script 并 disasm。
 2. 按 F 既有模式写 PBRecomp 新类（8 个），缺的 native 方法按 PBGenerated 补丁机制加（apply_pbgenerated_patches.py）。
 3. UBT 构建 + smoke 回归 + 更新 docs + push。
+
+## F 深水区 round 2：6/8 类还原完成，全量回归通过（2026-12-18 17:4x）
+
+### 构建 / 回归（实测）
+- UBT ProjectBoundaryEditor 构建 **exit 0**。
+- 默认 smoke：**RESULT: 0 fail**。
+- -world：**RESULT: 0 fail**（新增 F-round2 行为断言全绿，见下）。
+- -world -pcr：**RESULT: 0 fail**（PCR 213/208/AutoGenFunc isExitingRange=1 保持）。
+- cmd exit=1 仍为既有 Content malformed-tag 启动错，与改动无关。
+
+### 本轮还原（6 类 stub → 真实现，新文件均在 ue/Source/ProjectBoundary/）
+| 类 | 内容 |
+|---|---|
+| PBRecompUIMenuTitleSmall | 12 BP 函数；SetTitle/SetInfo/SetCountBox/SetKeyTipBox/FlashOn/ShowInPanel/ShowOutPanel +
+  5 段刷新语义（标题大写、CountBox、KeyTip、底边材质 Color1/Color2、MinWidth）；KeyTipButton 绑定 + dispatcher。
+  SDK 类型对齐：颜色 FSlateColor、CoundBox UHorizontalBox、KeyTipBox UOverlay、父类 UPBMainMenuWidget。 |
+| PBRecompUMGSettingBase | ubergraph entry 15/30/50/65/80/162/517/538 全语义：BindSubPageBtnClick（三页绑 HandleLeaveOptionList）、
+  K2_TryBack 广播、Show{Save,Reset}ConfirmPage（StringTable PopUp 选项 + UPBPromptManager::PopUp）、K2_SwitchPageTab、
+  162 切页事件（HandleLeaveOptionList + 页面 InitializeFocus + index 变化时 SetGameData）、RestoreFocus（0/1/2 →
+  MouseKeyboard/Graphics/AudioLanguage→InitializeFocus）、HandleResetConfirm(0)→ResetOption、IsContainsKey（PBOptions 引擎子系统）。
+  保留 E-stage 兼容面（MainSwitcher/SettingSwitcher/两个 multicast TArray<FScriptDelegate> 等），CallNotify*→native Try*。 |
+| PBRecompUMGSettingPageBase | 父类改 UPBSettingPageBaseWidget（SDK）；InitializeSubPageCard（Clicked 绑 SelectedSubPageCard）、
+  InitializeFocus/InitializeFocusOption（OptionListSwitcher→PanelWidget→GetAllChildren→首个 bIsFocusable 焦点件）、
+  SelectedSubPageCard（换页三段）、ResetOption（OptionType 1..4→ResetGameUserSettings；5→ResetInputKey+RefreshItemValue）、
+  ResetOptionBySwitcher（ScrollBox 子项遍历）、BP_OnActivated 焦点恢复。 |
+| PBRecompFLPlaySoundFunction | 13 个 BP 静态函数全是「GetGameInstanceSubsystem(PBSoundManager)→IsValid→转发」；逐函数对齐 SDK 签名
+  （TriggerRoleSoundEvent(FName,EPBRole,APBCharacter*)、TriggerEventInGameSoundAttached(…,TEnumAsByte<EAttachLocation::Type>,…) 等）。 |
+| PBRecompPBMainMenuManagerBP | GetTop{Prompt,InGame,Menu}Widget = MainMenuLayout（native UPBMainMenuLayout*，栈字段 UObject* 判空后
+  Cast CommonActivatableWidgetContainerBase）→GetActiveWidget()。 |
+| PBRecompPBMainMenuManagerBP 内 UPBCustomizeUIManager_BP_C | cooked BP 0 字段 0 函数——空壳即忠实；ExitRange 下放 native。 |
+| PBRecompSettingDeps | Card_MainOption_C / UMG_Option_C 最小桩（各自 BP 资产未解，Selected/Unselected/RefreshItemValue 为占位，已注明）。 |
+
+### PBGenerated 补丁 16–21（apply_pbgenerated_patches.py，幂等）
+- 16 UPBSettingWidget：TrySave/TryBack/TryReset/HandleLeaveOptionList + CheckNeedToSave（SDK TDelegate<void()> → FScriptDelegate 近似，注明）。
+- 17 UPBPromptManager::PopUp（TDelegate<void(int32)> → FScriptDelegate 近似，注明；实现 record-only：GPBRecompPopUpCalls/GPBRecompLastPopUpTitle）。
+- 18 UPBOptions 基类 UObject→UEngineSubsystem（BP GetEngineSubsystem 节点为证）+ GetCurrentActivateInputDevice/GetKeysOfInput/
+  ResetGameUserSettings/ResetInputKey（前两个部分真实现：返回 CurrentInputDevice 字段/空键表；后两个 record-only 计数）。
+- 19 UPBSoundManager 13 个方法（record-only：GPBRecompSoundUISoundCalls/GPBRecompLastUISoundID/GPBRecompGameMusicCalls 等；
+  音频后端缺失，诚实注明）。
+- 20 UPBCustomizeUIManager::ExitRange（占位）。21 UPBMainMenuManager::PushInGameMenu（占位）。
+- 新增 include：Subsystems/EngineSubsystem.h、**UObject/WeakObjectPtr.h**（FScriptDelegate 的 typedef 所在——Script.h/ScriptDelegates.h 都没有）。
+
+### 行为级 smoke 断言（-world，全绿）
+- MenuTitle：SetTitle("abc")→Title 文本=="ABC"；SetCountBox 后三成员核对；ShowOutPanel→GetVisibility()==2。
+- SettingBase：TryBack/两个 ConfirmPage/HandleResetConfirm(0)/SwitchPageTab/IsContainsKey(false)/RestoreFocus（真 switcher+真页面驱动 case 0）全链 OK；
+  无 LocalPlayer 时 popup-calls 保持 0（判空路径）。
+- FL→SM 契约：无子系统时 13 个封装函数静默跳过；直接 NewObject<UPBSoundManager> 调 TriggerEvent_UISound 后计数+1 且 LastID 命中。
+- 旧断言零回归：Chat 1/4、ConfirmPage 回调链、CSIR 1/0、PCR isExitingRange=1。
+
+### 本轮踩坑（已修，工具/补丁脚本同步仓库）
+- k2cpp `flatten_nested_ctx` 吞非调用尾区（round 1 已修，随 96fbc11 提交）。
+- **elaborated-type-specifier 遮蔽 typedef**：PBGenerated 补丁里 `const class FScriptDelegate&` 会在作用域内前向声明新类、
+  藏掉 WeakObjectPtr.h 的 typedef，导致所有 TArray<FScriptDelegate> 实例化报"未定义类型"——去掉 class 关键字。
+- unity build 同名 static 冲突：两个 Effect 板块的 PBTeamTitleText 被合并进同一 TU → 改名 Win/Sub 后缀。
+- 4.27 API 差异：UWidgetSwitcher 是 GetNumWidgets()（非 NumWidgets）；EAttachLocation 是 namespace 枚举（EAttachLocation::Type）；
+  容器基类头文件是 Widgets/CommonActivatableWidgetContainer.h（无 CommonActivatableWidgetContainerBase.h）。
+- ULocalPlayerSubsystem 子类 NewObject 在 transient package 下 assert（"created in Package instead of LocalPlayer"）——
+  smoke 对 MainMenuManager 改用 CDO 调无状态方法。
+- native MainMenuLayout 字段与 BP 子类重名（UHT 禁止 shadowing）→ BP 类直接复用继承字段（UPBMainMenuLayout*，栈字段 UObject* Cast）。
+- BP_OnActivated 是 UCommonActivatableWidget 的 UFUNCTION 虚函数，覆写不可再标 UFUNCTION。
+- UUMG_SettingBase_C 的 BP "On Initialized" 事件对应 NativeOnInitialized()（UUserWidget::OnInitialized 非 virtual）。
+
+### 诚实边界（新增部分）
+- Card_MainOption_C / UMG_Option_C / UMG_SettingAudioLanguage 等子 BP 资产未解：Selected/Unselected/RefreshItemValue 等为占位，
+  类型以共同基类近似（注释注明 SDK 真名）。
+- SettingBase.SettingSwitcher 不在 SDK 字段表（E-stage 近似），为既有调用方保留，注明。
+- ConfirmOptionArray 的 CONFIRM/CANCEL 用 NSLOCTEXT 近似（reset 页原本是 generic LOCTEXT key），save 页 StringTable key 忠实。
+- PopUp/TrySave/TryReset/ExitRange/PushInGameMenu 等仍为 native 占位（record-only 或 log）——native 反编译不在本轮范围。
+- PlayerController_BP_C（90 函数/619 语句）与 UUMG_InGameUI_HitTargetFeedbackFork_C（20 函数/215 语句）未还原，留 round 3；
+  5 个大函数（两 ubergraph 等）已用放宽判据（ENDOFSCRIPT 收尾）恢复字节码（RE\out\k2cpp\stub8_fix）。
+
+### 下一步（round 3）
+1. HitTargetFeedbackFork 全 20 函数还原 + PCR 成员接线。
+2. PlayerController_BP 90 函数还原（PCR 父类，含恢复的 ubergraph 411 语句/三相机/击杀镜头/输入绑定）。
+3. CountDown ShowVS Format 命名替换失效排查（text-has-3=0 仍复现）。

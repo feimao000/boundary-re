@@ -1,4 +1,4 @@
-// E-stage port of BP class CountDown_C (from K2 rewrite / SDK type map).
+﻿// E-stage port of BP class CountDown_C (from K2 rewrite / SDK type map).
 // Hand-transcribed from the full 148-statement ubergraph + CommanderSoundEvent/ShowVS dumps.
 #include "PBRecompCountDown.h"
 
@@ -13,6 +13,7 @@
 #include "GameFramework/PlayerState.h"
 #include "GameFramework/PlayerController.h"
 #include "PBRecompStubs.h"
+#include "PBRecompFLPlaySoundFunction.h"
 #include "PBRecompNativeGetters.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogPBRecompCountDown, Log, All);
@@ -400,3 +401,4 @@ void UCountDown_C::CommanderSoundEvent()
 		CommanderYouAreLastOneDoOnce = false;
 	}
 }
+

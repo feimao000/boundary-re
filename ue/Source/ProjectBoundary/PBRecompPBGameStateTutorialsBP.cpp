@@ -1,4 +1,5 @@
-#include "PBRecompPBGameStateTutorialsBP.h"
+﻿#include "PBRecompPBGameStateTutorialsBP.h"
+#include "PBRecompFLPlaySoundFunction.h"
 
 #include "Kismet/GameplayStatics.h"
 #include "Kismet/KismetMathLibrary.h"
@@ -445,3 +446,5 @@ void APBGameState_Tutorials_BP_C::Destroyed()
 	Super::Destroyed();
 	ExecuteUbergraph_PBGameState_Tutorials_BP(2163);
 }
+
+

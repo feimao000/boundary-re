@@ -1,6 +1,9 @@
-// E-stage port of BP class UMG_CommonSetting_C (from K2 rewrite / SDK type map).
+﻿// E-stage port of BP class UMG_CommonSetting_C (from K2 rewrite / SDK type map).
 #include "PBRecompUMGCommonSetting.h"
 #include "PBRecompStubs.h"
+#include "PBRecompFLPlaySoundFunction.h"
+#include "PBRecompUMGSettingPageBase.h"
+#include "PBRecompUMGSettingBase.h"
 
 #include "Kismet/KismetSystemLibrary.h"
 #include "Kismet/GameplayStatics.h"
@@ -191,3 +194,6 @@ L_663:
 L_668:
 	return;
 }
+
+
+

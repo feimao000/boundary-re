@@ -1,4 +1,4 @@
-// E-stage port of BP class Card_ConfirmPage_C (from K2 rewrite / SDK type map).
+﻿// E-stage port of BP class Card_ConfirmPage_C (from K2 rewrite / SDK type map).
 #include "PBRecompCardConfirmPage.h"
 
 #include "Components/Button.h"
@@ -12,7 +12,9 @@
 #include "Kismet/GameplayStatics.h"
 #include "GameFramework/PlayerController.h"
 #include "PBRecompStubs.h"
+#include "PBRecompFLPlaySoundFunction.h"
 #include "PBRecompConfirmPageButton.h"
+#include "PBRecompUIMenuTitleSmall.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogPBRecompCardConfirm, Log, All);
 
@@ -393,3 +395,4 @@ L_2673:
 	// keep bytecode-jump targets referenced (their jumpers live in merged regions)
 	if (false) { goto L_108; goto L_883; goto L_1077; goto L_2472; goto L_1108; goto L_1139; goto L_2502; }
 }
+

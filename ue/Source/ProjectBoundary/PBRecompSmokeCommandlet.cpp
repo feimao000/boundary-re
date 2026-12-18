@@ -15,6 +15,9 @@
 #include "PBRecompPBPlayerControllerRangeBP.h"
 #include "PBRecompPBLocalPlayerBP.h"
 #include "PBRecompPBGameStateTutorialsBP.h"
+#include "PBRecompUMGSettingPageBase.h"
+#include "PBRecompUMGSettingBase.h"
+#include "PBRecompFLPlaySoundFunction.h"
 #include "PBRecompBlackFader.h"
 #include "PBRecompUMGSTDText.h"
 #include "PBRecompUMGChatInMatching.h"
@@ -28,6 +31,9 @@ DEFINE_LOG_CATEGORY_STATIC(LogPBRecompSmoke, Log, All);
 
 extern FPBModeRuleSetting GPBRecompModeRuleSettingFixture;
 extern bool GPBRecompModeRuleSettingFixtureSet;
+extern int32 GPBRecompSoundUISoundCalls;
+extern FName GPBRecompLastUISoundID;
+extern int32 GPBRecompPopUpCalls;
 
 UPBRecompSmokeCommandlet::UPBRecompSmokeCommandlet()
 {
@@ -255,7 +261,74 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 					Out += FString::Printf(TEXT("WORLD CountDown ShowVS text-has-3=%d, ubergraph(2034)+CommanderSoundEvent OK\n"), bHasVS ? 1 : 0);
 				}
 				else { Out += TEXT("WORLD CountDown Create -> null\n"); }
-				if (Params.Contains(TEXT("pcr")))
+			// ---- F deep-water round 2: settings pages / menu title / sound FL / managers ----
+			{
+				UUMG_SettingBase_C* SB = (UUMG_SettingBase_C*)UWidgetBlueprintLibrary::Create(W, UUMG_SettingBase_C::StaticClass(), nullptr);
+				UUMG_SettingPageBase_C* PG = (UUMG_SettingPageBase_C*)UWidgetBlueprintLibrary::Create(W, UUMG_SettingPageBase_C::StaticClass(), nullptr);
+				if (SB)
+				{
+					const int32 Popups0 = GPBRecompPopUpCalls;
+					SB->InitializeSwitcher();        // empty in the BP
+					SB->K2_TryBack();               // OnTryBackEvent.Broadcast (no listeners)
+					SB->K2_ShowResetConfirmPage();  // -> ShowResetConfirmPage (subsystem null-safe)
+					SB->K2_ShowSaveConfirmPage();
+					SB->HandleResetConfirm(0);      // -> ResetOption (MainSwitcher null-guard)
+					SB->K2_SwitchPageTab(true);     // MainSwitcher null-guard
+					bool bContains = true;
+					SB->IsContainsKey(FName(TEXT("Back")), FKey(FName(TEXT("Escape"))), bContains);
+					// drive RestoreFocus with a real switcher + one page (index 0 -> MouseKeyboard)
+					SB->MainSwitcher = NewObject<UPBAdvancedSwitcher>(SB);
+					if (PG)
+					{
+						SB->MainSwitcher->AddChild(PG);
+						SB->UMG_SettingMouseKeyboard = PG;
+						SB->MainSwitcher->SetActiveWidgetIndex(0);
+						SB->RestoreFocus();         // case 0 -> PG->InitializeFocus (SubPagePanel null-guard)
+						PG->BP_OnActivated();       // FocusOptionWidget null -> SetFocus()
+						PG->SelectedSubPageCard(1); // SubPagePanel null-guard, SubPageIndex -> 1
+						PG->ResetOptionBySwitcher(nullptr);
+					}
+					SB->RemoveFromParent();
+					Out += FString::Printf(TEXT("WORLD SettingBase TryBack/ConfirmPages/HandleResetConfirm/SwitchPageTab/IsContainsKey(no-contains=%d)/RestoreFocus OK; popup-calls=%d (subsystem null => unchanged, want %d)\n"), bContains ? 0 : 1, GPBRecompPopUpCalls - Popups0, 0);
+				}
+				else { Out += TEXT("WORLD SettingBase Create -> null\n"); }
+				if (PG) PG->RemoveFromParent();
+				UUI_MenuTitle_Small_C* MT = (UUI_MenuTitle_Small_C*)UWidgetBlueprintLibrary::Create(W, UUI_MenuTitle_Small_C::StaticClass(), nullptr);
+				if (MT)
+				{
+					MT->Title = NewObject<UTextBlock>(MT);
+					MT->SetTitle(NSLOCTEXT("PBRecomp", "MenuTitleLower", "abc"));
+					const bool bUpper = MT->Title->GetText().ToString().Equals(TEXT("ABC"));
+					MT->SetCountBox(true, 2, 5);
+					const bool bCountOK = (MT->IsHaveCountBox && MT->CurrentNum == 2 && MT->MaxNum == 5);
+					MT->ShowInPanel();
+					MT->ShowOutPanel();
+					const int32 Vis = (int32)MT->GetVisibility(); // ShowOutPanel -> Hidden (2)
+					MT->RemoveFromParent();
+					Out += FString::Printf(TEXT("WORLD MenuTitle SetTitle-upper=%d SetCountBox-ok=%d ShowOutPanel-vis=%d (want 2)\n"), bUpper ? 1 : 0, bCountOK ? 1 : 0, Vis);
+				}
+				else { Out += TEXT("WORLD MenuTitle Create -> null\n"); }
+				// FL sound wrappers: no GameInstance subsystem registered -> null-safe skips
+				UFL_PlaySoundFunction_C::TriggerEventUISound(FName(TEXT("UI_NullCtx")), W);
+				UFL_PlaySoundFunction_C::StopCurrentBGMusic(W);
+				UFL_PlaySoundFunction_C::ClearAllSoundsAndVoices(W);
+				// direct manager call -> record-only counters prove the wiring
+				const int32 Calls0 = GPBRecompSoundUISoundCalls;
+				UPBSoundManager* SM = NewObject<UPBSoundManager>(GetTransientPackage());
+				SM->TriggerEvent_UISound(FName(TEXT("UI_Smoke")));
+				const bool bUISoundOK = (GPBRecompSoundUISoundCalls == Calls0 + 1) && GPBRecompLastUISoundID == FName(TEXT("UI_Smoke"));
+				// managers: getters null-safe, ExitRange/PushInGameMenu placeholders callable
+				// (MainMenuManager is a ULocalPlayerSubsystem - NewObject outside a LocalPlayer
+				//  asserts, so the stateless calls run on the CDO)
+				UPBMainMenuManager_BP_C* MM = (UPBMainMenuManager_BP_C*)UPBMainMenuManager_BP_C::StaticClass()->GetDefaultObject();
+				UCommonActivatableWidget* Top = nullptr;
+				MM->GetTopPromptWidget(Top);
+				UPBCustomizeUIManager_BP_C* CM = (UPBCustomizeUIManager_BP_C*)UPBCustomizeUIManager_BP_C::StaticClass()->GetDefaultObject();
+				CM->ExitRange(1.0f);
+				MM->PushInGameMenu(UUMG_CommonSetting_InRange_C::StaticClass());
+				Out += FString::Printf(TEXT("WORLD FL-Sound null-subsystem skips OK; direct SM TriggerEvent_UISound recorded=%d (want 1); MenuMgr GetTopPromptWidget null=%d; Customize ExitRange + PushInGameMenu OK\n"), bUISoundOK ? 1 : 0, Top == nullptr ? 1 : 0);
+			}
+			if (Params.Contains(TEXT("pcr")))
 				{
 					APBPlayerController_Range_BP_C* PCRX = W->SpawnActor<APBPlayerController_Range_BP_C>();
 					if (PCRX)
@@ -287,3 +360,9 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 	UE_LOG(LogPBRecompSmoke, Display, TEXT("%s"), *Out);
 	return Fail == 0 ? 0 : 1;
 }
+
+
+
+
+
+

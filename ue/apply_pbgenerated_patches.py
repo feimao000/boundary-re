@@ -149,6 +149,98 @@ def main():
         s,
     )
 
+    # ---- F deep-water stage (round 2) ----
+
+    # 16) UPBSettingWidget: native settings methods dropped (impls in PBRecompNativeExt2.cpp)
+    s = _insert_after(
+        "class UPBSettingWidget : public UPBUserWidget\n{\n\tGENERATED_BODY()\npublic:\n",
+        "\t// F-stage: restored from Dumper SDK (generator omitted methods; placeholder impls)\n"
+        "\tvoid TrySave();\n"
+        "\tvoid TryBack();\n"
+        "\tvoid TryReset();\n"
+        "\tvoid HandleLeaveOptionList();\n",
+        s,
+    )
+    s = _insert_after(
+        "\tvoid HandleLeaveOptionList();\n",
+        "\t// F-stage: SDK signature is TDelegate<void()>; FScriptDelegate is the port approximation\n"
+        "\tvoid CheckNeedToSave(const FScriptDelegate& InHoldEvent);\n",
+        s,
+    )
+
+    # 17) UPBPromptManager::PopUp (SDK TDelegate<void(int32)> -> FScriptDelegate approximation)
+    s = _insert_after(
+        "class UPBPromptManager : public UObject\n{\n\tGENERATED_BODY()\npublic:\n",
+        "\t// F-stage: restored from Dumper SDK (generator omitted methods; placeholder impl)\n"
+        "\t// F-stage: SDK signature is TDelegate<void(int32)>; FScriptDelegate is the port approximation\n"
+        "\tvoid PopUp(const class FText& MenuTitle, const class FText& MenuDescription, const TArray<class FText>& OptionTexts, const FScriptDelegate& InPromptOptionClick);\n",
+        s,
+    )
+
+    # 18) UPBOptions: engine-subsystem base (BP GetEngineSubsystem node proves it) + methods dropped
+    if '#include "Subsystems/EngineSubsystem.h"' not in s:
+        s = s.replace(
+            '#include "CommonActivatableWidgetSwitcher.h"\n#include "GameFramework/GameState.h"',
+            '#include "CommonActivatableWidgetSwitcher.h"\n#include "GameFramework/GameState.h"\n#include "Subsystems/EngineSubsystem.h"',
+        )
+    # 18b) FScriptDelegate must be complete where TArray<FScriptDelegate> members are declared
+    #      (typedef TScriptDelegate<> FScriptDelegate lives in UObject/WeakObjectPtr.h)
+    if '#include "UObject/WeakObjectPtr.h"' not in s:
+        s = s.replace(
+            '#include "UObject/Object.h"',
+            '#include "UObject/Object.h"\n#include "UObject/WeakObjectPtr.h"',
+        )
+    s = s.replace("class UPBOptions : public UObject", "class UPBOptions : public UEngineSubsystem")
+    s = _insert_after(
+        "class UPBOptions : public UEngineSubsystem\n{\n\tGENERATED_BODY()\npublic:\n",
+        "\t// F-stage: restored from Dumper SDK (generator omitted methods; placeholder impls)\n"
+        "\tEInputDevice GetCurrentActivateInputDevice(bool bOnlyGamepad);\n"
+        "\tTArray<FKey> GetKeysOfInput(FName Input, float AxisScale, bool bUseSpecificDevice, EInputDevice SpecificInputDevice);\n"
+        "\tvoid ResetGameUserSettings(FName OptionName, EPBOptionsTypes Type);\n"
+        "\tvoid ResetInputKey(EInputDevice InputDevice, FName InputName);\n",
+        s,
+    )
+
+    # 19) UPBSoundManager: sound-manager methods dropped (record-only impls for smoke evidence)
+    #     NOTE: EAttachLocation is a namespace enum in UE4.27 -> the member type is EAttachLocation::Type.
+    if "void TriggerEvent_UISound(const FName InSoundEventID);" not in s:
+        s = _insert_after(
+            "class UPBSoundManager : public UObject\n{\n\tGENERATED_BODY()\npublic:\n",
+            "\t// F-stage: restored from Dumper SDK (generator omitted methods; record-only impls -\n"
+            "\t// the audio backend is absent in this port, documented in k2-estage-progress.md)\n"
+            "\tvoid ClearAllSoundsAndVoices();\n"
+            "\tvoid ContinueToPlayCurrentBGMusic();\n"
+            "\tvoid PauseCurrentBGMusic();\n"
+            "\tvoid StopCurrentBGMusic();\n"
+            "\tvoid StopInGameSoundByEventGroup(FName InEventGroup);\n"
+            "\tvoid TriggerEvent_CharacterSound2D(const FName InSoundEventID);\n"
+            "\tvoid TriggerEvent_CharacterSoundAttached(const FName InSoundEventID, class USceneComponent* AttachComponent, float VolumeMultiplier, float PitchMultiplier);\n"
+            "\tvoid TriggerEvent_GameMusic(FName InMusicID);\n"
+            "\tvoid TriggerEvent_InGameSoundAtLocation(const FName InSoundEventID, FName InEventGroup, const FVector& InLocation);\n"
+            "\tvoid TriggerEvent_InGameSoundAttached(const FName InSoundEventID, FName InEventGroup, class USceneComponent* AttachComponent, EAttachLocation::Type LocationType);\n"
+            "\tvoid TriggerEvent_UISound(const FName InSoundEventID);\n"
+            "\tvoid TriggerOtherSoundEvent(FName InSoundEventID);\n"
+            "\tvoid TriggerRoleSoundEvent(FName InSoundEventID, EPBRole InRoleType, class APBCharacter* InSpeaker);\n",
+            s,
+        )
+
+    # 20) UPBCustomizeUIManager::ExitRange (called by the PCR BP through the BP subclass)
+    s = _insert_after(
+        "class UPBCustomizeUIManager : public UObject\n{\n\tGENERATED_BODY()\npublic:\n",
+        "\t// F-stage: restored from Dumper SDK (generator omitted methods; placeholder impl)\n"
+        "\tvoid ExitRange(float ExitRangeLevelDelayTime);\n",
+        s,
+    )
+
+    # 21) UPBMainMenuManager::PushInGameMenu (called by the PCR BP through the BP subclass)
+    if "void PushInGameMenu(TSubclassOf<class UCommonActivatableWidget> ActivatableWidgetClass);" not in s:
+        s = _insert_after(
+            "\tvoid ReturnPrevious(class UCommonActivatableWidget* CurrentWidget);\n",
+            "\t// F-stage: restored from Dumper SDK (generator omitted methods; placeholder impl)\n"
+            "\tvoid PushInGameMenu(TSubclassOf<class UCommonActivatableWidget> ActivatableWidgetClass);\n",
+            s,
+        )
+
     if s != before:
         open(path, "w", encoding="utf-8").write(s)
         print("patched:", path)
