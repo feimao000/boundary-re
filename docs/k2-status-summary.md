@@ -83,3 +83,16 @@ E. **维持现状 + 文档/复盘**：不再加码，把 handoff 文档交接。
 
 建议优先级：A（并行 3 人）+ B（1 人）先行；C 探索性；D 顺手。
 每项落地仍以 UBT exit 0 + PBRecompSmoke RESULT 0 fail 为唯一验收证据。
+
+## 七、round 24 更新（Agent Teams 第一批落地，2026-12-18 21:5x）
+
+> ⚠ 上面第一～六节是 23:5x 的快照；下面是之后的进展（详见 `docs/k2-estage-progress.md` round 24）。
+
+- **fname（task-4）完成**：4 个 FName 全局解出——TrySave=`K2_ShowSaveConfirmPage`、TryBack=`K2_TryBack`、
+  TryReset=`K2_ShowResetConfirmPage`、UpdateMemberIcons=`K2_UpdateMemberIcons`（BSS 尾部 + `_initterm` 初始化 thunk）。
+  另产出 3071 条 `RE/out/team/fname_global_map.tsv` 全量 FName 地图。
+- **misc（task-6）完成**：`GetWeaponSlotPartMap`、`GetFloatOption` 两个可落地 + 其它 TODO 的边界证据。
+- Lead 已整合：新增 `UPBOptions::HasAnyChanged`；`TrySave/TryBack/TryReset/UpdateMemberIcons/GetWeaponSlotPartMap/GetFloatOption`
+  6 个占位真实化 → **native 実装 17 → 23**（`PBRecompNativeExt2.cpp` TODO(F) 37 → 31）；smoke 断言全 1；
+  四模式（default / -world / -world -pcr / -world -lp）RESULT 0 fail。
+- 剩余队员：onconfirm、killcam、popup、pie 仍在跑（大件 / Slate）。task-7 整合继续。

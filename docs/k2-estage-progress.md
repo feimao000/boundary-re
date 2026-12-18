@@ -1695,3 +1695,65 @@ MaxAirTightnessPtr、AirTightnessPercentageFactor、WeaponPartMgr、CurrentBGMus
 - 下一阶段建议：按 handoff 文档接 OnConfirm（FUN_1415B7250）/ ExitTutorialPopUp / StartKillCamera 等大件；
   或回到 6624 ConfirmPage 的 Slate/PIE 验证（round22/23 的 -lp 链 + -lpconfirm 崩溃边界）。
 - 本轮无源码改动。goal 收尾。
+
+## Agent Teams 整合 round 24：FName 家族 + GetWeaponSlotPartMap + GetFloatOption（2026-12-18 21:5x）
+
+队员只读报告落地（task-4 `fname`、task-6 `misc`；lead 整合/构建/断言）。报告在 `RE/out/team/fname.md`、`RE/out/team/misc.md`。
+
+### 1. FName 全局解出（fname）
+
+- 4 个 FName 全局都在 `.data` 的 **BSS 尾部**（文件 raw 不覆盖），启动期 `_initterm` 数组里的 thunk
+  (`mov r8d,1; lea rdx,宽串; lea rcx,全局; jmp 0x1419D3BF0`) 用宽字符串构造，运行时写入。之前按文件偏移读到
+  `.pdata` 字节，所以「不像 FName」——不是重定位。
+  - TrySave → **`K2_ShowSaveConfirmPage`**（全局 0x145C889D0）
+  - TryBack → **`K2_TryBack`**（0x145C889E0）
+  - TryReset → **`K2_ShowResetConfirmPage`**（0x145C889A8）
+  - UpdateMemberIcons → **`K2_UpdateMemberIcons`**（0x145C8C530）
+  - 0x141BC43E0 = `UObject::FindFunctionChecked`（找不到 Fatal：「Failed to find function %s in %s」）→ vtable[0x220] ProcessEvent。
+- 附带全量 **3071 个 `.data` FName 全局 → 字符串** 表：`RE/out/team/fname_global_map.tsv`（+ `.json`、`fname_resolve.py`）。
+  以后 native 里 `mov rdx,[rip+…]` 的 `.data` FName 可直接查表。
+- 实现（`PBRecompNativeExt2.cpp`）：
+  - 新增 `UPBOptions::HasAnyChanged()`（PBGenerated 声明；遍历 `SettingOptionMap`，任一 option `bIsDirty` 即 true；
+    native 0x169A980，SDK `bIsDirty` off 0x65）。
+  - `TrySave`：`HasAnyChanged()` 为真才走 `FindFunction("K2_ShowSaveConfirmPage")` → `ProcessEvent(fn, nullptr)`；
+    保留 `++GPBRecompSettingTrySaveCalls`（round14 断言）。
+  - `TryBack` / `TryReset` / `UpdateMemberIcons`：`FindFunction(名字)` → `ProcessEvent(fn, nullptr)`。
+  - **端口用 `FindFunction` + null 检查**（原版 `FindFunctionChecked` 缺接收者会 Fatal；裸 `UPBSettingWidget`/`UPBWidget`
+    没有 BP 接收者）。
+  - 接收者：`UUMG_SettingBase_C` 的 4 个 `K2_*` 是 UHT 注册的 UFUNCTION（`PBRecompUMGSettingBase.h`），
+    smoke 里 `FindFunction` 非空；TryReset/TrySave 经 `UPromptManager::PopUp` 计数端到端验证。
+    `UpdateMemberIcons` 在 recompiled 工程里没有接收者（shipping 接收者 `GameEffect_BP_C` 未 recompile）→
+    用 smoke-only 子类 `UPBRecompSmokeK2Widget`（`UFUNCTION K2_UpdateMemberIcons`）证明 `FindFunction → ProcessEvent`；
+    另一个无接收者实例验证 null-safe no-op。**诚实边界**：`GameEffect_BP_C` 仍缺，产品路径上该调用目前是安全 no-op。
+- 行为断言（`-world -lp`）：
+  `WORLD LP round24 fname-names=1 tryreset=1 tryback=1 trysave-gated=1 trysave-dirty=1 updateicons=1 updateicons-noreceiver=1 (want all 1)`
+  （TryReset 使 PopUp 计数 +1；干净 SettingOptionMap 时 TrySave 不弹；塞入 dirty option 后 +1；TryBack 无监听不崩）。
+
+### 2. GetWeaponSlotPartMap（misc）
+
+- thunk 0x188E360 → 真体 **0x15F4260**（symbol native_rva 0x1BAE710 是 TLS guard 假目标）：
+  `WeaponSlotMap.Find(InWeapon)`（TMap，stride 0x60）命中返回 `FWeaponSlotPartInfo::TypePartMap` 的拷贝；未命中返回空 map。
+- 实现：`WeaponSlotMap.Find(const_cast<APBWeapon*>(InWeapon))` → `Found->TypePartMap`，miss 返回空 TMap。
+- smoke：`WORLD native-round24 get-weapon-slot-part-map=1 (want 1)`（命中且指向同一 holder / 另一把武器 miss / null key miss）。
+
+### 3. GetFloatOption（misc）
+
+- thunk 0x1834250 → **0x1697650**：`PBGameUserSettings`（this+0x270）为空返回 0.0f，否则尾调 **0x175C640**——
+  39 段 `FName(ANSI literal)` 比较链，命中返回对应 float 字段（0x124..0x1bc = `UProjectBoundaryUserSettings` 的 39 个连续 float 属性），否则 0.0f。
+- 实现：39 个 `if (OptionName == FName(TEXT("字段名"))) return S->字段;`；空指针/未知名 → 0.0f。
+- **不改名字表**：BP 回调传的 `"MouseSpeed"` / `"MouseADSSpeed"` 不在 39 名里（原版同样返回 0）；占位时也是 0 → 既有灵敏度断言不受影响。
+- smoke：`WORLD native-round24 get-float-option=1 (want 1)`（null → 0；4 个字段往返；未知 → 0）。
+- `SetFloatOption` 仍占位（依赖 17KB 写字段 helper / pending TSet / 回调，未切）。
+
+### 验证
+
+- UBT exit 0（`build_r24.log`，132s）；同一构建 PBRecompSmoke 四模式：default / `-world` / `-world -pcr` / `-world -lp`
+  全部 **RESULT: 0 fail(s)**（exit=1 是既有 Content malformed-tag 基线）。
+- 新断言全 1；旧断言不变（`native-round14 handle-leave-option->TrySave=1`、`SettingBase ... popup-calls=0 (subsystem null ... want 0)`、
+  `-lp` 行全 1、`slate=0`、push-in-game num=0 边界）。
+- 净变化：native 占位真实化 **17 → 23**（+ TrySave、TryBack、TryReset、UpdateMemberIcons、GetWeaponSlotPartMap、GetFloatOption）；
+  另新增 helper `UPBOptions::HasAnyChanged`。`PBRecompNativeExt2.cpp` 的 TODO(F) 37 → 31。
+- 改动文件：`ue/Source/ProjectBoundary/{PBGenerated.h, PBRecompNativeExt2.cpp, PBRecompSmokeCommandlet.h, PBRecompSmokeCommandlet.cpp}`
+  （已同步 `C:\UEProjects\ProjectBoundary\Source\ProjectBoundary` 副本）。
+  ⚠ 已知既有差距：`PBGenerated.h` 的 UE 侧副本仍比 repo 副本多 round10 之后补的字段/声明（repo 副本是旧骨架）；
+  本轮 `HasAnyChanged` 两边都加了，UE 侧仍是构建实际使用的那份。

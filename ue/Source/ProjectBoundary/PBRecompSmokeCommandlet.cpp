@@ -67,6 +67,11 @@ UPBRecompSmokeCommandlet::UPBRecompSmokeCommandlet()
 	LogToConsole = true;
 }
 
+void UPBRecompSmokeK2Widget::K2_UpdateMemberIcons()
+{
+	++K2UpdateMemberIconsCalls;
+}
+
 int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 {
 	FString Out;
@@ -654,6 +659,62 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 						BaseChar->Destroy();
 					}
 					Out += FString::Printf(TEXT("WORLD native-round16 is-in-character-life-status=%d (want 1)\n"), bLifeStatusOK ? 1 : 0);
+					// native round24 (misc report): GetWeaponSlotPartMap (thunk 0x188E360 -> 0x15F4260;
+					// native_rva 0x1BAE710 is a TLS guard) = WeaponSlotMap.Find(weapon) -> copy of TypePartMap.
+					bool bSlotMapOK = false;
+					{
+						UPBWeaponPartManager* TmpPM2 = NewObject<UPBWeaponPartManager>(GetTransientPackage());
+						APBWeapon* TmpW3 = W->SpawnActor<APBWeapon>();
+						APBWeapon* TmpOtherW = W->SpawnActor<APBWeapon>();
+						UPartDataHolderComponent* TmpHolder2 = NewObject<UPartDataHolderComponent>(TmpPM2);
+						if (TmpPM2 && TmpW3 && TmpOtherW && TmpHolder2)
+						{
+							FWeaponSlotPartInfo Info;
+							Info.TypePartMap.Add((EPBPartSlotType)6, TmpHolder2);
+							TmpPM2->WeaponSlotMap.Add(TmpW3, Info);
+							const TMap<EPBPartSlotType, UPartDataHolderComponent*> Got = TmpPM2->GetWeaponSlotPartMap(TmpW3);
+							const UPartDataHolderComponent* const* Hit = Got.Find((EPBPartSlotType)6);
+							const bool bHit = (Got.Num() == 1) && Hit && (*Hit == TmpHolder2);
+							const bool bMiss = (TmpPM2->GetWeaponSlotPartMap(TmpOtherW).Num() == 0);
+							const bool bNull = (TmpPM2->GetWeaponSlotPartMap(nullptr).Num() == 0);
+							bSlotMapOK = bHit && bMiss && bNull;
+						}
+						if (TmpW3) TmpW3->Destroy();
+						if (TmpOtherW) TmpOtherW->Destroy();
+					}
+					Out += FString::Printf(TEXT("WORLD native-round24 get-weapon-slot-part-map=%d (want 1)\n"), bSlotMapOK ? 1 : 0);
+					// native round24 (misc report): GetFloatOption (thunk 0x1834250 -> 0x1697650 -> 0x175C640)
+					//   [this+0x270] null -> 0.0f; else 39-branch FName chain over UProjectBoundaryUserSettings.
+					bool bFloatOptOK = false;
+					if (UPBOptions* Opt2 = (UPBOptions*)GEngine->GetEngineSubsystemBase(UPBOptions::StaticClass()))
+					{
+						UProjectBoundaryUserSettings* SavedGS = Opt2->PBGameUserSettings;
+						Opt2->PBGameUserSettings = nullptr;
+						bFloatOptOK = (Opt2->GetFloatOption(FName(TEXT("MouseSensitivity"))) == 0.0f);
+						UProjectBoundaryUserSettings* TmpGS = NewObject<UProjectBoundaryUserSettings>(Opt2);
+						if (TmpGS)
+						{
+							TmpGS->MouseSensitivity = 1.25f;
+							TmpGS->FOV = 95.0f;
+							TmpGS->HDRBrightness = 0.375f;
+							TmpGS->GunFunnel_LineWidth = 2.5f;
+							Opt2->PBGameUserSettings = TmpGS;
+							bFloatOptOK = bFloatOptOK
+								&& FMath::IsNearlyEqual(Opt2->GetFloatOption(FName(TEXT("MouseSensitivity"))), 1.25f)
+								&& FMath::IsNearlyEqual(Opt2->GetFloatOption(FName(TEXT("FOV"))), 95.0f)
+								&& FMath::IsNearlyEqual(Opt2->GetFloatOption(FName(TEXT("HDRBrightness"))), 0.375f)
+								&& FMath::IsNearlyEqual(Opt2->GetFloatOption(FName(TEXT("GunFunnel_LineWidth"))), 2.5f)
+								&& Opt2->GetFloatOption(FName(TEXT("NoSuchOption"))) == 0.0f;
+							Opt2->PBGameUserSettings = nullptr;
+							bFloatOptOK = bFloatOptOK && (Opt2->GetFloatOption(FName(TEXT("MouseSensitivity"))) == 0.0f);
+							Opt2->PBGameUserSettings = SavedGS;
+						}
+						else
+						{
+							Opt2->PBGameUserSettings = SavedGS;
+						}
+					}
+					Out += FString::Printf(TEXT("WORLD native-round24 get-float-option=%d (want 1)\n"), bFloatOptOK ? 1 : 0);
 					// round 15: LaunchFreeCam possess toggle (pawn is currently SmokeChar)
 					bool bFreeCamLaunchOK = false;
 					if (SmokeChar && PCB->GetPawn() == SmokeChar)
@@ -859,6 +920,49 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 							UPBMainMenuManager_BP_C* Mgr = Cast<UPBMainMenuManager_BP_C>(
 								USubsystemBlueprintLibrary::GetLocalPlayerSubsystem(PCL, UPBMainMenuManager_BP_C::StaticClass()));
 							bMgrOK = (Mgr != nullptr);
+							// ---- round 24: FName globals resolved -> TryReset/TrySave/TryBack/UpdateMemberIcons real impls ----
+							bool bFnameNamesOK = false, bTryResetOK = false, bTrySaveGatedOK = false, bTrySaveDirtyOK = false;
+							bool bUpdateIconsOK = false, bUpdateIconsNoReceiverOK = false;
+							if (UUMG_SettingBase_C* SB2 = Cast<UUMG_SettingBase_C>(
+									UWidgetBlueprintLibrary::Create(PCL, UUMG_SettingBase_C::StaticClass(), PCL)))
+							{
+								bFnameNamesOK = SB2->FindFunction(FName(TEXT("K2_TryBack"))) != nullptr
+									&& SB2->FindFunction(FName(TEXT("K2_ShowSaveConfirmPage"))) != nullptr
+									&& SB2->FindFunction(FName(TEXT("K2_ShowResetConfirmPage"))) != nullptr;
+								const int32 Pop0 = GPBRecompPopUpCalls;
+								SB2->TryReset();   // -> K2_ShowResetConfirmPage -> ShowResetConfirmPage -> PromptManager PopUp
+								bTryResetOK = (GPBRecompPopUpCalls == Pop0 + 1);
+								SB2->TryBack();    // -> K2_TryBack -> BroadcastOnTryBackEvent (no listeners)
+								UPBOptions* Opt = (UPBOptions*)GEngine->GetEngineSubsystemBase(UPBOptions::StaticClass());
+								if (Opt)
+								{
+									const int32 Pop1 = GPBRecompPopUpCalls;
+									SB2->TrySave();   // HasAnyChanged()==false -> gate blocks ProcessEvent
+									bTrySaveGatedOK = (GPBRecompPopUpCalls == Pop1);
+									UPBSettingOption* DirtyOpt = NewObject<UPBSettingOption>(Opt);
+									DirtyOpt->bIsDirty = true;
+									const FName SmokeKey(TEXT("PBRecompSmokeDirty"));
+									Opt->SettingOptionMap.Add(SmokeKey, DirtyOpt);
+									const int32 Pop2 = GPBRecompPopUpCalls;
+									SB2->TrySave();   // dirty -> K2_ShowSaveConfirmPage -> ShowSaveConfirmPage -> PopUp
+									bTrySaveDirtyOK = (GPBRecompPopUpCalls == Pop2 + 1);
+									Opt->SettingOptionMap.Remove(SmokeKey);
+								}
+								SB2->RemoveFromParent();
+							}
+							{
+								// UpdateMemberIcons: no recompiled class defines K2_UpdateMemberIcons yet; the smoke-only
+								// subclass (UPBRecompSmokeK2Widget) is the receiver proving FindFunction -> ProcessEvent.
+								UPBRecompSmokeK2Widget* K2W = NewObject<UPBRecompSmokeK2Widget>(GetTransientPackage());
+								K2W->UpdateMemberIcons();
+								bUpdateIconsOK = (K2W->K2UpdateMemberIconsCalls == 1);
+								UPBTopScoreBoardWidget* NoRcv = NewObject<UPBTopScoreBoardWidget>(GetTransientPackage());
+								NoRcv->UpdateMemberIcons();   // no K2_UpdateMemberIcons -> null-safe no-op
+								bUpdateIconsNoReceiverOK = true;
+							}
+							Out += FString::Printf(TEXT("WORLD LP round24 fname-names=%d tryreset=%d tryback=1 trysave-gated=%d trysave-dirty=%d updateicons=%d updateicons-noreceiver=%d (want all 1)\n"),
+								bFnameNamesOK ? 1 : 0, bTryResetOK ? 1 : 0, bTrySaveGatedOK ? 1 : 0, bTrySaveDirtyOK ? 1 : 0,
+								bUpdateIconsOK ? 1 : 0, bUpdateIconsNoReceiverOK ? 1 : 0);
 							// round 23: retry the 6624 ConfirmPage flow now that CreateWidget(PC) works (-lpconfirm opt-in:
 							// AddToViewport->Construct->HasFocusedDescendants historically asserted without Slate)
 							if (Params.Contains(TEXT("lpconfirm")))

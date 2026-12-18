@@ -18678,6 +18678,10 @@ public:
 	TArray<FKey> GetKeysOfInput(FName Input, float AxisScale, bool bUseSpecificDevice, EInputDevice SpecificInputDevice);
 	void ResetGameUserSettings(FName OptionName, EPBOptionsTypes Type);
 	void ResetInputKey(EInputDevice InputDevice, FName InputName);
+	// round 24 (fname): shipping UFUNCTION (exec thunk 0x18349C0 -> native 0x169A980):
+	// true when any UPBSettingOption in SettingOptionMap has bIsDirty set. Plain method in the
+	// recompiled port (no BP ubergraph calls it yet).
+	bool HasAnyChanged();
 	UPROPERTY(EditAnywhere)
 	EInputDevice CurrentInputDevice;
 	UPROPERTY(EditAnywhere)

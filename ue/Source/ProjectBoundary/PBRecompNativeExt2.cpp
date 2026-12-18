@@ -24,9 +24,36 @@ int32 GPBRecompStartKillCameraCalls = 0;
 float GPBRecompLastStartKillCameraDelay = 0.0f;
 int32 GPBRecompSettingTrySaveCalls = 0;
 
+// round 24 (fname report): the four FName globals live in the .data BSS tail and are written at
+// startup by _initterm thunks (FName ctor from a wide literal), so they were unreadable on disk.
+// Resolved names:
+//   TrySave   -> "K2_ShowSaveConfirmPage"  (global 0x145C889D0)
+//   TryBack   -> "K2_TryBack"              (global 0x145C889E0)
+//   TryReset  -> "K2_ShowResetConfirmPage" (global 0x145C889A8)
+//   UpdateMemberIcons -> "K2_UpdateMemberIcons" (global 0x145C8C530)
+// Shipping tail: UObject::FindFunctionChecked(this, FName) -> ProcessEvent(fn, nullptr).
+// Recompiled port uses FindFunction + null check: FindFunctionChecked Fatals when the BP event is
+// missing, and a bare UPBSettingWidget / UPBWidget has no BP receiver.
+static UFunction* PBRecompFindBPFunctionOrLog(UObject* Obj, const TCHAR* Name)
+{
+	UFunction* Fn = Obj ? Obj->FindFunction(FName(Name)) : nullptr;
+	if (!Fn)
+	{
+		UE_LOG(LogPBRecompNativeExt, Verbose, TEXT("%s: BP event '%s' has no receiver in the recompiled class"),
+			Obj ? *Obj->GetClass()->GetName() : TEXT("null"), Name);
+	}
+	return Fn;
+}
+
 void UPBWidget::UpdateMemberIcons()
 {
-	// TODO(E): native UPBWidget::UpdateMemberIcons not reconstructed. Placeholder only.
+	// native 0x16F9660 -> 0x141898590: ProcessEvent(FindFunctionChecked(FName global 0x145C8C530
+	// "K2_UpdateMemberIcons"), nullptr). The shipping receiver is GameEffect_BP_C (not recompiled yet)
+	// so on recompiled receivers this is a null-safe no-op; smoke uses a test subclass as receiver.
+	if (UFunction* Fn = PBRecompFindBPFunctionOrLog(this, TEXT("K2_UpdateMemberIcons")))
+	{
+		ProcessEvent(Fn, nullptr);
+	}
 }
 
 void APBGameMode::UpdateGameServerJoinability(bool bJoinable)
@@ -56,23 +83,51 @@ void UPBMainMenuManager::ReturnPrevious(UCommonActivatableWidget* CurrentWidget)
 
 void UPBSettingWidget::TrySave()
 {
-	// TODO(F): native UPBSettingWidget::TrySave still not reconstructed (see round4: FindFunction(FName)
-	// -> vtable[0x220](ProcessEvent) gated by UPBOptions::HasAnyChanged; the FName is unreadable). Save stays
-	// a no-op; only the call is counted so HandleLeaveOptionList's tail-jump can be asserted.
-	++GPBRecompSettingTrySaveCalls;
-	UE_LOG(LogPBRecompNativeExt, Log, TEXT("UPBSettingWidget::TrySave (placeholder)"));
+	// native 0x16F88E0 (135B, also reached by HandleLeaveOptionList 0x16CDAB0 = jmp):
+	//   if (!GEngine->GetEngineSubsystem<UPBOptions>()->HasAnyChanged()) return;
+	//   ProcessEvent(FindFunctionChecked("K2_ShowSaveConfirmPage"), nullptr);
+	++GPBRecompSettingTrySaveCalls;   // round14 smoke asserts HandleLeaveOptionList -> TrySave
+	UPBOptions* Opt = GEngine ? GEngine->GetEngineSubsystem<UPBOptions>() : nullptr;
+	if (!Opt || !Opt->HasAnyChanged())
+	{
+		return;
+	}
+	if (UFunction* Fn = PBRecompFindBPFunctionOrLog(this, TEXT("K2_ShowSaveConfirmPage")))
+	{
+		ProcessEvent(Fn, nullptr);
+	}
 }
 
 void UPBSettingWidget::TryBack()
 {
-	// TODO(F): native UPBSettingWidget::TryBack not reconstructed; placeholder.
-	UE_LOG(LogPBRecompNativeExt, Log, TEXT("UPBSettingWidget::TryBack (placeholder)"));
+	// native 0x16F8880 -> 0x141861990: ProcessEvent(FindFunctionChecked("K2_TryBack"), nullptr); no gate.
+	if (UFunction* Fn = PBRecompFindBPFunctionOrLog(this, TEXT("K2_TryBack")))
+	{
+		ProcessEvent(Fn, nullptr);
+	}
 }
 
 void UPBSettingWidget::TryReset()
 {
-	// TODO(F): native UPBSettingWidget::TryReset not reconstructed; placeholder.
-	UE_LOG(LogPBRecompNativeExt, Log, TEXT("UPBSettingWidget::TryReset (placeholder)"));
+	// native 0x16F88D0 -> 0x141861890: ProcessEvent(FindFunctionChecked("K2_ShowResetConfirmPage"), nullptr).
+	if (UFunction* Fn = PBRecompFindBPFunctionOrLog(this, TEXT("K2_ShowResetConfirmPage")))
+	{
+		ProcessEvent(Fn, nullptr);
+	}
+}
+
+bool UPBOptions::HasAnyChanged()
+{
+	// native 0x169A980: walk SettingOptionMap (TMap<FName, UPBSettingOption*>) and return true if any
+	// option has bIsDirty (native offset 0x65; use the field name in the recompiled layout).
+	for (const TPair<FName, UPBSettingOption*>& It : SettingOptionMap)
+	{
+		if (It.Value && It.Value->bIsDirty)
+		{
+			return true;
+		}
+	}
+	return false;
 }
 
 void UPBSettingWidget::HandleLeaveOptionList()
@@ -373,9 +428,17 @@ UPBWeaponPartManager* APBWeapon::GetWeaponPartMgr() const
 
 TMap<EPBPartSlotType, UPartDataHolderComponent*> UPBWeaponPartManager::GetWeaponSlotPartMap(const APBWeapon* InWeapon)
 {
-	// TODO(F): weapon part system not reconstructed; empty slot map (FindSightMesh degrades to null sight mesh).
-	(void)InWeapon;
-	return TMap<EPBPartSlotType, UPartDataHolderComponent*>();
+	// native 0x15F4260 (thunk 0x188E360; symbol native_rva 0x1BAE710 is a TLS guard decoy):
+	//   TMap::Find(this+0x30 = WeaponSlotMap, InWeapon)  [stride 0x60: key@0, hash-next@0x58]
+	//   -> hit : copy of element+8 = FWeaponSlotPartInfo::TypePartMap (TMap copy, FUN_140b3c940)
+	//   -> miss: copy of the all-zero default TMap @0x1459b1160  => empty map
+	// Return by value: TMap copy semantics match the native copy of the entry's map.
+	const FWeaponSlotPartInfo* Found = WeaponSlotMap.Find(const_cast<APBWeapon*>(InWeapon));
+	if (!Found)
+	{
+		return TMap<EPBPartSlotType, UPartDataHolderComponent*>();
+	}
+	return Found->TypePartMap;
 }
 
 UMeshComponent* UPartDataHolderComponent::GetPartMesh1P() const
@@ -433,8 +496,58 @@ bool APBCharacter::IsInCharacterLifeStatus(EPBCharacterLifeStatus InStatus) cons
 
 float UPBOptions::GetFloatOption(FName OptionName)
 {
-	// TODO(F): native options store not reconstructed; default 0 (sensitivity adjust still clamps).
-	(void)OptionName;
+	// native thunk 0x1834250 -> 0x1697650: rcx = [this+0x270] (PBGameUserSettings, schema off 624);
+	// null -> 0.0f; else tail-call 0x175C640 = 39-branch FName(ANSI literal) chain returning the
+	// matching float field (offsets 0x124..0x1bc = the 39 contiguous float props of
+	// UProjectBoundaryUserSettings); unknown name -> 0.0f.
+	// NB: the BP callers pass "MouseSpeed"/"MouseADSSpeed" which are NOT in this 39-name table (the
+	// shipping binary also returns 0 for them) — do not "fix" the names here.
+	UProjectBoundaryUserSettings* S = PBGameUserSettings;
+	if (!S)
+	{
+		return 0.0f;
+	}
+#define PB_GET_FLOAT_OPTION(FIELD) if (OptionName == FName(TEXT(#FIELD))) { return S->FIELD; }
+	PB_GET_FLOAT_OPTION(MouseSensitivity)
+	PB_GET_FLOAT_OPTION(MouseHorizontalSensitivity)
+	PB_GET_FLOAT_OPTION(MouseVerticalSensitivity)
+	PB_GET_FLOAT_OPTION(MouseSensitivityADS)
+	PB_GET_FLOAT_OPTION(MouseHorizontalSensitivityADS)
+	PB_GET_FLOAT_OPTION(MouseVerticalSensitivityADS)
+	PB_GET_FLOAT_OPTION(GamepadSpeed)
+	PB_GET_FLOAT_OPTION(GamepadSpeedX)
+	PB_GET_FLOAT_OPTION(GamepadSpeedY)
+	PB_GET_FLOAT_OPTION(GamepadADSSpeed)
+	PB_GET_FLOAT_OPTION(GamepadADSSpeedX)
+	PB_GET_FLOAT_OPTION(GamepadADSSpeedY)
+	PB_GET_FLOAT_OPTION(MotionSpeed)
+	PB_GET_FLOAT_OPTION(MotionSpeedX)
+	PB_GET_FLOAT_OPTION(MotionSpeedY)
+	PB_GET_FLOAT_OPTION(MotionADSSpeed)
+	PB_GET_FLOAT_OPTION(MotionADSSpeedX)
+	PB_GET_FLOAT_OPTION(MotionADSSpeedY)
+	PB_GET_FLOAT_OPTION(LeftDeadZone)
+	PB_GET_FLOAT_OPTION(RightDeadZone)
+	PB_GET_FLOAT_OPTION(MainVolumn)
+	PB_GET_FLOAT_OPTION(MusicVolumn)
+	PB_GET_FLOAT_OPTION(ConversationVolumn)
+	PB_GET_FLOAT_OPTION(EffectVolumn)
+	PB_GET_FLOAT_OPTION(VoiceChatVolume)
+	PB_GET_FLOAT_OPTION(Brightness)
+	PB_GET_FLOAT_OPTION(FOV)
+	PB_GET_FLOAT_OPTION(IMAGEENHANCE)
+	PB_GET_FLOAT_OPTION(GunFunnel_Red)
+	PB_GET_FLOAT_OPTION(GunFunnel_Green)
+	PB_GET_FLOAT_OPTION(GunFunnel_Blue)
+	PB_GET_FLOAT_OPTION(GunFunnel_LineWidth)
+	PB_GET_FLOAT_OPTION(GunFunnel_Length)
+	PB_GET_FLOAT_OPTION(HotLine_Red)
+	PB_GET_FLOAT_OPTION(HotLine_Green)
+	PB_GET_FLOAT_OPTION(HotLine_Blue)
+	PB_GET_FLOAT_OPTION(HotLine_Length)
+	PB_GET_FLOAT_OPTION(HotLine_LineWidth)
+	PB_GET_FLOAT_OPTION(HDRBrightness)
+#undef PB_GET_FLOAT_OPTION
 	return 0.0f;
 }
 
