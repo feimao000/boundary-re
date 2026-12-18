@@ -1398,3 +1398,27 @@ k2disasm_all.script_of 的导出头解析直接取 script。
   输出：`WORLD LP slate=0 lp-create=1 setplayer=1 widget=1 subsystem=1 exitTut=1 exitTut-route=1 mgr=1 rolesel-widget=1 warmup-start-noop=1 endwarm=1 (want all 1)`
 - 回归：plain `-world` 仍 RESULT 0 fail（round21 等旧断言不变）。
 - 边界更新：widget 创建类断言（CreateWidget 非空、真子系统）解锁；widget 生命周期/焦点（AddToViewport→Construct→ShowIn）仍需要 Slate/PIE，headless 不可达。
+
+## F 深水区之后 · native 占位真实化 round 1：native_rva 可信度审计（2026-12-18 20:3x）
+
+- 新目标：用 native 反编译把 PBRecomp 里的 record-only placeholder 换成真实实现。
+- 方法首先撞坑：`symbols_verified.tsv` 的 (thunk_rva, native_rva) 不能直接用 —— 多个 placeholder 的 native_rva
+  指向同一形状的 **164-byte TLS 延迟初始化 stub**（`if (tls...) { FUN_141a781f0(...); }` 返回静态 FName 对象）：
+  0x1BADA00（OnConfirm / GetCurrentActivateInputDevice 第二行 / UpdateGameServerJoinability）、
+  0x1BADD70（StartKillCamera）、0x1BAE710（PushInGameMenu / SetGameData）。它不是函数体，只是 exec thunk 里
+  static-init 的调用目标。→ **真正实现要看 thunk_rva 对应的 exec thunk 反编译里 call 的 callee**。
+- 抽样审计（用新工具 RE/out/native_lookup.py，可给 class.method 正则找 thunk/native 的反编译文件）：
+  - `APBPlayerController::OnConfirm`：thunk 0x1842B50 (135B) → callee `FUN_1415b7250(this, parsed_bool)` 是真实体
+    （其文件 size 标 48 但 Ghidra 反编译超过百行，判断为跨函数合并，需手工切）。
+  - `UPBOptions::GetCurrentActivateInputDevice`：thunk 0x1833FA0 → callee 0x16971D0 **不在 .pdata/src_index**
+    （mid-code 片段，没有反编译文件）。
+  - `APBPlayerController::UnBindGameInputComponetKey`：thunk 0x1844400 → native 0x15C9C30 (25B，在 index)：遍历
+    `this+0xf8`（= AActor::InputComponent）的某 TArray（+0x110 data / +0x118 count，元素 16B = TSharedPtr）：
+    元素→结构体 (+2 bool, +4 FName) 与一个 FName 常量比较后 `RemoveAt` —— 疑似 UInputComponent 的
+    ActionBindings 清理，FName 常量名还没确认。
+  - `PBPromptManager::ExitTutorialPopUp`：native 0x1712280 (1368B，在 index，大函数：创建 widget/委托)。
+  - `PBSettingWidget::TrySave`：native 0x16F88E0 (135B，在 index)。
+  - `SetNormalNavigationConfig`：0x15C2570 (785B，在 index)；`PushInGameMenu` 的 native 行是 0x1BAE710 (guard stub)。
+  - `GetOnDeathWidget` (0x15B0EA0) / `SaveGameData` (0x86AFF0) 不在 src_index。
+- 本轮没有完成替换（先把可信度问题搞清楚）；产出 `RE/out/native_lookup.py`（repo 副本 `ue/native_lookup.py`）。
+- UBT exit 0 + PBRecompSmoke RESULT 0 fail 回归；无源码改动。
