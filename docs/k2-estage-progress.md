@@ -1673,3 +1673,10 @@ MaxAirTightnessPtr、AirTightnessPercentageFactor、WeaponPartMgr、CurrentBGMus
 → 这轮 native 真实化没有破坏任何既有断言（含 round22/23 的 -lp 链）。
 
 （本轮无源码改动。）
+
+## native 占位真实化 round 18：手接文档（2026-12-18 23:2x）
+
+- 新增 `docs/k2-native-marathon-handoff.md`：工具用法（native_lookup.py / disasm_rva.py / symbols_verified 列）、
+  方法步骤与陷阱（native_rva 假目标列表、thunk-only 行、PBGenerated 两份差异、BP 子类 shadow）、
+  17 个已完成函数清单（含 native 地址）、剩余候选的 callee 地址与已读到的结构。
+- 供后续 session 接力用。本轮无源码改动。
