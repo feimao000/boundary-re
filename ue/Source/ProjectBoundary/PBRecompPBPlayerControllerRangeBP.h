@@ -4,6 +4,7 @@
 #include "CoreMinimal.h"
 #include "PBGenerated.h"
 #include "PBRecompStubs.h"
+#include "PBRecompPlayerControllerBP.h"
 #include "PBRecompPBPlayerControllerRangeBP.generated.h"
 
 class UBlackFader_C;

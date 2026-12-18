@@ -915,3 +915,47 @@ k2disasm_all.script_of 的导出头解析直接取 script。
 ### 下一步（round 4）
 1. PlayerController_BP 90 函数还原（最后一个 stub 类；含恢复的 ubergraph 411 语句、三相机、击杀镜头、SetInputValue、输入绑定）。
 2. CountDown ShowVS Format 命名替换失效排查。
+
+## F 深水区 round 4：CountDown ShowVS 误诊修复 + PlayerController_BP 首轮（40/90 函数真体，2026-12-18 18:2x）
+
+### ShowVS「Format 不生效」真相（已修，commit 5fa862c）
+- 误诊根因：smoke 里 `CD->TextBlock_VS` 为 null（无控件树），断言读空文本 → text-has-3=0。
+- 逐字节码核对 ShowVS：格式串 `{MyTeam}    {VS}    {OtherTeam}`（4 空格）+ 参数序 [MyTeam, VS, OtherTeam]。
+- 修 smoke：给 CD 赋一个真 UTextBlock 再 ShowVS；断言改查两队伍数字。结果 `3    <MISSING STRING TABLE ENTRY>    1` → **text-has-3=1**。
+- 结论：UKismetTextLibrary::Format 命名替换一直正常；VS 字符串表条目在本环境缺本地化数据（引擎 MISSING 占位）。
+
+### PlayerController_BP_C 首轮（PBRecompPlayerControllerBP.h/.cpp，替换 PBRecompStubs 最后一个空壳）
+- 全部 SDK 字段（~60 个 UPROPERTY + 8 个 multicast）落地；SDK 父类 APBPlayerController。
+- **40 个真体函数转写**：BP_NotifyStopKillCamera/StopThreePersonCamera/UpdateKillCamera、CanShowFader、ClearScreenFX、
+  Enable/DisableOutline、GetBattleMatchBoardClass、GetKillCameraTargetPoint、GetVoxelBallBuildSpec、IsGamePlaying、
+  IsShowGameOption、ReadyLeaveTestWeapon、Reset_View_Target_on_Close_Option、4 个灵敏度增减、Show_Scoreboard、
+  ShowDisplayMap、Start/Stop/UpdateControlledPawnThirdPersonCamera 等（相机 aim 数学用 PBForwardToRotator 精确复刻
+  BreakVector/NearlyEqual/DegAtan2/MakeRotator 语义）。
+- **46 个 ubergraph 路由函数 + 3 个恢复的大函数（BP_NotifyStartKillCamera/ThreePersonCamera/SetInputValue/BackMainWidget）
+  留 round 5**：声明齐全、TODO(F-r5) 空体；执行时安全 no-op。恢复的字节码在盘（stub8_fix）。
+- 依赖桩 PBRecompPCDeps.h/.cpp：PBCharacter_BP_C、PBGameState_Menu_BP_C、PlayerCameraMgr_BP_C、SetMouseInput_C、
+  InGameOption_V2_C、FreeCamChar_C、BP_CameraActorDeath_C、ChatComponent_C、两个 battle board 类（FFA 类名加 U 前缀因 UHT 要求）。
+- 行为断言（-world，全绿）：IsGamePlaying=1、IsShowGameOption=1、KillCamTarget-zero=1、outline-toggle=1/1、
+  sensitivity-record=1（SetCameraSensitivityUp → PBOptions::SetFloatOption → GPBRecompPBOptionsFloatSetCalls+1）。
+
+### PBGenerated 补丁 31–39
+- 31 APBPlayerController::GetPBCharacter（占位 null）；APBCharacter::IsInCharacterLifeStatus（占位 false）。
+- 32 UPBOptions Get/SetFloatOption（占位：0 / record-only）。33 UPBSoundManager::StopFlushingKeysWhenLostFocus（no-op）。
+- 34 UBlueprintFunctions::SetLayerVisibility（**加错类**，保留），39 补到 SDK 真归属 UPBGameViewportClient。
+- 35 APBPlayerController::KillCamFocusLocation 字段 + AllyCameraComponent 类型 UObject*→UCameraComponent*。
+- 36 APBCharacter 基类 AActor→ACharacter（GetMesh 等需要，include Character.h）。
+- 37 APBGameState::ModeInfo 字段（FPBModeInfo，生成器漏）+ FirstPersonCameraComponent 类型→UCameraComponent*。
+- 38 UPBOptions::SaveOptions（占位）。
+- 坑：**幂等检查串必须与实际插入行逐字一致**（`GetCurrentWeapon();` ≠ `GetCurrentWeapon() const;` → 重复插入 → C2535，
+  已改字符串并删重复块）；类名必须 U/A 前缀（BattleMatchBoard_FFA_V2_C→UBattleMatchBoard_FFA_V2_C）；
+  PBCharacter_BP_C 的 FirstPersonCameraComponent 是 native 继承字段（BP 子类不能再声明 → UHT shadowing 错）；
+  PBRecompStubs.h 已无 UCLASS → UHT 不再生成 .generated.h（删除该 include）；
+  4.27 API：FMath::IsNearlyEqual、UKismetMathLibrary::RLerp、EViewTargetBlendFunction 枚举、ETeleportType::None、
+  ESlateVisibility::SelfHitTestInvisible、FMath::Clamp、K2_SetTimer 要 FString。
+
+### 诚实边界（round 4 新增）
+- PlayerController_BP 仍为部分还原：46 路由函数 + ubergraph 411 语句 + 4 个恢复大函数待 round 5（TODO(F-r5) 空体）；
+  这些路径在 smoke 里只验证「不崩 + 不误触」。
+- 依赖桩的占位方法（ChangeToSeeMesh/IsInCharacterLifeStatus/FocusActor/sensitivity widget 等）均在文档注明。
+- GetVoxelBallBuildSpec 的 HowFarInfront/HowBig 参数、Stop/StopKillCamera 的固定相机 transform 字面量为近似
+  （原始 disasm 未精确取值，TODO(F-r5)）。

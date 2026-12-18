@@ -267,3 +267,60 @@ bool UGESAsyncAction_ListenForGameplayEvent::GetPayload(int32& OutPayload)
 	OutPayload = 0;
 	return false;
 }
+
+// ---- F deep-water stage round 4 (PlayerController_BP dependencies) ----
+
+int32 GPBRecompPBOptionsFloatSetCalls = 0;
+FName GPBRecompLastFloatOptionName;
+float GPBRecompLastFloatOptionValue = 0.0f;
+
+APBCharacter* APBPlayerController::GetPBCharacter() const
+{
+	// TODO(F): native PB-character resolution not reconstructed; null keeps the BP guards faithful.
+	return nullptr;
+}
+
+bool APBCharacter::IsInCharacterLifeStatus(EPBCharacterLifeStatus InStatus) const
+{
+	// TODO(F): native life-status model not reconstructed; matches the established getter boundary.
+	(void)InStatus;
+	return false;
+}
+
+float UPBOptions::GetFloatOption(FName OptionName)
+{
+	// TODO(F): native options store not reconstructed; default 0 (sensitivity adjust still clamps).
+	(void)OptionName;
+	return 0.0f;
+}
+
+void UPBOptions::SetFloatOption(FName OptionName, float Value)
+{
+	// TODO(F): native options store not reconstructed; records the call for smoke evidence.
+	++GPBRecompPBOptionsFloatSetCalls;
+	GPBRecompLastFloatOptionName = OptionName;
+	GPBRecompLastFloatOptionValue = Value;
+}
+
+void UPBSoundManager::StopFlushingKeysWhenLostFocus(const UObject* WorldContextObject, bool NewStop)
+{
+	// TODO(F): input flushing backend absent; no-op.
+	(void)WorldContextObject; (void)NewStop;
+}
+
+void UBlueprintFunctions::SetLayerVisibility(const UObject* WorldContextObject, APlayerController* Player, EWidgetContainerType Type, ESlateVisibility InVisibility)
+{
+	// TODO(F): PB viewport layer stack not reconstructed; no-op.
+	(void)WorldContextObject; (void)Player; (void)Type; (void)InVisibility;
+}
+
+void UPBOptions::SaveOptions()
+{
+	// TODO(F): native options persistence not reconstructed; no-op.
+}
+
+void UPBGameViewportClient::SetLayerVisibility(const UObject* WorldContextObject, APlayerController* Player, EWidgetContainerType Type, ESlateVisibility InVisibility)
+{
+	// TODO(F): PB viewport layer stack not reconstructed; no-op.
+	(void)WorldContextObject; (void)Player; (void)Type; (void)InVisibility;
+}

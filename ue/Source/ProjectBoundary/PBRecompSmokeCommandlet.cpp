@@ -18,6 +18,7 @@
 #include "PBRecompUMGSettingPageBase.h"
 #include "PBRecompUMGSettingBase.h"
 #include "PBRecompUMGHitTargetFeedbackFork.h"
+#include "PBRecompPlayerControllerBP.h"
 #include "PBRecompFLPlaySoundFunction.h"
 #include "PBRecompBlackFader.h"
 #include "PBRecompUMGSTDText.h"
@@ -37,6 +38,7 @@ extern FName GPBRecompLastUISoundID;
 extern int32 GPBRecompPopUpCalls;
 extern int32 GPBRecompHitSoundFXCalls;
 extern uint8 GPBRecompLastHitZone;
+extern int32 GPBRecompPBOptionsFloatSetCalls;
 
 UPBRecompSmokeCommandlet::UPBRecompSmokeCommandlet()
 {
@@ -374,6 +376,38 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 					}
 					else { Out += TEXT("WORLD PCR spawn -> null\n"); }
 				}
+			// ---- F deep-water round 4: PlayerController_BP ----
+			{
+				APlayerController_BP_C* PCB = W->SpawnActor<APlayerController_BP_C>();
+				if (PCB)
+				{
+					bool DisplayOut = false;
+					PCB->IsGamePlaying(DisplayOut);               // GS null-safe; no RemainingTime -> false
+					const bool bPlayingOK = (DisplayOut == false);
+					bool ResultOut = true;
+					const bool bOption = PCB->IsShowGameOption(ResultOut); // InGameOption null -> false
+					const bool bOptionOK = (bOption == false && ResultOut == false);
+					FVector TargetPoint(ForceInit);
+					PCB->GetKillCameraTargetPoint(TargetPoint);   // KillCamFocusActor null -> location path
+					const bool bTargetOK = TargetPoint.Equals(FVector::ZeroVector); // KillCamFocusLocation default zero
+					PCB->CanShowFader();                          // menu GS null -> early return
+					PCB->ClearScreenFX();                         // not local controller in this world -> early return
+					PCB->EnableOutlineWithFocuesCharacter();      // bIsInDyingCameraState -> true; focus null
+					const bool bOutlineOK = PCB->bIsInDyingCameraState;
+					PCB->DisableOutlineWithFocuseCharacter();     // -> false
+					const bool bOutlineOK2 = (PCB->bIsInDyingCameraState == false);
+					PCB->BP_NotifyStopThreePersonCamera();        // GetPBCharacter placeholder null -> guards skip
+					TSubclassOf<UUserWidget> BoardOut = nullptr;
+					PCB->GetBattleMatchBoardClass(BoardOut);      // GS null-safe
+					const int32 sens0 = GPBRecompPBOptionsFloatSetCalls;
+					PCB->SetCameraSensitivityUp();                // PBOptions engine subsystem
+					const bool bSensOK = (GPBRecompPBOptionsFloatSetCalls == sens0 + 1);
+					PCB->Destroy();
+					Out += FString::Printf(TEXT("WORLD PC_BP IsGamePlaying=%d IsShowGameOption=%d KillCamTarget-zero=%d outline-toggle=%d/%d sensitivity-record=%d (want 1) StopThreePerson+GetBattleMatchBoard OK\n"),
+						bPlayingOK ? 1 : 0, bOptionOK ? 1 : 0, bTargetOK ? 1 : 0, bOutlineOK ? 1 : 0, bOutlineOK2 ? 1 : 0, bSensOK ? 1 : 0);
+				}
+				else { Out += TEXT("WORLD PC_BP spawn -> null\n"); }
+			}
 				W->SetGameInstance(GI);
 				if (Params.Contains(TEXT("gi295")))
 				{

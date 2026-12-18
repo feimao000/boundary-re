@@ -244,7 +244,7 @@ def main():
     # ---- F deep-water stage (round 3): HitTargetFeedbackFork dependencies ----
 
     # 22) APBCharacter methods (GetCurrentWeapon/GetAimingRatio/air tightness pair)
-    if "APBWeapon* GetCurrentWeapon();" not in s:
+    if "APBWeapon* GetCurrentWeapon() const;" not in s:
         s = _insert_after(
             "class APBCharacter : public AActor\n{\n\tGENERATED_BODY()\npublic:\n",
             "\t// F-stage: restored from Dumper SDK (generator omitted methods; impls in PBRecompNativeExt2.cpp)\n"
@@ -347,6 +347,99 @@ def main():
         "USTRUCT()\nstruct FPBEventAttackDetailInfo",
         "USTRUCT(BlueprintType)\nstruct FPBEventAttackDetailInfo",
     )
+
+    # ---- F deep-water stage (round 4): PlayerController_BP dependencies ----
+
+    # 31) APBPlayerController::GetPBCharacter + APBCharacter::IsInCharacterLifeStatus
+    if "APBCharacter* GetPBCharacter() const;" not in s:
+        s = _insert_after(
+            "class APBPlayerController : public APlayerController\n{\n\tGENERATED_BODY()\npublic:\n",
+            "\t// F-stage: restored from Dumper SDK (generator omitted methods; placeholder impl)\n"
+            "\tAPBCharacter* GetPBCharacter() const;\n",
+            s,
+        )
+    if "bool IsInCharacterLifeStatus(EPBCharacterLifeStatus InStatus) const;" not in s:
+        s = _insert_after(
+            "\tAPBWeapon* GetCurrentWeapon() const;\n",
+            "\tbool IsInCharacterLifeStatus(EPBCharacterLifeStatus InStatus) const;\n",
+            s,
+        )
+
+    # 32) UPBOptions float-option accessors
+    if "float GetFloatOption(FName OptionName);" not in s:
+        s = _insert_after(
+            "\tvoid ResetInputKey(EInputDevice InputDevice, FName InputName);\n",
+            "\t// F-stage: restored from Dumper SDK (generator omitted methods; placeholder impls)\n"
+            "\tfloat GetFloatOption(FName OptionName);\n"
+            "\tvoid SetFloatOption(FName OptionName, float Value);\n",
+            s,
+        )
+
+    # 33) UPBSoundManager::StopFlushingKeysWhenLostFocus (static)
+    if "static void StopFlushingKeysWhenLostFocus(const UObject* WorldContextObject, bool NewStop);" not in s:
+        s = _insert_after(
+            "\tvoid TriggerRoleSoundEvent(FName InSoundEventID, EPBRole InRoleType, class APBCharacter* InSpeaker);\n",
+            "\tstatic void StopFlushingKeysWhenLostFocus(const UObject* WorldContextObject, bool NewStop);\n",
+            s,
+        )
+
+    # 34) UBlueprintFunctions::SetLayerVisibility
+    if "static void SetLayerVisibility(" not in s:
+        s = _insert_after(
+            "\tstatic bool GetScreenPositionFromWorldLocation(class UObject* WorldContextObject, const FVector& WorldLocation, FVector2D& ScreenPosition);\n",
+            "\tstatic void SetLayerVisibility(const UObject* WorldContextObject, class APlayerController* Player, EWidgetContainerType Type, ESlateVisibility InVisibility);\n",
+            s,
+        )
+
+    # 35) APBPlayerController: KillCamFocusLocation field + AllyCameraComponent real type
+    if "FVector KillCamFocusLocation;" not in s:
+        s = _insert_after(
+            "\tTArray<FScriptDelegate> OnClientInstigatedAnyDamage;\n",
+            "\t// F-stage: restored from Dumper SDK (generator omitted the field)\n"
+            "\tUPROPERTY(EditAnywhere)\n"
+            "\tFVector KillCamFocusLocation;\n",
+            s,
+        )
+    s = s.replace("UObject* AllyCameraComponent;", "UCameraComponent* AllyCameraComponent;")
+
+    # 36) APBCharacter: base simplified to AActor (SDK: ACharacter) - GetMesh/Character APIs needed
+    #     by the PlayerController_BP camera flows
+    if '#include "GameFramework/Character.h"' not in s:
+        s = s.replace(
+            '#include "GameFramework/GameState.h"',
+            '#include "GameFramework/GameState.h"\n#include "GameFramework/Character.h"',
+        )
+    s = s.replace("class APBCharacter : public AActor", "class APBCharacter : public ACharacter")
+
+    # 37) APBGameState::ModeInfo field dropped (SDK: FPBModeInfo ModeInfo) + FirstPersonCameraComponent
+    #     generator type UObject* -> UCameraComponent*
+    if "FPBModeInfo ModeInfo;" not in s:
+        s = _insert_after(
+            "class APBGameState : public AGameState\n{\n\tGENERATED_BODY()\npublic:\n",
+            "\t// F-stage: restored from Dumper SDK (generator omitted the field)\n"
+            "\tUPROPERTY(EditAnywhere)\n"
+            "\tFPBModeInfo ModeInfo;\n",
+            s,
+        )
+    s = s.replace("UObject* FirstPersonCameraComponent;", "UCameraComponent* FirstPersonCameraComponent;")
+
+    # 38) UPBOptions::SaveOptions (SDK: void SaveOptions())
+    if "void SaveOptions();" not in s:
+        s = _insert_after(
+            "\tvoid SetFloatOption(FName OptionName, float Value);\n",
+            "\tvoid SaveOptions();\n",
+            s,
+        )
+
+    # 39) UPBGameViewportClient::SetLayerVisibility (SDK owner - my patch 34 wrongly used UBlueprintFunctions)
+    if "class UPBGameViewportClient : public UObject\n{\n\tGENERATED_BODY()\npublic:\n" in s and \
+            "static void SetLayerVisibility(" not in s.split("class UPBGameViewportClient")[1][:2000]:
+        s = _insert_after(
+            "class UPBGameViewportClient : public UObject\n{\n\tGENERATED_BODY()\npublic:\n",
+            "\t// F-stage: restored from Dumper SDK (generator omitted methods; placeholder impl)\n"
+            "\tstatic void SetLayerVisibility(const UObject* WorldContextObject, class APlayerController* Player, EWidgetContainerType Type, ESlateVisibility InVisibility);\n",
+            s,
+        )
 
     if s != before:
         open(path, "w", encoding="utf-8").write(s)

@@ -1,0 +1,391 @@
+﻿// F deep-water round 4 port of BP class PlayerController_BP_C (K2 bytecode restored).
+#include "PBRecompPlayerControllerBP.h"
+#include "PBRecompPCDeps.h"
+#include "PBRecompSettingDeps.h"
+
+#include "Camera/CameraComponent.h"
+#include "Components/TextBlock.h"
+#include "Curves/CurveFloat.h"
+#include "Engine/LevelStreaming.h"
+#include "Engine/World.h"
+#include "GameFramework/GameState.h"
+#include "GameFramework/PlayerState.h"
+#include "Kismet/GameplayStatics.h"
+#include "Kismet/KismetSystemLibrary.h"
+#include "Kismet/KismetMathLibrary.h"
+
+DEFINE_LOG_CATEGORY_STATIC(LogPBRecompPCBP, Log, All);
+
+// ---- camera helpers shared by the restored bodies ----
+
+static FRotator PBForwardToRotator(const FVector& Forward)
+{
+	// BP: BreakVector + NearlyEqual(0.001) selects + DegAtan2 + Square/Sqrt + MakeRotator(0, pitch, yaw)
+	const double X = FMath::IsNearlyEqual(Forward.X, 0.0f, 0.001f) ? 0.0f : Forward.X;
+	const double Y = FMath::IsNearlyEqual(Forward.Y, 0.0f, 0.001f) ? 0.0f : Forward.Y;
+	const double Z = FMath::IsNearlyEqual(Forward.Z, 0.0f, 0.001f) ? 0.0f : Forward.Z;
+	const double Yaw = FMath::RadiansToDegrees(FMath::Atan2(Y, X));
+	const double Pitch = FMath::RadiansToDegrees(FMath::Atan2(Z, FMath::Sqrt(Y * Y + X * X)));
+	return FRotator(0.0, Pitch, Yaw); // BP MakeRotator(Roll=0, Pitch, Yaw)
+}
+
+void APlayerController_BP_C::BP_NotifyStopKillCamera()
+{
+	// BP: AllyCameraComponent->K2_SetRelativeTransform(MakeTransform(...)) - camera reset to a
+	// fixed relative pose; exact literals elided in the k2cpp draft (TODO(F-r5): read raw disasm).
+	if (AllyCameraComponent)
+	{
+		const FTransform ResetXform(FRotator::ZeroRotator, FVector::ZeroVector, FVector::OneVector);
+		AllyCameraComponent->SetRelativeTransform(ResetXform, false, nullptr, ETeleportType::None);
+	}
+}
+
+void APlayerController_BP_C::BP_NotifyStopThreePersonCamera()
+{
+	// BP: !(IsShowGameOption) && IsLocalPlayerController -> restore view target + ChangeToSeeMesh(false);
+	// always SetViewTargetWithBlend(character, 0)
+	bool Result = false;
+	const bool bOptionShown = IsShowGameOption(Result);
+	if (!bOptionShown && IsLocalPlayerController())
+	{
+		if (IsValid(KillCamFocusActor))
+		{
+			APBCharacter* PBChar = GetPBCharacter();
+			if (PBChar)
+			{
+				SetViewTargetWithBlend(PBChar, 0.5f, EViewTargetBlendFunction::VTBlend_Linear, 0.0f, false);
+			}
+		}
+		APBCharacter* PBChar2 = GetPBCharacter();
+		if (PBChar2)
+		{
+			APBCharacter_BP_C* AsBP = Cast<APBCharacter_BP_C>(PBChar2);
+			if (AsBP) AsBP->ChangeToSeeMesh(false);
+		}
+	}
+	APBCharacter* PBChar3 = GetPBCharacter();
+	if (PBChar3)
+	{
+		SetViewTargetWithBlend(PBChar3, 0.0f, EViewTargetBlendFunction::VTBlend_Linear, 0.0f, false);
+	}
+}
+
+void APlayerController_BP_C::BP_UpdateKillCamera(float DeltaTime)
+{
+	// BP: TargetPoint = GetKillCameraTargetPoint; aim AllyCamera at it (RLerp 0.1);
+	// FOV = FOVMap(VSize(DeltaVector)) via FInterpTo(3.0)
+	if (!AllyCameraComponent || !FOVMap) return;
+	FVector TargetPoint(ForceInit);
+	GetKillCameraTargetPoint(TargetPoint);
+	const FVector DeltaVector = TargetPoint - AllyCameraComponent->GetComponentLocation();
+	const FRotator Current = AllyCameraComponent->GetComponentRotation();
+	const FRotator Desired = PBForwardToRotator(DeltaVector);
+	const FRotator Lerped = UKismetMathLibrary::RLerp(Current, Desired, 0.1f, true);
+	AllyCameraComponent->SetWorldRotation(Lerped, false, nullptr);
+	const float TargetFOV = FOVMap->GetFloatValue(DeltaVector.Size());
+	const float NewFOV = FMath::FInterpTo(AllyCameraComponent->FieldOfView, TargetFOV, DeltaTime, 3.0f);
+	AllyCameraComponent->SetFieldOfView(NewFOV);
+}
+
+void APlayerController_BP_C::CanShowFader()
+{
+	// BP: menu GameState -> FaderWidget valid && !IsPlayingAnimation -> clear LeaveTestWeapon timer -> FaderWidgetShow()
+	AGameStateBase* GS = UGameplayStatics::GetGameState(this);
+	APBGameState_Menu_BP_C* AsMenu = Cast<APBGameState_Menu_BP_C>(GS);
+	if (!AsMenu) return;
+	if (IsValid(AsMenu->FaderWidget) && AsMenu->FaderWidget->IsPlayingAnimation()) return;
+	if (UKismetSystemLibrary::K2_IsValidTimerHandle(LeaveTestWeaponTimerHandle))
+	{
+		UKismetSystemLibrary::K2_ClearAndInvalidateTimerHandle(this, LeaveTestWeaponTimerHandle);
+	}
+	AsMenu->FaderWidgetShow();
+}
+
+void APlayerController_BP_C::ClearScreenFX()
+{
+	// BP: IsLocalController -> owning PlayerCameraMgr_BP -> remove damage/armor-break screen modifiers
+	if (!IsLocalController()) return;
+	APlayerCameraManager* CM = UGameplayStatics::GetPlayerCameraManager(this, 0);
+	APlayerCameraMgr_BP_C* AsMgr = Cast<APlayerCameraMgr_BP_C>(CM);
+	if (AsMgr)
+	{
+		AsMgr->RemoveScreenDamageModifier();
+		AsMgr->RemoveScreenArmorBreakModifier();
+	}
+}
+
+void APlayerController_BP_C::DisableOutlineWithFocuseCharacter()
+{
+	// BP: bIsInDyingCameraState = false; BP_KillCamFocusTemp->Mesh->SetRenderCustomDepth(false)
+	bIsInDyingCameraState = false;
+	if (IsValid(BP_KillCamFocusTemp) && BP_KillCamFocusTemp->GetMesh())
+	{
+		BP_KillCamFocusTemp->GetMesh()->SetRenderCustomDepth(false);
+	}
+}
+
+void APlayerController_BP_C::EnableOutlineWithFocuesCharacter()
+{
+	// BP: bIsInDyingCameraState = true; KillCamFocusActor cast PBCharacter -> cache + outline on
+	bIsInDyingCameraState = true;
+	if (!IsValid(KillCamFocusActor)) return;
+	APBCharacter* AsPB = Cast<APBCharacter>(KillCamFocusActor);
+	if (!AsPB) return;
+	BP_KillCamFocusTemp = AsPB;
+	if (AsPB->GetMesh()) AsPB->GetMesh()->SetRenderCustomDepth(true);
+}
+
+void APlayerController_BP_C::GetBattleMatchBoardClass(TSubclassOf<UUserWidget>& battleBoardClassOut)
+{
+	// BP: GameState cast PBGameState -> ModeInfo.ModeAliasName != "FFA" ? UMG_BattleBoard_InGame_Panel_C : BattleMatchBoard_FFA_V2_C
+	AGameStateBase* GS = UGameplayStatics::GetGameState(this);
+	APBGameState* AsPBGS = Cast<APBGameState>(GS);
+	if (!AsPBGS) return;
+	const FString Alias = AsPBGS->ModeInfo.ModeAliasName.ToString();
+	if (!Alias.Equals(TEXT("FFA")))
+	{
+		battleBoardClassOut = UMG_BattleBoard_InGame_Panel_C::StaticClass();
+	}
+	else
+	{
+		battleBoardClassOut = UBattleMatchBoard_FFA_V2_C::StaticClass();
+	}
+}
+
+void APlayerController_BP_C::GetKillCameraTargetPoint(FVector& TargetPoint)
+{
+	// BP: KillCamFocusActor cast PBCharacter -> Mesh socket "spine_03"; else KillCamFocusLocation
+	TargetPoint = FVector::ZeroVector;
+	if (!IsValid(KillCamFocusActor)) { TargetPoint = KillCamFocusLocation; return; }
+	APBCharacter* AsPB = Cast<APBCharacter>(KillCamFocusActor);
+	if (!AsPB) { TargetPoint = KillCamFocusLocation; return; }
+	TargetPoint = AsPB->GetMesh() ? AsPB->GetMesh()->GetSocketLocation(FName(TEXT("spine_03"))) : KillCamFocusLocation;
+}
+
+void APlayerController_BP_C::GetVoxelBallBuildSpec(float HowFarInfront, float HowBig, FVector& LocationOut, FVector& DirectionOut, float& SizeOut)
+{
+	// BP: owning pawn cast PBCharacter_BP_C -> FirstPersonCameraComponent forward/pos ->
+	// Location = pos + forward*HowFarInfront; Direction = forward; Size = HowBig
+	APawn* Pwn = K2_GetPawn();
+	if (!Pwn) return;
+	APBCharacter_BP_C* AsBP = Cast<APBCharacter_BP_C>(Pwn);
+	if (!AsBP || !AsBP->FirstPersonCameraComponent) return;
+	const FVector Forward = AsBP->FirstPersonCameraComponent->GetForwardVector();
+	const FVector CamPos = AsBP->FirstPersonCameraComponent->GetComponentLocation();
+	LocationOut = CamPos + Forward * HowFarInfront;
+	DirectionOut = Forward;
+	SizeOut = HowBig;
+}
+
+bool APlayerController_BP_C::IsShowGameOption(bool& Result)
+{
+	// BP: IsValid(InGameOption) && InGameOption->IsInViewport()
+	Result = IsValid(InGameOption) ? InGameOption->IsInViewport() : false;
+	return Result;
+}
+
+void APlayerController_BP_C::IsGamePlaying(bool& Display)
+{
+	// BP: GameState cast PBGameState -> GetRemainingTime() != 0 -> IsDisplay = true; Display = IsDisplay
+	IsDisplay = false;
+	AGameStateBase* GS = UGameplayStatics::GetGameState(this);
+	APBGameState* AsPBGS = Cast<APBGameState>(GS);
+	if (AsPBGS && AsPBGS->RemainingTime != 0)
+	{
+		IsDisplay = true;
+	}
+	Display = IsDisplay;
+}
+
+void APlayerController_BP_C::ReadyLeaveTestWeapon()
+{
+	// BP: LeaveTestWeaponTimerHandle = K2_SetTimer(this, "LeaveTestWeaponLevel", 0.75, false)
+	LeaveTestWeaponTimerHandle = UKismetSystemLibrary::K2_SetTimer(this, FString(TEXT("LeaveTestWeaponLevel")), 0.75f, false, 0.0f, 0.0f);
+}
+
+void APlayerController_BP_C::Reset_View_Target_on_Close_Option()
+{
+	// BP: pawn cast PBCharacter_BP_C -> IsInCharacterLifeStatus(1) && !bIsRescueLocked ->
+	//     SetViewTarget(self); else SetViewTarget(pawn); no pawn -> SetViewTarget(self)
+	APawn* Pwn = K2_GetPawn();
+	if (!Pwn) { SetViewTargetWithBlend(this, 0.0f, EViewTargetBlendFunction::VTBlend_Linear, 0.0f, false); return; }
+	APBCharacter_BP_C* AsBP = Cast<APBCharacter_BP_C>(Pwn);
+	if (!AsBP) { SetViewTargetWithBlend(this, 0.0f, EViewTargetBlendFunction::VTBlend_Linear, 0.0f, false); return; }
+	const bool bInLife = AsBP->IsInCharacterLifeStatus((EPBCharacterLifeStatus)1);
+	const bool bNotRescueLocked = !AsBP->bIsRescueLocked;
+	if (bInLife && bNotRescueLocked)
+	{
+		SetViewTargetWithBlend(this, 0.0f, EViewTargetBlendFunction::VTBlend_Linear, 0.0f, false);
+	}
+	else
+	{
+		SetViewTargetWithBlend(K2_GetPawn(), 0.0f, EViewTargetBlendFunction::VTBlend_Linear, 0.0f, false);
+	}
+}
+
+static void PBAdjustSensitivity(UObject* WorldContext, const TCHAR* OptionName, float Delta, float Min, float Max, USetMouseInput_C* Widget, bool bADS)
+{
+	// shared by the four BP sensitivity functions: PBOptions Get/±/FClamp/Set + SaveOptions + widget refresh
+	UPBOptions* Opt = (UPBOptions*)GEngine->GetEngineSubsystemBase(UPBOptions::StaticClass());
+	if (!Opt) return;
+	const float Current = Opt->GetFloatOption(FName(OptionName));
+	const float Clamped = FMath::Clamp(Current + Delta, Min, Max);
+	Opt->SetFloatOption(FName(OptionName), Clamped);
+	Opt->SaveOptions();
+	if (bADS) { if (Widget) Widget->SetADSSensitivity(); }
+	else { if (Widget) Widget->SetCameraSensitivity(); }
+	(void)WorldContext;
+}
+
+void APlayerController_BP_C::SetADSSensitivityDown() { PBAdjustSensitivity(this, TEXT("MouseADSSpeed"), -0.05f, 0.01f, 5.0f, SetMouseSensitivity, true); }
+void APlayerController_BP_C::SetADSSensitivityUp()   { PBAdjustSensitivity(this, TEXT("MouseADSSpeed"), +0.05f, 0.01f, 5.0f, SetMouseSensitivity, true); }
+void APlayerController_BP_C::SetCameraSensitivityDown(){ PBAdjustSensitivity(this, TEXT("MouseSpeed"), -0.1f, 0.01f, 10.0f, SetMouseSensitivity, false); }
+void APlayerController_BP_C::SetCameraSensitivityUp()  { PBAdjustSensitivity(this, TEXT("MouseSpeed"), +0.1f, 0.01f, 10.0f, SetMouseSensitivity, false); }
+
+void APlayerController_BP_C::Show_Scoreboard(bool NewShow)
+{
+	// BP: NewShow -> StopFlushingKeysWhenLostFocus(true) + ShowCursor + BattleMatchInfor viewport(layer2)
+	//     else -> layer visibility back + BattleMatchInfor->RemoveFromParent
+	if (NewShow)
+	{
+		UPBSoundManager::StopFlushingKeysWhenLostFocus(this, true);
+		// ShowCursor() is an ubergraph-routed BP function (round 5)
+		if (IsValid(BattleMatchInfor))
+		{
+			BattleMatchInfor->PBAddWidgetToViewport(EWidgetContainerType(2), 0);
+			BattleMatchInfor->SetVisibility(ESlateVisibility::SelfHitTestInvisible); // SetVisibility(4)
+			UPBGameViewportClient::SetLayerVisibility(this, this, EWidgetContainerType(2), ESlateVisibility::SelfHitTestInvisible);
+		}
+	}
+	else
+	{
+		UPBGameViewportClient::SetLayerVisibility(this, this, EWidgetContainerType(2), ESlateVisibility::Collapsed); // SetLayerVisibility(...,1)
+		if (IsValid(BattleMatchInfor))
+		{
+			BattleMatchInfor->RemoveFromParent();
+		}
+	}
+}
+
+void APlayerController_BP_C::ShowDisplayMap()
+{
+	// BP: GetStreamingLevel("UI_DispChar_Map")->SetShouldBeVisible(true); IsInTutorialLevel = false
+	ULevelStreaming* Level = UGameplayStatics::GetStreamingLevel(this, FName(TEXT("UI_DispChar_Map")));
+	if (Level) Level->SetShouldBeVisible(true);
+	IsInTutorialLevel = false;
+}
+
+void APlayerController_BP_C::StartControlledPawnThridPersonCamera()
+{
+	// BP: UpdateControlledPawnThirdPersonCamera(); bFocusingControlledCharacter = true;
+	//     character ChangeToSeeMesh(true); DeathCameraActor tick on + transform + FocusActor + view blend(0.3)
+	UpdateControlledPawnThirdPersonCamera();
+	bFocusingControlledCharacter = true;
+	APBCharacter* PBChar = GetPBCharacter();
+	if (!PBChar) return;
+	APBCharacter_BP_C* AsBP = Cast<APBCharacter_BP_C>(PBChar);
+	if (!AsBP) return;
+	AsBP->ChangeToSeeMesh(true);
+	if (!IsValid(DeathCameraActor)) return;
+	DeathCameraActor->SetActorTickEnabled(true);
+	DeathCameraActor->SetActorTransform(AsBP->GetTransform(), false, nullptr, ETeleportType::None);
+	DeathCameraActor->FocusActor(AsBP);
+	SetViewTargetWithBlend(DeathCameraActor, 0.3f, EViewTargetBlendFunction::VTBlend_Cubic, 0.0f, true);
+}
+
+void APlayerController_BP_C::StopControlledPawnThirdPersonCamera()
+{
+	// BP: bFocusingControlledCharacter = false; AllyCameraComponent reset (fixed transform, literals
+	// elided in the draft - TODO(F-r5) exact pose from raw disasm)
+	bFocusingControlledCharacter = false;
+	if (AllyCameraComponent)
+	{
+		const FTransform ResetXform(FRotator::ZeroRotator, FVector::ZeroVector, FVector::OneVector);
+		AllyCameraComponent->SetWorldTransform(ResetXform, false, nullptr, ETeleportType::None);
+	}
+}
+
+void APlayerController_BP_C::UpdateControlledPawnThirdPersonCamera()
+{
+	// BP: bFocusingControlledCharacter && pawn -> cast PBCharacter -> Location = pawnPos + forward*(-300) ->
+	//     FOV 105 -> SetWorldLocation(Location) -> aim from pawn forward vector
+	if (!bFocusingControlledCharacter) return;
+	APawn* Pwn = K2_GetPawn();
+	if (!Pwn) return;
+	APBCharacter* AsPB = Cast<APBCharacter>(Pwn);
+	if (!AsPB) return;
+	const FVector Location = AsPB->GetActorLocation() + AsPB->GetActorForwardVector() * -300.0f;
+	if (!AllyCameraComponent) return;
+	AllyCameraComponent->SetFieldOfView(105.0f);
+	AllyCameraComponent->SetWorldLocation(Location);
+	AllyCameraComponent->SetWorldRotation(PBForwardToRotator(AsPB->GetActorForwardVector()), false, nullptr);
+}
+
+void APlayerController_BP_C::LeaveTestWeaponLevel()
+{
+	// TODO(F-r5): ubergraph-routed in the BP; referenced by ReadyLeaveTestWeapon's K2_SetTimer.
+	UE_LOG(LogPBRecompPCBP, Log, TEXT("LeaveTestWeaponLevel fired (ubergraph body pending round 5)"));
+}
+
+// ---- round 5 deferred bodies (ubergraph-routed flows; recovered bytecode on disk) ----
+
+void APlayerController_BP_C::BP_NotifyStartKillCamera() {}
+void APlayerController_BP_C::BP_NotifyStartThreePersonCamera() {}
+void APlayerController_BP_C::SetInputValue(float F, float U, float R) { (void)F; (void)U; (void)R; }
+void APlayerController_BP_C::BackMainWidget() {}
+void APlayerController_BP_C::ShowCursor() {}
+void APlayerController_BP_C::EventOnMatchEnd() {}
+void APlayerController_BP_C::Event_CheckInput() {}
+void APlayerController_BP_C::K2_BeginRoleSelection() {}
+void APlayerController_BP_C::K2_CloseScoreBoardForKeyboard() {}
+void APlayerController_BP_C::K2_ControllerClientRestart() {}
+void APlayerController_BP_C::K2_EndRoleSelection() {}
+void APlayerController_BP_C::K2_EnterObserverState() {}
+void APlayerController_BP_C::K2_ExitObserverState() {}
+void APlayerController_BP_C::K2_NotifyBeKilled() {}
+void APlayerController_BP_C::K2_OnMVPShowStart_Experiment() {}
+void APlayerController_BP_C::K2_OnMVPShowStop_Experiment() {}
+void APlayerController_BP_C::K2_OpenExitTutorial() {}
+void APlayerController_BP_C::K2_OpenFeedback() {}
+void APlayerController_BP_C::K2_OpenInGameSelectRole() {}
+void APlayerController_BP_C::K2_PawnReplicatedPossess() {}
+void APlayerController_BP_C::K2_PawnReplicatedUnpossess() {}
+void APlayerController_BP_C::K2_PressedScoreBoard() {}
+void APlayerController_BP_C::K2_StartThirdPersonCamera() {}
+void APlayerController_BP_C::K2_StopThirdPersonCamera() {}
+void APlayerController_BP_C::LaunchFreeCam() {}
+void APlayerController_BP_C::NotifyClearInterface() {}
+void APlayerController_BP_C::NotifyEndWarmUp() {}
+void APlayerController_BP_C::NotifyFirstTimeInGame() {}
+void APlayerController_BP_C::NotifyOnConfirmMessageShowUp() {}
+void APlayerController_BP_C::NotifyStartKillCamera() {}
+void APlayerController_BP_C::NotifyStartWarmUp() {}
+void APlayerController_BP_C::NotifyStopKillCamera() {}
+void APlayerController_BP_C::NotifyUpdateKillCamera(float DeltaTime) { (void)DeltaTime; }
+void APlayerController_BP_C::OnConfirmFromUI() {}
+void APlayerController_BP_C::OnScoreBoardDestruct() {}
+void APlayerController_BP_C::HandleConfirmLeaveGAME() {}
+void APlayerController_BP_C::HandleVoxel() {}
+void APlayerController_BP_C::SendVoxelEditHistory() {}
+void APlayerController_BP_C::ShowSelectWeaponWidget() {}
+void APlayerController_BP_C::SwitchPossessMultiCast() {}
+void APlayerController_BP_C::VoxelReady() {}
+void APlayerController_BP_C::CheckVoxelReady() {}
+void APlayerController_BP_C::BlockedUserInGAME() {}
+void APlayerController_BP_C::PossessOn() {}
+void APlayerController_BP_C::LeaveTutorialLevel() {}
+void APlayerController_BP_C::BP_UpdateThreePersonCamera() {}
+
+void APlayerController_BP_C::ExecuteUbergraph_PlayerController_BP(int32 EntryPoint)
+{
+	// TODO(F-r5): ubergraph entry transcription (411 statements recovered at
+	// RE/out/k2cpp/stub8_fix/PlayerController_BP__ExecuteUbergraph_PlayerController_BP.dis.txt).
+	// The 46 routed flows keep their per-function bodies pending; entry points dispatched here
+	// once transcribed.
+	(void)EntryPoint;
+}
+
+
+
+
+

@@ -1,13 +1,6 @@
-// Remaining stubs after the F deep-water stage (round 3): only APlayerController_BP_C whose
-// BP asset (90 functions / 619 statements) is still pending transcription (PlayerController round).
+// All BP dependency stubs have been replaced by real implementations through the F deep-water
+// stage, so this header carries no reflected types and has no .generated.h.
 #pragma once
 
 #include "CoreMinimal.h"
 #include "PBGenerated.h"
-#include "PBRecompStubs.generated.h"
-
-UCLASS()
-class APlayerController_BP_C : public APBPlayerController
-{
-	GENERATED_BODY()
-};
