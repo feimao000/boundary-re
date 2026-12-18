@@ -542,3 +542,30 @@ entries 1000, 1256, 2112, 2236, 2251, 2353, 2368, 2383, 2551, 2587, 2592, 2597�
     BndEvt_* 按钮事件、Delay(latent)、FL_PlaySoundFunction 调用）
   - 依赖动画/颜色成员较多 → 移植时要 UPROPERTY + null 保护（同 BlackFader 模式）
 - 这轮（round 2）产出：工具链修复 + 侦察 + 草稿落库（docs/confirm-draft.txt）；下一轮开始 ConfirmPage 全家桶移植。
+
+
+## F 第十五步：ConfirmPage 全家桶移植 —— Card_ConfirmPage + ConfirmPageButton 真实现（2026-12-18 12:3x）
+- 解出 ConfirmPageButton_C（Button 目录），字节码全还原：Card ubergraph 105 语句 / Button ubergraph 97 语句
+  （flow-stack：Button Push(2692)/Card Push(2673) 锚点 + 卡片 Push(66)/Push(1412 类似) 与 Button 三连 Push(2167/1716/966) 样式级联）。
+- 新增真类：
+  - `PBRecompConfirmPageButton.h/.cpp`：97 语句 ubergraph（entries 94/288/484/909/2209/2295/2368/2392/2412/2432/2529/2549/2584/2619
+    + 流目标 966/1716/2167/2692）、7 个 BP dispatcher（DECLARE_DYNAMIC_MULTICAST_DELEGATE，Broadcast 原生支持）、
+    SetColor/SetText/SetBottonText/Designer_OnFocus|Unfocus、Tick FInterpTo 插值（BracketsDivideSize/ActiveShadowOpacity）、
+    PreConstruct 样式级联（括号/文字字体与颜色）、子控件 null 保护
+  - `PBRecompCardConfirmPage.h/.cpp`：105 语句 ubergraph（flow-stack + 26 个 label，按「entry 落入哪条语句区间」定位）、
+    Set_Info（14 语句：标题/描述/按钮文字/Ret(bool) 重绑/Designer_OnlyYes/FocusToYes/bShouldHandleFocus）、
+    Confirm（HasMadeDesicision→ShowOut→Ret(bool).Broadcast(bYes)）、GamepadBackKey（JustClose.Broadcast+音效+Handled）、
+    Yes/No 点击与焦点事件（BndEvt 等价：NativeConstruct 里 AddDynamic 订阅按钮 dispatcher）、
+    ShowIn/ShowOut/SetCustomFocus、OnRemovedFromFocusPath（Delay latent 近似为立即继续）、
+    Ret(bool)/JustClose 用 TArray<FScriptDelegate> 近似 + ProcessDelegate 广播
+  - 新 stub：UUI_MenuTitle_Small_C(SetTitle)
+- 连带：PBLocalPlayer::OnConfirmFromUI 标 UFUNCTION（BindUFunction 需要）；PBRecompStubs 里 UCard_ConfirmPage_C 空壳删除。
+- **端到端行为 smoke 实测**（world 内）：
+  `Set_Info(..., delegate→PBLocalPlayer::OnConfirmFromUI) → Confirm(true)`
+  ⇒ 回调真到达：`callback-bYes=1 (want 1)`（Card→FScriptDelegate→PBLocalPlayer UFUNCTION 全链路）；
+  窗体隐藏：`visibility=1 (Collapsed)` ✓。RESULT 0 fail。
+- **过程中抓到并修正一个枚举映射错误**：SDK 的 ESlateVisibility 是 0=Visible/1=Collapsed/2=Hidden，
+  ubergraph 里 SetVisibility(0)/(1) 最初被错写成 SelfHitTestInvisible/Hidden，行为 smoke 抓出后修正。
+- 卡片 ubergraph 尾部（2653 之后）因 k2mem 分析器 +4 越界截断 —— 尾部 flow 目标 2663/2668/2673 按 +20 偏移
+  对到 2643(goto L_2339=refocus)/2648(goto L_1143=hide)/2653(return)（经验证语义自洽）。
+- Delay(0.0) latent 近似为立即继续（真实挂起-恢复跨帧语义未还原，记录在案）。

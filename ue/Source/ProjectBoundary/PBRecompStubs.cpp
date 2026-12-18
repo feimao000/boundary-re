@@ -17,11 +17,6 @@ void UFL_PlaySoundFunction_C::TriggerEventUISound(FName InSoundEffectID, UObject
 }
 
 
-void UCard_ConfirmPage_C::Set_Info(const FText& MainTitle, const FText& Description, const FText& YesText, const FText& NoText, bool OnlyYesButton, bool BackgroundToNo_0, bool ShouldHandleFocus, const FScriptDelegate& Event_bool_Yes_)
-{
-	// TODO(E): UCard_ConfirmPage_C (BP class) is not reconstructed; placeholder only.
-}
-
 
 void UEffect_SubWinBoard_C::Init(FName FinishAnimationName)
 {
@@ -47,4 +42,9 @@ void UFL_PlaySoundFunction_C::ClearAllSoundsAndVoices(UObject* __WorldContext)
 void UFL_PlaySoundFunction_C::TriggerEvent_GameMusic(FName InMusicEventID, UObject* __WorldContext)
 {
 	// TODO(E): placeholder only.
+}
+
+void UUI_MenuTitle_Small_C::SetTitle(const FText& InTitle)
+{
+	// TODO(E): UUI_MenuTitle_Small_C BP logic not reconstructed; placeholder only.
 }

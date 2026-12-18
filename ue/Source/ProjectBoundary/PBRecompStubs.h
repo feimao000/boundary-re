@@ -64,18 +64,6 @@ public:
 };
 
 
-UCLASS()
-class UCard_ConfirmPage_C : public UPBCommonActivatableWidget
-{
-	GENERATED_BODY()
-
-public:
-	void Set_Info(const FText& MainTitle, const FText& Description, const FText& YesText, const FText& NoText, bool OnlyYesButton, bool BackgroundToNo_0, bool ShouldHandleFocus, const FScriptDelegate& Event_bool_Yes_);
-
-	// E-stage stub stand-in for the BP multicast delegate field JustClose
-	TArray<FScriptDelegate> JustClose;
-};
-
 
 UCLASS()
 class UCountDown_C : public UPBUserWidget
@@ -97,4 +85,13 @@ UCLASS()
 class UEffect_WinBoard_C : public UPBUserWidget
 {
 	GENERATED_BODY()
+};
+
+UCLASS()
+class UUI_MenuTitle_Small_C : public UPBUserWidget
+{
+	GENERATED_BODY()
+
+public:
+	void SetTitle(const FText& InTitle);
 };

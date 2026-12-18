@@ -3,6 +3,7 @@
 #include "PBRecompStubs.h"
 #include "PBRecompBlackFader.h"
 #include "PBRecompUMGChatInMatching.h"
+#include "PBRecompCardConfirmPage.h"
 
 #include "Kismet/GameplayStatics.h"
 #include "Blueprint/UserWidget.h"

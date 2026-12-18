@@ -40,6 +40,7 @@ public:
 	void K2_GoToMainMenu(float GoToMainMenuDelayTime);
 	void K2_MatchHasEnded();
 	void K2_MatchHasStarted();
+	UFUNCTION(BlueprintCallable, Category="PBRecomp")
 	void OnConfirmFromUI(bool bYES);
 	void K2_SetConfirmPage();
 	UBlackFader_C* Get_Fader_Widget();

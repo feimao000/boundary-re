@@ -18,6 +18,7 @@
 #include "PBRecompBlackFader.h"
 #include "PBRecompUMGSTDText.h"
 #include "PBRecompUMGChatInMatching.h"
+#include "PBRecompCardConfirmPage.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogPBRecompSmoke, Log, All);
 
@@ -201,6 +202,18 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 					Out += FString::Printf(TEXT("WORLD Chat OnStateNameChange: InGameMenu->%d (want 1 Collapsed), Other->%d (want 4 SelfHitTest)\n"), v1, v2);
 				}
 				else { Out += TEXT("WORLD Chat Create -> null\n"); }
+				UCard_ConfirmPage_C* CP = (UCard_ConfirmPage_C*)UWidgetBlueprintLibrary::Create(W, UCard_ConfirmPage_C::StaticClass(), nullptr);
+				if (CP)
+				{
+					UPBLocalPlayer_BP_C* LPX = NewObject<UPBLocalPlayer_BP_C>(GetTransientPackage(), NAME_None, RF_Transient);
+					FScriptDelegate D; D.BindUFunction(LPX, FName(TEXT("OnConfirmFromUI")));
+					CP->Set_Info(NSLOCTEXT("PBRecomp","T","Title"), NSLOCTEXT("PBRecomp","D","Desc"), NSLOCTEXT("PBRecomp","Y","Yes"), NSLOCTEXT("PBRecomp","N","No"), false, true, true, D);
+					CP->Confirm(true);
+					int32 vis = (int32)CP->GetVisibility();
+					Out += FString::Printf(TEXT("WORLD ConfirmPage Confirm(true): callback-bYes=%d (want 1), visibility=%d (want 1 Hidden)\n"), LPX->K2Node_CustomEvent_bYes ? 1 : 0, vis);
+					CP->RemoveFromParent();
+				}
+				else { Out += TEXT("WORLD ConfirmPage Create -> null\n"); }
 				W->SetGameInstance(GI);
 				if (Params.Contains(TEXT("gi295")))
 				{
