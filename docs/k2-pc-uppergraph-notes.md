@@ -125,3 +125,11 @@ popexec 之后通常是下一个独立 flow 的起点（很多入口块 ≤ 3 �
   BindUFunction(OnConfirmFromUI) → Set_Info(info 7 字段 + delegate)。（原 pushexec 6785/6980 的顺序语义重排）
 - 6624 smoke 不可跑：AddToViewport→Construct→ShowIn→ExecuteUbergraph_Card_ConfirmPage L_15 HasFocusedDescendants 崩。
 - smoke 顺带修：FPBEventAttackDetailInfo Info = {}（原未初始化，Cast(VictimObject) 0x28 崩）。
+
+## round 13 更新：entry 编号审计 + ReceiveTick(6235) / NotifyClearInterface(5534)
+- 纠错：K2_StartThirdPersonCamera 真 entry=7450、K2_StopThirdPersonCamera 真 entry=7455（round10 误写 7395/7368 是块偏移）。
+  已改 routing + case；新增 RE/out/pc_entry_audit.py 全量审计（0 mismatch）。
+- SetInputValue 改为无参（stub 无参数复制）。
+- 6235 ReceiveTick → [6195..6271] if(IsLocalController){ SetInputValue(); Event_CheckInput(); UpdateControlledPawnThirdPersonCamera(); }
+- 5534 NotifyClearInterface → [5502..5569] GetPlayerController(0)->SetCinematicMode(false,false,false,true,true)
+- 18/46 wired，剩 28；smoke 新行 round13 tick-local=1 OK。

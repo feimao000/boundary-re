@@ -439,6 +439,11 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 					const int32 OnConfirm0 = GPBRecompOnConfirmCalls;
 					PCB->OnConfirmFromUI(true);
 					const bool bOnConfirmOK = (GPBRecompOnConfirmCalls == OnConfirm0 + 1) && GPBRecompLastOnConfirm;
+					// round 13: tick / clear-interface entries
+					const bool bTickLocal = PCB->IsLocalController();
+					PCB->Tick(0.016f);                            // -> case 6235 (IsLocalController gate)
+					PCB->NotifyClearInterface();                  // -> case 5534 (GetPlayerController(0) null-guard in smoke)
+					Out += FString::Printf(TEXT("WORLD PC_BP round13 tick-local=%d tick/clearinterface calls OK\n"), bTickLocal ? 1 : 0);
 					PCB->BP_NotifyStopThreePersonCamera();        // GetPBCharacter placeholder null -> guards skip
 					TSubclassOf<UUserWidget> BoardOut = nullptr;
 					PCB->GetBattleMatchBoardClass(BoardOut);      // GS null-safe

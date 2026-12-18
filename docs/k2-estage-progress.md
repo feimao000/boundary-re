@@ -1155,3 +1155,24 @@ k2disasm_all.script_of 的导出头解析直接取 script。
 - patch 42 把 UPBPromptManager 的 base 改成 ULocalPlayerSubsystem 后，重跑脚本时 patch 17 的锚点字符串
   （class UPBPromptManager : public UObject）匹配不到 → 给 patch 17 加 base 兼容（先试 ULocalPlayerSubsystem
   再试 UObject）。脚本已幂等复跑通过。
+
+## F 深水区 round 13：entry 编号纠错 + ReceiveTick / NotifyClearInterface（2026-12-18 19:1x）
+
+- **纠错（round 10 的两处 entry 编号写错）**：K2_StartThirdPersonCamera 的路由 stub 是
+  `ExecuteUbergraph(int 7450)`、K2_StopThirdPersonCamera 是 7455；round 10 误把「块语句偏移」7395/7368
+  当成 entry 写进 switch case 和路由函数。本轮改回 `case 7450 / case 7455`，
+  `K2_StartThirdPersonCamera() -> ExecuteUbergraph(7450)`、`K2_StopThirdPersonCamera() -> ExecuteUbergraph(7455)`。
+  新增审计脚本 `RE/out/pc_entry_audit.py`：从 stub disasm 抓 46 个 entry 字面量，核对 switch case 与
+  路由函数里的 ExecuteUbergraph 实参（当前 0 个不在真实 entry 集合的 case、0 个路由实参错误）。
+- **SetInputValue 签名纠错**：stub disasm 无 `letpersistent … := 参数`（没有入参）→ 把
+  `SetInputValue(float F,float U,float R)` 改成 `SetInputValue()`，去掉未用参数。
+- 本轮新接 2 个 entry：
+  - 6235 ReceiveTick → [6195..6271]：`if (IsLocalController()) { SetInputValue(); Event_CheckInput();
+    UpdateControlledPawnThirdPersonCamera(); }`（Tick() override 本来就 ExecuteUbergraph(6235)，只是没有 case）。
+  - 5534 NotifyClearInterface → [5502..5569]：`GetPlayerController(this,0)->SetCinematicMode(false,false,false,true,true)`（判空守卫）。
+- 实测：UBT exit 0；-world smoke RESULT 0 fail；新增输出 `round13 tick-local=1 tick/clearinterface calls OK`
+  （smoke world 里 IsLocalController()==true，Tick 的整条 gate 通过；NotifyClearInterface 也安全执行）。
+- 现状：**18/46 已接**（922, 3429, 3595, 5534, 6235, 6624, 7075, 7340, 7355, 7384, 7423, 7450, 7455,
+  7476, 7513, 7518, 7530, 7535），剩 28。
+  （round 10–12 的计数 16 有 2 个是错号，纠正后实为 14 + 本轮 4 个(含改正的 2 个)=18。）
+- 注意：ReceiveTick 里调用的 Event_CheckInput 仍是空路由函数（entry 6336 未接）——本次只完成 ReceiveTick 这一层。

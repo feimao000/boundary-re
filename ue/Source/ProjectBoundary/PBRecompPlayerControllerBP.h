@@ -288,7 +288,7 @@ public:
 	// ---- BP functions deferred to round 5 (ubergraph-routed; TODO(F-r5)) ----
 	void BP_NotifyStartKillCamera();
 	void BP_NotifyStartThreePersonCamera();
-	void SetInputValue(float F, float U, float R);
+	void SetInputValue();
 	void BackMainWidget();
 	void ShowCursor();
 	void EventOnMatchEnd();

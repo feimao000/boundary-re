@@ -416,11 +416,10 @@ void APlayerController_BP_C::BP_NotifyStartThreePersonCamera()
 		AllyCameraComponent->SetWorldLocation(EndPoint, false, nullptr, ETeleportType::None);
 	}
 }
-void APlayerController_BP_C::SetInputValue(float F, float U, float R)
+void APlayerController_BP_C::SetInputValue()
 {
 	// BP SetInputValue (bytecode-verified): 7 axis reads into the BP members.
-	// (F/U/R parameters unused by the BP body.)
-	(void)F; (void)U; (void)R;
+	// (BP stub has no parameter copies -> no-arg signature.)
 	const float MoveUp = GetInputAxisValue(FName(TEXT("MoveUp")));
 	const float MoveForward = GetInputAxisValue(FName(TEXT("MoveForward")));
 	const float MoveRight = GetInputAxisValue(FName(TEXT("MoveRight")));
@@ -464,10 +463,10 @@ void APlayerController_BP_C::K2_OpenInGameSelectRole() {}
 void APlayerController_BP_C::K2_PawnReplicatedPossess() {}
 void APlayerController_BP_C::K2_PawnReplicatedUnpossess() {}
 void APlayerController_BP_C::K2_PressedScoreBoard() {}
-void APlayerController_BP_C::K2_StartThirdPersonCamera() { ExecuteUbergraph_PlayerController_BP(7395); }
-void APlayerController_BP_C::K2_StopThirdPersonCamera() { ExecuteUbergraph_PlayerController_BP(7368); }
+void APlayerController_BP_C::K2_StartThirdPersonCamera() { ExecuteUbergraph_PlayerController_BP(7450); }
+void APlayerController_BP_C::K2_StopThirdPersonCamera() { ExecuteUbergraph_PlayerController_BP(7455); }
 void APlayerController_BP_C::LaunchFreeCam() {}
-void APlayerController_BP_C::NotifyClearInterface() {}
+void APlayerController_BP_C::NotifyClearInterface() { ExecuteUbergraph_PlayerController_BP(5534); }
 void APlayerController_BP_C::NotifyEndWarmUp() {}
 void APlayerController_BP_C::NotifyFirstTimeInGame() {}
 void APlayerController_BP_C::NotifyOnConfirmMessageShowUp(const FConfirmInfo& info)
@@ -578,17 +577,32 @@ void APlayerController_BP_C::ExecuteUbergraph_PlayerController_BP(int32 EntryPoi
 		BP_NotifyStopKillCamera();
 		DisableOutlineWithFocuseCharacter();
 		break;
-	case 7368: // K2_StopThirdPersonCamera -> [7368] BP_NotifyStopThreePersonCamera()
+	case 7455: // K2_StopThirdPersonCamera -> [7368] BP_NotifyStopThreePersonCamera()
 		BP_NotifyStopThreePersonCamera();
 		break;
 	case 7384: // NotifyUpdateKillCamera(DeltaTime) -> [7344] BP_UpdateKillCamera(DeltaTime)
 		BP_UpdateKillCamera(K2Node_Event_DeltaTime);
 		break;
-	case 7395: // K2_StartThirdPersonCamera -> [7395] StartControlledPawnThridPersonCamera()
+	case 7450: // K2_StartThirdPersonCamera -> [7395] StartControlledPawnThridPersonCamera()
 		StartControlledPawnThridPersonCamera();
 		break;
 	case 7423: // ShowCursor (block [7383]: bShowMouseCursor := true)
 		bShowMouseCursor = true;
+		break;
+	// ---- round 13: tick / clear-interface entries ----
+	case 6235: // ReceiveTick -> [6195..6271] if IsLocalController: SetInputValue; Event_CheckInput; UpdateControlledPawnThirdPersonCamera
+		if (IsLocalController())
+		{
+			SetInputValue();
+			Event_CheckInput();
+			UpdateControlledPawnThirdPersonCamera();
+		}
+		break;
+	case 5534: // NotifyClearInterface -> [5502..5569] GetPlayerController(0)->SetCinematicMode(false,false,false,true,true)
+		if (APlayerController* PC = UGameplayStatics::GetPlayerController(this, 0))
+		{
+			PC->SetCinematicMode(false, false, false, true, true);
+		}
 		break;
 	// ---- round 11: feedback / observer / scoreboard cluster (tail blocks [7436]..[7559] and their jump targets) ----
 	case 7476: // K2_OpenFeedback -> [7436] jump 2119 -> [2099..2170] PushInGameMenu(UMG_FeedbackWidget_C)
