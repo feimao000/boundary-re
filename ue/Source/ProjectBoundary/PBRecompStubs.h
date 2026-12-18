@@ -60,16 +60,6 @@ class UCountDown_C : public UPBUserWidget
 };
 
 UCLASS()
-class UEffect_SubWinBoard_C : public UPBUserWidget
-{
-	GENERATED_BODY()
-
-public:
-	void Init(FName FinishAnimationName);
-	void StartShow();
-};
-
-UCLASS()
 class UUI_MenuTitle_Small_C : public UPBUserWidget
 {
 	GENERATED_BODY()

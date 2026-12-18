@@ -8,6 +8,7 @@
 #include "GameFramework/GameModeBase.h"
 #include "Engine/World.h"
 #include "PBRecompEffectWinBoard.h"
+#include "PBRecompEffectSubWinBoard.h"
 
 // TODO(E): native UPBGameplayStatics::GetModeRuleSetting not reconstructed; placeholder returns default.
 // E-stage: synthetic test fixture (set only by the smoke commandlet; NOT game data)

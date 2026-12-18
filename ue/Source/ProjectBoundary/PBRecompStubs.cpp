@@ -18,16 +18,6 @@ void UFL_PlaySoundFunction_C::TriggerEventUISound(FName InSoundEffectID, UObject
 
 
 
-void UEffect_SubWinBoard_C::Init(FName FinishAnimationName)
-{
-	// TODO(E): UEffect_SubWinBoard_C BP logic not reconstructed (not in the 31-class set); placeholder only.
-}
-
-void UEffect_SubWinBoard_C::StartShow()
-{
-	// TODO(E): placeholder only.
-}
-
 
 void UFL_PlaySoundFunction_C::StopCurrentBGMusic(UObject* __WorldContext)
 {

@@ -631,3 +631,26 @@ entries 1000, 1256, 2112, 2236, 2251, 2353, 2368, 2383, 2551, 2587, 2592, 2597�
 - 过程工具产物：gen_winboard_v2.py 生成器（语句表→C++），后因多层转义问题改为手写转写（生成器保留在 out/ 备查）
 - 构建 exit 0；world smoke RESULT 0 fail（Tutorials 2164 路径会 Create 本类并 AddToViewport → NativeConstruct
   → Construct 级联全走通不崩）。
+
+
+## F 第十九步：Effect_SubWinBoard 真实现（回合结算面板，144+92 语句）（2026-12-18 13:3x）
+- 字节码全还原（ ubergraph 144 语句 + StartShow 92 语句，手写转写）：
+  - ubergraph 主体（Init 链后）：GetLastRoundResult(0/1/2)→RoundWon/Lost/Draw 三分支
+    （各自：音效 + Result_AllyWin/EnemyWin/Draw 动画 + RoundsRuleSetting.Num()==1 单轮无编号文案 /
+    多轮 RoundNum+1 编号文案，Format(text table InRace…) 真引擎调用）→ Finish_WIthScore reverse +
+    UnbindAll + IsExchangeTeam 时绑 ChangeTeam → Finish_Normal 播放 + 绑 PlayResult_OP_SKM →
+    Delay(0.5s) latent 近似立即继续 → ShowBlackBG → Stop 全动画级联
+  - StartShow(92)：GS/PS 校验 → GetTeamEnum 队名（StringTable）→ RoundNum=CurrentRoundCount →
+    Ally/Enemy_Score SetText → GetLastRoundResult().bFinalRound → IsExchangeTeam →
+    Finish 动画名 switch（非 WithScore/Normal → 打印 + PlayFinish_OP_SKM + RoundNum + PlayFinish_FC_TDM）→
+    GetTeamID → 队徽 → GetTeamNum → GetCurrentTeamRoundScores 比分 → 队名 SetText
+- 占位 native getter（NativeGetters.h / cpp 内 static，均注明 TODO(E)）：
+  - PBGetLastRoundResultSub(PS) → FPBRecompRoundResult{Result=0(胜), bFinalRound=false}
+    （真实 APBPlayerState::GetLastRoundResult 未重建；Dumper 的 FPBRoundResult 是 Pad-only 结构）
+  - PBGetCurrentTeamRoundScores(GS) → GS TeamRoundScores 字段近似
+  - PBGetModeRuleSettingSub → 默认 FPBModeRuleSetting
+- ubergraph 尾区（4105..4348）在字节码分析中被截断：相关 entry（SequenceEvent/PlayResult_OP_SKM/
+  PlayFinish_OP_SKM/ResultPause/PlayFinish_FC_TDM/Pause_Exchange/AnimEvent/ChangeTeam）
+  路由到空分支 L_4316_empty 并注明；Init(3944) 尾部按 BP 语义显式链接到结果序列（L_15），已注明推断。
+- 连带：PBRecompStubs 里 UEffect_SubWinBoard_C 空壳与占位实现删除；Tutorials cpp 引用真类头。
+- 构建 exit 0；world smoke RESULT 0 fail（Tutorials 2164 路径 Create + Init(FinishAnimationName) 全链不崩）。
