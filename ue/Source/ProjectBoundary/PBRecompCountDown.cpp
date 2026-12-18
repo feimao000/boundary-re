@@ -1,4 +1,4 @@
-﻿// E-stage port of BP class CountDown_C (from K2 rewrite / SDK type map).
+// E-stage port of BP class CountDown_C (from K2 rewrite / SDK type map).
 // Hand-transcribed from the full 148-statement ubergraph + CommanderSoundEvent/ShowVS dumps.
 #include "PBRecompCountDown.h"
 
@@ -354,15 +354,17 @@ L_3961:
 
 void UCountDown_C::ShowVS()
 {
-	// BP ShowVS: VS format text + commander sound + show + play Anim_VS
+	// BP ShowVS (bytecode-verified): MakeLiteralText(VS string table) ->
+	// args [MyTeam(Int), VS(Text), OtherTeam(Int)] -> Format("{MyTeam}    {VS}    {OtherTeam}")
+	// -> TextBlock_VS->SetText -> CommanderSoundEvent -> SetVisibility(0) -> PlayAnimation(Anim_VS)
 	FText VS = FText::FromStringTable(
 		FName(TEXT("/Game/StringTable/InGame/InGame_Other.InGame_Other")), TEXT("VS"));
-	FFormatArgumentData ArgVS;  ArgVS.ArgumentName = FString(TEXT("VS"));        ArgVS.ArgumentValueType = EFormatArgumentType::Text; ArgVS.ArgumentValue = VS;
+	FFormatArgumentData ArgMy;   ArgMy.ArgumentName = FString(TEXT("MyTeam"));    ArgMy.ArgumentValueType = EFormatArgumentType::Int;  ArgMy.ArgumentValueInt = MyTeamNum;
+	FFormatArgumentData ArgVS;   ArgVS.ArgumentName = FString(TEXT("VS"));        ArgVS.ArgumentValueType = EFormatArgumentType::Text; ArgVS.ArgumentValue = VS;
 	FFormatArgumentData ArgOther; ArgOther.ArgumentName = FString(TEXT("OtherTeam")); ArgOther.ArgumentValueType = EFormatArgumentType::Int; ArgOther.ArgumentValueInt = OtherTeamNum;
-	FFormatArgumentData ArgMy;    ArgMy.ArgumentName = FString(TEXT("MyTeam"));      ArgMy.ArgumentValueType = EFormatArgumentType::Int; ArgMy.ArgumentValueInt = MyTeamNum;
 	TArray<FFormatArgumentData> Args;
-	Args.Add(ArgVS); Args.Add(ArgOther); Args.Add(ArgMy);
-	FText Formatted = UKismetTextLibrary::Format(FText::FromString(TEXT(" {MyTeam} {VS} {OtherTeam}")), Args);
+	Args.Add(ArgMy); Args.Add(ArgVS); Args.Add(ArgOther);
+	FText Formatted = UKismetTextLibrary::Format(FText::FromString(TEXT("{MyTeam}    {VS}    {OtherTeam}")), Args);
 	if (TextBlock_VS) TextBlock_VS->SetText(Formatted);
 	CommanderSoundEvent();
 	if (TextBlock_VS) TextBlock_VS->SetVisibility(ESlateVisibility::Visible); // SetVisibility(0)

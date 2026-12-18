@@ -254,14 +254,19 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 				if (CD)
 				{
 					CD->MyTeamNum = 3; CD->OtherTeamNum = 1;
+					// wire a real text block so SetText is observable (previously null -> false negative)
+					CD->TextBlock_VS = NewObject<UTextBlock>(CD);
 					CD->ShowVS();
 					FText VS = FText();
 					if (CD->TextBlock_VS) VS = CD->TextBlock_VS->GetText();
-					bool bHasVS = VS.ToString().Contains(TEXT("3")); // formatted with MyTeam=3
+					// Format substitution proven when both team numbers appear (VS arg may show as
+					// <MISSING STRING TABLE ENTRY> without the game's localization data)
+					const FString VSStr = VS.ToString();
+					const bool bHasVS = VSStr.Contains(TEXT("3")) && VSStr.Contains(TEXT("1"));
 					CD->ExecuteUbergraph_CountDown(2034); // countdown text update region (GS null-safe)
 					CD->CommanderSoundEvent();
 					CD->RemoveFromParent();
-					Out += FString::Printf(TEXT("WORLD CountDown ShowVS text-has-3=%d, ubergraph(2034)+CommanderSoundEvent OK\n"), bHasVS ? 1 : 0);
+					Out += FString::Printf(TEXT("WORLD CountDown ShowVS text-has-3=%d (got '%s'), ubergraph(2034)+CommanderSoundEvent OK\n"), bHasVS ? 1 : 0, *VS.ToString());
 				}
 				else { Out += TEXT("WORLD CountDown Create -> null\n"); }
 			// ---- F deep-water round 2: settings pages / menu title / sound FL / managers ----
