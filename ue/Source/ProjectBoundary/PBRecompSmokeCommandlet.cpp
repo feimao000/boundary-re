@@ -44,6 +44,9 @@ extern int32 GPBRecompFreeCamEnterCalls;
 extern int32 GPBRecompFreeCamLeaveCalls;
 extern int32 GPBRecompOnConfirmCalls;
 extern bool GPBRecompLastOnConfirm;
+extern int32 GPBRecompChangeToSeeMeshCalls;
+extern bool GPBRecompLastChangeToSeeMesh;
+extern int32 GPBRecompSetNormalNavCalls;
 
 UPBRecompSmokeCommandlet::UPBRecompSmokeCommandlet()
 {
@@ -444,6 +447,25 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 					PCB->Tick(0.016f);                            // -> case 6235 (IsLocalController gate)
 					PCB->NotifyClearInterface();                  // -> case 5534 (GetPlayerController(0) null-guard in smoke)
 					Out += FString::Printf(TEXT("WORLD PC_BP round13 tick-local=%d tick/clearinterface calls OK\n"), bTickLocal ? 1 : 0);
+					// round 14: warm-up / first-time-in-game / close-option-menu entries
+					PCB->bWaitToStart = false;
+					PCB->NotifyFirstTimeInGame();                 // FinalBattleBoard null -> only bWaitToStart=true survives
+					const bool bFirstTimeOK = (PCB->bWaitToStart == true);
+					APBCharacter_BP_C* SmokeChar = W->SpawnActor<APBCharacter_BP_C>();
+					bool bCloseOptionOK = false;
+					if (SmokeChar)
+					{
+						PCB->Possess(SmokeChar);
+						const int32 See0 = GPBRecompChangeToSeeMeshCalls;
+						PCB->CloseOptionMenu();                   // -> [5729] GetPawn -> Cast -> ChangeToSeeMesh(false)
+						bCloseOptionOK = (GPBRecompChangeToSeeMeshCalls == See0 + 1) && (GPBRecompLastChangeToSeeMesh == false);
+					}
+					const int32 Nav0 = GPBRecompSetNormalNavCalls;
+					PCB->NotifyStartWarmUp();                     // -> 5894 SetNormalNavigationConfig
+					PCB->NotifyEndWarmUp();                       // -> 5895 SetNormalNavigationConfig
+					const bool bWarmUpOK = (GPBRecompSetNormalNavCalls == Nav0 + 2);
+					Out += FString::Printf(TEXT("WORLD PC_BP round14 firsttime=%d closeoption=%d warmup-nav=%d (want 1)\n"),
+						bFirstTimeOK ? 1 : 0, bCloseOptionOK ? 1 : 0, bWarmUpOK ? 1 : 0);
 					PCB->BP_NotifyStopThreePersonCamera();        // GetPBCharacter placeholder null -> guards skip
 					TSubclassOf<UUserWidget> BoardOut = nullptr;
 					PCB->GetBattleMatchBoardClass(BoardOut);      // GS null-safe
@@ -475,4 +497,3 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 	UE_LOG(LogPBRecompSmoke, Display, TEXT("%s"), *Out);
 	return Fail == 0 ? 0 : 1;
 }
-

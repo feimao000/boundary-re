@@ -467,15 +467,15 @@ void APlayerController_BP_C::K2_StartThirdPersonCamera() { ExecuteUbergraph_Play
 void APlayerController_BP_C::K2_StopThirdPersonCamera() { ExecuteUbergraph_PlayerController_BP(7455); }
 void APlayerController_BP_C::LaunchFreeCam() {}
 void APlayerController_BP_C::NotifyClearInterface() { ExecuteUbergraph_PlayerController_BP(5534); }
-void APlayerController_BP_C::NotifyEndWarmUp() {}
-void APlayerController_BP_C::NotifyFirstTimeInGame() {}
+void APlayerController_BP_C::NotifyEndWarmUp() { ExecuteUbergraph_PlayerController_BP(5895); }
+void APlayerController_BP_C::NotifyFirstTimeInGame() { ExecuteUbergraph_PlayerController_BP(5602); }
 void APlayerController_BP_C::NotifyOnConfirmMessageShowUp(const FConfirmInfo& info)
 {
 	K2Node_Event_info = info;
 	ExecuteUbergraph_PlayerController_BP(6624);
 }
 void APlayerController_BP_C::NotifyStartKillCamera() { ExecuteUbergraph_PlayerController_BP(7340); }
-void APlayerController_BP_C::NotifyStartWarmUp() {}
+void APlayerController_BP_C::NotifyStartWarmUp() { ExecuteUbergraph_PlayerController_BP(5894); }
 void APlayerController_BP_C::NotifyStopKillCamera() { ExecuteUbergraph_PlayerController_BP(7355); }
 void APlayerController_BP_C::NotifyUpdateKillCamera(float DeltaTime)
 {
@@ -506,7 +506,7 @@ void APlayerController_BP_C::BP_UpdateThreePersonCamera() {}
 
 // ---- round 6 routing functions (ubergraph entries; two are wired with strongly-mapped blocks) ----
 
-void APlayerController_BP_C::CloseOptionMenu() {}
+void APlayerController_BP_C::CloseOptionMenu() { ExecuteUbergraph_PlayerController_BP(5741); }
 void APlayerController_BP_C::InpActEvt_AddAimSensitivity_K2Node_InputActionEvent() {}
 void APlayerController_BP_C::InpActEvt_ReduceAimSensitivity_K2Node_InputActionEvent() {}
 void APlayerController_BP_C::InpActEvt_U_K2Node_InputKeyEvent() {}
@@ -604,6 +604,23 @@ void APlayerController_BP_C::ExecuteUbergraph_PlayerController_BP(int32 EntryPoi
 			PC->SetCinematicMode(false, false, false, true, true);
 		}
 		break;
+	// ---- round 14: warm-up / first-time-in-game / close-option-menu entries ----
+	case 5602: // NotifyFirstTimeInGame -> [5570..5708] bWaitToStart=true; IsValid/IsInViewport gates -> RemoveFromParent
+		bWaitToStart = true;
+		if (!IsValid(FinalBattleBoard)) break;
+		if (!FinalBattleBoard->IsInViewport()) break;
+		FinalBattleBoard->RemoveFromParent();
+		break;
+	case 5741: // CloseOptionMenu -> [5729..5861] GetPawn -> Cast<APBCharacter_BP_C> -> ChangeToSeeMesh(false)
+		if (APBCharacter_BP_C* AsChar = Cast<APBCharacter_BP_C>(K2_GetPawn()))
+		{
+			AsChar->ChangeToSeeMesh(false);
+		}
+		break;
+	case 5894: // NotifyStartWarmUp -> [5890..5900] SetNormalNavigationConfig()
+	case 5895: // NotifyEndWarmUp   -> same block [5890] SetNormalNavigationConfig()
+		SetNormalNavigationConfig();
+		break;
 	// ---- round 11: feedback / observer / scoreboard cluster (tail blocks [7436]..[7559] and their jump targets) ----
 	case 7476: // K2_OpenFeedback -> [7436] jump 2119 -> [2099..2170] PushInGameMenu(UMG_FeedbackWidget_C)
 	{
@@ -676,5 +693,4 @@ void APlayerController_BP_C::ExecuteUbergraph_PlayerController_BP(int32 EntryPoi
 		break;
 	}
 }
-
 

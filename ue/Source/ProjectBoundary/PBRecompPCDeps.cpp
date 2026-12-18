@@ -5,6 +5,8 @@ DEFINE_LOG_CATEGORY_STATIC(LogPBRecompPCDeps, Log, All);
 
 int32 GPBRecompFreeCamEnterCalls = 0;
 int32 GPBRecompFreeCamLeaveCalls = 0;
+int32 GPBRecompChangeToSeeMeshCalls = 0;
+bool GPBRecompLastChangeToSeeMesh = false;
 
 void AFreeCamChar_C::EnteringFreeCam()
 {
@@ -20,8 +22,9 @@ void AFreeCamChar_C::LeavingFreeCam()
 
 void APBCharacter_BP_C::ChangeToSeeMesh(bool bSee)
 {
-	// TODO(F): PBCharacter_BP asset not extracted; placeholder.
-	(void)bSee;
+	// TODO(F): PBCharacter_BP asset not extracted; placeholder record.
+	++GPBRecompChangeToSeeMeshCalls;
+	GPBRecompLastChangeToSeeMesh = bSee;
 }
 
 bool APBCharacter_BP_C::IsInCharacterLifeStatus(EPBCharacterLifeStatus InStatus)

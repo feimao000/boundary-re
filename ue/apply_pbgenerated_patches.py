@@ -486,6 +486,15 @@ def main():
             s,
         )
 
+    # 44) APBPlayerController::SetNormalNavigationConfig (SDK header line 8350; generator omitted)
+    if "void SetNormalNavigationConfig();" not in s:
+        s = _insert_after(
+            "\tvoid OnConfirm(bool bConfirm);\n",
+            "\t// F-stage round 14: restored from SDK header (generator omitted method; placeholder impl)\n"
+            "\tvoid SetNormalNavigationConfig();\n",
+            s,
+        )
+
     if s != before:
         open(path, "w", encoding="utf-8").write(s)
         print("patched:", path)

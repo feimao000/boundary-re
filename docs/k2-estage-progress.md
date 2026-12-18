@@ -1176,3 +1176,21 @@ k2disasm_all.script_of 的导出头解析直接取 script。
   7476, 7513, 7518, 7530, 7535），剩 28。
   （round 10–12 的计数 16 有 2 个是错号，纠正后实为 14 + 本轮 4 个(含改正的 2 个)=18。）
 - 注意：ReceiveTick 里调用的 Event_CheckInput 仍是空路由函数（entry 6336 未接）——本次只完成 ReceiveTick 这一层。
+
+## F 深水区 round 14：warm-up / first-time / close-option-menu 4 entry（2026-12-18 19:2x）
+
+- 本轮接线 4 个 entry（22/46，剩 24）：
+  - 5602 NotifyFirstTimeInGame → [5570..5708]：bWaitToStart := true → IsValid(FinalBattleBoard) 否→return →
+    IsInViewport 否→return → FinalBattleBoard->RemoveFromParent() → popexec。
+  - 5741 CloseOptionMenu → [5729..5861]：K2_GetPawn() → Cast<APBCharacter_BP_C> → ChangeToSeeMesh(false)。
+  - 5894 NotifyStartWarmUp / 5895 NotifyEndWarmUp → [5890..5900]：SetNormalNavigationConfig()（两个 entry
+    相差 1，都落在同一块；语义对位为猜测，已注明）。
+- PBGenerated 补丁 44：APBPlayerController::SetNormalNavigationConfig()（SDK header 8350 有，生成器漏）
+  + NativeExt2 占位（record-only 计数 GPBRecompSetNormalNavCalls）。
+- PBRecompPCDeps.cpp：APBCharacter_BP_C::ChangeToSeeMesh 从空占位改成 record-only 计数
+  GPBRecompChangeToSeeMeshCalls / GPBRecompLastChangeToSeeMesh（smoke 断言用）。
+- smoke：`round14 firsttime=1 closeoption=1 warmup-nav=1 (want 1)`：
+  - firsttime：bWaitToStart false→NotifyFirstTimeInGame()→true（FinalBattleBoard null 其余跳过）；
+  - closeoption：Spawn APBCharacter_BP_C → PCB->Possess(char) → CloseOptionMenu() → ChangeToSeeMesh 计数+1 且参数=false；
+  - warmup-nav：NotifyStartWarmUp + NotifyEndWarmUp → SetNormalNavigationConfig 计数 +2。
+- UBT exit 0；-world smoke RESULT 0 fail。审计（pc_entry_audit.py）：switch 22 个全为真实 entry。

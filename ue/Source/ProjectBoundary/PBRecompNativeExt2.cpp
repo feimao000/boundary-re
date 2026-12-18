@@ -18,6 +18,7 @@ FText GPBRecompLastPopUpTitle;
 int32 GPBRecompExitTutorialPopUpCalls = 0;
 int32 GPBRecompOnConfirmCalls = 0;
 bool GPBRecompLastOnConfirm = false;
+int32 GPBRecompSetNormalNavCalls = 0;
 
 void UPBWidget::UpdateMemberIcons()
 {
@@ -95,6 +96,13 @@ void APBPlayerController::OnConfirm(bool bConfirm)
 	++GPBRecompOnConfirmCalls;
 	GPBRecompLastOnConfirm = bConfirm;
 	UE_LOG(LogPBRecompNativeExt, Log, TEXT("APBPlayerController::OnConfirm(%d) (placeholder)"), bConfirm ? 1 : 0);
+}
+
+void APBPlayerController::SetNormalNavigationConfig()
+{
+	// TODO(F): native PBPlayerController::SetNormalNavigationConfig not reconstructed (SDK method); record-only.
+	++GPBRecompSetNormalNavCalls;
+	UE_LOG(LogPBRecompNativeExt, Log, TEXT("APBPlayerController::SetNormalNavigationConfig (placeholder)"));
 }
 
 EInputDevice UPBOptions::GetCurrentActivateInputDevice(bool bOnlyGamepad)
