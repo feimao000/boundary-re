@@ -140,3 +140,9 @@ popexec 之后通常是下一个独立 flow 的起点（很多入口块 ≤ 3 �
 - 5894/5895 NotifyStartWarmUp/NotifyEndWarmUp → [5890] SetNormalNavigationConfig()（同一块；语义猜测）；PBGenerated 补丁 44 + 占位计数 GPBRecompSetNormalNavCalls
 - ChangeToSeeMesh 加计数（GPBRecompChangeToSeeMeshCalls / Last）。smoke: round14 firsttime=1 closeoption=1 warmup-nav=1
 - 注意：Block [5709..5728] CloseWideget.Broadcast() 是独立 flow（popexec@5728 前结束），未归给任何 entry。
+
+## round 15 更新：LaunchFreeCam(2819) + AFreeCamChar_C base fix
+- 2819 LaunchFreeCam: pawn PBCharacter_BP → set OriginalPlayerCharacter; 若无 FreeCamChar 就 spawn(FreeCamChar_C)；
+  IsValid 后 Possess(FreeCamChar)；若 pawn 已是 FreeCamChar → Possess(OriginalPlayerCharacter)。
+- AFreeCamChar_C 的 base 从 AActor 改为 APBCharacter（SDK schema base=APBCharacter；Possess 要 APawn）。
+- smoke: round15 launchfreecam=1（双向 possess toggle）。23/46 wired，剩 23。

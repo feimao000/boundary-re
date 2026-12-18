@@ -465,7 +465,7 @@ void APlayerController_BP_C::K2_PawnReplicatedUnpossess() {}
 void APlayerController_BP_C::K2_PressedScoreBoard() {}
 void APlayerController_BP_C::K2_StartThirdPersonCamera() { ExecuteUbergraph_PlayerController_BP(7450); }
 void APlayerController_BP_C::K2_StopThirdPersonCamera() { ExecuteUbergraph_PlayerController_BP(7455); }
-void APlayerController_BP_C::LaunchFreeCam() {}
+void APlayerController_BP_C::LaunchFreeCam() { ExecuteUbergraph_PlayerController_BP(2819); }
 void APlayerController_BP_C::NotifyClearInterface() { ExecuteUbergraph_PlayerController_BP(5534); }
 void APlayerController_BP_C::NotifyEndWarmUp() { ExecuteUbergraph_PlayerController_BP(5895); }
 void APlayerController_BP_C::NotifyFirstTimeInGame() { ExecuteUbergraph_PlayerController_BP(5602); }
@@ -621,6 +621,36 @@ void APlayerController_BP_C::ExecuteUbergraph_PlayerController_BP(int32 EntryPoi
 	case 5895: // NotifyEndWarmUp   -> same block [5890] SetNormalNavigationConfig()
 		SetNormalNavigationConfig();
 		break;
+	// ---- round 15: LaunchFreeCam (free-cam possess toggle) ----
+	case 2819: // LaunchFreeCam -> [2791..3400]: PBCharacter pawn? -> spawn/possess FreeCamChar : FreeCamChar pawn -> Possess Original
+	{
+		if (APBCharacter_BP_C* AsChar = Cast<APBCharacter_BP_C>(K2_GetPawn()))
+		{
+			OriginalPlayerCharacter = AsChar;
+			if (!IsValid(FreeCamChar))
+			{
+				const FTransform Tr = AsChar->GetTransform();
+				AActor* Spawned = UGameplayStatics::BeginDeferredActorSpawnFromClass(
+					this, AFreeCamChar_C::StaticClass(), Tr, ESpawnActorCollisionHandlingMethod(2), this);
+				if (Spawned)
+				{
+					FreeCamChar = Cast<AFreeCamChar_C>(UGameplayStatics::FinishSpawningActor(Spawned, Tr));
+				}
+			}
+			if (IsValid(FreeCamChar))
+			{
+				Possess(FreeCamChar);
+			}
+		}
+		else if (AFreeCamChar_C* AsFree = Cast<AFreeCamChar_C>(K2_GetPawn()))
+		{
+			if (IsValid(OriginalPlayerCharacter))
+			{
+				Possess(OriginalPlayerCharacter);
+			}
+		}
+		break;
+	}
 	// ---- round 11: feedback / observer / scoreboard cluster (tail blocks [7436]..[7559] and their jump targets) ----
 	case 7476: // K2_OpenFeedback -> [7436] jump 2119 -> [2099..2170] PushInGameMenu(UMG_FeedbackWidget_C)
 	{

@@ -1194,3 +1194,19 @@ k2disasm_all.script_of 的导出头解析直接取 script。
   - closeoption：Spawn APBCharacter_BP_C → PCB->Possess(char) → CloseOptionMenu() → ChangeToSeeMesh 计数+1 且参数=false；
   - warmup-nav：NotifyStartWarmUp + NotifyEndWarmUp → SetNormalNavigationConfig 计数 +2。
 - UBT exit 0；-world smoke RESULT 0 fail。审计（pc_entry_audit.py）：switch 22 个全为真实 entry。
+
+## F 深水区 round 15：LaunchFreeCam（free-cam possess toggle）1 entry（2026-12-18 19:3x）
+
+- 接线 2819 LaunchFreeCam → [2791..3400]：`K2_GetPawn()` 逐分支——
+  - pawn 是 APBCharacter_BP_C：`OriginalPlayerCharacter = it`；若 `!IsValid(FreeCamChar)` 则
+    `BeginDeferredActorSpawnFromClass(this, FreeCamChar_C, transform, 2, this)` → `FinishSpawningActor`
+    → `FreeCamChar = ...`；随后 `IsValid(FreeCamChar)` 则 `Possess(FreeCamChar)`；
+  - 否则 pawn 是 AFreeCamChar_C 且 `IsValid(OriginalPlayerCharacter)` 则 `Possess(OriginalPlayerCharacter)`。
+- **基类纠错**：SDK schema 里 `AFreeCamChar_C` 的 base 是 `APBCharacter`（不是 round4 猜的 AActor）→
+  PBRecompPCDeps.h 改成 `class AFreeCamChar_C : public APBCharacter`（Possess 需要 APawn；BP 里
+  「Possess(FreeCamChar)」也证明它是 Pawn）。
+- smoke 新增：`round15 launchfreecam=1 (want 1)` —— 先 `Possess(APBCharacter_BP_C)` 的 SmokeChar，
+  调 `LaunchFreeCam()` → OriginalPlayerCharacter==SmokeChar、FreeCamChar 非空、GetPawn()==FreeCamChar；
+  再调一次 → GetPawn() 回到 SmokeChar（toggle 双向成立）。
+- UBT exit 0；-world smoke RESULT 0 fail。审计：switch 23 个 case 全为真实 entry。
+- 现状 23/46，剩 23。

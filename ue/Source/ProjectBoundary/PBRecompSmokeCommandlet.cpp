@@ -466,6 +466,19 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 					const bool bWarmUpOK = (GPBRecompSetNormalNavCalls == Nav0 + 2);
 					Out += FString::Printf(TEXT("WORLD PC_BP round14 firsttime=%d closeoption=%d warmup-nav=%d (want 1)\n"),
 						bFirstTimeOK ? 1 : 0, bCloseOptionOK ? 1 : 0, bWarmUpOK ? 1 : 0);
+					// round 15: LaunchFreeCam possess toggle (pawn is currently SmokeChar)
+					bool bFreeCamLaunchOK = false;
+					if (SmokeChar && PCB->GetPawn() == SmokeChar)
+					{
+						PCB->FreeCamChar = nullptr;
+						PCB->OriginalPlayerCharacter = nullptr;
+						PCB->LaunchFreeCam();                     // -> [2791] spawn FreeCamChar + Possess it
+						const bool bLaunch1 = (PCB->OriginalPlayerCharacter == SmokeChar) && (PCB->FreeCamChar != nullptr) && (PCB->GetPawn() == PCB->FreeCamChar);
+						PCB->LaunchFreeCam();                     // pawn is FreeCamChar -> Possess(OriginalPlayerCharacter)
+						const bool bLaunch2 = (PCB->GetPawn() == SmokeChar);
+						bFreeCamLaunchOK = bLaunch1 && bLaunch2;
+					}
+					Out += FString::Printf(TEXT("WORLD PC_BP round15 launchfreecam=%d (want 1)\n"), bFreeCamLaunchOK ? 1 : 0);
 					PCB->BP_NotifyStopThreePersonCamera();        // GetPBCharacter placeholder null -> guards skip
 					TSubclassOf<UUserWidget> BoardOut = nullptr;
 					PCB->GetBattleMatchBoardClass(BoardOut);      // GS null-safe

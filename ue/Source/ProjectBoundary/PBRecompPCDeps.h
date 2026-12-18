@@ -80,7 +80,7 @@ class UInGameOption_V2_C : public UUserWidget
 
 // BP FreeCamChar: the free-camera pawn.
 UCLASS()
-class AFreeCamChar_C : public AActor
+class AFreeCamChar_C : public APBCharacter
 {
 	GENERATED_BODY()
 
