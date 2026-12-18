@@ -184,3 +184,12 @@ popexec 之后通常是下一个独立 flow 的起点（很多入口块 ≤ 3 �
 - 7601 K2_ControllerClientRestart → [7561] jump 2439 → [2419] DeathCameraActor teardown（Destroy/TickOff/Detach KeepWorld×3/SetActorLocation 零）→ [15] ClearScreenFX
 - PBGenerated 补丁 45：APBPlayerController::StartKillCamera(float)（SDK 8355）+ record-only 占位
 - smoke round20 clientrestart-destroy=1；剩 11: 4626,4627,4720,4725,4830,5190,5933,6230,6336,7095,7293
+
+## round 21 更新：46/46 全接线完成
+- 最后 11 个 entry：4626/4627（低置信同块 [4620]->[4281] SetMouseInput widget）、4720（MVPShowStart：hide+teardown+beginplay setup）、
+  4725（EndPlay：hide+teardown）、4830（BeginPlay：bind OnMatchEnd+spawn DeathCamera+widget）、5190（EventOnMatchEnd 全序列）、
+  5933/6230（U/Y voxel 放/拆）、6336（Event_CheckInput 状态机）、7095（K2_NotifyBeKilled 校验链）、7293（PressedScoreBoard 设备分支）。
+- PBGenerated 补丁 46：OnMatchEnd TArray<FScriptDelegate> + GetOnDeathWidget/SaveGameData/UnBindGameInputComponetKey 占位。
+- 共用 helper：TeardownDeathCameraActor / BeginPlaySetup / CreateAndShowBattleMatchBoard。
+- 审计 46/46 case 全真实；smoke round21 全 1；RESULT 0 fail。
+- 边界：CreateWidget(PC) 需 LocalPlayer（headless null，null-safe）；4626/4627 低置信；HandleVoxel 尾部未恢复。

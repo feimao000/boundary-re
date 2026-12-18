@@ -1302,3 +1302,44 @@ k2disasm_all.script_of 的导出头解析直接取 script。
 - smoke：`round20 unpossess/possess/voxelready OK clientrestart-destroy=1 (want 1)`
   （Spawn ABP_CameraActorDeath_C → K2_ControllerClientRestart() → IsValid==false，证明拆除路径真的跑了）。
 - UBT exit 0；-world smoke RESULT 0 fail。switch 35 case 全为真实 entry。35/46，剩 11。
+
+## F 深水区 round 21：最后 11 个 entry 全部接线 —— 46/46 达成（2026-12-18 19:3x）
+
+- PBGenerated 补丁 46：APBPlayerController 补 OnMatchEnd（TArray<FScriptDelegate>，ubergraph [4835]
+  addmulticast）+ GetOnDeathWidget / SaveGameData / UnBindGameInputComponetKey（SDK 8249/8322/8364，
+  NativeExt2 占位：GetOnDeathWidget 返回 null、另两个 record-only）。
+- 本轮接线（entry−偏移模型 + 语义双证据）：
+  - 4626/4627 K2_Begin/EndRoleSelection → [4620..4631] → jump 4295 → [4281] SetMouseSensitivity =
+    Create(SetMouseInput_C)（两 entry 相邻 1 字节同块，低置信已注明）。
+  - 4720 K2_OnMVPShowStart_Experiment → [4702..4797] 隐藏 BattleMatchInfor + ClearScreenFX +
+    DeathCamera 拆除 → pop → [4812] beginplay setup。
+  - 4725 ReceiveEndPlay → [4707..4797] 隐藏 BattleMatchInfor + ClearScreenFX + jump 2363 拆除。
+  - 4830 ReceiveBeginPlay → [4812..5162] bind OnMatchEnd（新 UFUNCTION EventOnMatchEnd）→
+    IsLocalController → spawn BP_CameraActorDeath_C（identity transform）→ Create SetMouseInput widget。
+  - 5190 EventOnMatchEnd → [5186..5569] GetOnDeathWidget RemoveFromParent（null-safe）→
+    BattleMatchInfor SetVisibility(Hidden) → SaveGameData → (Delay 0.05 近似立即) → UnBindGameInputComponetKey →
+    bWaitToStart=false → bWarmupEnd=false → SetCinematicMode(false,false,false,true,true)。
+  - 5933 InpActEvt_U → [5901] jump 4099 → [4071] GetVoxelBallBuildSpec(VoxelSize,100) + HandleVoxel(true)。
+  - 6230 InpActEvt_Y → [6190] jump 4197 → [4169] 同上 HandleVoxel(false)。（U 放块 / Y 拆块，对称自洽）
+  - 6336 Event_CheckInput → [6296..6579] 状态机：!HasInput && VSize(LocalInputVector)>0.2 → HasInput=true +
+    ServerHasInput()；HasInput && VSize<=0.2 → HasInput=false + ServerHaveNoInput() + 隐藏 SetMouseSensitivity。
+  - 7095 K2_NotifyBeKilled（6 参数全按 stub 参数表）→ [7055..7252] killer 校验链（IsValid → GetPawn →
+    cast PBCharacter_BP），恢复的字节码在这条链后无进一步动作（两条路都是 popexec）。
+  - 7293 K2_PressedScoreBoard → [7253] jump 1244 → [1224..1900]：设备非键盘(1..5) → [1901]
+    PushInGameMenu(InGameOption_V2_C)；键盘：board 有效且可见 → 重建+Show(true)；有效不可见 → Show(false)；
+    无效 → 重建+Show(true)（CreateAndShowBattleMatchBoard：null class guard 用于 headless）。
+- HandleVoxel 签名按调用点改为 (bool bAdd, FVector Location, FVector Direction, float Size)，
+  体 = GetAllActorsOfClass + IsValidIndex(0) guard + 计数（恢复的字节码只到此，尾部未恢复已注明）。
+- 共用 helper：TeardownDeathCameraActor()（[2419..2595]，7601/4720/4725 三处复用）、
+  BeginPlaySetup()（[4812..5162]，4830/4720 复用）、CreateAndShowBattleMatchBoard()。
+- **实测**：UBT exit 0；-world smoke RESULT 0 fail；新断言
+  `round21 voxel=1/1 checkinput=1/1 matchend=1 beginplay=1/1 mvpstart=1 endplay=1 rolesel-nullsafe=1
+  pressboard/notifykilled-called OK (want all 1)`。
+- **审计（pc_entry_audit.py）：switch 46/46 case 全部为真实 entry 值，0 错号、0 路由实参错误**。
+  （脚本 remaining=3 是 BeginPlay/Tick/EndPlay 三个 override 入口未由同名路由函数调用——case 都在。）
+- **边界（本轮新发现并注明）**：
+  1. Create(this, SetMouseInput_C, nullptr) 的 BP 形态在有 LocalPlayer 的真机上走 CreateWidget(PC)；
+     headless smoke 的 PC 没有 LocalPlayer → 恒 null（引擎源码确认的路由），smoke 只断言 null-safe 不崩。
+  2. 4626/4627 的块对位是低置信（两 entry 相邻 1 字节落同一块）。
+  3. HandleVoxel 尾部（IsValidIndex 之后的真正放/拆块逻辑）字节码未恢复，现为 guard+计数。
+  4. 5190 的 Delay 0.05 按既有惯例近似为立即继续。

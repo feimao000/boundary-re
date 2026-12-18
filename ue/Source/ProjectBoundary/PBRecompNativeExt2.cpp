@@ -115,6 +115,24 @@ void APBPlayerController::StartKillCamera(float DelayTime)
 	UE_LOG(LogPBRecompNativeExt, Log, TEXT("APBPlayerController::StartKillCamera(%.2f) (placeholder)"), DelayTime);
 }
 
+UPBUserWidget* APBPlayerController::GetOnDeathWidget()
+{
+	// TODO(F): native PBPlayerController::GetOnDeathWidget not reconstructed (SDK 8249); null keeps the BP guards faithful.
+	return nullptr;
+}
+
+void APBPlayerController::SaveGameData()
+{
+	// TODO(F): native PBPlayerController::SaveGameData not reconstructed (SDK 8322); record-only no-op.
+	UE_LOG(LogPBRecompNativeExt, Log, TEXT("APBPlayerController::SaveGameData (placeholder)"));
+}
+
+void APBPlayerController::UnBindGameInputComponetKey()
+{
+	// TODO(F): native PBPlayerController::UnBindGameInputComponetKey not reconstructed (SDK 8364); record-only no-op.
+	UE_LOG(LogPBRecompNativeExt, Log, TEXT("APBPlayerController::UnBindGameInputComponetKey (placeholder)"));
+}
+
 EInputDevice UPBOptions::GetCurrentActivateInputDevice(bool bOnlyGamepad)
 {
 	// TODO(F): native device detection not reconstructed; returns the CurrentInputDevice field.

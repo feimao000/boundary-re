@@ -50,6 +50,8 @@ extern int32 GPBRecompSetNormalNavCalls;
 extern int32 GPBRecompPCAimSensClearUpCalls;
 extern int32 GPBRecompPCAimSensClearDownCalls;
 extern int32 GPBRecompPCCloseOptionCalls;
+extern int32 GPBRecompPCHandleVoxelCalls;
+extern bool GPBRecompPCHandleVoxelLastAdd;
 
 UPBRecompSmokeCommandlet::UPBRecompSmokeCommandlet()
 {
@@ -524,6 +526,43 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 						bRestartOK = !IsValid(PCB->DeathCameraActor); // K2_DestroyActor marks pending-kill immediately
 					}
 					Out += FString::Printf(TEXT("WORLD PC_BP round20 unpossess/possess/voxelready OK clientrestart-destroy=%d (want 1)\n"), bRestartOK ? 1 : 0);
+					// round 21: the last 11 entries
+					PCB->VoxelSize = 7.0f;
+					const int32 Voxel0 = GPBRecompPCHandleVoxelCalls;
+					PCB->InpActEvt_U_K2Node_InputKeyEvent();       // -> 5933 HandleVoxel(true)
+					const bool bVoxelAddOK = (GPBRecompPCHandleVoxelCalls == Voxel0 + 1) && GPBRecompPCHandleVoxelLastAdd;
+					PCB->InpActEvt_Y_K2Node_InputKeyEvent();       // -> 6230 HandleVoxel(false)
+					const bool bVoxelDelOK = (GPBRecompPCHandleVoxelCalls == Voxel0 + 2) && !GPBRecompPCHandleVoxelLastAdd;
+					PCB->HasInput = false;
+					PCB->LocalInputVector = FVector(1.0f, 0.0f, 0.0f);
+					PCB->Event_CheckInput();                       // -> 6336 !HasInput && VSize>0.2 -> HasInput=true
+					const bool bCheckInputUpOK = PCB->HasInput;
+					PCB->LocalInputVector = FVector::ZeroVector;
+					PCB->Event_CheckInput();                       // -> HasInput && VSize<=0.2 -> HasInput=false
+					const bool bCheckInputDownOK = !PCB->HasInput;
+					PCB->bWaitToStart = true;
+					PCB->bWarmupEnd = true;
+					PCB->EventOnMatchEnd();                        // -> 5190 match-end: both flags false
+					const bool bMatchEndOK = (!PCB->bWaitToStart && !PCB->bWarmupEnd);
+					PCB->ExecuteUbergraph_PlayerController_BP(4830); // -> beginplay setup
+					const bool bDeathCamOK = IsValid(PCB->DeathCameraActor);
+					const bool bMatchBindOK = (PCB->OnMatchEnd.Num() >= 1);
+					// SetMouseInput widget intentionally not asserted: BP passes nullptr owner -> CreateWidget(PC)
+					// needs a LocalPlayer, which a headless smoke controller has none of (documented boundary).
+					const bool bBeginPlayOK = (bDeathCamOK && bMatchBindOK);
+					PCB->K2_PressedScoreBoard();                   // -> 7293 null board class -> guarded
+					PCB->K2_NotifyBeKilled(nullptr, nullptr, nullptr, EPBHitZone(0), nullptr, nullptr); // -> 7095 validation chain, null-safe
+					PCB->K2_OnMVPShowStart_Experiment();           // -> 4720 teardown + beginplay setup
+					const bool bMVPStartOK = IsValid(PCB->DeathCameraActor);
+					PCB->ExecuteUbergraph_PlayerController_BP(4725); // -> ReceiveEndPlay teardown
+					const bool bEndPlayOK = !IsValid(PCB->DeathCameraActor);
+					PCB->K2_BeginRoleSelection();                  // -> 4626 SetMouseSensitivity = Create (headless: null, guarded)
+					PCB->K2_EndRoleSelection();                    // -> 4627 same block
+					const bool bRoleSelOK = !IsValid(PCB->SetMouseSensitivity); // headless expectation, no crash
+					Out += FString::Printf(TEXT("WORLD PC_BP round21 voxel=%d/%d checkinput=%d/%d matchend=%d beginplay=%d/%d mvpstart=%d endplay=%d rolesel-nullsafe=%d pressboard/notifykilled-called OK (want all 1)\n"),
+						bVoxelAddOK ? 1 : 0, bVoxelDelOK ? 1 : 0, bCheckInputUpOK ? 1 : 0, bCheckInputDownOK ? 1 : 0,
+						bMatchEndOK ? 1 : 0, bDeathCamOK ? 1 : 0, bMatchBindOK ? 1 : 0,
+						bMVPStartOK ? 1 : 0, bEndPlayOK ? 1 : 0, bRoleSelOK ? 1 : 0);
 					PCB->BP_NotifyStopThreePersonCamera();        // GetPBCharacter placeholder null -> guards skip
 					TSubclassOf<UUserWidget> BoardOut = nullptr;
 					PCB->GetBattleMatchBoardClass(BoardOut);      // GS null-safe

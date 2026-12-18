@@ -210,6 +210,7 @@ public:
 	FConfirmInfo K2Node_Event_info;
 	bool K2Node_CustomEvent_ToFreeCam = false;
 	bool K2Node_CustomEvent_bYes = false;
+	APBPlayerState* K2Node_Event_KillerPlayerState = nullptr;
 
 	// ---- BP functions implemented from bytecode (round 4) ----
 	UFUNCTION(BlueprintCallable, Category = "PBRecomp")
@@ -291,6 +292,7 @@ public:
 	void SetInputValue();
 	void BackMainWidget();
 	void ShowCursor();
+	UFUNCTION(BlueprintCallable, Category = "PBRecomp")
 	void EventOnMatchEnd();
 	void Event_CheckInput();
 	void K2_BeginRoleSelection();
@@ -299,7 +301,7 @@ public:
 	void K2_EndRoleSelection();
 	void K2_EnterObserverState();
 	void K2_ExitObserverState();
-	void K2_NotifyBeKilled();
+	void K2_NotifyBeKilled(APBPlayerState* KillerPlayerState, APBPlayerState* KilledPlayerState, UObject* KillerDamageType, EPBHitZone HitZone, UObject* InInstigatorRenderTarget, UObject* InInstigatorTexture);
 	void K2_OnMVPShowStart_Experiment();
 	void K2_OnMVPShowStop_Experiment();
 	void K2_OpenExitTutorial();
@@ -323,7 +325,7 @@ public:
 	void OnConfirmFromUI(bool bYes);
 	void OnScoreBoardDestruct();
 	void HandleConfirmLeaveGAME();
-	void HandleVoxel();
+	void HandleVoxel(bool bAdd, const FVector& Location, const FVector& Direction, float Size);
 	void SendVoxelEditHistory();
 	void ShowSelectWeaponWidget();
 	void SwitchPossessMultiCast(bool ToFreeCam);
@@ -350,4 +352,12 @@ public:
 	virtual void Tick(float DeltaSeconds) override;
 
 	void ExecuteUbergraph_PlayerController_BP(int32 EntryPoint);
+
+	// BP ubergraph [2419..2595]: destroy/tick-off/detach/location-reset of DeathCameraActor
+	// (shared by K2_ControllerClientRestart[2439], ReceiveEndPlay/MVPShowStart via jump 2363)
+	void TeardownDeathCameraActor();
+	// BP ubergraph [4812..5162]: bind OnMatchEnd + local-controller spawn of DeathCameraActor + SetMouseInput widget
+	void BeginPlaySetup();
+	// BP ubergraph [1629..1869]: GetBattleMatchBoardClass -> Create -> BattleMatchInfor -> Show_Scoreboard(true)
+	void CreateAndShowBattleMatchBoard();
 };

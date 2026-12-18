@@ -25,6 +25,8 @@ DEFINE_LOG_CATEGORY_STATIC(LogPBRecompPCBP, Log, All);
 int32 GPBRecompPCAimSensClearUpCalls = 0;
 int32 GPBRecompPCAimSensClearDownCalls = 0;
 int32 GPBRecompPCCloseOptionCalls = 0;
+int32 GPBRecompPCHandleVoxelCalls = 0;
+bool GPBRecompPCHandleVoxelLastAdd = false;
 
 // ---- camera helpers shared by the restored bodies ----
 
@@ -451,23 +453,28 @@ void APlayerController_BP_C::BackMainWidget()
 	UE_LOG(LogPBRecompPCBP, Log, TEXT("BackMainWidget"));
 }
 void APlayerController_BP_C::ShowCursor() { ExecuteUbergraph_PlayerController_BP(7423); }
-void APlayerController_BP_C::EventOnMatchEnd() {}
-void APlayerController_BP_C::Event_CheckInput() {}
-void APlayerController_BP_C::K2_BeginRoleSelection() {}
+void APlayerController_BP_C::EventOnMatchEnd() { ExecuteUbergraph_PlayerController_BP(5190); }
+void APlayerController_BP_C::Event_CheckInput() { ExecuteUbergraph_PlayerController_BP(6336); }
+void APlayerController_BP_C::K2_BeginRoleSelection() { ExecuteUbergraph_PlayerController_BP(4626); }
 void APlayerController_BP_C::K2_CloseScoreBoardForKeyboard() { ExecuteUbergraph_PlayerController_BP(7298); }
 void APlayerController_BP_C::K2_ControllerClientRestart() { ExecuteUbergraph_PlayerController_BP(7601); }
-void APlayerController_BP_C::K2_EndRoleSelection() {}
+void APlayerController_BP_C::K2_EndRoleSelection() { ExecuteUbergraph_PlayerController_BP(4627); }
 void APlayerController_BP_C::K2_EnterObserverState() { ExecuteUbergraph_PlayerController_BP(7530); }
 void APlayerController_BP_C::K2_ExitObserverState() { ExecuteUbergraph_PlayerController_BP(7535); }
-void APlayerController_BP_C::K2_NotifyBeKilled() {}
-void APlayerController_BP_C::K2_OnMVPShowStart_Experiment() {}
+void APlayerController_BP_C::K2_NotifyBeKilled(APBPlayerState* KillerPlayerState, APBPlayerState* KilledPlayerState, UObject* KillerDamageType, EPBHitZone HitZone, UObject* InInstigatorRenderTarget, UObject* InInstigatorTexture)
+{
+	K2Node_Event_KillerPlayerState = KillerPlayerState;
+	(void)KilledPlayerState; (void)KillerDamageType; (void)HitZone; (void)InInstigatorRenderTarget; (void)InInstigatorTexture;
+	ExecuteUbergraph_PlayerController_BP(7095);
+}
+void APlayerController_BP_C::K2_OnMVPShowStart_Experiment() { ExecuteUbergraph_PlayerController_BP(4720); }
 void APlayerController_BP_C::K2_OnMVPShowStop_Experiment() { ExecuteUbergraph_PlayerController_BP(5907); }
 void APlayerController_BP_C::K2_OpenExitTutorial() { ExecuteUbergraph_PlayerController_BP(7513); }
 void APlayerController_BP_C::K2_OpenFeedback() { ExecuteUbergraph_PlayerController_BP(7476); }
 void APlayerController_BP_C::K2_OpenInGameSelectRole() { ExecuteUbergraph_PlayerController_BP(7335); }
 void APlayerController_BP_C::K2_PawnReplicatedPossess() { ExecuteUbergraph_PlayerController_BP(7600); }
 void APlayerController_BP_C::K2_PawnReplicatedUnpossess() { ExecuteUbergraph_PlayerController_BP(7460); }
-void APlayerController_BP_C::K2_PressedScoreBoard() {}
+void APlayerController_BP_C::K2_PressedScoreBoard() { ExecuteUbergraph_PlayerController_BP(7293); }
 void APlayerController_BP_C::K2_StartThirdPersonCamera() { ExecuteUbergraph_PlayerController_BP(7450); }
 void APlayerController_BP_C::K2_StopThirdPersonCamera() { ExecuteUbergraph_PlayerController_BP(7455); }
 void APlayerController_BP_C::LaunchFreeCam() { ExecuteUbergraph_PlayerController_BP(2819); }
@@ -494,7 +501,20 @@ void APlayerController_BP_C::OnConfirmFromUI(bool bYes)
 }
 void APlayerController_BP_C::OnScoreBoardDestruct() { ExecuteUbergraph_PlayerController_BP(7518); }
 void APlayerController_BP_C::HandleConfirmLeaveGAME() {}
-void APlayerController_BP_C::HandleVoxel() {}
+void APlayerController_BP_C::HandleVoxel(bool bAdd, const FVector& Location, const FVector& Direction, float Size)
+{
+	// BP HandleVoxel (recovered prefix): GetAllActorsOfClass(world) -> Array_IsValidIndex(0) -> guard.
+	// The recovered body stops after the validity check (TODO(F-r5): the tail was not recovered);
+	// the call-site params are recorded for the smoke evidence.
+	(void)Location; (void)Direction; (void)Size;
+	TArray<AActor*> AllActors;
+	UGameplayStatics::GetAllActorsOfClass(this, AActor::StaticClass(), AllActors);
+	if (AllActors.IsValidIndex(0))
+	{
+		++GPBRecompPCHandleVoxelCalls;
+		GPBRecompPCHandleVoxelLastAdd = bAdd;
+	}
+}
 void APlayerController_BP_C::SendVoxelEditHistory() {}
 void APlayerController_BP_C::ShowSelectWeaponWidget() { ExecuteUbergraph_PlayerController_BP(5912); }
 void APlayerController_BP_C::SwitchPossessMultiCast(bool ToFreeCam)
@@ -514,8 +534,8 @@ void APlayerController_BP_C::BP_UpdateThreePersonCamera() {}
 void APlayerController_BP_C::CloseOptionMenu() { ExecuteUbergraph_PlayerController_BP(5741); }
 void APlayerController_BP_C::InpActEvt_AddAimSensitivity_K2Node_InputActionEvent() { ExecuteUbergraph_PlayerController_BP(7638); }
 void APlayerController_BP_C::InpActEvt_ReduceAimSensitivity_K2Node_InputActionEvent() { ExecuteUbergraph_PlayerController_BP(7481); }
-void APlayerController_BP_C::InpActEvt_U_K2Node_InputKeyEvent() {}
-void APlayerController_BP_C::InpActEvt_Y_K2Node_InputKeyEvent() {}
+void APlayerController_BP_C::InpActEvt_U_K2Node_InputKeyEvent() { ExecuteUbergraph_PlayerController_BP(5933); }
+void APlayerController_BP_C::InpActEvt_Y_K2Node_InputKeyEvent() { ExecuteUbergraph_PlayerController_BP(6230); }
 void APlayerController_BP_C::ServerHasInput() { ExecuteUbergraph_PlayerController_BP(6312); }
 void APlayerController_BP_C::ServerHaveNoInput() { ExecuteUbergraph_PlayerController_BP(6324); }
 void APlayerController_BP_C::ServerVoxelReady() { ExecuteUbergraph_PlayerController_BP(7475); }
@@ -549,6 +569,59 @@ void APlayerController_BP_C::Tick(float DeltaSeconds)
 	Super::Tick(DeltaSeconds);
 	// BP ReceiveTick -> ExecuteUbergraph(6235)
 	ExecuteUbergraph_PlayerController_BP(6235);
+}
+
+void APlayerController_BP_C::TeardownDeathCameraActor()
+{
+	// BP ubergraph [2419..2595]: IsValid -> K2_DestroyActor; IsValid -> SetActorTickEnabled(false)
+	// + K2_DetachFromActor(KeepWorld x3) + K2_SetActorLocation(vec literal elided -> zero, no sweep)
+	if (IsValid(DeathCameraActor))
+	{
+		DeathCameraActor->K2_DestroyActor();
+	}
+	if (IsValid(DeathCameraActor))
+	{
+		DeathCameraActor->SetActorTickEnabled(false);
+		DeathCameraActor->K2_DetachFromActor(EDetachmentRule::KeepWorld, EDetachmentRule::KeepWorld, EDetachmentRule::KeepWorld);
+		FHitResult SweepHitResult;
+		DeathCameraActor->K2_SetActorLocation(FVector::ZeroVector, false, SweepHitResult, false);
+	}
+}
+
+void APlayerController_BP_C::BeginPlaySetup()
+{
+	// BP ubergraph [4812..5162]: bind EventOnMatchEnd to OnMatchEnd; IsLocalController x2 gates:
+	// spawn BP_CameraActorDeath_C at identity transform; create the SetMouseInput sensitivity widget.
+	FScriptDelegate MatchEndDelegate;
+	MatchEndDelegate.BindUFunction(this, FName(TEXT("EventOnMatchEnd")));
+	OnMatchEnd.AddUnique(MatchEndDelegate);
+	if (IsLocalController())
+	{
+		const FTransform SpawnXform = FTransform::Identity;
+		AActor* Spawned = UGameplayStatics::BeginDeferredActorSpawnFromClass(
+			this, ABP_CameraActorDeath_C::StaticClass(), SpawnXform, ESpawnActorCollisionHandlingMethod(0), this);
+		if (Spawned)
+		{
+			DeathCameraActor = Cast<ABP_CameraActorDeath_C>(UGameplayStatics::FinishSpawningActor(Spawned, SpawnXform));
+		}
+		SetMouseSensitivity = Cast<USetMouseInput_C>(
+			UWidgetBlueprintLibrary::Create(this, USetMouseInput_C::StaticClass(), nullptr)); // BP passes nullptr owner
+	}
+}
+
+void APlayerController_BP_C::CreateAndShowBattleMatchBoard()
+{
+	// BP ubergraph [1629..1869]: GetBattleMatchBoardClass -> Create -> BattleMatchInfor ->
+	// (dyncast UMG_BattleBoard_InGame_Panel_C + OnDestructEvent bind elided: the panel port has no
+	// OnDestructEvent surface) -> Show_Scoreboard(true). Null-class guard for headless runs.
+	TSubclassOf<UUserWidget> BoardClass = nullptr;
+	GetBattleMatchBoardClass(BoardClass);
+	if (!BoardClass)
+	{
+		return;
+	}
+	BattleMatchInfor = Cast<UPBUserWidget>(UWidgetBlueprintLibrary::Create(this, BoardClass, this));
+	Show_Scoreboard(true);
 }
 
 void APlayerController_BP_C::ExecuteUbergraph_PlayerController_BP(int32 EntryPoint)
@@ -681,19 +754,7 @@ void APlayerController_BP_C::ExecuteUbergraph_PlayerController_BP(int32 EntryPoi
 	case 7600: // K2_PawnReplicatedPossess -> [7560] popexec -> empty flow (immediate return)
 		break;
 	case 7601: // K2_ControllerClientRestart -> [7561] jump 2439 -> [2419..2595] DeathCameraActor teardown -> [15] ClearScreenFX
-		if (IsValid(DeathCameraActor))
-		{
-			DeathCameraActor->K2_DestroyActor();
-		}
-		if (IsValid(DeathCameraActor))
-		{
-			// BP: SetActorTickEnabled(false); K2_DetachFromActor(1,1,1) = KeepWorld x3;
-			//     K2_SetActorLocation(vec, false, SweepHitResult, false) (literal elided -> zero)
-			DeathCameraActor->SetActorTickEnabled(false);
-			DeathCameraActor->K2_DetachFromActor(EDetachmentRule::KeepWorld, EDetachmentRule::KeepWorld, EDetachmentRule::KeepWorld);
-			FHitResult SweepHitResult;
-			DeathCameraActor->K2_SetActorLocation(FVector::ZeroVector, false, SweepHitResult, false);
-		}
+		TeardownDeathCameraActor();
 		ClearScreenFX();
 		break;
 	// ---- round 16: input-state flag setters ----
@@ -703,6 +764,129 @@ void APlayerController_BP_C::ExecuteUbergraph_PlayerController_BP(int32 EntryPoi
 	case 6324: // ServerHaveNoInput -> [6284..6295] HasInput := false
 		HasInput = false;
 		break;
+	// ---- round 21: lifecycle / match-end / input-key / kill / scoreboard entries (the last 11) ----
+	case 4626: // K2_BeginRoleSelection -> [4620..4631] init flag; jump 4295 -> [4281] SetMouseSensitivity = Create(SetMouseInput_C)
+	case 4627: // K2_EndRoleSelection   -> same block (entries 1 byte apart; low-confidence mapping, documented)
+		SetMouseSensitivity = Cast<USetMouseInput_C>(
+			UWidgetBlueprintLibrary::Create(this, USetMouseInput_C::StaticClass(), nullptr)); // BP passes nullptr owner
+		break;
+	case 4720: // K2_OnMVPShowStart_Experiment -> [4702..4797] hide board + ClearScreenFX + teardown; pop -> [4812] beginplay setup
+		if (IsValid(BattleMatchInfor))
+		{
+			BattleMatchInfor->RemoveFromParent();
+		}
+		ClearScreenFX();
+		TeardownDeathCameraActor();
+		BeginPlaySetup();
+		break;
+	case 4725: // ReceiveEndPlay -> [4707..4797] hide BattleMatchInfor -> ClearScreenFX -> jump 2363 -> DeathCamera teardown
+		if (IsValid(BattleMatchInfor))
+		{
+			BattleMatchInfor->RemoveFromParent();
+		}
+		ClearScreenFX();
+		TeardownDeathCameraActor();
+		break;
+	case 4830: // ReceiveBeginPlay -> [4812..5162] bind OnMatchEnd; local -> spawn DeathCameraActor + SetMouseInput widget
+		BeginPlaySetup();
+		break;
+	case 5190: // EventOnMatchEnd -> [5186..5569] match-end sequence
+		if (UPBUserWidget* DeathWidget = GetOnDeathWidget())
+		{
+			DeathWidget->RemoveFromParent();
+		}
+		if (IsValid(BattleMatchInfor))
+		{
+			BattleMatchInfor->SetVisibility(ESlateVisibility::Hidden); // byte 2 = Hidden
+		}
+		SaveGameData();
+		// BP: Delay(self, 0.05) latent -> immediate continuation (documented approximation)
+		UnBindGameInputComponetKey();
+		bWaitToStart = false;
+		bWarmupEnd = false;
+		if (APlayerController* PC = UGameplayStatics::GetPlayerController(this, 0))
+		{
+			PC->SetCinematicMode(false, false, false, true, true);
+		}
+		break;
+	case 5933: // InpActEvt_U -> [5901] jump 4099 -> [4071..4168] GetVoxelBallBuildSpec + HandleVoxel(true)
+	{
+		FVector VoxelLoc(ForceInit), VoxelDir(ForceInit);
+		float VoxelSpecSize = 0.0f;
+		GetVoxelBallBuildSpec(VoxelSize, 100.0f, VoxelLoc, VoxelDir, VoxelSpecSize);
+		HandleVoxel(true, VoxelLoc, VoxelDir, VoxelSpecSize);
+		break;
+	}
+	case 6230: // InpActEvt_Y -> [6190] jump 4197 -> [4169..4266] GetVoxelBallBuildSpec + HandleVoxel(false)
+	{
+		FVector VoxelLoc(ForceInit), VoxelDir(ForceInit);
+		float VoxelSpecSize = 0.0f;
+		GetVoxelBallBuildSpec(VoxelSize, 100.0f, VoxelLoc, VoxelDir, VoxelSpecSize);
+		HandleVoxel(false, VoxelLoc, VoxelDir, VoxelSpecSize);
+		break;
+	}
+	case 6336: // Event_CheckInput -> [6296..6579] HasInput <-> VSize(LocalInputVector) state machine
+	{
+		const float InputSize = LocalInputVector.Size();
+		if (!HasInput && InputSize > 0.2f)
+		{
+			// [6440] -> jump 4628 -> [4620] init -> [4662..4673] HasInput = true; ServerHasInput()
+			HasInput = true;
+			ServerHasInput();
+		}
+		else if (HasInput && InputSize <= 0.2f)
+		{
+			// [6526] -> [3697..3755] HasInput = false; ServerHaveNoInput(); hide SetMouseSensitivity
+			HasInput = false;
+			ServerHaveNoInput();
+			if (IsValid(SetMouseSensitivity))
+			{
+				SetMouseSensitivity->RemoveFromParent();
+			}
+		}
+		break;
+	}
+	case 7095: // K2_NotifyBeKilled -> [7055..7252] killer validation chain; the recovered block has no further action
+		if (IsValid(K2Node_Event_KillerPlayerState) && IsValid(K2Node_Event_KillerPlayerState->GetPawn()))
+		{
+			if (Cast<APBCharacter_BP_C>(K2Node_Event_KillerPlayerState->GetPawn()))
+			{
+				// BP: both cast paths just end this flow (popexec at [7252])
+			}
+		}
+		break;
+	case 7293: // K2_PressedScoreBoard -> [7253] jump 1244 -> [1224..1900] scoreboard create/show flow
+	{
+		UPBOptions* Opt = (UPBOptions*)GEngine->GetEngineSubsystemBase(UPBOptions::StaticClass());
+		if (!Opt) break;
+		const EInputDevice Device = Opt->GetCurrentActivateInputDevice(false);
+		if (Device != EInputDevice::Keyboard)
+		{
+			// gamepad devices (1..5) -> [1901] PushInGameMenu(InGameOption_V2_C)
+			if (UPBMainMenuManager* Mgr = Cast<UPBMainMenuManager>(
+				USubsystemBlueprintLibrary::GetLocalPlayerSubsystem(this, UPBMainMenuManager::StaticClass())))
+			{
+				Mgr->PushInGameMenu(UInGameOption_V2_C::StaticClass());
+			}
+			break;
+		}
+		if (IsValid(BattleMatchInfor))
+		{
+			if (BattleMatchInfor->IsVisible())
+			{
+				CreateAndShowBattleMatchBoard(); // visible + keyboard -> refresh with a fresh board ([1629..1869])
+			}
+			else
+			{
+				Show_Scoreboard(false);          // [1885]
+			}
+		}
+		else
+		{
+			CreateAndShowBattleMatchBoard();     // [1629..1869]
+		}
+		break;
+	}
 	// ---- round 15: LaunchFreeCam (free-cam possess toggle) ----
 	case 2819: // LaunchFreeCam -> [2791..3400]: PBCharacter pawn? -> spawn/possess FreeCamChar : FreeCamChar pawn -> Possess Original
 	{

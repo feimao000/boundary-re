@@ -504,6 +504,19 @@ def main():
             s,
         )
 
+    # 46) APBPlayerController OnMatchEnd multicast + GetOnDeathWidget/SaveGameData/UnBindGameInputComponetKey
+    #     (SDK header 8249/8322/8364; ubergraph [4812] addmulticast OnMatchEnd, [5211]/[5405]/[5467] calls)
+    if "TArray<FScriptDelegate> OnMatchEnd;" not in s:
+        s = _insert_after(
+            "\tvoid StartKillCamera(float DelayTime);\n",
+            "\t// F-stage round 21: restored from SDK header + BP ubergraph (generator omitted; placeholder impl)\n"
+            "\tTArray<FScriptDelegate> OnMatchEnd;\n"
+            "\tclass UPBUserWidget* GetOnDeathWidget();\n"
+            "\tvoid SaveGameData();\n"
+            "\tvoid UnBindGameInputComponetKey();\n",
+            s,
+        )
+
     if s != before:
         open(path, "w", encoding="utf-8").write(s)
         print("patched:", path)
