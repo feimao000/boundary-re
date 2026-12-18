@@ -49,6 +49,7 @@ extern bool GPBRecompLastChangeToSeeMesh;
 extern int32 GPBRecompSetNormalNavCalls;
 extern int32 GPBRecompPCAimSensClearUpCalls;
 extern int32 GPBRecompPCAimSensClearDownCalls;
+extern int32 GPBRecompPCCloseOptionCalls;
 
 UPBRecompSmokeCommandlet::UPBRecompSmokeCommandlet()
 {
@@ -449,25 +450,26 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 					PCB->Tick(0.016f);                            // -> case 6235 (IsLocalController gate)
 					PCB->NotifyClearInterface();                  // -> case 5534 (GetPlayerController(0) null-guard in smoke)
 					Out += FString::Printf(TEXT("WORLD PC_BP round13 tick-local=%d tick/clearinterface calls OK\n"), bTickLocal ? 1 : 0);
-					// round 14: warm-up / first-time-in-game / close-option-menu entries
+					// round 14 (shift-model revision in round 18): first-time / close-option / warmup entries
 					PCB->bWaitToStart = false;
 					PCB->NotifyFirstTimeInGame();                 // FinalBattleBoard null -> only bWaitToStart=true survives
 					const bool bFirstTimeOK = (PCB->bWaitToStart == true);
 					APBCharacter_BP_C* SmokeChar = W->SpawnActor<APBCharacter_BP_C>();
+					if (SmokeChar) PCB->Possess(SmokeChar);        // needed by the round-15 LaunchFreeCam check
 					bool bCloseOptionOK = false;
-					if (SmokeChar)
 					{
-						PCB->Possess(SmokeChar);
-						const int32 See0 = GPBRecompChangeToSeeMeshCalls;
-						PCB->CloseOptionMenu();                   // -> [5729] GetPawn -> Cast -> ChangeToSeeMesh(false)
-						bCloseOptionOK = (GPBRecompChangeToSeeMeshCalls == See0 + 1) && (GPBRecompLastChangeToSeeMesh == false);
+						const int32 CloseOpt0 = GPBRecompPCCloseOptionCalls;
+						PCB->CloseOptionMenu();                   // -> [5709] CloseWideget.Broadcast()
+						bCloseOptionOK = (GPBRecompPCCloseOptionCalls == CloseOpt0 + 1);
 					}
 					const int32 Nav0 = GPBRecompSetNormalNavCalls;
-					PCB->NotifyStartWarmUp();                     // -> 5894 SetNormalNavigationConfig
-					PCB->NotifyEndWarmUp();                       // -> 5895 SetNormalNavigationConfig
-					const bool bWarmUpOK = (GPBRecompSetNormalNavCalls == Nav0 + 2);
-					Out += FString::Printf(TEXT("WORLD PC_BP round14 firsttime=%d closeoption=%d warmup-nav=%d (want 1)\n"),
-						bFirstTimeOK ? 1 : 0, bCloseOptionOK ? 1 : 0, bWarmUpOK ? 1 : 0);
+					PCB->bWarmupEnd = false;
+					PCB->NotifyStartWarmUp();                     // -> 5894 empty flow ([5862] popexec)
+					const bool bWarmUpStartOK = (PCB->bWarmupEnd == false) && (GPBRecompSetNormalNavCalls == Nav0);
+					PCB->NotifyEndWarmUp();                       // -> 5895 bWarmupEnd := true ([5863])
+					const bool bWarmUpOK = (PCB->bWarmupEnd == true) && (GPBRecompSetNormalNavCalls == Nav0);
+					Out += FString::Printf(TEXT("WORLD PC_BP round14 firsttime=%d closeoption-bcast=%d warmup-start-noop=%d warmup-end=%d (want 1)\n"),
+						bFirstTimeOK ? 1 : 0, bCloseOptionOK ? 1 : 0, bWarmUpStartOK ? 1 : 0, bWarmUpOK ? 1 : 0);
 					// round 15: LaunchFreeCam possess toggle (pawn is currently SmokeChar)
 					bool bFreeCamLaunchOK = false;
 					if (SmokeChar && PCB->GetPawn() == SmokeChar)

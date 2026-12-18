@@ -162,3 +162,9 @@ popexec 之后通常是下一个独立 flow 的起点（很多入口块 ≤ 3 �
 - 交叉验证 7450/7455：entry→[7410]/[7415] 两个 jump 块 → 目标−40 分别是 [7395]/[7368]，与现有 case 效果一致（等价内联）✓。
 - 仍待复核：5894/5895→[5890]（+4），5741→[5729]（+12）。
 - smoke round17 aimsens-clear up=1 down=1 ok=1；27/46 wired，剩 19。
+
+## round 18 更新：按偏移模型修正 5741/5894/5895 的旧对位
+- 5741 CloseOptionMenu → [5709] CloseWideget.Broadcast()（原 [5729] ChangeToSeeMesh 作废）
+- 5894 NotifyStartWarmUp → [5862] popexec（空 flow）；5895 NotifyEndWarmUp → [5863] bWarmupEnd=true（原 [5890] SetNormalNavigationConfig 作废）
+- smoke round14 改为 firsttime=1 closeoption-bcast=1 warmup-start-noop=1 warmup-end=1
+- 计数仍 27/46（修正 3 个）。下一轮候选：5907→[5875]jump5761、5912→[5880]pushexec5922+jump5602、5933→[5901]jump4099、6336→[6296]。

@@ -24,6 +24,7 @@ DEFINE_LOG_CATEGORY_STATIC(LogPBRecompPCBP, Log, All);
 // smoke-visible call records for the round-17 aim-sensitivity input actions
 int32 GPBRecompPCAimSensClearUpCalls = 0;
 int32 GPBRecompPCAimSensClearDownCalls = 0;
+int32 GPBRecompPCCloseOptionCalls = 0;
 
 // ---- camera helpers shared by the restored bodies ----
 
@@ -615,15 +616,14 @@ void APlayerController_BP_C::ExecuteUbergraph_PlayerController_BP(int32 EntryPoi
 		if (!FinalBattleBoard->IsInViewport()) break;
 		FinalBattleBoard->RemoveFromParent();
 		break;
-	case 5741: // CloseOptionMenu -> [5729..5861] GetPawn -> Cast<APBCharacter_BP_C> -> ChangeToSeeMesh(false)
-		if (APBCharacter_BP_C* AsChar = Cast<APBCharacter_BP_C>(K2_GetPawn()))
-		{
-			AsChar->ChangeToSeeMesh(false);
-		}
+	case 5741: // CloseOptionMenu (entry-32=[5709]) -> [5709..5728] CloseWideget.Broadcast()
+		CloseWideget.Broadcast();
+		++GPBRecompPCCloseOptionCalls;
 		break;
-	case 5894: // NotifyStartWarmUp -> [5890..5900] SetNormalNavigationConfig()
-	case 5895: // NotifyEndWarmUp   -> same block [5890] SetNormalNavigationConfig()
-		SetNormalNavigationConfig();
+	case 5894: // NotifyStartWarmUp (entry-32=[5862] popexec) -> empty flow (immediate return)
+		break;
+	case 5895: // NotifyEndWarmUp (entry-32=[5863]) -> [5863..5874] bWarmupEnd := true
+		bWarmupEnd = true;
 		break;
 	// ---- round 17: aim-sensitivity input action releases (key var evidence: Key_4/Key_6) ----
 	case 7481: // InpActEvt_ReduceAimSensitivity -> [7441] Key_4 -> jump 6081 -> [6041] K2_ClearTimer("SetADSSensitivityDown")

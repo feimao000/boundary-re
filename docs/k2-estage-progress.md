@@ -1248,3 +1248,22 @@ k2disasm_all.script_of 的导出头解析直接取 script。
 - smoke：`round17 aimsens-clear up=1 down=1 ok=1 (want 1/1/1)`。
 - UBT exit 0；-world smoke RESULT 0 fail。switch 27 个 case 全为真实 entry。
 - 现状 27/46，剩 19。
+
+## F 深水区 round 18：按 −32/−40 偏移模型修正 round14 的 3 个可疑对位（2026-12-18 20:0x）
+
+- 用「entry − 该区偏移 ≈ 块首」模型回看 round14 的对位（当时用 containment/nearest 选的，系统性地晚了一个块）：
+  - **5741 CloseOptionMenu**：原 [5729]（GetPawn→Cast→ChangeToSeeMesh(false)，偏移 +12 不可信）→ 改为
+    **entry−32 = [5709] 的 CloseWideget.Broadcast()**（[5709..5728] 只这一条 + popexec）。
+  - **5894 NotifyStartWarmUp**：原 [5890] SetNormalNavigationConfig（+4）→ 改为 **entry−32 = [5862] popexec**（空 flow，立即返回）。
+  - **5895 NotifyEndWarmUp**：原 [5890] → 改为 **entry−32 = [5863] bWarmupEnd := true**（[5863..5874]）。
+- 这样改的理由：该区偏移实测 5534→[5502](+32)、5602→[5570](+32)，到 6235 为 +40；round14 的
+  「entry 落在哪个块区间」是没扣偏移的包含关系，必然整体偏晚一块。改后语义也更自洽：
+  EndWarmUp→bWarmupEnd=true；CloseOptionMenu→CloseWideget.Broadcast()。
+- smoke 相应改写 round14 断言：`round14 firsttime=1 closeoption-bcast=1 warmup-start-noop=1 warmup-end=1 (want 1)`
+  （firsttime: bWaitToStart=true；closeoption-bcast: CloseWideget 广播计数 +1；warmup-start-noop:
+  bWarmupEnd 保持 false 且 SetNormalNavigationConfig 计数不变；warmup-end: bWarmupEnd==true）。
+- 仍保留：5534→[5502] SetCinematicMode（+32 ✓）、5602→[5570]（+32 ✓）。
+- UBT exit 0；-world smoke RESULT 0 fail。计数仍 27/46（修正 3 个，未新增）。
+- 留给下一轮（按模型候选）：5907→[5875] jump 5761→(5761−32)=5729 GetPawn→ChangeToSeeMesh(false)；
+  5912→[5880] pushexec 5922+jump 5602（先跑 FirstTimeInGame 块再 SetNormalNavigationConfig）；
+  5933→[5901] jump 4099→[4071] GetVoxelBallBuildSpec 块；6336→[6296] Event_CheckInput 的判定流程。
