@@ -36,6 +36,7 @@ def main():
     ap.add_argument("--copy-to", default="")
     ap.add_argument("--closure-out", default="")
     ap.add_argument("--defaults-out", default="")
+    ap.add_argument("--defaults-json", default="", help="authoritative mesh slot defaults (assets manifest mesh_default_materials_slots.json)")
     args = ap.parse_args()
     wd = os.path.abspath(args.work_dir)
     rc = os.path.abspath(args.repak_content)
@@ -115,6 +116,20 @@ def main():
                 unres_names[n] += 1
         if paths:
             defaults[m] = paths
+    # authoritative slot-ordered defaults from assets (cooked StaticMesh static_materials dump)
+    if args.defaults_json and os.path.exists(args.defaults_json):
+        auth = json.load(open(args.defaults_json, encoding="utf-8"))
+        auth_by_base = {}
+        for k, v in auth.items():
+            auth_by_base.setdefault(k.split(".")[0], v)
+        replaced = 0
+        for m in sorted(meshes):
+            base = m.split(".")[0]
+            a = auth.get(m) or auth_by_base.get(base)
+            if a:
+                defaults[m] = [x if isinstance(x, str) else "" for x in a]
+                replaced += 1
+        print("authoritative defaults used for %d / %d meshes" % (replaced, len(meshes)))
 
     # ---------- seeds = override refs + default mats ----------
     seeds = []

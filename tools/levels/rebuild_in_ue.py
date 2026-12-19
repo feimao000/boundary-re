@@ -81,6 +81,7 @@ _mesh_warned = set()
 PLACEHOLDER = CFG.get("placeholder_mesh", "/Engine/BasicShapes/Cube")
 REMAP = CFG.get("remap", {})
 ENGINE_ALIAS = {"Cube1": "Cube"}
+PREFER_ORIG = bool(CFG.get("prefer_original_mesh", False))
 APPLY_MAT = bool(CFG.get("apply_materials", False))
 MESH_DEFAULTS = {}
 _md_file = CFG.get("mesh_defaults_file") or ""
@@ -115,7 +116,15 @@ def resolve_mesh(orig):
         return _mesh_cache[orig]
     res = (None, "missing")
     base = orig.split(".")[0]
-    rp = REMAP.get(orig) or REMAP.get(base)
+    if PREFER_ORIG and orig.startswith("/Game/"):
+        # original cooked StaticMesh from the game content tree (authoritative material slots + LODs)
+        try:
+            mo = unreal.load_asset(base)
+            if mo is not None:
+                res = (mo, "orig")
+        except Exception:
+            pass
+    rp = None if res[0] is not None else (REMAP.get(orig) or REMAP.get(base))
     if rp:
         try:
             m = unreal.load_asset(rp)
@@ -354,7 +363,7 @@ def rebuild_one(job):
     data = json.load(open(job["json"], encoding="utf-8"))
     items = data["items"]
     asset = job["asset"]
-    stats = {"map": rel, "asset": asset, "sm_engine": 0, "sm_placeholder": 0, "sm_remap": 0, "sm_missing": 0,
+    stats = {"map": rel, "asset": asset, "sm_engine": 0, "sm_placeholder": 0, "sm_remap": 0, "sm_orig": 0, "sm_missing": 0,
              "sm_spawn_fail": 0, "sm_setmesh_fail": 0, "sm_scale_fail": 0, "sm_mob_fail": 0,
              "light_spawned": 0, "light_unsupported": 0, "light_spawn_fail": 0, "light_nocomp": 0,
              "playerstart_spawned": 0, "playerstart_fail": 0, "prop_set": 0, "prop_fail": 0, "prop_unknown": 0,
@@ -427,9 +436,9 @@ def main():
             json.dump(st, f, ensure_ascii=False, indent=1)
         if st.get("ok"):
             done += 1
-        log("[%d/%d] %s ok=%s sm=%s(engine=%s ph=%s remap=%s) lights=%s props=%s/%s nav=%s mat=ov:%s def:%s fail:%s ovf:%s saved=%s %.1fs %s" % (
+        log("[%d/%d] %s ok=%s sm=%s(engine=%s orig=%s ph=%s remap=%s) lights=%s props=%s/%s nav=%s mat=ov:%s def:%s fail:%s ovf:%s saved=%s %.1fs %s" % (
             i + 1, len(CFG["jobs"]), job["map"], st.get("ok"), st.get("sm_total_spawned"), st.get("sm_engine"),
-            st.get("sm_placeholder"), st.get("sm_remap"), st.get("light_spawned"), st.get("prop_set"), st.get("prop_fail"),
+            st.get("sm_orig"), st.get("sm_placeholder"), st.get("sm_remap"), st.get("light_spawned"), st.get("prop_set"), st.get("prop_fail"),
             st.get("nav_bounds_spawned"), st.get("mat_from_override"), st.get("mat_from_default"),
             st.get("mat_load_fail"), st.get("mat_overflow"), st.get("saved"), st.get("elapsed_s", 0),
             ("; ".join(st.get("errors", []))[:300] if st.get("errors") else "")))

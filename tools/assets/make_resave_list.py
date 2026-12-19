@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """make_resave_list.py -- 从 inventory_repak.tsv 生成 UE resave 清单 (resave_list.tsv).
 
@@ -38,7 +38,7 @@ BP = {"Blueprint", "WidgetBlueprint", "AnimBlueprint", "ControlRigBlueprint"}
 #    cooked 的编辑器数据被剥离 → 无法在编辑器里重存) → 放最后, 单独记录 (其交付物是 .psa)
 SKIP = {"Function", "PBSMState_EventEnd", "WidgetTree", "SimpleConstructionScript", "StaticMeshComponent",
         "AnimSequence", "AnimMontage", "ParticleSystem",
-        "StaticMesh"}  # StaticMesh: resave 后重载在 UStaticMesh::PostLoad 崩 (GetRenderData null) → 不能 resave; 保留 cooked
+        "StaticMesh", "SoundCue"}  # SoundCue: Sounds/Voice/Commander/* 的 SoundCue 用 PBSoundNodeVoice → serial size 57 vs 59 崩 (PB 原生类布局差); 跳过类. StaticMesh: resave 后重载在 UStaticMesh::PostLoad 崩 (GetRenderData null) → 不能 resave; 保留 cooked
 
 
 def main():
@@ -75,3 +75,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

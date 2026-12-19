@@ -64,6 +64,20 @@ def resolve_import(imps, i, depth=0):
     return on
 
 
+def resolve_import_path(imps, i, names=None):
+    """resolve_import + 兜底: 有些 import 的 outer 是 Package 'None' (实测 Mesh_St_GACIIIHelmet 的 knife)
+    → 在 names 里找以 /<on> 结尾的包路径 (/Game/... 或 /Engine/...)."""
+    p = resolve_import(imps, i)
+    if (not p) or p.startswith("None.") or p == "None":
+        on = imps[i][3] if 0 <= i < len(imps) else ""
+        if names and on:
+            cands = [n for n in names if (n.startswith("/Game/") or n.startswith("/Engine/"))
+                     and n.rsplit("/", 1)[-1] == on]
+            if cands:
+                return cands[0]
+    return p
+
+
 def parse_props(text):
     """返回 parent, texparams[(name, path)], reftextures[path]"""
     parent = ""

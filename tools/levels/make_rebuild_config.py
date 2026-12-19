@@ -26,6 +26,7 @@ def main():
     ap.add_argument("--max-items", type=int, default=0)
     ap.add_argument("--no-nav", action="store_true")
     ap.add_argument("--apply-materials", action="store_true", help="assign OverrideMaterials / mesh default materials (needs assets in PB_UE_PROJECT Content)")
+    ap.add_argument("--prefer-original-mesh", action="store_true", help="prefer original /Game StaticMesh asset (cooked, in project Content) over glTF remap")
     ap.add_argument("--mesh-defaults", default="", help="path to mesh_default_materials.json from make_material_deps.py")
     ap.add_argument("--no-skip-existing", action="store_true")
     ap.add_argument("--results-subdir", default="rebuild", help="subdir of work-dir for per-map result JSONs (default rebuild)")
@@ -95,6 +96,7 @@ def main():
         "placeholder_mesh": "/Engine/BasicShapes/Cube",
         "nav": not args.no_nav,
         "apply_materials": bool(args.apply_materials),
+        "prefer_original_mesh": bool(args.prefer_original_mesh),
         "mesh_defaults_file": os.path.abspath(args.mesh_defaults) if args.mesh_defaults else "",
         "verbose": True,
     }
