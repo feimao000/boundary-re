@@ -118,7 +118,7 @@
 | BP · bp-a | 17 个 GameMode 家族类（`PBCoreRecompGameModes.*`：GameMode_BP / Rush / NavalBoardingRush / Barrage / Purge / HighNoon / Jousting / GoldenGun / GoldenGunRush / SpecOps / Capture / Voxel / Developer / Test / Rush_PVE_*），10 条断言全 1 |
 | BP · bp-b | 27 个 UI 类（`PBUIRecomp*`：Flag 消息族 / TitleScreen / SinglePlayerSettle / MVP* / Squad* / LoadingMap / Widget_* / WIPMark_* …），19 行行为断言全过 |
 | 资源可编辑化 | 发现 handoff 双重问题（53B 记录头 + 路径↔内容错配）→ repak 重解官方 11 个 pak 作唯一真源（74,785 文件/28.11GB、30,620 uasset）；开放格式导出 21,701 ok（StaticMesh 1,793 / Texture 12,131 / SkeletalMesh 240 / AnimSequence 708 / SoundWave 2,986 / Material 3,843）；结构 JSON 30,600（UMG 树 9,975 节点）；独立工程 `C:\UEProjects\PBAssets` resave 5,807 成功 |
-| 关卡重建 | 92/92 `.umap` 解析（15,577 actors / 112,593 mesh items / 1,414 lights）；Warehouse_Art_OP 端到端重建（1,628 mesh actor + 125 灯 + NavMeshBounds，回读校验对齐）；批量重建 51 张后 OOM → 独立工程 `C:\UEProjects\PBLevels` 续跑；mesh remap 待做 |
+| 关卡重建 | 92/92 `.umap` 解析（15,577 actors / 112,593 mesh items / 1,414 lights）→ **92/92 重建**（Pass1 占位）→ **真网格 remap 92/92**：632/632 glTF 导入（独立工程 `PBLevels`）、15,602 StaticMeshActor（13,801 真网格 + 1,636 引擎原件 + 165 占位）、1,414 灯 / 9,780 条灯光属性 0 fail、38 NavMeshBounds；落盘 `Content/Maps/LevelsRebuilt/`（92 umap 12.3MB + 632 mesh uasset 244.6MB）。缺口：材质/贴图未重连、BP ISM 96,991 未展开、无玩法/不可玩、导航未验证、未 bake/未截图 |
 
 新增代码：`PBCoreRecompGameModes.*`、`PBUIRecomp*.{h,cpp}`（27 类）、`PBRecompNativeOptions.cpp`、`tools/{native,assets,levels}/`。
 细节：`RE/out/team/{native,bp-a,bp-b,assets,levels,LEAD-LOG}.md`（不进仓库）。
