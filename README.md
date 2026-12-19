@@ -55,11 +55,9 @@
 
 ## 状态
 
-**当前状态看 [`docs/STATUS.md`](docs/STATUS.md)**（2026-12-18 · round 28 后）。
+**当前进度见 [状态记录](docs/STATUS.md)**。各轮测试范围见 [分轮记录](docs/k2/progress.md)。
 
-- 主线：K2 字节码→C++ 重写 + native 占位真实化 —— 26 个 BP 类重写进 UE4.27 工程、native 28 个実装、
-  smoke 四模式全绿、6624 ConfirmPage 在 `-lpconfirm`+Slate 下跑通（不是 PIE）；
-  细节见 [`docs/k2/progress.md`](docs/k2/progress.md)，缺口见 [`docs/k2/gap-to-opensource.md`](docs/k2/gap-to-opensource.md)。
+- 第 35 轮记录了 UE 4.27 编辑器目标构建和 `-world -lp` 命令行测试。按 [UE 工程说明](ue/README.md) 可复验对应模式。仓库不含作者工作区的 `Content/`，该轮结果未覆盖 PIE 和实际对局。
 - 支线：pak 签名 / NOVA-01 / metaserver / 无头 / modtools 见 [`docs/side-lines/README.md`](docs/side-lines/README.md)。
 - 方向：fwk 框架仓库与两条工具产品线见 [`docs/ROADMAP.md`](docs/ROADMAP.md)；**fwk 仓库已建**：https://github.com/feimao000/boundary-fwk（2026-12-19 骨架，工具尚未迁入）。
 - 旧快照/旧阶段/流水账在 `docs/archive/`（不再更新）。

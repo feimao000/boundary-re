@@ -2,6 +2,8 @@
 #include "PBRecompSmokeCommandlet.h"
 
 #include "Misc/FileHelper.h"
+#include "Misc/Guid.h"
+#include "Misc/Parse.h"
 #include "Engine/World.h"
 #include "Blueprint/WidgetBlueprintLibrary.h"
 #include "Engine/Engine.h"
@@ -195,6 +197,28 @@ void UPBRecompSmokePromptReceiver::K2_SmokePromptOption(int32 Index)
 
 int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 {
+	// The runner uses a unique report. Keep the legacy filename for direct invocations.
+	FString ReportName = TEXT("PBRecompSmoke.txt");
+	FString RunId;
+	if (FParse::Value(*Params, TEXT("SmokeRunId="), RunId))
+	{
+		FGuid Id;
+		if (!FGuid::ParseExact(RunId, EGuidFormats::Digits, Id))
+		{
+			UE_LOG(LogPBRecompSmoke, Error, TEXT("Invalid SmokeRunId (expected 32 hex digits)"));
+			return 2;
+		}
+		ReportName = FString::Printf(TEXT("PBRecompSmoke-%s.txt"), *Id.ToString(EGuidFormats::Digits).ToLower());
+	}
+	const FString ReportPath = FPaths::ProjectSavedDir() / ReportName;
+	auto SaveReport = [&ReportPath](const FString& Text)
+	{
+		if (FFileHelper::SaveStringToFile(Text, *ReportPath)) return true;
+		UE_LOG(LogPBRecompSmoke, Error, TEXT("Cannot write smoke report: %s"), *ReportPath);
+		return false;
+	};
+	if (!SaveReport(TEXT("RESULT: partial\n"))) return 2;
+
 	FString Out;
 	int32 Fail = 0;
 
@@ -221,6 +245,12 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 			return;
 		}
 		const bool bIsA = Inst->IsA(C);
+		if (!bIsA)
+		{
+			Out += FString::Printf(TEXT("FAIL %s : instance type mismatch\n"), Label);
+			++Fail;
+			return;
+		}
 		Out += FString::Printf(TEXT("OK   %s : class=%s cdo=%s instance=%s isA=%d super=%s\n"),
 			Label, *C->GetName(), *CDO->GetName(), *Inst->GetName(), bIsA ? 1 : 0,
 			C->GetSuperClass() ? *C->GetSuperClass()->GetName() : TEXT("null"));
@@ -278,7 +308,7 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 				APBGameState_Tutorials_BP_C* TT = NewObject<APBGameState_Tutorials_BP_C>(GetTransientPackage(), NAME_None, RF_Transient);
 				TT->ExecuteUbergraph_PBGameState_Tutorials_BP(E);
 				Out += FString::Printf(TEXT("TRIAL OK PBGameState_Tutorials_BP::ExecuteUbergraph(%d)\n"), E);
-				FFileHelper::SaveStringToFile(Out + TEXT("\nRESULT: partial\n"), *(FPaths::ProjectSavedDir() / TEXT("PBRecompSmoke.txt")));
+				if (!SaveReport(Out + TEXT("\nRESULT: partial\n"))) return 2;
 			}
 		}
 	}
@@ -293,10 +323,15 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 	}
 
 	// -world mode: create a real UWorld and spawn the ported Tutorials GameState, so GetWorld()/GetGameState are valid
-	if (Params.Contains(TEXT("world")))
+	if (FParse::Param(*Params, TEXT("world")))
 	{
 		UWorld* W = UWorld::CreateWorld(EWorldType::Game, true);
-		if (W)
+		if (!W)
+		{
+			Out += TEXT("FAIL WORLD CreateWorld returned null\n");
+			++Fail;
+		}
+		else
 		{
 			FWorldContext& WC = GEngine->CreateNewWorldContext(EWorldType::Game);
 			WC.SetCurrentWorld(W);
@@ -304,6 +339,11 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 			W->InitializeActorsForPlay(URL);
 			APBGameState_Tutorials_BP_C* GS = W->SpawnActor<APBGameState_Tutorials_BP_C>();
 			if (GS) GS->PBGameplayEventManager = NewObject<UPBGameplayEventManager>(GS);
+			else
+			{
+				Out += TEXT("FAIL WORLD GameState spawn returned null\n");
+				++Fail;
+			}
 			Out += FString::Printf(TEXT("WORLD spawned %s world=%s\n"), GS ? *GS->GetName() : TEXT("null"), (GS && GS->GetWorld()) ? *GS->GetWorld()->GetName() : TEXT("null"));
 			W->BeginPlay();
 			Out += TEXT("WORLD BeginPlay done\n");
@@ -742,7 +782,7 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 				}
 				else { Out += TEXT("WORLD HitFork Create -> null\n"); }
 			}
-			if (Params.Contains(TEXT("pcr")))
+			if (FParse::Param(*Params, TEXT("pcr")))
 				{
 					APBPlayerController_Range_BP_C* PCRX = W->SpawnActor<APBPlayerController_Range_BP_C>();
 					if (PCRX)
@@ -755,7 +795,7 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 						Out += FString::Printf(TEXT("WORLD PCR 213/208/AutoGenFunc OK isExitingRange=%d\n"), PCRX->IsExitingRange ? 1 : 0);
 						PCRX->Destroy();
 					}
-					else { Out += TEXT("WORLD PCR spawn -> null\n"); }
+					else { Out += TEXT("FAIL WORLD PCR spawn -> null\n"); ++Fail; }
 				}
 			// ---- F deep-water round 4: PlayerController_BP ----
 			{
@@ -1299,7 +1339,8 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 				// Creates a real ULocalPlayer on the smoke GameInstance (auto-instantiates every
 				// ULocalPlayerSubsystem subclass), binds it to a fresh PC, and re-runs the paths that
 				// need a LocalPlayer: CreateWidget(PC) and GetLocalPlayerSubsystem resolution.
-				if (Params.Contains(TEXT("lp")))
+				const bool bCheckConfirm = FParse::Param(*Params, TEXT("lpconfirm"));
+				if (bCheckConfirm || FParse::Param(*Params, TEXT("lp")))
 				{
 					// headless smoke has no Slate: CommonUI's UCommonInputSubsystem::Initialize calls
 					// FSlateApplication::Get() and would assert during the LP subsystem collection init.
@@ -1309,7 +1350,7 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 					// enough; do NOT pass -AllowCommandletRendering (it crashes engine boot in
 					// LoadSpecialMaterial). Must run before CreateLocalPlayer so bHadSlate==1.
 					bool bSlateCreateAttempted = false;
-					if (Params.Contains(TEXT("lpconfirm")) && !FSlateApplication::IsInitialized())
+					if (bCheckConfirm && !FSlateApplication::IsInitialized())
 					{
 						FSlateApplication::Create();
 						bSlateCreateAttempted = true;
@@ -1452,7 +1493,7 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 							// round 23/28: 6624 ConfirmPage flow (-lpconfirm opt-in). round 23 failed at
 							// AddToViewport->Construct->HasFocusedDescendants->FSlateApplication::Get() because no
 							// Slate existed; round 28 creates FSlateApplication at the top of this -lp block.
-							if (Params.Contains(TEXT("lpconfirm")))
+							if (bCheckConfirm)
 							{
 								PCL->ConfirmPage = nullptr;               // let 6624 create it: Create(this, Card_ConfirmPage_C, GetPlayerController(this,0))
 								FConfirmInfo CI;
@@ -1474,12 +1515,14 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 								const int32 OCBefore = GPBRecompOnConfirmCalls;
 								if (PCL->ConfirmPage) { PCL->ConfirmPage->OnYesClicked(); }
 								const bool bConfirmCallbackOK = (GPBRecompOnConfirmCalls == OCBefore + 1) && GPBRecompLastOnConfirm;
+								if (!bConfirmFlowOK || !bConfirmDelegateBoundOK || !bConfirmCallbackOK) ++Fail;
 								Out += FString::Printf(TEXT("WORLD LP round28 confirm-delegate-bound=%d confirm-callback=%d (want both 1)\n"),
 									bConfirmDelegateBoundOK ? 1 : 0, bConfirmCallbackOK ? 1 : 0);
 							}
 							PCL->Destroy();
 						}
 					}
+					if (!bLPCreateOK || !bSetPlayerOK) ++Fail;
 					Out += FString::Printf(TEXT("WORLD LP slate-create-attempt=%d slate=%d lp-create=%d setplayer=%d widget=%d subsystem=%d exitTut=%d exitTut-route=%d mgr=%d rolesel-widget=%d warmup-start-noop=%d endwarm=%d (want all 1)\n"),
 						bSlateCreateAttempted ? 1 : 0, bHadSlate ? 1 : 0, bLPCreateOK ? 1 : 0, bSetPlayerOK ? 1 : 0, bWidgetOK ? 1 : 0, bSubsystemOK ? 1 : 0,
 						bExitTutOK ? 1 : 0, bExitTutRouteOK ? 1 : 0, bMgrOK ? 1 : 0, bRoleselWidgetOK ? 1 : 0, bWarmupStartNoopOK ? 1 : 0, bEndWarmOK ? 1 : 0);
@@ -3239,7 +3282,7 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 	}
 
 	Out += FString::Printf(TEXT("\nRESULT: %d fail(s)\n"), Fail);
-	FFileHelper::SaveStringToFile(Out, *(FPaths::ProjectSavedDir() / TEXT("PBRecompSmoke.txt")));
+	if (!SaveReport(Out)) return 2;
 	UE_LOG(LogPBRecompSmoke, Display, TEXT("%s"), *Out);
 	return Fail == 0 ? 0 : 1;
 }

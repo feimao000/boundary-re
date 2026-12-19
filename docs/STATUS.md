@@ -9,7 +9,9 @@
 6624 ConfirmPage 在 `-lpconfirm` + `FSlateApplication::Create()` 下跑通（commandlet + 真 Slate 对象，**不是 PIE**）。
 离「可用的开源版」还差：BP 全量、native 全量、资源可编辑化、关卡重建、组装与可玩验证。**fwk 方向见 `ROADMAP.md`。**
 
-## 已有（实测数字）
+## 第 28 轮基线
+
+下表保留第 28 轮的历史数字。第 35 轮的统计见页首，分轮结果见 [进度记录](k2/progress.md)。[原生函数跟踪表](../tools/native/tracker.tsv) 在第 34 轮记录了 119 项已实现、1,628 项待处理。第 35 轮又实现了 4 项，跟踪表尚未同步这 4 项。
 
 | 项 | 数字 |
 |---|---|
@@ -25,12 +27,8 @@
 
 ## 验证基座（怎么跑）
 
-- 构建：`%UE427_ROOT%\Engine\Build\BatchFiles\Build.bat ProjectBoundaryEditor Win64 Development -Project=ue\ProjectBoundary.uproject -WaitMutex -FromMsBuild`
-  （工程目录 = 仓库 `ue/`；`ue/Source/ProjectBoundary` 就是构建源；UBT exit 0）。
-  （`ue/Source/ProjectBoundary/*` 与当时本机 UE 工程副本逐文件一致。）
-- smoke：
-  `%UE427_ROOT%\Engine\Binaries\Win64\UE4Editor-Cmd.exe ue\ProjectBoundary.uproject -run=PBRecompSmoke [-world] [-pcr] [-lp] [-lpconfirm] -stdout -unattended -nosplash -log`
-  → 看 `ue/Saved/PBRecompSmoke.txt` 的 `RESULT: N fail(s)`；`exit=1` 是既有的 Content malformed-tag 基线（~1080 errors），不代表 smoke 失败。
+- 按 [UE 工程说明](../ue/README.md) 重新构建 `ProjectBoundaryEditor`，再从仓库根目录运行 `python ue/run_smoke.py --mode lp`。第 35 轮记录的是这一种模式。
+- 复验时同时核对本次报告和进程退出码。历史环境曾因 Content 的 malformed-tag 报错出现断言通过、编辑器退出码为 1 的情况。新运行出现非零退出码时，需要查看本次日志确定原因。
 - round 28 实测：
   - `-world -lp -lpconfirm` → `slate-create-attempt=1 slate=1 lp-create=1 ... endwarm=1`、
     `round23 confirmflow=1`、`round28 confirm-delegate-bound=1 confirm-callback=1`、`RESULT: 0 fail(s)`；
@@ -39,7 +37,7 @@
 - 边界：`-lpconfirm` 是 commandlet + 真 `FSlateApplication` 对象（无 renderer / 无窗口 / 无 `UGameViewportClient`），
   **不是 PIE**；`IsInViewport()==0`、`GetCachedWidget()` 失效是预期；`-AllowCommandletRendering` 仍是禁区。
 
-## native 実装表（29 个函数名 / 28 个真实化口径）
+## 第 28 轮原生函数实现表（29 个函数名 / 28 项实现）
 
 | 函数 | native | 轮次 |
 |---|---|---|
@@ -147,7 +145,7 @@ UBT exit 0；`-world -lp` smoke **RESULT 0 fail**（bp-a GameState_Rush、native
 | assets | `mesh_slot_materials.tsv`（1,793 mesh / 3,674 slots / 1,476 材质 / 20 空槽）权威 slot→material；发现 glTF-name→material defaults 偏差（80 set 不同 / 138 顺序错 / 24 slot 材质不在 closure）→ **结论：cooked 原 StaticMesh 优先，glTF 仅 fallback**（slot 顺序/OverrideMaterials 对齐/全 LOD）；resave 大规模续跑：**saved 21,440 / cooked_restored 994 / save_false 47 / crash_deterministic 17 / crash 1 / load_none 4 / pending 8,117**（saved+restored = 22,434/30,620 = **73.3%**）；16 crash 复测全确定性（SoundCue 布局差 2B / DT Niagara AV / VT / AnimSequence 等）；PB 自定义资产试跑 +96 saved 后不稳定（`DT_WeaponPartConfig` LinkerLoad / `DA_SettingOption` BP 递归崩）→ 停，pb 3,058 pending；`save_false 47`（UserDefinedEnum/Struct）修法已找到：`EditorAssetLibrary.save_asset(path, only_if_is_dirty=False)` → `ue_resave.py` 已加 fallback（待重跑） |
 **fwk 仓库已建（2026-12-19）**：https://github.com/feimao000/boundary-fwk —— 初始骨架：`README.md`、`docs/ROADMAP.md`、`docs/README.md`、`LICENSE`、`.gitignore`；尚未迁入工具（骨架阶段，见 ROADMAP 的毕业门槛）。
 
-## 接下来（待定，供讨论）
+## 第 33 轮后拟定的计划（历史记录）
 
 1. 剩余 native TODO 按边界继续清（`CheckNeedToSave`、`GetKeysOfInput`、`ResetInputKey` 等）；PromptManager Phase 2/3 需 PIE。
 2. 真 PIE / 真 viewport：给 PC 加 BlueprintCallable 的 6624 入口 + 造 map/GameMode（成本高）。

@@ -40,7 +40,22 @@ if (-not $UE) { $UE = Join-Path $env:ProgramFiles 'Epic Games\UE_4.27' }
 $Project = (Resolve-Path -LiteralPath 'ue\ProjectBoundary.uproject' -ErrorAction Stop).Path
 & "$UE\Engine\Build\BatchFiles\Build.bat" `
     ProjectBoundaryEditor Win64 Development "-Project=$Project" -WaitMutex
+if ($LASTEXITCODE -ne 0) { throw "ProjectBoundaryEditor 构建失败，退出码 $LASTEXITCODE" }
 ```
+
+## 复验 PBRecompSmoke
+
+更新代码后先重新构建编辑器目标。使用 Python 3.12 在仓库根目录执行下面的命令，复验第 35 轮记录的 `-world -lp` 模式。
+
+```powershell
+python ue/run_smoke.py --mode lp
+```
+
+脚本从 `UE427_ROOT` 或上面的默认安装目录查找编辑器，也可用 `--engine` 指定引擎根目录。可选模式有 `default`、`world`、`pcr`、`lp`、`lpconfirm`。后三种模式自动带上 `-world`，`lpconfirm` 还会启用 `-lp`。这些测试在命令行中运行，PIE 和实际对局需要另行验证。
+
+每次运行都会打印专属报告的路径 `ue/Saved/PBRecompSmoke-<编号>.txt`。脚本只读取这份文件。报告缺失、只含中间结果、指定模式没有执行完或编辑器退出码非零时，脚本都会以非零状态退出。如果测试断言通过但编辑器返回 1，请检查本次 `ue/Saved/Logs/` 中的错误。直接调用命令行工具且不传 `-SmokeRunId` 时，仍写入 `ue/Saved/PBRecompSmoke.txt`。
+
+没有 UE 时可用 `python -B -m unittest discover -s ue -p test_run_smoke.py -v` 检查脚本如何处理报告和退出码。测试使用临时 Python 子进程模拟编辑器，仅验证脚本行为。
 
 运行时（新增武器）：
 ```
