@@ -1,11 +1,11 @@
-# 现状一页纸（2026-12-18 · round 28 后）
+# 现状一页纸（2026-12-19 · round 31 后）
 
 > 唯一「当前状态」文档；过程细节见 [`k2/progress.md`](k2/progress.md)，方向见 [`ROADMAP.md`](ROADMAP.md)。
 > 数字全部来自实测；主观定位/缺口详见 [`k2/gap-to-opensource.md`](k2/gap-to-opensource.md)。
 
 ## 一句话
 
-研究/分析层基本做完；UE4.27 重编译子集可编译、可跑 smoke（26 个 BP 类、native 28 个占位真实化）；
+研究/分析层基本做完；UE4.27 重编译子集可编译、可跑 smoke（**70 个 BP 类**、native 45 个实现、TODO 清零）；资源可编辑化与关卡重建已起步（见下文 round 31）；
 6624 ConfirmPage 在 `-lpconfirm` + `FSlateApplication::Create()` 下跑通（commandlet + 真 Slate 对象，**不是 PIE**）。
 离「可用的开源版」还差：BP 全量、native 全量、资源可编辑化、关卡重建、组装与可玩验证。**fwk 方向见 `ROADMAP.md`。**
 
@@ -107,6 +107,21 @@
 **2026-12-19 更新**：仓库整理（docs 重组 round29、PBGenerated 同步、全部改相对路径/环境变量 round30）；
 合并社区 PR #1（teacateet：本地逻辑服 TCP 分帧与在线状态隔离修复 —— `metaserver/gate-stream.js` + 8 项 `node --test` 回归，
 已在本机复验 8/8 通过；合并 commit `19397e7`）。
+
+## 2026-12-19 · round 31（四线并行：BP×2 / native / 资源 / 关卡）
+
+5 名队员 + lead（task-9..14；`RE/out/team/ASSIGNMENT-2026-12-19.md`、`LEAD-LOG.md`）。已提交：`757d194`（tools）→ `a709eab`（代码）；UBT exit 0、`-world -lp` smoke **RESULT 0 fail**。
+
+| 线 | 进展（实测） |
+|---|---|
+| native | 26 TODO(F)+3 TODO(E) 全清；`PBRecompNativeOptions.cpp`（GetBool/GetEnum/SetBool/SetEnum/SetFloat 的 FName→字段链）；round30 断言全 1；`tracker.tsv` 8,257 语义候选（PB 1,755：implemented 41 / boundary 10 / pending 1,704）；`tools/native/` |
+| BP · bp-a | 17 个 GameMode 家族类（`PBCoreRecompGameModes.*`：GameMode_BP / Rush / NavalBoardingRush / Barrage / Purge / HighNoon / Jousting / GoldenGun / GoldenGunRush / SpecOps / Capture / Voxel / Developer / Test / Rush_PVE_*），10 条断言全 1 |
+| BP · bp-b | 27 个 UI 类（`PBUIRecomp*`：Flag 消息族 / TitleScreen / SinglePlayerSettle / MVP* / Squad* / LoadingMap / Widget_* / WIPMark_* …），19 行行为断言全过 |
+| 资源可编辑化 | 发现 handoff 双重问题（53B 记录头 + 路径↔内容错配）→ repak 重解官方 11 个 pak 作唯一真源（74,785 文件/28.11GB、30,620 uasset）；开放格式导出 21,701 ok（StaticMesh 1,793 / Texture 12,131 / SkeletalMesh 240 / AnimSequence 708 / SoundWave 2,986 / Material 3,843）；结构 JSON 30,600（UMG 树 9,975 节点）；独立工程 `C:\UEProjects\PBAssets` resave 5,807 成功 |
+| 关卡重建 | 92/92 `.umap` 解析（15,577 actors / 112,593 mesh items / 1,414 lights）；Warehouse_Art_OP 端到端重建（1,628 mesh actor + 125 灯 + NavMeshBounds，回读校验对齐）；批量重建 51 张后 OOM → 独立工程 `C:\UEProjects\PBLevels` 续跑；mesh remap 待做 |
+
+新增代码：`PBCoreRecompGameModes.*`、`PBUIRecomp*.{h,cpp}`（27 类）、`PBRecompNativeOptions.cpp`、`tools/{native,assets,levels}/`。
+细节：`RE/out/team/{native,bp-a,bp-b,assets,levels,LEAD-LOG}.md`（不进仓库）。
 **fwk 仓库已建（2026-12-19）**：https://github.com/feimao000/boundary-fwk —— 初始骨架：`README.md`、`docs/ROADMAP.md`、`docs/README.md`、`LICENSE`、`.gitignore`；尚未迁入工具（骨架阶段，见 ROADMAP 的毕业门槛）。
 
 ## 接下来（待定，供讨论）
