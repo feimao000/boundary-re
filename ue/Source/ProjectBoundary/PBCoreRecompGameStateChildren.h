@@ -27,3 +27,54 @@ public:
 	void TryToProhibitPlayersFromJoiningTheMatch();
 	void ExecuteUbergraph_PBGameState_Rush_BP(int32 EntryPoint);
 };
+
+
+// ---------------------------------------------------------------------------------------------
+// BP PBPlayerState_BP_C: empty BP shell (0 bytecode functions; Online/Player/PBPlayerState_BP,
+// parent PBPlayerState). Needed by the CapFlag GameState cast (HoldingCharacter->PlayerState).
+// ---------------------------------------------------------------------------------------------
+UCLASS()
+class APBPlayerState_BP_C : public APBPlayerState
+{
+	GENERATED_BODY()
+};
+
+// ---------------------------------------------------------------------------------------------
+// APBGameState_CapFlag_BP_C (parent PBGameState_BP_C; 9 bytecode functions).
+// entries: 15 CustomEvent_3(InObject, InReason) / 92 ReceiveBeginPlay / 432 K2_RoundHasStarted /
+// 574 K2_RoundHasEnded / 585 CustomEvent_2(InFlagBase) / 1008 CustomEvent_4(InObject).
+// Source: Online/GameState/PBGameState_CapFlag_BP.uasset (verts: offs2/conv_PBGameState_CapFlag_BP_C.txt).
+// ---------------------------------------------------------------------------------------------
+UCLASS()
+class APBGameState_CapFlag_BP_C : public APBGameState_BP_C
+{
+	GENERATED_BODY()
+
+public:
+	// BP persistent var (default true: the first life-status change is the initial spawn -> no "Regenerated" sound).
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	bool FirstSpawnFlag = true;
+
+	// BP custom-event payloads (persistent vars in the BP)
+	AActor* K2Node_CustomEvent_InObject = nullptr;
+	AActor* K2Node_CustomEvent_InObject_2 = nullptr;
+	APBFlagBase* K2Node_CustomEvent_InFlagBase = nullptr;
+	EPBCarriedActorLifeStatusChangedReason K2Node_CustomEvent_InReason = EPBCarriedActorLifeStatusChangedReason::Spawn_Normally;
+
+	// BP event overrides
+	virtual void BeginPlay() override;            // ReceiveBeginPlay -> entry 92
+	virtual void K2_RoundHasEnded() override;     // entry 574 -> parent K2_RoundHasEnded
+	virtual void K2_RoundHasStarted() override;   // entry 432 -> parent + TryToProhibit + sound + "Double Scoring" timer
+
+	// delegate targets (bound by name: CustomEvent_2/3/4 -> must be UFUNCTION)
+	UFUNCTION(BlueprintCallable, Category = "PBRecomp")
+	void CustomEvent_2(APBFlagBase* InFlagBase);      // -> 585 (BaseRecycleFlagEvent: "Commander_BombPlant")
+	UFUNCTION(BlueprintCallable, Category = "PBRecomp")
+	void CustomEvent_3(AActor* InObject, EPBCarriedActorLifeStatusChangedReason InReason); // -> 15 (life status: first spawn / "Commander_Regenerated")
+	UFUNCTION(BlueprintCallable, Category = "PBRecomp")
+	void CustomEvent_4(AActor* InObject);             // -> 1008 (status changed: BombDrop / Friendly|EnemyGotBomb)
+
+	void TryToProhibitPlayersFromJoiningTheMatch();
+	void DoubleScoring();
+	void ExecuteUbergraph_PBGameState_CapFlag_BP(int32 EntryPoint);
+};

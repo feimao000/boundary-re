@@ -31,7 +31,7 @@ static bool PBRecompIsValidOption(UPBOptions* Opt, FName Name)
 }
 
 // ---- GetFloat / SetFloat (39 fields; native 0x175C640 / 0x177D4D0) ----
-static float PBRecompGetFloatSetting(UProjectBoundaryUserSettings* S, FName N)
+float PBRecompGetFloatSetting(UProjectBoundaryUserSettings* S, FName N)
 {
 	if (!S) return 0.0f;
 	if (N == FName(TEXT("MouseSensitivity"))) { return S->MouseSensitivity; }
@@ -76,7 +76,7 @@ static float PBRecompGetFloatSetting(UProjectBoundaryUserSettings* S, FName N)
 	return 0.0f;
 }
 
-static void PBRecompSetFloatSetting(UProjectBoundaryUserSettings* S, FName N, float V)
+void PBRecompSetFloatSetting(UProjectBoundaryUserSettings* S, FName N, float V)
 {
 	if (!S) return;
 	if (N == FName(TEXT("MouseSensitivity"))) { S->MouseSensitivity = V; return; }
@@ -121,7 +121,7 @@ static void PBRecompSetFloatSetting(UProjectBoundaryUserSettings* S, FName N, fl
 }
 
 // ---- GetBool / SetBool (20 fields; native 0x175A470 / 0x177DAF0) ----
-static bool PBRecompGetBoolSetting(UProjectBoundaryUserSettings* S, FName N)
+bool PBRecompGetBoolSetting(UProjectBoundaryUserSettings* S, FName N)
 {
 	if (!S) return false;
 	if (N == FName(TEXT("InvertY"))) { return S->InvertY != 0; }
@@ -147,7 +147,7 @@ static bool PBRecompGetBoolSetting(UProjectBoundaryUserSettings* S, FName N)
 	return false;
 }
 
-static void PBRecompSetBoolSetting(UProjectBoundaryUserSettings* S, FName N, bool V)
+void PBRecompSetBoolSetting(UProjectBoundaryUserSettings* S, FName N, bool V)
 {
 	if (!S) return;
 	if (N == FName(TEXT("InvertY"))) { S->InvertY = V; return; }
@@ -173,7 +173,7 @@ static void PBRecompSetBoolSetting(UProjectBoundaryUserSettings* S, FName N, boo
 }
 
 // ---- GetEnum / SetEnum (29 / 27 fields; native 0x175C030 / 0x177CFF0) ----
-static uint8 PBRecompGetEnumSetting(UProjectBoundaryUserSettings* S, FName N)
+uint8 PBRecompGetEnumSetting(UProjectBoundaryUserSettings* S, FName N)
 {
 	if (!S) return 0;
 	if (N == FName(TEXT("AvaliableGamepad"))) { return S->AvaliableGamepad; }
@@ -207,7 +207,7 @@ static uint8 PBRecompGetEnumSetting(UProjectBoundaryUserSettings* S, FName N)
 	return 0;
 }
 
-static void PBRecompSetEnumSetting(UProjectBoundaryUserSettings* S, FName N, uint8 V)
+void PBRecompSetEnumSetting(UProjectBoundaryUserSettings* S, FName N, uint8 V)
 {
 	if (!S) return;
 	if (N == FName(TEXT("AvaliableGamepad"))) { S->AvaliableGamepad = V; return; }

@@ -11477,6 +11477,10 @@ class APBCarriedObject : public AActor
 public:
 	UPROPERTY(EditAnywhere)
 	UPBCarriedComponent* CarriedComponent;
+
+	// ---- bp-a (task-9) r4: CapFlag GameState surface (SDK 6113/6114) ----
+	FPBCarriedActorAttributes GetCurrentActorStatus() const;
+	int32 GetHolderCampID() const;
 };
 
 UCLASS()
@@ -11519,6 +11523,30 @@ class APBCharacter : public ACharacter
 	GENERATED_BODY()
 public:
 
+
+	// ---- PBRecomp native round34 (task-11) ----
+	// native offsets: CurrentCaughtData 0x11b8 (CaughtObjectType 0x11e0); GamepadRotateInput 0xb50;
+	// AxisInputToController 0xb5c; AnimSimulateMovementInput 0xc04; MovementInput 0xbf8;
+	// WallAttachPoint 0xb0c; WallAttachRotation 0xb24 (FVector copies in 0x17BA540/0x17BA570/0x17BA5A0/
+	// 0x17BADC0/0x17BB070/0x17BB0A0; CaughtObjectType used by compare4 0x17BB540/580/5C0/0x17BBA80)
+	FPBCaughtData CurrentCaughtData;
+	FVector GamepadRotateInput;
+	FVector AxisInputToController;
+	FVector AnimSimulateMovementInput;
+	FVector MovementInput;
+	FVector WallAttachPoint;
+	FVector WallAttachRotation;
+	bool IsCatchedDestructibleMesh();
+	bool IsCatchedStatic();
+	bool IsCatchedStaticMesh();
+	bool IsMoveRelatively();
+	FVector GetAnimSimulateMovementInput() const;
+	FVector GetAxisInput() const;
+	FVector GetAxisInputToController() const;
+	FVector GetMovementInput() const;
+	FVector GetWallAttachPoint() const;
+	FVector GetWallAttachRotation() const;
+	// ---- end PBRecomp native round34 (task-11) ----
 	// ---- PBRecomp native getters (task-11 r32) ----
 	APBMobilityModule* GetCurrentMobilityModule();
 	ESurfaceCatchingStatus GetCurrentSurfaceCatchingStatus();
@@ -12900,6 +12928,11 @@ class APBMarker : public AActor
 {
 	GENERATED_BODY()
 public:
+
+	// ---- PBRecomp native round34 (task-11) ----
+	FVector LastLocation;   // native 0x264 (0x1826F10)
+	FVector GetLastLocation() const;
+	// ---- end PBRecomp native round34 (task-11) ----
 	UPROPERTY(EditAnywhere)
 	UObject* RootSceneComponent;
 	UPROPERTY(EditAnywhere)
@@ -13816,6 +13849,11 @@ class APBWeapon : public AActor
 	GENERATED_BODY()
 public:
 
+
+	// ---- PBRecomp native round34 (task-11) ----
+	FVector AimToAlignSocketOffset;   // native 0x3b8 (0x18874F0)
+	FVector GetAimToAlignSocketOffset() const;
+	// ---- end PBRecomp native round34 (task-11) ----
 	// ---- PBRecomp native getters (task-11 r32) ----
 	UPBWeaponSkeletalMeshComponent* GetMesh1P();
 	UObject* GetMesh3P();
@@ -14686,6 +14724,18 @@ class UPBSettingOption : public UObject
 {
 	GENERATED_BODY()
 public:
+
+
+	// ---- PBRecomp native round34 (task-11) ----
+	UPBSettingOption* GetRootParent();
+	// ---- end PBRecomp native round34 (task-11) ----
+	// ---- bp-a (task-9) r4: option cluster fields (SDK: OptionName/Title/Description) ----
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	FName OptionName;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	FText Title;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	FText Description;
 	UPROPERTY(EditAnywhere)
 	EPBOptionsTypes OptionType;
 	UPROPERTY(EditAnywhere)
@@ -14708,6 +14758,17 @@ public:
 	UPBOptionBaseWidget* OptionWidget;
 	UPROPERTY(EditAnywhere)
 	UPBOptionItemBase* OptionItemWidget;
+
+	// ---- bp-a (task-9) r4: option cluster native surface (SDK decls; GetRootParent is native round34) ----
+	virtual void K2_Apply();
+	virtual void K2_DiscardModification();
+	virtual void K2_Modify(bool bIsDependencyChanged);
+	virtual void K2_OnInitialization();
+	virtual void K2_Save();
+	void BroadcastOnOptionClickEvent(bool bIsInGame, UPBMainMenuManager* MainMenuManagerBP);
+	UObject* GetDefaultObject(TSubclassOf<UObject> ObjectClass);
+	void ManuallyInitialize();
+	void ModifyValue(bool bIsDependencyChanged);
 };
 
 UCLASS()
@@ -14792,6 +14853,10 @@ class UPBBoolSettingOption : public UPBSettingOption
 {
 	GENERATED_BODY()
 public:
+
+	// ---- PBRecomp native round34 (task-11) ----
+	void SetUserSetting(bool InValue);
+	// ---- end PBRecomp native round34 (task-11) ----
 	UPROPERTY(EditAnywhere)
 	bool DefaultValue;
 	UPROPERTY(EditAnywhere)
@@ -16662,6 +16727,12 @@ public:
 	uint8 Value;
 	UPROPERTY(EditAnywhere)
 	TArray<FText> Titles;
+
+	// ---- bp-a (task-9) r4: option cluster native surface (SDK decls) ----
+	TArray<FText> GetValueTitleArray();
+	bool IsValidValue();
+	virtual void K2_GetValueTitleArray();
+	void SetUserSetting(uint8 InValue);
 };
 
 UCLASS()
@@ -17143,6 +17214,10 @@ public:
 	float MaxValue;
 	UPROPERTY(EditAnywhere)
 	float Value;
+
+	// ---- bp-a (task-9) r4: option cluster native surface (SDK decls) ----
+	bool IsValidValue();
+	void SetUserSetting(float InValue);
 };
 
 UCLASS()
@@ -17271,6 +17346,8 @@ public:
 	// ---- bp-a (task-9) r2: PBGameState_BP cluster delegates ----
 	TArray<FScriptDelegate> RemainingTimeUpdatedEvent;
 	TArray<FScriptDelegate> OccupyZoneEvent;
+	// ---- bp-a (task-9) r4: CapFlag GameState delegate (SDK 15212: void(AActor* InObject)) ----
+	TArray<FScriptDelegate> CarriedActorStatusChangedEvent;
 
 };
 
@@ -17282,6 +17359,9 @@ public:
 
 	// ---- bp-a (task-9) r3: GameState BP children surface (SDK: static FPBRoundRuleSetting GetCurrentRoundRuleSetting(const UObject*)) ----
 	static FPBRoundRuleSetting GetCurrentRoundRuleSetting(const UObject* WorldContextObject);
+
+	// ---- bp-a (task-9) r4: CapFlag GameState surface (SDK 15308) ----
+	static EPBCamp GetCampAttitude(const APBPlayerState* PSLeft, const APBPlayerState* PSRight);
 };
 
 UCLASS()
@@ -18894,6 +18974,9 @@ public:
 	bool bExtraOptionCollapsible;
 	UPROPERTY(EditAnywhere)
 	bool bShowExtraOption;
+
+	// ---- bp-a (task-9) r4: option cluster native surface (SDK 18303) ----
+	void SetConfigurable(bool bInConfigurable);
 };
 
 UCLASS()
@@ -20263,6 +20346,11 @@ class UPBSpringComponent : public UActorComponent
 {
 	GENERATED_BODY()
 public:
+
+	// ---- PBRecomp native round34 (task-11) ----
+	FVector PivotLocation;   // native 0x160 (0x1872740)
+	FVector GetPivotLocation() const;
+	// ---- end PBRecomp native round34 (task-11) ----
 	UPROPERTY(EditAnywhere)
 	bool DebugSwitch;
 	UPROPERTY(EditAnywhere)
@@ -21037,6 +21125,11 @@ class UProjectBoundaryUserSettings : public UObject
 	GENERATED_BODY()
 public:
 
+
+	// ---- PBRecomp native round34 (task-11) ----
+	uint8 GetEnumUserSetting(FName OptionName);
+	static UProjectBoundaryUserSettings* GetProjectBoundaryUserSettings();
+	// ---- end PBRecomp native round34 (task-11) ----
 	// ---- PBRecomp native round33 (task-11) ----
 	void SetShadowQualityValue(uint8 Value);
 	void SetTextureQualityValue(uint8 Value);
@@ -21227,6 +21320,34 @@ public:
 	bool bVSync;
 	UPROPERTY(EditAnywhere)
 	uint8 DisplayMode;
+
+	// ---- bp-a (task-9) r4: option cluster native surface (SDK decls; GetEnumUserSetting/GetProjectBoundaryUserSettings are native round34) ----
+	void ApplyAdjustSoundVolume(const FName OptionName);
+	void ApplyAdjustVoiceChatVolume();
+	void ApplyAntiAliasing();
+	void ApplyBrightness();
+	void ApplyColorDeficiency();
+	void ApplyDepthOfField();
+	void ApplyFrameRate();
+	void ApplyGraphicsQuality();
+	void ApplyLanguage();
+	void ApplyMotionBlur();
+	void ApplyPostprocessingQuality();
+	void ApplyRayTracing();
+	void ApplyScoreboardMethod();
+	void ApplyShadowQuality();
+	void ApplySuperResolution();
+	void ApplyTextChat();
+	void ApplyTextureQuality();
+	void ApplyVoiceChatRecordMode();
+	void ApplyVoiceLanguage();
+	void ApplyVSync();
+	bool GetBoolGraphicsOptionConfigValue(const FName& OptionName, uint8 Value);
+	uint8 GetEnumGraphicsOptionConfigValue(const FName& OptionName, uint8 Value);
+	void SetUserSetting(FName OptionName, uint8 Val);
+	bool GetBoolUserSetting(FName OptionName) const;
+	float GetFloatUserSetting(FName OptionName) const;
+	EVoiceChatRecordMode GetVoiceChatRecordMode() const;
 };
 
 UCLASS()

@@ -72,6 +72,13 @@
 #include "PBUIRecompMatchMessage.h"
 #include "Components/WrapBox.h"
 #include "Components/WrapBoxSlot.h"
+// bp-b (task-10): UI K2 rewrite batch 8 (full-only classes from repak_content)
+#include "PBUIRecompDisplayActor.h"
+#include "PBUIRecompAmmoCount.h"
+#include "PBUIRecompUnderConstructionSign.h"
+#include "PBUIRecompCareerData.h"
+#include "PBUIRecompWaterMarkGroup.h"
+#include "Engine/Texture2D.h"
 #include "CommonTextBlock.h"
 #include "Components/Image.h"
 #include "Components/TextBlock.h"
@@ -79,6 +86,7 @@
 #include "PBCoreRecompGameModes.h"
 #include "PBCoreRecompGameStateBP.h"
 #include "PBCoreRecompGameStateChildren.h"
+#include "PBCoreRecompOptionSurface.h"
 #include "Framework/Application/SlateApplication.h"
 #include "Framework/Application/NavigationConfig.h"
 #include "CommonInputSubsystem.h"
@@ -117,6 +125,7 @@ extern const TMap<FString, FString>& PBRecompGetGameDataMap();
 extern void PBRecompResetGameData();
 extern bool PBRecompNativeGettersBatchSelfTest(UWorld* W, FString& Out);
 extern bool PBRecompNativeRound33SelfTest(UWorld* W, FString& Out);
+extern bool PBRecompNativeRound34SelfTest(UWorld* W, FString& Out);
 extern int32 GPBRecompExitTutorialPopUpCalls;
 extern int32 GPBRecompSettingTrySaveCalls;
 extern int32 GPBRecompFreeCamEnterCalls;
@@ -640,6 +649,13 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 					const bool bR33OK = PBRecompNativeRound33SelfTest(W, R33Log);
 					Out += R33Log;
 					if (!bR33OK) ++Fail;
+				}
+				// ---- native round34 (task-11): compare4 + FVector getters + options family ----
+				{
+					FString R34Log;
+					const bool bR34OK = PBRecompNativeRound34SelfTest(W, R34Log);
+					Out += R34Log;
+					if (!bR34OK) ++Fail;
 				}
 				// native round14: HandleLeaveOptionList (0x16CDAB0) == jmp TrySave body (0x16F88E0)
 				bool bLeaveOptionOK = false;
@@ -2215,6 +2231,108 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 						}
 						if (!bRushGSOK) ++Fail;
 					}
+					// --- APBGameState_CapFlag_BP_C (GameState child: entries 15/92/432/574/585/1008) ---
+					{
+						bool bCapOK = false;
+						APBGameState_CapFlag_BP_C* CGS = W->SpawnActor<APBGameState_CapFlag_BP_C>();
+						if (CGS)
+						{
+							UPBGameplayEventManager* CEM = NewObject<UPBGameplayEventManager>(CGS);
+							CGS->PBGameplayEventManager = CEM;
+
+							// K2_RoundHasStarted -> child 432: parent K2_RoundHasStarted (base 1296: RemainingTimeUpdatedEvent.Add)
+							//   + TryToProhibit (IsServer false) + sound("Commander_RoundStart") + Push512 ->
+							//   K2_SetRoundEventTimer(this,"Double Scoring",480,false,0,0)
+							GPBCoreRecompRoundEventTimerCalls = 0;
+							GPBCoreRecompLastRoundEventTimerName.Empty();
+							CGS->K2_RoundHasStarted();
+							const bool bStarted = (CEM->RemainingTimeUpdatedEvent.Num() == 1);
+							const bool bDoubleTimer = (GPBCoreRecompRoundEventTimerCalls == 1) && (GPBCoreRecompLastRoundEventTimerName == FString(TEXT("Double Scoring")));
+
+							// CustomEvent_3 (life-status changed; entry 15): first time (FirstSpawnFlag true) flips and returns;
+							// second time plays "Commander_Regenerated".
+							const bool bFirstBefore = CGS->FirstSpawnFlag;
+							CGS->CustomEvent_3(nullptr, EPBCarriedActorLifeStatusChangedReason::Spawn_Normally);
+							const bool bFirstFlipped = bFirstBefore && (CGS->FirstSpawnFlag == false);
+							CGS->CustomEvent_3(nullptr, EPBCarriedActorLifeStatusChangedReason::Destroy_Normally);
+
+							// CustomEvent_2 (BaseRecycleFlagEvent; entry 585) -> "Commander_BombPlant"
+							CGS->CustomEvent_2(nullptr);
+
+							// CustomEvent_4 (status changed; entry 1008): null -> cast fail -> pop; APBFlag -> GetCurrentActorStatus()
+							//   (placeholder: no holder) -> IsValid(HoldingCharacter)=false -> L_636 "Commander_BombDrop"
+							CGS->CustomEvent_4(nullptr);
+							APBFlag* CapFlagActor = NewObject<APBFlag>(CGS);
+							CGS->CustomEvent_4(CapFlagActor);
+
+							// DoubleScoring(): world has no GameMode -> GetGameMode null -> cast fails -> no-op (no trace bump)
+							GPBCoreRecompDoubleScoringCalls = 0;
+							CGS->DoubleScoring();
+							const bool bDoubleScoringNoGM = (GPBCoreRecompDoubleScoringCalls == 0);
+
+							// TryToProhibit direct: IsServer false -> no timer
+							const int32 TBefore = GPBCoreRecompRoundEventTimerCalls;
+							CGS->TryToProhibitPlayersFromJoiningTheMatch();
+							const bool bNoTimer = (GPBCoreRecompRoundEventTimerCalls == TBefore);
+
+							bCapOK = bStarted && bDoubleTimer && bFirstFlipped && bDoubleScoringNoGM && bNoTimer;
+							Out += FString::Printf(TEXT("WORLD bp-a GameState_CapFlag started(override->base add)=%d timer480-DoubleScoring=%d firstspawn-flip=%d DoubleScoring-noGM=%d prohibit-notimer=%d (want all 1)\n"),
+								bStarted ? 1 : 0, bDoubleTimer ? 1 : 0, bFirstFlipped ? 1 : 0, bDoubleScoringNoGM ? 1 : 0, bNoTimer ? 1 : 0);
+						}
+						if (!bCapOK) ++Fail;
+					}
+
+					// --- option cluster native surface (bp-b's 63 Option_*/UMG_*OptionItem classes depend on it) ---
+					{
+						bool bOptOK = false;
+						UProjectBoundaryUserSettings* US = NewObject<UProjectBoundaryUserSettings>(GetTransientPackage(), NAME_None, RF_Transient);
+						UPBSettingOption* Opt = NewObject<UPBSettingOption>(GetTransientPackage(), NAME_None, RF_Transient);
+						UPBEnumSettingOption* EnumOpt = NewObject<UPBEnumSettingOption>(GetTransientPackage(), NAME_None, RF_Transient);
+						UPBFloatSettingOption* FloatOpt = NewObject<UPBFloatSettingOption>(GetTransientPackage(), NAME_None, RF_Transient);
+						UPBOptionBaseWidget* OW = NewObject<UPBOptionBaseWidget>(GetTransientPackage(), NAME_None, RF_Transient);
+						if (US && Opt && EnumOpt && FloatOpt && OW)
+						{
+							// settings: SetUserSetting -> GetBool/GetFloatUserSetting; Apply* trace; config getters
+							GPBCoreRecompUserSettingValues.Reset();
+							US->SetUserSetting(FName(TEXT("SmokeOpt")), 7);
+							const bool bUserSet = (US->GetBoolUserSetting(FName(TEXT("SmokeOpt"))) == true) && (US->GetFloatUserSetting(FName(TEXT("SmokeOpt"))) == 7.0f)
+								&& (US->GetBoolUserSetting(FName(TEXT("NoSuchOpt"))) == false);
+							GPBCoreRecompOptionApplyCalls = 0;
+							US->ApplyVSync();
+							const bool bApply = (GPBCoreRecompOptionApplyCalls == 1) && (GPBCoreRecompLastOptionApplyName == FString(TEXT("VSync")));
+							const bool bCfgBool = US->GetBoolGraphicsOptionConfigValue(FName(TEXT("Opt")), 1) && !US->GetBoolGraphicsOptionConfigValue(FName(TEXT("Opt")), 0);
+							const bool bCfgEnum = (US->GetEnumGraphicsOptionConfigValue(FName(TEXT("Opt")), 2) == 2);
+							// option: OptionName field + K2 no-ops + ModifyValue trace + ManuallyInitialize + click broadcast
+							Opt->OptionName = FName(TEXT("SmokeOption"));
+							GPBCoreRecompOptionModifyCalls = 0;
+							Opt->ModifyValue(true);
+							Opt->ManuallyInitialize();
+							const bool bOptBase = (GPBCoreRecompOptionModifyCalls == 1) && Opt->bIsInitializedManually == true && (Opt->GetDefaultObject(nullptr) == nullptr);
+							GPBCoreRecompOptionClickBroadcastCalls = 0;
+							Opt->BroadcastOnOptionClickEvent(false, nullptr);
+							const bool bClick = (GPBCoreRecompOptionClickBroadcastCalls == 1);
+							// enum: SetUserSetting writes Value + bIsDirty; IsValidValue; Titles
+							EnumOpt->Titles = {FText::FromString(TEXT("A")), FText::FromString(TEXT("B"))};
+							EnumOpt->SetUserSetting(1);
+							const bool bEnum = (EnumOpt->Value == 1) && (EnumOpt->bIsDirty == true) && EnumOpt->IsValidValue() && (EnumOpt->GetValueTitleArray().Num() == 2);
+							EnumOpt->SetUserSetting(5);
+							const bool bEnumInvalid = !EnumOpt->IsValidValue();
+							// float: SetUserSetting writes Value + bIsDirty; IsValidValue range
+							FloatOpt->MinValue = -1.0f; FloatOpt->MaxValue = 1.0f;
+							FloatOpt->SetUserSetting(0.5f);
+							const bool bFloat = (FloatOpt->Value == 0.5f) && (FloatOpt->bIsDirty == true) && FloatOpt->IsValidValue();
+							FloatOpt->SetUserSetting(2.0f);
+							const bool bFloatInvalid = !FloatOpt->IsValidValue();
+							// option widget: SetConfigurable writes bConfigurable
+							OW->SetConfigurable(true);
+							const bool bCfg = (OW->bConfigurable == true);
+							bOptOK = bUserSet && bApply && bCfgBool && bCfgEnum && bOptBase && bClick && bEnum && bEnumInvalid && bFloat && bFloatInvalid && bCfg;
+							Out += FString::Printf(TEXT("WORLD bp-a option-surface user-set/get=%d apply-trace=%d cfg-bool=%d cfg-enum=%d opt-base(modify/init/getdefault)=%d click=%d enum=%d/%d float=%d/%d setconfigurable=%d (want all 1)\n"),
+								bUserSet ? 1 : 0, bApply ? 1 : 0, bCfgBool ? 1 : 0, bCfgEnum ? 1 : 0, bOptBase ? 1 : 0, bClick ? 1 : 0,
+								bEnum ? 1 : 0, bEnumInvalid ? 1 : 0, bFloat ? 1 : 0, bFloatInvalid ? 1 : 0, bCfg ? 1 : 0);
+						}
+						if (!bOptOK) ++Fail;
+					}
 				}
 				// ===== end bp-a assertions =====
 				// ===== bp-b assertions (task-10): UI K2 rewrite batch 3 =====
@@ -2713,6 +2831,142 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 							MM->RemoveFromParent();
 						}
 						if (!bBpBMatchMessageOK) ++Fail;
+					}
+				}
+				// ===== bp-b assertions (task-10): UI K2 rewrite batch 8 (full-only) =====
+				{
+					// read UImage's UPROPERTY Brush via reflection (UImage has no public brush getter)
+					auto PBImageBrushOf = [](UImage* Img) -> FSlateBrush*
+					{
+						if (!Img) return nullptr;
+						if (FProperty* Prop = UImage::StaticClass()->FindPropertyByName(FName(TEXT("Brush"))))
+						{
+							return Prop->ContainerPtrToValuePtr<FSlateBrush>(Img);
+						}
+						return nullptr;
+					};
+					// UMG_DisplayActor_C: DisplayActorTexture(Tex) -> DisplayActorImage->SetBrushFromTexture(Tex, true)
+					bool bBpBDisplayActorOK = false;
+					{
+						UUMG_DisplayActor_C* DA = Cast<UUMG_DisplayActor_C>(
+							UWidgetBlueprintLibrary::Create(W, UUMG_DisplayActor_C::StaticClass(), nullptr));
+						if (DA)
+						{
+							DA->DisplayActorImage = NewObject<UImage>(DA);
+							UTexture2D* Tex = NewObject<UTexture2D>(DA);
+							DA->DisplayActorTexture(Tex);
+							FSlateBrush* B = PBImageBrushOf(DA->DisplayActorImage);
+							const bool bOk = B && (B->GetResourceObject() == Tex);
+							bBpBDisplayActorOK = bOk;
+							Out += FString::Printf(TEXT("WORLD bp-b DisplayActor SetBrushFromTexture resource=%d (want 1)\n"), bOk ? 1 : 0);
+							DA->RemoveFromParent();
+						}
+						if (!bBpBDisplayActorOK) ++Fail;
+					}
+					// UMG_CrossHair_AmmoCount_C: GiveAmmo->AmmoOn, UseAmmo->AmmoOff (FSlateBrush members, checked by ImageSize)
+					bool bBpBAmmoOK = false;
+					{
+						UUMG_CrossHair_AmmoCount_C* AC = Cast<UUMG_CrossHair_AmmoCount_C>(
+							UWidgetBlueprintLibrary::Create(W, UUMG_CrossHair_AmmoCount_C::StaticClass(), nullptr));
+						if (AC)
+						{
+							AC->Image_1 = NewObject<UImage>(AC);
+							AC->AmmoOn = FSlateBrush(); AC->AmmoOn.ImageSize = FVector2D(11.0f, 22.0f);
+							AC->AmmoOff = FSlateBrush(); AC->AmmoOff.ImageSize = FVector2D(33.0f, 44.0f);
+							AC->GiveAmmo();
+							FSlateBrush* B1 = PBImageBrushOf(AC->Image_1);
+							const bool bOn = B1 && B1->ImageSize.Equals(FVector2D(11.0f, 22.0f));
+							AC->UseAmmo();
+							FSlateBrush* B2 = PBImageBrushOf(AC->Image_1);
+							const bool bOff = B2 && B2->ImageSize.Equals(FVector2D(33.0f, 44.0f));
+							bBpBAmmoOK = bOn && bOff;
+							Out += FString::Printf(TEXT("WORLD bp-b CrossHair_AmmoCount GiveAmmo=%d UseAmmo=%d (want both 1)\n"), bOn ? 1 : 0, bOff ? 1 : 0);
+							AC->RemoveFromParent();
+						}
+						if (!bBpBAmmoOK) ++Fail;
+					}
+					// UMG_Missile_Count_C: GiveAmmo->MslOn, UseAmmo->MslOff
+					bool bBpBMissileOK = false;
+					{
+						UUMG_Missile_Count_C* MC = Cast<UUMG_Missile_Count_C>(
+							UWidgetBlueprintLibrary::Create(W, UUMG_Missile_Count_C::StaticClass(), nullptr));
+						if (MC)
+						{
+							MC->Image_1 = NewObject<UImage>(MC);
+							MC->MslOn = FSlateBrush(); MC->MslOn.ImageSize = FVector2D(55.0f, 66.0f);
+							MC->MslOff = FSlateBrush(); MC->MslOff.ImageSize = FVector2D(77.0f, 88.0f);
+							MC->GiveAmmo();
+							FSlateBrush* B1 = PBImageBrushOf(MC->Image_1);
+							const bool bOn = B1 && B1->ImageSize.Equals(FVector2D(55.0f, 66.0f));
+							MC->UseAmmo();
+							FSlateBrush* B2 = PBImageBrushOf(MC->Image_1);
+							const bool bOff = B2 && B2->ImageSize.Equals(FVector2D(77.0f, 88.0f));
+							bBpBMissileOK = bOn && bOff;
+							Out += FString::Printf(TEXT("WORLD bp-b Missile_Count GiveAmmo=%d UseAmmo=%d (want both 1)\n"), bOn ? 1 : 0, bOff ? 1 : 0);
+							MC->RemoveFromParent();
+						}
+						if (!bBpBMissileOK) ++Fail;
+					}
+					// UMG_UnderConstructionSign_C: PreConstruct -> 10: Slash->SetBrushFromTexture(SlashTex)
+					bool bBpBUnderConstOK = false;
+					{
+						UUMG_UnderConstructionSign_C* UC = Cast<UUMG_UnderConstructionSign_C>(
+							UWidgetBlueprintLibrary::Create(W, UUMG_UnderConstructionSign_C::StaticClass(), nullptr));
+						if (UC)
+						{
+							UC->Slash = NewObject<UImage>(UC);
+							UC->SlashTex = NewObject<UTexture2D>(UC);
+							UC->NativePreConstruct();
+							FSlateBrush* B = PBImageBrushOf(UC->Slash);
+							const bool bOk = B && (B->GetResourceObject() == UC->SlashTex);
+							bBpBUnderConstOK = bOk;
+							Out += FString::Printf(TEXT("WORLD bp-b UnderConstructionSign Slash-texture=%d (want 1)\n"), bOk ? 1 : 0);
+							UC->RemoveFromParent();
+						}
+						if (!bBpBUnderConstOK) ++Fail;
+					}
+					// UMG_DetailedCareerData_C: SetValue(InTitle, InText) -> Title / ValueText
+					bool bBpBCareerDataOK = false;
+					{
+						UUMG_DetailedCareerData_C* CareerCD = Cast<UUMG_DetailedCareerData_C>(
+							UWidgetBlueprintLibrary::Create(W, UUMG_DetailedCareerData_C::StaticClass(), nullptr));
+						if (CareerCD)
+						{
+							CareerCD->Title = NewObject<UTextBlock>(CareerCD);
+							CareerCD->ValueText = NewObject<UTextBlock>(CareerCD);
+							CareerCD->SetValue(FText::FromString(TEXT("CareerTitle")), FText::FromString(TEXT("CareerValue")));
+							const bool bOk = (CareerCD->Title->GetText().ToString() == TEXT("CareerTitle"))
+								&& (CareerCD->ValueText->GetText().ToString() == TEXT("CareerValue"));
+							bBpBCareerDataOK = bOk;
+							Out += FString::Printf(TEXT("WORLD bp-b DetailedCareerData title=%s value=%s (want CareerTitle/CareerValue)\n"),
+								*CareerCD->Title->GetText().ToString(), *CareerCD->ValueText->GetText().ToString());
+							CareerCD->RemoveFromParent();
+						}
+						if (!bBpBCareerDataOK) ++Fail;
+					}
+					// UMG_WaterMarkGroup_C: SetContent() -> 3 texts
+					bool bBpBWaterMarkGroupOK = false;
+					{
+						UUMG_WaterMarkGroup_C* WG = Cast<UUMG_WaterMarkGroup_C>(
+							UWidgetBlueprintLibrary::Create(W, UUMG_WaterMarkGroup_C::StaticClass(), nullptr));
+						if (WG)
+						{
+							WG->Text_PlayerID_3 = NewObject<UTextBlock>(WG);
+							WG->SteamTextID = NewObject<UTextBlock>(WG);
+							WG->Version_3 = NewObject<UTextBlock>(WG);
+							WG->PlayerID = FText::FromString(TEXT("pid-1"));
+							WG->SteamID = FText::FromString(TEXT("steam-2"));
+							WG->Version = FText::FromString(TEXT("v3"));
+							WG->SetContent();
+							const bool bOk = (WG->Text_PlayerID_3->GetText().ToString() == TEXT("pid-1"))
+								&& (WG->SteamTextID->GetText().ToString() == TEXT("steam-2"))
+								&& (WG->Version_3->GetText().ToString() == TEXT("v3"));
+							bBpBWaterMarkGroupOK = bOk;
+							Out += FString::Printf(TEXT("WORLD bp-b WaterMarkGroup pid=%s steam=%s ver=%s (want pid-1/steam-2/v3)\n"),
+								*WG->Text_PlayerID_3->GetText().ToString(), *WG->SteamTextID->GetText().ToString(), *WG->Version_3->GetText().ToString());
+							WG->RemoveFromParent();
+						}
+						if (!bBpBWaterMarkGroupOK) ++Fail;
 					}
 				}
 				// ===== end bp-b assertions =====
