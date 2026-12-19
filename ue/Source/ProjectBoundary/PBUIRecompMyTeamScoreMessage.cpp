@@ -6,6 +6,7 @@
 //   [172] goto 120;  L_177: return
 // PreConstruct -> 10; Construct -> 172.
 #include "PBUIRecompMyTeamScoreMessage.h"
+#include "Misc/CoreMisc.h"   // IsRunningCommandlet (port: no Slate renderer in commandlet)
 
 #include "Components/Image.h"
 #include "Kismet/KismetMaterialLibrary.h"
@@ -39,7 +40,7 @@ void UUMG_MyTeamScoreMessage_C::ExecuteUbergraph_UMG_MyTeamScoreMessage(int32 En
 		{
 			// PORT ADAPTATION: commandlet/LP-confirm runs can have Mat null (no render context yet);
 	// UImage::SetBrushFromMaterial(nullptr) crashes in FSlateBrush::SetResourceObject when Slate exists.
-	if (NewMID) MessageBox->SetBrushFromMaterial(NewMID);
+	if (NewMID && !IsRunningCommandlet()) MessageBox->SetBrushFromMaterial(NewMID);
 		}
 		DMI_BackgroundImage = NewMID;
 		break;

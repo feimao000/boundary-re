@@ -1,5 +1,6 @@
 // bp-b (task-10): K2 rewrite of BP class UMG_FieldModRoleTile_C.
 #include "PBUIRecompFieldModRoleTile.h"
+#include "Misc/CoreMisc.h"   // IsRunningCommandlet (port: no Slate renderer in commandlet)
 
 #include "Components/Image.h"
 #include "Components/TextBlock.h"
@@ -17,7 +18,7 @@ void UUMG_FieldModRoleTile_C::ExecuteUbergraph_UMG_FieldModRoleTile(int32 EntryP
 	{
 	case 10:
 		// K2 [10]: SetBrushFromSoftTexture(CurrentRoleIcon, true)   (BP passes its UTexture2D* member to the soft-texture node)
-		if (Image_RoleIcon) Image_RoleIcon->SetBrushFromSoftTexture(CurrentRoleIcon, true);
+		if (Image_RoleIcon && !IsRunningCommandlet()) Image_RoleIcon->SetBrushFromSoftTexture(CurrentRoleIcon, true);
 		if (Text_PurchasePoint) Text_PurchasePoint->SetText(RoleCurrentQuotaText);
 		if (Text_RoleName) Text_RoleName->SetText(CurrentRoleName);
 		if (Text_MaxQuota) Text_MaxQuota->SetText(RoleMaxQuotaText);

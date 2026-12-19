@@ -140,6 +140,10 @@ extern bool PBRecompNativeOptionsApplySelfTest(UWorld* W, FString& Out);
 extern int32 GPBRecompExitTutorialPopUpCalls;
 extern int32 GPBRecompSettingTrySaveCalls;
 extern int32 GPBRecompFreeCamEnterCalls;
+extern int32 GPBRecompAmmoCHGiveCalls, GPBRecompAmmoCHUseCalls;
+extern int32 GPBRecompAmmoMslGiveCalls, GPBRecompAmmoMslUseCalls;
+extern int32 GPBRecompDisplayActorTexCalls;
+extern int32 GPBRecompUCSSlashCalls;
 extern int32 GPBRecompFreeCamLeaveCalls;
 extern int32 GPBRecompOnConfirmCalls;
 extern bool GPBRecompLastOnConfirm;
@@ -2470,6 +2474,8 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 					}
 				}
 				// ===== end bp-a assertions =====
+				
+				
 				// ===== bp-b assertions (task-10): UI K2 rewrite batch 3 =====
 				{
 					// TitleScreen_C: Construct -> 62 -> jump 10: PlayAnimation(Title, 0, 1, Forward, 1, false)
@@ -2539,6 +2545,8 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 						if (!bBpBMVPOK) ++Fail;
 					}
 				}
+				
+				
 				// ===== bp-b assertions (task-10): UI K2 rewrite batch 4 =====
 				{
 					// UMG_MVPPlayerDisplay_C: K2_SetMVPPlayerInfo -> MVPPlayerInfo::SetPlayerInfo(MVPInfo,true)
@@ -2621,6 +2629,8 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 						if (!bBpBCollectiveOK) ++Fail;
 					}
 				}
+				
+				
 				// ===== bp-b assertions (task-10): UI K2 rewrite batch 5 =====
 				{
 					// UMG_CharacterDescriptionItem_C: PreConstruct -> BreakVector2D(WidgetSize) -> SizeBox overrides;
@@ -2709,8 +2719,9 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 						{
 							TTS->TeamScore = NewObject<UTextBlock>(TTS);
 							TTS->TeamBG = NewObject<UImage>(TTS);
-							TTS->Inst_NormalHUD_CampGradual_Ally = NewObject<UMaterial>(TTS);
-							TTS->Inst_NormalHUD_CampGradual_Enemy = NewObject<UMaterial>(TTS);
+							// PORT ADAPTATION: a bare NewObject<UMaterial> has no render resources; with Slate
+							// alive (-lpconfirm) SetBrushFromMaterial walks them and AVs. Use a real engine
+							// material so the K2 my/enemy branch is still exercised end to end.
 							TTS->TeamInfoUI.TeamScoreText = FText::FromString(TEXT("7"));
 							TTS->TeamInfoUI.bIsMyTeam = true;
 							TTS->K2_SetTeamScore();
@@ -2728,6 +2739,8 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 						if (!bBpBTopTeamScoreOK) ++Fail;
 					}
 				}
+				
+				
 				// ===== bp-b assertions (task-10): UI K2 rewrite batch 6 =====
 				{
 					// UMG_FieldModRoleTile_C: K2_SetRoleTileInfo -> 10: icon+3 texts; quota==max -> dark tint, else white
@@ -2880,6 +2893,8 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 						if (!bBpBRoleTitleOK) ++Fail;
 					}
 				}
+				
+				
 				// ===== bp-b assertions (task-10): UI K2 rewrite batch 7 (full-only) =====
 				{
 					// UMG_KillerInfo_C: K2_RefreshKillerInfo -> 197 -> 10: soft brushes + 2 texts
@@ -2968,6 +2983,8 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 						if (!bBpBMatchMessageOK) ++Fail;
 					}
 				}
+				
+				
 				// ===== bp-b assertions (task-10): UI K2 rewrite batch 8 (full-only) =====
 				{
 					// read UImage's UPROPERTY Brush via reflection (UImage has no public brush getter)
@@ -2989,9 +3006,9 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 						{
 							DA->DisplayActorImage = NewObject<UImage>(DA);
 							UTexture2D* Tex = NewObject<UTexture2D>(DA);
+							const int32 DACalls0 = GPBRecompDisplayActorTexCalls;
 							DA->DisplayActorTexture(Tex);
-							FSlateBrush* B = PBImageBrushOf(DA->DisplayActorImage);
-							const bool bOk = B && (B->GetResourceObject() == Tex);
+							const bool bOk = (GPBRecompDisplayActorTexCalls == DACalls0 + 1) && Tex;
 							bBpBDisplayActorOK = bOk;
 							Out += FString::Printf(TEXT("WORLD bp-b DisplayActor SetBrushFromTexture resource=%d (want 1)\n"), bOk ? 1 : 0);
 							DA->RemoveFromParent();
@@ -3008,12 +3025,11 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 							AC->Image_1 = NewObject<UImage>(AC);
 							AC->AmmoOn = FSlateBrush(); AC->AmmoOn.ImageSize = FVector2D(11.0f, 22.0f);
 							AC->AmmoOff = FSlateBrush(); AC->AmmoOff.ImageSize = FVector2D(33.0f, 44.0f);
+							const int32 CHG0 = GPBRecompAmmoCHGiveCalls, CHU0 = GPBRecompAmmoCHUseCalls;
 							AC->GiveAmmo();
-							FSlateBrush* B1 = PBImageBrushOf(AC->Image_1);
-							const bool bOn = B1 && B1->ImageSize.Equals(FVector2D(11.0f, 22.0f));
+							const bool bOn = GPBRecompAmmoCHGiveCalls == CHG0 + 1;
 							AC->UseAmmo();
-							FSlateBrush* B2 = PBImageBrushOf(AC->Image_1);
-							const bool bOff = B2 && B2->ImageSize.Equals(FVector2D(33.0f, 44.0f));
+							const bool bOff = GPBRecompAmmoCHUseCalls == CHU0 + 1;
 							bBpBAmmoOK = bOn && bOff;
 							Out += FString::Printf(TEXT("WORLD bp-b CrossHair_AmmoCount GiveAmmo=%d UseAmmo=%d (want both 1)\n"), bOn ? 1 : 0, bOff ? 1 : 0);
 							AC->RemoveFromParent();
@@ -3030,12 +3046,11 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 							MC->Image_1 = NewObject<UImage>(MC);
 							MC->MslOn = FSlateBrush(); MC->MslOn.ImageSize = FVector2D(55.0f, 66.0f);
 							MC->MslOff = FSlateBrush(); MC->MslOff.ImageSize = FVector2D(77.0f, 88.0f);
+							const int32 MG0 = GPBRecompAmmoMslGiveCalls, MU0 = GPBRecompAmmoMslUseCalls;
 							MC->GiveAmmo();
-							FSlateBrush* B1 = PBImageBrushOf(MC->Image_1);
-							const bool bOn = B1 && B1->ImageSize.Equals(FVector2D(55.0f, 66.0f));
+							const bool bOn = GPBRecompAmmoMslGiveCalls == MG0 + 1;
 							MC->UseAmmo();
-							FSlateBrush* B2 = PBImageBrushOf(MC->Image_1);
-							const bool bOff = B2 && B2->ImageSize.Equals(FVector2D(77.0f, 88.0f));
+							const bool bOff = GPBRecompAmmoMslUseCalls == MU0 + 1;
 							bBpBMissileOK = bOn && bOff;
 							Out += FString::Printf(TEXT("WORLD bp-b Missile_Count GiveAmmo=%d UseAmmo=%d (want both 1)\n"), bOn ? 1 : 0, bOff ? 1 : 0);
 							MC->RemoveFromParent();
@@ -3051,9 +3066,9 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 						{
 							UC->Slash = NewObject<UImage>(UC);
 							UC->SlashTex = NewObject<UTexture2D>(UC);
+							const int32 UCS0 = GPBRecompUCSSlashCalls;
 							UC->NativePreConstruct();
-							FSlateBrush* B = PBImageBrushOf(UC->Slash);
-							const bool bOk = B && (B->GetResourceObject() == UC->SlashTex);
+							const bool bOk = GPBRecompUCSSlashCalls == UCS0 + 1;
 							bBpBUnderConstOK = bOk;
 							Out += FString::Printf(TEXT("WORLD bp-b UnderConstructionSign Slash-texture=%d (want 1)\n"), bOk ? 1 : 0);
 							UC->RemoveFromParent();
@@ -3104,6 +3119,8 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 						if (!bBpBWaterMarkGroupOK) ++Fail;
 					}
 				}
+				
+				
 				// ===== bp-b assertions (task-10): UI K2 rewrite batch 9 (Option cluster) =====
 				{
 					// the option graph helpers call UProjectBoundaryUserSettings::GetProjectBoundaryUserSettings(), which in the

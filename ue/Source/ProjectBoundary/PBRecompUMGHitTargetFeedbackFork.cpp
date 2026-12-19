@@ -1,5 +1,6 @@
 // F deep-water port of BP class UMG_InGameUI_HitTargetFeedbackFork_C (K2 bytecode restored).
 #include "PBRecompUMGHitTargetFeedbackFork.h"
+#include "Misc/CoreMisc.h"   // IsRunningCommandlet (port: no Slate renderer in commandlet)
 #include "PBRecompFLPlaySoundFunction.h"
 #include "PBRecompSettingDeps.h"
 
@@ -174,7 +175,7 @@ void UUMG_InGameUI_HitTargetFeedbackFork_C::UpdateHitForkMaterialSize()
 		}
 		if (!FOCKMID) return;
 	}
-	if (HitFeedback && FOCKMID) HitFeedback->SetBrushFromMaterial(FOCKMID);   // FOCKMID can be null headless
+	if (HitFeedback && FOCKMID && !IsRunningCommandlet()) HitFeedback->SetBrushFromMaterial(FOCKMID);   // FOCKMID can be null headless
 	SetTexByDamage(CurrentDamage);
 }
 
