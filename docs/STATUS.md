@@ -1,11 +1,11 @@
-# 现状一页纸（2026-12-19 · round 31 后）
+# 现状一页纸（2026-12-19 · round 32 后）
 
 > 唯一「当前状态」文档；过程细节见 [`k2/progress.md`](k2/progress.md)，方向见 [`ROADMAP.md`](ROADMAP.md)。
 > 数字全部来自实测；主观定位/缺口详见 [`k2/gap-to-opensource.md`](k2/gap-to-opensource.md)。
 
 ## 一句话
 
-研究/分析层基本做完；UE4.27 重编译子集可编译、可跑 smoke（**74 个 BP 类**、native 45 个实现、TODO 清零）；资源可编辑化与关卡重建已起步（见下文 round 31）；
+研究/分析层基本做完；UE4.27 重编译子集可编译、可跑 smoke（**80 个 BP 类**、native 97 个实现、pending 1,652）；资源可编辑化与关卡重建已起步（见下文 round 31）；
 6624 ConfirmPage 在 `-lpconfirm` + `FSlateApplication::Create()` 下跑通（commandlet + 真 Slate 对象，**不是 PIE**）。
 离「可用的开源版」还差：BP 全量、native 全量、资源可编辑化、关卡重建、组装与可玩验证。**fwk 方向见 `ROADMAP.md`。**
 
@@ -122,6 +122,18 @@
 
 新增代码：`PBCoreRecompGameModes.*`、`PBUIRecomp*.{h,cpp}`（27 类）、`PBRecompNativeOptions.cpp`、`tools/{native,assets,levels}/`。
 细节：`RE/out/team/{native,bp-a,bp-b,assets,levels,LEAD-LOG}.md`（不进仓库）。
+
+## 2026-12-19 · round 32（commit `2200a0c` 代码 / `3599064` tools）
+
+UBT exit 0；`-world -lp` smoke **RESULT 0 fail**（`bp-b` 31 行、native getters 52/52、bp-a GameState_BP 全 1）。累计 **80 个 BP 类**（26 旧 + 18 bp-a + 36 bp-b）。
+
+| 线 | 进展（实测） |
+|---|---|
+| bp-a | `PBCoreRecompGameStateBP.*` = `APBGameState_BP_C`（**28 函数**，125 语句 FlowStack、16 entry）；PBGenerated +2 个 `TArray<FScriptDelegate>`；smoke +11 行；数据纠错：repak 重抽 `pak_extract`（3508 uasset+3517 uexp），全量 **1086 非 UI BPG 类 / 354 带函数 / 3356 Function export / 319 有 ubergraph / 732 空壳**；todo 313 类 / 2674 函数 |
+| native | **52 个** thunk-only getter（field 42 + compare 8 + heuristic 2；21 个 class）+ `PBRecompNativeGettersBatch.cpp`（含 selftest）；tracker：**implemented 97（PB 93）/ boundary 18 / pending 1,652（PB）/ engine-provided 6,490**；P0 45 / P1 975 / P2 632 |
+| bp-b | batch6 **5 类**（FieldModRoleTile / Widget_ProgressBar / Widget_CharacterQuota / DoubleScoreState / RoleComponentTitle）→ **36 个 UI 类**；31 行断言全 1 |
+| assets | `_paths.py` 环境变量化（无个人绝对路径）；**纠正：resave 过的 StaticMesh 重载崩（GetRenderData null）→ repak 恢复 994 个 cooked**；coverage：saved 4813 / cooked_restored 994 / crash 9 / save_false 11 / pending 24,792；材质表 `materials.tsv` 6,753 + `material_texture_refs.tsv` 18,859（Warehouse 50 材质→48 有表 / 145 PNG ok）；工具 `restore_cooked.py`/`material_refs.py`/`map_materials.py` 等 |
+| levels | 新 `build_nav_in_ue.py`、`make_material_deps.py`（材质/nav 方向，进行中） |
 **fwk 仓库已建（2026-12-19）**：https://github.com/feimao000/boundary-fwk —— 初始骨架：`README.md`、`docs/ROADMAP.md`、`docs/README.md`、`LICENSE`、`.gitignore`；尚未迁入工具（骨架阶段，见 ROADMAP 的毕业门槛）。
 
 ## 接下来（待定，供讨论）
