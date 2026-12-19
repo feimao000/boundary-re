@@ -9,7 +9,14 @@ import sys
 import uuid
 
 
-PROJECT = Path(__file__).resolve().with_name("ProjectBoundary.uproject")
+def _default_project():
+    # Repo checkout builds in-repo; this workspace builds out-of-tree (PB_UE_PROJECT).
+    env = os.environ.get("PB_UE_PROJECT")
+    if env:
+        return Path(env) / "ProjectBoundary.uproject"
+    return Path(__file__).resolve().with_name("ProjectBoundary.uproject")
+
+PROJECT = _default_project()
 MODES = {
     "default": (),
     "world": ("-world",),
@@ -91,9 +98,11 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--engine", type=Path, default=Path(os.environ.get("UE427_ROOT") or default_root))
     parser.add_argument("--mode", choices=MODES, default="default")
+    parser.add_argument("--project", type=Path, default=PROJECT,
+                        help="uproject path (default: PB_UE_PROJECT or the in-repo ue/ project)")
     args = parser.parse_args()
     editor = args.engine.resolve() / "Engine" / "Binaries" / "Win64" / "UE4Editor-Cmd.exe"
-    return run_smoke(editor, PROJECT, args.mode)
+    return run_smoke(editor, args.project.resolve(), args.mode)
 
 
 if __name__ == "__main__":

@@ -174,7 +174,7 @@ void UUMG_InGameUI_HitTargetFeedbackFork_C::UpdateHitForkMaterialSize()
 		}
 		if (!FOCKMID) return;
 	}
-	if (HitFeedback) HitFeedback->SetBrushFromMaterial(FOCKMID);
+	if (HitFeedback && FOCKMID) HitFeedback->SetBrushFromMaterial(FOCKMID);   // FOCKMID can be null headless
 	SetTexByDamage(CurrentDamage);
 }
 

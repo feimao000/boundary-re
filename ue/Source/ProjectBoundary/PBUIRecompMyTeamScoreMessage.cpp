@@ -37,7 +37,9 @@ void UUMG_MyTeamScoreMessage_C::ExecuteUbergraph_UMG_MyTeamScoreMessage(int32 En
 			this, Mat_UI_Trans_PlayerScore, NAME_None, EMIDCreationFlags::None);
 		if (MessageBox && NewMID)
 		{
-			MessageBox->SetBrushFromMaterial(NewMID);
+			// PORT ADAPTATION: commandlet/LP-confirm runs can have Mat null (no render context yet);
+	// UImage::SetBrushFromMaterial(nullptr) crashes in FSlateBrush::SetResourceObject when Slate exists.
+	if (NewMID) MessageBox->SetBrushFromMaterial(NewMID);
 		}
 		DMI_BackgroundImage = NewMID;
 		break;
