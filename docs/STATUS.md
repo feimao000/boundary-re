@@ -1,4 +1,4 @@
-# 现状一页纸（2026-12-19 · round 35 后）
+# 现状一页纸（2026-12-20 · round 36 后）
 
 > 唯一「当前状态」文档；过程细节见 [`k2/progress.md`](k2/progress.md)，方向见 [`ROADMAP.md`](ROADMAP.md)。
 > 数字全部来自实测；主观定位/缺口详见 [`k2/gap-to-opensource.md`](k2/gap-to-opensource.md)。
@@ -173,3 +173,20 @@ UBT exit 0；`-world -lp` smoke **RESULT 0 fail**（native-round34 18/18、bp-b 
 | bp-b | **batch9 = Option 设置簇 46 类**（9 个 `BP_Option_*` 基类 + 37 个 `Option_*` 叶子：DisplayMode/MouseSensitivity×4/Brightness/MainVolume/AntiAliasing/MotionBlur/VSync/StreamerMode/语言/音量族…）→ UI 类累计 ~100/830；smoke 40+ 行断言全 1 |
 | levels | **Pass O 92/92**（原 cooked mesh 13,810 + 引擎 1,636 + 占位 156；灯 1,414；材质 override 19,047 + default 10,365 / set_fail 0）；**共享工程整合完成**：`ProjectBoundary/Content` 5,955→**11,187 文件/1.88GB**（633 cooked SM + 材质闭包 + Pass O 92 图）；**Warehouse navmesh 已验证持久化**（RecastNavMesh-Default 落盘）；坑：nav bounds 取全体 mesh bbox 会爆（Earth_LOGO_Shot）→ 待改为可玩区 |
 | assets | save_false 47→0；**saved 21,487 / pending 8,112（73.4%）**；DataTable 值级 156 表 / 101,479 行 / 482 列 |
+
+## 2026-12-20 · round 36（社区贡献 PR#2/#3 验收合入；commit 26df9c8 / cc04572 / a2b0032 / 621fbf5）
+
+teacateet（PR#1 作者）连续提交两个 PR，**都打在我们当天记录的痛点上**，已逐个实测验收合入：
+
+| PR | 内容 | 验收 |
+|---|---|---|
+| #2 | smoke 报告按运行隔离（`SmokeRunId` → 独立 `PBRecompSmoke-<id>.txt`，开头写 `RESULT: partial` 防旧报告冒充）+ 补漏掉的 `++Fail`（CreateWorld/GS spawn/PCR/IsA/confirm/LP）+ `ue/run_smoke.py`（检查结束标记/模式标记/编辑器退出码）+ 9 项单测 | 单测 9/9；UBT exit 0；5 模式经 runner 全部「断言通过」。**runner 立刻立功**：抓到既有 lpconfirm 崩溃（旧流程会被 stale 报告骗过） |
+| #3 | `tools/levels/nav_bounds.py`（纯 Python 导航体积规划：300/300/120m 钳制、PlayerStart 锚定→median 兜底→skip 带原因）+ rebuild/nav/entities 加载旧图前 preflight + 16 项单测 | 单测 16/16；实机：Earth_LOGO_Shot（曾卡死编辑器、请求 1,073,741,824 块）**加载前拦截** 0.3s；Warehouse 导航体积从 18919/52975/97345 收敛到 6388/3673/2414 cm（剔除 2 个远景 outlier） |
+
+验收中修复的既有 bug（commit 621fbf5）：
+
+- **lpconfirm AV（round31–35 引入的既有回归）**：`UImage::SetBrushFromMaterial` 在「commandlet + FSlateApplication::Create（无渲染器）」下必崩（FSlateBrush::SetResourceObject 走渲染资源）。首轮 batch 以来无人跑过 lpconfirm 所以没暴露；PR2 的 runner 一跑就抓到。修复：移植 widget 的全部 `SetBrush*` 调用加 `IsRunningCommandlet()` 守卫（8 个文件；真游戏行为不变），batch8 断言改读调用计数器。
+- `run_smoke.py` 加 `--project` / `PB_UE_PROJECT`（本工作区仓库 ue/ 无 Binaries，为仓库外构建兼容）。
+- 说明：5 模式断言全过；本工作区编辑器进程 exit=1 为既有引擎 Content malformed-tag 基线（非断言失败），runner 会如实提示。
+
+回滚对照/时间线/证据：`RE/out/team/LEAD-LOG.md`、PR 页面验收结论（已附在 PR#2/#3 正文）。
