@@ -20,6 +20,7 @@
 
 | 目录 | 内容 |
 |---|---|
+| [SceneBatch](tools/scene_batch/README.md) | 离线批处理 glTF / GLB 场景，修复贴图引用、展开 GPU 实例并检查导航路线。内置原创巡检关卡。 |
 | `tools/` | 原创 Python 工具：pak 索引解析（`pakindex.py`）、uasset 解析（`uasset_parse.py` 等）、DataTable 读写（`datatable*.py`）、Blueprint 字节码提取与解码（`kismet_*.py`，含磁盘格式解码器 `kismet_ondisk.py`）、地址/符号处理、exe 补丁（`patch_unlock_hasitem.py`）、SDK→UE 头文件生成（`gen_ue_types.py`）等 |
 | `ghidra/` | Ghidra 12.2 脚本（Java）+ 批处理：导入/函数边界/逐函数反编译/命名回填/导出 |
 | `ue/` | UE 4.27 工程源码（`PBNewWeaponCommandlet`、`PBKismetDumpCommandlet`、`PBTypes.h`、Build/Target 文件）、`.uproject`、`DefaultEngine.ini` 示例 |
