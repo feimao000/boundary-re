@@ -14,19 +14,19 @@ rva	name	class	kind	priority	called_by_recompiled_bp	src	evidence
 0x1667C70	PBGameState__GetLastRoundResult	PBGameState	named	P0	1	src_pdata/FUN_1667c70.cpp	ghidra_names.tsv; src_pdata; thunk-callee 0x1848F80
 0x1673430	PBGameState::K2_SetRoundEventTimerDelegate#body	PBGameState	callee	P0	1	src_pdata/FUN_1673430.cpp	src_pdata; thunk-callee 0x1803910
 0x167A4A0	PBLocalPlayer__OnlyCloseConfirmPage	PBLocalPlayer	named	P0	1	src_pdata/FUN_167a4a0.cpp	ghidra_names.tsv; src_pdata; thunk-callee 0x18232C0,0x18232E0,0x1823300
-0x16CD3A0	PBSettingWidget::HandleConfirmSaveOption#body	PBSettingWidget	callee	P0	1	src_pdata/FUN_16cd3a0.cpp	src_pdata; thunk-callee 0x1862030
+0x1692680	PBOptions__CancelAllOptionModification	PBOptions	named	P0	1	src_pdata/FUN_1692680.cpp	ghidra_names.tsv; src_pdata; thunk-callee 0x1833E90
+0x16B1880	PBOptions__SaveAllOption	PBOptions	named	P0	1	src_pdata/FUN_16b1880.cpp	ghidra_names.tsv; src_pdata; thunk-callee 0x18355B0
 0x16DD8B0	PBHealthHUD__NativeConstruct	PBHealthHUD	named	P0	1	src_pdata/FUN_16dd8c0.cpp	ghidra_names.tsv; src_pdata; thunk-callee 0x1808010,0x1808030
 0x16F3E00	PBButton::SetBrushFromTexture#body	PBButton	callee	P0	1	src_pdata/FUN_16f3e00.cpp	src_pdata; thunk-callee 0x17AD7F0
 0x16F4410	PBHealthHUD::NativeConstruct#body	PBHealthHUD	callee	P0	1	src_pdata/FUN_16f4410.cpp	src_pdata; thunk-callee 0x1808010,0x1808030,0x1808050
 0x16F4B30	PBMeshWidget::SetRelativeTransform#body	PBMeshWidget	callee	P0	1	src_pdata/FUN_16f4b30.cpp	src_pdata; thunk-callee 0x1830AD0
 0x1745C60	PBBoolOptionItemWidget::GetValue#body	PBBoolOptionItemWidget	callee	P0	1	src_pdata/FUN_1745c70.cpp	src_pdata; thunk-callee 0x114DCF0,0x114DDE0,0x114DEA0
+0x175B1E0	PBSettingOption::GetDefaultObject#body	PBSettingOption	callee	P0	1	src_pdata/FUN_175b1e0.cpp	src_pdata; thunk-callee 0x185E540
 0x175D7D0	PBGameMode::GetModeRuleSetting#body	PBGameMode	callee	P0	1	src_pdata/FUN_175d7d0.cpp	src_pdata; thunk-callee 0x17FED00
 0x175D800	PBCapturableZoneV2::GetOccupationPoint#body	PBCapturableZoneV2	callee	P0	1	src_pdata/FUN_175d800.cpp	src_pdata; thunk-callee 0x185E5E0
 0x1768080	PBSettingWidget::HandleLeaveOptionList#body	PBSettingWidget	callee	P0	1	src_pdata/FUN_1768080.cpp	src_pdata; thunk-callee 0x18620C0,0x18620E0,0x1862100
 0x1775020	PBSoundManager::PauseCurrentBGMusic#body	PBSoundManager	callee	P0	1	src_pdata/FUN_1775020.cpp	src_pdata; thunk-callee 0x186D410,0x186D430
 0x177DF80	PBShowRoomManager::SetViewTarget#body	PBShowRoomManager	callee	P0	1	src_pdata/FUN_177df80.cpp	src_pdata; thunk-callee 0x1862730
-0x17872E0	PBSoundManager::TriggerEvent_UISound#body	PBSoundManager	callee	P0	1	src_pdata/FUN_17872e0.cpp	src_pdata; thunk-callee 0x186DE00
-0x17F5450	PBGameMode__GetModeRuleSetting	PBGameMode	thunk-only	P0	1	src_pdata/FUN_17f5450.cpp	ghidra_names.tsv; src_pdata
 0x17F54F8	PBGameMode::GetModeRuleSetting#body	PBGameMode	callee	P0	1	src_pdata/FUN_17f54bd.cpp	src_pdata; thunk-callee 0x17F5450
 0x17FEDDA	PBGameMode::GetModeRuleSetting#body	PBGameMode	callee	P0	1	src_pdata/FUN_17fed9f.cpp	src_pdata; thunk-callee 0x17FED00
 0x1830AD0	PBMeshWidget__SetRelativeTransform	PBMeshWidget	thunk-only	P0	1	src_pdata/FUN_1830ad0.cpp	ghidra_names.tsv; src_pdata
@@ -60,7 +60,6 @@ rva	name	class	kind	priority	called_by_recompiled_bp	src	evidence
 0xCCDCD0	PBPlayerState::GetDetectedEnemies#body	PBPlayerState	callee	P1	0	src_pdata/FUN_ccdcd0.cpp	src_pdata; thunk-callee 0x1848CC0,0x18492E0
 0xD7D510	PBEventManager::CreateEventStateMachineInGlobal#body	PBEventManager	callee	P1	0	src_pdata/FUN_d7d510.cpp	src_pdata; thunk-callee 0x17E55A0,0x17E55C0,0x17E55E0
 0xD83620	PBPlayerController::GetGamepadAcceptKey#body	PBPlayerController	callee	P1	0	src_pdata/FUN_d83620.cpp	src_pdata; thunk-callee 0x1842690,0x1842700,0x2E34AE0
-0x10665B0	PBHelmetHUD_WeaponDeployed::SetCurrentDeployedWeapon#body	PBHelmetHUD_WeaponDeployed	callee	P1	0	src_pdata/FUN_10665c0.cpp	src_pdata; thunk-callee 0x18086D0
 0x1148100	PBUserObject::SetDisplayName#body	PBUserObject	callee	P1	0	src_pdata/FUN_1148130.cpp	src_pdata; thunk-callee 0x114EAA0
 0x1148120	PBUserObject::SetDisplayName#body	PBUserObject	callee	P1	0	src_pdata/FUN_1148130.cpp	src_pdata; thunk-callee 0x115B650
 0x114F380	PBEnumOptionItemWidget__SetValue	PBEnumOptionItemWidget	thunk-only	P1	0	src_pdata/FUN_114f380.cpp	ghidra_names.tsv; src_pdata
@@ -524,7 +523,6 @@ rva	name	class	kind	priority	called_by_recompiled_bp	src	evidence
 0x17255A0	PBMainMenuManager::OnQuitGame#body	PBMainMenuManager	callee	P1	0	src_pdata/FUN_17255a0.cpp	src_pdata; thunk-callee 0x1823230
 0x1725790	PBFlag::OnRep_IsReseting#body	PBFlag	callee	P1	0	src_pdata/FUN_1725790.cpp	src_pdata; thunk-callee 0x17F0440,0x17F0460,0x17F0480
 0x172CE00	PBMainMenuManager::PushMenu#body	PBMainMenuManager	callee	P1	0	src_pdata/FUN_172ce20.cpp	src_pdata; thunk-callee 0x18233D0
-0x172CE10	PBMainMenuManager::PushNormalPrompt#body	PBMainMenuManager	callee	P1	0	src_pdata/FUN_172ce20.cpp	src_pdata; thunk-callee 0x18234A0
 0x172CE20	PBMainMenuManager::PushPrompt#body	PBMainMenuManager	callee	P1	0	src_pdata/FUN_172ce20.cpp	src_pdata; thunk-callee 0x1823540
 0x172D260	PBPlaylistManager::QueryPlaylist#body	PBPlaylistManager	callee	P1	0	src_pdata/FUN_172d260.cpp	src_pdata; thunk-callee 0x184F620
 0x172DBE0	PBItemCSTM_Base::PreviewItem#body	PBItemCSTM_Base	callee	P1	0	src_pdata/FUN_172dbe0.cpp	src_pdata; thunk-callee 0x1810270,0x1810290
@@ -599,7 +597,6 @@ rva	name	class	kind	priority	called_by_recompiled_bp	src	evidence
 0x175AAE0	PBDisplayLogoWidget::FinishDisplayLogo#body	PBDisplayLogoWidget	callee	P1	0	src_pdata/FUN_175ab90.cpp	src_pdata; thunk-callee 0x17DA9F0,0x17DAA10
 0x175AB10	PBDisplayCharacter::GetChildByCharacterSlot#body	PBDisplayCharacter	callee	P1	0	src_pdata/FUN_175ab90.cpp	src_pdata; thunk-callee 0x17DAAB0
 0x175AB90	PBGameplayStatics::GetCurrentRoundRuleSetting#body	PBGameplayStatics	callee	P1	0	src_pdata/FUN_175ab90.cpp	src_pdata; thunk-callee 0x17FE850
-0x175B1E0	PBSettingOption::GetDefaultObject#body	PBSettingOption	callee	P1	0	src_pdata/FUN_175b1e0.cpp	src_pdata; thunk-callee 0x185E540
 0x175BEF0	ProjectBoundaryUserSettings::GetEnumGraphicsOptionConfigValue#body	ProjectBoundaryUserSettings	callee	P1	0	src_pdata/FUN_175bef0.cpp	src_pdata; thunk-callee 0x189B1F0
 0x175C030	ProjectBoundaryUserSettings::GetEnumUserSetting#body	ProjectBoundaryUserSettings	callee	P1	0	src_pdata/FUN_175c030.cpp	src_pdata; thunk-callee 0x189B2E0
 0x175C640	ProjectBoundaryUserSettings::GetFloatUserSetting#body	ProjectBoundaryUserSettings	callee	P1	0	src_pdata/FUN_175c640.cpp	src_pdata; thunk-callee 0x189B380
@@ -633,8 +630,6 @@ rva	name	class	kind	priority	called_by_recompiled_bp	src	evidence
 0x177C3F0	PBUserObject::SetPlayerLevel#body	PBUserObject	callee	P1	0	src_pdata/FUN_177c3f0.cpp	src_pdata; thunk-callee 0x18839E0
 0x177C420	PBUserObject::SetPlayerLevelIcon#body	PBUserObject	callee	P1	0	src_pdata/FUN_177c420.cpp	src_pdata; thunk-callee 0x1883A70
 0x177C450	PBUserObject::SetPlayerStatus#body	PBUserObject	callee	P1	0	src_pdata/FUN_177c450.cpp	src_pdata; thunk-callee 0x1883B00
-0x177C480	ProjectBoundaryUserSettings::SetShadowQualityValue#body	ProjectBoundaryUserSettings	callee	P1	0	src_pdata/FUN_177c4a0.cpp	src_pdata; thunk-callee 0x189B480
-0x177C490	ProjectBoundaryUserSettings::SetTextureQualityValue#body	ProjectBoundaryUserSettings	callee	P1	0	src_pdata/FUN_177c4a0.cpp	src_pdata; thunk-callee 0x189B500
 0x177CEA0	PBBenchmarkResultWidget::SetSystemInfo#body	PBBenchmarkResultWidget	callee	P1	0	src_pdata/FUN_177cea0.cpp	src_pdata; thunk-callee 0x17A83A0,0x17A83C0
 0x177CF10	PBEULAWidget::RefuseEULA#body	PBEULAWidget	callee	P1	0	src_pdata/FUN_177cf10.cpp	src_pdata; thunk-callee 0x17E5B30,0x17E5B50
 0x177CF80	PBBoolSettingOption::SetUserSetting#body	PBBoolSettingOption	callee	P1	0	src_pdata/FUN_177cf80.cpp	src_pdata; thunk-callee 0x17F7100

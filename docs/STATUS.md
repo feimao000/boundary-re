@@ -1,11 +1,11 @@
-# 现状一页纸（2026-12-19 · round 32 后）
+# 现状一页纸（2026-12-19 · round 33 后）
 
 > 唯一「当前状态」文档；过程细节见 [`k2/progress.md`](k2/progress.md)，方向见 [`ROADMAP.md`](ROADMAP.md)。
 > 数字全部来自实测；主观定位/缺口详见 [`k2/gap-to-opensource.md`](k2/gap-to-opensource.md)。
 
 ## 一句话
 
-研究/分析层基本做完；UE4.27 重编译子集可编译、可跑 smoke（**80 个 BP 类**、native 97 个实现、pending 1,652）；资源可编辑化与关卡重建已起步（见下文 round 31）；
+研究/分析层基本做完；UE4.27 重编译子集可编译、可跑 smoke（**84 个 BP 类**、native 102 个实现、pending 1,645）；资源可编辑化与关卡重建已起步（见下文 round 31）；
 6624 ConfirmPage 在 `-lpconfirm` + `FSlateApplication::Create()` 下跑通（commandlet + 真 Slate 对象，**不是 PIE**）。
 离「可用的开源版」还差：BP 全量、native 全量、资源可编辑化、关卡重建、组装与可玩验证。**fwk 方向见 `ROADMAP.md`。**
 
@@ -134,6 +134,17 @@ UBT exit 0；`-world -lp` smoke **RESULT 0 fail**（`bp-b` 31 行、native gette
 | bp-b | batch6 **5 类**（FieldModRoleTile / Widget_ProgressBar / Widget_CharacterQuota / DoubleScoreState / RoleComponentTitle）→ **36 个 UI 类**（**UI 全量口径 = 830 类**，来自 repak 全量 UI 扫描 `bp-b_work/full_ui_index.tsv`：603 带 ubergraph / 651 有函数 / 109 空类；此前 337 只是 unpack_ui5 子集）→ 已做 36/830；31 行断言全 1 |
 | assets | `_paths.py` 环境变量化（无个人绝对路径）；**纠正：resave 过的 StaticMesh 重载崩（GetRenderData null）→ repak 恢复 994 个 cooked**；resave 续跑 **saved 8,274 / cooked_restored 994 / crash 16 / save_false 18 / load_none 1 / pending 21,317**（crash 多疑似 OOM 假标）；材质表 `materials.tsv` 6,753 + `material_texture_refs.tsv` 18,859（Warehouse 50 材质→48 有表 / 145 PNG ok）；`fonts.tsv`（6 ttf + 26 ufont + 15 Font + 26 FontFace）、`anim_montage_refs.tsv`（444 montage→1,842 deps）；工具 `restore_cooked.py`/`material_refs.py`/`map_materials.py`/`setup_pbassets.py` 等 |
 | levels | 新 `build_nav_in_ue.py`、`make_material_deps.py`（材质/nav 方向，进行中） |
+
+## 2026-12-19 · round 33（commit `1d06e48` 代码 / `2baf8d2` + tools / docs）
+
+UBT exit 0；`-world -lp` smoke **RESULT 0 fail**（bp-a GameState_Rush、native round33 5/5、bp-b batch7 3 类全 1）。累计 **84 个 BP 类**（26 旧 + 19 bp-a + 39 bp-b）；native **implemented 102 / boundary 21 / pending 1,645**。
+
+| 线 | 进展（实测） |
+|---|---|
+| bp-a | `APBGameState_Rush_BP_C`（4 函数，`PBCoreRecompGameStateChildren.*`）+ `PBCoreRecompGameStateBP.h` 10 个 `K2_*` 改 virtual；PBGenerated +3 声明（`K2_SetRoundEventTimer` / `GetCurrentRoundRuleSetting` / `DoubleScoring`）；余 312 有函数类 / 2,670 函数（P0 13 类 88 函数） |
+| native | round33 +5 getters（selftest 5/5）；tracker `implemented 102 / boundary 21 / pending 1,645 / engine-provided 6,489` |
+| bp-b | batch7 3 个 full-only UI：KillerInfo / MVPInfo / MatchMessage → **39 UI 类（39/830）** |
+| assets | `mesh_slot_materials.tsv`（1,793 mesh / 3,674 slots / 1,476 材质 / 20 空槽）权威 slot→material；发现 glTF-name→material defaults 偏差（80 set 不同 / 138 顺序错 / 24 slot 材质不在 closure）→ **结论：cooked 原 StaticMesh 优先，glTF 仅 fallback**（slot 顺序/OverrideMaterials 对齐/全 LOD）；resave 大规模续跑：**saved 21,344 / cooked_restored 994 / save_false 47 / crash 17 / load_none 3 / pending 8,215**（saved+restored = 22,338/30,620 = **73%**）；16 crash 复测全确定性（SoundCue 布局差 2B / DT Niagara AV / VT / AnimSequence 等） |
 **fwk 仓库已建（2026-12-19）**：https://github.com/feimao000/boundary-fwk —— 初始骨架：`README.md`、`docs/ROADMAP.md`、`docs/README.md`、`LICENSE`、`.gitignore`；尚未迁入工具（骨架阶段，见 ROADMAP 的毕业门槛）。
 
 ## 接下来（待定，供讨论）

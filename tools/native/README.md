@@ -12,11 +12,12 @@
 | `ninfo.py` | native 分析核心：`--rows <regex>` 列 `symbols_verified` 行 + thunk 的 capstone call/jmp（标 helper）；`--dis <rva> [n]`；`--full <rva>` 拼 `.pdata` 分片的 decompile；`--at/--src`。注意 `functions_pdata` 是 `.pdata` 分片（一个函数可多片），`--dis`/`--full` 才到真实函数尾。 |
 | `extract_chains.py` | 从 `FUN_175a470/177daf0/175c030/177cff0/175c640/177d4d0` 抽 FName 字面量→`UProjectBoundaryUserSettings` 字段 offset 链 → `option_chains.tsv`（172 项）。 |
 | `gen_options_cpp.py` | 由 `option_chains.tsv` 生成 `ue/Source/ProjectBoundary/PBRecompNativeOptions.cpp`（39 float / 20 bool / 28-27 enum 的 Get/Set 链 + `UPBOptions::GetBoolOption/GetEnumOption/SetFloatOption/SetBoolOption/SetEnumOption`）。 |
-| `build_tracker.py` | 全量覆盖表：306,465 `.pdata` 分片 → 8,257 语义候选（`tracker.tsv`）；输出 `implemented_natives.tsv`、`next_batch.tsv`（PB P0/P1 pending 1,057）、`coverage_summary.md`。 |
+| `build_tracker.py` | 全量覆盖表：306,465 `.pdata` 分片 → 8,257 语义候选（`tracker.tsv`）；输出 `implemented_natives.tsv`、`next_batch.tsv`（PB P0/P1 pending 1,015）、`coverage_summary.md`。 |
 | `classify_getters.py` | round32：把 PB thunk-only pending（334 distinct rva）用 capstone 分类（field/compare/multi_read/complex）并映射 `sdk_schema` + `PBGenerated` 字段 → `getter_plan.tsv`。 |
 | `gen_getter_batch.py` | round32：从 `getter_plan.tsv` 选 52 个可核实 getter → `getter_batch.tsv`、`getter_decls.txt`、`PBRecompNativeGettersBatch.cpp`（52 个实现）。 |
 | `apply_getter_decls.py` | round32：幂等插入 52 条声明到 `PBGenerated.h` 的 21 个 class（`// ---- PBRecomp native getters (task-11 r32) ----` 标记块；无字段改动）。 |
 | `gen_getter_selftest.py` | round32：向 `PBRecompNativeGettersBatch.cpp` 追加 `PBRecompNativeGettersBatchSelfTest`（52 个 getter 逐一 NewObject→设字段→比对）。 |
+| `apply_r33_decls.py` | round33：向 `PBGenerated.h` 4 个 class 幂等插入 5 条声明（`// ---- PBRecomp native round33 (task-11) ----` 块）。`PBRecompNativeRound33.cpp` 是这 5 个实现 + `PBRecompNativeRound33SelfTest` 的快照。 |
 | `tracker.tsv` | 列：`rva name class module kind status priority called_by_recompiled_bp evidence impl src note`。状态 `implemented / boundary / pending / engine-provided`。 |
 | `next_batch.tsv` | ProjectBoundary 的 P0/P1 pending 子集（按优先级排序），下一轮直接按此切。 |
 | `option_chains.tsv` / `implemented_natives.tsv` / `coverage_summary.md` | 提取结果 / 已实现清单 / 汇总。 |

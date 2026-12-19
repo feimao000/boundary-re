@@ -88,6 +88,16 @@ IMPL = {
     0x17D7470: ("implemented", "PBRecompNativeExt2.cpp", "UPBDamageNormalComponent::GetMaxAirTightness = max(*[this+0x160],0) (thunk 0x17D7470)"),
     0x166C460: ("implemented", "PBRecompNativeExt2.cpp", "APBGameState::GetRemainingTime = [this+0x340] (thunk 0x166C460)"),
     0x16728C0: ("implemented", "PBRecompNativeExt2.cpp", "APBPlayerState::IsInPlayerLifeStatus = [this+0x3d0]==InStatus (body 0x16728C0)"),
+    # round33: P0/P1 small batch
+    0x177C480: ("implemented", "PBRecompNativeRound33.cpp", "UProjectBoundaryUserSettings::SetShadowQualityValue = [this+0x1e1]=Value (body 0x177C480)"),
+    0x177C490: ("implemented", "PBRecompNativeRound33.cpp", "UProjectBoundaryUserSettings::SetTextureQualityValue = [this+0x1e3]=Value (body 0x177C490)"),
+    0x10665B0: ("implemented", "PBRecompNativeRound33.cpp", "UPBHelmetHUD_WeaponDeployed::SetCurrentDeployedWeapon = [this+0x260]=InWeapon (body 0x10665B0)"),
+    0x172CE10: ("implemented", "PBRecompNativeRound33.cpp", "UPBMainMenuManager::PushNormalPrompt = PromptStack@0x298->AddWidget (body 0x172CE10)"),
+    0x16CD3A0: ("boundary", "PBRecompNativeRound33.cpp", "UPBSettingWidget::HandleConfirmSaveOption (body 0x16CD3A0; gate+HoldEvent restored, SaveAll/Cancel option action not ported)"),
+    0x17F5450: ("implemented", "PBCoreRecompGameModes.cpp", "APBGameMode::GetModeRuleSetting = ModeRuleSetting (thunk-only 0x17F5450; bp-a r3 already implemented)"),
+    # audio bodies already record-only in PBRecompNativeExt2.cpp (round13/r27) -- add to tracker as boundary
+    0x17872E0: ("boundary", "PBRecompNativeExt2.cpp", "TriggerEvent_UISound body 0x17872E0 (record-only; audio backend absent)"),
+    0x1785EB0: ("boundary", "PBRecompNativeExt2.cpp", "TriggerEvent_GameMusic body 0x1785EB0 (record-only; audio backend absent)"),
     0x1750340: ("boundary", "PBRecompNativeExt2.cpp", "ClearAllSoundsAndVoices (r30; audio backend absent)"),
     0x1784810: ("boundary", "PBRecompNativeExt2.cpp", "StopCurrentBGMusic (r30; audio backend absent)"),
     0x1784A10: ("boundary", "PBRecompNativeExt2.cpp", "StopInGameSoundByEventGroup (r30; audio backend absent)"),

@@ -85,6 +85,9 @@ def main():
                 loaded_cls = a.get_class().get_name()
                 ok = unreal.EditorAssetLibrary.save_loaded_asset(a, only_if_is_dirty=False)
                 if not ok:
+                    # UserDefinedEnum / UserDefinedStruct: SaveLoadedAsset 拒绝基类; 用 save_asset(path) 可保存 (实测 True)
+                    ok = unreal.EditorAssetLibrary.save_asset(path, only_if_is_dirty=False)
+                if not ok:
                     status = "save_false"
         except Exception as e:  # noqa: BLE001
             status = "exc"

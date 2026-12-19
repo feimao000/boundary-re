@@ -10,31 +10,31 @@
 - 排除：exec thunk 本体（18714 distinct；18,433 个 src_named 里含部分 thunk）、参数/TLS helper（ninfo.HELPERS）、高频通用 helper（0x87B510, 0x18E5490, 0x1904410, 0x1A94F20, 0x1BADAB0, 0x1BADC10, 0x1BADED0, 0x1BAE7C0, 0x1CB37F0, 0x2F0D4A0, 0x40D3530, 0x40D9889）、其余未命名函数（无 Class__Method 且不是 thunk callee，多为 CRT/STL/模板/编译器生成/引擎匿名内部函数——未逐条人工分类，**不在**语义候选集）。
 
 ## 状态分布（语义候选 8257）
-- implemented      97
-- boundary         18
-- pending          1652
-- engine-provided  6490
+- implemented      102
+- boundary         21
+- pending          1645
+- engine-provided  6489
 
 ## 模块分布
 - engine/plugin    6502
 - ProjectBoundary  1755
 
 ## ProjectBoundary（游戏自有 native，必须还原）1755 个语义候选
-- implemented      93
-- boundary         10
-- pending          1652
-- 优先级：P0（被 recompiled BP 调用 / 已处理）148，P1（真实 callee/thunk-only）975，P2（仅 named）632
-- 已 implemented/boundary 合计 103 / 1755（5.9%）；剩余 pending 1652。
+- implemented      98
+- boundary         12
+- pending          1645
+- 优先级：P0（被 recompiled BP 调用 / 已处理）155，P1（真实 callee/thunk-only）970，P2（仅 named）630
+- 已 implemented/boundary 合计 110 / 1755（6.3%）；剩余 pending 1645。
 
 ## 下一步优先队列（ProjectBoundary pending）
 
 - P0 pending（45）：被 recompiled BP 调用的函数名 token 命中但尚未还原：见 `tracker.tsv` 前部。
-- P1 pending（975）：真实 callee，按 `tracker.tsv` 顺序逐批切。
+- P1 pending（970）：真实 callee，按 `tracker.tsv` 顺序逐批切。
 
 ## 说明 / 边界
 - `engine-provided`：gh idra 名不在 PB* 前缀（KismetMathLibrary/Actor/...）——UE4.27 引擎/插件已有实现，链接引擎即可，不在重编译还原范围。
 - `boundary`：真实 callee 已定位、调用/数据面已还原，但后端/数据资产在 port 缺失（audio / input settings / option defaults / GES / viewport layer / Slate focus）；对应行为注释与 smoke 记录在 `PBRecompNativeExt2.cpp` 的 round30 段。
-- `implemented`：见 `implemented_natives.tsv`（115 条；其中 28 个 round1-27 历史 + round30 新增）。
+- `implemented`：见 `implemented_natives.tsv`（123 条；其中 28 个 round1-27 历史 + round30 新增）。
 - 已归并的 thunk-only native：`UPBDamageNormalComponent::GetAirTightness`=0x17D7040（ICF 与 `PBFlippingBook::GetItemCount` 同体）、`GetMaxAirTightness`=0x17D7470、`APBGameState::GetRemainingTime`=0x166C460（见 implemented_natives.tsv）。
 - 未在 tracker 行内的：round30 的 `UBlueprintFunctions::SetLayerVisibility` 与 `UPBGameViewportClient::SetLayerVisibility` 共用 native 0x1584730（boundary 行）；`UPBMainMenuWidget::ToShow` 无 native 体（BP event 派发，已实现）。
 
