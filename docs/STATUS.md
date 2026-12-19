@@ -5,7 +5,7 @@
 
 ## 一句话
 
-研究/分析层基本做完；UE4.27 重编译子集可编译、可跑 smoke（**70 个 BP 类**、native 45 个实现、TODO 清零）；资源可编辑化与关卡重建已起步（见下文 round 31）；
+研究/分析层基本做完；UE4.27 重编译子集可编译、可跑 smoke（**74 个 BP 类**、native 45 个实现、TODO 清零）；资源可编辑化与关卡重建已起步（见下文 round 31）；
 6624 ConfirmPage 在 `-lpconfirm` + `FSlateApplication::Create()` 下跑通（commandlet + 真 Slate 对象，**不是 PIE**）。
 离「可用的开源版」还差：BP 全量、native 全量、资源可编辑化、关卡重建、组装与可玩验证。**fwk 方向见 `ROADMAP.md`。**
 
@@ -116,7 +116,7 @@
 |---|---|
 | native | 26 TODO(F)+3 TODO(E) 全清；`PBRecompNativeOptions.cpp`（GetBool/GetEnum/SetBool/SetEnum/SetFloat 的 FName→字段链）；round30 断言全 1；`tracker.tsv` 8,257 语义候选（PB 1,755：implemented 41 / boundary 10 / pending 1,704）；`tools/native/` |
 | BP · bp-a | 17 个 GameMode 家族类（`PBCoreRecompGameModes.*`：GameMode_BP / Rush / NavalBoardingRush / Barrage / Purge / HighNoon / Jousting / GoldenGun / GoldenGunRush / SpecOps / Capture / Voxel / Developer / Test / Rush_PVE_*），10 条断言全 1 |
-| BP · bp-b | 27 个 UI 类（`PBUIRecomp*`：Flag 消息族 / TitleScreen / SinglePlayerSettle / MVP* / Squad* / LoadingMap / Widget_* / WIPMark_* …），19 行行为断言全过 |
+| BP · bp-b | **31 个 UI 类**（`PBUIRecomp*`，batch1–5：Flag 消息族 / TitleScreen / SinglePlayerSettle / MVP* / Squad* / LoadingMap / Widget_* / WIPMark_* / CharacterDescriptionItem / SquadMemberInfo / PersonalGameData / TopTeamScore …），26 行行为断言全过（batch5 commit `8b4a9b6`）|
 | 资源可编辑化 | 发现 handoff 双重问题（53B 记录头 + 路径↔内容错配）→ repak 重解官方 11 个 pak 作唯一真源（74,785 文件/28.11GB、30,620 uasset）；开放格式导出 21,701 ok（StaticMesh 1,793 / Texture 12,131 / SkeletalMesh 240 / AnimSequence 708 / SoundWave 2,986 / Material 3,843）；结构 JSON 30,600（UMG 树 9,975 节点）；独立工程 `C:\UEProjects\PBAssets` resave 5,807 成功 |
 | 关卡重建 | 92/92 `.umap` 解析（15,577 actors / 112,593 mesh items / 1,414 lights）→ **92/92 重建**（Pass1 占位）→ **真网格 remap 92/92**：632/632 glTF 导入（独立工程 `PBLevels`）、15,602 StaticMeshActor（13,801 真网格 + 1,636 引擎原件 + 165 占位）、1,414 灯 / 9,780 条灯光属性 0 fail、38 NavMeshBounds；落盘 `Content/Maps/LevelsRebuilt/`（92 umap 12.3MB + 632 mesh uasset 244.6MB）。缺口：材质/贴图未重连、BP ISM 96,991 未展开、无玩法/不可玩、导航未验证、未 bake/未截图 |
 
