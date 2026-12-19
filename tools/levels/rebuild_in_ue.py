@@ -1,0 +1,381 @@
+# -*- coding: utf-8 -*-
+"""rebuild_in_ue.py -- run INSIDE the UE4.27 editor (via run_ue_python.ps1 / -ExecCmds="py ...").
+
+Reads a config JSON (env var DSH_LEVELS_REBUILD_CONFIG) and rebuilds .umap maps from the
+entity exports produced by export_levels.py:
+
+  StaticMeshActor per exported StaticMeshComponent / per ISM instance
+  PointLight / RectLight / SpotLight / DirectionalLight / ExponentialHeightFog / SkyLight
+  PlayerStart
+  NavMeshBoundsVolume covering the map's playable bounds (approximate)
+
+Mesh resolution: engine /Engine/BasicShapes/* assets are used directly; /Game/... meshes are
+replaced by a placeholder cube unless a remap (orig mesh -> imported UE asset) is supplied.
+Materials/textures are not reapplied (gap; see levels.md).
+
+Config schema:
+{
+  "jobs": [{"map": "EA/Domination/Warehouse/Warehouse_Art_OP", "json": "<export json>", "asset": "/Game/Maps/LevelsRebuilt/..."}],
+  "results_dir": "<dir>", "log": "<file>", "max_items": 0, "skip_existing": true,
+  "remap": {"/Game/...Mesh.Mesh": "/Game/.../SM_Mesh"},
+  "placeholder_mesh": "/Engine/BasicShapes/Cube", "nav": true, "verbose": true
+}
+"""
+import unreal, json, os, sys, time, traceback, re
+
+CFG_PATH = os.environ.get("DSH_LEVELS_REBUILD_CONFIG", "")
+if not CFG_PATH or not os.path.exists(CFG_PATH):
+    # fallback: look for default config next to script
+    CFG_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "rebuild_config.json")
+CFG = json.load(open(CFG_PATH, encoding="utf-8"))
+LOG = CFG.get("log") or os.path.join(CFG["results_dir"], "rebuild.log")
+RESULTS = CFG["results_dir"]
+os.makedirs(RESULTS, exist_ok=True)
+
+_t0 = time.time()
+def log(*a):
+    line = "[%7.1fs] %s" % (time.time() - _t0, " ".join(str(x) for x in a))
+    try:
+        with open(LOG, "a", encoding="utf-8") as f:
+            f.write(line + "\n")
+    except Exception:
+        pass
+
+def V(l):
+    v = unreal.Vector(); v.x = float(l[0]); v.y = float(l[1]); v.z = float(l[2]); return v
+
+def R(r):
+    x = unreal.Rotator(); x.pitch = float(r[0]); x.yaw = float(r[1]); x.roll = float(r[2]); return x
+
+def C(rgba):
+    c = unreal.Color()
+    c.r = int(rgba[0]); c.g = int(rgba[1]); c.b = int(rgba[2]); c.a = int(rgba[3]) if len(rgba) > 3 else 255
+    return c
+
+def LC(rgba):
+    c = unreal.LinearColor()
+    c.r = float(rgba[0]); c.g = float(rgba[1]); c.b = float(rgba[2]); c.a = float(rgba[3]) if len(rgba) > 3 else 1.0
+    return c
+
+MOB = {"STATIC": unreal.ComponentMobility.STATIC, "STATIONARY": unreal.ComponentMobility.STATIONARY, "MOVABLE": unreal.ComponentMobility.MOVABLE}
+LIGHT_UNIT = None
+if hasattr(unreal, "LightUnits"):
+    LIGHT_UNIT = {"CANDELAS": unreal.LightUnits.CANDELAS, "LUMENS": unreal.LightUnits.LUMENS, "UNITLESS": unreal.LightUnits.UNITLESS}
+
+def mobility_of(v):
+    if isinstance(v, int):
+        return [unreal.ComponentMobility.STATIC, unreal.ComponentMobility.STATIONARY, unreal.ComponentMobility.MOVABLE][max(0, min(2, v))]
+    s = str(v).split("::")[-1].upper()
+    return MOB.get(s, unreal.ComponentMobility.STATIC)
+
+def snake(name):
+    n = name
+    if len(n) > 1 and n[0] == "b" and n[1].isupper():
+        n = n[1:]
+    s = re.sub(r"(?<=[a-z0-9])([A-Z])", r"_\1", n)
+    s = re.sub(r"(?<=[A-Z])([A-Z][a-z])", r"_\1", s)
+    return s.lower()
+
+_mesh_cache = {}
+_mesh_warned = set()
+PLACEHOLDER = CFG.get("placeholder_mesh", "/Engine/BasicShapes/Cube")
+REMAP = CFG.get("remap", {})
+ENGINE_ALIAS = {"Cube1": "Cube"}
+
+def resolve_mesh(orig):
+    """returns (asset or None, how) ; how in engine|remap|placeholder|missing"""
+    if not orig:
+        return None, "missing"
+    if orig in _mesh_cache:
+        return _mesh_cache[orig]
+    res = (None, "missing")
+    base = orig.split(".")[0]
+    rp = REMAP.get(orig) or REMAP.get(base)
+    if rp:
+        try:
+            m = unreal.load_asset(rp)
+            if m:
+                res = (m, "remap")
+        except Exception:
+            pass
+    if res[0] is None and orig.startswith("/Engine/"):
+        base = orig.split(".")[0]
+        nm = base.rsplit("/", 1)[-1]
+        cand = [base]
+        if nm in ENGINE_ALIAS:
+            cand = [base.rsplit("/", 1)[0] + "/" + ENGINE_ALIAS[nm]]
+        for c in cand:
+            try:
+                m = unreal.load_asset(c)
+                if m:
+                    res = (m, "engine"); break
+            except Exception:
+                pass
+    if res[0] is None and orig.startswith("/Engine/"):
+        # unknown engine mesh: fall back to placeholder
+        try:
+            m = unreal.load_asset(PLACEHOLDER)
+            if m: res = (m, "placeholder")
+        except Exception:
+            pass
+    if res[0] is None:
+        try:
+            m = unreal.load_asset(PLACEHOLDER)
+            if m: res = (m, "placeholder")
+        except Exception:
+            pass
+    _mesh_cache[orig] = res
+    return res
+
+def set_props(comp, props, stats):
+    for k, val in (props or {}).items():
+        py = snake(k)
+        try:
+            cur = comp.get_editor_property(py)
+        except Exception:
+            stats["prop_unknown"] += 1
+            continue
+        try:
+            nv = val
+            tname = type(cur).__name__
+            if tname == "Color":
+                if isinstance(val, (list, tuple)) and len(val) >= 3:
+                    nv = C(val)
+                else:
+                    continue
+            elif tname == "LinearColor":
+                if isinstance(val, (list, tuple)) and len(val) >= 3:
+                    nv = LC(val)
+                else:
+                    continue
+            elif isinstance(cur, bool):
+                nv = bool(val)
+            elif isinstance(cur, int):
+                nv = int(val)
+            elif isinstance(cur, float):
+                nv = float(val)
+            elif tname == "ComponentMobility":
+                nv = mobility_of(val)
+            elif tname == "LightUnits":
+                if LIGHT_UNIT is None: continue
+                nv = LIGHT_UNIT.get(str(val).split("::")[-1].upper())
+                if nv is None: continue
+            elif isinstance(val, (int, float, bool)):
+                nv = val
+            else:
+                continue
+            comp.set_editor_property(py, nv)
+            stats["prop_set"] += 1
+        except Exception as e:
+            stats["prop_fail"] += 1
+            if stats["prop_fail"] <= 12:
+                stats.setdefault("prop_fail_examples", []).append("%s: %r" % (py, e))
+
+LIGHT_CLS = {
+    "PointLight": "PointLight", "RectLight": "RectLight", "SpotLight": "SpotLight", "DirectionalLight": "DirectionalLight",
+    "SkyLight": "SkyLight", "ExponentialHeightFog": "ExponentialHeightFog",
+}
+
+def spawn_static_mesh(item, stats):
+    how = None
+    mesh, how = resolve_mesh(item.get("mesh"))
+    if mesh is None:
+        stats["sm_missing_mesh"] += 1
+        return False
+    actor = unreal.EditorLevelLibrary.spawn_actor_from_class(unreal.StaticMeshActor, V(item["loc"]), R(item["rot"]))
+    if actor is None:
+        stats["sm_spawn_fail"] += 1
+        return False
+    try:
+        actor.set_actor_scale3d(V(item.get("scale") or [1, 1, 1]))
+    except Exception:
+        stats["sm_scale_fail"] += 1
+    comp = actor.static_mesh_component
+    try:
+        comp.set_static_mesh(mesh)
+    except Exception:
+        stats["sm_setmesh_fail"] += 1
+    try:
+        comp.set_editor_property("mobility", mobility_of(item.get("mobility", 0)))
+    except Exception:
+        stats["sm_mob_fail"] += 1
+    if "cast_shadow" in item:
+        try:
+            comp.set_editor_property("cast_shadow", bool(item["cast_shadow"]))
+        except Exception:
+            pass
+    try:
+        actor.set_actor_label(str(item.get("name") or "SM")[:100])
+    except Exception:
+        pass
+    stats["sm_" + (how or "none")] += 1
+    return True
+
+def spawn_light(item, stats):
+    clsname = item.get("cls")
+    ucls = getattr(unreal, LIGHT_CLS.get(clsname, ""), None)
+    if ucls is None:
+        stats["light_unsupported"] += 1
+        return False
+    actor = unreal.EditorLevelLibrary.spawn_actor_from_class(ucls, V(item["loc"]), R(item["rot"]))
+    if actor is None:
+        stats["light_spawn_fail"] += 1
+        return False
+    comp = None
+    try:
+        if clsname == "ExponentialHeightFog":
+            cs = actor.get_components_by_class(unreal.ExponentialHeightFogComponent)
+        elif clsname == "SkyLight":
+            cs = actor.get_components_by_class(unreal.SkyLightComponent)
+        else:
+            cs = actor.get_components_by_class(unreal.LightComponent)
+        comp = cs[0] if cs else None
+    except Exception:
+        comp = None
+    if comp is None:
+        stats["light_nocomp"] += 1
+        return True
+    set_props(comp, item.get("props"), stats)
+    try:
+        actor.set_actor_label(str(item.get("name") or clsname)[:100])
+    except Exception:
+        pass
+    stats["light_spawned"] += 1
+    return True
+
+def spawn_playerstart(item, stats):
+    try:
+        actor = unreal.EditorLevelLibrary.spawn_actor_from_class(unreal.PlayerStart, V(item["loc"]), R(item["rot"]))
+        if actor:
+            stats["playerstart_spawned"] += 1
+            try: actor.set_actor_label(str(item.get("name") or "PlayerStart")[:100])
+            except Exception: pass
+            return True
+    except Exception as e:
+        stats.setdefault("errors", []).append("PlayerStart: %r" % e)
+    stats["playerstart_fail"] += 1
+    return False
+
+def spawn_nav(world, items, stats):
+    locs = [it["loc"] for it in items if it.get("kind") == "static_mesh" and it.get("mesh")]
+    if not locs:
+        return
+    mn = [min(l[k] for l in locs) - 1200.0 for k in range(3)]
+    mx = [max(l[k] for l in locs) + 1200.0 for k in range(3)]
+    ctr = [(mn[k] + mx[k]) * 0.5 for k in range(3)]
+    target = [max(400.0, (mx[k] - mn[k]) * 0.5) for k in range(3)]
+    try:
+        actor = unreal.EditorLevelLibrary.spawn_actor_from_class(unreal.NavMeshBoundsVolume, V(ctr), R([0, 0, 0]))
+        if actor is None:
+            stats["nav_spawn_fail"] += 1
+            return
+        origin, extent = actor.get_actor_bounds(False)
+        base = [max(abs(extent.x), 1.0), max(abs(extent.y), 1.0), max(abs(extent.z), 1.0)]
+        actor.set_actor_scale3d(V([target[k] / base[k] for k in range(3)]))
+        try:
+            actor.set_actor_label("NavMeshBounds_Rebuilt")
+        except Exception:
+            pass
+        stats["nav_bounds_spawned"] += 1
+        stats["nav_target_extent"] = [round(x, 1) for x in target]
+        # try to trigger an editor navmesh rebuild (may be a no-op in this unattended editor)
+        try:
+            unreal.SystemLibrary.execute_console_command(world, "RebuildNavigation")
+            stats["nav_rebuild_cmd"] = 1
+        except Exception:
+            stats["nav_rebuild_cmd"] = 0
+    except Exception as e:
+        stats["nav_spawn_fail"] += 1
+        stats.setdefault("errors", []).append("Nav: %r" % e)
+
+def rebuild_one(job):
+    rel = job["map"]
+    data = json.load(open(job["json"], encoding="utf-8"))
+    items = data["items"]
+    asset = job["asset"]
+    stats = {"map": rel, "asset": asset, "sm_engine": 0, "sm_placeholder": 0, "sm_remap": 0, "sm_missing": 0,
+             "sm_spawn_fail": 0, "sm_setmesh_fail": 0, "sm_scale_fail": 0, "sm_mob_fail": 0,
+             "light_spawned": 0, "light_unsupported": 0, "light_spawn_fail": 0, "light_nocomp": 0,
+             "playerstart_spawned": 0, "playerstart_fail": 0, "prop_set": 0, "prop_fail": 0, "prop_unknown": 0,
+             "nav_bounds_spawned": 0, "nav_spawn_fail": 0}
+    t = time.time()
+    ok = False
+    try:
+        ok = bool(unreal.EditorLevelLibrary.new_level(asset))
+        if not ok:
+            stats["errors"] = ["new_level returned False (existing map? not clearing)"]
+            stats["ok"] = False
+            stats["elapsed_s"] = round(time.time() - t, 1)
+            return stats
+        world = unreal.EditorLevelLibrary.get_editor_world()
+        stats["world"] = world.get_path_name() if world else None
+        max_items = int(CFG.get("max_items") or 0)
+        n_sm = 0
+        skipped = 0
+        for it in items:
+            kind = it.get("kind")
+            if kind == "static_mesh":
+                if not it.get("mesh"):
+                    stats["sm_missing"] += 1
+                    continue
+                if max_items and n_sm >= max_items:
+                    skipped += 1
+                    continue
+                if spawn_static_mesh(it, stats):
+                    n_sm += 1
+            elif kind == "light":
+                spawn_light(it, stats)
+            elif kind == "other" and it.get("cls") == "PlayerStart":
+                spawn_playerstart(it, stats)
+        stats["sm_total_spawned"] = n_sm
+        stats["sm_skipped_budget"] = skipped
+        if CFG.get("nav", True):
+            spawn_nav(world, items, stats)
+        saved = bool(unreal.EditorLevelLibrary.save_current_level())
+        stats["saved"] = saved
+        stats["all_actor_count"] = len(unreal.EditorLevelLibrary.get_all_level_actors())
+        stats["ok"] = bool(saved)
+    except Exception:
+        stats["ok"] = False
+        stats["errors"] = stats.get("errors", []) + [traceback.format_exc()[-1200:]]
+    stats["elapsed_s"] = round(time.time() - t, 1)
+    return stats
+
+def main():
+    log("=== rebuild start === config=%s jobs=%d placeholder=%s remap=%d" % (CFG_PATH, len(CFG["jobs"]), PLACEHOLDER, len(REMAP)))
+    os.makedirs(RESULTS, exist_ok=True)
+    done = 0
+    for i, job in enumerate(CFG["jobs"]):
+        rpath = os.path.join(RESULTS, job["map"].replace("/", "__") + ".json")
+        if CFG.get("skip_existing", True) and os.path.exists(rpath):
+            try:
+                old = json.load(open(rpath, encoding="utf-8"))
+                if old.get("ok"):
+                    log("[%d/%d] skip existing ok %s" % (i + 1, len(CFG["jobs"]), job["map"]))
+                    done += 1
+                    continue
+            except Exception:
+                pass
+        try:
+            st = rebuild_one(job)
+        except Exception:
+            st = {"map": job["map"], "ok": False, "errors": [traceback.format_exc()[-1500:]]}
+        with open(rpath, "w", encoding="utf-8") as f:
+            json.dump(st, f, ensure_ascii=False, indent=1)
+        if st.get("ok"):
+            done += 1
+        log("[%d/%d] %s ok=%s sm=%s(engine=%s ph=%s remap=%s) lights=%s props=%s/%s nav=%s saved=%s %.1fs %s" % (
+            i + 1, len(CFG["jobs"]), job["map"], st.get("ok"), st.get("sm_total_spawned"), st.get("sm_engine"),
+            st.get("sm_placeholder"), st.get("sm_remap"), st.get("light_spawned"), st.get("prop_set"), st.get("prop_fail"),
+            st.get("nav_bounds_spawned"), st.get("saved"), st.get("elapsed_s", 0),
+            ("; ".join(st.get("errors", []))[:300] if st.get("errors") else "")))
+    log("=== rebuild done: %d/%d ok ===" % (done, len(CFG["jobs"])))
+
+try:
+    main()
+except Exception:
+    log("FATAL " + traceback.format_exc())
+try:
+    unreal.SystemLibrary.quit_editor()
+except Exception:
+    pass
