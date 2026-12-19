@@ -104,6 +104,10 @@
 | 27 | `9668098` | `ExitTutorialPopUp` / `PopUp` Phase 1 数据面 |
 | 28 | `9f845b4` | `-lpconfirm` + `FSlateApplication::Create()` → 6624 ConfirmPage 跑通 |
 
+**2026-12-19 更新**：仓库整理（docs 重组 round29、PBGenerated 同步、全部改相对路径/环境变量 round30）；
+合并社区 PR #1（teacateet：本地逻辑服 TCP 分帧与在线状态隔离修复 —— `metaserver/gate-stream.js` + 8 项 `node --test` 回归，
+已在本机复验 8/8 通过；合并 commit `19397e7`）。
+
 ## 接下来（待定，供讨论）
 
 1. 剩余 native TODO 按边界继续清（`CheckNeedToSave`、`GetKeysOfInput`、`ResetInputKey` 等）；PromptManager Phase 2/3 需 PIE。

@@ -14,9 +14,9 @@ UE 工程中已有手工维护的生成头文件，重新生成的限制见 [工
 - 环境：Windows x64、Python 3.12（capstone、pefile、pycryptodome 等）、UE 4.27.2、Ghidra 12.2 + JDK、
   Node.js（跑本地 meta 服务器）、repak（V11 打包，见 `thirdparty/README.md`）
 
-### 路径约定
+### 路径约定（clone 后直接可用；没有写死的绝对路径）
 
-文档默认从仓库根目录执行命令。单独运行子目录中的脚本时，请核对它使用的工作目录。
+**仓库根 = 默认工作区根**（`RE_ROOT` 可覆盖）。文档默认从仓库根目录执行命令；单独运行子目录中的脚本时，请核对它使用的工作目录。
 
 | 路径 | 用途 | 是否入库 |
 |---|---|---|
@@ -37,7 +37,7 @@ UE 工程中已有手工维护的生成头文件，重新生成的限制见 [工
 | `BRT_DIR` | BRT 相关外部文件（`ourmod.bin` 等）| `<RE_ROOT>/BRT` |
 | `PB_CL` / `PB_DUMPBIN` / `PB_LLVM_OBJDUMP` | C 阶段编译对拍工具（可选）| `cl.exe` / `dumpbin.exe` / `llvm-objdump.exe`（PATH）|
 
-- `RE_ROOT` 仅影响读取该变量的脚本。建议指定绝对路径，避免更换工作目录后相对路径指向不同位置。
+- `RE_ROOT` 仅影响读取该变量的脚本；默认 = 仓库根。若指向别处（例如旧工作区 `../RE`），可用相对路径（相对**当前工作目录**）或绝对路径。
 - Ghidra 批处理假定 `thirdparty/ghidra_12.2_PUBLIC`、`thirdparty/jdk-25.0.5.1+2`（按实际版本改 `ghidra/*.bat` 顶部即可）。
 - 脚本里的 `C:\Program Files` 只是 `ProgramFiles` 环境变量取不到时的兜底系统路径，不是个人路径。
 
