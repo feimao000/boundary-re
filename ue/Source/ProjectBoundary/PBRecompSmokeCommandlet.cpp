@@ -58,11 +58,20 @@
 #include "PBRecompUMGSTDText.h"
 #include "Components/SizeBox.h"
 #include "Materials/Material.h"
+// bp-b (task-10): UI K2 rewrite batch 6
+#include "PBUIRecompFieldModRoleTile.h"
+#include "PBUIRecompWidgetProgressBar.h"
+#include "PBUIRecompWidgetProgressBlock.h"
+#include "PBUIRecompWidgetCharacterQuota.h"
+#include "PBUIRecompDoubleScoreState.h"
+#include "PBUIRecompRoleComponentTitle.h"
+#include "Components/HorizontalBox.h"
 #include "CommonTextBlock.h"
 #include "Components/Image.h"
 #include "Components/TextBlock.h"
 #include "Components/WidgetSwitcher.h"
 #include "PBCoreRecompGameModes.h"
+#include "PBCoreRecompGameStateBP.h"
 #include "Framework/Application/SlateApplication.h"
 #include "Framework/Application/NavigationConfig.h"
 #include "CommonInputSubsystem.h"
@@ -99,6 +108,7 @@ extern int32 GPBRecompGESPayloadCalls;
 extern int32 GPBRecompDamageNormGetCalls;
 extern const TMap<FString, FString>& PBRecompGetGameDataMap();
 extern void PBRecompResetGameData();
+extern bool PBRecompNativeGettersBatchSelfTest(UWorld* W, FString& Out);
 extern int32 GPBRecompExitTutorialPopUpCalls;
 extern int32 GPBRecompSettingTrySaveCalls;
 extern int32 GPBRecompFreeCamEnterCalls;
@@ -609,6 +619,13 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 					PS30->Destroy();
 				}
 				Out += FString::Printf(TEXT("WORLD native-round30 is-in-player-life-status=%d (want 1)\n"), bPlayerLife30OK ? 1 : 0);
+				// ---- native round32 (task-11): 52 thunk-only getters batch (PBRecompNativeGettersBatch.cpp) ----
+				{
+					FString Getter32Log;
+					const bool bGetter32OK = PBRecompNativeGettersBatchSelfTest(W, Getter32Log);
+					Out += Getter32Log;
+					if (!bGetter32OK) ++Fail;
+				}
 				// native round14: HandleLeaveOptionList (0x16CDAB0) == jmp TrySave body (0x16F88E0)
 				bool bLeaveOptionOK = false;
 				{
@@ -2053,6 +2070,86 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 						Out += FString::Printf(TEXT("WORLD bp-a empty GameMode subclasses (Developer/Test/Rush_PVE_Easy+Normal+Hard) classes=%d (want 1)\n"), bEmptyOK ? 1 : 0);
 						if (!bEmptyOK) ++Fail;
 					}
+					// --- APBGameState_BP_C (28 BP functions; FlowStack/FlowPC machine) ---
+					{
+						bool bGSOK = false;
+						APBGameState_BP_C* BGS = W->SpawnActor<APBGameState_BP_C>();
+						if (BGS)
+						{
+							UPBGameplayEventManager* BEM = NewObject<UPBGameplayEventManager>(BGS);
+							BGS->PBGameplayEventManager = BEM;
+
+							// BeginPlay -> 1217: CommonInit + ClientInit->CreateWidgets (no classes set -> null-safe)
+							BGS->BeginPlay();
+							const bool bInit = (BGS->CountDownWidget == nullptr) && (BEM->StateHasChangedEvent.Num() == 0);
+
+							// K2_StartMatchEnding -> 1788: pure pop (no-op)
+							BGS->K2_StartMatchEnding();
+
+							// K2_StartCountdownToStart -> 1708: ShowCurrentGameStateWidget(null skip) + OnCountDownStart.Broadcast + music
+							BGS->K2_StartCountdownToStart();
+
+							// K2_StartMatchIntro -> 1606 / K2_StartWaitingToJoin -> 1789: null widget -> safe
+							BGS->K2_StartMatchIntro();
+							BGS->K2_StartWaitingToJoin();
+
+							// K2_RoundHasStarted -> 1296: ToggleGameEffectWidget(true) + RemainingTimeUpdatedEvent.Add;
+							// CurrentRoundCount==0 -> IsValid(null) -> pop
+							BGS->K2_RoundHasStarted();
+							const bool bStarted = (BEM->RemainingTimeUpdatedEvent.Num() == 1);
+
+							// Event_PlayGameStateLastMusic -> 2392->2191: SoundConfigMap lookup + RemainingTime compare + Clear
+							BGS->SoundConfig = 0;
+							BGS->SoundConfigMap.Add(0, 5);
+							BGS->RemainingTime = 10;
+							BGS->Event_PlayGameStateLastMusic();      // 5 < 10 -> pop early, RemainingTimeUpdatedEvent unchanged
+							const bool bMusicSkip = (BEM->RemainingTimeUpdatedEvent.Num() == 1);
+							BGS->RemainingTime = 3;
+							BGS->Event_PlayGameStateLastMusic();      // 5 >= 3 -> SoundConfig 0 -> FightEnd30 -> Clear()
+							const bool bMusicClear = (BEM->RemainingTimeUpdatedEvent.Num() == 0);
+
+							// K2_UpdateTeamMemberInfo -> 1453: null TopScoreBoardWidget -> early exit; with widget -> UpdateMemberIcons
+							BGS->K2_UpdateTeamMemberInfo();
+							BGS->TopScoreBoardWidget = NewObject<UPBTopScoreBoardWidget>(BGS);
+							BGS->K2_UpdateTeamMemberInfo();
+
+							// IsLastRound: fixture RoundsRuleSetting.Num()=3; CurrentRoundCount 2 -> true, 0 -> false
+							const FPBModeRuleSetting SavedRule = GPBRecompModeRuleSettingFixture;
+							const bool SavedRuleSet = GPBRecompModeRuleSettingFixtureSet;
+							GPBRecompModeRuleSettingFixture = FPBModeRuleSetting();
+							GPBRecompModeRuleSettingFixture.RoundsRuleSetting.SetNum(3);
+							GPBRecompModeRuleSettingFixtureSet = true;
+							bool bLastA = false, bLastB = true;
+							BGS->CurrentRoundCount = 2;
+							BGS->IsLastRound(&bLastA);
+							BGS->CurrentRoundCount = 0;
+							BGS->IsLastRound(&bLastB);
+							GPBRecompModeRuleSettingFixture = SavedRule;
+							GPBRecompModeRuleSettingFixtureSet = SavedRuleSet;
+							const bool bLastOK = bLastA && !bLastB && (BGS->bIsLastRound == false);
+
+							// delegate-target entries: Remove* (non-viewport widget objects -> RemoveFromParent safe)
+							BGS->CurrentGameStateWidget = Cast<UPBUserWidget>(NewObject<UCountDown_C>(BGS));
+							BGS->MatchResultWidget = NewObject<UEffect_WinBoard_C>(BGS);
+							BGS->RoundResultWidget = NewObject<UEffect_SubWinBoard_C>(BGS);
+							BGS->CountDownWidget = NewObject<UCountDown_C>(BGS);
+							BGS->RemoveCurrentGameStateWidgetWhenStateChanged(FName(TEXT("X")));
+							BGS->RemoveMatchResultWidgetWhenStateChanged(FName(TEXT("X")));
+							BGS->RemoveRoundResultWidgetWhenStateChanged(FName(TEXT("X")));
+							BGS->RemoveCountDownWidgetWhenStateChanged(FName(TEXT("X")));
+							const bool bRemoved = (BGS->MatchResultWidget == nullptr) && (BGS->RoundResultWidget == nullptr) && (BGS->CountDownWidget == nullptr);
+
+							// RemoveMatchState / Prohibit_Players_from_Joining_the_Match: null-safe no-ops; Destroyed -> 1452 pop
+							BGS->RemoveMatchState();
+							BGS->Prohibit_Players_from_Joining_the_Match();
+							BGS->Destroyed();
+
+							bGSOK = bInit && bStarted && bMusicSkip && bMusicClear && bLastOK && bRemoved;
+							Out += FString::Printf(TEXT("WORLD bp-a GameState_BP init-null-safe=%d roundstarted-add=%d music-skip=%d music-clear=%d IsLastRound(2of3->1,0of3->0)=%d remove-targets=%d (want all 1)\n"),
+								bInit ? 1 : 0, bStarted ? 1 : 0, bMusicSkip ? 1 : 0, bMusicClear ? 1 : 0, bLastOK ? 1 : 0, bRemoved ? 1 : 0);
+						}
+						if (!bGSOK) ++Fail;
+					}
 				}
 				// ===== end bp-a assertions =====
 				// ===== bp-b assertions (task-10): UI K2 rewrite batch 3 =====
@@ -2311,6 +2408,158 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 							TTS->RemoveFromParent();
 						}
 						if (!bBpBTopTeamScoreOK) ++Fail;
+					}
+				}
+				// ===== bp-b assertions (task-10): UI K2 rewrite batch 6 =====
+				{
+					// UMG_FieldModRoleTile_C: K2_SetRoleTileInfo -> 10: icon+3 texts; quota==max -> dark tint, else white
+					bool bBpBRoleTileOK = false;
+					{
+						UUMG_FieldModRoleTile_C* RT = Cast<UUMG_FieldModRoleTile_C>(
+							UWidgetBlueprintLibrary::Create(W, UUMG_FieldModRoleTile_C::StaticClass(), nullptr));
+						if (RT)
+						{
+							RT->Image_RoleIcon = NewObject<UImage>(RT);
+							RT->Text_PurchasePoint = NewObject<UTextBlock>(RT);
+							RT->Text_RoleName = NewObject<UTextBlock>(RT);
+							RT->Text_MaxQuota = NewObject<UTextBlock>(RT);
+							RT->CurrentRoleName = FText::FromString(TEXT("RoleA"));
+							RT->RoleCurrentQuotaText = FText::FromString(TEXT("1/3"));
+							RT->RoleMaxQuotaText = FText::FromString(TEXT("3"));
+							RT->RoleMaxQuota = 3; RT->RoleCurrentQuota = 1;
+							RT->K2_SetRoleTileInfo();
+							const bool bTexts = (RT->Text_PurchasePoint->GetText().ToString() == TEXT("1/3"))
+								&& (RT->Text_RoleName->GetText().ToString() == TEXT("RoleA"))
+								&& (RT->Text_MaxQuota->GetText().ToString() == TEXT("3"));
+							const bool bWhite = RT->Text_PurchasePoint->ColorAndOpacity.GetSpecifiedColor().Equals(FLinearColor(1.0f, 1.0f, 1.0f, 1.0f));
+							RT->RoleCurrentQuota = 3;   // now quota == max -> dark blue
+							RT->K2_SetRoleTileInfo();
+							const bool bDark = RT->Text_PurchasePoint->ColorAndOpacity.GetSpecifiedColor().Equals(FLinearColor(0.023153f, 0.088656f, 0.246201f, 1.0f));
+							bBpBRoleTileOK = bTexts && bWhite && bDark;
+							Out += FString::Printf(TEXT("WORLD bp-b FieldModRoleTile texts=%d white-when-not-full=%d dark-when-full=%d (want all 1)\n"),
+								bTexts ? 1 : 0, bWhite ? 1 : 0, bDark ? 1 : 0);
+							RT->RemoveFromParent();
+						}
+						if (!bBpBRoleTileOK) ++Fail;
+					}
+					// UMG_Widget_ProgressBar_C: Setup/RefreshBlock builds blocks and colours Selected/PreviewPlus/PreviewMinus/Unselected
+					bool bBpBProgressBarOK = false;
+					{
+						UUMG_Widget_ProgressBar_C* PB = Cast<UUMG_Widget_ProgressBar_C>(
+							UWidgetBlueprintLibrary::Create(W, UUMG_Widget_ProgressBar_C::StaticClass(), nullptr));
+						if (PB)
+						{
+							PB->HorizontalBox_Bar = NewObject<UHorizontalBox>(PB);
+							PB->Setup(4, 2);   // 4 blocks: 0,1 selected; 2,3 unselected
+							const bool bBuilt = (PB->BlockList.Num() == 4) && (PB->CurrentMaxValue == 4);
+							for (int32 i = 0; i < PB->BlockList.Num(); ++i)
+							{
+								PB->BlockList[i]->Image_Block = NewObject<UImage>(PB->BlockList[i]);
+								PB->BlockList[i]->SelectedColor = FLinearColor(1, 0, 0, 1);
+								PB->BlockList[i]->UnselectedColor = FLinearColor(0, 1, 0, 1);
+								PB->BlockList[i]->PreviewPlusColor = FLinearColor(0, 0, 1, 1);
+								PB->BlockList[i]->PreviewMinusColor = FLinearColor(1, 1, 0, 1);
+							}
+							PB->RefreshBlock();   // max unchanged -> no rebuild, just recolour
+							auto Col = [&](int32 i) -> FLinearColor { return PB->BlockList[i]->Image_Block->ColorAndOpacity; };
+							const bool bSel = bBuilt && Col(0).Equals(FLinearColor(1, 0, 0, 1)) && Col(1).Equals(FLinearColor(1, 0, 0, 1))
+								&& Col(2).Equals(FLinearColor(0, 1, 0, 1)) && Col(3).Equals(FLinearColor(0, 1, 0, 1));
+							PB->SetPreviewValue(3);   // current 2, preview 3 -> block 2 PreviewPlus
+							const bool bPlus = Col(2).Equals(FLinearColor(0, 0, 1, 1));
+							PB->SetPreviewValue(1);   // current 2, preview 1 -> block 1 PreviewMinus
+							const bool bMinus = Col(1).Equals(FLinearColor(1, 1, 0, 1)) && Col(0).Equals(FLinearColor(1, 0, 0, 1));
+							PB->ComfirmPreviewValue();   // current := 1 -> block 0 selected; 1..3 unselected
+							const bool bConfirm = Col(0).Equals(FLinearColor(1, 0, 0, 1)) && Col(1).Equals(FLinearColor(0, 1, 0, 1));
+							bBpBProgressBarOK = bSel && bPlus && bMinus && bConfirm;
+							Out += FString::Printf(TEXT("WORLD bp-b Widget_ProgressBar built=%d selected=%d preview-plus=%d preview-minus=%d confirm=%d (want all 1)\n"),
+								bBuilt ? 1 : 0, bSel ? 1 : 0, bPlus ? 1 : 0, bMinus ? 1 : 0, bConfirm ? 1 : 0);
+							PB->RemoveFromParent();
+						}
+						if (!bBpBProgressBarOK) ++Fail;
+					}
+					// UMG_Widget_CharacterQuota_C: K2_RefreshWidget -> 10: two texts + ProgressBar->Setup(owned, used)
+					bool bBpBCharQuotaOK = false;
+					{
+						UUMG_Widget_CharacterQuota_C* CQ = Cast<UUMG_Widget_CharacterQuota_C>(
+							UWidgetBlueprintLibrary::Create(W, UUMG_Widget_CharacterQuota_C::StaticClass(), nullptr));
+						if (CQ)
+						{
+							CQ->TextBlock_MaxQuota = NewObject<UTextBlock>(CQ);
+							CQ->TextBlock_CurrentQuota = NewObject<UTextBlock>(CQ);
+							// create the child progress bar through the widget factory so it has a world (RefreshBlock's Create() needs one)
+							CQ->UMG_Widget_ProgressBar = Cast<UUMG_Widget_ProgressBar_C>(
+								UWidgetBlueprintLibrary::Create(W, UUMG_Widget_ProgressBar_C::StaticClass(), nullptr));
+							CQ->UMG_Widget_ProgressBar->HorizontalBox_Bar = NewObject<UHorizontalBox>(CQ->UMG_Widget_ProgressBar);
+							CQ->CharacterOwnedQuota = 5; CQ->CharacterUsedQuota = 2;
+							CQ->CharacterOwnedQuotaText = FText::FromString(TEXT("max-5"));
+							CQ->CharacterUsedQuotaText = FText::FromString(TEXT("used-2"));
+							CQ->K2_RefreshWidget();
+							const bool bTxt = (CQ->TextBlock_MaxQuota->GetText().ToString() == TEXT("max-5"))
+								&& (CQ->TextBlock_CurrentQuota->GetText().ToString() == TEXT("used-2"));
+							const bool bFwd = (CQ->UMG_Widget_ProgressBar->MaxValue == 5)
+								&& (CQ->UMG_Widget_ProgressBar->CurrentValue == 2)
+								&& (CQ->UMG_Widget_ProgressBar->PreviewValue == 2)
+								&& (CQ->UMG_Widget_ProgressBar->BlockList.Num() == 5);
+							bBpBCharQuotaOK = bTxt && bFwd;
+							Out += FString::Printf(TEXT("WORLD bp-b Widget_CharacterQuota text=%d progressbar-setup/forward=%d blocks=%d (want 1/1)\n"),
+								bTxt ? 1 : 0, bFwd ? 1 : 0, CQ->UMG_Widget_ProgressBar->BlockList.Num());
+							CQ->RemoveFromParent();
+						}
+						if (!bBpBCharQuotaOK) ++Fail;
+					}
+					// UMG_DoubleScoreState_C: Construct -> message; Tick -> countdown "MM"/"SS" from GameState.RemainingTime; <=0 -> RemoveFromParent
+					bool bBpBDoubleScoreOK = false;
+					{
+						UUMG_DoubleScoreState_C* DS = Cast<UUMG_DoubleScoreState_C>(
+							UWidgetBlueprintLibrary::Create(W, UUMG_DoubleScoreState_C::StaticClass(), nullptr));
+						if (DS)
+						{
+							DS->TextBlock_Message = NewObject<UCommonTextBlock>(DS);
+							DS->TextBlock_CountDown_Min = NewObject<UCommonTextBlock>(DS);
+							DS->TextBlock_CountDown_Second = NewObject<UCommonTextBlock>(DS);
+							DS->MessageText = FText::FromString(TEXT("double-score"));
+							DS->NativeConstruct();
+							const bool bMsg = (DS->TextBlock_Message->GetText().ToString() == TEXT("double-score"));
+							// stage a real GameState so UGameplayStatics::GetGameState finds it
+							AGameStateBase* PrevGS = W->GetGameState();
+							APBGameState* DoubleScoreGS = W->SpawnActor<APBGameState>();
+							bool bFmt = false;
+							if (DoubleScoreGS)
+							{
+								DoubleScoreGS->RemainingTime = 125;
+								W->SetGameState(DoubleScoreGS);
+								DS->NativeTick(FGeometry(), 0.016f);
+								bFmt = (DS->TextBlock_CountDown_Min->GetText().ToString() == TEXT("02"))
+									&& (DS->TextBlock_CountDown_Second->GetText().ToString() == TEXT("05"));
+								DoubleScoreGS->RemainingTime = 0;
+								DS->NativeTick(FGeometry(), 0.016f);   // <=0 -> RemoveFromParent (no crash)
+								W->SetGameState(PrevGS);
+							}
+							bBpBDoubleScoreOK = bMsg && bFmt;
+							Out += FString::Printf(TEXT("WORLD bp-b DoubleScoreState message=%d countdown-125s->%s/%s (want 02/05)=%d (want all 1)\n"),
+								bMsg ? 1 : 0, *DS->TextBlock_CountDown_Min->GetText().ToString(), *DS->TextBlock_CountDown_Second->GetText().ToString(), bFmt ? 1 : 0);
+							DS->RemoveFromParent();
+						}
+						if (!bBpBDoubleScoreOK) ++Fail;
+					}
+					// UMG_RoleComponentTitle_C: PreConstruct -> HANDHELDText=TitleText; FlashOn/TintOn bool switch on animations (null-safe)
+					bool bBpBRoleTitleOK = false;
+					{
+						UUMG_RoleComponentTitle_C* RCT = Cast<UUMG_RoleComponentTitle_C>(
+							UWidgetBlueprintLibrary::Create(W, UUMG_RoleComponentTitle_C::StaticClass(), nullptr));
+						if (RCT)
+						{
+							RCT->HANDHELDText = NewObject<UTextBlock>(RCT);
+							RCT->TitleText = FText::FromString(TEXT("RoleTitle"));
+							RCT->NativePreConstruct();
+							const bool bTxt = (RCT->HANDHELDText->GetText().ToString() == TEXT("RoleTitle"));
+							RCT->FlashOn(true); RCT->FlashOn(false);
+							RCT->TintOn(true); RCT->TintOn(false);
+							bBpBRoleTitleOK = bTxt;
+							Out += FString::Printf(TEXT("WORLD bp-b RoleComponentTitle pretitle=%d flash/tint-on-off null-anim OK\n"), bTxt ? 1 : 0);
+							RCT->RemoveFromParent();
+						}
+						if (!bBpBRoleTitleOK) ++Fail;
 					}
 				}
 				// ===== end bp-b assertions =====

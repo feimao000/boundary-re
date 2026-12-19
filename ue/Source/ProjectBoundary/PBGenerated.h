@@ -11175,6 +11175,10 @@ class APBInteractibleObjectBase : public AActor
 {
 	GENERATED_BODY()
 public:
+
+	// ---- PBRecomp native getters (task-11 r32) ----
+	EPBInteractionEventType GetEventType();
+	// ---- end PBRecomp native getters (task-11 r32) ----
 	UPROPERTY(EditAnywhere)
 	TArray<TSubclassOf<UPBInteractionConfig>> InteractionConfigClassArray;
 	UPROPERTY(EditAnywhere)
@@ -11216,6 +11220,10 @@ class APBAttachables : public AActor
 {
 	GENERATED_BODY()
 public:
+
+	// ---- PBRecomp native getters (task-11 r32) ----
+	EAttachableTypes GetAttachableType();
+	// ---- end PBRecomp native getters (task-11 r32) ----
 	UPROPERTY(EditAnywhere)
 	float Mass;
 	UPROPERTY(EditAnywhere)
@@ -11238,6 +11246,13 @@ class APBLauncher : public APBAttachables
 {
 	GENERATED_BODY()
 public:
+
+	// ---- PBRecomp native getters (task-11 r32) ----
+	bool IsDeloyingOrDeployed();
+	bool IsDeploying();
+	bool IsStandby();
+	bool IsUndeploying();
+	// ---- end PBRecomp native getters (task-11 r32) ----
 	UPROPERTY(EditAnywhere)
 	UObject* ArmMesh1P;
 	UPROPERTY(EditAnywhere)
@@ -11401,6 +11416,14 @@ class APBCapturableZoneV2 : public APBSimpleCollisionZone
 {
 	GENERATED_BODY()
 public:
+
+	// ---- PBRecomp native getters (task-11 r32) ----
+	bool GetContested();
+	int32 GetOccupationCampID();
+	float GetOccupationPoint();
+	int32 GetOccupyingCampID();
+	uint8 GetZoneID();
+	// ---- end PBRecomp native getters (task-11 r32) ----
 	UPROPERTY(EditAnywhere)
 	TArray<APawn*> PlayerPawnsInTheZone;
 	UPROPERTY(EditAnywhere)
@@ -11495,6 +11518,17 @@ class APBCharacter : public ACharacter
 {
 	GENERATED_BODY()
 public:
+
+	// ---- PBRecomp native getters (task-11 r32) ----
+	APBMobilityModule* GetCurrentMobilityModule();
+	ESurfaceCatchingStatus GetCurrentSurfaceCatchingStatus();
+	APBVehicle* GetCurrentVehicle();
+	EPBDashState GetDashCurrentState();
+	float GetFixAirTightnessProcess();
+	APBPlayerState* GetSaviorPlayerState();
+	bool IsCaught();
+	bool IsSnapping();
+	// ---- end PBRecomp native getters (task-11 r32) ----
 	// F-stage: restored from Dumper SDK (generator omitted methods; impls in PBRecompNativeExt2.cpp)
 	APBWeapon* GetCurrentWeapon() const;
 	float GetAimingRatio() const;
@@ -12308,6 +12342,9 @@ public:
 	virtual FPBModeRuleSetting GetModeRuleSetting() const;
 	virtual int32 CalculateMatchExperience(int32 PlayerScore);
 
+
+	// ---- bp-a (task-9) r3: GameState BP children surface (SDK: void APBGameMode::DoubleScoring()) ----
+	virtual void DoubleScoring();
 };
 
 UCLASS()
@@ -12377,6 +12414,13 @@ class APBGameState : public AGameState
 {
 	GENERATED_BODY()
 public:
+
+	// ---- PBRecomp native getters (task-11 r32) ----
+	EPBGameMode GetCurrentGameModeEnum();
+	int32 GetMatchGoalScore();
+	APBGameEventManager* GetPBGameEventManager();
+	bool IsTimerPaused();
+	// ---- end PBRecomp native getters (task-11 r32) ----
 	// native 0x166C460 (thunk-only 0x166C460): `mov eax,[rcx+0x340]; ret` -> RemainingTime@0x340.
 	int32 GetRemainingTime() const;
 	// F-stage: restored from Dumper SDK (generator omitted the field)
@@ -12440,6 +12484,9 @@ public:
 	float DelayShowGameTipsTime;
 	UPROPERTY(EditAnywhere)
 	TArray<FPBTeamMemberIconInfo> MemberIconInfoList;
+
+	// ---- bp-a (task-9) r3: GameState BP children surface (SDK: FTimerHandle K2_SetRoundEventTimer(...)) ----
+	FTimerHandle K2_SetRoundEventTimer(UObject* Object, const FString& FunctionName, float Time, bool bLooping, float InitialStartDelay, float InitialStartDelayVariance);
 };
 
 UCLASS()
@@ -13059,6 +13106,13 @@ class APBPlayerController : public APlayerController
 {
 	GENERATED_BODY()
 public:
+
+	// ---- PBRecomp native getters (task-11 r32) ----
+	UPBAimingComponent* GetAimingAssist();
+	float GetCameraAccelerationDefault();
+	float GetCameraAccelerationMax();
+	float GetOnDeathBlendTime();
+	// ---- end PBRecomp native getters (task-11 r32) ----
 	// F-stage: restored from Dumper SDK (generator omitted methods; placeholder impl)
 	APBCharacter* GetPBCharacter() const;
 	// F-stage round 12: restored from SDK header (generator omitted method; placeholder impl)
@@ -13198,6 +13252,13 @@ class APBPlayerState : public APlayerState
 {
 	GENERATED_BODY()
 public:
+
+	// ---- PBRecomp native getters (task-11 r32) ----
+	int32 GetAssist();
+	int32 GetDeaths();
+	int32 GetKills();
+	APBPlayerState* GetLastKiller();
+	// ---- end PBRecomp native getters (task-11 r32) ----
 	// native 0x16728C0: `cmp byte[rcx+0x3d0], dl; sete al; ret` -> LastUpdatedPlayerLifeStatus@0x3d0 == InStatus.
 	bool IsInPlayerLifeStatus(EPBPlayerLifeStatus InStatus) const;
 	// E-stage: restored from Dumper SDK (the generator omitted this field)
@@ -13704,6 +13765,10 @@ class APBVehicle : public AActor
 {
 	GENERATED_BODY()
 public:
+
+	// ---- PBRecomp native getters (task-11 r32) ----
+	APBCharacter* GetCharacter();
+	// ---- end PBRecomp native getters (task-11 r32) ----
 	UPROPERTY(EditAnywhere)
 	UObject* VehicleRootComponent;
 	UPROPERTY(EditAnywhere)
@@ -13750,6 +13815,11 @@ class APBWeapon : public AActor
 {
 	GENERATED_BODY()
 public:
+
+	// ---- PBRecomp native getters (task-11 r32) ----
+	UPBWeaponSkeletalMeshComponent* GetMesh1P();
+	UObject* GetMesh3P();
+	// ---- end PBRecomp native getters (task-11 r32) ----
 	// F-stage: restored from Dumper SDK (generator omitted methods; placeholder impl)
 	UPBWeaponPartManager* GetWeaponPartMgr() const;
 	UPROPERTY(EditAnywhere)
@@ -14223,6 +14293,13 @@ class UPBArmorManagerComponent : public USceneComponent
 {
 	GENERATED_BODY()
 public:
+
+	// ---- PBRecomp native getters (task-11 r32) ----
+	EPBArmorState GetCurrentState();
+	float GetHealth();
+	float GetHealthPercent();
+	bool IsNormal();
+	// ---- end PBRecomp native getters (task-11 r32) ----
 	UPROPERTY(EditAnywhere)
 	AActor* OwnerPawn;
 	UPROPERTY(EditAnywhere)
@@ -14702,6 +14779,10 @@ class UPBBoolOptionItemWidget : public UPBOptionItemBase
 {
 	GENERATED_BODY()
 public:
+
+	// ---- PBRecomp native getters (task-11 r32) ----
+	bool GetValue();
+	// ---- end PBRecomp native getters (task-11 r32) ----
 	UPROPERTY(EditAnywhere)
 	bool bValue;
 };
@@ -14752,6 +14833,10 @@ class UPBCapFlagWidget : public UPBUserWidget
 {
 	GENERATED_BODY()
 public:
+
+	// ---- PBRecomp native getters (task-11 r32) ----
+	bool IsInFlagBase();
+	// ---- end PBRecomp native getters (task-11 r32) ----
 	UPROPERTY(EditAnywhere)
 	APBFlagBase* OverlapFlagBase;
 	UPROPERTY(EditAnywhere)
@@ -16895,6 +16980,10 @@ class UPBFieldModManager : public UObject
 {
 	GENERATED_BODY()
 public:
+
+	// ---- PBRecomp native getters (task-11 r32) ----
+	int32 GetSelectingCharacterMaxOwnedQuota();
+	// ---- end PBRecomp native getters (task-11 r32) ----
 	UPROPERTY(EditAnywhere)
 	TMap<FName, FPBInventoryNetworkConfig> CharacterPreOrderingInventoryConfigs;
 	UPROPERTY(EditAnywhere)
@@ -17006,6 +17095,10 @@ class UPBFlippingBook : public UObject
 {
 	GENERATED_BODY()
 public:
+
+	// ---- PBRecomp native getters (task-11 r32) ----
+	bool IsFirstPage();
+	// ---- end PBRecomp native getters (task-11 r32) ----
 	UPROPERTY(EditAnywhere)
 	TSubclassOf<UUserWidget> EntryWidgetClass;
 	UPROPERTY(EditAnywhere)
@@ -17175,6 +17268,9 @@ public:
 	TArray<FScriptDelegate> BaseRecycleFlagEvent;
 	TArray<FScriptDelegate> CarriedActorLifeStatusChangedEvent;
 	TArray<FScriptDelegate> ZoneOccupationScoreIncreaseEvent;
+	// ---- bp-a (task-9) r2: PBGameState_BP cluster delegates ----
+	TArray<FScriptDelegate> RemainingTimeUpdatedEvent;
+	TArray<FScriptDelegate> OccupyZoneEvent;
 
 };
 
@@ -17183,6 +17279,9 @@ class UPBGameplayStatics : public UBlueprintFunctionLibrary
 {
 	GENERATED_BODY()
 public:
+
+	// ---- bp-a (task-9) r3: GameState BP children surface (SDK: static FPBRoundRuleSetting GetCurrentRoundRuleSetting(const UObject*)) ----
+	static FPBRoundRuleSetting GetCurrentRoundRuleSetting(const UObject* WorldContextObject);
 };
 
 UCLASS()
@@ -17337,6 +17436,12 @@ class UPBHelmetHUD_MiniMap : public UPBUserWidget
 {
 	GENERATED_BODY()
 public:
+
+	// ---- PBRecomp native getters (task-11 r32) ----
+	float GetFriendAppearDistLimit();
+	bool GetIsFriendAppearDistLimit();
+	float GetMinimapsHalfSize();
+	// ---- end PBRecomp native getters (task-11 r32) ----
 	UPROPERTY(EditAnywhere)
 	APBCharacter* OnwerCharacter;
 	UPROPERTY(EditAnywhere)
@@ -18136,6 +18241,10 @@ class UPBLocalPlayer : public UObject
 {
 	GENERATED_BODY()
 public:
+
+	// ---- PBRecomp native getters (task-11 r32) ----
+	UPBUserObject* GetLocalUserObject();
+	// ---- end PBRecomp native getters (task-11 r32) ----
 	// E-stage: restored from Dumper SDK (generator omitted field/methods)
 	UPROPERTY(EditAnywhere)
 	FConfirmInfo CurrentConfirmInfo;
@@ -18580,6 +18689,10 @@ class UPBMeshWidget : public UObject
 {
 	GENERATED_BODY()
 public:
+
+	// ---- PBRecomp native getters (task-11 r32) ----
+	UObject* GetUserWidget();
+	// ---- end PBRecomp native getters (task-11 r32) ----
 	UPROPERTY(EditAnywhere)
 	TArray<USlateVectorArtData*> TrailMeshAsset;
 	UPROPERTY(EditAnywhere)
@@ -20482,6 +20595,10 @@ class UPBTransformComponent : public UObject
 {
 	GENERATED_BODY()
 public:
+
+	// ---- PBRecomp native getters (task-11 r32) ----
+	bool IsTransforming();
+	// ---- end PBRecomp native getters (task-11 r32) ----
 	UPROPERTY(EditAnywhere)
 	UObject* TransformTarget;
 	UPROPERTY(EditAnywhere)
@@ -20571,6 +20688,12 @@ class UPBUserObject : public UPBGameObject
 {
 	GENERATED_BODY()
 public:
+
+	// ---- PBRecomp native getters (task-11 r32) ----
+	UObject* GetAvatar();
+	EPBOnlineState GetOnlineState();
+	EPBPlayerStatus GetPlayerStatus();
+	// ---- end PBRecomp native getters (task-11 r32) ----
 	UPROPERTY(EditAnywhere)
 	int32 PlayerLevel;
 	UPROPERTY(EditAnywhere)
@@ -20827,6 +20950,10 @@ class UPBWorldManagerV2 : public UObject
 {
 	GENERATED_BODY()
 public:
+
+	// ---- PBRecomp native getters (task-11 r32) ----
+	AActor* GetOutboundPawn();
+	// ---- end PBRecomp native getters (task-11 r32) ----
 	UPROPERTY(EditAnywhere)
 	APBWorldTimer* WorldTimer;
 	UPROPERTY(EditAnywhere)
