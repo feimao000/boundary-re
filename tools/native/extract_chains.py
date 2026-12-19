@@ -5,8 +5,9 @@ import re, os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 import ninfo
 
-ROOT = r"C:\Users\33735\Desktop\Daily\RE\out"
-OUT = os.path.join(ROOT, "native_work")
+from _paths import out_dir, work_dir
+ROOT = out_dir()
+OUT = work_dir()
 FUNCS = {
     "GetBool": 0x175A470, "SetBool": 0x177DAF0,
     "GetEnum": 0x175C030, "SetEnum": 0x177CFF0,

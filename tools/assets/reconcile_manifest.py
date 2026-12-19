@@ -12,6 +12,8 @@ import argparse
 import csv
 import os
 
+import _paths
+
 KINDS = {
     "mesh": ["StaticMesh"],
     "skeletal": ["SkeletalMesh"],
@@ -25,11 +27,12 @@ EXTS = {"mesh": [".gltf"], "skeletal": [".gltf"], "anim": [".psa", ".gltf"], "te
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--work", required=True)
+    ap.add_argument("--work", default="", help="assets_work 目录 (默认 $PBASSETS_WORK 或 <RE_ROOT>/out/assets_work)")
     ap.add_argument("--kind", required=True, choices=list(KINDS))
     ap.add_argument("--inventory", default="")
     ap.add_argument("--out-subdir", default="")
     args = ap.parse_args()
+    args.work = _paths.assets_work(args.work)
     inv = args.inventory or os.path.join(args.work, "inventory_repak.tsv")
     rows = list(csv.DictReader(open(inv, encoding="utf-8"), delimiter="\t"))
     classes = set(KINDS[args.kind])

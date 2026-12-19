@@ -9,7 +9,8 @@ param(
   [string]$Config = "",
   [string]$Project = "",
   [string]$EditorExe = "",
-  [string]$ExtraPlugins = "EditorScriptingUtilities"
+  [string]$ExtraPlugins = "EditorScriptingUtilities",
+  [string]$WatchLog = ""
 )
 $ErrorActionPreference = "Stop"
 # --- paths: env-driven (no hardcoded personal paths) ---
@@ -32,7 +33,24 @@ if ($Config) { $env:DSH_LEVELS_REBUILD_CONFIG = (Resolve-Path $Config).Path }
 $argList = @($Project, '-unattended', '-nosplash', '-log', '-stdout', '-EnablePlugins=' + $ExtraPlugins, '-ExecCmds="py ' + $scriptFwd + '"')
 $p = Start-Process -FilePath $EditorExe -ArgumentList $argList -RedirectStandardOutput $Log -RedirectStandardError ($Log + '.err') -PassThru -WindowStyle Hidden
 $deadline = (Get-Date).AddSeconds($TimeoutSec)
-while ((Get-Date) -lt $deadline -and -not $p.HasExited) { Start-Sleep -Milliseconds 1500 }
+$killedByWatch = $false
+while ((Get-Date) -lt $deadline -and -not $p.HasExited) {
+  Start-Sleep -Milliseconds 1500
+  # quit_editor() can hang in shutdown; if the task log already says "=== rebuild/import done ===" the results are on disk -> kill the editor.
+  if ($WatchLog -and (Test-Path $WatchLog)) {
+    $wtail = Get-Content $WatchLog -Tail 3 -ErrorAction SilentlyContinue
+    if ($wtail -match '=== (rebuild|import) done ===') {
+      Start-Sleep -Milliseconds 2500
+      & taskkill /PID $p.Id /T /F | Out-Null
+      $killedByWatch = $true
+      break
+    }
+  }
+}
+if ($killedByWatch) {
+  Write-Host "watch-marked done in $WatchLog -- killed PID $($p.Id) tree"
+  exit 0
+}
 if (-not $p.HasExited) {
   Write-Host "TIMEOUT after ${TimeoutSec}s -- killing PID $($p.Id) tree"
   & taskkill /PID $p.Id /T /F | Out-Null

@@ -21,6 +21,8 @@ import os
 import subprocess
 import time
 
+import _paths
+
 CHUNKS = ["pakchunk0", "pakchunk1", "pakchunk2", "pakchunk3", "pakchunk4", "pakchunk5",
           "pakchunk6", "pakchunk1001", "pakchunk1002", "pakchunk1003", "pakchunk1004"]
 KEY_DEFAULT = "3E7BD41F8400267816B5949C2C19B300200F4CC256C39D6252C06F53D5231F6E"
@@ -28,13 +30,16 @@ KEY_DEFAULT = "3E7BD41F8400267816B5949C2C19B300200F4CC256C39D6252C06F53D5231F6E"
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--paks", required=True, help="游戏 Paks 目录")
-    ap.add_argument("--out", required=True, help="解包输出目录 (得到 ProjectBoundary/Content/... 与 Engine/...)")
-    ap.add_argument("--repak", required=True, help="repak.exe 路径")
+    ap.add_argument("--paks", default="", help="游戏 Paks 目录 (默认: $BOUNDARY_PAKS_DIR / $BOUNDARY_GAME_DIR/ProjectBoundary/Content/Paks / 自动探测)")
+    ap.add_argument("--out", default="", help="解包输出目录 (默认 <assets_work>/repak_content)")
+    ap.add_argument("--repak", default="", help="repak.exe 路径 (默认 $REPAK_EXE 或 <RE_ROOT>/thirdparty/repak/repak.exe)")
     ap.add_argument("--key", default=KEY_DEFAULT, help="AES-256 key (hex)")
     ap.add_argument("--chunks", default=",".join(CHUNKS))
     args = ap.parse_args()
 
+    args.paks = args.paks or _paths.paks_dir()
+    args.repak = args.repak or _paths.repak_exe()
+    args.out = args.out or os.path.join(_paths.assets_work(), "repak_content")
     out = os.path.abspath(args.out)
     os.makedirs(out, exist_ok=True)
     info = {"repak": os.path.abspath(args.repak), "key": args.key, "paks_dir": os.path.abspath(args.paks),

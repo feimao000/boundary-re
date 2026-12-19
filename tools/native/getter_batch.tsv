@@ -1,0 +1,53 @@
+rva	pc	method	ret	field	expr	read	ftype	kind	note
+0x17A2FD0	APBAttachables	GetAttachableType	EAttachableTypes	AttachableType	return AttachableType;	uint8	EAttachableTypes	field	native thunk-only body 0x17A2FD0
+0x17ACD60	APBCapturableZoneV2	GetContested	bool	bContested	return bContested;	uint8	bool	field	native thunk-only body 0x17ACD60
+0x17ACED0	APBCapturableZoneV2	GetOccupationCampID	int32	OccupationCampID	return OccupationCampID;	int32	int32	field	native thunk-only body 0x17ACED0
+0x17ACEF0	APBCapturableZoneV2	GetOccupationPoint	float	OccupationPoint	return OccupationPoint;	int32	float	field	native thunk-only body 0x17ACEF0
+0x17ACF10	APBCapturableZoneV2	GetOccupyingCampID	int32	OccupyingCampID	return OccupyingCampID;	int32	int32	field	native thunk-only body 0x17ACF10
+0x17ACF30	APBCapturableZoneV2	GetZoneID	uint8	ZoneID	return ZoneID;	uint8	uint8	field	native thunk-only body 0x17ACF30
+0x17BA700	APBCharacter	GetCurrentMobilityModule	APBMobilityModule*	CurrentMobilityModule	return CurrentMobilityModule;	qword	APBMobilityModule*	field	native thunk-only body 0x17BA700
+0x17BA7D0	APBCharacter	GetCurrentSurfaceCatchingStatus	ESurfaceCatchingStatus	SurfaceCatchingStatus	return SurfaceCatchingStatus;	uint8	ESurfaceCatchingStatus	field	native thunk-only body 0x17BA7D0
+0x17BA7F0	APBCharacter	GetCurrentVehicle	APBVehicle*	CurrentVehicle	return CurrentVehicle;	qword	APBVehicle*	field	native thunk-only body 0x17BA7F0
+0x17BA830	APBCharacter	GetDashCurrentState	EPBDashState	CurrentDashState	return CurrentDashState;	uint8	EPBDashState	field	native thunk-only body 0x17BA830
+0x17BA8E0	APBCharacter	GetFixAirTightnessProcess	float	FixAirTightnessProgress	return FixAirTightnessProgress;	int32	float	field	native thunk-only body 0x17BA8E0
+0x17BAFA0	APBCharacter	GetSaviorPlayerState	APBPlayerState*	SaviorPlayerState	return SaviorPlayerState;	qword	APBPlayerState*	field	native thunk-only body 0x17BAFA0
+0x17BB600	APBCharacter	IsCaught	bool	SurfaceCatchingStatus	return (int32)SurfaceCatchingStatus == 2;		SurfaceCatchingStatus	compare	native cmp byte[rcx+0x1240],2; sete al
+0x17BBB20	APBCharacter	IsSnapping	bool	SurfaceCatchingStatus	return (int32)SurfaceCatchingStatus == 1;		SurfaceCatchingStatus	compare	native cmp byte[rcx+0x1240],1; sete al
+0x1802D70	APBGameState	GetCurrentGameModeEnum	EPBGameMode	CurrentGameModeEnum	return CurrentGameModeEnum;	uint8	EPBGameMode	field	native thunk-only body 0x1802D70
+0x1803060	APBGameState	GetMatchGoalScore	int32	MatchGoalScore	return MatchGoalScore;	int32	int32	field	native thunk-only body 0x1803060
+0x1803270	APBGameState	GetPBGameEventManager	APBGameEventManager*	PBGameEventMgr	return PBGameEventMgr;	qword	APBGameEventManager*	field	native thunk-only body 0x1803270
+0x18036A0	APBGameState	IsTimerPaused	bool	bTimerPaused	return bTimerPaused;	uint8	bool	field	native thunk-only body 0x18036A0
+0x180F7B0	APBInteractibleObjectBase	GetEventType	EPBInteractionEventType	EventType	return EventType;	uint8	EPBInteractionEventType	field	native thunk-only body 0x180F7B0
+0x18193F0	APBLauncher	IsDeloyingOrDeployed	bool	CurrentState	return (int32)CurrentState != 0;	uint8	EPBLauncherState	field	native thunk-only body 0x18193F0
+0x1819420	APBLauncher	IsDeploying	bool	CurrentState	return (int32)CurrentState == 1;		CurrentState	compare	native cmp byte[rcx+0x2c1],1; sete al
+0x1819480	APBLauncher	IsStandby	bool	CurrentState	return (int32)CurrentState == 0;		CurrentState	compare	native cmp byte[rcx+0x2c1],0; sete al
+0x18194B0	APBLauncher	IsUndeploying	bool	CurrentState	return (int32)CurrentState == 2;		CurrentState	compare	native cmp byte[rcx+0x2c1],2; sete al
+0x18425A0	APBPlayerController	GetAimingAssist	UPBAimingComponent*	PBAimingComponent	return PBAimingComponent;	qword	UPBAimingComponent*	field	native thunk-only body 0x18425A0
+0x18425F0	APBPlayerController	GetCameraAccelerationDefault	float	CameraAccelerationDefault	return CameraAccelerationDefault;	int32	float	field	native thunk-only body 0x18425F0
+0x1842610	APBPlayerController	GetCameraAccelerationMax	float	CameraAccelerationMax	return CameraAccelerationMax;	int32	float	field	native thunk-only body 0x1842610
+0x18427E0	APBPlayerController	GetOnDeathBlendTime	float	OnDeathBlendTime	return OnDeathBlendTime;	int32	float	field	native thunk-only body 0x18427E0
+0x1848A80	APBPlayerState	GetAssist	int32	NumAssists	return NumAssists;	int32	int32	field	native thunk-only body 0x1848A80
+0x1848C20	APBPlayerState	GetDeaths	int32	NumDeaths	return NumDeaths;	int32	int32	field	native thunk-only body 0x1848C20
+0x1848F40	APBPlayerState	GetKills	int32	NumKills	return NumKills;	int32	int32	field	native thunk-only body 0x1848F40
+0x1848F60	APBPlayerState	GetLastKiller	APBPlayerState*	LastKiller	return LastKiller;	qword	APBPlayerState*	field	native thunk-only body 0x1848F60
+0x18829A0	APBVehicle	GetCharacter	APBCharacter*	OwningCharacter	return OwningCharacter;	qword	APBCharacter*	field	native thunk-only body 0x18829A0
+0x18876E0	APBWeapon	GetMesh1P	UPBWeaponSkeletalMeshComponent*	Mesh1P	return Mesh1P;		Mesh1P	heuristic	native thunk-only 0x18876E0: reads [this+0x2B8] -> PBGenerated Mesh1P
+0x1887700	APBWeapon	GetMesh3P	UObject*	Mesh3P	return Mesh3P;		Mesh3P	heuristic	native thunk-only 0x1887700: reads [this+0x2B0] -> PBGenerated Mesh3P
+0x17A3010	UPBArmorManagerComponent	GetCurrentState	EPBArmorState	CurrentState	return CurrentState;	uint8	EPBArmorState	field	native thunk-only body 0x17A3010
+0x17A3030	UPBArmorManagerComponent	GetHealth	float	Health	return Health;	int32	float	field	native thunk-only body 0x17A3030
+0x17A3050	UPBArmorManagerComponent	GetHealthPercent	float	Health	return Health;	float	float	field	native thunk-only body 0x17A3050
+0x17A3200	UPBArmorManagerComponent	IsNormal	bool	CurrentState	return (int32)CurrentState == 0;		CurrentState	compare	native cmp byte[rcx+0x238],0; sete al
+0x17A7C20	UPBBoolOptionItemWidget	GetValue	bool	bValue	return bValue;	uint8	bool	field	native thunk-only body 0x17A7C20
+0x17ACFF0	UPBCapFlagWidget	IsInFlagBase	bool	OverlapFlagBase	return OverlapFlagBase != nullptr;		OverlapFlagBase	compare	native cmp qword[rcx+0x268],0; setne al
+0x17F0060	UPBFieldModManager	GetSelectingCharacterMaxOwnedQuota	int32	SelectingCharacterMaxOwnedQuota	return SelectingCharacterMaxOwnedQuota;	int32	int32	field	native thunk-only body 0x17F0060
+0x17F59A0	UPBFlippingBook	IsFirstPage	bool	ActivePage	return ActivePage <= 1;		ActivePage	compare	native cmp dword[rcx+0x154],1; setle al
+0x1807EE0	UPBHelmetHUD_MiniMap	GetFriendAppearDistLimit	float	FriendAppearDistLimit	return FriendAppearDistLimit;	int32	float	field	native thunk-only body 0x1807EE0
+0x1807F00	UPBHelmetHUD_MiniMap	GetIsFriendAppearDistLimit	bool	bIsFriendAppearDistLimit	return bIsFriendAppearDistLimit;	uint8	bool	field	native thunk-only body 0x1807F00
+0x1807FF0	UPBHelmetHUD_MiniMap	GetMinimapsHalfSize	float	MiniMapWorldHalfRange	return MiniMapWorldHalfRange;	int32	float	field	native thunk-only body 0x1807FF0
+0x1822B00	UPBLocalPlayer	GetLocalUserObject	UPBUserObject*	LocalUserObject	return LocalUserObject;	qword	UPBUserObject*	field	native thunk-only body 0x1822B00
+0x1830640	UPBMeshWidget	GetUserWidget	UObject*	UsedUserWidget	return UsedUserWidget;	qword	UObject*	field	native thunk-only body 0x1830640
+0x187EAE0	UPBTransformComponent	IsTransforming	bool	CurrentTransformState	return (int32)CurrentTransformState != 0;	uint8	EPBTransformState	field	native thunk-only body 0x187EAE0
+0x1882980	UPBUserObject	GetAvatar	UObject*	Avatar	return Avatar;	qword	UObject*	field	native thunk-only body 0x1882980
+0x1882A80	UPBUserObject	GetOnlineState	EPBOnlineState	OnlineState	return OnlineState;	uint8	EPBOnlineState	field	native thunk-only body 0x1882A80
+0x1882B80	UPBUserObject	GetPlayerStatus	EPBPlayerStatus	PlayerStatus	return PlayerStatus;	uint8	EPBPlayerStatus	field	native thunk-only body 0x1882B80
+0x18995E0	UPBWorldManagerV2	GetOutboundPawn	AActor*	OutboundPawn	return OutboundPawn;	qword	AActor*	field	native thunk-only body 0x18995E0

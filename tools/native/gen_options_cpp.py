@@ -5,7 +5,8 @@ import os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 import ninfo
 
-REPO = r"C:\Users\33735\Desktop\Daily\boundary-re\ue\Source\ProjectBoundary"
+from _paths import src_dir
+REPO = src_dir()
 ROWS = []
 for ln in open(os.path.join(os.path.dirname(__file__), "option_chains.tsv"), encoding="utf-8"):
     if ln.startswith("kind"):

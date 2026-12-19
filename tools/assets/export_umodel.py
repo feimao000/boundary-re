@@ -28,6 +28,8 @@ import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
 
+import _paths
+
 DEFAULT_CLASSES = {
     "texture": ["Texture2D", "LightMapTexture2D", "TextureCube", "VolumeTexture", "TextureRenderTarget2D"],
     "mesh": ["StaticMesh"],
@@ -143,9 +145,9 @@ def run_one(args, row, out_root, logs_dir):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--content", required=True)
-    ap.add_argument("--work", required=True, help="assets_work 目录 (输出 export/ 与 manifests/)")
-    ap.add_argument("--umodel", required=True)
+    ap.add_argument("--content", default="", help="umodel -path: repak Content 根 或 paks 目录 (默认 <work>/paks_clean 若存在, 否则 <work>/repak_content/ProjectBoundary/Content)")
+    ap.add_argument("--work", default="", help="assets_work 目录 (输出 export/ 与 manifests/; 默认 $PBASSETS_WORK 或 <RE_ROOT>/out/assets_work)")
+    ap.add_argument("--umodel", default="", help="umodel_64.exe (默认 $UMODEL_EXE 或 <RE_ROOT>/thirdparty/umodel/umodel_64.exe)")
     ap.add_argument("--kind", required=True, choices=["texture", "mesh", "skeletal", "anim", "sound", "material"])
     ap.add_argument("--classes", default="", help="逗号分隔类名; 缺省用类别默认")
     ap.add_argument("--inventory", default="")
@@ -159,7 +161,15 @@ def main():
     ap.add_argument("--extra", action="append", default=[], help="额外 umodel 参数, 可多次; 如 --extra=-aes=0x<key>")
     args = ap.parse_args()
 
-    inv = args.inventory or os.path.join(args.work, "inventory.tsv")
+    args.work = _paths.assets_work(args.work)
+    args.umodel = args.umodel or _paths.umodel_exe()
+    if not args.content:
+        _p = os.path.join(args.work, "paks_clean")
+        if os.path.isdir(_p):
+            args.content = _p
+        else:
+            args.content = os.path.join(args.work, "repak_content", "ProjectBoundary", "Content")
+    inv = args.inventory or os.path.join(args.work, "inventory_repak.tsv")
     rows = list(csv.DictReader(open(inv, encoding="utf-8"), delimiter="\t"))
     classes = set((args.classes.split(",") if args.classes else DEFAULT_CLASSES[args.kind]))
     todo = [r for r in rows if r.get("cls") in classes]

@@ -81,6 +81,31 @@ _mesh_warned = set()
 PLACEHOLDER = CFG.get("placeholder_mesh", "/Engine/BasicShapes/Cube")
 REMAP = CFG.get("remap", {})
 ENGINE_ALIAS = {"Cube1": "Cube"}
+APPLY_MAT = bool(CFG.get("apply_materials", False))
+MESH_DEFAULTS = {}
+_md_file = CFG.get("mesh_defaults_file") or ""
+if APPLY_MAT and _md_file and os.path.exists(_md_file):
+    try:
+        MESH_DEFAULTS = json.load(open(_md_file, encoding="utf-8"))
+    except Exception:
+        MESH_DEFAULTS = {}
+_mat_cache = {}
+
+def load_material(ref):
+    """load original /Game/... (or /Engine/...) material asset; None if not loadable/valid."""
+    if not isinstance(ref, str) or not ref:
+        return None
+    if ref in _mat_cache:
+        return _mat_cache[ref]
+    mat = None
+    base = ref.split(".")[0]
+    if base.startswith("/Game/") or base.startswith("/Engine/"):
+        try:
+            mat = unreal.load_asset(base)
+        except Exception:
+            mat = None
+    _mat_cache[ref] = mat
+    return mat
 
 def resolve_mesh(orig):
     """returns (asset or None, how) ; how in engine|remap|placeholder|missing"""
@@ -176,6 +201,37 @@ LIGHT_CLS = {
     "SkyLight": "SkyLight", "ExponentialHeightFog": "ExponentialHeightFog",
 }
 
+def _mat_valid(m):
+    return isinstance(m, str) and m not in ("None", "") and "None." not in m and ".PersistentLevel." not in m
+
+def apply_materials(comp, item, stats):
+    """OverrideMaterials (per material slot index) with fallback to mesh default materials (manifest)."""
+    raw = item.get("materials") or []
+    defs = MESH_DEFAULTS.get(item.get("mesh") or "", []) or []
+    try:
+        n = int(comp.get_num_materials())
+    except Exception:
+        n = 0
+    if len(raw) > n:
+        stats["mat_overflow"] += len(raw) - n
+    for i in range(n):
+        mref = raw[i] if i < len(raw) else (defs[i] if i < len(defs) else None)
+        if not _mat_valid(mref):
+            stats["mat_skip_none"] += 1
+            continue
+        mat = load_material(mref)
+        if mat is None:
+            stats["mat_load_fail"] += 1
+            continue
+        try:
+            comp.set_material(i, mat)
+            if i < len(raw) and _mat_valid(raw[i]):
+                stats["mat_from_override"] += 1
+            else:
+                stats["mat_from_default"] += 1
+        except Exception:
+            stats["mat_set_fail"] += 1
+
 def spawn_static_mesh(item, stats):
     how = None
     mesh, how = resolve_mesh(item.get("mesh"))
@@ -204,6 +260,11 @@ def spawn_static_mesh(item, stats):
             comp.set_editor_property("cast_shadow", bool(item["cast_shadow"]))
         except Exception:
             pass
+    if APPLY_MAT:
+        try:
+            apply_materials(comp, item, stats)
+        except Exception:
+            stats["mat_exc"] += 1
     try:
         actor.set_actor_label(str(item.get("name") or "SM")[:100])
     except Exception:
@@ -297,6 +358,8 @@ def rebuild_one(job):
              "sm_spawn_fail": 0, "sm_setmesh_fail": 0, "sm_scale_fail": 0, "sm_mob_fail": 0,
              "light_spawned": 0, "light_unsupported": 0, "light_spawn_fail": 0, "light_nocomp": 0,
              "playerstart_spawned": 0, "playerstart_fail": 0, "prop_set": 0, "prop_fail": 0, "prop_unknown": 0,
+             "mat_from_override": 0, "mat_from_default": 0, "mat_skip_none": 0, "mat_load_fail": 0,
+             "mat_set_fail": 0, "mat_overflow": 0, "mat_exc": 0,
              "nav_bounds_spawned": 0, "nav_spawn_fail": 0}
     t = time.time()
     ok = False
@@ -364,10 +427,11 @@ def main():
             json.dump(st, f, ensure_ascii=False, indent=1)
         if st.get("ok"):
             done += 1
-        log("[%d/%d] %s ok=%s sm=%s(engine=%s ph=%s remap=%s) lights=%s props=%s/%s nav=%s saved=%s %.1fs %s" % (
+        log("[%d/%d] %s ok=%s sm=%s(engine=%s ph=%s remap=%s) lights=%s props=%s/%s nav=%s mat=ov:%s def:%s fail:%s ovf:%s saved=%s %.1fs %s" % (
             i + 1, len(CFG["jobs"]), job["map"], st.get("ok"), st.get("sm_total_spawned"), st.get("sm_engine"),
             st.get("sm_placeholder"), st.get("sm_remap"), st.get("light_spawned"), st.get("prop_set"), st.get("prop_fail"),
-            st.get("nav_bounds_spawned"), st.get("saved"), st.get("elapsed_s", 0),
+            st.get("nav_bounds_spawned"), st.get("mat_from_override"), st.get("mat_from_default"),
+            st.get("mat_load_fail"), st.get("mat_overflow"), st.get("saved"), st.get("elapsed_s", 0),
             ("; ".join(st.get("errors", []))[:300] if st.get("errors") else "")))
     log("=== rebuild done: %d/%d ok ===" % (done, len(CFG["jobs"])))
 

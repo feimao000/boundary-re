@@ -23,10 +23,11 @@ import os, sys, re, collections, json, time
 sys.path.insert(0, os.path.dirname(__file__))
 import ninfo
 
-OUT = r"C:\Users\33735\Desktop\Daily\RE\out"
-WORK = os.path.join(OUT, "native_work")
-REPO = r"C:\Users\33735\Desktop\Daily\boundary-re"
-SRC = os.path.join(REPO, "ue", "Source", "ProjectBoundary")
+from _paths import out_dir, work_dir, repo_root, src_dir
+OUT = out_dir()
+WORK = work_dir()
+REPO = repo_root()
+SRC = src_dir()
 
 # rva -> (status, impl, note)
 IMPL = {
@@ -97,6 +98,16 @@ IMPL = {
     0x17878C0: ("boundary", "PBRecompNativeExt2.cpp", "TriggerOtherSoundEvent (r30; audio backend absent)"),
     0x1787B30: ("boundary", "PBRecompNativeExt2.cpp", "TriggerRoleSoundEvent (r30; audio backend absent)"),
 }
+
+# round32: thunk-only getter batch (gen_getter_batch.py -> getter_batch.tsv)
+_GB = os.path.join(WORK, "getter_batch.tsv")
+if os.path.exists(_GB):
+    for _ln in open(_GB, encoding="utf-8"):
+        _p = _ln.rstrip("\n").split("\t")
+        if _p[0] == "rva" or len(_p) < 10:
+            continue
+        IMPL.setdefault(int(_p[0], 16), ("implemented", "PBRecompNativeGettersBatch.cpp",
+                                         "%s::%s (%s getter)" % (_p[1], _p[2], _p[8])))
 
 # generic helpers seen as high-frequency callees of exec thunks (not semantic functions)
 GENERIC = {0x18E5490, 0x1A94F20, 0x40D3530, 0x40D9889, 0x1904410, 0x87B510, 0x1BADED0, 0x2F0D4A0,

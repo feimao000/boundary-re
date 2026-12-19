@@ -1,0 +1,335 @@
+rva	name	prefix	method	schema_cls	prog_cls	kind	off	read_type	field	field_type	schema_ok	pbfield_ok	method_exists	n_ins
+0x17F5450	PBGameMode__GetModeRuleSetting	PBGameMode	GetModeRuleSetting	APBGameMode	APBGameMode	multi_read	0x380	int32			0	0	0	81
+0x1830AD0	PBMeshWidget__SetRelativeTransform	PBMeshWidget	SetRelativeTransform	UPBMeshWidget	UPBMeshWidget	complex					0	0	0	53
+0xA77210	PBAirLockHatch__CloseHatch	PBAirLockHatch	CloseHatch	APBAirLockHatch	APBAirLockHatch	complex					0	0	0	22
+0xA77230	PBProjectile__OnRep_IsDisabled	PBProjectile	OnRep_IsDisabled	APBProjectile	APBProjectile	complex					0	0	0	13
+0x114DCF0	PBBoolOptionItemWidget__GetValue	PBBoolOptionItemWidget	GetValue	UPBBoolOptionItemWidget	UPBBoolOptionItemWidget	complex					0	0	0	61
+0x114F380	PBEnumOptionItemWidget__SetValue	PBEnumOptionItemWidget	SetValue	UPBEnumOptionItemWidget	UPBEnumOptionItemWidget	complex					0	0	0	82
+0x1155E80	PBBoolOptionItemWidget__GetValue	PBBoolOptionItemWidget	GetValue	UPBBoolOptionItemWidget	UPBBoolOptionItemWidget	complex					0	0	0	72
+0x11576C0	PBEnumOptionItemWidget__SetValue	PBEnumOptionItemWidget	SetValue	UPBEnumOptionItemWidget	UPBEnumOptionItemWidget	complex					0	0	0	77
+0x179D510	PBAimingComponent__GetAimingTarget	PBAimingComponent	GetAimingTarget			complex					0	0	0	9
+0x179D540	PBAIController__GetGenericTeamId	PBAIController	GetGenericTeamId	APBAIController	APBAIController	complex					0	0	0	18
+0x179D5F0	PBAimingComponent__HasTarget	PBAimingComponent	HasTarget			compare	0x148	_cmp			0	0	0	10
+0x17A2FD0	PBAttachables__GetAttachableType	PBAttachables	GetAttachableType	APBAttachables	APBAttachables	field	0x22D	uint8	AttachableType	EAttachableTypes	1	1	0	9
+0x17A2FF0	PBArmoryManager__GetCoin	PBArmoryManager	GetCoin	UPBArmoryManager	UPBArmoryManager	field	0xB4	int32			0	0	0	9
+0x17A3010	PBArmorManagerComponent__GetCurrentState	PBArmorManagerComponent	GetCurrentState	UPBArmorManagerComponent	UPBArmorManagerComponent	field	0x238	uint8	CurrentState	EPBArmorState	1	1	0	9
+0x17A3030	PBArmorManagerComponent__GetHealth	PBArmorManagerComponent	GetHealth	UPBArmorManagerComponent	UPBArmorManagerComponent	field	0x23C	int32	Health	float	1	1	0	9
+0x17A3050	PBArmorManagerComponent__GetHealthPercent	PBArmorManagerComponent	GetHealthPercent	UPBArmorManagerComponent	UPBArmorManagerComponent	field	0x23C	float	Health	float	1	1	0	10
+0x17A3100	PBArmoryManager__GetUnlockPoint	PBArmoryManager	GetUnlockPoint	UPBArmoryManager	UPBArmoryManager	field	0xB0	int32			0	0	0	9
+0x17A3200	PBArmorManagerComponent__IsNormal	PBArmorManagerComponent	IsNormal	UPBArmorManagerComponent	UPBArmorManagerComponent	compare	0x238	_cmp			0	0	0	10
+0x17A3AC0	PBBenchmarkResultWidget__SetSystemInfo	PBBenchmarkResultWidget	SetSystemInfo	UPBBenchmarkResultWidget	UPBBenchmarkResultWidget	complex					0	0	0	32
+0x17A7C20	PBBoolOptionItemWidget__GetValue	PBBoolOptionItemWidget	GetValue	UPBBoolOptionItemWidget	UPBBoolOptionItemWidget	field	0x280	uint8	bValue	bool	1	1	0	9
+0x17AC900	PBButton__AsyncSetBrushFromSoftTexture	PBButton	AsyncSetBrushFromSoftTexture	UPBButton	UPBButton	complex					0	0	0	90
+0x17ACD60	PBCapturableZoneV2__GetContested	PBCapturableZoneV2	GetContested	APBCapturableZoneV2	APBCapturableZoneV2	field	0x274	uint8	bContested	bool	1	1	0	9
+0x17ACED0	PBCapturableZoneV2__GetOccupationCampID	PBCapturableZoneV2	GetOccupationCampID	APBCapturableZoneV2	APBCapturableZoneV2	field	0x26C	int32	OccupationCampID	int32	1	1	0	9
+0x17ACEF0	PBCapturableZoneV2__GetOccupationPoint	PBCapturableZoneV2	GetOccupationPoint	APBCapturableZoneV2	APBCapturableZoneV2	field	0x294	int32	OccupationPoint	float	1	1	0	9
+0x17ACF10	PBCapturableZoneV2__GetOccupyingCampID	PBCapturableZoneV2	GetOccupyingCampID	APBCapturableZoneV2	APBCapturableZoneV2	field	0x268	int32	OccupyingCampID	int32	1	1	0	9
+0x17ACF30	PBCapturableZoneV2__GetZoneID	PBCapturableZoneV2	GetZoneID	APBCapturableZoneV2	APBCapturableZoneV2	field	0x290	uint8	ZoneID	uint8	1	1	0	9
+0x17ACFF0	PBCapFlagWidget__IsInFlagBase	PBCapFlagWidget	IsInFlagBase	UPBCapFlagWidget	UPBCapFlagWidget	compare	0x268	_cmp			0	0	0	10
+0x17AD9E0	PBBulletHoleDisplayingComponent__SpawnBulletHoleOnScreen	PBBulletHoleDisplayingComponent	SpawnBulletHoleOnScreen	UPBBulletHoleDisplayingComponent	UPBBulletHoleDisplayingComponent	complex					0	0	0	54
+0x17B9500	PBCharacter__CanADS	PBCharacter	CanADS	APBCharacter	APBCharacter	complex					0	0	0	15
+0x17B9BA0	PBCatchingModule__ClientCancelPreparationOfLaunchHook	PBCatchingModule	ClientCancelPreparationOfLaunchHook	APBCatchingModule	APBCatchingModule	complex					0	0	0	63
+0x17B9BC0	PBCatchingModule__ClientConfirmLaunchHook	PBCatchingModule	ClientConfirmLaunchHook	APBCatchingModule	APBCatchingModule	complex					0	0	0	54
+0x17B9C90	PBCharacter__ClientInterruptFixAirTightnessByMechUAV	PBCharacter	ClientInterruptFixAirTightnessByMechUAV	APBCharacter	APBCharacter	complex					0	0	0	80
+0x17B9CB0	PBCharacter__ClientInterruptReplenish	PBCharacter	ClientInterruptReplenish	APBCharacter	APBCharacter	complex					0	0	0	71
+0x17B9CD0	PBCharacter__ClientInterruptRescueOther	PBCharacter	ClientInterruptRescueOther	APBCharacter	APBCharacter	complex					0	0	0	62
+0x17B9CF0	PBCharacter__ClientKillEnemy	PBCharacter	ClientKillEnemy	APBCharacter	APBCharacter	complex					0	0	0	53
+0x17B9D10	PBCatchingModule__ClientLaunchHookFailed	PBCatchingModule	ClientLaunchHookFailed	APBCatchingModule	APBCatchingModule	complex					0	0	0	44
+0x17B9DC0	PBCharacter__ClientStartMoveRelatively	PBCharacter	ClientStartMoveRelatively	APBCharacter	APBCharacter	complex					0	0	0	41
+0x17B9DE0	PBCharacter__ClientStopExclude	PBCharacter	ClientStopExclude	APBCharacter	APBCharacter	complex					0	0	0	32
+0x17B9E00	PBCharacter__ClientSwitchToPendingWeaponFailed	PBCharacter	ClientSwitchToPendingWeaponFailed	APBCharacter	APBCharacter	complex					0	0	0	23
+0x17B9EE0	PBCharacter_BP_C__EMPHUDEffectOff	PBCharacter_BP_C	EMPHUDEffectOff			compare	0x1278	_cmp			0	0	0	46
+0x17B9F00	PBCharacter_BP_C__EMPHUDEffectOn	PBCharacter_BP_C	EMPHUDEffectOn			compare	0x1278	_cmp			0	0	0	37
+0x17B9F20	PBCharacter__EMPStaggerEffectOff	PBCharacter	EMPStaggerEffectOff	APBCharacter	APBCharacter	compare	0x1278	_cmp			0	0	0	28
+0x17B9F40	PBCharacter__EMPStaggerEffectOn	PBCharacter	EMPStaggerEffectOn	APBCharacter	APBCharacter	compare	0x1278	_cmp			0	0	0	19
+0x17B9F60	PBCharacter__EnableSurfaceCatching	PBCharacter	EnableSurfaceCatching	APBCharacter	APBCharacter	compare	0x1278	_cmp			0	0	0	10
+0x17BA240	PBCharacter__Get1PADSIdleAnim	PBCharacter	Get1PADSIdleAnim	APBCharacter	APBCharacter	field	0xCA8	qword			0	0	0	9
+0x17BA260	PBCharacter__Get1PJetEndAnim	PBCharacter	Get1PJetEndAnim	APBCharacter	APBCharacter	field	0xCD8	qword			0	0	0	9
+0x17BA280	PBCharacter__Get1PJetEnterAnim	PBCharacter	Get1PJetEnterAnim	APBCharacter	APBCharacter	field	0xCB8	qword			0	0	0	9
+0x17BA2A0	PBCharacter__Get1PJetLoopAnim	PBCharacter	Get1PJetLoopAnim	APBCharacter	APBCharacter	field	0xCC8	qword			0	0	0	9
+0x17BA2C0	PBCharacter__Get3PADSIdleAnim	PBCharacter	Get3PADSIdleAnim	APBCharacter	APBCharacter	field	0xCB0	qword			0	0	0	9
+0x17BA2E0	PBCharacter__Get3PJetEndAnim	PBCharacter	Get3PJetEndAnim	APBCharacter	APBCharacter	field	0xCC0	qword			0	0	0	9
+0x17BA300	PBCharacter__Get3PJetLoopAnim	PBCharacter	Get3PJetLoopAnim	APBCharacter	APBCharacter	field	0xCD0	qword			0	0	0	9
+0x17BA320	PBCharacter__GetAimingAnim	PBCharacter	GetAimingAnim	APBCharacter	APBCharacter	field	0xC98	qword			0	0	0	9
+0x17BA370	PBCharacter__GetAirPressure	PBCharacter	GetAirPressure	APBCharacter	APBCharacter	field	0x1648	qword	DamageNormalComponent	class UPBDamageNormalComponent	1	1	0	12
+0x17BA3B0	PBCharacter__GetAirPressurePercentage	PBCharacter	GetAirPressurePercentage	APBCharacter	APBCharacter	field	0x1648	qword	DamageNormalComponent	class UPBDamageNormalComponent	1	1	0	13
+0x17BA490	PBCharacter__GetAnimHitResult	PBCharacter	GetAnimHitResult	APBCharacter	APBCharacter	field	0x8D8	double			0	0	0	33
+0x17BA540	PBCharacter__GetAnimSimulateMovementInput	PBCharacter	GetAnimSimulateMovementInput	APBCharacter	APBCharacter	multi_read	0xC04	double			0	0	0	11
+0x17BA570	PBCharacter__GetAxisInput	PBCharacter	GetAxisInput	APBCharacter	APBCharacter	multi_read	0xB50	double			0	0	0	11
+0x17BA5A0	PBCharacter__GetAxisInputToController	PBCharacter	GetAxisInputToController	APBCharacter	APBCharacter	multi_read	0xB5C	double			0	0	0	11
+0x17BA660	PBCarriedObject__GetCurrentActorStatus	PBCarriedObject	GetCurrentActorStatus	APBCarriedObject	APBCarriedObject	field	0x220	qword	CarriedComponent	class UPBCarriedComponent	1	1	0	12
+0x17BA6A0	PBCharacter__GetCurrentCharacterStatus	PBCharacter	GetCurrentCharacterStatus	APBCharacter	APBCharacter	field	0xEE8	uint8			0	0	0	9
+0x17BA6C0	PBCharacter__GetCurrentEMPTolerance	PBCharacter	GetCurrentEMPTolerance	APBCharacter	APBCharacter	field	0xF08	qword	DamageEMPComponent	class UPBDamageEMPComponent	1	1	0	12
+0x17BA700	PBCharacter__GetCurrentMobilityModule	PBCharacter	GetCurrentMobilityModule	APBCharacter	APBCharacter	field	0x1570	qword	CurrentMobilityModule	class APBMobilityModule	1	1	0	9
+0x17BA750	PBCharacter__GetCurrentStunEndurace	PBCharacter	GetCurrentStunEndurace	APBCharacter	APBCharacter	field	0x1568	qword	DamageStunComponent	class UPBDamageStunComponent	1	1	0	12
+0x17BA790	PBCharacter__GetCurrentStunEnduracePercentage	PBCharacter	GetCurrentStunEnduracePercentage	APBCharacter	APBCharacter	field	0x1568	qword	DamageStunComponent	class UPBDamageStunComponent	1	1	0	12
+0x17BA7D0	PBCharacter__GetCurrentSurfaceCatchingStatus	PBCharacter	GetCurrentSurfaceCatchingStatus	APBCharacter	APBCharacter	field	0x1240	uint8	SurfaceCatchingStatus	ESurfaceCatchingStatus	1	1	0	9
+0x17BA7F0	PBCharacter__GetCurrentVehicle	PBCharacter	GetCurrentVehicle	APBCharacter	APBCharacter	field	0xD20	qword	CurrentVehicle	class APBVehicle	1	1	0	9
+0x17BA830	PBCharacter__GetDashCurrentState	PBCharacter	GetDashCurrentState	APBCharacter	APBCharacter	field	0xF49	uint8	CurrentDashState	EPBDashState	1	1	0	9
+0x17BA850	PBCharacter__GetDistanceToFloorCache	PBCharacter	GetDistanceToFloorCache	APBCharacter	APBCharacter	field	0xB34	int32			0	0	0	9
+0x17BA870	PBCharacter__GetDistanceToFloorRotateCache	PBCharacter	GetDistanceToFloorRotateCache	APBCharacter	APBCharacter	field	0xB3C	int32			0	0	0	9
+0x17BA8E0	PBCharacter__GetFixAirTightnessProcess	PBCharacter	GetFixAirTightnessProcess	APBCharacter	APBCharacter	field	0x1F84	int32	FixAirTightnessProgress	float	1	1	0	9
+0x17BA900	PBAIController__GetGenericTeamId	PBAIController	GetGenericTeamId	APBAIController	APBAIController	complex					0	0	0	18
+0x17BA940	PBCharacter__GetHasCatchingCooledDown	PBCharacter	GetHasCatchingCooledDown	APBCharacter	APBCharacter	field	0x1241	uint8			0	0	0	10
+0x17BA970	PBCatchingModule__GetHintPosition	PBCatchingModule	GetHintPosition	APBCatchingModule	APBCatchingModule	field	0x3EC	float			0	0	0	11
+0x17BA9A0	PBCarriedComponent__GetHolderCampID	PBCarriedComponent	GetHolderCampID	UPBCarriedComponent	UPBCarriedComponent	field	0x220	qword			0	0	0	10
+0x17BA9D0	PBCarriedComponent__GetHoldingCharacter	PBCarriedComponent	GetHoldingCharacter	UPBCarriedComponent	UPBCarriedComponent	field	0xF0	qword			0	0	0	9
+0x17BA9F0	PBCharacter__GetIdleAnim	PBCharacter	GetIdleAnim	APBCharacter	APBCharacter	field	0xC90	qword			0	0	0	9
+0x17BAA10	PBCharacter__GetInteractibleObjectArray	PBCharacter	GetInteractibleObjectArray	APBCharacter	APBCharacter	complex					0	0	0	54
+0x17BAAD0	PBCharacter__GetIsAllowedCatch	PBCharacter	GetIsAllowedCatch	APBCharacter	APBCharacter	field	0x1241	uint8			0	0	0	11
+0x17BAB00	PBCharacter__GetIsAutoCatchSurface	PBCharacter	GetIsAutoCatchSurface	APBCharacter	APBCharacter	field	0xBA1	uint8			0	0	0	11
+0x17BAB60	PBCharacter__GetIsCrouched	PBCharacter	GetIsCrouched	APBCharacter	APBCharacter	field	0x330	uint8			0	0	0	10
+0x17BAB90	PBCharacter__GetIsGrabbing	PBCharacter	GetIsGrabbing	APBCharacter	APBCharacter	compare	0xB40	_test			0	0	0	16
+0x17BABD0	PBCharacter__GetIsInSmokeObscuringZone	PBCharacter	GetIsInSmokeObscuringZone	APBCharacter	APBCharacter	field	0x1580	uint8			0	0	0	10
+0x17BAC00	PBCharacter__GetIsLeftHandExceed	PBCharacter	GetIsLeftHandExceed	APBCharacter	APBCharacter	field	0xB40	uint8			0	0	0	11
+0x17BAC30	PBCharacter__GetIsLocalControlledBeforeDie	PBCharacter	GetIsLocalControlledBeforeDie	APBCharacter	APBCharacter	field	0xC20	uint8			0	0	0	10
+0x17BAC60	PBCharacter__GetIsMovingWithoutJet	PBCharacter	GetIsMovingWithoutJet	APBCharacter	APBCharacter	field	0xF6D	uint8			0	0	0	9
+0x17BAC80	PBCharacter__GetIsSprint	PBCharacter	GetIsSprint	APBCharacter	APBCharacter	field	0xFC1	uint8			0	0	0	9
+0x17BACA0	PBCharacter__GetIsStunned	PBCharacter	GetIsStunned	APBCharacter	APBCharacter	field	0x1568	qword	DamageStunComponent	class UPBDamageStunComponent	1	1	0	14
+0x17BACE0	PBCharacter__GetLeftHand	PBCharacter	GetLeftHand	APBCharacter	APBCharacter	field	0x548	qword			0	0	0	9
+0x17BAD00	PBCharacter__GetMaxAirPressure	PBCharacter	GetMaxAirPressure	APBCharacter	APBCharacter	field	0x1648	qword	DamageNormalComponent	class UPBDamageNormalComponent	1	1	0	15
+0x17BADA0	PBCharacter__GetMedic	PBCharacter	GetMedic	APBCharacter	APBCharacter	field	0xE38	qword	Savior	class APBCharacter	1	1	0	9
+0x17BADC0	PBCharacter__GetMovementInput	PBCharacter	GetMovementInput	APBCharacter	APBCharacter	multi_read	0xBF8	double			0	0	0	11
+0x17BAF00	PBCharacter__GetOutOfWorldurviveTime	PBCharacter	GetOutOfWorldurviveTime	APBCharacter	APBCharacter	field	0xE84	int32			0	0	0	9
+0x17BAF80	PBCharacter__GetRightHand	PBCharacter	GetRightHand	APBCharacter	APBCharacter	field	0x550	qword			0	0	0	9
+0x17BAFA0	PBCharacter__GetSaviorPlayerState	PBCharacter	GetSaviorPlayerState	APBCharacter	APBCharacter	field	0xE40	qword	SaviorPlayerState	class APBPlayerState	1	1	0	9
+0x17BAFC0	PBCharacter__GetSurfaceCatchingConfig	PBCharacter	GetSurfaceCatchingConfig	APBCharacter	APBCharacter	field	0x12A8	double			0	0	0	25
+0x17BB070	PBCharacter__GetWallAttachPoint	PBCharacter	GetWallAttachPoint	APBCharacter	APBCharacter	multi_read	0xB0C	double			0	0	0	11
+0x17BB0A0	PBCharacter__GetWallAttachRotation	PBCharacter	GetWallAttachRotation	APBCharacter	APBCharacter	multi_read	0xB24	double			0	0	0	11
+0x17BB0D0	PBCharacter__GetWeaponArray	PBCharacter	GetWeaponArray	APBCharacter	APBCharacter	complex					0	0	0	54
+0x17BB290	PBCharacter__InstallSkill_WeaponMounted	PBCharacter	InstallSkill_WeaponMounted	APBCharacter	APBCharacter	complex					0	0	0	40
+0x17BB490	PBGameMode__ConditionalSendStateChangedRPCForAll	PBGameMode	ConditionalSendStateChangedRPCForAll	APBGameMode	APBGameMode	complex					0	0	0	23
+0x17BB540	PBCharacter__IsCatchedDestructibleMesh	PBCharacter	IsCatchedDestructibleMesh	APBCharacter	APBCharacter	compare	0x1240	_cmp			0	0	0	12
+0x17BB580	PBCharacter__IsCatchedStatic	PBCharacter	IsCatchedStatic	APBCharacter	APBCharacter	compare	0x1240	_cmp			0	0	0	14
+0x17BB5C0	PBCharacter__IsCatchedStaticMesh	PBCharacter	IsCatchedStaticMesh	APBCharacter	APBCharacter	compare	0x1240	_cmp			0	0	0	12
+0x17BB600	PBCharacter__IsCaught	PBCharacter	IsCaught	APBCharacter	APBCharacter	compare	0x1240	_cmp			0	0	0	10
+0x17BB630	PBCharacter__IsDashed	PBCharacter	IsDashed	APBCharacter	APBCharacter	field	0xF4A	uint8	1	uint8                                         bIsDashed :	1	0	0	10
+0x17BB6C0	PBCarriedComponent__IsDropAllowed	PBCarriedComponent	IsDropAllowed	UPBCarriedComponent	UPBCarriedComponent	complex					0	0	0	15
+0x17BB6F0	PBCharacter__IsEMPEffectState	PBCharacter	IsEMPEffectState	APBCharacter	APBCharacter	field	0xF08	qword	DamageEMPComponent	class UPBDamageEMPComponent	1	1	0	14
+0x17BB800	PBCharacter__IsFirstPerson	PBCharacter	IsFirstPerson	APBCharacter	APBCharacter	complex					0	0	0	15
+0x17BB8F0	PBCharacter__IsInEMPStaggerEffect	PBCharacter	IsInEMPStaggerEffect	APBCharacter	APBCharacter	field	0xF08	qword	DamageEMPComponent	class UPBDamageEMPComponent	1	1	0	13
+0x17BB960	PBCharacter__IsInKilledStatus	PBCharacter	IsInKilledStatus	APBCharacter	APBCharacter	complex					0	0	0	15
+0x17BB9F0	PBCharacter__IsInNormalRadarSignal	PBCharacter	IsInNormalRadarSignal	APBCharacter	APBCharacter	field	0xE88	uint8			0	0	0	11
+0x17BBA50	PBCharacter__IsMeleeDashed	PBCharacter	IsMeleeDashed	APBCharacter	APBCharacter	field	0x1E64	uint8			0	0	0	10
+0x17BBA80	PBCharacter__IsMoveRelatively	PBCharacter	IsMoveRelatively	APBCharacter	APBCharacter	compare	0x1240	_cmp			0	0	0	12
+0x17BBAC0	PBCarriedComponent__IsPickupAllowed	PBCarriedComponent	IsPickupAllowed	UPBCarriedComponent	UPBCarriedComponent	complex					0	0	0	15
+0x17BBB20	PBCharacter__IsSnapping	PBCharacter	IsSnapping	APBCharacter	APBCharacter	compare	0x1240	_cmp			0	0	0	10
+0x17BC3D0	PBCharacter__OnDetached	PBCharacter	OnDetached	APBCharacter	APBCharacter	complex					0	0	0	44
+0x17BC970	PBCarriedComponent__OnRep_CarriedActorStatus	PBCarriedComponent	OnRep_CarriedActorStatus	UPBCarriedComponent	UPBCarriedComponent	complex					0	0	0	41
+0x17BEE60	PBCharacter__ServerUndeployWeaponMounted	PBCharacter	ServerUndeployWeaponMounted	APBCharacter	APBCharacter	complex					0	0	0	68
+0x17C3DE0	PBCharacterMovement__GetCurrentDashState	PBCharacterMovement	GetCurrentDashState	UPBCharacterMovement	UPBCharacterMovement	field	0xB4C	uint8			0	0	0	9
+0x17C3E00	PBCharacterAnimInstance_FP__GetLeftHandTraceResult	PBCharacterAnimInstance_FP	GetLeftHandTraceResult	UPBCharacterAnimInstance_FP	UPBCharacterAnimInstance_FP	field	0x4A8	double			0	0	0	33
+0x17D1D20	PBCustomizeUIManager__GetEditingCharacterID	PBCustomizeUIManager	GetEditingCharacterID	UPBCustomizeUIManager	UPBCustomizeUIManager	compare	0x38	_cmp			0	0	0	13
+0x17D1D60	PBCustomizeUIManager__GetEditingCharacterSkinClass	PBCustomizeUIManager	GetEditingCharacterSkinClass	UPBCustomizeUIManager	UPBCustomizeUIManager	compare	0xA9	_cmp			0	0	0	11
+0x17D1D90	PBCustomizeUIManager__GetEditingCharacterSlotType	PBCustomizeUIManager	GetEditingCharacterSlotType	UPBCustomizeUIManager	UPBCustomizeUIManager	compare	0x71	_cmp			0	0	0	11
+0x17D1DC0	PBCustomizeUIManager__GetEditingWeaponID	PBCustomizeUIManager	GetEditingWeaponID	UPBCustomizeUIManager	UPBCustomizeUIManager	compare	0xE8	_cmp			0	0	0	13
+0x17D1E00	PBCustomizeUIManager__GetEditingWeaponPartID	PBCustomizeUIManager	GetEditingWeaponPartID	UPBCustomizeUIManager	UPBCustomizeUIManager	compare	0x198	_cmp			0	0	0	13
+0x17D1E40	PBCustomizeUIManager__GetEditingWeaponSkinClass	PBCustomizeUIManager	GetEditingWeaponSkinClass	UPBCustomizeUIManager	UPBCustomizeUIManager	compare	0x121	_cmp			0	0	0	11
+0x17D1E70	PBCustomizeUIManager__GetEditingWeaponSlotType	PBCustomizeUIManager	GetEditingWeaponSlotType	UPBCustomizeUIManager	UPBCustomizeUIManager	compare	0x159	_cmp			0	0	0	11
+0x17D28B0	PBCustomizeUIManager__IsSetEditingCharacterID	PBCustomizeUIManager	IsSetEditingCharacterID	UPBCustomizeUIManager	UPBCustomizeUIManager	field	0x38	uint8			0	0	0	9
+0x17D28D0	PBCustomizeUIManager__IsSetEditingCharacterSkinClass	PBCustomizeUIManager	IsSetEditingCharacterSkinClass	UPBCustomizeUIManager	UPBCustomizeUIManager	field	0xA9	uint8			0	0	0	9
+0x17D28F0	PBCustomizeUIManager__IsSetEditingCharacterSlotType	PBCustomizeUIManager	IsSetEditingCharacterSlotType	UPBCustomizeUIManager	UPBCustomizeUIManager	field	0x71	uint8			0	0	0	9
+0x17D2910	PBCustomizeUIManager__IsSetEditingWeaponID	PBCustomizeUIManager	IsSetEditingWeaponID	UPBCustomizeUIManager	UPBCustomizeUIManager	field	0xE8	uint8			0	0	0	9
+0x17D2930	PBCustomizeUIManager__IsSetEditingWeaponPartID	PBCustomizeUIManager	IsSetEditingWeaponPartID	UPBCustomizeUIManager	UPBCustomizeUIManager	field	0x198	uint8			0	0	0	9
+0x17D2950	PBCustomizeUIManager__IsSetEditingWeaponSkinClass	PBCustomizeUIManager	IsSetEditingWeaponSkinClass	UPBCustomizeUIManager	UPBCustomizeUIManager	field	0x121	uint8			0	0	0	9
+0x17D2970	PBCustomizeUIManager__IsSetEditingWeaponSlotType	PBCustomizeUIManager	IsSetEditingWeaponSlotType	UPBCustomizeUIManager	UPBCustomizeUIManager	field	0x159	uint8			0	0	0	9
+0x17D2A70	PBDailyLoginActivityPageWidget__RefreshLoginActivityInfo	PBDailyLoginActivityPageWidget	RefreshLoginActivityInfo	UPBDailyLoginActivityPageWidget	UPBDailyLoginActivityPageWidget	complex					0	0	0	57
+0x17D6FF0	PBCharacter__GetAirPressure	PBCharacter	GetAirPressure	APBCharacter	APBCharacter	field	0x144	int32			0	0	0	9
+0x17D7010	PBCharacter__GetAirPressurePercentage	PBCharacter	GetAirPressurePercentage	APBCharacter	APBCharacter	field	0x17C	float			0	0	0	10
+0x17D7060	PBCharacter__GetAirTightnessPercentage	PBCharacter	GetAirTightnessPercentage	APBCharacter	APBCharacter	field	0x168	float			0	0	0	10
+0x17D70C0	PBCharacter__GetCurrentEMPTolerance	PBCharacter	GetCurrentEMPTolerance	APBCharacter	APBCharacter	field	0x198	int32			0	0	0	9
+0x17D70E0	PBDamageStunComponent__GetCurrentStunEndurance	PBDamageStunComponent	GetCurrentStunEndurance	UPBDamageStunComponent	UPBDamageStunComponent	field	0xF0	int32			0	0	0	9
+0x17D7100	PBDamageStunComponent__GetCurrentStunEndurancePercentage	PBDamageStunComponent	GetCurrentStunEndurancePercentage	UPBDamageStunComponent	UPBDamageStunComponent	field	0xE0	int32	ClientAttachedChildren	TArray<class USceneComponent*>	1	0	0	9
+0x17D7120	PBDataTableManager__GetDefaultCharacterDefinitionTableIDScope	PBDataTableManager	GetDefaultCharacterDefinitionTableIDScope	UPBDataTableManager	UPBDataTableManager	complex					0	0	0	28
+0x17D71B0	PBCharacter__GetEMPToleranceConfig	PBCharacter	GetEMPToleranceConfig	APBCharacter	APBCharacter	field	0x190	double			0	0	0	13
+0x17D71F0	PBCharacter__GetIsStunned	PBCharacter	GetIsStunned	APBCharacter	APBCharacter	complex					0	0	0	11
+0x17D7440	PBCharacter__GetMaxAirPressure	PBCharacter	GetMaxAirPressure	APBCharacter	APBCharacter	field	0x170	qword			0	0	0	12
+0x17D74A0	PBDamageNormalComponent__IsAirIsTightnessCritical	PBDamageNormalComponent	IsAirIsTightnessCritical	UPBDamageNormalComponent	UPBDamageNormalComponent	field	0x16C	uint8			0	0	0	11
+0x17D74D0	PBCharacter__IsEMPEffectState	PBCharacter	IsEMPEffectState	APBCharacter	APBCharacter	field	0x198	float			0	0	0	11
+0x17D7500	PBCharacter__IsInEMPStaggerEffect	PBCharacter	IsInEMPStaggerEffect	APBCharacter	APBCharacter	compare	0x1A1	_cmp			0	0	0	10
+0x17DA9D0	PBDisplayActor__ClearReserveFlag	PBDisplayActor	ClearReserveFlag	APBDisplayActor	APBDisplayActor	complex					0	0	0	8
+0x17DAB50	PBDisplayActor__GetDisplayActorCenterLocationInWorld	PBDisplayActor	GetDisplayActorCenterLocationInWorld	APBDisplayActor	APBDisplayActor	complex					0	0	0	19
+0x17DAB90	PBDisplayActor__HasReserveFlag	PBDisplayActor	HasReserveFlag	APBDisplayActor	APBDisplayActor	field	0x288	uint8			0	0	0	9
+0x17DABB0	PBWeapon__DoesSupportWeaponMounted	PBWeapon	DoesSupportWeaponMounted			complex					0	0	0	15
+0x17DABE0	PBDisplayActor__MarkReserveFlag	PBDisplayActor	MarkReserveFlag	APBDisplayActor	APBDisplayActor	complex					0	0	0	8
+0x17E5EC0	PBEvent_Attack__TriggerAttackEvent	PBEvent_Attack	TriggerAttackEvent	UPBEvent_Attack	UPBEvent_Attack	complex					0	0	0	54
+0x17E66F0	PBEvent_MatchEnd__TriggerMatchEndEvent	PBEvent_MatchEnd	TriggerMatchEndEvent	UPBEvent_MatchEnd	UPBEvent_MatchEnd	complex					0	0	0	126
+0x17F0040	PBFieldModManager__GetSelectItemType	PBFieldModManager	GetSelectItemType	UPBFieldModManager	UPBFieldModManager	field	0x52	uint8			0	0	0	9
+0x17F0060	PBFieldModManager__GetSelectingCharacterMaxOwnedQuota	PBFieldModManager	GetSelectingCharacterMaxOwnedQuota	UPBFieldModManager	UPBFieldModManager	field	0xEC	int32	SelectingCharacterMaxOwnedQuota	int32	1	1	0	9
+0x17F4850	PBGameMode__CanDealDamage	PBGameMode	CanDealDamage	APBGameMode	APBGameMode	complex					0	0	0	15
+0x17F4920	PBGameMode__CanRoundLoopStart	PBGameMode	CanRoundLoopStart	APBGameMode	APBGameMode	complex					0	0	0	15
+0x17F4950	PBGameMode__CanRoundStart	PBGameMode	CanRoundStart	APBGameMode	APBGameMode	complex					0	0	0	15
+0x17F4AA0	PBGameMode__DoesAllowScoreRoundPoints	PBGameMode	DoesAllowScoreRoundPoints	APBGameMode	APBGameMode	complex					0	0	0	15
+0x17F4CD0	PBGameInstance__GetAllPlayerRankInfo	PBGameInstance	GetAllPlayerRankInfo	UPBGameInstance	UPBGameInstance	complex					0	0	0	70
+0x17F4DF0	PBGameInstance__GetAllPlayerScoreInfo	PBGameInstance	GetAllPlayerScoreInfo	UPBGameInstance	UPBGameInstance	complex					0	0	0	61
+0x17F4FD0	PBFlippingBook__GetBookItems	PBFlippingBook	GetBookItems	UPBFlippingBook	UPBFlippingBook	complex					0	0	0	28
+0x17F59A0	PBFlippingBook__IsFirstPage	PBFlippingBook	IsFirstPage	UPBFlippingBook	UPBFlippingBook	compare	0x154	_cmp			0	0	0	10
+0x17F5A70	PBFlippingBook__IsLastPage	PBFlippingBook	IsLastPage	UPBFlippingBook	UPBFlippingBook	multi_read	0x150	int32			0	0	0	11
+0x17F5B00	PBGameMode__IsRoundInProgress	PBGameMode	IsRoundInProgress	APBGameMode	APBGameMode	complex					0	0	0	15
+0x17F5B30	PBGameMode__IsRoundInRoleSelection	PBGameMode	IsRoundInRoleSelection	APBGameMode	APBGameMode	complex					0	0	0	15
+0x17F5B60	PBGameMode__IsRoundLoopInProgress	PBGameMode	IsRoundLoopInProgress	APBGameMode	APBGameMode	complex					0	0	0	15
+0x17F5DE0	PBGameMode__NormalScoring	PBGameMode	NormalScoring	APBGameMode	APBGameMode	complex					0	0	0	8
+0x17F5E00	PBGameMode__NotifyAllClientsReturnToMainMenu	PBGameMode	NotifyAllClientsReturnToMainMenu	APBGameMode	APBGameMode	complex					0	0	0	44
+0x17F64F0	PBGameMode__ReadyToCountdownToStart_Round	PBGameMode	ReadyToCountdownToStart_Round	APBGameMode	APBGameMode	complex					0	0	0	15
+0x17F6520	PBGameMode__ReadyToEndGame_WaitingPostMatch	PBGameMode	ReadyToEndGame_WaitingPostMatch	APBGameMode	APBGameMode	complex					0	0	0	15
+0x17F6550	PBGameMode__ReadyToEndRoundLoop_Round	PBGameMode	ReadyToEndRoundLoop_Round	APBGameMode	APBGameMode	complex					0	0	0	15
+0x17F6580	PBGameMode__ReadyToEndRound_Round	PBGameMode	ReadyToEndRound_Round	APBGameMode	APBGameMode	complex					0	0	0	15
+0x17F65B0	PBGameMode__ReadyToExit_WaitingToStart	PBGameMode	ReadyToExit_WaitingToStart	APBGameMode	APBGameMode	complex					0	0	0	15
+0x17F65E0	PBGameMode__ReadyToMatchEnding_WaitingPostMatch	PBGameMode	ReadyToMatchEnding_WaitingPostMatch	APBGameMode	APBGameMode	complex					0	0	0	15
+0x17F6610	PBGameMode__ReadyToMatchIntro_WaitingToStart	PBGameMode	ReadyToMatchIntro_WaitingToStart	APBGameMode	APBGameMode	complex					0	0	0	15
+0x17F6640	PBGameMode__ReadyToNextRoundLoop_Round	PBGameMode	ReadyToNextRoundLoop_Round	APBGameMode	APBGameMode	complex					0	0	0	15
+0x17F6670	PBGameMode__ReadyToRoleSelection_Round	PBGameMode	ReadyToRoleSelection_Round	APBGameMode	APBGameMode	complex					0	0	0	15
+0x17F66A0	PBGameMode__ReadyToStartRound_Round	PBGameMode	ReadyToStartRound_Round	APBGameMode	APBGameMode	complex					0	0	0	15
+0x17F6990	PBGameInstance__SaveMatchResultInfo	PBGameInstance	SaveMatchResultInfo	UPBGameInstance	UPBGameInstance	complex					0	0	0	127
+0x17FAC10	PBGameplayAbilityBase__ApplyEffectContainerSpec	PBGameplayAbilityBase	ApplyEffectContainerSpec	UPBGameplayAbilityBase	UPBGameplayAbilityBase	complex					0	0	0	128
+0x17FB2B0	PBGameplayAbilityBase__MakeEffectContainerSpecFromContainer	PBGameplayAbilityBase	MakeEffectContainerSpecFromContainer	UPBGameplayAbilityBase	UPBGameplayAbilityBase	complex					0	0	0	125
+0x1802D70	PBGameState__GetCurrentGameModeEnum	PBGameState	GetCurrentGameModeEnum	APBGameState	APBGameState	field	0x528	uint8	CurrentGameModeEnum	EPBGameMode	1	1	0	9
+0x1802D90	PBGameState__GetCurrentMyGameResult	PBGameState	GetCurrentMyGameResult	APBGameState	APBGameState	complex					0	0	0	15
+0x1802DC0	PBGameState__GetCurrentPlayingMapAliasName	PBGameState	GetCurrentPlayingMapAliasName	APBGameState	APBGameState	field	0x398	qword	CurrentPlayingMapAliasName	class FName	1	0	0	9
+0x1802DE0	PBGameState__GetCurrentPlayingMapNameText	PBGameState	GetCurrentPlayingMapNameText	APBGameState	APBGameState	field	0x390	int32_other			0	0	0	40
+0x1802E70	PBGameState__GetCurrentRoundGoalScore	PBGameState	GetCurrentRoundGoalScore	APBGameState	APBGameState	field	0x2D0	qword	RoundGoalScore	TArray<int32>	1	1	0	11
+0x1803060	PBGameState__GetMatchGoalScore	PBGameState	GetMatchGoalScore	APBGameState	APBGameState	field	0x2C8	int32	MatchGoalScore	int32	1	1	0	9
+0x1803080	PBGameState__GetMatchResult	PBGameState	GetMatchResult	APBGameState	APBGameState	complex	0x410	int32			0	0	0	98
+0x18031E0	PBGameState__GetMemberIconList	PBGameState	GetMemberIconList	APBGameState	APBGameState	complex					0	0	0	28
+0x1803270	PBGameState__GetPBGameEventManager	PBGameState	GetPBGameEventManager	APBGameState	APBGameState	field	0x4B8	qword	PBGameEventMgr	class APBGameEventManager	1	1	0	9
+0x18036A0	PBGameState__IsTimerPaused	PBGameState	IsTimerPaused	APBGameState	APBGameState	field	0x348	uint8	bTimerPaused	bool	1	1	0	9
+0x1804190	PBGameState__SortPlayerState	PBGameState	SortPlayerState	APBGameState	APBGameState	complex					0	0	0	36
+0x1807EE0	PBHelmetHUD_MiniMap__GetFriendAppearDistLimit	PBHelmetHUD_MiniMap	GetFriendAppearDistLimit	UPBHelmetHUD_MiniMap	UPBHelmetHUD_MiniMap	field	0x380	int32	FriendAppearDistLimit	float	1	1	0	9
+0x1807F00	PBHelmetHUD_MiniMap__GetIsFriendAppearDistLimit	PBHelmetHUD_MiniMap	GetIsFriendAppearDistLimit	UPBHelmetHUD_MiniMap	UPBHelmetHUD_MiniMap	field	0x37C	uint8	bIsFriendAppearDistLimit	bool	1	1	0	9
+0x1807FF0	PBHelmetHUD_MiniMap__GetMinimapsHalfSize	PBHelmetHUD_MiniMap	GetMinimapsHalfSize	UPBHelmetHUD_MiniMap	UPBHelmetHUD_MiniMap	field	0x378	int32	MiniMapWorldHalfRange	float	1	1	0	9
+0x180F6E0	PBItemCSTM_Base__EditItem	PBItemCSTM_Base	EditItem	UPBItemCSTM_Base	UPBItemCSTM_Base	complex					0	0	0	53
+0x180F700	PBItemCSTM_Base__EquipItem	PBItemCSTM_Base	EquipItem	UPBItemCSTM_Base	UPBItemCSTM_Base	complex					0	0	0	44
+0x180F7B0	PBInteractibleObjectBase__GetEventType	PBInteractibleObjectBase	GetEventType	APBInteractibleObjectBase	APBInteractibleObjectBase	field	0x2A8	uint8	EventType	EPBInteractionEventType	1	1	0	9
+0x1810270	PBItemCSTM_Base__PreviewItem	PBItemCSTM_Base	PreviewItem	UPBItemCSTM_Base	UPBItemCSTM_Base	complex					0	0	0	58
+0x1810500	PBInventoryDataCompareWidget__RefreshCompareData_Weapon	PBInventoryDataCompareWidget	RefreshCompareData_Weapon	UPBInventoryDataCompareWidget	UPBInventoryDataCompareWidget	complex					0	0	0	90
+0x1810AD0	PBItemCSTM_Base__UnlockItem	PBItemCSTM_Base	UnlockItem	UPBItemCSTM_Base	UPBItemCSTM_Base	complex					0	0	0	62
+0x1814E00	PBItemInfoInterface__GetItemType	PBItemInfoInterface	GetItemType			complex					0	0	0	15
+0x1818DC0	PBLauncher__ExitProjectileControlMode	PBLauncher	ExitProjectileControlMode	APBLauncher	APBLauncher	complex					0	0	0	66
+0x1818ED0	PBLauncher__GetFireSocketName	PBLauncher	GetFireSocketName	APBLauncher	APBLauncher	multi_read	0x3E8	int32_64			0	0	0	17
+0x18191A0	PBLauncher__GetSavedData	PBLauncher	GetSavedData	APBLauncher	APBLauncher	complex					0	0	0	9
+0x1819390	PBLauncher__HasAmmoInClip	PBLauncher	HasAmmoInClip	APBLauncher	APBLauncher	compare	0x474	_cmp			0	0	0	10
+0x18193C0	PBLauncher__HasInfiniteAmmo	PBLauncher	HasInfiniteAmmo	APBLauncher	APBLauncher	field	0x45C	uint8			0	0	0	10
+0x18193F0	PBLauncher__IsDeloyingOrDeployed	PBLauncher	IsDeloyingOrDeployed	APBLauncher	APBLauncher	field	0x2C1	uint8	CurrentState	EPBLauncherState	1	1	0	12
+0x1819420	PBLauncher__IsDeploying	PBLauncher	IsDeploying	APBLauncher	APBLauncher	compare	0x2C1	_cmp			0	0	0	10
+0x1819480	PBLauncher__IsStandby	PBLauncher	IsStandby	APBLauncher	APBLauncher	compare	0x2C1	_cmp			0	0	0	10
+0x18194B0	PBLauncher__IsUndeploying	PBLauncher	IsUndeploying	APBLauncher	APBLauncher	compare	0x2C1	_cmp			0	0	0	10
+0x181A0E0	PBInputTipsImage__SetInputName	PBInputTipsImage	SetInputName	UPBInputTipsImage	UPBInputTipsImage	complex					0	0	0	61
+0x181EC90	PBDailyLoginActivityPageWidget__RefreshLoginActivityInfo	PBDailyLoginActivityPageWidget	RefreshLoginActivityInfo	UPBDailyLoginActivityPageWidget	UPBDailyLoginActivityPageWidget	complex					0	0	0	50
+0x1822A00	PBLobbyState__GetLobbyMember	PBLobbyState	GetLobbyMember	APBLobbyState	APBLobbyState	complex					0	0	0	68
+0x1822B00	PBLocalPlayer__GetLocalUserObject	PBLocalPlayer	GetLocalUserObject	UPBLocalPlayer	UPBLocalPlayer	field	0x468	qword	LocalUserObject	class UPBUserObject	1	1	0	9
+0x1823040	PBLobbyState__IsMember	PBLobbyState	IsMember	APBLobbyState	APBLobbyState	complex					0	0	0	68
+0x1826F10	PBMarker__GetLastLocation	PBMarker	GetLastLocation	APBMarker	APBMarker	multi_read	0x264	double			0	0	0	11
+0x1826F40	PBMarkableComponent__GetLocation	PBMarkableComponent	GetLocation	UPBMarkableComponent	UPBMarkableComponent	complex					0	0	0	19
+0x1826F80	PBMarkableComponent__GetNotBlockedSocketName	PBMarkableComponent	GetNotBlockedSocketName	UPBMarkableComponent	UPBMarkableComponent	field	0xC4	qword			0	0	0	9
+0x1826FE0	PBMarkableComponent__IsNotBlocked	PBMarkableComponent	IsNotBlocked	UPBMarkableComponent	UPBMarkableComponent	field	0xCC	uint8			0	0	0	10
+0x182B380	PBMatchmakingManager__GetMatchMakingState	PBMatchmakingManager	GetMatchMakingState	UPBMatchmakingManager	UPBMatchmakingManager	field	0x88	uint8			0	0	0	9
+0x182B490	PBMatchmakingManager__GetSelectedMode	PBMatchmakingManager	GetSelectedMode	UPBMatchmakingManager	UPBMatchmakingManager	complex	0x70	int32_other			0	0	0	106
+0x182B6B0	PBMatchmakingManager__IsCancelingSearching	PBMatchmakingManager	IsCancelingSearching	UPBMatchmakingManager	UPBMatchmakingManager	field	0x111	uint8			0	0	0	9
+0x182B6D0	PBMatchmakingManager__IsInMatchmaking	PBMatchmakingManager	IsInMatchmaking	UPBMatchmakingManager	UPBMatchmakingManager	field	0x30	uint8			0	0	0	9
+0x1830640	PBMeshWidget__GetUserWidget	PBMeshWidget	GetUserWidget	UPBMeshWidget	UPBMeshWidget	field	0x738	qword	UsedUserWidget	class UUserWidget	1	1	0	9
+0x1830850	PBModeRule__ReadyToEndRound	PBModeRule	ReadyToEndRound	UPBModeRule	UPBModeRule	complex					0	0	0	15
+0x1833EB0	PBOptionBaseWidget__CancelSelect	PBOptionBaseWidget	CancelSelect	UPBOptionBaseWidget	UPBOptionBaseWidget	complex					0	0	0	47
+0x18355F0	PBSlotWidget_Base__EditSlot	PBSlotWidget_Base	EditSlot	UPBSlotWidget_Base	UPBSlotWidget_Base	complex					0	0	0	59
+0x1839F30	PBPartyManager__BP_InviteToParty	PBPartyManager	BP_InviteToParty	UPBPartyManager	UPBPartyManager	complex					0	0	0	64
+0x183A020	PBPartyManager__BP_IsTargetPartyLeader	PBPartyManager	BP_IsTargetPartyLeader	UPBPartyManager	UPBPartyManager	complex					0	0	0	68
+0x183A120	PBPartyManager__BP_KickOutMember	PBPartyManager	BP_KickOutMember	UPBPartyManager	UPBPartyManager	complex					0	0	0	64
+0x183A210	PBPartyManager__BP_PromoteMember	PBPartyManager	BP_PromoteMember	UPBPartyManager	UPBPartyManager	complex					0	0	0	64
+0x183A480	PBPartyWidget__KickMember	PBPartyWidget	KickMember	UPBPartyWidget	UPBPartyWidget	complex					0	0	0	64
+0x183A7C0	PBPartyWidget__PromoteMember	PBPartyWidget	PromoteMember	UPBPartyWidget	UPBPartyWidget	complex					0	0	0	64
+0x18407F0	PBPlayerController__CanSelectRole	PBPlayerController	CanSelectRole	APBPlayerController	APBPlayerController	complex					0	0	0	15
+0x1840D00	PBPlayerController__ClientDebugHitDraw	PBPlayerController	ClientDebugHitDraw	APBPlayerController	APBPlayerController	complex					0	0	0	67
+0x1841260	PBPlayerController__ClientEndOnlineGame	PBPlayerController	ClientEndOnlineGame	APBPlayerController	APBPlayerController	complex					0	0	0	111
+0x1841280	PBPlayerController__ClientExitSelectRole	PBPlayerController	ClientExitSelectRole	APBPlayerController	APBPlayerController	complex					0	0	0	102
+0x1841420	PBPlayerController__ClientInstigatedAnyDamage	PBPlayerController	ClientInstigatedAnyDamage	APBPlayerController	APBPlayerController	complex					0	0	0	46
+0x18415F0	PBPlayerController__ClientLoadHasCompleted	PBPlayerController	ClientLoadHasCompleted	APBPlayerController	APBPlayerController	complex					0	0	0	78
+0x1841610	PBPlayerController__ClientMatchHasEnded	PBPlayerController	ClientMatchHasEnded	APBPlayerController	APBPlayerController	complex					0	0	0	69
+0x1841730	PBPlayerController__ClientMatchHasStarted	PBPlayerController	ClientMatchHasStarted	APBPlayerController	APBPlayerController	complex					0	0	0	72
+0x1841860	PBCharacter__ClientReadyAtStartSpot	PBCharacter	ClientReadyAtStartSpot	APBCharacter	APBCharacter	complex					0	0	0	49
+0x1841C80	PBPlayerController__ClientRoundHasStarted	PBPlayerController	ClientRoundHasStarted	APBPlayerController	APBPlayerController	complex					0	0	0	81
+0x1841CA0	PBPlayerController__ClientSayGoodBye	PBPlayerController	ClientSayGoodBye	APBPlayerController	APBPlayerController	complex					0	0	0	72
+0x1841E80	PBPlayerController__ClientStartMatchIntro	PBPlayerController	ClientStartMatchIntro	APBPlayerController	APBPlayerController	complex					0	0	0	133
+0x1841EA0	PBPlayerController__ClientStartOnlineGame	PBPlayerController	ClientStartOnlineGame	APBPlayerController	APBPlayerController	complex					0	0	0	127
+0x1841EC0	PBPlayerController__ClientStartRoleSelection	PBPlayerController	ClientStartRoleSelection	APBPlayerController	APBPlayerController	complex					0	0	0	118
+0x1841EE0	PBPlayerController__ClientStartShowingMatchResult	PBPlayerController	ClientStartShowingMatchResult	APBPlayerController	APBPlayerController	complex					0	0	0	109
+0x1841F00	PBPlayerController__ClientStartWaitingToJoin	PBPlayerController	ClientStartWaitingToJoin	APBPlayerController	APBPlayerController	complex					0	0	0	100
+0x18425A0	PBPlayerController__GetAimingAssist	PBPlayerController	GetAimingAssist	APBPlayerController	APBPlayerController	field	0x588	qword	PBAimingComponent	class UPBAimingComponent	1	1	0	9
+0x18425C0	PBPlayerController__GetCameraAcceleration	PBPlayerController	GetCameraAcceleration	APBPlayerController	APBPlayerController	field	0x788	float			0	0	0	11
+0x18425F0	PBPlayerController__GetCameraAccelerationDefault	PBPlayerController	GetCameraAccelerationDefault	APBPlayerController	APBPlayerController	field	0x790	int32	CameraAccelerationDefault	float	1	1	0	9
+0x1842610	PBPlayerController__GetCameraAccelerationMax	PBPlayerController	GetCameraAccelerationMax	APBPlayerController	APBPlayerController	field	0x78C	int32	CameraAccelerationMax	float	1	1	0	9
+0x1842770	PBAIController__GetGenericTeamId	PBAIController	GetGenericTeamId	APBAIController	APBAIController	complex					0	0	0	18
+0x18427E0	PBPlayerController__GetOnDeathBlendTime	PBPlayerController	GetOnDeathBlendTime	APBPlayerController	APBPlayerController	field	0x7C8	int32	OnDeathBlendTime	float	1	1	0	9
+0x18429C0	PBPlayerController__IsQuickRespawnEnable	PBPlayerController	IsQuickRespawnEnable	APBPlayerController	APBPlayerController	field	0x690	uint8			0	0	0	10
+0x18435B0	PBPlayerController__ServerGetLoginVoiceServerToken	PBPlayerController	ServerGetLoginVoiceServerToken	APBPlayerController	APBPlayerController	complex					0	0	0	53
+0x1843870	PBPlayerController__ServerQuickRespawn	PBPlayerController	ServerQuickRespawn	APBPlayerController	APBPlayerController	complex					0	0	0	73
+0x1843DA0	PBPersistentUser__SetDirty	PBPersistentUser	SetDirty	UPBPersistentUser	UPBPersistentUser	complex					0	0	0	8
+0x18441E0	PBPlayerController__StartReportGameMatch	PBPlayerController	StartReportGameMatch	APBPlayerController	APBPlayerController	complex					0	0	0	51
+0x18486A0	PBPlayerState__ClientForceRep	PBPlayerState	ClientForceRep	APBPlayerState	APBPlayerState	complex					0	0	0	115
+0x1848A80	PBPlayerState__GetAssist	PBPlayerState	GetAssist	APBPlayerState	APBPlayerState	field	0x350	int32	NumAssists	int32	1	1	0	9
+0x1848C00	PBPlayerState__GetCampID	PBPlayerState	GetCampID	APBPlayerState	APBPlayerState	field	0x348	int32	MyCampID	int32	1	1	1	9
+0x1848C20	PBPlayerState__GetDeaths	PBPlayerState	GetDeaths	APBPlayerState	APBPlayerState	field	0x354	int32	NumDeaths	int32	1	1	0	9
+0x1848D00	PBPlayerState__GetFirstToMarkMySelf	PBPlayerState	GetFirstToMarkMySelf	APBPlayerState	APBPlayerState	field	0x3A8	qword	EnemyMarkAssist	struct FPBMarkAssistInfo	1	0	0	9
+0x1848D20	PBAIController__GetGenericTeamId	PBAIController	GetGenericTeamId	APBAIController	APBAIController	complex					0	0	0	18
+0x1848F20	PBPlayerState__GetKillingStreakCount	PBPlayerState	GetKillingStreakCount	APBPlayerState	APBPlayerState	field	0x4D0	int32			0	0	0	9
+0x1848F40	PBPlayerState__GetKills	PBPlayerState	GetKills	APBPlayerState	APBPlayerState	field	0x34C	int32	NumKills	int32	1	1	0	9
+0x1848F60	PBPlayerState__GetLastKiller	PBPlayerState	GetLastKiller	APBPlayerState	APBPlayerState	field	0x540	qword	LastKiller	class APBPlayerState	1	1	0	9
+0x1848FB0	PBPlayerState__GetLastkKillNums	PBPlayerState	GetLastkKillNums	APBPlayerState	APBPlayerState	field	0x538	int32			0	0	0	9
+0x1849090	PBPlayerState__GetNoKillDeathNum	PBPlayerState	GetNoKillDeathNum	APBPlayerState	APBPlayerState	field	0x53C	int32			0	0	0	9
+0x18492C0	PBPlayerState__GetSameTimeKillCount	PBPlayerState	GetSameTimeKillCount	APBPlayerState	APBPlayerState	field	0x64C	int32			0	0	0	9
+0x1849400	PBPlayerState__GetTeamMemberState	PBPlayerState	GetTeamMemberState	APBPlayerState	APBPlayerState	field	0x5E3	uint8			0	0	0	9
+0x184E400	PBPlayerWidget_RecentPlayer__AddToFriend	PBPlayerWidget_RecentPlayer	AddToFriend	UPBPlayerWidget_RecentPlayer	UPBPlayerWidget_RecentPlayer	complex					0	0	0	64
+0x184E8C0	PBPlaylistManager__GetCurrentLanguageMappingStringWithFallback	PBPlaylistManager	GetCurrentLanguageMappingStringWithFallback	UPBPlaylistManager	UPBPlaylistManager	complex					0	0	0	91
+0x184EF10	PBPlayerWidget_RecentPlayer__InspectRecentPlayerData	PBPlayerWidget_RecentPlayer	InspectRecentPlayerData	UPBPlayerWidget_RecentPlayer	UPBPlayerWidget_RecentPlayer	complex					0	0	0	64
+0x1854180	PBProjectile__GetLifeTime	PBProjectile	GetLifeTime	APBProjectile	APBProjectile	complex					0	0	0	15
+0x18541C0	PBAttachables__GetOwnerPlayerState	PBAttachables	GetOwnerPlayerState	APBAttachables	APBAttachables	field	0x638	qword			0	0	0	9
+0x1854310	PBProjectile__MulticastExplode	PBProjectile	MulticastExplode	APBProjectile	APBProjectile	complex					0	0	0	46
+0x18543E0	PBProjectile__OnBounce	PBProjectile	OnBounce	APBProjectile	APBProjectile	complex					0	0	0	72
+0x1854510	PBProjectile__OnImpact	PBProjectile	OnImpact	APBProjectile	APBProjectile	complex					0	0	0	52
+0x185A150	PBRayProjectile__GetMuzzleWorldTransform	PBRayProjectile	GetMuzzleWorldTransform			complex					0	0	0	13
+0x1862850	PBShowRoomDebugWidget__SpawnCharacter	PBShowRoomDebugWidget	SpawnCharacter	UPBShowRoomDebugWidget	UPBShowRoomDebugWidget	complex					0	0	0	53
+0x1862F30	PBFieldModManager__SpawnWeapon	PBFieldModManager	SpawnWeapon	UPBFieldModManager	UPBFieldModManager	complex					0	0	0	53
+0x1863110	PBShowRoomDebugWidget__SpawnWeaponPart	PBShowRoomDebugWidget	SpawnWeaponPart	UPBShowRoomDebugWidget	UPBShowRoomDebugWidget	complex					0	0	0	53
+0x1872740	PBSpringComponent__GetPivotLocation	PBSpringComponent	GetPivotLocation	UPBSpringComponent	UPBSpringComponent	multi_read	0x160	double			0	0	0	11
+0x1872C80	PBSpringComponent__SetStaticSpringConfig	PBSpringComponent	SetStaticSpringConfig	UPBSpringComponent	UPBSpringComponent	complex					0	0	0	53
+0x1877560	PBStoreManagerV2__GetArmoryProductArray	PBStoreManagerV2	GetArmoryProductArray	UPBStoreManagerV2	UPBStoreManagerV2	complex					0	0	0	89
+0x18778B0	PBTankBase__GetInitialTransform	PBTankBase	GetInitialTransform	APBTankBase	APBTankBase	complex					0	0	0	13
+0x1877A10	PBStoreManagerV2__GetQueryArmorySucceed	PBStoreManagerV2	GetQueryArmorySucceed	UPBStoreManagerV2	UPBStoreManagerV2	field	0x90	uint8			0	0	0	9
+0x1877B00	PBTargetType__GetTargets	PBTargetType	GetTargets	UPBTargetType	UPBTargetType	complex					0	0	0	110
+0x187EAE0	PBTransformComponent__IsTransforming	PBTransformComponent	IsTransforming	UPBTransformComponent	UPBTransformComponent	field	0x570	uint8	CurrentTransformState	EPBTransformState	1	1	0	12
+0x1882840	PBUserManager__CacheNewUserObject_BP	PBUserManager	CacheNewUserObject_BP	UPBUserManager	UPBUserManager	complex					0	0	0	82
+0x1882980	PBUserObject__GetAvatar	PBUserObject	GetAvatar	UPBUserObject	UPBUserObject	field	0xB8	qword	Avatar	class UTexture2D	1	1	0	9
+0x18829A0	PBVehicle__GetCharacter	PBVehicle	GetCharacter	APBVehicle	APBVehicle	field	0x2C8	qword	OwningCharacter	class APBCharacter	1	1	0	9
+0x1882A80	PBUserObject__GetOnlineState	PBUserObject	GetOnlineState	UPBUserObject	UPBUserObject	field	0xC0	uint8	OnlineState	EPBOnlineState	1	1	0	9
+0x1882B80	PBUserObject__GetPlayerStatus	PBUserObject	GetPlayerStatus	UPBUserObject	UPBUserObject	field	0xC1	uint8	PlayerStatus	EPBPlayerStatus	1	1	0	9
+0x1882C70	PBUserManager__GetUserObjectByPlatformId_BP	PBUserManager	GetUserObjectByPlatformId_BP	UPBUserManager	UPBUserManager	complex					0	0	0	68
+0x1882D70	PBUserObject__InitData	PBUserObject	InitData	UPBUserObject	UPBUserObject	complex					0	0	0	109
+0x1882F10	PBUserManager__IsUserCached_BP	PBUserManager	IsUserCached_BP	UPBUserManager	UPBUserManager	complex					0	0	0	68
+0x1883010	PBVisionMarkingComponent__IsVisionStarting	PBVisionMarkingComponent	IsVisionStarting	UPBVisionMarkingComponent	UPBVisionMarkingComponent	field	0x124	uint8			0	0	0	10
+0x1883780	PBUserObject__SetLogicServerID	PBUserObject	SetLogicServerID	UPBUserObject	UPBUserObject	complex					0	0	0	64
+0x18838F0	PBUserObject__SetPlatformID	PBUserObject	SetPlatformID	UPBUserObject	UPBUserObject	complex					0	0	0	64
+0x1883E10	PBVisionMarkingComponent__VisionMarkingEnable	PBVisionMarkingComponent	VisionMarkingEnable	UPBVisionMarkingComponent	UPBVisionMarkingComponent	field	0x124	uint8			0	0	0	11
+0x1887040	PBWeapon__AddAmmoInClip	PBWeapon	AddAmmoInClip			complex					0	0	0	15
+0x1887070	PBWeapon__ApplyPartModification	PBWeapon	ApplyPartModification			complex					0	0	0	71
+0x1887290	PBWeapon__BoardcastGoFree	PBWeapon	BoardcastGoFree			complex					0	0	0	54
+0x18874F0	PBWeapon__GetAimToAlignSocketOffset	PBWeapon	GetAimToAlignSocketOffset			multi_read	0x3B8	double			0	0	0	11
+0x18875B0	PBWeapon__GetCurrentFatigue	PBWeapon	GetCurrentFatigue			field	0x38C	int32			0	0	0	9
+0x18876E0	PBWeapon__GetMesh1P	PBWeapon	GetMesh1P			field	0x2B8	qword			0	0	0	9
+0x1887700	PBWeapon__GetMesh3P	PBWeapon	GetMesh3P			field	0x2B0	qword			0	0	0	9
+0x1887A80	PBWeapon__GetWeaponClassID	PBWeapon	GetWeaponClassID			field	0x418	qword			0	0	0	9
+0x1887AD0	PBWeapon__GetWeaponId	PBWeapon	GetWeaponId			field	0x410	qword			0	0	0	9
+0x1887BF0	PBWeapon__InitWeapon	PBWeapon	InitWeapon			complex					0	0	0	73
+0x1887D30	PBWeapon__IsDeployed	PBWeapon	IsDeployed			field	0x15D8	uint8			0	0	0	11
+0x1887D60	PBWeapon__IsInReloadState	PBWeapon	IsInReloadState			field	0x4F1	uint8			0	0	0	12
+0x1887D90	PBWeapon__IsInThirdPersonViewMode	PBWeapon	IsInThirdPersonViewMode			field	0x298	uint8			0	0	0	9
+0x1887DB0	PBWeapon__IsStartADS	PBWeapon	IsStartADS			field	0x15D8	uint8			0	0	0	10
+0x1887DE0	PBWeapon__IsTouchWallMode	PBWeapon	IsTouchWallMode			field	0x2C8	uint8			0	0	0	10
+0x188E0E0	PBWeapon_RayProjectile__GetCustomizedProjectileSequence	PBWeapon_RayProjectile	GetCustomizedProjectileSequence	APBWeapon_RayProjectile	APBWeapon_RayProjectile	complex					0	0	0	54
+0x188E240	PBWeapon_RayProjectile__GetProjectileSpeed	PBWeapon_RayProjectile	GetProjectileSpeed	APBWeapon_RayProjectile	APBWeapon_RayProjectile	complex					0	0	0	15
+0x188E9A0	PBWeapon_Instant__ServerNotifyHit	PBWeapon_Instant	ServerNotifyHit	APBWeapon_Instant	APBWeapon_Instant	complex					0	0	0	117
+0x18992D0	PBWorldManagerV2__GetCapturableZoneArray	PBWorldManagerV2	GetCapturableZoneArray	UPBWorldManagerV2	UPBWorldManagerV2	complex					0	0	0	28
+0x1899360	PBWorldManagerV2__GetCarriedComponentArray	PBWorldManagerV2	GetCarriedComponentArray	UPBWorldManagerV2	UPBWorldManagerV2	complex					0	0	0	28
+0x18993F0	PBWorldManagerV2__GetCarriedObjectArray	PBWorldManagerV2	GetCarriedObjectArray	UPBWorldManagerV2	UPBWorldManagerV2	complex					0	0	0	28
+0x18994B0	PBWorldManagerV2__GetFlagBaseArray	PBWorldManagerV2	GetFlagBaseArray	UPBWorldManagerV2	UPBWorldManagerV2	complex					0	0	0	28
+0x18995E0	PBWorldManagerV2__GetOutboundPawn	PBWorldManagerV2	GetOutboundPawn	UPBWorldManagerV2	UPBWorldManagerV2	field	0xA0	qword	OutboundPawn	class APawn	1	1	0	9
+0x1899600	PBWorldManagerV2__GetTeamStartSpotArray	PBWorldManagerV2	GetTeamStartSpotArray	UPBWorldManagerV2	UPBWorldManagerV2	complex					0	0	0	28
+0x1899690	PBWorldManagerV2__GetTeamStartZoneArray	PBWorldManagerV2	GetTeamStartZoneArray	UPBWorldManagerV2	UPBWorldManagerV2	complex					0	0	0	28
+0x2E12390	PBCarriedComponent__Drop	PBCarriedComponent	Drop	UPBCarriedComponent	UPBCarriedComponent	complex					0	0	0	77

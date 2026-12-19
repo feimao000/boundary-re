@@ -5,8 +5,9 @@
 #   python ninfo.py --at 0x16986b0 [--dis N]     decompile head / disasm at an RVA
 #   python ninfo.py --src 0x16986b0              print full decompiled source for containing function
 import sys, os, re, struct, bisect, subprocess
-OUT = r"C:\Users\33735\Desktop\Daily\RE\out"
-EXE = r"C:\Users\33735\Desktop\Daily\RE\work\game\ProjectBoundary\Binaries\Win64\ProjectBoundarySteam-Win64-Shipping.exe"
+from _paths import out_dir, game_exe
+OUT = out_dir()
+EXE = game_exe()
 # known exec-thunk param helper / decoy bodies (never the real semantic body)
 HELPERS = {
     0x1BC15D0, 0x1BAE500, 0x1BADA00, 0x1BADD70, 0x1BAE710, 0x1B6A4D0, 0x1BD5980, 0x1BAD950,

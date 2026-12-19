@@ -10,7 +10,9 @@ import csv
 import os
 import sys
 
-WORK = sys.argv[1] if len(sys.argv) > 1 else r"C:\Users\33735\Desktop\Daily\RE\out\assets_work"
+import _paths
+
+WORK = _paths.assets_work(sys.argv[1] if len(sys.argv) > 1 else "")
 MAN = os.path.join(WORK, "manifests")
 
 KIND_OF = {

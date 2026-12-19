@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
 # ue_resave.py -- 在 UE4.27 编辑器里把 assets 逐个 load + save（= 转成编辑器可编辑格式）。
 # 运行方式 (在 PBAssets 工程):
-#   UE4Editor-Cmd.exe C:\UEProjects\PBAssets\PBAssets.uproject -run=PythonScript -Script=tools/assets/ue_resave.py ...
+#   UE4Editor-Cmd.exe <PB_UE_PROJECT>\PBAssets.uproject -run=PythonScript -Script=tools/assets/ue_resave.py ...
 # 参数走环境变量:
-#   PBASSETS_WORK  : assets_work 目录 (默认 C:/Users/33735/Desktop/Daily/RE/out/assets_work)
+#   PBASSETS_WORK  : assets_work 目录 (默认: _paths.assets_work(); 亦可用 PBASSETS_RE_ROOT 兜底)
 #   PBASSETS_LIST  : 待处理清单 TSV, 需要列 game_path (默认 <work>/resave_list.tsv)
 #   PBASSETS_OUT   : 结果 TSV (默认 <work>/manifests/ue_resave.tsv)
 #   PBASSETS_LIMIT : 本次最多处理多少个 (默认 100000)
@@ -12,7 +12,15 @@
 import os
 import unreal
 
-W = os.environ.get("PBASSETS_WORK", "C:/Users/33735/Desktop/Daily/RE/out/assets_work")
+_here = os.path.dirname(os.path.abspath(__file__))
+try:
+    import sys
+    if _here not in sys.path:
+        sys.path.insert(0, _here)
+    import _paths
+    W = _paths.assets_work(os.environ.get("PBASSETS_WORK", ""))
+except Exception:  # UE 内嵌 python 里 import 失败时退回纯环境变量
+    W = os.environ.get("PBASSETS_WORK") or os.path.abspath(os.path.join(_here, "..", "..", "..", "RE", "out", "assets_work"))
 LIST = os.environ.get("PBASSETS_LIST", W + "/resave_list.tsv")
 OUT = os.environ.get("PBASSETS_OUT", W + "/manifests/ue_resave.tsv")
 LIMIT = int(os.environ.get("PBASSETS_LIMIT", "100000"))

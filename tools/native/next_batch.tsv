@@ -1,7 +1,16 @@
 rva	name	class	kind	priority	called_by_recompiled_bp	src	evidence
+0x86CE50	PBBoolOptionItemWidget::GetValue#body	PBBoolOptionItemWidget	callee	P0	1	src_pdata/FUN_86ce50.cpp	src_pdata; thunk-callee 0x1155E80,0x1156910,0x13401A0
 0x884DC0	PBWeaponPartManager::GetWeaponSlotPartMap#body	PBWeaponPartManager	callee	P0	1	src_pdata/FUN_884dc0.cpp	src_pdata; thunk-callee 0x188E360,0x28FE3F0
 0x885A10	PBHealthHUD::NativeConstruct#body	PBHealthHUD	callee	P0	1	src_pdata/FUN_885a10.cpp	src_pdata; thunk-callee 0x1808010,0x1808030,0x1808050
+0xB01EB0	PBBoolOptionItemWidget::GetValue#body	PBBoolOptionItemWidget	callee	P0	1	src_pdata/FUN_b01eb0.cpp	src_pdata; thunk-callee 0x1155C30
 0xBE9780	PBGameMode::GetModeRuleSetting#body	PBGameMode	callee	P0	1	src_pdata/FUN_be9780.cpp	src_pdata; thunk-callee 0x17F5450,0x17FED00
+0x114DCF0	PBBoolOptionItemWidget__GetValue	PBBoolOptionItemWidget	thunk-only	P0	1	src_pdata/FUN_114dcf0.cpp	ghidra_names.tsv; src_pdata
+0x1153BA0	PBBoolOptionItemWidget__GetValue	PBBoolOptionItemWidget	named	P0	1	src_pdata/FUN_1153ba0.cpp	ghidra_names.tsv; src_pdata; thunk-callee 0x1155C30
+0x1153EB0	PBBoolOptionItemWidget__GetValue	PBBoolOptionItemWidget	named	P0	1	src_pdata/FUN_1153eb0.cpp	ghidra_names.tsv; src_pdata; thunk-callee 0x1155E10
+0x1155E80	PBBoolOptionItemWidget__GetValue	PBBoolOptionItemWidget	thunk-only	P0	1	src_pdata/FUN_1155e80.cpp	ghidra_names.tsv; src_pdata
+0x14F70E0	PBBoolOptionItemWidget__GetValue	PBBoolOptionItemWidget	named	P0	1	src_pdata/FUN_14f70e0.cpp	ghidra_names.tsv; src_pdata; thunk-callee 0x151E740
+0x14F71F0	PBBoolOptionItemWidget__GetValue	PBBoolOptionItemWidget	named	P0	1	src_pdata/FUN_14f7260.cpp	ghidra_names.tsv; src_pdata; thunk-callee 0x1524430
+0x15EFEE0	PBArmorManagerComponent__GetCurrentState	PBArmorManagerComponent	named	P0	1	src_pdata/FUN_15efef0.cpp	ghidra_names.tsv; src_pdata; thunk-callee 0x1887600
 0x1667C70	PBGameState__GetLastRoundResult	PBGameState	named	P0	1	src_pdata/FUN_1667c70.cpp	ghidra_names.tsv; src_pdata; thunk-callee 0x1848F80
 0x1673430	PBGameState::K2_SetRoundEventTimerDelegate#body	PBGameState	callee	P0	1	src_pdata/FUN_1673430.cpp	src_pdata; thunk-callee 0x1803910
 0x167A4A0	PBLocalPlayer__OnlyCloseConfirmPage	PBLocalPlayer	named	P0	1	src_pdata/FUN_167a4a0.cpp	ghidra_names.tsv; src_pdata; thunk-callee 0x18232C0,0x18232E0,0x1823300
@@ -10,7 +19,9 @@ rva	name	class	kind	priority	called_by_recompiled_bp	src	evidence
 0x16F3E00	PBButton::SetBrushFromTexture#body	PBButton	callee	P0	1	src_pdata/FUN_16f3e00.cpp	src_pdata; thunk-callee 0x17AD7F0
 0x16F4410	PBHealthHUD::NativeConstruct#body	PBHealthHUD	callee	P0	1	src_pdata/FUN_16f4410.cpp	src_pdata; thunk-callee 0x1808010,0x1808030,0x1808050
 0x16F4B30	PBMeshWidget::SetRelativeTransform#body	PBMeshWidget	callee	P0	1	src_pdata/FUN_16f4b30.cpp	src_pdata; thunk-callee 0x1830AD0
+0x1745C60	PBBoolOptionItemWidget::GetValue#body	PBBoolOptionItemWidget	callee	P0	1	src_pdata/FUN_1745c70.cpp	src_pdata; thunk-callee 0x114DCF0,0x114DDE0,0x114DEA0
 0x175D7D0	PBGameMode::GetModeRuleSetting#body	PBGameMode	callee	P0	1	src_pdata/FUN_175d7d0.cpp	src_pdata; thunk-callee 0x17FED00
+0x175D800	PBCapturableZoneV2::GetOccupationPoint#body	PBCapturableZoneV2	callee	P0	1	src_pdata/FUN_175d800.cpp	src_pdata; thunk-callee 0x185E5E0
 0x1768080	PBSettingWidget::HandleLeaveOptionList#body	PBSettingWidget	callee	P0	1	src_pdata/FUN_1768080.cpp	src_pdata; thunk-callee 0x18620C0,0x18620E0,0x1862100
 0x1775020	PBSoundManager::PauseCurrentBGMusic#body	PBSoundManager	callee	P0	1	src_pdata/FUN_1775020.cpp	src_pdata; thunk-callee 0x186D410,0x186D430
 0x177DF80	PBShowRoomManager::SetViewTarget#body	PBShowRoomManager	callee	P0	1	src_pdata/FUN_177df80.cpp	src_pdata; thunk-callee 0x1862730
@@ -21,7 +32,18 @@ rva	name	class	kind	priority	called_by_recompiled_bp	src	evidence
 0x1830AD0	PBMeshWidget__SetRelativeTransform	PBMeshWidget	thunk-only	P0	1	src_pdata/FUN_1830ad0.cpp	ghidra_names.tsv; src_pdata
 0x1844CA0	PBVehicle__GetPlayerState	PBVehicle	named	P0	1	src_pdata/FUN_1844ca0.cpp	ghidra_names.tsv; src_pdata; thunk-callee 0x1882AC0,0x1882AF0
 0x1864E50	PBSettingWidget::TryBack#body	PBSettingWidget	callee	P0	1	src_pdata/FUN_1864e50.cpp	src_pdata; thunk-callee 0x1863530,0x1863550,0x1863570
-0x86CE50	PBBoolOptionItemWidget::GetValue#body	PBBoolOptionItemWidget	callee	P1	0	src_pdata/FUN_86ce50.cpp	src_pdata; thunk-callee 0x1155E80,0x1156910,0x13401A0
+0x2BAC710	PBBoolOptionItemWidget::GetValue#body	PBBoolOptionItemWidget	callee	P0	1	src_pdata/FUN_2bac710.cpp	src_pdata; thunk-callee 0x1155E10
+0x2BAD6C0	PBBoolOptionItemWidget::GetValue#body	PBBoolOptionItemWidget	callee	P0	1	src_pdata/FUN_2bad6e0.cpp	src_pdata; thunk-callee 0x114DCF0,0x114DDE0,0x114DEA0
+0x2DC1F80	PBBoolOptionItemWidget__GetValue	PBBoolOptionItemWidget	named	P0	1	src_pdata/FUN_2dc1f80.cpp	ghidra_names.tsv; src_pdata; thunk-callee 0x2E0E120
+0x2DC1FD0	PBBoolOptionItemWidget__GetValue	PBBoolOptionItemWidget	named	P0	1	src_pdata/FUN_2dc1fd0.cpp	ghidra_names.tsv; src_pdata; thunk-callee 0x2E0E150
+0x2DC2360	PBBoolOptionItemWidget__GetValue	PBBoolOptionItemWidget	named	P0	1	src_pdata/FUN_2dc2360.cpp	ghidra_names.tsv; src_pdata; thunk-callee 0x2E0E2E0
+0x2DC2440	PBBoolOptionItemWidget__GetValue	PBBoolOptionItemWidget	named	P0	1	src_pdata/FUN_2dc2440.cpp	ghidra_names.tsv; src_pdata; thunk-callee 0x2E129C0
+0x2DC2490	PBBoolOptionItemWidget__GetValue	PBBoolOptionItemWidget	named	P0	1	src_pdata/FUN_2dc2490.cpp	ghidra_names.tsv; src_pdata; thunk-callee 0x2E166A0
+0x2DC24E0	PBBoolOptionItemWidget__GetValue	PBBoolOptionItemWidget	named	P0	1	src_pdata/FUN_2dc24e0.cpp	ghidra_names.tsv; src_pdata; thunk-callee 0x2E1B220
+0x2DC2530	PBBoolOptionItemWidget__GetValue	PBBoolOptionItemWidget	named	P0	1	src_pdata/FUN_2dc2550.cpp	ghidra_names.tsv; src_pdata; thunk-callee 0x2E23F90
+0x2DC2550	PBBoolOptionItemWidget__GetValue	PBBoolOptionItemWidget	named	P0	1	src_pdata/FUN_2dc2550.cpp	ghidra_names.tsv; src_pdata; thunk-callee 0x2E23FC0
+0x2DC25C0	PBBoolOptionItemWidget__GetValue	PBBoolOptionItemWidget	named	P0	1	src_pdata/FUN_2dc25c0.cpp	ghidra_names.tsv; src_pdata; thunk-callee 0x2E2E650,0x2E2E690
+0x2DC2610	PBBoolOptionItemWidget__GetValue	PBBoolOptionItemWidget	named	P0	1	src_pdata/FUN_2dc2610.cpp	ghidra_names.tsv; src_pdata; thunk-callee 0x2E34F30
 0x8849F0	PBGameplayAbilityBase::MakeEffectContainerSpec#body	PBGameplayAbilityBase	callee	P1	0	src_pdata/FUN_8849f0.cpp	src_pdata; thunk-callee 0x17FB020,0x17FB2B0
 0x8BE2B0	PBWeapon::GetPBWeaponPartSaveConfig#body	PBWeapon	callee	P1	0	src_pdata/FUN_8be2b0.cpp	src_pdata; thunk-callee 0x18877B0,0x29092D0,0x2909750
 0x8DC150	PBGameMode::GetMatchResultInfo#body	PBGameMode	callee	P1	0	src_pdata/FUN_8dc150.cpp	src_pdata; thunk-callee 0x17F51A0,0x17F6970,0x17F6990
@@ -32,7 +54,6 @@ rva	name	class	kind	priority	called_by_recompiled_bp	src	evidence
 0xA77210	PBAirLockHatch__CloseHatch	PBAirLockHatch	thunk-only	P1	0	src_pdata/FUN_a77260.cpp	ghidra_names.tsv; src_pdata
 0xA77230	PBProjectile__OnRep_IsDisabled	PBProjectile	thunk-only	P1	0	src_pdata/FUN_a77260.cpp	ghidra_names.tsv; src_pdata
 0xAFE9B0	PBTargetType::GetTargets#body	PBTargetType	callee	P1	0	src_pdata/FUN_afe9b0.cpp	src_pdata; thunk-callee 0x1877B00
-0xB01EB0	PBBoolOptionItemWidget::GetValue#body	PBBoolOptionItemWidget	callee	P1	0	src_pdata/FUN_b01eb0.cpp	src_pdata; thunk-callee 0x1155C30
 0xB3C6A0	PBCareerManager::GetLastPostMatchSettlementData#body	PBCareerManager	callee	P1	0	src_pdata/FUN_b3c6a0.cpp	src_pdata; thunk-callee 0x17ACE70
 0xBBCB20	PBEnumOptionItemWidget::SetValue#body	PBEnumOptionItemWidget	callee	P1	0	src_pdata/FUN_bbcb20.cpp	src_pdata; thunk-callee 0x11579D0
 0xC0B8B0	PBGameInstance::GetAllPlayerScoreInfo#body	PBGameInstance	callee	P1	0	src_pdata/FUN_c0b8b0.cpp	src_pdata; thunk-callee 0x17F4DF0
@@ -42,13 +63,11 @@ rva	name	class	kind	priority	called_by_recompiled_bp	src	evidence
 0x10665B0	PBHelmetHUD_WeaponDeployed::SetCurrentDeployedWeapon#body	PBHelmetHUD_WeaponDeployed	callee	P1	0	src_pdata/FUN_10665c0.cpp	src_pdata; thunk-callee 0x18086D0
 0x1148100	PBUserObject::SetDisplayName#body	PBUserObject	callee	P1	0	src_pdata/FUN_1148130.cpp	src_pdata; thunk-callee 0x114EAA0
 0x1148120	PBUserObject::SetDisplayName#body	PBUserObject	callee	P1	0	src_pdata/FUN_1148130.cpp	src_pdata; thunk-callee 0x115B650
-0x114DCF0	PBBoolOptionItemWidget__GetValue	PBBoolOptionItemWidget	thunk-only	P1	0	src_pdata/FUN_114dcf0.cpp	ghidra_names.tsv; src_pdata
 0x114F380	PBEnumOptionItemWidget__SetValue	PBEnumOptionItemWidget	thunk-only	P1	0	src_pdata/FUN_114f380.cpp	ghidra_names.tsv; src_pdata
 0x1151310	PBEnumOptionItemWidget::SetValue#body	PBEnumOptionItemWidget	callee	P1	0	src_pdata/FUN_1151310.cpp	src_pdata; thunk-callee 0x11576C0
 0x11513A0	PBEnumOptionItemWidget::SetValue#body	PBEnumOptionItemWidget	callee	P1	0	src_pdata/FUN_11513a0.cpp	src_pdata; thunk-callee 0x11579D0
 0x1151430	PBEnumOptionItemWidget::SetValue#body	PBEnumOptionItemWidget	callee	P1	0	src_pdata/FUN_1151430.cpp	src_pdata; thunk-callee 0x1157B20
 0x11518E0	PBEnumOptionItemWidget::SetValue#body	PBEnumOptionItemWidget	callee	P1	0	src_pdata/FUN_11518e0.cpp	src_pdata; thunk-callee 0x11576C0
-0x1155E80	PBBoolOptionItemWidget__GetValue	PBBoolOptionItemWidget	thunk-only	P1	0	src_pdata/FUN_1155e80.cpp	ghidra_names.tsv; src_pdata
 0x11576C0	PBEnumOptionItemWidget__SetValue	PBEnumOptionItemWidget	thunk-only	P1	0	src_pdata/FUN_11576c0.cpp	ghidra_names.tsv; src_pdata
 0x122E220	PBRadioButtonOptionInterface::SelectOption#body	PBRadioButtonOptionInterface	callee	P1	0	src_pdata/FUN_122e220.cpp	src_pdata; thunk-callee 0x1232BF0
 0x1467AC0	PBHelmetHUD_MiniMap::GetLastCaptureInfoNodeMap#body	PBHelmetHUD_MiniMap	callee	P1	0	src_pdata/FUN_1467ac0.cpp	src_pdata; thunk-callee 0x1807F20
@@ -550,7 +569,6 @@ rva	name	class	kind	priority	called_by_recompiled_bp	src	evidence
 0x1740BC0	PBEvent_WeaponFire::TriggerWeaponFireEvent#body	PBEvent_WeaponFire	callee	P1	0	src_pdata/FUN_1740bc0.cpp	src_pdata; thunk-callee 0x17E6A40
 0x1740C70	PBEvent_ZeroHealth::TriggerZeroHealthEvent#body	PBEvent_ZeroHealth	callee	P1	0	src_pdata/FUN_1740ca0.cpp	src_pdata; thunk-callee 0x17E6AD0
 0x1740D10	PBStateMachineManagerBase::UnregisterDelegate#body	PBStateMachineManagerBase	callee	P1	0	src_pdata/FUN_1740d10.cpp	src_pdata; thunk-callee 0x1872D90
-0x1745C60	PBBoolOptionItemWidget::GetValue#body	PBBoolOptionItemWidget	callee	P1	0	src_pdata/FUN_1745c70.cpp	src_pdata; thunk-callee 0x114DCF0,0x114DDE0,0x114DEA0
 0x174C060	PBFriendManager::AddFriend#body	PBFriendManager	callee	P1	0	src_pdata/FUN_174c060.cpp	src_pdata; thunk-callee 0x17F4670
 0x174C410	ProjectBoundaryUserSettings::ApplyAdjustSoundVolume#body	ProjectBoundaryUserSettings	callee	P1	0	src_pdata/FUN_174c410.cpp	src_pdata; thunk-callee 0x189ADB0
 0x174EDF0	PBPartyManager::BP_InviteToParty#body	PBPartyManager	callee	P1	0	src_pdata/FUN_174edf0.cpp	src_pdata; thunk-callee 0x1839F30
@@ -590,7 +608,6 @@ rva	name	class	kind	priority	called_by_recompiled_bp	src	evidence
 0x175D1B0	PBGameplayStatics::GetLocalTeamID#body	PBGameplayStatics	callee	P1	0	src_pdata/FUN_175d1b0.cpp	src_pdata; thunk-callee 0x17FEA10
 0x175D230	PBGameplayStatics::GetModeInfoAboutTheModeCurrentlyBeingPlayed#body	PBGameplayStatics	callee	P1	0	src_pdata/FUN_175d230.cpp	src_pdata; thunk-callee 0x17FEAA0
 0x175D300	PBGameplayStatics::GetModeInfoFromGameModeClass#body	PBGameplayStatics	callee	P1	0	src_pdata/FUN_175d300.cpp	src_pdata; thunk-callee 0x17FEBD0
-0x175D800	PBCapturableZoneV2::GetOccupationPoint#body	PBCapturableZoneV2	callee	P1	0	src_pdata/FUN_175d800.cpp	src_pdata; thunk-callee 0x185E5E0
 0x175F3D0	PBQuestManager::GetQuest#body	PBQuestManager	callee	P1	0	src_pdata/FUN_175f3d0.cpp	src_pdata; thunk-callee 0x185A190
 0x175FD30	PBEndGameScrollBox::CancelDescendantIntoView#body	PBEndGameScrollBox	callee	P1	0	src_pdata/FUN_175fd30.cpp	src_pdata; thunk-callee 0x17DF8D0,0x17DF8F0,0x17DF910
 0x1760740	PBUserManager::GetUserObjectByPlatformId_BP#body	PBUserManager	callee	P1	0	src_pdata/FUN_1760740.cpp	src_pdata; thunk-callee 0x1882C70
@@ -661,26 +678,14 @@ rva	name	class	kind	priority	called_by_recompiled_bp	src	evidence
 0x179D510	PBAimingComponent__GetAimingTarget	PBAimingComponent	thunk-only	P1	0	src_pdata/FUN_179d540.cpp	ghidra_names.tsv; src_pdata
 0x179D540	PBAIController__GetGenericTeamId	PBAIController	thunk-only	P1	0	src_pdata/FUN_179d540.cpp	ghidra_names.tsv; src_pdata
 0x179D5F0	PBAimingComponent__HasTarget	PBAimingComponent	thunk-only	P1	0	src_pdata/FUN_179d620.cpp	ghidra_names.tsv; src_pdata
-0x17A2FD0	PBAttachables__GetAttachableType	PBAttachables	thunk-only	P1	0	src_pdata/FUN_17a30a0.cpp	ghidra_names.tsv; src_pdata
 0x17A2FF0	PBArmoryManager__GetCoin	PBArmoryManager	thunk-only	P1	0	src_pdata/FUN_17a30a0.cpp	ghidra_names.tsv; src_pdata
-0x17A3010	PBArmorManagerComponent__GetCurrentState	PBArmorManagerComponent	thunk-only	P1	0	src_pdata/FUN_17a30a0.cpp	ghidra_names.tsv; src_pdata
-0x17A3030	PBArmorManagerComponent__GetHealth	PBArmorManagerComponent	thunk-only	P1	0	src_pdata/FUN_17a30a0.cpp	ghidra_names.tsv; src_pdata
-0x17A3050	PBArmorManagerComponent__GetHealthPercent	PBArmorManagerComponent	thunk-only	P1	0	src_pdata/FUN_17a30a0.cpp	ghidra_names.tsv; src_pdata
 0x17A3100	PBArmoryManager__GetUnlockPoint	PBArmoryManager	thunk-only	P1	0	src_pdata/FUN_17a3140.cpp	ghidra_names.tsv; src_pdata
-0x17A3200	PBArmorManagerComponent__IsNormal	PBArmorManagerComponent	thunk-only	P1	0	src_pdata/FUN_17a3230.cpp	ghidra_names.tsv; src_pdata
 0x17A3AC0	PBBenchmarkResultWidget__SetSystemInfo	PBBenchmarkResultWidget	thunk-only	P1	0	src_pdata/FUN_17a3ac0.cpp	ghidra_names.tsv; src_pdata
-0x17A7C20	PBBoolOptionItemWidget__GetValue	PBBoolOptionItemWidget	thunk-only	P1	0	src_pdata/FUN_17a7c60.cpp	ghidra_names.tsv; src_pdata
 0x17A8126	PBBrakingModule::ServerActivateBraking#body	PBBrakingModule	callee	P1	0	src_pdata/FUN_17a80d0.cpp	src_pdata; thunk-callee 0x17A8030,0x17A8080
 0x17A815F	PBBrakingModule::ServerActivateBraking#body	PBBrakingModule	callee	P1	0	src_pdata/FUN_17a80d0.cpp	src_pdata; thunk-callee 0x17A8030,0x17A8080
 0x17A819D	PBBrakingModule::ServerActivateBraking#body	PBBrakingModule	callee	P1	0	src_pdata/FUN_17a80d0.cpp	src_pdata; thunk-callee 0x17A8030,0x17A8080
 0x17A8231	PBBrakingModule::ServerActivateBraking#body	PBBrakingModule	callee	P1	0	src_pdata/FUN_17a80d0.cpp	src_pdata; thunk-callee 0x17A8030,0x17A8080
 0x17AC900	PBButton__AsyncSetBrushFromSoftTexture	PBButton	thunk-only	P1	0	src_pdata/FUN_17ac900.cpp	ghidra_names.tsv; src_pdata
-0x17ACD60	PBCapturableZoneV2__GetContested	PBCapturableZoneV2	thunk-only	P1	0	src_pdata/FUN_17acd80.cpp	ghidra_names.tsv; src_pdata
-0x17ACED0	PBCapturableZoneV2__GetOccupationCampID	PBCapturableZoneV2	thunk-only	P1	0	src_pdata/FUN_17acf50.cpp	ghidra_names.tsv; src_pdata
-0x17ACEF0	PBCapturableZoneV2__GetOccupationPoint	PBCapturableZoneV2	thunk-only	P1	0	src_pdata/FUN_17acf50.cpp	ghidra_names.tsv; src_pdata
-0x17ACF10	PBCapturableZoneV2__GetOccupyingCampID	PBCapturableZoneV2	thunk-only	P1	0	src_pdata/FUN_17acf50.cpp	ghidra_names.tsv; src_pdata
-0x17ACF30	PBCapturableZoneV2__GetZoneID	PBCapturableZoneV2	thunk-only	P1	0	src_pdata/FUN_17acf50.cpp	ghidra_names.tsv; src_pdata
-0x17ACFF0	PBCapFlagWidget__IsInFlagBase	PBCapFlagWidget	thunk-only	P1	0	src_pdata/FUN_17ad020.cpp	ghidra_names.tsv; src_pdata
 0x17AD9E0	PBBulletHoleDisplayingComponent__SpawnBulletHoleOnScreen	PBBulletHoleDisplayingComponent	thunk-only	P1	0	src_pdata/FUN_17ad9e0.cpp	ghidra_names.tsv; src_pdata
 0x17B9500	PBCharacter__CanADS	PBCharacter	thunk-only	P1	0	src_pdata/FUN_17b9500.cpp	ghidra_names.tsv; src_pdata
 0x17B9BA0	PBCatchingModule__ClientCancelPreparationOfLaunchHook	PBCatchingModule	thunk-only	P1	0	src_pdata/FUN_17b9c00.cpp	ghidra_names.tsv; src_pdata
@@ -715,15 +720,10 @@ rva	name	class	kind	priority	called_by_recompiled_bp	src	evidence
 0x17BA660	PBCarriedObject__GetCurrentActorStatus	PBCarriedObject	thunk-only	P1	0	src_pdata/FUN_17ba720.cpp	ghidra_names.tsv; src_pdata
 0x17BA6A0	PBCharacter__GetCurrentCharacterStatus	PBCharacter	thunk-only	P1	0	src_pdata/FUN_17ba720.cpp	ghidra_names.tsv; src_pdata
 0x17BA6C0	PBCharacter__GetCurrentEMPTolerance	PBCharacter	thunk-only	P1	0	src_pdata/FUN_17ba720.cpp	ghidra_names.tsv; src_pdata
-0x17BA700	PBCharacter__GetCurrentMobilityModule	PBCharacter	thunk-only	P1	0	src_pdata/FUN_17ba720.cpp	ghidra_names.tsv; src_pdata
 0x17BA750	PBCharacter__GetCurrentStunEndurace	PBCharacter	thunk-only	P1	0	src_pdata/FUN_17ba900.cpp	ghidra_names.tsv; src_pdata
 0x17BA790	PBCharacter__GetCurrentStunEnduracePercentage	PBCharacter	thunk-only	P1	0	src_pdata/FUN_17ba900.cpp	ghidra_names.tsv; src_pdata
-0x17BA7D0	PBCharacter__GetCurrentSurfaceCatchingStatus	PBCharacter	thunk-only	P1	0	src_pdata/FUN_17ba900.cpp	ghidra_names.tsv; src_pdata
-0x17BA7F0	PBCharacter__GetCurrentVehicle	PBCharacter	thunk-only	P1	0	src_pdata/FUN_17ba900.cpp	ghidra_names.tsv; src_pdata
-0x17BA830	PBCharacter__GetDashCurrentState	PBCharacter	thunk-only	P1	0	src_pdata/FUN_17ba900.cpp	ghidra_names.tsv; src_pdata
 0x17BA850	PBCharacter__GetDistanceToFloorCache	PBCharacter	thunk-only	P1	0	src_pdata/FUN_17ba900.cpp	ghidra_names.tsv; src_pdata
 0x17BA870	PBCharacter__GetDistanceToFloorRotateCache	PBCharacter	thunk-only	P1	0	src_pdata/FUN_17ba900.cpp	ghidra_names.tsv; src_pdata
-0x17BA8E0	PBCharacter__GetFixAirTightnessProcess	PBCharacter	thunk-only	P1	0	src_pdata/FUN_17ba900.cpp	ghidra_names.tsv; src_pdata
 0x17BA900	PBAIController__GetGenericTeamId	PBAIController	thunk-only	P1	0	src_pdata/FUN_17ba900.cpp	ghidra_names.tsv; src_pdata
 0x17BA940	PBCharacter__GetHasCatchingCooledDown	PBCharacter	thunk-only	P1	0	src_pdata/FUN_17baa10.cpp	ghidra_names.tsv; src_pdata
 0x17BA970	PBCatchingModule__GetHintPosition	PBCatchingModule	thunk-only	P1	0	src_pdata/FUN_17baa10.cpp	ghidra_names.tsv; src_pdata
@@ -747,7 +747,6 @@ rva	name	class	kind	priority	called_by_recompiled_bp	src	evidence
 0x17BADC0	PBCharacter__GetMovementInput	PBCharacter	thunk-only	P1	0	src_pdata/FUN_17badf0.cpp	ghidra_names.tsv; src_pdata
 0x17BAF00	PBCharacter__GetOutOfWorldurviveTime	PBCharacter	thunk-only	P1	0	src_pdata/FUN_17baf20.cpp	ghidra_names.tsv; src_pdata
 0x17BAF80	PBCharacter__GetRightHand	PBCharacter	thunk-only	P1	0	src_pdata/FUN_17bafc0.cpp	ghidra_names.tsv; src_pdata
-0x17BAFA0	PBCharacter__GetSaviorPlayerState	PBCharacter	thunk-only	P1	0	src_pdata/FUN_17bafc0.cpp	ghidra_names.tsv; src_pdata
 0x17BAFC0	PBCharacter__GetSurfaceCatchingConfig	PBCharacter	thunk-only	P1	0	src_pdata/FUN_17bafc0.cpp	ghidra_names.tsv; src_pdata
 0x17BB070	PBCharacter__GetWallAttachPoint	PBCharacter	thunk-only	P1	0	src_pdata/FUN_17bb0d0.cpp	ghidra_names.tsv; src_pdata
 0x17BB0A0	PBCharacter__GetWallAttachRotation	PBCharacter	thunk-only	P1	0	src_pdata/FUN_17bb0d0.cpp	ghidra_names.tsv; src_pdata
@@ -757,7 +756,6 @@ rva	name	class	kind	priority	called_by_recompiled_bp	src	evidence
 0x17BB540	PBCharacter__IsCatchedDestructibleMesh	PBCharacter	thunk-only	P1	0	src_pdata/FUN_17bb660.cpp	ghidra_names.tsv; src_pdata
 0x17BB580	PBCharacter__IsCatchedStatic	PBCharacter	thunk-only	P1	0	src_pdata/FUN_17bb660.cpp	ghidra_names.tsv; src_pdata
 0x17BB5C0	PBCharacter__IsCatchedStaticMesh	PBCharacter	thunk-only	P1	0	src_pdata/FUN_17bb660.cpp	ghidra_names.tsv; src_pdata
-0x17BB600	PBCharacter__IsCaught	PBCharacter	thunk-only	P1	0	src_pdata/FUN_17bb660.cpp	ghidra_names.tsv; src_pdata
 0x17BB630	PBCharacter__IsDashed	PBCharacter	thunk-only	P1	0	src_pdata/FUN_17bb660.cpp	ghidra_names.tsv; src_pdata
 0x17BB6C0	PBCarriedComponent__IsDropAllowed	PBCarriedComponent	thunk-only	P1	0	src_pdata/FUN_17bb6c0.cpp	ghidra_names.tsv; src_pdata
 0x17BB6F0	PBCharacter__IsEMPEffectState	PBCharacter	thunk-only	P1	0	src_pdata/FUN_17bb730.cpp	ghidra_names.tsv; src_pdata
@@ -768,7 +766,6 @@ rva	name	class	kind	priority	called_by_recompiled_bp	src	evidence
 0x17BBA50	PBCharacter__IsMeleeDashed	PBCharacter	thunk-only	P1	0	src_pdata/FUN_17bbac0.cpp	ghidra_names.tsv; src_pdata
 0x17BBA80	PBCharacter__IsMoveRelatively	PBCharacter	thunk-only	P1	0	src_pdata/FUN_17bbac0.cpp	ghidra_names.tsv; src_pdata
 0x17BBAC0	PBCarriedComponent__IsPickupAllowed	PBCarriedComponent	thunk-only	P1	0	src_pdata/FUN_17bbac0.cpp	ghidra_names.tsv; src_pdata
-0x17BBB20	PBCharacter__IsSnapping	PBCharacter	thunk-only	P1	0	src_pdata/FUN_17bbb50.cpp	ghidra_names.tsv; src_pdata
 0x17BC3D0	PBCharacter__OnDetached	PBCharacter	thunk-only	P1	0	src_pdata/FUN_17bc3f0.cpp	ghidra_names.tsv; src_pdata
 0x17BC970	PBCarriedComponent__OnRep_CarriedActorStatus	PBCarriedComponent	thunk-only	P1	0	src_pdata/FUN_17bc970.cpp	ghidra_names.tsv; src_pdata
 0x17BD97B	PBCatchingModule::ServerCancelPreparationOfLaunchHook#body	PBCatchingModule	callee	P1	0	src_pdata/FUN_17bd930.cpp	src_pdata; thunk-callee 0x17BD870,0x17BD8C0
@@ -828,7 +825,6 @@ rva	name	class	kind	priority	called_by_recompiled_bp	src	evidence
 0x17E66F0	PBEvent_MatchEnd__TriggerMatchEndEvent	PBEvent_MatchEnd	thunk-only	P1	0	src_pdata/FUN_17e66f0.cpp	ghidra_names.tsv; src_pdata
 0x17EFEE8	PBFieldModManager::GetCharacterDefinitionIDScopeInTheMatch#body	PBFieldModManager	callee	P1	0	src_pdata/FUN_17efe90.cpp	src_pdata; thunk-callee 0x17EFE50
 0x17F0040	PBFieldModManager__GetSelectItemType	PBFieldModManager	thunk-only	P1	0	src_pdata/FUN_17f00a0.cpp	ghidra_names.tsv; src_pdata
-0x17F0060	PBFieldModManager__GetSelectingCharacterMaxOwnedQuota	PBFieldModManager	thunk-only	P1	0	src_pdata/FUN_17f00a0.cpp	ghidra_names.tsv; src_pdata
 0x17F3390	PBGameMode::GetMatchResultInfo#body	PBGameMode	callee	P1	0	src_pdata/FUN_17f3390.cpp	src_pdata; thunk-callee 0x17F51A0
 0x17F4850	PBGameMode__CanDealDamage	PBGameMode	thunk-only	P1	0	src_pdata/FUN_17f4850.cpp	ghidra_names.tsv; src_pdata
 0x17F4920	PBGameMode__CanRoundLoopStart	PBGameMode	thunk-only	P1	0	src_pdata/FUN_17f4920.cpp	ghidra_names.tsv; src_pdata
@@ -839,7 +835,6 @@ rva	name	class	kind	priority	called_by_recompiled_bp	src	evidence
 0x17F4FD0	PBFlippingBook__GetBookItems	PBFlippingBook	thunk-only	P1	0	src_pdata/FUN_17f4fd0.cpp	ghidra_names.tsv; src_pdata
 0x17F56A3	PBGameMode::GetRoundResult#body	PBGameMode	callee	P1	0	src_pdata/FUN_17f5647.cpp	src_pdata; thunk-callee 0x17F5640
 0x17F571F	PBGameMode::GetRoundResult#body	PBGameMode	callee	P1	0	src_pdata/FUN_17f56ea.cpp	src_pdata; thunk-callee 0x17F5640
-0x17F59A0	PBFlippingBook__IsFirstPage	PBFlippingBook	thunk-only	P1	0	src_pdata/FUN_17f59d0.cpp	ghidra_names.tsv; src_pdata
 0x17F5A70	PBFlippingBook__IsLastPage	PBFlippingBook	thunk-only	P1	0	src_pdata/FUN_17f5aa0.cpp	ghidra_names.tsv; src_pdata
 0x17F5B00	PBGameMode__IsRoundInProgress	PBGameMode	thunk-only	P1	0	src_pdata/FUN_17f5b00.cpp	ghidra_names.tsv; src_pdata
 0x17F5B30	PBGameMode__IsRoundInRoleSelection	PBGameMode	thunk-only	P1	0	src_pdata/FUN_17f5b30.cpp	ghidra_names.tsv; src_pdata
@@ -861,26 +856,18 @@ rva	name	class	kind	priority	called_by_recompiled_bp	src	evidence
 0x17FAC10	PBGameplayAbilityBase__ApplyEffectContainerSpec	PBGameplayAbilityBase	thunk-only	P1	0	src_pdata/FUN_17fac10.cpp	ghidra_names.tsv; src_pdata
 0x17FB2B0	PBGameplayAbilityBase__MakeEffectContainerSpecFromContainer	PBGameplayAbilityBase	thunk-only	P1	0	src_pdata/FUN_17fb2b0.cpp	ghidra_names.tsv; src_pdata
 0x17FBC30	PBGameplayStatics::GetModeInfoAboutTheModeCurrentlyBeingPlayed#body	PBGameplayStatics	callee	P1	0	src_pdata/FUN_17fbc30.cpp	src_pdata; thunk-callee 0x17FEAA0,0x17FEBD0
-0x1802D70	PBGameState__GetCurrentGameModeEnum	PBGameState	thunk-only	P1	0	src_pdata/FUN_1802d90.cpp	ghidra_names.tsv; src_pdata
 0x1802D90	PBGameState__GetCurrentMyGameResult	PBGameState	thunk-only	P1	0	src_pdata/FUN_1802d90.cpp	ghidra_names.tsv; src_pdata
 0x1802DC0	PBGameState__GetCurrentPlayingMapAliasName	PBGameState	thunk-only	P1	0	src_pdata/FUN_1802de0.cpp	ghidra_names.tsv; src_pdata
 0x1802DE0	PBGameState__GetCurrentPlayingMapNameText	PBGameState	thunk-only	P1	0	src_pdata/FUN_1802de0.cpp	ghidra_names.tsv; src_pdata
 0x1802E70	PBGameState__GetCurrentRoundGoalScore	PBGameState	thunk-only	P1	0	src_pdata/FUN_1802ed0.cpp	ghidra_names.tsv; src_pdata
-0x1803060	PBGameState__GetMatchGoalScore	PBGameState	thunk-only	P1	0	src_pdata/FUN_1803080.cpp	ghidra_names.tsv; src_pdata
 0x1803080	PBGameState__GetMatchResult	PBGameState	thunk-only	P1	0	src_pdata/FUN_1803080.cpp	ghidra_names.tsv; src_pdata
 0x18031A2	PBGameState::GetMatchResult#body	PBGameState	callee	P1	0	src_pdata/FUN_180314b.cpp	src_pdata; thunk-callee 0x1803080
 0x18031BB	PBGameState::GetMatchResult#body	PBGameState	callee	P1	0	src_pdata/FUN_18031bb.cpp	src_pdata; thunk-callee 0x1803080
 0x18031E0	PBGameState__GetMemberIconList	PBGameState	thunk-only	P1	0	src_pdata/FUN_18031e0.cpp	ghidra_names.tsv; src_pdata
-0x1803270	PBGameState__GetPBGameEventManager	PBGameState	thunk-only	P1	0	src_pdata/FUN_1803290.cpp	ghidra_names.tsv; src_pdata
 0x180346E	PBGameState::GetRealtimeAchievementArray#body	PBGameState	callee	P1	0	src_pdata/FUN_1803362.cpp	src_pdata; thunk-callee 0x1803330
-0x18036A0	PBGameState__IsTimerPaused	PBGameState	thunk-only	P1	0	src_pdata/FUN_18036c0.cpp	ghidra_names.tsv; src_pdata
 0x1804190	PBGameState__SortPlayerState	PBGameState	thunk-only	P1	0	src_pdata/FUN_1804190.cpp	ghidra_names.tsv; src_pdata
-0x1807EE0	PBHelmetHUD_MiniMap__GetFriendAppearDistLimit	PBHelmetHUD_MiniMap	thunk-only	P1	0	src_pdata/FUN_1807f20.cpp	ghidra_names.tsv; src_pdata
-0x1807F00	PBHelmetHUD_MiniMap__GetIsFriendAppearDistLimit	PBHelmetHUD_MiniMap	thunk-only	P1	0	src_pdata/FUN_1807f20.cpp	ghidra_names.tsv; src_pdata
-0x1807FF0	PBHelmetHUD_MiniMap__GetMinimapsHalfSize	PBHelmetHUD_MiniMap	thunk-only	P1	0	src_pdata/FUN_1808090.cpp	ghidra_names.tsv; src_pdata
 0x180F6E0	PBItemCSTM_Base__EditItem	PBItemCSTM_Base	thunk-only	P1	0	src_pdata/FUN_180f720.cpp	ghidra_names.tsv; src_pdata
 0x180F700	PBItemCSTM_Base__EquipItem	PBItemCSTM_Base	thunk-only	P1	0	src_pdata/FUN_180f720.cpp	ghidra_names.tsv; src_pdata
-0x180F7B0	PBInteractibleObjectBase__GetEventType	PBInteractibleObjectBase	thunk-only	P1	0	src_pdata/FUN_180f7d0.cpp	ghidra_names.tsv; src_pdata
 0x1810270	PBItemCSTM_Base__PreviewItem	PBItemCSTM_Base	thunk-only	P1	0	src_pdata/FUN_1810290.cpp	ghidra_names.tsv; src_pdata
 0x1810500	PBInventoryDataCompareWidget__RefreshCompareData_Weapon	PBInventoryDataCompareWidget	thunk-only	P1	0	src_pdata/FUN_1810500.cpp	ghidra_names.tsv; src_pdata
 0x1810AD0	PBItemCSTM_Base__UnlockItem	PBItemCSTM_Base	thunk-only	P1	0	src_pdata/FUN_1810b20.cpp	ghidra_names.tsv; src_pdata
@@ -890,17 +877,12 @@ rva	name	class	kind	priority	called_by_recompiled_bp	src	evidence
 0x18191A0	PBLauncher__GetSavedData	PBLauncher	thunk-only	P1	0	src_pdata/FUN_18191d0.cpp	ghidra_names.tsv; src_pdata
 0x1819390	PBLauncher__HasAmmoInClip	PBLauncher	thunk-only	P1	0	src_pdata/FUN_18194e0.cpp	ghidra_names.tsv; src_pdata
 0x18193C0	PBLauncher__HasInfiniteAmmo	PBLauncher	thunk-only	P1	0	src_pdata/FUN_18194e0.cpp	ghidra_names.tsv; src_pdata
-0x18193F0	PBLauncher__IsDeloyingOrDeployed	PBLauncher	thunk-only	P1	0	src_pdata/FUN_18194e0.cpp	ghidra_names.tsv; src_pdata
-0x1819420	PBLauncher__IsDeploying	PBLauncher	thunk-only	P1	0	src_pdata/FUN_18194e0.cpp	ghidra_names.tsv; src_pdata
-0x1819480	PBLauncher__IsStandby	PBLauncher	thunk-only	P1	0	src_pdata/FUN_18194e0.cpp	ghidra_names.tsv; src_pdata
-0x18194B0	PBLauncher__IsUndeploying	PBLauncher	thunk-only	P1	0	src_pdata/FUN_18194e0.cpp	ghidra_names.tsv; src_pdata
 0x181A0E0	PBInputTipsImage__SetInputName	PBInputTipsImage	thunk-only	P1	0	src_pdata/FUN_181a0e0.cpp	ghidra_names.tsv; src_pdata
 0x181A13F	PBLauncher::ServerOnReoload#body	PBLauncher	callee	P1	0	src_pdata/FUN_181a0e0.cpp	src_pdata; thunk-callee 0x1819EB0,0x1819F00,0x1819F50
 0x181A192	PBLauncher::ServerOnStartFire#body	PBLauncher	callee	P1	0	src_pdata/FUN_181a0e0.cpp	src_pdata; thunk-callee 0x1819F00,0x1819F50,0x1819FA0
 0x181EC90	PBDailyLoginActivityPageWidget__RefreshLoginActivityInfo	PBDailyLoginActivityPageWidget	thunk-only	P1	0	src_pdata/FUN_181ec90.cpp	ghidra_names.tsv; src_pdata
 0x181EDF5	PBLGM_SmallMissile::ServerLostTarget#body	PBLGM_SmallMissile	callee	P1	0	src_pdata/FUN_181eda0.cpp	src_pdata; thunk-callee 0x181ED50
 0x1822A00	PBLobbyState__GetLobbyMember	PBLobbyState	thunk-only	P1	0	src_pdata/FUN_1822a00.cpp	ghidra_names.tsv; src_pdata
-0x1822B00	PBLocalPlayer__GetLocalUserObject	PBLocalPlayer	thunk-only	P1	0	src_pdata/FUN_1822b20.cpp	ghidra_names.tsv; src_pdata
 0x1823040	PBLobbyState__IsMember	PBLobbyState	thunk-only	P1	0	src_pdata/FUN_1823040.cpp	ghidra_names.tsv; src_pdata
 0x1826F10	PBMarker__GetLastLocation	PBMarker	thunk-only	P1	0	src_pdata/FUN_1826f40.cpp	ghidra_names.tsv; src_pdata
 0x1826F40	PBMarkableComponent__GetLocation	PBMarkableComponent	thunk-only	P1	0	src_pdata/FUN_1826f40.cpp	ghidra_names.tsv; src_pdata
@@ -920,7 +902,6 @@ rva	name	class	kind	priority	called_by_recompiled_bp	src	evidence
 0x182BD17	PBMatchmakingRegionList::OnRegionsForMatchmakingUpdated#body	PBMatchmakingRegionList	callee	P1	0	src_pdata/FUN_182bcb6.cpp	src_pdata; thunk-callee 0x182BCB0
 0x182BDA5	PBMatchmakingRegionList::OnRegionsForMatchmakingUpdated#body	PBMatchmakingRegionList	callee	P1	0	src_pdata/FUN_182bd48.cpp	src_pdata; thunk-callee 0x182BCB0
 0x182BDBC	PBMatchmakingRegionList::OnRegionsForMatchmakingUpdated#body	PBMatchmakingRegionList	callee	P1	0	src_pdata/FUN_182bdbc.cpp	src_pdata; thunk-callee 0x182BCB0
-0x1830640	PBMeshWidget__GetUserWidget	PBMeshWidget	thunk-only	P1	0	src_pdata/FUN_1830660.cpp	ghidra_names.tsv; src_pdata
 0x1830850	PBModeRule__ReadyToEndRound	PBModeRule	thunk-only	P1	0	src_pdata/FUN_1830850.cpp	ghidra_names.tsv; src_pdata
 0x1833110	PBOptions::GetCurrentDeviceKeysOfInput#body	PBOptions	callee	P1	0	src_pdata/FUN_1833110.cpp	src_pdata; thunk-callee 0x1834040,0x1834520,0x1834620
 0x1833EB0	PBOptionBaseWidget__CancelSelect	PBOptionBaseWidget	thunk-only	P1	0	src_pdata/FUN_1833ed0.cpp	ghidra_names.tsv; src_pdata
@@ -947,12 +928,8 @@ rva	name	class	kind	priority	called_by_recompiled_bp	src	evidence
 0x1841EC0	PBPlayerController__ClientStartRoleSelection	PBPlayerController	thunk-only	P1	0	src_pdata/FUN_1841f20.cpp	ghidra_names.tsv; src_pdata
 0x1841EE0	PBPlayerController__ClientStartShowingMatchResult	PBPlayerController	thunk-only	P1	0	src_pdata/FUN_1841f20.cpp	ghidra_names.tsv; src_pdata
 0x1841F00	PBPlayerController__ClientStartWaitingToJoin	PBPlayerController	thunk-only	P1	0	src_pdata/FUN_1841f20.cpp	ghidra_names.tsv; src_pdata
-0x18425A0	PBPlayerController__GetAimingAssist	PBPlayerController	thunk-only	P1	0	src_pdata/FUN_1842630.cpp	ghidra_names.tsv; src_pdata
 0x18425C0	PBPlayerController__GetCameraAcceleration	PBPlayerController	thunk-only	P1	0	src_pdata/FUN_1842630.cpp	ghidra_names.tsv; src_pdata
-0x18425F0	PBPlayerController__GetCameraAccelerationDefault	PBPlayerController	thunk-only	P1	0	src_pdata/FUN_1842630.cpp	ghidra_names.tsv; src_pdata
-0x1842610	PBPlayerController__GetCameraAccelerationMax	PBPlayerController	thunk-only	P1	0	src_pdata/FUN_1842630.cpp	ghidra_names.tsv; src_pdata
 0x1842770	PBAIController__GetGenericTeamId	PBAIController	thunk-only	P1	0	src_pdata/FUN_1842770.cpp	ghidra_names.tsv; src_pdata
-0x18427E0	PBPlayerController__GetOnDeathBlendTime	PBPlayerController	thunk-only	P1	0	src_pdata/FUN_1842800.cpp	ghidra_names.tsv; src_pdata
 0x18429C0	PBPlayerController__IsQuickRespawnEnable	PBPlayerController	thunk-only	P1	0	src_pdata/FUN_18429f0.cpp	ghidra_names.tsv; src_pdata
 0x184332B	PBPlayerController::ServerCancelRoleSelection#body	PBPlayerController	callee	P1	0	src_pdata/FUN_18432d0.cpp	src_pdata; thunk-callee 0x1843280
 0x1843371	PBPlayerController::ServerCancelRoleSelection#body	PBPlayerController	callee	P1	0	src_pdata/FUN_18432d0.cpp	src_pdata; thunk-callee 0x1843280
@@ -964,14 +941,10 @@ rva	name	class	kind	priority	called_by_recompiled_bp	src	evidence
 0x1843DA0	PBPersistentUser__SetDirty	PBPersistentUser	thunk-only	P1	0	src_pdata/FUN_1843dc0.cpp	ghidra_names.tsv; src_pdata
 0x18441E0	PBPlayerController__StartReportGameMatch	PBPlayerController	thunk-only	P1	0	src_pdata/FUN_1844220.cpp	ghidra_names.tsv; src_pdata
 0x18486A0	PBPlayerState__ClientForceRep	PBPlayerState	thunk-only	P1	0	src_pdata/FUN_18486c0.cpp	ghidra_names.tsv; src_pdata
-0x1848A80	PBPlayerState__GetAssist	PBPlayerState	thunk-only	P1	0	src_pdata/FUN_1848aa0.cpp	ghidra_names.tsv; src_pdata
 0x1848C00	PBPlayerState__GetCampID	PBPlayerState	thunk-only	P1	0	src_pdata/FUN_1848c40.cpp	ghidra_names.tsv; src_pdata
-0x1848C20	PBPlayerState__GetDeaths	PBPlayerState	thunk-only	P1	0	src_pdata/FUN_1848c40.cpp	ghidra_names.tsv; src_pdata
 0x1848D00	PBPlayerState__GetFirstToMarkMySelf	PBPlayerState	thunk-only	P1	0	src_pdata/FUN_1848d20.cpp	ghidra_names.tsv; src_pdata
 0x1848D20	PBAIController__GetGenericTeamId	PBAIController	thunk-only	P1	0	src_pdata/FUN_1848d20.cpp	ghidra_names.tsv; src_pdata
 0x1848F20	PBPlayerState__GetKillingStreakCount	PBPlayerState	thunk-only	P1	0	src_pdata/FUN_1848f80.cpp	ghidra_names.tsv; src_pdata
-0x1848F40	PBPlayerState__GetKills	PBPlayerState	thunk-only	P1	0	src_pdata/FUN_1848f80.cpp	ghidra_names.tsv; src_pdata
-0x1848F60	PBPlayerState__GetLastKiller	PBPlayerState	thunk-only	P1	0	src_pdata/FUN_1848f80.cpp	ghidra_names.tsv; src_pdata
 0x1848FB0	PBPlayerState__GetLastkKillNums	PBPlayerState	thunk-only	P1	0	src_pdata/FUN_1848fd0.cpp	ghidra_names.tsv; src_pdata
 0x1849090	PBPlayerState__GetNoKillDeathNum	PBPlayerState	thunk-only	P1	0	src_pdata/FUN_18490b0.cpp	ghidra_names.tsv; src_pdata
 0x18491C2	PBLocalPlayer::GetPlatformIDStr#body	PBLocalPlayer	callee	P1	0	src_pdata/FUN_184915c.cpp	src_pdata; thunk-callee 0x1849140
@@ -999,12 +972,7 @@ rva	name	class	kind	priority	called_by_recompiled_bp	src	evidence
 0x18778B0	PBTankBase__GetInitialTransform	PBTankBase	thunk-only	P1	0	src_pdata/FUN_18778f0.cpp	ghidra_names.tsv; src_pdata
 0x1877A10	PBStoreManagerV2__GetQueryArmorySucceed	PBStoreManagerV2	thunk-only	P1	0	src_pdata/FUN_1877a30.cpp	ghidra_names.tsv; src_pdata
 0x1877B00	PBTargetType__GetTargets	PBTargetType	thunk-only	P1	0	src_pdata/FUN_1877b00.cpp	ghidra_names.tsv; src_pdata
-0x187EAE0	PBTransformComponent__IsTransforming	PBTransformComponent	thunk-only	P1	0	src_pdata/FUN_187eb10.cpp	ghidra_names.tsv; src_pdata
 0x1882840	PBUserManager__CacheNewUserObject_BP	PBUserManager	thunk-only	P1	0	src_pdata/FUN_1882840.cpp	ghidra_names.tsv; src_pdata
-0x1882980	PBUserObject__GetAvatar	PBUserObject	thunk-only	P1	0	src_pdata/FUN_1882a20.cpp	ghidra_names.tsv; src_pdata
-0x18829A0	PBVehicle__GetCharacter	PBVehicle	thunk-only	P1	0	src_pdata/FUN_1882a20.cpp	ghidra_names.tsv; src_pdata
-0x1882A80	PBUserObject__GetOnlineState	PBUserObject	thunk-only	P1	0	src_pdata/FUN_1882af0.cpp	ghidra_names.tsv; src_pdata
-0x1882B80	PBUserObject__GetPlayerStatus	PBUserObject	thunk-only	P1	0	src_pdata/FUN_1882ba0.cpp	ghidra_names.tsv; src_pdata
 0x1882C70	PBUserManager__GetUserObjectByPlatformId_BP	PBUserManager	thunk-only	P1	0	src_pdata/FUN_1882c70.cpp	ghidra_names.tsv; src_pdata
 0x1882D70	PBUserObject__InitData	PBUserObject	thunk-only	P1	0	src_pdata/FUN_1882d70.cpp	ghidra_names.tsv; src_pdata
 0x1882F10	PBUserManager__IsUserCached_BP	PBUserManager	thunk-only	P1	0	src_pdata/FUN_1882f10.cpp	ghidra_names.tsv; src_pdata
@@ -1018,8 +986,6 @@ rva	name	class	kind	priority	called_by_recompiled_bp	src	evidence
 0x1887290	PBWeapon__BoardcastGoFree	PBWeapon	thunk-only	P1	0	src_pdata/FUN_1887290.cpp	ghidra_names.tsv; src_pdata
 0x18874F0	PBWeapon__GetAimToAlignSocketOffset	PBWeapon	thunk-only	P1	0	src_pdata/FUN_1887520.cpp	ghidra_names.tsv; src_pdata
 0x18875B0	PBWeapon__GetCurrentFatigue	PBWeapon	thunk-only	P1	0	src_pdata/FUN_18875d0.cpp	ghidra_names.tsv; src_pdata
-0x18876E0	PBWeapon__GetMesh1P	PBWeapon	thunk-only	P1	0	src_pdata/FUN_1887720.cpp	ghidra_names.tsv; src_pdata
-0x1887700	PBWeapon__GetMesh3P	PBWeapon	thunk-only	P1	0	src_pdata/FUN_1887720.cpp	ghidra_names.tsv; src_pdata
 0x1887865	PBWeapon::GetPBWeaponPartSaveConfig#body	PBWeapon	callee	P1	0	src_pdata/FUN_1887830.cpp	src_pdata; thunk-callee 0x18877B0
 0x1887A80	PBWeapon__GetWeaponClassID	PBWeapon	thunk-only	P1	0	src_pdata/FUN_1887aa0.cpp	ghidra_names.tsv; src_pdata
 0x1887AD0	PBWeapon__GetWeaponId	PBWeapon	thunk-only	P1	0	src_pdata/FUN_1887af0.cpp	ghidra_names.tsv; src_pdata
@@ -1038,15 +1004,12 @@ rva	name	class	kind	priority	called_by_recompiled_bp	src	evidence
 0x1899360	PBWorldManagerV2__GetCarriedComponentArray	PBWorldManagerV2	thunk-only	P1	0	src_pdata/FUN_1899360.cpp	ghidra_names.tsv; src_pdata
 0x18993F0	PBWorldManagerV2__GetCarriedObjectArray	PBWorldManagerV2	thunk-only	P1	0	src_pdata/FUN_18993f0.cpp	ghidra_names.tsv; src_pdata
 0x18994B0	PBWorldManagerV2__GetFlagBaseArray	PBWorldManagerV2	thunk-only	P1	0	src_pdata/FUN_18994b0.cpp	ghidra_names.tsv; src_pdata
-0x18995E0	PBWorldManagerV2__GetOutboundPawn	PBWorldManagerV2	thunk-only	P1	0	src_pdata/FUN_1899600.cpp	ghidra_names.tsv; src_pdata
 0x1899600	PBWorldManagerV2__GetTeamStartSpotArray	PBWorldManagerV2	thunk-only	P1	0	src_pdata/FUN_1899600.cpp	ghidra_names.tsv; src_pdata
 0x1899690	PBWorldManagerV2__GetTeamStartZoneArray	PBWorldManagerV2	thunk-only	P1	0	src_pdata/FUN_1899690.cpp	ghidra_names.tsv; src_pdata
 0x1BB7E40	PBButton::AsyncSetBrushFromSoftTexture#body	PBButton	callee	P1	0	src_pdata/FUN_1bb7e40.cpp	src_pdata; thunk-callee 0x17AC900,0x2E16E20,0x2E16F30
 0x1BC1210	PBGeneralInventoryItemStyle::SetPreOrdering#body	PBGeneralInventoryItemStyle	callee	P1	0	src_pdata/FUN_1bc1210.cpp	src_pdata; thunk-callee 0x1808760,0x37CE7D0
 0x1BC1A90	PBMatchmakingManager::StartConnectingMatchServer#body	PBMatchmakingManager	callee	P1	0	src_pdata/FUN_1bc1a90.cpp	src_pdata; thunk-callee 0x182C190,0x182C1B0,0x182C1D0
 0x1BC43E0	PBCharacter::TurnOffHelmet#body	PBCharacter	callee	P1	0	src_pdata/FUN_1bc43e0.cpp	src_pdata; thunk-callee 0x17BFC30,0x17BFC30,0x17BFC50
-0x2BAC710	PBBoolOptionItemWidget::GetValue#body	PBBoolOptionItemWidget	callee	P1	0	src_pdata/FUN_2bac710.cpp	src_pdata; thunk-callee 0x1155E10
-0x2BAD6C0	PBBoolOptionItemWidget::GetValue#body	PBBoolOptionItemWidget	callee	P1	0	src_pdata/FUN_2bad6e0.cpp	src_pdata; thunk-callee 0x114DCF0,0x114DDE0,0x114DEA0
 0x2DA01E0	PBFlippingBook::AddItem#body	PBFlippingBook	callee	P1	0	src_pdata/FUN_2da01e0.cpp	src_pdata; thunk-callee 0x2E15CC0
 0x2DBDDF0	PBFlippingBook::GetIndexForItem#body	PBFlippingBook	callee	P1	0	src_pdata/FUN_2dbde30.cpp	src_pdata; thunk-callee 0x2E16390
 0x2DBE160	PBFlippingBook::GetItemAt#body	PBFlippingBook	callee	P1	0	src_pdata/FUN_2dbe1d0.cpp	src_pdata; thunk-callee 0x2E16460
