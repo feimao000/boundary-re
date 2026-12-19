@@ -80,7 +80,7 @@ A("")
 
 
 def emit_getter(ret, fname, mapping, kind):
-    A("static %s %s(UProjectBoundaryUserSettings* S, FName N)" % (ret, fname))
+    A("%s %s(UProjectBoundaryUserSettings* S, FName N)" % (ret, fname))
     A("{")
     if ret == "float":
         A("\tif (!S) return 0.0f;")
@@ -107,7 +107,7 @@ def emit_getter(ret, fname, mapping, kind):
 
 
 def emit_setter(argtype, fname, mapping, kind):
-    A("static void %s(UProjectBoundaryUserSettings* S, FName N, %s V)" % (fname, argtype))
+    A("void %s(UProjectBoundaryUserSettings* S, FName N, %s V)" % (fname, argtype))
     A("{")
     A("\tif (!S) return;")
     for n, off in mapping:

@@ -18,6 +18,7 @@
 | `apply_getter_decls.py` | round32：幂等插入 52 条声明到 `PBGenerated.h` 的 21 个 class（`// ---- PBRecomp native getters (task-11 r32) ----` 标记块；无字段改动）。 |
 | `gen_getter_selftest.py` | round32：向 `PBRecompNativeGettersBatch.cpp` 追加 `PBRecompNativeGettersBatchSelfTest`（52 个 getter 逐一 NewObject→设字段→比对）。 |
 | `apply_r33_decls.py` | round33：向 `PBGenerated.h` 4 个 class 幂等插入 5 条声明（`// ---- PBRecomp native round33 (task-11) ----` 块）。`PBRecompNativeRound33.cpp` 是这 5 个实现 + `PBRecompNativeRound33SelfTest` 的快照。 |
+| `apply_r34_decls.py` | round34：向 `PBGenerated.h` 7 个 class 幂等插入 plain 字段（`CurrentCaughtData`/FVector 字段等）+ 17 条声明（`// ---- PBRecomp native round34 (task-11) ----` 块）。`PBRecompNativeRound34.cpp` 是 17 个实现 + `PBRecompNativeRound34SelfTest`（18 checks）的快照。 |
 | `tracker.tsv` | 列：`rva name class module kind status priority called_by_recompiled_bp evidence impl src note`。状态 `implemented / boundary / pending / engine-provided`。 |
 | `next_batch.tsv` | ProjectBoundary 的 P0/P1 pending 子集（按优先级排序），下一轮直接按此切。 |
 | `option_chains.tsv` / `implemented_natives.tsv` / `coverage_summary.md` | 提取结果 / 已实现清单 / 汇总。 |

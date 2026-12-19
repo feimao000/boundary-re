@@ -1,4 +1,4 @@
-﻿# run_ue_python.ps1 -- run a Python script inside the full UE4.27 editor (needs EditorLevelLibrary)
+# run_ue_python.ps1 -- run a Python script inside the full UE4.27 editor (needs EditorLevelLibrary)
 # Usage: powershell -File tools/levels/run_ue_python.ps1 -Script C:\path\script.py -Log C:\path\ue.log [-TimeoutSec 300]
 # Notes: passes -EnablePlugins=EditorScriptingUtilities (EditorLevelLibrary/EditorAssetLibrary live there) and
 #        -ExecCmds="py <script>"; the Python script must call unreal.SystemLibrary.quit_editor() when done.
@@ -39,7 +39,7 @@ while ((Get-Date) -lt $deadline -and -not $p.HasExited) {
   # quit_editor() can hang in shutdown; if the task log already says "=== rebuild/import done ===" the results are on disk -> kill the editor.
   if ($WatchLog -and (Test-Path $WatchLog)) {
     $wtail = Get-Content $WatchLog -Tail 3 -ErrorAction SilentlyContinue
-    if ($wtail -match '=== (rebuild|import) done') {
+    if ($wtail -match '=== (rebuild|import|entities|nav) done') {
       Start-Sleep -Milliseconds 2500
       & taskkill /PID $p.Id /T /F | Out-Null
       $killedByWatch = $true
