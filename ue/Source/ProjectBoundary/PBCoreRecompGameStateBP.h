@@ -65,17 +65,18 @@ public:
 
 	void ExecuteUbergraph_PBGameState_BP(int32 EntryPoint);
 
-	// ---- BP event entries (called by the match flow / native / other BPs) ----
-	void K2_RoundHasStarted();      // -> 1296
-	void K2_RoundHasEnded();        // -> 1401
-	void K2_UpdateTeamMemberInfo(); // -> 1453
-	void K2_StartRoleSelection();   // -> 1541
-	void K2_StartMatchIntro();      // -> 1606
-	void K2_StartCountdownToStart();// -> 1708
-	void K2_StartMatchEnding();     // -> 1788
-	void K2_StartWaitingToJoin();   // -> 1789
-	void K2_StartShowingMatchResult(); // -> 1854
-	void Event_PlayGameStateLastMusic(); // -> 2392
+	// ---- BP event entries (called by the match flow / native / other BPs). virtual: child state BPs
+	// override K2_RoundHasStarted / K2_RoundHasEnded (they call back into this base implementation).
+	virtual void K2_RoundHasStarted();      // -> 1296
+	virtual void K2_RoundHasEnded();        // -> 1401
+	virtual void K2_UpdateTeamMemberInfo(); // -> 1453
+	virtual void K2_StartRoleSelection();   // -> 1541
+	virtual void K2_StartMatchIntro();      // -> 1606
+	virtual void K2_StartCountdownToStart();// -> 1708
+	virtual void K2_StartMatchEnding();     // -> 1788
+	virtual void K2_StartWaitingToJoin();   // -> 1789
+	virtual void K2_StartShowingMatchResult(); // -> 1854
+	virtual void Event_PlayGameStateLastMusic(); // -> 2392
 
 	// delegate targets (bound by name via FScriptDelegate::BindUFunction -> must be UFUNCTION)
 	UFUNCTION(BlueprintCallable, Category = "PBRecomp")

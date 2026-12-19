@@ -17516,6 +17516,10 @@ class UPBHelmetHUD_WeaponDeployed : public UPBUserWidget
 {
 	GENERATED_BODY()
 public:
+
+	// ---- PBRecomp native round33 (task-11) ----
+	void SetCurrentDeployedWeapon(APBWeapon* InWeapon);
+	// ---- end PBRecomp native round33 (task-11) ----
 	UPROPERTY(EditAnywhere)
 	APBWeapon* CurrentDeployedWeapon;
 };
@@ -18357,6 +18361,10 @@ class UPBMainMenuManager : public ULocalPlayerSubsystem
 {
 	GENERATED_BODY()
 public:
+
+	// ---- PBRecomp native round33 (task-11) ----
+	void PushNormalPrompt(TSubclassOf<UCommonActivatableWidget> ActivatableWidgetClass);
+	// ---- end PBRecomp native round33 (task-11) ----
 	// E-stage: restored from Dumper SDK (generator omitted methods; placeholder impl)
 	void ReturnPrevious(class UCommonActivatableWidget* CurrentWidget);
 	// F-stage: restored from Dumper SDK (generator omitted methods; placeholder impl)
@@ -19801,6 +19809,10 @@ class UPBSettingWidget : public UPBUserWidget
 {
 	GENERATED_BODY()
 public:
+
+	// ---- PBRecomp native round33 (task-11) ----
+	void HandleConfirmSaveOption(int32 Action);
+	// ---- end PBRecomp native round33 (task-11) ----
 	// F-stage: restored from Dumper SDK (generator omitted methods; placeholder impls)
 	void TrySave();
 	void TryBack();
@@ -21024,6 +21036,11 @@ class UProjectBoundaryUserSettings : public UObject
 {
 	GENERATED_BODY()
 public:
+
+	// ---- PBRecomp native round33 (task-11) ----
+	void SetShadowQualityValue(uint8 Value);
+	void SetTextureQualityValue(uint8 Value);
+	// ---- end PBRecomp native round33 (task-11) ----
 	UPROPERTY(EditAnywhere)
 	bool bIsLanMatch;
 	UPROPERTY(EditAnywhere)

@@ -66,12 +66,19 @@
 #include "PBUIRecompDoubleScoreState.h"
 #include "PBUIRecompRoleComponentTitle.h"
 #include "Components/HorizontalBox.h"
+// bp-b (task-10): UI K2 rewrite batch 7 (full-only classes from repak_content)
+#include "PBUIRecompKillerInfo.h"
+#include "PBUIRecompMVPInfo.h"
+#include "PBUIRecompMatchMessage.h"
+#include "Components/WrapBox.h"
+#include "Components/WrapBoxSlot.h"
 #include "CommonTextBlock.h"
 #include "Components/Image.h"
 #include "Components/TextBlock.h"
 #include "Components/WidgetSwitcher.h"
 #include "PBCoreRecompGameModes.h"
 #include "PBCoreRecompGameStateBP.h"
+#include "PBCoreRecompGameStateChildren.h"
 #include "Framework/Application/SlateApplication.h"
 #include "Framework/Application/NavigationConfig.h"
 #include "CommonInputSubsystem.h"
@@ -109,6 +116,7 @@ extern int32 GPBRecompDamageNormGetCalls;
 extern const TMap<FString, FString>& PBRecompGetGameDataMap();
 extern void PBRecompResetGameData();
 extern bool PBRecompNativeGettersBatchSelfTest(UWorld* W, FString& Out);
+extern bool PBRecompNativeRound33SelfTest(UWorld* W, FString& Out);
 extern int32 GPBRecompExitTutorialPopUpCalls;
 extern int32 GPBRecompSettingTrySaveCalls;
 extern int32 GPBRecompFreeCamEnterCalls;
@@ -625,6 +633,13 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 					const bool bGetter32OK = PBRecompNativeGettersBatchSelfTest(W, Getter32Log);
 					Out += Getter32Log;
 					if (!bGetter32OK) ++Fail;
+				}
+				// ---- native round33 (task-11): P0/P1 small batch (PBRecompNativeRound33.cpp) ----
+				{
+					FString R33Log;
+					const bool bR33OK = PBRecompNativeRound33SelfTest(W, R33Log);
+					Out += R33Log;
+					if (!bR33OK) ++Fail;
 				}
 				// native round14: HandleLeaveOptionList (0x16CDAB0) == jmp TrySave body (0x16F88E0)
 				bool bLeaveOptionOK = false;
@@ -2150,6 +2165,56 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 						}
 						if (!bGSOK) ++Fail;
 					}
+					// --- APBGameState_Rush_BP_C (GameState child: entries 25/54 + TryToProhibitPlayersFromJoiningTheMatch) ---
+					{
+						bool bRushGSOK = false;
+						APBGameState_Rush_BP_C* RGS = W->SpawnActor<APBGameState_Rush_BP_C>();
+						if (RGS)
+						{
+							UPBGameplayEventManager* REM = NewObject<UPBGameplayEventManager>(RGS);
+							RGS->PBGameplayEventManager = REM;
+
+							// K2_RoundHasStarted -> child ubergraph(25) -> parent K2_RoundHasStarted (base 1296:
+							// ToggleGameEffectWidget + RemainingTimeUpdatedEvent.Add) + TryToProhibit... (IsServer false in
+							// the commandlet world -> early return, no timer armed)
+							GPBCoreRecompRoundEventTimerCalls = 0;
+							RGS->K2_RoundHasStarted();
+							const bool bStarted = (REM->RemainingTimeUpdatedEvent.Num() == 1);
+							const bool bNoTimer = (GPBCoreRecompRoundEventTimerCalls == 0);
+
+							// UPBGameplayStatics::GetCurrentRoundRuleSetting -> fixture round 0 rule (RoundTime 77)
+							const FPBModeRuleSetting SavedRule = GPBRecompModeRuleSettingFixture;
+							const bool SavedRuleSet = GPBRecompModeRuleSettingFixtureSet;
+							GPBRecompModeRuleSettingFixture = FPBModeRuleSetting();
+							GPBRecompModeRuleSettingFixture.RoundsRuleSetting.SetNum(2);
+							GPBRecompModeRuleSettingFixture.RoundsRuleSetting[0].RoundTime = 77;
+							GPBRecompModeRuleSettingFixture.RoundsRuleSetting[1].RoundTime = 99;
+							GPBRecompModeRuleSettingFixtureSet = true;
+							const FPBRoundRuleSetting GotRule = UPBGameplayStatics::GetCurrentRoundRuleSetting(RGS);
+							const bool bRule = (GotRule.RoundTime == 77);
+							RGS->TryToProhibitPlayersFromJoiningTheMatch();   // IsServer false -> still no timer
+							const bool bNoTimer2 = (GPBCoreRecompRoundEventTimerCalls == 0);
+
+							// APBGameState::K2_SetRoundEventTimer native surface: arms a timer via K2_SetTimer(name)
+							GPBCoreRecompRoundEventTimerCalls = 0;
+							FTimerHandle TmpHandle = RGS->K2_SetRoundEventTimer(RGS, FString(TEXT("NoSuchFunction_Test")), 30.0f, false, 0.0f, 0.0f);
+							const bool bTimerCall = (GPBCoreRecompRoundEventTimerCalls == 1) && (GPBCoreRecompLastRoundEventTimerName == FString(TEXT("NoSuchFunction_Test")));
+
+							// APBGameMode::DoubleScoring native surface trace
+							GPBCoreRecompDoubleScoringCalls = 0;
+							APBGameMode_BP_C* GMDummy = NewObject<APBGameMode_BP_C>(GetTransientPackage(), NAME_None, RF_Transient);
+							if (GMDummy) { GMDummy->DoubleScoring(); }
+							const bool bDouble = (GPBCoreRecompDoubleScoringCalls == 1);
+
+							GPBRecompModeRuleSettingFixture = SavedRule;
+							GPBRecompModeRuleSettingFixtureSet = SavedRuleSet;
+
+							bRushGSOK = bStarted && bNoTimer && bRule && bNoTimer2 && bTimerCall && bDouble;
+							Out += FString::Printf(TEXT("WORLD bp-a GameState_Rush started(override->base add)=%d no-server-notimer=%d rule=%d(77) K2_SetRoundEventTimer-call=%d DoubleScoring-trace=%d (want all 1)\n"),
+								bStarted ? 1 : 0, (bNoTimer && bNoTimer2) ? 1 : 0, bRule ? 1 : 0, bTimerCall ? 1 : 0, bDouble ? 1 : 0);
+						}
+						if (!bRushGSOK) ++Fail;
+					}
 				}
 				// ===== end bp-a assertions =====
 				// ===== bp-b assertions (task-10): UI K2 rewrite batch 3 =====
@@ -2560,6 +2625,94 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 							RCT->RemoveFromParent();
 						}
 						if (!bBpBRoleTitleOK) ++Fail;
+					}
+				}
+				// ===== bp-b assertions (task-10): UI K2 rewrite batch 7 (full-only) =====
+				{
+					// UMG_KillerInfo_C: K2_RefreshKillerInfo -> 197 -> 10: soft brushes + 2 texts
+					bool bBpBKillerInfoOK = false;
+					{
+						UUMG_KillerInfo_C* KI = Cast<UUMG_KillerInfo_C>(
+							UWidgetBlueprintLibrary::Create(W, UUMG_KillerInfo_C::StaticClass(), nullptr));
+						if (KI)
+						{
+							KI->Image_DogTag = NewObject<UImage>(KI);
+							KI->Image_Card = NewObject<UImage>(KI);
+							KI->TextBlock_Level = NewObject<UTextBlock>(KI);
+							KI->TextBlock_PlayerName = NewObject<UTextBlock>(KI);
+							KI->PlayerLevelText = FText::FromString(TEXT("Lv 9"));
+							KI->KillerName = FText::FromString(TEXT("KillerX"));
+							KI->K2_RefreshKillerInfo();
+							const bool bTxt = (KI->TextBlock_Level->GetText().ToString() == TEXT("Lv 9"))
+								&& (KI->TextBlock_PlayerName->GetText().ToString() == TEXT("KillerX"));
+							bBpBKillerInfoOK = bTxt;
+							Out += FString::Printf(TEXT("WORLD bp-b KillerInfo level=%s name=%s (want Lv 9 / KillerX)\n"),
+								*KI->TextBlock_Level->GetText().ToString(), *KI->TextBlock_PlayerName->GetText().ToString());
+							KI->RemoveFromParent();
+						}
+						if (!bBpBKillerInfoOK) ++Fail;
+					}
+					// UMG_MVPInfo_C: Construct -> 15: soft brushes + 3 texts
+					bool bBpBMVPInfoOK = false;
+					{
+						UUMG_MVPInfo_C* MI = Cast<UUMG_MVPInfo_C>(
+							UWidgetBlueprintLibrary::Create(W, UUMG_MVPInfo_C::StaticClass(), nullptr));
+						if (MI)
+						{
+							MI->Image_Card = NewObject<UImage>(MI);
+							MI->Image_CharacterIcon = NewObject<UImage>(MI);
+							MI->Image_DogTag = NewObject<UImage>(MI);
+							MI->TextBlock_CharcherName = NewObject<UTextBlock>(MI);
+							MI->TextBlock_PlayerName = NewObject<UTextBlock>(MI);
+							MI->TextBlock_Score = NewObject<UTextBlock>(MI);
+							MI->CharacterNameText = FText::FromString(TEXT("CharA"));
+							MI->PlayerNameText = FText::FromString(TEXT("PlayerB"));
+							MI->PlayerScoreText = FText::FromString(TEXT("42"));
+							MI->NativeConstruct();
+							const bool bTxt = (MI->TextBlock_CharcherName->GetText().ToString() == TEXT("CharA"))
+								&& (MI->TextBlock_PlayerName->GetText().ToString() == TEXT("PlayerB"))
+								&& (MI->TextBlock_Score->GetText().ToString() == TEXT("42"));
+							bBpBMVPInfoOK = bTxt;
+							Out += FString::Printf(TEXT("WORLD bp-b MVPInfo char=%s player=%s score=%s (want CharA/PlayerB/42)\n"),
+								*MI->TextBlock_CharcherName->GetText().ToString(), *MI->TextBlock_PlayerName->GetText().ToString(),
+								*MI->TextBlock_Score->GetText().ToString());
+							MI->RemoveFromParent();
+						}
+						if (!bBpBMVPInfoOK) ++Fail;
+					}
+					// UMG_MatchMessage_C: K2_AddMessage(widget, location) -> AddChildToWrapBox on Top/Bottom/Center list
+					bool bBpBMatchMessageOK = false;
+					{
+						UUMG_MatchMessage_C* MM = Cast<UUMG_MatchMessage_C>(
+							UWidgetBlueprintLibrary::Create(W, UUMG_MatchMessage_C::StaticClass(), nullptr));
+						if (MM)
+						{
+							MM->MessageTopList = NewObject<UWrapBox>(MM);
+							MM->MessageBottomList = NewObject<UWrapBox>(MM);
+							MM->MessageCenterList = NewObject<UWrapBox>(MM);
+							UUserWidget* M1 = NewObject<UUserWidget>(MM);
+							UUserWidget* M2 = NewObject<UUserWidget>(MM);
+							UUserWidget* M3 = NewObject<UUserWidget>(MM);
+							MM->K2_AddMessage(M1, EPBMessageLocation::Top);
+							MM->K2_AddMessage(M2, EPBMessageLocation::Bottom);
+							MM->K2_AddMessage(M3, EPBMessageLocation::Center);
+							const bool bLists = (MM->MessageTopList->GetChildrenCount() == 1)
+								&& (MM->MessageBottomList->GetChildrenCount() == 1)
+								&& (MM->MessageCenterList->GetChildrenCount() == 1);
+							bool bAlign = false;
+							if (MM->MessageTopList->GetChildrenCount() == 1)
+							{
+								UWrapBoxSlot* Slot = Cast<UWrapBoxSlot>(MM->MessageTopList->GetChildAt(0)->Slot);
+								bAlign = Slot && (Slot->HorizontalAlignment == EHorizontalAlignment::HAlign_Center)
+									&& (Slot->VerticalAlignment == EVerticalAlignment::VAlign_Center);
+							}
+							bBpBMatchMessageOK = bLists && bAlign;
+							Out += FString::Printf(TEXT("WORLD bp-b MatchMessage top=%d bottom=%d center=%d align-center=%d (want all 1)\n"),
+								MM->MessageTopList->GetChildrenCount(), MM->MessageBottomList->GetChildrenCount(),
+								MM->MessageCenterList->GetChildrenCount(), bAlign ? 1 : 0);
+							MM->RemoveFromParent();
+						}
+						if (!bBpBMatchMessageOK) ++Fail;
 					}
 				}
 				// ===== end bp-b assertions =====
