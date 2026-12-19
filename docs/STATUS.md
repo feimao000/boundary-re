@@ -1,11 +1,11 @@
-# 现状一页纸（2026-12-19 · round 33 后）
+# 现状一页纸（2026-12-19 · round 34 后）
 
 > 唯一「当前状态」文档；过程细节见 [`k2/progress.md`](k2/progress.md)，方向见 [`ROADMAP.md`](ROADMAP.md)。
 > 数字全部来自实测；主观定位/缺口详见 [`k2/gap-to-opensource.md`](k2/gap-to-opensource.md)。
 
 ## 一句话
 
-研究/分析层基本做完；UE4.27 重编译子集可编译、可跑 smoke（**84 个 BP 类**、native 102 个实现、pending 1,645）；资源可编辑化与关卡重建已起步（见下文 round 31）；
+研究/分析层基本做完；UE4.27 重编译子集可编译、可跑 smoke（**92 个 BP 类**、native 119 个实现、pending 1,628）；资源可编辑化与关卡重建已起步（见下文 round 31）；
 6624 ConfirmPage 在 `-lpconfirm` + `FSlateApplication::Create()` 下跑通（commandlet + 真 Slate 对象，**不是 PIE**）。
 离「可用的开源版」还差：BP 全量、native 全量、资源可编辑化、关卡重建、组装与可玩验证。**fwk 方向见 `ROADMAP.md`。**
 
@@ -153,3 +153,15 @@ UBT exit 0；`-world -lp` smoke **RESULT 0 fail**（bp-a GameState_Rush、native
 2. 真 PIE / 真 viewport：给 PC 加 BlueprintCallable 的 6624 入口 + 造 map/GameMode（成本高）。
 3. fwk 两条工具线：等用户定「开源版」限定 + fwk 仓库地址（`ROADMAP.md`）。
 4. 资源可编辑化 / 关卡重建（最大空白，尚未起）。
+
+## 2026-12-19 · round 34（commit `0a3e2c7` 代码 / `549d4c7` + `a1a817a` tools）
+
+UBT exit 0；`-world -lp` smoke **RESULT 0 fail**（native-round34 18/18、bp-b 40 行断言、bp-a option-surface 全 1）。累计 **92 个 BP 类**（26 旧 + 21 bp-a + 45 bp-b）；native **implemented 119（PB 115）/ boundary 21 / pending 1,628**。
+
+| 线 | 进展（实测） |
+|---|---|
+| bp-a | **r4 option surface**：`PBCoreRecompOptionSurface.*`（Option_*/BP_Option_*/UMG_*OptionItem 簇的 native surface，Apply*/GraphicsConfig/Modify*/SetUserSetting 等 stub/trace）+ PBGenerated 声明；`APBGameState_CapFlag_BP_C`、`APBPlayerState_BP_C`（GameStateChildren 扩到 3 类） |
+| native | **17 个实现**（`PBRecompNativeRound34.cpp`）：compare 剩余 4（IsCatchedDestructibleMesh/IsCatchedStatic/IsCatchedStaticMesh/IsMoveRelatively；+`FPBCaughtData CurrentCaughtData` 字段）；FVector multi_read 9（GetAnimSimulateMovementInput/GetAxisInput/GetAxisInputToController/GetMovementInput/GetWallAttachPoint/GetWallAttachRotation/GetLastLocation/GetPivotLocation/GetAimToAlignSocketOffset）；options 4（GetRootParent / GetEnumUserSetting / GetProjectBoundaryUserSettings / SetUserSetting(bool)）；tracker implemented 119（PB 115）/ pending 1,628；P0 47 / P1 953 / P2 628 |
+| bp-b | batch8 **6 个 full-only UI 类**（UMG_DisplayActor / UMG_CrossHair_AmmoCount + UMG_Missile_Count / UMG_UnderConstructionSign / UMG_DetailedCareerData / UMG_WaterMarkGroup）→ **45 个 UI 类**（35 组，45/830）；40 行断言全 1；`decode_full` 扫完：493 full-only = **9 ported / 375 draft-decoded / 109 empty / 0 pending**（2 个 timeout 类除外） |
+| assets | **save_false 47 → 0**（fallback `save_asset(path)`，47/47 saved）；other 136（NiagaraSystem 48 等，+5 crash_deterministic）；**saved 21,487 / cooked_restored 994 / crash_deterministic 22 / crash 1 / load_none 4 / pending 8,112**（73.4%）；**DataTable 值级导出**（`ue_dump_datatables.py` + `pb_structs.py`）：**156 表 → 148 ok / 8 no_columns；101,479 行 / 482 列**（最大 DT_ItemType 40,462 行）→ `export/datatables/` + `manifests/datatables.tsv` |
+| levels | `add_entities_in_ue.py` 等；材质/导航 + Pass O 92 图进行中（共享工程整合待拷贝） |
