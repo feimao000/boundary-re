@@ -64,6 +64,11 @@ A("#include \"PBGenerated.h\"")
 A("")
 A("DEFINE_LOG_CATEGORY_STATIC(LogPBRecompNativeOptions, Log, All);")
 A("")
+A("// PORT EXTENSION (round35): FName not among the 20 native bool-chain literals (e.g. BP UI's")
+A("// \"StreamerMode\") is stored here so option widgets still have storage; the shipping chain 0x177DAF0")
+A("// would simply do nothing for such names. Known chain names always take the real field path.")
+A("TMap<FName, bool> GPBRecompExtraBoolOptions;")
+A("")
 A("int32 GPBRecompPBOptionsBoolSetCalls = 0;")
 A("int32 GPBRecompPBOptionsEnumSetCalls = 0;")
 A("FName GPBRecompLastBoolOptionName;")
@@ -99,6 +104,7 @@ def emit_getter(ret, fname, mapping, kind):
     if ret == "float":
         A("\treturn 0.0f;")
     elif ret == "bool":
+        A("\tif (const bool* P = GPBRecompExtraBoolOptions.Find(N)) { return *P; }")
         A("\treturn false;")
     else:
         A("\treturn 0;")
@@ -116,6 +122,8 @@ def emit_setter(argtype, fname, mapping, kind):
             A("\tif (N == FName(TEXT(\"%s\"))) { S->%s = V; return; }" % (n, field))
         else:
             A("\tif (N == FName(TEXT(\"%s\"))) { S->%s = V; return; }" % (n, field))
+    if kind == "bool":
+        A("\tGPBRecompExtraBoolOptions.Add(N, V);   // PORT EXTENSION: unmapped FName fallback (see top)")
     A("}")
     A("")
 

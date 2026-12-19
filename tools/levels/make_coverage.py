@@ -66,7 +66,12 @@ def main():
 
     rsub = args.rebuild_subdir
     if not rsub:
-        rsub = "rebuild_real" if glob.glob(os.path.join(wd, "rebuild_real", "*.json")) else "rebuild"
+        if glob.glob(os.path.join(wd, "rebuild_orig", "*.json")):
+            rsub = "rebuild_orig"
+        elif glob.glob(os.path.join(wd, "rebuild_real", "*.json")):
+            rsub = "rebuild_real"
+        else:
+            rsub = "rebuild"
     res = {}
     for f in glob.glob(os.path.join(wd, rsub, "*.json")):
         try:
@@ -86,8 +91,9 @@ def main():
 
     cols = ["map", "category", "status", "fidelity", "export_ok", "exports", "actors_src", "static_mesh_buildable",
             "static_mesh_nonmesh_skipped", "ism_instances_src", "lights_src", "volumes_src", "others_src",
-            "unique_meshes", "rebuilt_sm", "rebuilt_sm_engine", "rebuilt_sm_placeholder", "rebuilt_sm_remap",
-            "rebuilt_lights", "props_set", "props_fail", "nav_bounds", "saved", "rebuild_s", "umap_bytes_rebuilt",
+            "unique_meshes", "rebuilt_sm", "rebuilt_sm_engine", "rebuilt_sm_orig", "rebuilt_sm_placeholder", "rebuilt_sm_remap",
+            "rebuilt_lights", "props_set", "props_fail", "mat_override", "mat_default", "mat_load_fail", "mat_overflow",
+            "nav_bounds", "saved", "rebuild_s", "umap_bytes_rebuilt",
             "lights_by_class", "other_top", "gaps"]
     rows = []
     summary = Counter()
@@ -102,13 +108,15 @@ def main():
             fidelity = "F0 未重建（仅导出）"
         elif r.get("ok"):
             status = "rebuilt"
-            if r.get("sm_remap", 0) > 0:
-                if r.get("sm_placeholder", 0) > 0:
-                    fidelity = "F3 真实网格（少量占位；材质/贴图未重连）"
-                else:
-                    fidelity = "F3 真实网格（材质/贴图未重连）"
-            elif b > 0:
-                fidelity = "F2 占位几何 + 原始灯光"
+            orig = int(r.get("sm_orig", 0) or 0) + int(r.get("sm_remap", 0) or 0)
+            mats_set = int(r.get("mat_from_override", 0) or 0) + int(r.get("mat_from_default", 0) or 0)
+            if orig > 0:
+                f = "F4 原 cooked 网格+材质槽重连" if mats_set > 0 else "F3 真实网格（未接材质）"
+                if int(r.get("sm_placeholder", 0) or 0) > 0:
+                    f += "（含占位 %d）" % int(r.get("sm_placeholder", 0) or 0)
+                fidelity = f
+            elif int(r.get("sm_engine", 0) or 0) > 0 or b > 0:
+                fidelity = "F2 引擎/占位几何 + 原始灯光" + (" + 材质" if mats_set > 0 else "")
             elif lights > 0 or int(e.get("others") or 0) > 0:
                 fidelity = "F1 实体骨架（无静态几何：灯光/玩法 actor 元数据）"
             else:
@@ -121,20 +129,27 @@ def main():
         if status != "rebuilt":
             gaps.append("尚未重建")
         else:
-            if r.get("sm_placeholder", 0) > 0:
-                gaps.append("/Game mesh %d 个用 Cube 占位（待 assets glTF remap）" % r.get("sm_placeholder", 0))
+            mo = int(r.get("mat_from_override", 0) or 0); md = int(r.get("mat_from_default", 0) or 0)
+            if r.get("sm_orig", 0) > 0:
+                gaps.append("原 cooked StaticMesh %d 个（原 LOD/材质槽）" % r.get("sm_orig", 0))
             if r.get("sm_remap", 0) > 0:
-                gaps.append("已用导入网格 %d 个（材质/贴图未重连）" % r.get("sm_remap", 0))
+                gaps.append("glTF 回退网格 %d 个" % r.get("sm_remap", 0))
             if r.get("sm_engine", 0) > 0:
-                gaps.append("引擎 BasicShapes %d 个为真网格" % r.get("sm_engine", 0))
+                gaps.append("引擎 BasicShapes %d 个" % r.get("sm_engine", 0))
+            if r.get("sm_placeholder", 0) > 0:
+                gaps.append("%d 个 /Game mesh 原资产缺失→Cube 占位" % r.get("sm_placeholder", 0))
+            if mo or md:
+                gaps.append("材质槽 set %d（override %d + default %d；load_fail %d、overflow %d）" % (mo + md, mo, md, int(r.get("mat_load_fail", 0) or 0), int(r.get("mat_overflow", 0) or 0)))
+            else:
+                gaps.append("未接材质")
             if x.get("skipped_nomesh", 0) > 0:
                 gaps.append("BP/ISM 实例 %d 个无本地 mesh 引用（模板继承，未展开）" % x.get("skipped_nomesh", 0))
             if x.get("other_cls"):
-                top = ", ".join("%s×%d" % kv for kv in x["other_cls"].most_common(4))
+                top = ", ".join("%s×%d" % kv for kv in x["other_cls"].most_common(6))
                 gaps.append("未重建 other actor: " + top)
             if int(e.get("volumes") or 0) > 0:
-                gaps.append("volume 仅记录未重建（%s）" % ", ".join("%s×%d" % kv for kv in x["vol_cls"].most_common(3)))
-            gaps.append("材质/贴图/反射捕获未重连；导航仅放置 NavMeshBoundsVolume，navmesh 未验证；无流送/子关卡合并；无玩法逻辑")
+                gaps.append("volume 仅记录未重建（%s）" % ", ".join("%s×%d" % kv for kv in x["vol_cls"].most_common(4)))
+            gaps.append("反射捕获/Decal/PostProcess/BlockingVolume/SkeletalMesh/Niagara 等未建；导航仅 NavMeshBoundsVolume（WH 已验证 RecastNavMesh 持久化，其余未 build）；无流送/子关卡合并；无玩法逻辑")
         rows.append({
             "map": rel, "category": e.get("category"), "status": status, "fidelity": fidelity,
             "export_ok": e.get("parse_ok"), "exports": e.get("actors"), "actors_src": e.get("actors"),
@@ -143,10 +158,13 @@ def main():
             "others_src": e.get("others"), "unique_meshes": e.get("unique_meshes"),
             "rebuilt_sm": (r or {}).get("sm_total_spawned", ""),
             "rebuilt_sm_engine": (r or {}).get("sm_engine", ""),
+            "rebuilt_sm_orig": (r or {}).get("sm_orig", ""),
             "rebuilt_sm_placeholder": (r or {}).get("sm_placeholder", ""),
             "rebuilt_sm_remap": (r or {}).get("sm_remap", ""),
             "rebuilt_lights": (r or {}).get("light_spawned", ""),
             "props_set": (r or {}).get("prop_set", ""), "props_fail": (r or {}).get("prop_fail", ""),
+            "mat_override": (r or {}).get("mat_from_override", ""), "mat_default": (r or {}).get("mat_from_default", ""),
+            "mat_load_fail": (r or {}).get("mat_load_fail", ""), "mat_overflow": (r or {}).get("mat_overflow", ""),
             "nav_bounds": (r or {}).get("nav_bounds_spawned", ""),
             "saved": (r or {}).get("saved", ""),
             "rebuild_s": (r or {}).get("elapsed_s", ""),

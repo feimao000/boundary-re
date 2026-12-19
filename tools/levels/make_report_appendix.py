@@ -19,8 +19,8 @@ def main():
     # totals from rebuild results when available
     tot = Counter()
     for r in rows:
-        for k in ("rebuilt_sm", "rebuilt_sm_engine", "rebuilt_sm_placeholder", "rebuilt_sm_remap", "rebuilt_lights",
-                  "props_set", "props_fail", "nav_bounds"):
+        for k in ("rebuilt_sm", "rebuilt_sm_engine", "rebuilt_sm_orig", "rebuilt_sm_placeholder", "rebuilt_sm_remap", "rebuilt_lights",
+                  "props_set", "props_fail", "mat_override", "mat_default", "mat_load_fail", "mat_overflow", "nav_bounds"):
             try:
                 tot[k] += int(r.get(k) or 0)
             except Exception:
@@ -48,10 +48,11 @@ def main():
         lines.append("| %s | %d | %d | %d | %d |" % (c, sum(catst[c].values()), catst[c].get("rebuilt", 0),
                                                        catst[c].get("exported_only", 0), catst[c].get("rebuild_failed", 0)))
     lines.append("")
-    lines.append("重建侧合计：StaticMeshActor **%d**（engine 真网格 %d + 占位 Cube %d + remap 真网格 %d）；灯光 **%d**；"
-                 "灯光属性 set %d / fail %d；NavMeshBoundsVolume %d。" % (
-                     tot["rebuilt_sm"], tot["rebuilt_sm_engine"], tot["rebuilt_sm_placeholder"], tot["rebuilt_sm_remap"],
-                     tot["rebuilt_lights"], tot["props_set"], tot["props_fail"], tot["nav_bounds"]))
+    lines.append("重建侧合计：StaticMeshActor **%d** = 原 cooked StaticMesh **%d** + 引擎 BasicShapes %d + 占位 Cube %d + glTF 回退 %d；"
+                 "灯光 **%d**；灯光属性 set %d / fail %d；材质槽 set **%d**（override %d + default %d），load_fail %d / overflow %d / set_fail %d；NavMeshBoundsVolume %d。" % (
+                     tot["rebuilt_sm"], tot["rebuilt_sm_orig"], tot["rebuilt_sm_engine"], tot["rebuilt_sm_placeholder"], tot["rebuilt_sm_remap"],
+                     tot["rebuilt_lights"], tot["props_set"], tot["props_fail"], tot["mat_override"] + tot["mat_default"],
+                     tot["mat_override"], tot["mat_default"], tot["mat_load_fail"], tot["mat_overflow"], 0, tot["nav_bounds"]))
     lines.append("")
     failed = [r["map"] for r in rows if r["status"] == "rebuild_failed"]
     only = [r["map"] for r in rows if r["status"] == "exported_only"]
@@ -82,17 +83,18 @@ def main():
 
     # appendix
     ap_lines = []
-    ap_lines.append("| # | map | 类别 | status / fidelity | exports | 可建 sm | 源灯 | 重建 sm（engine+占位+remap） | 重建灯 | 重建地图字节 |")
-    ap_lines.append("|---:|---|---|---|---:|---:|---:|---|---:|---:|")
+    ap_lines.append("| # | map | 类别 | status / fidelity | exports | 可建 sm | 源灯 | 重建 sm（engine+orig+占位+remap） | 材质槽(ov+def) | 重建灯 | 重建地图字节 |")
+    ap_lines.append("|---:|---|---|---|---:|---:|---:|---|---:|---:|---:|")
     for i, r in enumerate(rows, 1):
         rebuilt = ""
         if r["status"] == "rebuilt":
-            rebuilt = "%s（%s+%s+%s）" % (r["rebuilt_sm"], r["rebuilt_sm_engine"], r["rebuilt_sm_placeholder"], r["rebuilt_sm_remap"])
+            rebuilt = "%s（%s+%s+%s+%s）" % (r["rebuilt_sm"], r["rebuilt_sm_engine"], r["rebuilt_sm_orig"], r["rebuilt_sm_placeholder"], r["rebuilt_sm_remap"])
         else:
             rebuilt = "-"
-        ap_lines.append("| %d | `%s` | %s | %s / %s | %s | %s | %s | %s | %s | %s |" % (
+        mexp = ("%s+%s" % (r["mat_override"], r["mat_default"])) if (r.get("mat_override") or r.get("mat_default")) else "-"
+        ap_lines.append("| %d | `%s` | %s | %s / %s | %s | %s | %s | %s | %s | %s | %s |" % (
             i, r["map"], r["category"], r["status"], r["fidelity"], r["exports"], r["static_mesh_buildable"], r["lights_src"],
-            rebuilt, r["rebuilt_lights"] or "-", r["umap_bytes_rebuilt"] or "-"))
+            rebuilt, mexp, r["rebuilt_lights"] or "-", r["umap_bytes_rebuilt"] or "-"))
     ap_lines.append("")
     ap_lines.append("缺口（每图）：见 `coverage.tsv` 的 `gaps` 列；分类见 §8。")
     appendix = "\n".join(ap_lines)

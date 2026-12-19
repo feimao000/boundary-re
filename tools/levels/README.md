@@ -18,8 +18,11 @@
 | `make_import_config.py` | 按 assets manifest（glTF）生成 `import_config*.json` + 初始 `mesh_remap*.tsv`（只取地图真正引用的 mesh） |
 | `import_meshes_in_ue.py` | **编辑器内** `AssetImportTask` 批量导入 glTF → `/Game/Maps/LevelsRebuilt/Meshes/...`（需 `GLTFImporter` 插件） |
 | `make_remap_from_import.py` | 从导入结果生成 `mesh_remap.tsv`（orig ref/base → 导入的 StaticMesh 资产路径） |
-| `make_coverage.py` | 合并 `export_index.tsv` + `rebuild_real/*.json`（没有则 `rebuild/*.json`）→ `coverage.tsv`（每图状态/还原程度/缺口） |
+| `make_coverage.py` | 合并 `export_index.tsv` + `rebuild_orig/*.json`（没有则 `rebuild_real` / `rebuild`）→ `coverage.tsv`（每图状态/还原程度/缺口）；`--rebuild-subdir/--out` 可切 |
 | `make_report_appendix.py` | 用 `coverage.tsv` 重新生成 `RE/out/team/levels.md` 的 §6 汇总 + 附录 A 逐图清单 |
+| `make_material_deps.py` | 材质/贴图依赖闭包（uasset import 表 BFS）+ 权威 slot 默认材质（`mesh_default_materials_slots.json`）+ `--copy-to` 拷贝到 UE Content |
+| `build_nav_in_ue.py` | 编辑器内 navmesh build：load map → `RebuildNavigation` → `register_slate_post_tick_callback` 泵 30s → 检查 `RecastNavMesh` → save |
+| `add_entities_in_ue.py` | 编辑器内「实体补全」：volume / 反射捕获 / Camera / TextRender / PlayerStart（**本轮被 load_level 触发的 nav 自动 build 卡住，未落地**；修好 nav bounds 后用） |
 
 ## 复现（从零）
 
@@ -104,6 +107,45 @@ powershell ... run_ue_python.ps1 -Script tools\levels\rebuild_in_ue.py -Config $
 （glTF 导入器生成嵌套资产 `<dest>/<dest_name>/0_<dest_name>`；`import_meshes_in_ue.py` 从 `imported_object_paths` 找 `StaticMesh`）。
 全量 15,602 可建项 → 13,801 remap 真网格 + 1,636 引擎形状 + 165 占位（8 个缺 mesh 引用）。
 **未做**：材质/贴图重连（导入只产 mesh；`OverrideMaterials` 未映射）。
+
+## 材质/贴图重连（Pass M/O，2026-12-19）
+
+素材来自 assets：
+- `manifests/material.tsv` / `textures.tsv` / `meshes.tsv`（glTF）
+- **`manifests/mesh_default_materials_slots.json`**（cooked StaticMesh `static_materials` 权威 slot 顺序；`mesh_slot_materials.tsv` 可查 slot_name/n_lods）
+- `repak_content/ProjectBoundary/Content` 里的原 Material/MIC/Texture2D（assets resave 过的原资产；SM 已恢复 cooked）
+
+流程：
+1. `make_material_deps.py --work-dir $wd --repak-content <repak>/ProjectBoundary/Content --material-manifest .../material.tsv --mesh-manifest .../meshes.tsv --defaults-json .../mesh_default_materials_slots.json [--only <substr>] [--copy-to <PBLevels>/Content]`
+   - seeds = 所有 OverrideMaterials ref + 权威 default 槽材质；用 `umap.Package` 读每个 /Game 材质/贴图的 import 表做 BFS；闭包（全量 1941 existing / 11 absent）+ 拷贝 3882 文件 78.5MB。
+2. 原 cooked mesh（推荐，Pass O）：把地图引用的 cooked StaticMesh（633 个 / 1,266 文件 / 1,398.6MB）从 `repak_content/.../Content/<rel>` 的 `.uasset+.uexp` 拷到 `<PBLevels>/Content/<rel>`；`rebuild_in_ue.py --prefer-original-mesh` 先 `unreal.load_asset('/Game/.../Mesh')`，成功计 `sm_orig`（带 LOD + 正确 static_materials），失败才 glTF remap。
+3. `make_rebuild_config.py --prefer-original-mesh --apply-materials --mesh-defaults $wd\mesh_default_materials.json --remap $wd\mesh_remap.tsv --results-subdir rebuild_orig --log-name rebuild_orig_run.log --range 1:30 --out ...`（5 批）。
+   - `apply_materials()`：对原 mesh 的每个 slot i：`raw = item["materials"]`（原 OverrideMaterials，index 对齐原 slot）；缺失/None 用 default 槽（`mesh_default_materials.json`）；`""`/None 跳；`comp.set_material(i, mat)`；`unreal.load_asset(base)` 缓存。
+   - stats：`mat_from_override` / `mat_from_default` / `mat_load_fail` / `mat_overflow` / `mat_skip_none`。
+- Pass M（仅对照）：glTF-imported mesh + `apply_materials`。**坑**：glTF slot 顺序 ≠ 原 slot（138/612 顺序不同）→ 按 index 套材质会错位；assets `mesh_default_materials_slots.json` 只对 cooked 原 mesh 保序。故 **原 cooked mesh 优先**，glTF 只 fallback。
+- 全量结果：Pass O `13,810 orig + 1,636 engine + 156 placeholder`；材质槽 set 29,412（override 19,047 + default 10,365），load_fail 90、overflow 84、set_fail 0。
+- 官方包本身缺：材质 3（`light_bright_cold_4`、`IFF_LightSolid_Red1_3`、`light_bright_blue_4`）；mesh 7（见 `RE/out/team/levels.md` §7）。
+- A/B：`--prefix /Game/Maps/LevelsRebuilt_AB --results-subdir rebuild_ab --range 47:47` → Warehouse 原 mesh 版 `sm=1628 (engine 195 + orig 1433)`, mat ov 2394 + def 510, fail 22。
+
+## navmesh build 验证（Warehouse 已做）
+
+```
+run_ue_python.ps1 -Script tools\levels\build_nav_in_ue.py -Config nav_config_wh.json -WatchLog $wd\nav_run.log
+```
+- 脚本：`load_level(asset)` → `execute_console_command(world, "RebuildNavigation")` → `unreal.register_slate_post_tick_callback(tick)` 泵 30s（`Build()` 是异步/需 tick）→ 查 `RecastNavMesh` actor → `save_current_level` → 下一个。
+- 实测 WH：`LogNavigationDataBuild: UNavigationSystemV1::Build started... Building NavData: Name Default class /Script/NavigationSystem.RecastNavMesh agent radius 35.0; Build total 0.08s`；回读 .umap 多了 `RecastNavMesh-Default`（26,856B 导出）+ `NavigationSystemModuleConfig`。
+- **坑1**：`spawn_nav` 的 bounds 用全部 mesh loc 的 bbox（±1200）；含远景/天空 outliers 的图会大到离谱：`Earth_LOGO_Shot` load 触发 `Navmesh bounds are too large! Limiting requested tiles count (1073741824)` → 卡死 10 分钟。**下一轮要先修 bounds**（裁 outliers/取分位/解析原 NavMeshBoundsVolume 的 Model）。
+- **坑2**：`load_level` 会自动触发 navmesh build；因此**不要**用 load_level 的实体 pass 去跑 nav bounds 过大的图（`add_entities_in_ue.py` 本轮因此卡在首图、0 结果）。
+- 回读：`python RE\out\levels_work\probe\verify_nav.py <umap>`。
+
+## 共享工程整合（lead 批准 (a)）
+
+- 共享 `C:\UEProjects\ProjectBoundary\Content`：5,955 文件/0.49GB → **11,187 文件/1.88GB**。
+- 新增原路径（16 目录）：Benchmark, Blueprints, Characters, CustomizableGrid, Effects, Environments, Equipments, Materials, Meshes, Ornaments, Skin, StarterContent, Textures, Utilitys, Weap, Weapons（robocopy /E 从 PBLevels Content）；**未拷** UI（闭包里 28 个、14 个与旧 UI 重名）、Collections/Developers；**未删**共享原目录。
+- `Content/Maps/LevelsRebuilt` 换成 Pass O 92 张（旧 glTF `Meshes/` 保留未引用）。
+- `copy_orig_meshes.py`（probe）：把我们的 633 cooked SM 从 repak_content 拷到 PBLevels Content；旧 `copy_closure.py` 已并入 `make_material_deps.py --copy-to`。
+- smoke 复核：拷贝后 `RESULT: 1 fail(s)`；回滚对照（临时移出新 16 目录）也 `RESULT: 1 fail(s)` → 非 levels 所致（疑 12:01 重编的在飞代码；见 report §8-14）。回滚时用 `Move-Item` 移到 `C:\UEProjects\_levels_hold` 再移回（同卷快）。
+- 全量重建/回读仍只在 `PBLevels`（独立工程，不占共享 DLL）；共享工程只收 Content 资产与 maps，不跑全编辑器。
 
 ## 解析格式要点（实测 UE4.27.2，供接手）
 
