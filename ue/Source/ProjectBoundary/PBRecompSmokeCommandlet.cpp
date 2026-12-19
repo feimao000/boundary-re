@@ -50,6 +50,14 @@
 #include "PBUIRecompMVPPlayerDisplay.h"
 #include "PBUIRecompWIPMarks.h"
 #include "PBUIRecompCollectiveInfo1.h"
+// bp-b (task-10): UI K2 rewrite batch 5
+#include "PBUIRecompCharacterDescriptionItem.h"
+#include "PBUIRecompSquadMemberInfo.h"
+#include "PBUIRecompPersonalGameData.h"
+#include "PBUIRecompTopTeamScore.h"
+#include "PBRecompUMGSTDText.h"
+#include "Components/SizeBox.h"
+#include "Materials/Material.h"
 #include "CommonTextBlock.h"
 #include "Components/Image.h"
 #include "Components/TextBlock.h"
@@ -2196,6 +2204,113 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 							CI->RemoveFromParent();
 						}
 						if (!bBpBCollectiveOK) ++Fail;
+					}
+				}
+				// ===== bp-b assertions (task-10): UI K2 rewrite batch 5 =====
+				{
+					// UMG_CharacterDescriptionItem_C: PreConstruct -> BreakVector2D(WidgetSize) -> SizeBox overrides;
+					// RefreshDescription -> Text_Title/Text_Description (UUMG_STD_Text_C) UpdateText
+					bool bBpBCharDescOK = false;
+					{
+						UUMG_CharacterDescriptionItem_C* CDI = Cast<UUMG_CharacterDescriptionItem_C>(
+							UWidgetBlueprintLibrary::Create(W, UUMG_CharacterDescriptionItem_C::StaticClass(), nullptr));
+						if (CDI)
+						{
+							CDI->SizeBox_1 = NewObject<USizeBox>(CDI);
+							CDI->WidgetSize = FVector2D(321.0f, 45.0f);
+							CDI->Text_Title = NewObject<UUMG_STD_Text_C>(CDI);
+							CDI->Text_Description = NewObject<UUMG_STD_Text_C>(CDI);
+							CDI->NativePreConstruct();
+							const bool bSize = (CDI->SizeBox_1->WidthOverride == 321.0f) && (CDI->SizeBox_1->HeightOverride == 45.0f);
+							CDI->RefreshDescription(FText::FromString(TEXT("Hi")), FText::FromString(TEXT("Desc")));
+							const bool bTxt = (CDI->Text_Title->TextContent.ToString() == TEXT("Hi"))
+								&& (CDI->Text_Description->TextContent.ToString() == TEXT("Desc"));
+							bBpBCharDescOK = bSize && bTxt;
+							Out += FString::Printf(TEXT("WORLD bp-b CharacterDescriptionItem size=%d text=%d (want both 1)\n"), bSize ? 1 : 0, bTxt ? 1 : 0);
+							CDI->RemoveFromParent();
+						}
+						if (!bBpBCharDescOK) ++Fail;
+					}
+					// UMG_SquadMemberInfo_C: OnInitialized(10)/PreConstruct(15)/Construct(20) empty graph
+					bool bBpBSquadMemberOK = false;
+					{
+						UUMG_SquadMemberInfo_C* SMI = Cast<UUMG_SquadMemberInfo_C>(
+							UWidgetBlueprintLibrary::Create(W, UUMG_SquadMemberInfo_C::StaticClass(), nullptr));
+						if (SMI)
+						{
+							SMI->NativeOnInitialized();
+							SMI->NativePreConstruct();
+							SMI->NativeConstruct();
+							bBpBSquadMemberOK = true;
+							Out += TEXT("WORLD bp-b SquadMemberInfo OnInitialized/PreConstruct/Construct empty-graph OK\n");
+							SMI->RemoveFromParent();
+						}
+						if (!bBpBSquadMemberOK) ++Fail;
+					}
+					// UMG_PersonalGameData_C: K2_SetPlayerGameData -> 15: 11 text blocks from PersonalDataUI
+					bool bBpBPersonalDataOK = false;
+					{
+						UUMG_PersonalGameData_C* PGD = Cast<UUMG_PersonalGameData_C>(
+							UWidgetBlueprintLibrary::Create(W, UUMG_PersonalGameData_C::StaticClass(), nullptr));
+						if (PGD)
+						{
+							UTextBlock* PGDBlocks[] = {
+								PGD->ScoreText = NewObject<UTextBlock>(PGD), PGD->KillsText = NewObject<UTextBlock>(PGD),
+								PGD->DeathsText = NewObject<UTextBlock>(PGD), PGD->AssistsText = NewObject<UTextBlock>(PGD),
+								PGD->HeadShotText = NewObject<UTextBlock>(PGD), PGD->LKText = NewObject<UTextBlock>(PGD),
+								PGD->ACCText = NewObject<UTextBlock>(PGD), PGD->AKDText = NewObject<UTextBlock>(PGD),
+								PGD->SPMText = NewObject<UTextBlock>(PGD), PGD->KSText = NewObject<UTextBlock>(PGD),
+								PGD->KDText = NewObject<UTextBlock>(PGD) };
+							(void)PGDBlocks;
+							PGD->PersonalDataUI.ScoreText = FText::FromString(TEXT("s1"));
+							PGD->PersonalDataUI.KillText = FText::FromString(TEXT("s2"));
+							PGD->PersonalDataUI.DeathText = FText::FromString(TEXT("s3"));
+							PGD->PersonalDataUI.AssistText = FText::FromString(TEXT("s4"));
+							PGD->PersonalDataUI.HeadShotText = FText::FromString(TEXT("s5"));
+							PGD->PersonalDataUI.LongestKillText = FText::FromString(TEXT("s6"));
+							PGD->PersonalDataUI.AccuracyText = FText::FromString(TEXT("s7"));
+							PGD->PersonalDataUI.AVGKillDistanceText = FText::FromString(TEXT("s8"));
+							PGD->PersonalDataUI.ScorePerMinText = FText::FromString(TEXT("s9"));
+							PGD->PersonalDataUI.KillStreakText = FText::FromString(TEXT("s10"));
+							PGD->PersonalDataUI.KDText = FText::FromString(TEXT("s11"));
+							PGD->K2_SetPlayerGameData();
+							bool bAll = true;
+							for (int32 i = 0; i < 11; ++i)
+							{
+								bAll &= (PGDBlocks[i]->GetText().ToString() == FString::Printf(TEXT("s%d"), i + 1));
+							}
+							bBpBPersonalDataOK = bAll;
+							Out += FString::Printf(TEXT("WORLD bp-b PersonalGameData 11-text-set=%d (want 1)\n"), bAll ? 1 : 0);
+							PGD->RemoveFromParent();
+						}
+						if (!bBpBPersonalDataOK) ++Fail;
+					}
+					// UMG_TopTeamScore_C: K2_SetTeamScore -> 10: text + my/enemy tint + brush material
+					bool bBpBTopTeamScoreOK = false;
+					{
+						UUMG_TopTeamScore_C* TTS = Cast<UUMG_TopTeamScore_C>(
+							UWidgetBlueprintLibrary::Create(W, UUMG_TopTeamScore_C::StaticClass(), nullptr));
+						if (TTS)
+						{
+							TTS->TeamScore = NewObject<UTextBlock>(TTS);
+							TTS->TeamBG = NewObject<UImage>(TTS);
+							TTS->Inst_NormalHUD_CampGradual_Ally = NewObject<UMaterial>(TTS);
+							TTS->Inst_NormalHUD_CampGradual_Enemy = NewObject<UMaterial>(TTS);
+							TTS->TeamInfoUI.TeamScoreText = FText::FromString(TEXT("7"));
+							TTS->TeamInfoUI.bIsMyTeam = true;
+							TTS->K2_SetTeamScore();
+							const bool bMy = (TTS->TeamScore->GetText().ToString() == TEXT("7"))
+								&& TTS->TeamScore->ColorAndOpacity.GetSpecifiedColor().Equals(FLinearColor(0.2f, 0.578947f, 1.0f, 1.0f));
+							TTS->TeamInfoUI.bIsMyTeam = false;
+							TTS->TeamInfoUI.TeamScoreText = FText::FromString(TEXT("9"));
+							TTS->K2_SetTeamScore();
+							const bool bEnemy = (TTS->TeamScore->GetText().ToString() == TEXT("9"))
+								&& TTS->TeamScore->ColorAndOpacity.GetSpecifiedColor().Equals(FLinearColor(1.0f, 0.105263f, 0.0f, 1.0f));
+							bBpBTopTeamScoreOK = bMy && bEnemy;
+							Out += FString::Printf(TEXT("WORLD bp-b TopTeamScore my-team=%d enemy-team=%d (want both 1)\n"), bMy ? 1 : 0, bEnemy ? 1 : 0);
+							TTS->RemoveFromParent();
+						}
+						if (!bBpBTopTeamScoreOK) ++Fail;
 					}
 				}
 				// ===== end bp-b assertions =====
