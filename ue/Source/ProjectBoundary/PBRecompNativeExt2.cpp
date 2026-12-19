@@ -11,6 +11,9 @@
 #include "Framework/Application/NavigationConfig.h"
 #include "InputCoreTypes.h"
 #include "Components/InputComponent.h"
+#include "Engine/GameInstance.h"
+#include "Engine/GameViewportClient.h"
+#include "Kismet/GameplayStatics.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogPBRecompNativeExt, Log, All);
 
@@ -29,6 +32,45 @@ int32 GPBRecompSetNormalNavCalls = 0;
 int32 GPBRecompStartKillCameraCalls = 0;
 float GPBRecompLastStartKillCameraDelay = 0.0f;
 int32 GPBRecompSettingTrySaveCalls = 0;
+
+// ---- native full-restoration round 30 (task-11): smoke-visible records for the remaining-placeholder cleanup ----
+int32 GPBRecompSetGameDataCalls = 0;
+TMap<FString, FString> GPBRecompGameDataMap;
+int32 GPBRecompCheckNeedToSaveCalls = 0;
+int32 GPBRecompStopFlushingKeysCalls = 0;
+int32 GPBRecompSetLayerVisibilityCalls = 0;
+int32 GPBRecompLocalPlayerExitRangeCalls = 0;
+float GPBRecompLastExitRangeDelay = 0.0f;
+int32 GPBRecompSaveOptionsCalls = 0;
+int32 GPBRecompBackLastFocusCalls = 0;
+int32 GPBRecompToShowCalls = 0;
+int32 GPBRecompAudioBackendCalls = 0;
+FName GPBRecompLastAudioEvent;
+int32 GPBRecompGESListenCalls = 0;
+int32 GPBRecompGESActivateCalls = 0;
+int32 GPBRecompGESPayloadCalls = 0;
+int32 GPBRecompDamageNormGetCalls = 0;
+
+const TMap<FString, FString>& PBRecompGetGameDataMap() { return GPBRecompGameDataMap; }
+void PBRecompResetGameData() { GPBRecompGameDataMap.Reset(); }
+
+// FScriptDelegate::ExecuteIfBound (native 0x16C9220): name != None -> weak.Get() -> FindFunction -> ProcessEvent.
+static void PBRecompExecuteScriptDelegate(const FScriptDelegate& D, void* Params = nullptr)
+{
+	if (!D.IsBound())
+	{
+		return;
+	}
+	UObject* Target = const_cast<UObject*>(D.GetUObject());
+	if (!Target)
+	{
+		return;
+	}
+	if (UFunction* Fn = Target->FindFunction(D.GetFunctionName()))
+	{
+		Target->ProcessEvent(Fn, Params);
+	}
+}
 
 // round 24 (fname report): the four FName globals live in the .data BSS tail and are written at
 // startup by _initterm thunks (FName ctor from a wide literal), so they were unreadable on disk.
@@ -72,17 +114,63 @@ void APBGameMode::UpdateGameServerJoinability(bool bJoinable)
 
 void UPBSystemLibrary::SetGameData(UObject* WorldContextObject, const FString& Key, const FString& Value)
 {
-	// TODO(E): native UPBSystemLibrary::SetGameData not reconstructed; game-data store is a no-op.
+	// native thunk 0x1878490 -> body 0x1792BB0 = `mov rcx,rdx ; mov rdx,r8 ; jmp 0x1418CC4D0`.
+	// 0x18CC4D0 operates on a process-global TMap<FString,FString> @0x145A02230:
+	//   Value non-empty -> FindOrAdd(Key).Value = Value;  Value empty -> Remove(Key).
+	// WorldContextObject is unused by the native (the thunk just forwards Key/Value).
+	++GPBRecompSetGameDataCalls;
+	if (Value.IsEmpty())
+	{
+		GPBRecompGameDataMap.Remove(Key);
+	}
+	else
+	{
+		GPBRecompGameDataMap.Add(Key, Value);
+	}
+	UE_LOG(LogPBRecompNativeExt, Verbose, TEXT("PBSystemLibrary::SetGameData '%s'='%s' (global map size=%d)"), *Key, *Value, GPBRecompGameDataMap.Num());
 }
 
 void UPBMainMenuManager::InGameReturnPrevious(UCommonActivatableWidget* CurrentWidget)
 {
-	// TODO(E): native UPBMainMenuManager::InGameReturnPrevious not reconstructed; navigation back is a no-op.
+	// native thunk 0x1822FB0 -> 0x1717AB0: `rcx=[rcx+0x190]; jmp 0x14169AD10`.
+	// 0x169AD10: stack = layout->InGameMenuStack (@0x290); if (CommonActivatableWidgetContainerBase::GetActiveWidget
+	// (stack, 0xD9DB00) == CurrentWidget) -> CurrentWidget->DeactivateWidget() (0xD95C30). Otherwise nothing.
+	if (!MainMenuLayout)
+	{
+		return;
+	}
+	UCommonActivatableWidgetStack* Stack = Cast<UCommonActivatableWidgetStack>(MainMenuLayout->InGameMenuStack);
+	if (Stack && CurrentWidget && Stack->GetActiveWidget() == CurrentWidget)
+	{
+		CurrentWidget->DeactivateWidget();
+	}
 }
 
 void UPBMainMenuManager::ReturnPrevious(UCommonActivatableWidget* CurrentWidget)
 {
-	// TODO(E): native UPBMainMenuManager::ReturnPrevious not reconstructed; navigation back is a no-op.
+	// native thunk 0x1823800 -> 0x172F8F0: `rcx=[rcx+0x190]; jmp 0x1416B1810`.
+	// 0x16B1810: if (MenuStack@0x288->GetActiveWidget(0xD9DB00) == CurrentWidget) RemoveWidget(MenuStack, CurrentWidget)
+	//            else if (PromptStack@0x298->GetActiveWidget() == CurrentWidget) RemoveWidget(PromptStack, CurrentWidget).
+	// 0xDC6DF0 is the null-checked body of UCommonActivatableWidgetContainerBase::RemoveWidget (thunk 0xDD8FC0).
+	if (!MainMenuLayout)
+	{
+		return;
+	}
+	if (UCommonActivatableWidgetStack* MenuStack = Cast<UCommonActivatableWidgetStack>(MainMenuLayout->MenuStack))
+	{
+		if (CurrentWidget && MenuStack->GetActiveWidget() == CurrentWidget)
+		{
+			MenuStack->RemoveWidget(*CurrentWidget);
+			return;
+		}
+	}
+	if (UCommonActivatableWidgetStack* PromptStack = Cast<UCommonActivatableWidgetStack>(MainMenuLayout->PromptStack))
+	{
+		if (CurrentWidget && PromptStack->GetActiveWidget() == CurrentWidget)
+		{
+			PromptStack->RemoveWidget(*CurrentWidget);
+		}
+	}
 }
 
 // ---- F deep-water stage ----
@@ -144,7 +232,25 @@ void UPBSettingWidget::HandleLeaveOptionList()
 
 void UPBSettingWidget::CheckNeedToSave(const FScriptDelegate& InHoldEvent)
 {
-	// TODO(F): native UPBSettingWidget::CheckNeedToSave not reconstructed; the save-hold callback is dropped.
+	// native thunk 0x1861ED0 -> 0x16C26C0 (216B):
+	//   Opt = GEngine->GetEngineSubsystem<UPBOptions>()   [0x143642550([GEngine+0xc50], UPBOptions::StaticClass)]
+	//   if (!Opt || !Opt->HasAnyChanged()) { InHoldEvent.ExecuteIfBound() [0x16C9220]; HoldEvent@0x260 = null; return; }
+	//   HoldEvent@0x260 = InHoldEvent;
+	//   ProcessEvent(this, FindFunctionChecked(FName global 0x145C889D0 = "K2_ShowSaveConfirmPage"), nullptr) [0x18618D0]
+	// Port: FindFunction + null check (recompiled widgets have no BP receiver -> safe no-op; smoke uses UUMG_*).
+	++GPBRecompCheckNeedToSaveCalls;
+	UPBOptions* Opt = GEngine ? GEngine->GetEngineSubsystem<UPBOptions>() : nullptr;
+	if (!Opt || !Opt->HasAnyChanged())
+	{
+		PBRecompExecuteScriptDelegate(InHoldEvent);
+		HoldEvent = FScriptDelegate();   // native clears +0x260 (TWeakObjectPtr) and +0x268 (FName)
+		return;
+	}
+	HoldEvent = InHoldEvent;
+	if (UFunction* Fn = PBRecompFindBPFunctionOrLog(this, TEXT("K2_ShowSaveConfirmPage")))
+	{
+		ProcessEvent(Fn, nullptr);
+	}
 }
 
 // ---- native round 27 (popup report): UPBPromptManager data plane (Phase 1 of 3) ----
@@ -503,28 +609,66 @@ EInputDevice UPBOptions::GetCurrentActivateInputDevice(bool bOnlyGamepad)
 
 TArray<FKey> UPBOptions::GetKeysOfInput(FName Input, float AxisScale, bool bUseSpecificDevice, EInputDevice SpecificInputDevice)
 {
-	// TODO(F): native input rebind tables not reconstructed; empty key list.
+	// native thunk 0x1834620 -> 0x16986B0 (692B, 531-line decompile). Shape:
+	//   Device = bUseSpecificDevice ? SpecificInputDevice : CurrentInputDevice(+0x40);
+	//   if (Device != Keyboard && (Input == "Accept" || Input == "Back")) return global key list
+	//       (0x145d68850 / 0x145d68868; fixed gamepad face-button keys);
+	//   Settings = Device==0 ? KeyboardInputSettings(+0x250) : (1|3) ? PS4InputSettings(+0x260) : XBOXInputSettings(+0x258);
+	//   Table    = Device==0 ? PCTable(+0x88) : (1|3) ? PS4Table(+0x80) : XBOXTable(+0x78);
+	//   then resolves the UDataTable row named by Input, filters rows, and reads key arrays from the
+	//   input settings maps (0x141759b90 / 0x141759a00 / 0x141758b30) for the requested AxisScale.
+	// BOUNDARY(round30): the port's UPBInputSettings/UPBKeyboardInputSettings/UPBXBOXInputSettings/
+	// UPBPS4InputSettings are empty UObjects (dumper dumped no props; base UInputSettings layout and the
+	// DT_* input tables / rebound-key maps come from non-extracted data assets). Without the settings
+	// data there is nothing to enumerate -> empty list (same observable result as before for the port's
+	// never-populated settings objects). Device/Input are logged for evidence.
+	UE_LOG(LogPBRecompNativeExt, Verbose, TEXT("PBOptions::GetKeysOfInput(%s, axis=%.2f, specific=%d, dev=%d): port boundary (no input-settings data) -> empty"),
+		*Input.ToString(), AxisScale, bUseSpecificDevice ? 1 : 0, (int32)SpecificInputDevice);
 	return TArray<FKey>();
 }
 
 void UPBOptions::ResetGameUserSettings(FName OptionName, EPBOptionsTypes Type)
 {
-	// TODO(F): native reset not reconstructed; records the call for smoke evidence.
+	// native thunk 0x1835390 -> 0x16B0EE0. Shape (per Type):
+	//   Type 1 (bool):  default=0x175A200(settings,name); cur=0x175A470(settings,name);
+	//                   if (cur!=default) { SetBoolOption(this,name,default) [0x16B2330]; settings->SetBool; ...; notify 0x1691D20 }
+	//                   then PendingSaveBoolOptionMap(+0x278) maintenance (TMap::Remove keyed by name).
+	//   Type 3 (float): default=0x175C610(settings,name) [reads +0x40 of a global option-data record];
+	//                   cur=0x175C640(settings,name); if (cur!=default) { IsValidOption gate; pending TSet update;
+	//                   settings->SetFloat; PendingSaveFloatOptionMap(+0x2c8) clear; notify 0x1691D20; }
+	//   Type 4 (enum):  default=0x175BDC0(settings,name); cur=0x175C030(settings,name); analogous.
+	//   finally settings->vtable[0x270](settings,0) = UGameUserSettings::ApplySettings(false).
+	// BOUNDARY(round30): the default-value getters read the game's option-data singleton
+	// (0x141562B30 -> 0x141562F50 -> TMap @+0xbe8; option metadata from non-extracted data assets).
+	// The port has no default values for options and no UGameUserSettings base layout, so a real reset
+	// would have to invent defaults. Restored call shape (record) and left current values untouched.
 	++GPBRecompPBOptionsResetCalls;
-	UE_LOG(LogPBRecompNativeExt, Log, TEXT("UPBOptions::ResetGameUserSettings '%s' type=%d (placeholder)"), *OptionName.ToString(), (int32)Type);
+	UE_LOG(LogPBRecompNativeExt, Log, TEXT("UPBOptions::ResetGameUserSettings '%s' type=%d (port boundary: option default source absent)"), *OptionName.ToString(), (int32)Type);
 }
 
 void UPBOptions::ResetInputKey(EInputDevice InputDevice, FName InputName)
 {
-	// TODO(F): native reset not reconstructed; records the call for smoke evidence.
+	// native thunk 0x1835460 -> 0x16B1330 (676B). Shape:
+	//   Settings = {0: KeyboardInputSettings(+0x250), 1/3: PS4InputSettings(+0x260), 2/4: XBOXInputSettings(+0x258)};
+	//   Row = 0x141688E70(optionData(0x141562B30 -> 0x141562F50(idx 0x3c/0x3d/0x3e)), InputName, &default, 1);
+	//   for (key in Row->KeysA(+0x20/Num+0x28)) 0x141779FC0(Settings, key);
+	//   for (key in Row->KeysB(+0x30/Num+0x38)) 0x141779FC0(Settings, key);
+	//   0x1416A9D20(this)  (refresh/notify).
+	// BOUNDARY(round30): 0x141688E70 looks the input row up in the game input-settings data tables
+	// (0x141562B30 -> global option/input data singleton, TMap @+0xbe8) and the per-device key maps live in
+	// the undumped UPB*InputSettings subclasses -> not present in the port. Record + log only.
 	++GPBRecompPBOptionsResetCalls;
-	UE_LOG(LogPBRecompNativeExt, Log, TEXT("UPBOptions::ResetInputKey dev=%d '%s' (placeholder)"), (int32)InputDevice, *InputName.ToString());
+	UE_LOG(LogPBRecompNativeExt, Log, TEXT("UPBOptions::ResetInputKey dev=%d '%s' (port boundary: input settings data absent)"), (int32)InputDevice, *InputName.ToString());
 }
 
 void UPBSoundManager::ClearAllSoundsAndVoices()
 {
-	// TODO(F): audio backend absent; record-only.
-	++GPBRecompSoundUISoundCalls; // any clearing counts as a sound-manager call
+	// native thunk 0x186CD80 -> 0x1750340 (183B): stops/clears the pooled voices (calls 0x1750400, 0x17506A0,
+	// 0x1779E40 over this->AllSounds/voice maps).
+	// BOUNDARY(round30): UPBSoundManager's voice pools / audio components are runtime UAudioComponent state
+	// created by the game's audio backend (no audio device or SoundEventPool data in the recompiled port).
+	++GPBRecompAudioBackendCalls;
+	UE_LOG(LogPBRecompNativeExt, Log, TEXT("UPBSoundManager::ClearAllSoundsAndVoices (port boundary: no audio backend; callee 0x1750340)"));
 }
 
 void UPBSoundManager::ContinueToPlayCurrentBGMusic()
@@ -546,22 +690,39 @@ void UPBSoundManager::PauseCurrentBGMusic()
 
 void UPBSoundManager::StopCurrentBGMusic()
 {
-	// TODO(F): audio backend absent; record-only.
+	// native thunk 0x186D6F0 -> 0x1784810 (375B): stops the current BGMusic UAudioComponent from
+	// MusicACMap(+0x98) and resets the fade state.
+	// BOUNDARY(round30): fade state on the manager is maintained by Pause/Continue above; the actual
+	// UAudioComponent exists only with the game audio backend (port has none).
+	++GPBRecompAudioBackendCalls;
 }
 
 void UPBSoundManager::StopInGameSoundByEventGroup(FName InEventGroup)
 {
-	// TODO(F): audio backend absent; record-only.
+	// native thunk 0x186D710 -> 0x1784A10 (309B): looks up InEventGroup in InGameSoundEffectMap(+0x110)
+	// and stops the matching UAudioComponent(s).
+	// BOUNDARY(round30): map is empty in the port (populated by TriggerEvent_InGameSound* from the
+	// non-extracted sound-event data); record + track the group name for evidence.
+	++GPBRecompAudioBackendCalls;
+	GPBRecompLastAudioEvent = InEventGroup;
 }
 
 void UPBSoundManager::TriggerEvent_CharacterSound2D(const FName InSoundEventID)
 {
-	// TODO(F): audio backend absent; record-only.
+	// native thunk 0x186D900 -> 0x1785390 (52B): resolves the character sound event (0x17432D0) and
+	// spawns/plays it 2D via the voice/pool helpers.
+	// BOUNDARY(round30): sound-event tables + audio backend absent in the port.
+	++GPBRecompAudioBackendCalls;
+	GPBRecompLastAudioEvent = InSoundEventID;
 }
 
 void UPBSoundManager::TriggerEvent_CharacterSoundAttached(const FName InSoundEventID, USceneComponent* AttachComponent, float VolumeMultiplier, float PitchMultiplier)
 {
-	// TODO(F): audio backend absent; record-only.
+	// native thunk 0x186D990 -> 0x1785850 (95B): sound event 0x17432D0 + attached UAudioComponent
+	// (0x1772740), volume/pitch multipliers, AttachComponent.
+	// BOUNDARY(round30): sound-event tables + audio backend absent in the port.
+	++GPBRecompAudioBackendCalls;
+	GPBRecompLastAudioEvent = InSoundEventID;
 }
 
 void UPBSoundManager::TriggerEvent_GameMusic(FName InMusicID)
@@ -573,12 +734,20 @@ void UPBSoundManager::TriggerEvent_GameMusic(FName InMusicID)
 
 void UPBSoundManager::TriggerEvent_InGameSoundAtLocation(const FName InSoundEventID, FName InEventGroup, const FVector& InLocation)
 {
-	// TODO(F): audio backend absent; record-only.
+	// native thunk 0x186DB80 -> 0x17865A0 (71B): InGameSoundEffectMap(+0x110) / event lookup 0x1743160,
+	// spawns a positioned sound at InLocation under InEventGroup (0x1772A20).
+	// BOUNDARY(round30): sound-event tables + audio backend absent in the port.
+	++GPBRecompAudioBackendCalls;
+	GPBRecompLastAudioEvent = InSoundEventID;
 }
 
 void UPBSoundManager::TriggerEvent_InGameSoundAttached(const FName InSoundEventID, FName InEventGroup, USceneComponent* AttachComponent, EAttachLocation::Type LocationType)
 {
-	// TODO(F): audio backend absent; record-only.
+	// native thunk 0x186DCA0 -> 0x1786BA0 (84B): event lookup 0x1743160, attached component 0x1772F10 with
+	// LocationType, registered under InEventGroup in InGameSoundEffectMap(+0x110).
+	// BOUNDARY(round30): sound-event tables + audio backend absent in the port.
+	++GPBRecompAudioBackendCalls;
+	GPBRecompLastAudioEvent = InSoundEventID;
 }
 
 void UPBSoundManager::TriggerEvent_UISound(const FName InSoundEventID)
@@ -590,18 +759,39 @@ void UPBSoundManager::TriggerEvent_UISound(const FName InSoundEventID)
 
 void UPBSoundManager::TriggerOtherSoundEvent(FName InSoundEventID)
 {
-	// TODO(F): audio backend absent; record-only.
+	// native thunk 0x186DE90 -> 0x17878C0 (45B): event lookup 0x17469D0 + play helper 0x174C2C0.
+	// BOUNDARY(round30): sound-event tables + audio backend absent in the port.
+	++GPBRecompAudioBackendCalls;
+	GPBRecompLastAudioEvent = InSoundEventID;
 }
 
 void UPBSoundManager::TriggerRoleSoundEvent(FName InSoundEventID, EPBRole InRoleType, APBCharacter* InSpeaker)
 {
-	// TODO(F): audio backend absent; record-only.
+	// native thunk 0x186DF20 -> 0x1787B30 (62B): role/speaker voice event (0x17469D0 + 0x174C2C0, speaker
+	// selection by role).
+	// BOUNDARY(round30): sound-event tables + audio backend absent in the port.
+	++GPBRecompAudioBackendCalls;
+	GPBRecompLastAudioEvent = InSoundEventID;
 }
 
 void UPBCustomizeUIManager::ExitRange(float ExitRangeLevelDelayTime)
 {
-	// TODO(F): native UPBCustomizeUIManager::ExitRange not reconstructed; placeholder.
-	UE_LOG(LogPBRecompNativeExt, Log, TEXT("UPBCustomizeUIManager::ExitRange %.2f (placeholder)"), ExitRangeLevelDelayTime);
+	// native thunk 0x17D1B00 -> 0x16C9DE0 (83B):
+	//   LP = this->Outer (+0x20);  if (LP && LP->IsA(UPBLocalPlayer) [0x18208D0 = PBLocalPlayer::StaticClass])
+	//     -> 0x166E250(LP, ExitRangeLevelDelayTime, 0).
+	// 0x166E250 (per-LocalPlayer exit-range dispatcher, same shape as the widget-side 0x15AE450):
+	//   delay <= 0: immediate path (0x141685260(LP,&handle,0) -> 0x1415402A0 -> 0x1416F4730 -> 0x141686240(LP,5));
+	//   delay > 0 : InternalSetTimer(LP+0x70 handle, callback 0x167CD10, delay).
+	// BOUNDARY(round30): the timer/exit-range UI state machine on UPBLocalPlayer (handles at LP+0x70,
+	// range level widgets, customise screen) is not ported; the cast gate + call is restored and recorded.
+	// (The other same-named native, thunk 0x18424A0 -> 0x15AE450, is the widget-side ExitRange; not this UFunction.)
+	if (UPBLocalPlayer* LP = Cast<UPBLocalPlayer>(GetOuter()))
+	{
+		++GPBRecompLocalPlayerExitRangeCalls;
+		GPBRecompLastExitRangeDelay = ExitRangeLevelDelayTime;
+		UE_LOG(LogPBRecompNativeExt, Log, TEXT("UPBCustomizeUIManager::ExitRange %.2f -> UPBLocalPlayer %s (port boundary: exit-range state machine not ported)"),
+			ExitRangeLevelDelayTime, *LP->GetName());
+	}
 }
 
 void UPBMainMenuManager::PushInGameMenu(TSubclassOf<UCommonActivatableWidget> ActivatableWidgetClass)
@@ -683,14 +873,39 @@ float APBCharacter::GetAirTightnessPercentage() const
 
 float UPBDamageNormalComponent::GetAirTightness() const
 {
-	// TODO(F): native damage model not reconstructed.
-	return 0.0f;
+	// native thunk-only 0x17D7040: `mov eax,[rcx+0x140]; mov [r8],eax; ret` -> returns float at this+0x140.
+	// The symbols_verified row attributes 0x17D7040 to PBCharacter.GetAirTightness, but that is the
+	// FName-collision: 0x17D7040 is ICF-merged with PBFlippingBook::GetItemCount (same read at +0x140);
+	// +0x140 is UPBDamageNormalComponent::AirTightness (sdk_schema), and APBCharacter::GetAirTightness is
+	// the other thunk 0x17BA400 (DNC ? DNC->AirTightness : 80.0f). So this is the component-side getter.
+	++GPBRecompDamageNormGetCalls;
+	return AirTightness;
 }
 
 float UPBDamageNormalComponent::GetMaxAirTightness() const
 {
-	// TODO(F): native damage model not reconstructed.
+	// native thunk-only 0x17D7470: `rax=[rcx+0x160]; xmm1=*rax; maxss xmm1,0; movss [r8],xmm1; ret`
+	// -> max(*MaxAirTightnessPtr@0x160, 0). (APBCharacter::GetMaxAirTightness is the other thunk 0x17BAD50.)
+	++GPBRecompDamageNormGetCalls;
+	if (const float* P = MaxAirTightnessPtr)
+	{
+		return FMath::Max(*P, 0.0f);
+	}
 	return 0.0f;
+}
+
+int32 APBGameState::GetRemainingTime() const
+{
+	// native thunk-only 0x166C460: `mov eax,[rcx+0x340]; ret` -> RemainingTime@0x340 (sdk_schema APBGameState).
+	return RemainingTime;
+}
+
+bool APBPlayerState::IsInPlayerLifeStatus(EPBPlayerLifeStatus InStatus) const
+{
+	// native callee 0x16728C0 (thunk 0x1849900 -> enum-arg helper 0x1B6A4D0, real body 0x16728C0):
+	// `cmp byte ptr [rcx+0x3d0], dl ; sete al ; ret` -> LastUpdatedPlayerLifeStatus@0x3d0 == InStatus.
+	// (Same shape as APBCharacter::IsInCharacterLifeStatus 0x156B8F0; sdk_schema APBPlayerState 0x3d0.)
+	return LastUpdatedPlayerLifeStatus == InStatus;
 }
 
 UPBWeaponPartManager* APBWeapon::GetWeaponPartMgr() const
@@ -724,26 +939,58 @@ UMeshComponent* UPartDataHolderComponent::GetPartMesh1P() const
 
 bool UBlueprintFunctions::GetScreenPositionFromWorldLocation(UObject* WorldContextObject, const FVector& WorldLocation, FVector2D& ScreenPosition)
 {
-	// TODO(F): PB projection helper not reconstructed; reports off-screen so the hit fork keeps its fallback layout.
-	(void)WorldContextObject; (void)WorldLocation;
+	// native thunk 0x1797A10 -> 0x175FB30 (139B):
+	//   PC = UGameplayStatics::GetPlayerController(WorldContext, 0) [0x143282DE0];
+	//   CameraManager = PC->PlayerCameraManager [0x1434FB080]; if (!CameraManager || !CameraManager->PCOwner) fail;
+	//   builds the FSceneView (vtable 0x2c8), transforms WorldLocation by the view-projection matrix
+	//   (0x15A94E0) and maps to viewport pixels using the view rectangle; returns (W > 0).
+	//   Failure: ScreenPosition = (0,0) [global 0x145CD80A0], return false.
+	// Port: APlayerController::ProjectWorldLocationToScreen is the same algorithm (GetPlayerViewPoint +
+	// FSceneView::WorldToPixel, W>0, viewport-relative=false), so use it directly.
+	if (WorldContextObject)
+	{
+		if (APlayerController* PC = UGameplayStatics::GetPlayerController(WorldContextObject, 0))
+		{
+			ScreenPosition = FVector2D::ZeroVector;
+			return PC->ProjectWorldLocationToScreen(WorldLocation, ScreenPosition);
+		}
+	}
 	ScreenPosition = FVector2D::ZeroVector;
 	return false;
 }
 
 UGESAsyncAction_ListenForGameplayEvent* UGESAsyncAction_ListenForGameplayEvent::ListenForGameplayEvent(UObject* WorldContextObject, const FGameplayTag& EventName, bool bOnlyTriggerOnce)
 {
-	// TODO(F): gameplay-event backend absent; null return keeps the BP guard path faithful.
+	// native thunk 0x11B9470 -> 0x11B75B0 (321B): creates the async action (NewObject), stores
+	// EventName / bOnlyTriggerOnce and registers it with the GameplayEventSystem event manager
+	// (GESEventManager, Kismet-side broadcast 0x11B81E0) for the given WorldContext.
+	// BOUNDARY(round30): the GameplayEventSystem plugin manager is not part of the recompiled port
+	// (no GESEventManager class exists in PBGenerated.h / Source). Returning nullptr keeps the
+	// recompiled BP guards on the dormant path (same as the previous placeholder).
+	++GPBRecompGESListenCalls;
 	(void)WorldContextObject; (void)EventName; (void)bOnlyTriggerOnce;
 	return nullptr;
 }
 
 void UGESAsyncAction_ListenForGameplayEvent::Activate()
 {
-	// TODO(F): gameplay-event backend absent; no-op.
+	// No FNameNativePtrPair symbol for Activate (inherited UGameplayTask::Activate from the GES plugin
+	// base UUE5CancellableAsyncAction); it would register this proxy with the GES event manager.
+	// BOUNDARY(round30): GES backend absent (see ListenForGameplayEvent).
+	++GPBRecompGESActivateCalls;
 }
 
 bool UGESAsyncAction_ListenForGameplayEvent::GetPayload(int32& OutPayload)
 {
+	// native: GetPayload is an exec thunk with the body INLINED in 0x11B80E0 (243B; the tbllisted
+	// "native_rva" 0x1BB7FA0 is only the TLS guard for the FIntProperty out-param). Outline:
+	//   resolve out-parm FProperty/MostRecentPropertyData from the FFrame (+0x30/+0x38);
+	//   require [prop.class+0x10]&(1<<0x14) (CPF_OutParm), a stored payload pointer at this+0x40 and a
+	//   weak listener at this+0x50 whose Get() equals the property's owner (+0x78); then
+	//   FProperty-copy [this+0x40] -> out data (0x1A62130) and return true; otherwise write 0, return false.
+	// BOUNDARY(round30): no gameplay event is ever delivered in the port (no GES backend) -> the payload
+	// slot is always empty; return false/0 keeps the recompiled BP handlers dormant.
+	++GPBRecompGESPayloadCalls;
 	OutPayload = 0;
 	return false;
 }
@@ -825,43 +1072,101 @@ float UPBOptions::GetFloatOption(FName OptionName)
 	return 0.0f;
 }
 
-void UPBOptions::SetFloatOption(FName OptionName, float Value)
-{
-	// TODO(F): native options store not reconstructed; records the call for smoke evidence.
-	++GPBRecompPBOptionsFloatSetCalls;
-	GPBRecompLastFloatOptionName = OptionName;
-	GPBRecompLastFloatOptionValue = Value;
-}
+// UPBOptions::SetFloatOption is implemented in PBRecompNativeOptions.cpp (generated FName->field chain).
 
 void UPBSoundManager::StopFlushingKeysWhenLostFocus(const UObject* WorldContextObject, bool NewStop)
 {
-	// TODO(F): input flushing backend absent; no-op.
-	(void)WorldContextObject; (void)NewStop;
+	// native thunk 0x1799280 -> 0x1784990 (122B):
+	//   if (!WorldContextObject) return;
+	//   World = WorldContextObject->GetWorld(); GI = World->OwningGameInstance (+0x180);
+	//   GVC = GI->GetWorldViewportClient [0x1432821E0: [GI+0x30]=FWorldContext*, [FWorldContext+0x210]=GameViewport];
+	//   VC = Cast<UPBGameViewportClient>(GVC); if (VC) byte[VC+0x418] = NewStop.
+	// Port: the engine's viewport client is a plain UGameViewportClient (the port has no rendered viewport and
+	// UPBGameViewportClient is a UObject, not a UGameViewportClient subclass) -> cast normally fails;
+	// the gate + field store are restored for when a port-side UPBGameViewportClient is installed.
+	++GPBRecompStopFlushingKeysCalls;
+	if (!WorldContextObject)
+	{
+		return;
+	}
+	UWorld* W = WorldContextObject->GetWorld();
+	UGameInstance* GI = W ? W->GetGameInstance() : nullptr;
+	UGameViewportClient* GVC = GI ? GI->GetGameViewportClient() : nullptr;
+	if (UPBGameViewportClient* VC = Cast<UPBGameViewportClient>(GVC))
+	{
+		VC->bStopFlushingKeysWhenLostFocus = NewStop;
+	}
 }
 
 void UBlueprintFunctions::SetLayerVisibility(const UObject* WorldContextObject, APlayerController* Player, EWidgetContainerType Type, ESlateVisibility InVisibility)
 {
-	// TODO(F): PB viewport layer stack not reconstructed; no-op.
-	(void)WorldContextObject; (void)Player; (void)Type; (void)InVisibility;
+	// Both PBGenerated declarations are the same native static (thunk 0x1803FE0 -> 0x1584730, 314B;
+	// FName "SetLayerVisibility" has no other native body). See UPBGameViewportClient::SetLayerVisibility.
+	UPBGameViewportClient::SetLayerVisibility(WorldContextObject, Player, Type, InVisibility);
 }
 
 void UPBOptions::SaveOptions()
 {
-	// TODO(F): native options persistence not reconstructed; no-op.
+	// native thunk 0x18355D0 -> 0x16B1EB0: `rcx=[rcx+0x270]; if (!settings) return; rax=[rcx]; edx=0;
+	// jmp [rax+0x270]` -> PBGameUserSettings->vtable[0x270](settings, 0).
+	// vtable slot 0x270 = UGameUserSettings::ApplySettings(bool bCheckForCommandLineOverrides)
+	// (proven by the ApplySettings exec thunk 0x185E800 whose tail is `call [rax+0x270]`; SaveSettings=0x2B0,
+	// ResetToCurrentSettings=0x2B8, SetToDefaults=0x2D0, ValidateSettings=0x2A0 likewise mapped).
+	// BOUNDARY(round30): the port's UProjectBoundaryUserSettings derives from UObject, not
+	// UGameUserSettings, and none of the game's Apply* overrides are ported -> no ApplySettings to call.
+	++GPBRecompSaveOptionsCalls;
+	if (PBGameUserSettings)
+	{
+		UE_LOG(LogPBRecompNativeExt, Verbose, TEXT("UPBOptions::SaveOptions -> ApplySettings(false) (port boundary: UGameUserSettings base absent)"));
+	}
 }
 
 void UPBGameViewportClient::SetLayerVisibility(const UObject* WorldContextObject, APlayerController* Player, EWidgetContainerType Type, ESlateVisibility InVisibility)
 {
-	// TODO(F): PB viewport layer stack not reconstructed; no-op.
-	(void)WorldContextObject; (void)Player; (void)Type; (void)InVisibility;
+	// native 0x1584730 (static, thunk 0x1803FE0): if (!WorldContextObject || !Player) return;
+	//   World = WorldContextObject->GetWorld(); GVC = get world-context GameViewport [0x1436C7DB0];
+	//   VC = Cast<UPBGameViewportClient>(GVC); then
+	//   0x142DABB30(&wrapper, InVisibility); Cam = 0x1434FB080(Player); 0x1561A60(VC, &wrapper, Cam, Type, InVisibility)
+	//   -> per-layer widget visibility/opacity on the PB viewport client's layer stack.
+	// BOUNDARY(round30): 0x1561A60 (385B layer model) operates on UPBGameViewportClient's own layer
+	// widgets; the port has no UPBGameViewportClient instance (engine viewport client is UGameViewportClient)
+	// and no rendered layer stack -> record + gate restored, layer state not modelled.
+	++GPBRecompSetLayerVisibilityCalls;
+	if (!WorldContextObject || !Player)
+	{
+		return;
+	}
+	UWorld* W = WorldContextObject->GetWorld();
+	UGameInstance* GI = W ? W->GetGameInstance() : nullptr;
+	UPBGameViewportClient* VC = GI ? Cast<UPBGameViewportClient>(GI->GetGameViewportClient()) : nullptr;
+	if (VC)
+	{
+		UE_LOG(LogPBRecompNativeExt, Verbose, TEXT("UPBGameViewportClient::SetLayerVisibility type=%d vis=%d (port boundary: layer model not ported)"), (int32)Type, (int32)InVisibility);
+	}
 }
 
 void UPBMainMenuWidget::BackLastFocus()
 {
-	// TODO(F): native focus-history restore not reconstructed; no-op.
+	// native thunk 0x1826730 -> 0x16C1560 (99B + focus chain):
+	//   World = GetWorld(); PC = World->[0x1c0]/[0x1c8] weak FirstPlayerController [0x1436C7D90];
+	//   require this+0x290 (saved focus widget) && this+0x298 (focus stack) && stack->Num>0;
+	//   0x143353EC0(&ctx, PC) -> widget = 0x1430FC850(&ctx) -> FSlateApplication::SetUserFocus
+	//   (0x1D1F6B0(FSlateApplication::Get(), widget->Visibility@0xb8, &savedFocus, 2));
+	//   on failure fallback 0x1CA92E0(widget+0x1a0, &savedFocus, 2, 0).
+	// BOUNDARY(round30): this+0x290/0x298 are UUserWidget focus-restore members not present in the dumper
+	// schema (PBGenerated has no such fields), and headless Slate has no user focus; record only.
+	++GPBRecompBackLastFocusCalls;
 }
 
 void UPBMainMenuWidget::ToShow()
 {
-	// TODO(F): native menu-widget show animation not reconstructed; no-op.
+	// No FNameNativePtrPair entry / native body exists for ToShow (the dumper lists it as a method, but the
+	// shipping binary has no native implementation) -> it is a Blueprint-implemented event on the WBP_*_C
+	// main-menu widget. The shipping BP BackMainWidget (PlayerController_BP) reaches it via UFunction
+	// dispatch on CSTMWidget. Port: dispatch to the BP receiver if present (safe no-op otherwise).
+	++GPBRecompToShowCalls;
+	if (UFunction* Fn = PBRecompFindBPFunctionOrLog(this, TEXT("ToShow")))
+	{
+		ProcessEvent(Fn, nullptr);
+	}
 }

@@ -2,6 +2,7 @@
 
 #include "CoreMinimal.h"
 #include "Engine/DataTable.h"
+#include "GenericTeamAgentInterface.h"
 #include "UObject/Object.h"
 #include "UObject/WeakObjectPtr.h"
 #include "Components/ActorComponent.h"
@@ -11440,6 +11441,10 @@ public:
 	TMap<APBPlayerState*, float> PlayerOccupationPointMap;
 	UPROPERTY(EditAnywhere)
 	float DelayIncreaseScoreTime;
+
+	// ---- bp-a (task-9): GameMode BP cluster dependency (SDK: void ActiveCapturableZone(bool)) ----
+	void ActiveCapturableZone(bool bNewIsActive);
+
 };
 
 UCLASS()
@@ -12291,6 +12296,18 @@ public:
 	int32 MaxBotBackfillNumPerTick;
 	UPROPERTY(EditAnywhere)
 	float KillingStreakDuration;
+
+	// ---- bp-a (task-9): GameMode BP cluster surface, restored from Dumper-7 SDK ----
+	// BP subclasses override the BP-implementable hooks below; the rest are native-side surface the
+	// BP bytecode calls (implemented in PBCoreRecompGameModes.cpp; record-only where native body unknown).
+	virtual void K2_OnSetRoundState(FName NewState);
+	virtual void K2_OnLogout(AController* ExitingController);
+	virtual void SetUpScorePointsEvent();
+	virtual void ScoreRoundPointsToCampDirectly(int32 CampID, int32 ScorePointsForCamp);
+	virtual void ScoreRoundPointsToTeamDirectly(const FGenericTeamId& InGenericTeamId, int32 ScorePointsForTeam);
+	virtual FPBModeRuleSetting GetModeRuleSetting() const;
+	virtual int32 CalculateMatchExperience(int32 PlayerScore);
+
 };
 
 UCLASS()
@@ -12360,6 +12377,8 @@ class APBGameState : public AGameState
 {
 	GENERATED_BODY()
 public:
+	// native 0x166C460 (thunk-only 0x166C460): `mov eax,[rcx+0x340]; ret` -> RemainingTime@0x340.
+	int32 GetRemainingTime() const;
 	// F-stage: restored from Dumper SDK (generator omitted the field)
 	UPROPERTY(EditAnywhere)
 	FPBModeInfo ModeInfo;
@@ -13179,6 +13198,8 @@ class APBPlayerState : public APlayerState
 {
 	GENERATED_BODY()
 public:
+	// native 0x16728C0: `cmp byte[rcx+0x3d0], dl; sete al; ret` -> LastUpdatedPlayerLifeStatus@0x3d0 == InStatus.
+	bool IsInPlayerLifeStatus(EPBPlayerLifeStatus InStatus) const;
 	// E-stage: restored from Dumper SDK (the generator omitted this field)
 	UPROPERTY(EditAnywhere)
 	FName PossessedCharacterId;
@@ -13232,6 +13253,11 @@ public:
 	TArray<FPBAIEnemyInfo> SensedEnemies;
 	UPROPERTY(EditAnywhere)
 	TArray<FPBAIEnemyInfo> DetectedEnemies;
+
+	// ---- bp-a (task-9): GameMode BP cluster dependencies (SDK decls) ----
+	int32 GetCampID() const;
+	bool IsTheLastAliveOfTheTeam() const;
+
 };
 
 UCLASS()
@@ -13775,6 +13801,11 @@ public:
 	// 0x1630 not present in our generated APBWeapon skeleton -> added as WeaponPartMgr (name from getter).
 	UPROPERTY(EditAnywhere)
 	UPBWeaponPartManager* WeaponPartMgr;
+
+
+	// ---- bp-a (task-9): GameMode BP cluster dependencies (SDK decls) ----
+	int32 GetCurrentAmmo() const;
+	void SetCurrentAmmo(int32 Ammo);
 
 };
 
@@ -17102,6 +17133,9 @@ class UPBGameViewportClient : public UObject
 public:
 	// F-stage: restored from Dumper SDK (generator omitted methods; placeholder impl)
 	static void SetLayerVisibility(const UObject* WorldContextObject, class APlayerController* Player, EWidgetContainerType Type, ESlateVisibility InVisibility);
+	// native +0x418: set by UBlueprintFunctions::StopFlushingKeysWhenLostFocus (0x1784990 writes
+	// byte[VC+0x418] = NewStop on the UPBGameViewportClient resolved from the world context).
+	bool bStopFlushingKeysWhenLostFocus;
 	UPROPERTY(EditAnywhere)
 	UPBUserWidget* LoadingScreenWidget;
 };
@@ -17131,6 +17165,17 @@ class UPBGameplayEventManager : public UObject
 public:
 	// E-stage: restored from Dumper SDK (generator omitted field)
 	TArray<FScriptDelegate> StateHasChangedEvent;
+
+	// ---- bp-a (task-9): GameMode BP cluster delegates (same TArray<FScriptDelegate> carrier as
+	// StateHasChangedEvent; SDK types: KillEvent(FPBEventAttackDetailInfo), DeathOfTheWholeCampEvent(int32),
+	// BaseRecycleFlagEvent(APBFlagBase*), CarriedActorLifeStatusChangedEvent(AActor*, reason),
+	// ZoneOccupationScoreIncreaseEvent(int32 CampID)) ----
+	TArray<FScriptDelegate> KillEvent;
+	TArray<FScriptDelegate> DeathOfTheWholeCampEvent;
+	TArray<FScriptDelegate> BaseRecycleFlagEvent;
+	TArray<FScriptDelegate> CarriedActorLifeStatusChangedEvent;
+	TArray<FScriptDelegate> ZoneOccupationScoreIncreaseEvent;
+
 };
 
 UCLASS()
@@ -18765,6 +18810,13 @@ public:
 	// F-stage: restored from Dumper SDK (generator omitted methods; placeholder impls)
 	float GetFloatOption(FName OptionName);
 	void SetFloatOption(FName OptionName, float Value);
+	// native thunk 0x1833ED0 -> 0x16969A0 (GetBoolOption) and 0x18341B0 -> 0x1697630 (GetEnumOption),
+	// 0x18339E0?/0x16B2330 (SetBoolOption), 0x16B24A0 (SetEnumOption): FName-literal chains in
+	// PBRecompNativeOptions.cpp (see RE/out/native_work/option_chains.tsv).
+	bool GetBoolOption(FName OptionName);
+	uint8 GetEnumOption(FName OptionName);
+	void SetBoolOption(FName OptionName, bool Value);
+	void SetEnumOption(FName OptionName, uint8 Value);
 	void SaveOptions();
 	UPROPERTY(EditAnywhere)
 	EInputDevice CurrentInputDevice;
@@ -19643,6 +19695,9 @@ public:
 	void HandleLeaveOptionList();
 	// F-stage: SDK signature is TDelegate<void()>; FScriptDelegate is the port approximation
 	void CheckNeedToSave(const FScriptDelegate& InHoldEvent);
+	// native +0x260: FScriptDelegate HoldEvent (stored while the save-confirm popup is pending;
+	// cleared when CheckNeedToSave takes the no-dirty path and executes InHoldEvent).
+	FScriptDelegate HoldEvent;
 };
 
 UCLASS()
@@ -20759,7 +20814,7 @@ public:
 };
 
 UCLASS()
-class UPBWidgetSwitcher : public UObject
+class UPBWidgetSwitcher : public UWidgetSwitcher
 {
 	GENERATED_BODY()
 public:
@@ -20798,6 +20853,10 @@ public:
 	TArray<APBFlagBase*> FlagBaseArray;
 	UPROPERTY(EditAnywhere)
 	TArray<APBBasicBoundaryVolume*> PBBasicBoundaryVolumeArray;
+
+	// ---- bp-a (task-9): GameMode BP cluster dependencies (SDK decls) ----
+	TArray<APBCapturableZoneV2*> GetCapturableZoneArray() const;
+
 };
 
 UCLASS()
@@ -21016,6 +21075,14 @@ public:
 	uint8 GraphicsQuality;
 	UPROPERTY(EditAnywhere)
 	uint8 Resolution;
+	// native option chains also read/write two UGameUserSettings base-class fields (the port's class
+	// derives from UObject, so the base layout is not present): FName "VSync" -> bUseVSync @0x28 and
+	// FName "DisplayMode" -> FullscreenMode @0x98. Added as port fields so 0x175A470/0x177DAF0/
+	// 0x175C030/0x177CFF0 chains are complete.
+	UPROPERTY(EditAnywhere)
+	bool bVSync;
+	UPROPERTY(EditAnywhere)
+	uint8 DisplayMode;
 };
 
 UCLASS()

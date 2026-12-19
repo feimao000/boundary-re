@@ -28,6 +28,33 @@
 #include "PBRecompUMGCommonSetting.h"
 #include "PBRecompCountDown.h"
 #include "PBRecompPBGameInstance.h"
+// bp-b (task-10): UI K2 rewrite batch 1
+#include "PBUIRecompCapFlagMessages.h"
+#include "PBUIRecompFlagResetCountDown.h"
+#include "PBUIRecompWidgetText.h"
+#include "PBUIRecompWidgetGeneralFocus.h"
+#include "PBUIRecompWidgetProgressBlock.h"
+#include "PBUIRecompMyTeamScoreMessage.h"
+#include "PBUIRecompInGameHUDInteractiveWidget.h"
+// bp-b (task-10): UI K2 rewrite batch 2
+#include "PBUIRecompMenuTitleSub.h"
+#include "PBUIRecompItemQuota.h"
+#include "PBUIRecompFieldModPopUp.h"
+#include "PBUIRecompWidgetButton05.h"
+#include "PBUIRecompSquadWidgets.h"
+#include "PBUIRecompLoadingMap.h"
+// bp-b (task-10): UI K2 rewrite batch 3
+#include "PBUIRecompTitleScreen.h"
+#include "PBUIRecompSettleWidgets.h"
+// bp-b (task-10): UI K2 rewrite batch 4
+#include "PBUIRecompMVPPlayerDisplay.h"
+#include "PBUIRecompWIPMarks.h"
+#include "PBUIRecompCollectiveInfo1.h"
+#include "CommonTextBlock.h"
+#include "Components/Image.h"
+#include "Components/TextBlock.h"
+#include "Components/WidgetSwitcher.h"
+#include "PBCoreRecompGameModes.h"
 #include "Framework/Application/SlateApplication.h"
 #include "Framework/Application/NavigationConfig.h"
 #include "CommonInputSubsystem.h"
@@ -47,6 +74,23 @@ extern int32 GPBRecompPopUpCalls;
 extern int32 GPBRecompHitSoundFXCalls;
 extern uint8 GPBRecompLastHitZone;
 extern int32 GPBRecompPBOptionsFloatSetCalls;
+extern int32 GPBRecompSetGameDataCalls;
+extern int32 GPBRecompCheckNeedToSaveCalls;
+extern int32 GPBRecompStopFlushingKeysCalls;
+extern int32 GPBRecompSetLayerVisibilityCalls;
+extern int32 GPBRecompLocalPlayerExitRangeCalls;
+extern float GPBRecompLastExitRangeDelay;
+extern int32 GPBRecompSaveOptionsCalls;
+extern int32 GPBRecompBackLastFocusCalls;
+extern int32 GPBRecompToShowCalls;
+extern int32 GPBRecompAudioBackendCalls;
+extern FName GPBRecompLastAudioEvent;
+extern int32 GPBRecompGESListenCalls;
+extern int32 GPBRecompGESActivateCalls;
+extern int32 GPBRecompGESPayloadCalls;
+extern int32 GPBRecompDamageNormGetCalls;
+extern const TMap<FString, FString>& PBRecompGetGameDataMap();
+extern void PBRecompResetGameData();
 extern int32 GPBRecompExitTutorialPopUpCalls;
 extern int32 GPBRecompSettingTrySaveCalls;
 extern int32 GPBRecompFreeCamEnterCalls;
@@ -75,6 +119,11 @@ UPBRecompSmokeCommandlet::UPBRecompSmokeCommandlet()
 void UPBRecompSmokeK2Widget::K2_UpdateMemberIcons()
 {
 	++K2UpdateMemberIconsCalls;
+}
+
+void UPBRecompSmokeK2Widget::K2_SmokeHoldEvent()
+{
+	++K2SmokeHoldEventCalls;
 }
 
 void APBRecompSmokeKillCamHUD::K2_StartKillCamera()
@@ -394,6 +443,164 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 					bBgMusicFadeOK = b1 && b2;
 				}
 				Out += FString::Printf(TEXT("WORLD native-round13 bgmusic-fade-continue-pause=%d (want 1)\n"), bBgMusicFadeOK ? 1 : 0);
+				// ---- native round30 (task-11): restored option chains / SetGameData / boundary dispatch records ----
+				bool bOpt30OK = false, bGameData30OK = false, bAudioRec30OK = false, bBoundary30OK = false, bDamage30OK = false;
+				{
+					UPBOptions* OptS = GEngine ? GEngine->GetEngineSubsystem<UPBOptions>() : nullptr;
+					if (OptS)
+					{
+						UProjectBoundaryUserSettings* SavedS = OptS->PBGameUserSettings;
+						UProjectBoundaryUserSettings* S = NewObject<UProjectBoundaryUserSettings>(GetTransientPackage());
+						OptS->PBGameUserSettings = S;
+						const FName NInvert(TEXT("InvertY")), NSens(TEXT("MouseSensitivity")), NAA(TEXT("AntiAliasing"));
+						UPBSettingOption* BO = NewObject<UPBSettingOption>(GetTransientPackage());
+						UPBSettingOption* FO = NewObject<UPBSettingOption>(GetTransientPackage());
+						UPBSettingOption* EO = NewObject<UPBSettingOption>(GetTransientPackage());
+						OptS->SettingOptionMap.Add(NInvert, BO);
+						OptS->SettingOptionMap.Add(NSens, FO);
+						OptS->SettingOptionMap.Add(NAA, EO);
+						const bool b0 = !OptS->GetBoolOption(NInvert) && OptS->GetEnumOption(NAA) == 0 && OptS->GetFloatOption(NSens) == 0.0f;
+						OptS->SetBoolOption(NInvert, true);
+						const bool b1 = S->InvertY && OptS->GetBoolOption(NInvert) && OptS->PendingSaveOptions.Contains(NInvert);
+						OptS->SetBoolOption(NInvert, false);
+						// old(true) != false -> PendingSaveOptions stays/gets set (native: equal -> Remove, different -> Add)
+						const bool b2 = !S->InvertY && OptS->PendingSaveOptions.Contains(NInvert);
+						OptS->SetFloatOption(NSens, 1.25f);
+						const bool b3 = S->MouseSensitivity == 1.25f && OptS->GetFloatOption(NSens) == 1.25f && OptS->PendingSaveOptions.Contains(NSens);
+						OptS->SetFloatOption(NSens, 1.25f);
+						const bool b4 = !OptS->PendingSaveOptions.Contains(NSens);
+						OptS->SetEnumOption(NAA, 3);
+						const bool b5 = S->AntiAliasing == 3 && OptS->GetEnumOption(NAA) == 3 && OptS->PendingSaveOptions.Contains(NAA);
+						OptS->SetBoolOption(FName(TEXT("NotAnOption")), true);
+						const bool b6 = !S->InvertY;   // IsValidOption(0x169CFE0) gate: unknown option ignored
+						OptS->SettingOptionMap.Remove(NInvert);
+						OptS->SettingOptionMap.Remove(NSens);
+						OptS->SettingOptionMap.Remove(NAA);
+						OptS->PendingSaveOptions.Remove(NInvert);
+						OptS->PendingSaveOptions.Remove(NSens);
+						OptS->PendingSaveOptions.Remove(NAA);
+						OptS->PBGameUserSettings = SavedS;
+						bOpt30OK = b0 && b1 && b2 && b3 && b4 && b5 && b6;
+					}
+					// SetGameData: global TMap<FString,FString> add / empty-value remove (native 0x18CC4D0)
+					const int32 GD0 = GPBRecompSetGameDataCalls;
+					PBRecompResetGameData();
+					UPBSystemLibrary::SetGameData(W, FString(TEXT("PBRecompSmokeKey")), FString(TEXT("v1")));
+					const TMap<FString, FString>& GDMap = PBRecompGetGameDataMap();
+					const bool g1 = GDMap.Num() == 1 && GDMap.FindRef(FString(TEXT("PBRecompSmokeKey"))) == FString(TEXT("v1"));
+					UPBSystemLibrary::SetGameData(W, FString(TEXT("PBRecompSmokeKey")), FString());
+					bGameData30OK = g1 && GDMap.Num() == 0 && GPBRecompSetGameDataCalls == GD0 + 2;
+					// audio backend boundary: all 9 TODO entry points increment the record + are null-safe
+					const int32 A0 = GPBRecompAudioBackendCalls;
+					UPBSoundManager* SM30 = NewObject<UPBSoundManager>(GetTransientPackage());
+					SM30->ClearAllSoundsAndVoices();
+					SM30->StopCurrentBGMusic();
+					SM30->StopInGameSoundByEventGroup(FName(TEXT("G1")));
+					SM30->TriggerEvent_CharacterSound2D(FName(TEXT("S1")));
+					SM30->TriggerEvent_CharacterSoundAttached(FName(TEXT("S2")), nullptr, 1.f, 1.f);
+					SM30->TriggerEvent_InGameSoundAtLocation(FName(TEXT("S3")), FName(TEXT("G2")), FVector::ZeroVector);
+					SM30->TriggerEvent_InGameSoundAttached(FName(TEXT("S4")), FName(TEXT("G3")), nullptr, EAttachLocation::KeepRelativeOffset);
+					SM30->TriggerOtherSoundEvent(FName(TEXT("S5")));
+					SM30->TriggerRoleSoundEvent(FName(TEXT("S6")), static_cast<EPBRole>(0), nullptr);
+					bAudioRec30OK = (GPBRecompAudioBackendCalls == A0 + 9) && GPBRecompLastAudioEvent == FName(TEXT("S6"));
+					// boundary dispatch records: GES / layer / flushing / projection / focus / ToShow / ExitRange gate
+					const int32 G0 = GPBRecompGESListenCalls + GPBRecompGESActivateCalls + GPBRecompGESPayloadCalls;
+					UGESAsyncAction_ListenForGameplayEvent* G30 = UGESAsyncAction_ListenForGameplayEvent::ListenForGameplayEvent(W, FGameplayTag(), false);
+					UGESAsyncAction_ListenForGameplayEvent* GInst = NewObject<UGESAsyncAction_ListenForGameplayEvent>(GetTransientPackage());
+					GInst->Activate();
+					int32 GPayload = 123;
+					const bool bGPaid = GInst->GetPayload(GPayload);
+					const bool bGES = (G30 == nullptr) && !bGPaid && GPayload == 0
+						&& (GPBRecompGESListenCalls + GPBRecompGESActivateCalls + GPBRecompGESPayloadCalls) == G0 + 3;
+					const int32 L0 = GPBRecompSetLayerVisibilityCalls;
+					UBlueprintFunctions::SetLayerVisibility(W, nullptr, static_cast<EWidgetContainerType>(2), ESlateVisibility::Visible);
+					UPBGameViewportClient::SetLayerVisibility(W, nullptr, static_cast<EWidgetContainerType>(2), ESlateVisibility::Visible);
+					const bool bLayer = GPBRecompSetLayerVisibilityCalls == L0 + 2;
+					const int32 SF0 = GPBRecompStopFlushingKeysCalls;
+					UPBSoundManager::StopFlushingKeysWhenLostFocus(W, true);
+					const bool bFlush = GPBRecompStopFlushingKeysCalls == SF0 + 1;
+					FVector2D Screen30 = FVector2D(7.0, 7.0);
+					const bool bProj = UBlueprintFunctions::GetScreenPositionFromWorldLocation(W, FVector::ZeroVector, Screen30);
+					const bool bProjOK = !bProj && Screen30.X == 0.0 && Screen30.Y == 0.0;
+					UPBMainMenuWidget* MW30 = NewObject<UPBMainMenuWidget>(GetTransientPackage());
+					const int32 F0 = GPBRecompBackLastFocusCalls, T0 = GPBRecompToShowCalls;
+					MW30->BackLastFocus();
+					MW30->ToShow();
+					const bool bFocus = GPBRecompBackLastFocusCalls == F0 + 1 && GPBRecompToShowCalls == T0 + 1;
+					const int32 ER0 = GPBRecompLocalPlayerExitRangeCalls;
+					UPBCustomizeUIManager* CM30 = NewObject<UPBCustomizeUIManager>(GetTransientPackage());
+					CM30->ExitRange(1.5f);
+					const bool bExitGate0 = GPBRecompLocalPlayerExitRangeCalls == ER0;   // outer not UPBLocalPlayer -> gate blocks
+					UPBLocalPlayer_BP_C* LP30 = NewObject<UPBLocalPlayer_BP_C>(GetTransientPackage(), NAME_None, RF_Transient);
+					UPBCustomizeUIManager* CM30b = NewObject<UPBCustomizeUIManager>(LP30);
+					CM30b->ExitRange(1.5f);   // outer is UPBLocalPlayer -> 0x166E250 dispatch recorded
+					const bool bExitGate1 = GPBRecompLocalPlayerExitRangeCalls == ER0 + 1 && GPBRecompLastExitRangeDelay == 1.5f;
+					const bool bExitGate = bExitGate0 && bExitGate1;
+					// DamageNormal getters derived from the APBCharacter accessors (0x17BA400 / 0x17BAD50 field reads)
+					const int32 DN0 = GPBRecompDamageNormGetCalls;
+					UPBDamageNormalComponent* DN30 = NewObject<UPBDamageNormalComponent>(GetTransientPackage());
+					float Max30 = 30.0f;
+					DN30->AirTightness = 55.0f;
+					DN30->MaxAirTightnessPtr = nullptr;
+					const bool d1 = DN30->GetAirTightness() == 55.0f && DN30->GetMaxAirTightness() == 0.0f;
+					DN30->MaxAirTightnessPtr = &Max30;
+					const bool d2 = DN30->GetMaxAirTightness() == 30.0f;
+					Max30 = -5.0f;
+					const bool d3 = DN30->GetMaxAirTightness() == 0.0f;
+					bDamage30OK = d1 && d2 && d3 && GPBRecompDamageNormGetCalls == DN0 + 4;
+					bBoundary30OK = bGES && bLayer && bFlush && bProjOK && bFocus && bExitGate;
+				}
+				Out += FString::Printf(TEXT("WORLD native-round30 option-chains=%d setgamedata=%d audio-records=%d boundary-dispatch=%d damagenormal=%d (want all 1)\n"),
+					bOpt30OK ? 1 : 0, bGameData30OK ? 1 : 0, bAudioRec30OK ? 1 : 0, bBoundary30OK ? 1 : 0, bDamage30OK ? 1 : 0);
+				// ---- native round30: UPBSettingWidget::CheckNeedToSave (native 0x16C26C0) ----
+				bool bHold30OK = false;
+				{
+					UPBOptions* OptS = GEngine ? GEngine->GetEngineSubsystem<UPBOptions>() : nullptr;
+					UPBSettingWidget* SW30 = NewObject<UPBSettingWidget>(GetTransientPackage());
+					UPBRecompSmokeK2Widget* HR30 = NewObject<UPBRecompSmokeK2Widget>(GetTransientPackage());
+					FScriptDelegate HD30;
+					HD30.BindUFunction(HR30, FName(TEXT("K2_SmokeHoldEvent")));
+					const int32 CN0 = GPBRecompCheckNeedToSaveCalls;
+					SW30->CheckNeedToSave(HD30);   // no dirty options -> execute the hold delegate + clear HoldEvent
+					const bool h1 = HR30->K2SmokeHoldEventCalls == 1 && SW30->HoldEvent.GetFunctionName().IsNone();
+					bool h2 = false;
+					if (OptS)
+					{
+						UPBSettingOption* Dirty30 = NewObject<UPBSettingOption>(GetTransientPackage());
+						Dirty30->bIsDirty = true;
+						const FName DK(TEXT("PBRecompSmokeDirty30"));
+						OptS->SettingOptionMap.Add(DK, Dirty30);
+						SW30->CheckNeedToSave(HD30);   // dirty -> store HoldEvent, dispatch K2_ShowSaveConfirmPage (no receiver -> safe)
+						h2 = HR30->K2SmokeHoldEventCalls == 1 && SW30->HoldEvent.GetFunctionName() == FName(TEXT("K2_SmokeHoldEvent"));
+						SW30->HoldEvent = FScriptDelegate();
+						OptS->SettingOptionMap.Remove(DK);
+					}
+					bHold30OK = h1 && h2 && GPBRecompCheckNeedToSaveCalls == CN0 + 2;
+				}
+				Out += FString::Printf(TEXT("WORLD native-round30 checkneedsave=%d (want 1)\n"), bHold30OK ? 1 : 0);
+				// ---- native round30 next batch: PBGameState::GetRemainingTime (thunk-only native 0x166C460) ----
+				bool bGetRemaining30OK = false;
+				if (APBGameState* GS30 = W->SpawnActor<APBGameState>())
+				{
+					GS30->RemainingTime = 77;
+					bGetRemaining30OK = (GS30->GetRemainingTime() == 77);
+					GS30->RemainingTime = -3;
+					bGetRemaining30OK = bGetRemaining30OK && (GS30->GetRemainingTime() == -3);
+					GS30->Destroy();
+				}
+				Out += FString::Printf(TEXT("WORLD native-round30 get-remaining-time=%d (want 1)\n"), bGetRemaining30OK ? 1 : 0);
+				// ---- native round30 next batch: APBPlayerState::IsInPlayerLifeStatus (native 0x16728C0) ----
+				bool bPlayerLife30OK = false;
+				if (APBPlayerState* PS30 = W->SpawnActor<APBPlayerState>())
+				{
+					PS30->LastUpdatedPlayerLifeStatus = static_cast<EPBPlayerLifeStatus>(1);
+					const bool p1 = PS30->IsInPlayerLifeStatus(static_cast<EPBPlayerLifeStatus>(1));
+					const bool p2 = !PS30->IsInPlayerLifeStatus(static_cast<EPBPlayerLifeStatus>(2));
+					PS30->LastUpdatedPlayerLifeStatus = static_cast<EPBPlayerLifeStatus>(2);
+					bPlayerLife30OK = p1 && p2 && PS30->IsInPlayerLifeStatus(static_cast<EPBPlayerLifeStatus>(2));
+					PS30->Destroy();
+				}
+				Out += FString::Printf(TEXT("WORLD native-round30 is-in-player-life-status=%d (want 1)\n"), bPlayerLife30OK ? 1 : 0);
 				// native round14: HandleLeaveOptionList (0x16CDAB0) == jmp TrySave body (0x16F88E0)
 				bool bLeaveOptionOK = false;
 				{
@@ -1205,6 +1412,793 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 						bSlateCreateAttempted ? 1 : 0, bHadSlate ? 1 : 0, bLPCreateOK ? 1 : 0, bSetPlayerOK ? 1 : 0, bWidgetOK ? 1 : 0, bSubsystemOK ? 1 : 0,
 						bExitTutOK ? 1 : 0, bExitTutRouteOK ? 1 : 0, bMgrOK ? 1 : 0, bRoleselWidgetOK ? 1 : 0, bWarmupStartNoopOK ? 1 : 0, bEndWarmOK ? 1 : 0);
 				}
+				// ===== bp-b assertions (task-10): UI K2 rewrite batch 1 =====
+				// Classes: PBUIRecompCapFlagMessages (4), PBUIRecompFlagResetCountDown, PBUIRecompWidgetText,
+				// PBUIRecompWidgetGeneralFocus, PBUIRecompWidgetProgressBlock, PBUIRecompMyTeamScoreMessage,
+				// PBUIRecompInGameHUDInteractiveWidget. Each block drives the K2-derived entry point and checks an
+				// observable state; a failed check increments Fail (=> RESULT not 0).
+				{
+					bool bBpBMsgOK = true;
+					{
+						UUMG_EnemyTeamCapFlagMessage_C* MW = Cast<UUMG_EnemyTeamCapFlagMessage_C>(
+							UWidgetBlueprintLibrary::Create(W, UUMG_EnemyTeamCapFlagMessage_C::StaticClass(), nullptr));
+						bBpBMsgOK &= (MW != nullptr);
+						if (MW)
+						{
+							MW->TextBlock_MEssage = NewObject<UCommonTextBlock>(MW);
+							MW->MessageText = FText::FromString(TEXT("enemy-flag"));
+							MW->NativeConstruct();   // K2 Construct -> 50 -> SetText + PlayAnimationForward(null Display: no-op)
+							bBpBMsgOK &= (MW->TextBlock_MEssage->GetText().ToString() == TEXT("enemy-flag"));
+							MW->MessageText = FText::FromString(TEXT("enemy-flag-2"));
+							MW->NativeConstruct();
+							bBpBMsgOK &= (MW->TextBlock_MEssage->GetText().ToString() == TEXT("enemy-flag-2"));
+							MW->RemoveFromParent();
+						}
+					}
+					{
+						UUMG_MyTeamCapFlagMessage_C* MW = Cast<UUMG_MyTeamCapFlagMessage_C>(
+							UWidgetBlueprintLibrary::Create(W, UUMG_MyTeamCapFlagMessage_C::StaticClass(), nullptr));
+						bBpBMsgOK &= (MW != nullptr);
+						if (MW)
+						{
+							MW->TextBlock_Message = NewObject<UCommonTextBlock>(MW);
+							MW->MessageText = FText::FromString(TEXT("my-team-flag"));
+							MW->NativeConstruct();
+							bBpBMsgOK &= (MW->TextBlock_Message->GetText().ToString() == TEXT("my-team-flag"));
+							MW->RemoveFromParent();
+						}
+					}
+					{
+						UUMG_NormalFlagMessage_C* MW = Cast<UUMG_NormalFlagMessage_C>(
+							UWidgetBlueprintLibrary::Create(W, UUMG_NormalFlagMessage_C::StaticClass(), nullptr));
+						bBpBMsgOK &= (MW != nullptr);
+						if (MW)
+						{
+							MW->TextBlock_Message = NewObject<UCommonTextBlock>(MW);
+							MW->MessageText = FText::FromString(TEXT("normal-flag"));
+							MW->NativeConstruct();
+							bBpBMsgOK &= (MW->TextBlock_Message->GetText().ToString() == TEXT("normal-flag"));
+							MW->RemoveFromParent();
+						}
+					}
+					{
+						UUMG_CapWarningMessage_C* MW = Cast<UUMG_CapWarningMessage_C>(
+							UWidgetBlueprintLibrary::Create(W, UUMG_CapWarningMessage_C::StaticClass(), nullptr));
+						bBpBMsgOK &= (MW != nullptr);
+						if (MW)
+						{
+							MW->TextBlock_Message = NewObject<UCommonTextBlock>(MW);
+							MW->MessageText = FText::FromString(TEXT("cap-warning"));
+							MW->NativeConstruct();   // Construct -> 50: SetText + play
+							bBpBMsgOK &= (MW->TextBlock_Message->GetText().ToString() == TEXT("cap-warning"));
+							// K2_PendingDesctruct -> 135 -> jump 10: replay only, must NOT re-set the text
+							MW->MessageText = FText::FromString(TEXT("must-not-be-set"));
+							MW->K2_PendingDesctruct();
+							bBpBMsgOK &= (MW->TextBlock_Message->GetText().ToString() == TEXT("cap-warning"));
+							MW->RemoveFromParent();
+						}
+					}
+					Out += FString::Printf(TEXT("WORLD bp-b CapFlagMessages construct-text+pending-no-settext=%d (want 1)\n"), bBpBMsgOK ? 1 : 0);
+					if (!bBpBMsgOK) ++Fail;
+
+					// UMG_FlagResetCountDown_C: Tick -> ubergraph(10) -> IsValid(ResetingFlag) -> Conv_FloatToText -> SetText
+					bool bBpBFlagResetOK = false;
+					{
+						UUMG_FlagResetCountDown_C* FR = Cast<UUMG_FlagResetCountDown_C>(
+							UWidgetBlueprintLibrary::Create(W, UUMG_FlagResetCountDown_C::StaticClass(), nullptr));
+						if (FR)
+						{
+							FR->TextBlock_ResetTime = NewObject<UCommonTextBlock>(FR);
+							FR->TextBlock_ResetTime->SetText(FText::FromString(TEXT("stale")));
+							FR->NativeTick(FGeometry(), 0.016f);   // ResetingFlag == null: text must stay
+							const bool bNullKeepsText = (FR->TextBlock_ResetTime->GetText().ToString() == TEXT("stale"));
+							APBFlag* Flag = W->SpawnActor<APBFlag>();
+							bool bFormatted = false;
+							if (Flag)
+							{
+								Flag->ResetRemainingTime = 12.345f;
+								FR->ResetingFlag = Flag;
+								FR->NativeTick(FGeometry(), 0.016f);
+								bFormatted = (FR->TextBlock_ResetTime->GetText().ToString() == TEXT("12.345"));
+								Flag->Destroy();
+							}
+							bBpBFlagResetOK = bNullKeepsText && bFormatted;
+							Out += FString::Printf(TEXT("WORLD bp-b FlagResetCountDown null-keeps-text=%d tick-formatted-12.345=%d (want both 1)\n"), bNullKeepsText ? 1 : 0, bFormatted ? 1 : 0);
+							FR->RemoveFromParent();
+						}
+						if (!bBpBFlagResetOK) ++Fail;
+					}
+
+					// UMG_Widget_Text_C: scripted SetText / Hover / Unhover (no ubergraph)
+					bool bBpBTextOK = false;
+					{
+						UUMG_Widget_Text_C* WT = Cast<UUMG_Widget_Text_C>(
+							UWidgetBlueprintLibrary::Create(W, UUMG_Widget_Text_C::StaticClass(), nullptr));
+						if (WT)
+						{
+							WT->CommonTextBlock_ItemName = NewObject<UCommonTextBlock>(WT);
+							WT->SetText(FText::FromString(TEXT("widget-text")));
+							const bool bSet = (WT->CommonTextBlock_ItemName->GetText().ToString() == TEXT("widget-text"));
+							WT->Hover();      // Anim_OnHover == null: guarded no-op
+							WT->Unhover();
+							bBpBTextOK = bSet;
+							Out += FString::Printf(TEXT("WORLD bp-b Widget_Text SetText=%d hover/unhover-null-safe=1 (want all 1)\n"), bSet ? 1 : 0);
+							WT->RemoveFromParent();
+						}
+						if (!bBpBTextOK) ++Fail;
+					}
+
+					// UMG_Widget_GeneralFocus_C: Focus -> HitTestInvisible(3); Unfocus -> Collapsed(1)
+					bool bBpBFocusOK = false;
+					{
+						UUMG_Widget_GeneralFocus_C* GF = Cast<UUMG_Widget_GeneralFocus_C>(
+							UWidgetBlueprintLibrary::Create(W, UUMG_Widget_GeneralFocus_C::StaticClass(), nullptr));
+						if (GF)
+						{
+							GF->Focus();
+							const int32 V1 = (int32)GF->GetVisibility();
+							GF->Unfocus();
+							const int32 V2 = (int32)GF->GetVisibility();
+							bBpBFocusOK = (V1 == 3) && (V2 == 1);
+							Out += FString::Printf(TEXT("WORLD bp-b Widget_GeneralFocus focus-vis=%d (want 3) unfocus-vis=%d (want 1)\n"), V1, V2);
+							GF->RemoveFromParent();
+						}
+						if (!bBpBFocusOK) ++Fail;
+					}
+
+					// UMG_Widget_ProgressBlock_C: four state setters -> Image_Block->SetColorAndOpacity(<state>Color)
+					bool bBpBProgressOK = false;
+					{
+						UUMG_Widget_ProgressBlock_C* PB = Cast<UUMG_Widget_ProgressBlock_C>(
+							UWidgetBlueprintLibrary::Create(W, UUMG_Widget_ProgressBlock_C::StaticClass(), nullptr));
+						if (PB)
+						{
+							PB->Image_Block = NewObject<UImage>(PB);
+							PB->PreviewMinusColor = FLinearColor(0.1f, 0.2f, 0.3f, 1.0f);
+							PB->PreviewPlusColor = FLinearColor(0.4f, 0.5f, 0.6f, 1.0f);
+							PB->SelectedColor = FLinearColor(0.7f, 0.8f, 0.9f, 1.0f);
+							PB->UnselectedColor = FLinearColor(0.2f, 0.4f, 0.6f, 1.0f);
+							bool bAll = true;
+							PB->PreviewMinus(); bAll &= PB->Image_Block->ColorAndOpacity.Equals(FLinearColor(0.1f, 0.2f, 0.3f, 1.0f));
+							PB->PreviewPlus(); bAll &= PB->Image_Block->ColorAndOpacity.Equals(FLinearColor(0.4f, 0.5f, 0.6f, 1.0f));
+							PB->Selected(); bAll &= PB->Image_Block->ColorAndOpacity.Equals(FLinearColor(0.7f, 0.8f, 0.9f, 1.0f));
+							PB->Unselected(); bAll &= PB->Image_Block->ColorAndOpacity.Equals(FLinearColor(0.2f, 0.4f, 0.6f, 1.0f));
+							bBpBProgressOK = bAll;
+							Out += FString::Printf(TEXT("WORLD bp-b Widget_ProgressBlock four-color-setters=%d (want 1)\n"), bAll ? 1 : 0);
+							PB->RemoveFromParent();
+						}
+						if (!bBpBProgressOK) ++Fail;
+					}
+
+					// UMG_MyTeamScoreMessage_C: PreConstruct(10) creates a MID and sets MessageBox brush; Construct(172->120) plays animation
+					bool bBpBScoreMsgOK = false;
+					{
+						UUMG_MyTeamScoreMessage_C* SM = Cast<UUMG_MyTeamScoreMessage_C>(
+							UWidgetBlueprintLibrary::Create(W, UUMG_MyTeamScoreMessage_C::StaticClass(), nullptr));
+						if (SM)
+						{
+							SM->MessageBox = NewObject<UImage>(SM);
+							SM->NativePreConstruct();   // Mat null -> CreateDynamicMaterialInstance returns null -> DMI_BackgroundImage null
+							const bool bNullMidOK = (SM->DMI_BackgroundImage == nullptr);
+							SM->NativeConstruct();      // ScoringAnimation null -> guarded no-op
+							SM->RemoveFromParent();
+							bBpBScoreMsgOK = bNullMidOK;
+							Out += FString::Printf(TEXT("WORLD bp-b MyTeamScoreMessage PreConstruct-null-dmi=%d Construct-null-anim-safe=1\n"), bNullMidOK ? 1 : 0);
+						}
+						if (!bBpBScoreMsgOK) ++Fail;
+					}
+
+					// UMG_InGameHUD_InteractiveWidget_C: Tick -> ubergraph(120->10) -> GetPlayerController + cast; RefreshTips empty
+					bool bBpBInteractiveOK = false;
+					{
+						UUMG_InGameHUD_InteractiveWidget_C* IW = Cast<UUMG_InGameHUD_InteractiveWidget_C>(
+							UWidgetBlueprintLibrary::Create(W, UUMG_InGameHUD_InteractiveWidget_C::StaticClass(), nullptr));
+						if (IW)
+						{
+							IW->NativeTick(FGeometry(), 0.016f);
+							IW->ExecuteUbergraph_UMG_InGameHUD_InteractiveWidget(10);
+							IW->RefreshTips();
+							IW->RemoveFromParent();
+							bBpBInteractiveOK = true;
+							Out += TEXT("WORLD bp-b InGameHUD_InteractiveWidget tick-graph10 + RefreshTips OK\n");
+						}
+						if (!bBpBInteractiveOK) ++Fail;
+					}
+				}
+				// ===== bp-b assertions (task-10): UI K2 rewrite batch 2 =====
+				{
+					// UMG_Widget_MenuTitleSub_C: SetInfo/PreConstruct -> TextToUpper(MainTitle) -> Text_MainTitle
+					bool bBpBMenuTitleOK = false;
+					{
+						UUMG_Widget_MenuTitleSub_C* MT = Cast<UUMG_Widget_MenuTitleSub_C>(
+							UWidgetBlueprintLibrary::Create(W, UUMG_Widget_MenuTitleSub_C::StaticClass(), nullptr));
+						if (MT)
+						{
+							MT->Text_MainTitle = NewObject<UTextBlock>(MT);
+							MT->SetInfo(FText::FromString(TEXT("hello")));
+							const bool bSet = (MT->Text_MainTitle->GetText().ToString() == TEXT("HELLO"));
+							MT->MainTitle = FText::FromString(TEXT("pre"));
+							MT->NativePreConstruct();
+							const bool bPre = (MT->Text_MainTitle->GetText().ToString() == TEXT("PRE"));
+							bBpBMenuTitleOK = bSet && bPre;
+							Out += FString::Printf(TEXT("WORLD bp-b MenuTitleSub SetInfo-upper=%d PreConstruct-upper=%d (want both 1)\n"), bSet ? 1 : 0, bPre ? 1 : 0);
+							MT->RemoveFromParent();
+						}
+						if (!bBpBMenuTitleOK) ++Fail;
+					}
+					// UMG_Widget_ItemQuota_C: K2_RefreshWidget -> CommonTextBlock_Quota->SetText(ItemQuotaText)
+					bool bBpBItemQuotaOK = false;
+					{
+						UUMG_Widget_ItemQuota_C* IQ = Cast<UUMG_Widget_ItemQuota_C>(
+							UWidgetBlueprintLibrary::Create(W, UUMG_Widget_ItemQuota_C::StaticClass(), nullptr));
+						if (IQ)
+						{
+							IQ->CommonTextBlock_Quota = NewObject<UCommonTextBlock>(IQ);
+							IQ->ItemQuotaText = FText::FromString(TEXT("2/5"));
+							IQ->K2_RefreshWidget();
+							bBpBItemQuotaOK = (IQ->CommonTextBlock_Quota->GetText().ToString() == TEXT("2/5"));
+							Out += FString::Printf(TEXT("WORLD bp-b ItemQuota K2_RefreshWidget text=%d (want 1)\n"), bBpBItemQuotaOK ? 1 : 0);
+							IQ->RemoveFromParent();
+						}
+						if (!bBpBItemQuotaOK) ++Fail;
+					}
+					// UMG_FieldModPopUp_C: K2_HideTip -> SetVisibility(2 = Hidden)
+					bool bBpBFieldModPopUpOK = false;
+					{
+						UUMG_FieldModPopUp_C* FP = Cast<UUMG_FieldModPopUp_C>(
+							UWidgetBlueprintLibrary::Create(W, UUMG_FieldModPopUp_C::StaticClass(), nullptr));
+						if (FP)
+						{
+							FP->K2_HideTip();
+							const int32 V = (int32)FP->GetVisibility();
+							bBpBFieldModPopUpOK = (V == 2);
+							Out += FString::Printf(TEXT("WORLD bp-b FieldModPopUp K2_HideTip visibility=%d (want 2 Hidden)\n"), V);
+							FP->RemoveFromParent();
+						}
+						if (!bBpBFieldModPopUpOK) ++Fail;
+					}
+					// UMG_Widget_Button05_C: Hover/Unhover/Select/Unselect/Destruct with null animation (guarded)
+					bool bBpBButton05OK = false;
+					{
+						UUMG_Widget_Button05_C* B5 = Cast<UUMG_Widget_Button05_C>(
+							UWidgetBlueprintLibrary::Create(W, UUMG_Widget_Button05_C::StaticClass(), nullptr));
+						if (B5)
+						{
+							B5->Hover();
+							B5->Unhover();
+							B5->Select();
+							B5->Unselect();
+							B5->NativeDestruct();   // Destruct -> ubergraph(50) -> PlayAnimationReverse(Anim_OnHover, 1.0f, true)
+							bBpBButton05OK = true;
+							Out += TEXT("WORLD bp-b Widget_Button05 Hover/Unhover/Select/Unselect/Destruct null-anim OK\n");
+							B5->RemoveFromParent();
+						}
+						if (!bBpBButton05OK) ++Fail;
+					}
+					// UMG_SquadHeader_C: PreConstruct -> Image_2 tint; UpdateCurrentCoPlayerNum -> CurrentMemberNumber
+					bool bBpBSquadHeaderOK = false;
+					{
+						UUMG_SquadHeader_C* SH = Cast<UUMG_SquadHeader_C>(
+							UWidgetBlueprintLibrary::Create(W, UUMG_SquadHeader_C::StaticClass(), nullptr));
+						if (SH)
+						{
+							SH->Image_2 = NewObject<UImage>(SH);
+							SH->CurrentMemberNumber = NewObject<UTextBlock>(SH);
+							SH->NativePreConstruct();
+							const bool bTint = SH->Image_2->ColorAndOpacity.Equals(FLinearColor(0.013702f, 0.068478f, 0.177888f, 1.0f));
+							SH->UpdateCurrentCoPlayerNum(FText::FromString(TEXT("2/4")));
+							const bool bText = (SH->CurrentMemberNumber->GetText().ToString() == TEXT("2/4"));
+							bBpBSquadHeaderOK = bTint && bText;
+							Out += FString::Printf(TEXT("WORLD bp-b SquadHeader pretint=%d update-text=%d (want both 1)\n"), bTint ? 1 : 0, bText ? 1 : 0);
+							SH->RemoveFromParent();
+						}
+						if (!bBpBSquadHeaderOK) ++Fail;
+					}
+					// UMG_SquadShortInfoInArmory / InAssignment: K2_SetSquadMember -> SquadHeader->UpdateCurrentCoPlayerNum(SquadUI.CurrentMemberCountText)
+					bool bBpBSquadInfoOK = true;
+					{
+						UUMG_SquadShortInfoInArmory_C* SA = Cast<UUMG_SquadShortInfoInArmory_C>(
+							UWidgetBlueprintLibrary::Create(W, UUMG_SquadShortInfoInArmory_C::StaticClass(), nullptr));
+						bBpBSquadInfoOK &= (SA != nullptr);
+						if (SA)
+						{
+							SA->UMG_SquadHeader = NewObject<UUMG_SquadHeader_C>(SA);
+							SA->UMG_SquadHeader->CurrentMemberNumber = NewObject<UTextBlock>(SA->UMG_SquadHeader);
+							SA->SquadUI.CurrentMemberCountText = FText::FromString(TEXT("armory-3/4"));
+							SA->K2_SetSquadMember();
+							bBpBSquadInfoOK &= (SA->UMG_SquadHeader->CurrentMemberNumber->GetText().ToString() == TEXT("armory-3/4"));
+							SA->RemoveFromParent();
+						}
+						UUMG_SquadShortInfoInAssignment_C* SI = Cast<UUMG_SquadShortInfoInAssignment_C>(
+							UWidgetBlueprintLibrary::Create(W, UUMG_SquadShortInfoInAssignment_C::StaticClass(), nullptr));
+						bBpBSquadInfoOK &= (SI != nullptr);
+						if (SI)
+						{
+							SI->UMG_SquadHeader = NewObject<UUMG_SquadHeader_C>(SI);
+							SI->UMG_SquadHeader->CurrentMemberNumber = NewObject<UTextBlock>(SI->UMG_SquadHeader);
+							SI->SquadUI.CurrentMemberCountText = FText::FromString(TEXT("assignment-1/4"));
+							SI->K2_SetSquadMember();
+							bBpBSquadInfoOK &= (SI->UMG_SquadHeader->CurrentMemberNumber->GetText().ToString() == TEXT("assignment-1/4"));
+							SI->RemoveFromParent();
+						}
+						Out += FString::Printf(TEXT("WORLD bp-b SquadShortInfo armory+assignment forward=%d (want 1)\n"), bBpBSquadInfoOK ? 1 : 0);
+						if (!bBpBSquadInfoOK) ++Fail;
+					}
+					// UMG_OtherJointSquad_C / UMG_SquadSearchList_C: no-op graphs still runnable
+					bool bBpBSquadNoopOK = false;
+					{
+						UUMG_OtherJointSquad_C* OJ = Cast<UUMG_OtherJointSquad_C>(
+							UWidgetBlueprintLibrary::Create(W, UUMG_OtherJointSquad_C::StaticClass(), nullptr));
+						UUMG_SquadSearchList_C* SL = Cast<UUMG_SquadSearchList_C>(
+							UWidgetBlueprintLibrary::Create(W, UUMG_SquadSearchList_C::StaticClass(), nullptr));
+						if (OJ && SL)
+						{
+							OJ->NativePreConstruct();
+							SL->PlaySearchingAnim();
+							bBpBSquadNoopOK = true;
+							Out += TEXT("WORLD bp-b OtherJointSquad PreConstruct + SquadSearchList PlaySearchingAnim no-op OK\n");
+							OJ->RemoveFromParent();
+							SL->RemoveFromParent();
+						}
+						if (!bBpBSquadNoopOK) ++Fail;
+					}
+					// UMG_LoadingMap_C: Construct -> bind Rand + K2_SetTimerDelegate(1.5s); random switcher index
+					bool bBpBLoadingMapOK = false;
+					{
+						UUMG_LoadingMap_C* LM = Cast<UUMG_LoadingMap_C>(
+							UWidgetBlueprintLibrary::Create(W, UUMG_LoadingMap_C::StaticClass(), nullptr));
+						if (LM)
+						{
+							LM->PBWidgetSwitcher_39 = NewObject<UPBWidgetSwitcher>(LM);
+							LM->PBWidgetSwitcher_39->AddChild(NewObject<UTextBlock>(LM->PBWidgetSwitcher_39));
+							LM->PBWidgetSwitcher_39->AddChild(NewObject<UTextBlock>(LM->PBWidgetSwitcher_39));
+							LM->NativeConstruct();   // entry 10: timer + immediate random switch
+							const int32 I1 = LM->PBWidgetSwitcher_39->GetActiveWidgetIndex();
+							LM->Rand();              // entry 223 -> 86: random switch again
+							const int32 I2 = LM->PBWidgetSwitcher_39->GetActiveWidgetIndex();
+							bBpBLoadingMapOK = (I1 >= 0 && I1 <= 1) && (I2 >= 0 && I2 <= 1);
+							Out += FString::Printf(TEXT("WORLD bp-b LoadingMap construct+rand active-index=%d,%d (want in 0..1); timer armed\n"), I1, I2);
+							LM->RemoveFromParent();
+						}
+						if (!bBpBLoadingMapOK) ++Fail;
+					}
+				}
+				// ===== bp-a assertions (task-9): GameMode BP cluster =====
+				{
+					UPBGameplayEventManager* CoreEM = GS ? GS->PBGameplayEventManager : nullptr;
+					if (!CoreEM) { CoreEM = NewObject<UPBGameplayEventManager>(W); if (GS) GS->PBGameplayEventManager = CoreEM; }
+					GPBCoreRecompGameEventManagerFixture = CoreEM;
+					UPBWorldManagerV2* CoreWM = NewObject<UPBWorldManagerV2>(W);
+					GPBCoreRecompWorldManagerFixture = CoreWM;
+					APBCapturableZoneV2* CoreZone1 = NewObject<APBCapturableZoneV2>(W, NAME_None, RF_Transient);
+					APBCapturableZoneV2* CoreZone2 = NewObject<APBCapturableZoneV2>(W, NAME_None, RF_Transient);
+					if (CoreZone1) CoreWM->PBCapturableZoneArray.Add(CoreZone1);
+					if (CoreZone2) CoreWM->PBCapturableZoneArray.Add(CoreZone2);
+					const int32 CoreZoneNum = CoreWM->PBCapturableZoneArray.Num();
+
+					// --- APBGameMode_BP_C: experience curve (5 BP functions) ---
+					{
+						bool bExpOK = false;
+						APBGameMode_BP_C* GMBase = NewObject<APBGameMode_BP_C>(GetTransientPackage(), NAME_None, RF_Transient);
+						if (GMBase)
+						{
+							const int32 E0 = GMBase->CalculateMatchExperience(-1);
+							const int32 E1 = GMBase->CalculateMatchExperience(0);
+							const int32 E2 = GMBase->CalculateMatchExperience(200);
+							const int32 E3 = GMBase->CalculateMatchExperience(201);
+							const int32 E4 = GMBase->CalculateMatchExperience(1000);
+							const int32 E5 = GMBase->CalculateMatchExperience(1001);
+							const int32 E6 = GMBase->CalculateMatchExperience(1501);
+							const int32 E7 = GMBase->CalculateMatchExperience(2001);
+							const int32 E8 = GMBase->CalculateMatchExperience(3000);
+							const int32 E9 = GMBase->CalculateMatchExperience(3001);
+							const int32 E10 = GMBase->CalculateMatchExperience(3100);
+							bExpOK = (E0 == 0 && E1 == 500 && E2 == 500 && E3 == 1500 && E4 == 1500 && E5 == 1503 &&
+								E6 == 3002 && E7 == 4002 && E8 == 5500 && E9 == 5500 && E10 == 5963);
+							Out += FString::Printf(TEXT("WORLD bp-a GameMode_BP exp: -1=%d 0=%d 200=%d 201=%d 1000=%d 1001=%d 1501=%d 2001=%d 3000=%d 3001=%d 3100=%d (want 0/500/500/1500/1500/1503/3002/4002/5500/5500/5963) ok=%d\n"),
+								E0, E1, E2, E3, E4, E5, E6, E7, E8, E9, E10, bExpOK ? 1 : 0);
+						}
+						if (!bExpOK) ++Fail;
+					}
+
+					// --- APBGameMode_Rush_BP_C ---
+					{
+						bool bOK = false;
+						GPBCoreRecompGmResetTrace();
+						APBGameMode_Rush_BP_C* Rush = W->SpawnActor<APBGameMode_Rush_BP_C>();
+						if (Rush)
+						{
+							const int32 Before = CoreEM->KillEvent.Num();
+							Rush->SetUpScorePointsEvent();
+							const int32 AfterSetup = CoreEM->KillEvent.Num();
+							APBPlayerState* PS = NewObject<APBPlayerState>(Rush);
+							PS->MyCampID = 2;
+							APlayerController* Ctl = NewObject<APlayerController>(Rush);
+							Ctl->PlayerState = PS;
+							FPBEventAttackDetailInfo Info = {};
+							Info.InstigatorController = Ctl;
+							Rush->ScorePointByKill(Info);
+							const bool bKill = (GPBCoreRecompGmScoreCampCalls == 1 && GPBCoreRecompGmLastCampID == 2 && GPBCoreRecompGmLastCampPoints == 1);
+							FPBEventAttackDetailInfo NullInfo = {};
+							Rush->ScorePointByKill(NullInfo);   // null controller -> early exit, no crash
+							const bool bNullSafe = (GPBCoreRecompGmScoreCampCalls == 1);
+							const int32 ZBefore = GPBCoreRecompActiveZoneCalls;
+							Rush->K2_OnSetRoundState(FName(TEXT("Other")));
+							const int32 ZOther = GPBCoreRecompActiveZoneCalls - ZBefore;
+							Rush->K2_OnSetRoundState(FName(TEXT("InProgress")));
+							const int32 ZInProg = GPBCoreRecompActiveZoneCalls - ZBefore;
+							const bool bZones = (ZOther == 0 && ZInProg == CoreZoneNum && GPBCoreRecompActiveZoneLastValue == 1);
+							Rush->Tick(0.016f);   // entry 199: empty branch
+							Rush->ExecuteUbergraph_PBGameMode_Rush_BP(383);   // EndPlay block: bytecode does KillEvent +=
+							const int32 AfterEnd = CoreEM->KillEvent.Num();
+							bOK = (AfterSetup == Before + 1) && bKill && bNullSafe && bZones && (AfterEnd == AfterSetup + 1);
+							Out += FString::Printf(TEXT("WORLD bp-a Rush kill=%d(camp=2) null-safe=%d zones=%d(other=%d inprog=%d) setup-add=%d endplay-add=%d ok=%d (want all 1; zones 0/%d)\n"),
+								bKill ? 1 : 0, bNullSafe ? 1 : 0, bZones ? 1 : 0, ZOther, ZInProg, (AfterSetup == Before + 1) ? 1 : 0, (AfterEnd == AfterSetup + 1) ? 1 : 0, bOK ? 1 : 0, CoreZoneNum);
+						}
+						if (!bOK) ++Fail;
+					}
+
+					// --- APBGameMode_NavalBoardingRush_BP_C ---
+					{
+						bool bOK = false;
+						APBGameMode_NavalBoardingRush_BP_C* N = W->SpawnActor<APBGameMode_NavalBoardingRush_BP_C>();
+						if (N)
+						{
+							const int32 Before = CoreEM->KillEvent.Num();
+							N->SetUpScorePointsEvent();
+							GPBCoreRecompGmResetTrace();
+							APBPlayerState* PS = NewObject<APBPlayerState>(N);
+							PS->MyCampID = 3;
+							APlayerController* Ctl = NewObject<APlayerController>(N);
+							Ctl->PlayerState = PS;
+							FPBEventAttackDetailInfo Info = {};
+							Info.InstigatorController = Ctl;
+							N->ScorePointByKill(Info);
+							const bool bKill = (GPBCoreRecompGmScoreCampCalls == 1 && GPBCoreRecompGmLastCampID == 3);
+							N->K2_OnSetRoundState(FName(TEXT("InProgress")));
+							N->ExecuteUbergraph_PBGameMode_NavalBoardingRush_BP(383);
+							const bool bZones = (GPBCoreRecompActiveZoneCalls == CoreZoneNum);
+							const bool bDel = (CoreEM->KillEvent.Num() == Before + 2);
+							bOK = bKill && bZones && bDel;
+							Out += FString::Printf(TEXT("WORLD bp-a NavalBoardingRush kill=%d zones=%d setup+endplay-add=%d (want all 1)\n"), bKill ? 1 : 0, bZones ? 1 : 0, bDel ? 1 : 0);
+						}
+						if (!bOK) ++Fail;
+					}
+
+					// --- ABP_PBGameMode_Barrage_C: kill -> ScoreRoundPointsToTeamDirectly ---
+					{
+						bool bOK = false;
+						GPBCoreRecompGmResetTrace();
+						ABP_PBGameMode_Barrage_C* B = W->SpawnActor<ABP_PBGameMode_Barrage_C>();
+						if (B)
+						{
+							const int32 Before = CoreEM->KillEvent.Num();
+							B->SetUpScorePointsEvent();
+							APBPlayerState* PS = NewObject<APBPlayerState>(B);
+							PS->MyCampID = 2;
+							APlayerController* Ctl = NewObject<APlayerController>(B);
+							Ctl->PlayerState = PS;
+							FPBEventAttackDetailInfo Info = {};
+							Info.InstigatorController = Ctl;
+							B->ScorePointByKill(Info);
+							B->K2_OnSetRoundState(FName(TEXT("InProgress")));
+							const bool bTeam = (GPBCoreRecompGmScoreTeamCalls == 1 && GPBCoreRecompGmLastTeamID == 2 && GPBCoreRecompGmScoreCampCalls == 0);
+							const bool bZones = (GPBCoreRecompActiveZoneCalls == CoreZoneNum);
+							const bool bAdd = (CoreEM->KillEvent.Num() == Before + 1);
+							bOK = bTeam && bZones && bAdd;
+							Out += FString::Printf(TEXT("WORLD bp-a Barrage team-score=%d(team=2) zones=%d event-add=%d (want all 1)\n"), bTeam ? 1 : 0, bZones ? 1 : 0, bAdd ? 1 : 0);
+						}
+						if (!bOK) ++Fail;
+					}
+
+					// --- APBGameMode_Purge_BP_C ---
+					{
+						bool bOK = false;
+						GPBCoreRecompGmResetTrace();
+						APBGameMode_Purge_BP_C* P = W->SpawnActor<APBGameMode_Purge_BP_C>();
+						if (P)
+						{
+							const int32 Before = CoreEM->DeathOfTheWholeCampEvent.Num();
+							P->SetUpScorePointsEvent();
+							const int32 AfterSetup = CoreEM->DeathOfTheWholeCampEvent.Num();
+							P->ScorePointFromTeamElimination(0);
+							const bool bC0 = (GPBCoreRecompGmScoreCampCalls == 1 && GPBCoreRecompGmLastCampID == 1 && GPBCoreRecompGmLastCampPoints == 1);
+							P->ScorePointFromTeamElimination(5);
+							const bool bC5 = (GPBCoreRecompGmScoreCampCalls == 2 && GPBCoreRecompGmLastCampID == 0 && GPBCoreRecompGmLastCampPoints == 1);
+							// logout path: non-PB controller -> cast fails -> safe; PS with IsTheLastAliveOfTheTeam()==false -> no score
+							P->K2_OnLogout(nullptr);
+							APBPlayerState* PS = NewObject<APBPlayerState>(P);
+							PS->MyCampID = 0;
+							APlayerController* Ctl = NewObject<APlayerController>(P);
+							Ctl->PlayerState = PS;
+							P->K2_OnLogout(Ctl);
+							const bool bLogoutSafe = (GPBCoreRecompGmScoreCampCalls == 2);
+							P->ExecuteUbergraph_PBGameMode_Purge_BP(207);
+							const int32 AfterEnd = CoreEM->DeathOfTheWholeCampEvent.Num();
+							bOK = (AfterSetup == Before + 1) && bC0 && bC5 && bLogoutSafe && (AfterEnd == Before);
+							Out += FString::Printf(TEXT("WORLD bp-a Purge score(camp0->1)=%d score(camp5->0)=%d logout-safe=%d setup-add=%d endplay-remove=%d (want all 1)\n"),
+								(bC0 && bC5) ? 1 : 0, bC5 ? 1 : 0, bLogoutSafe ? 1 : 0, (AfterSetup == Before + 1) ? 1 : 0, (AfterEnd == Before) ? 1 : 0);
+						}
+						if (!bOK) ++Fail;
+					}
+
+					// --- APBGameMode_HighNoon_BP_C / APBGameMode_Jousting_BP_C ---
+					{
+						bool bOK = false;
+						GPBCoreRecompGmResetTrace();
+						APBGameMode_HighNoon_BP_C* H = W->SpawnActor<APBGameMode_HighNoon_BP_C>();
+						APBGameMode_Jousting_BP_C* J = W->SpawnActor<APBGameMode_Jousting_BP_C>();
+						if (H && J)
+						{
+							const int32 BeforeH = CoreEM->DeathOfTheWholeCampEvent.Num();
+							H->SetUpScorePointsEvent();
+							H->ScorePointFromTeamElimination(0);
+							const bool bH0 = (GPBCoreRecompGmScoreCampCalls == 1 && GPBCoreRecompGmLastCampID == 1);
+							H->ScorePointFromTeamElimination(9);
+							const bool bH9 = (GPBCoreRecompGmScoreCampCalls == 2 && GPBCoreRecompGmLastCampID == 0);
+							H->ExecuteUbergraph_PBGameMode_HighNoon_BP(207);
+							const bool bHRm = (CoreEM->DeathOfTheWholeCampEvent.Num() == BeforeH);
+							const int32 BeforeJ = CoreEM->DeathOfTheWholeCampEvent.Num();
+							J->SetUpScorePointsEvent();
+							GPBCoreRecompGmResetTrace();
+							J->ScorePointFromTeamElimination(0);
+							const bool bJ0 = (GPBCoreRecompGmScoreCampCalls == 1 && GPBCoreRecompGmLastCampID == 1);
+							J->ScorePointFromTeamElimination(9);
+							const bool bJ9 = (GPBCoreRecompGmScoreCampCalls == 2 && GPBCoreRecompGmLastCampID == 0);
+							J->ExecuteUbergraph_PBGameMode_Jousting_BP(207);
+							const bool bJRm = (CoreEM->DeathOfTheWholeCampEvent.Num() == BeforeJ);
+							bOK = bH0 && bH9 && bHRm && bJ0 && bJ9 && bJRm && (BeforeJ == BeforeH);
+							Out += FString::Printf(TEXT("WORLD bp-a HighNoon score0->1=%d score9->0=%d endplay-remove=%d; Jousting score0->1=%d score9->0=%d endplay-remove=%d (want all 1)\n"),
+								bH0 ? 1 : 0, bH9 ? 1 : 0, bHRm ? 1 : 0, bJ0 ? 1 : 0, bJ9 ? 1 : 0, bJRm ? 1 : 0);
+						}
+						if (!bOK) ++Fail;
+					}
+
+					// --- ABP_PBGameMode_GoldenGun_C / ABP_PBGameMode_GoldenGunRush_C ---
+					{
+						bool bOK = false;
+						const int32 Before = CoreEM->KillEvent.Num();
+						ABP_PBGameMode_GoldenGun_C* G = W->SpawnActor<ABP_PBGameMode_GoldenGun_C>();
+						ABP_PBGameMode_GoldenGunRush_C* GR = W->SpawnActor<ABP_PBGameMode_GoldenGunRush_C>();
+						if (G && GR)
+						{
+							// SpawnActor in the commandlet world does not dispatch BeginPlay -> call it explicitly
+							G->BeginPlay();
+							const int32 AfterSpawnG = CoreEM->KillEvent.Num();
+							GR->BeginPlay();
+							const int32 AfterSpawnGR = CoreEM->KillEvent.Num();
+							// addAmmo with null controller: early-exit, no crash
+							FPBEventAttackDetailInfo NullInfo = {};
+							G->addAmmo(NullInfo);
+							GR->addAmmo(NullInfo);
+							G->ExecuteUbergraph_BP_PBGameMode_GoldenGun(609);
+							const int32 AfterEndG = CoreEM->KillEvent.Num();
+							GR->ExecuteUbergraph_BP_PBGameMode_GoldenGunRush(609);
+							const int32 AfterEndGR = CoreEM->KillEvent.Num();
+							// SpawnActor on a begun-play world auto-runs BeginPlay (entry 10: KillEvent.Add); Remove on EndPlay block.
+							bOK = (AfterSpawnG == Before + 1) && (AfterSpawnGR == Before + 2) && (AfterEndG == Before + 1) && (AfterEndGR == Before);
+							Out += FString::Printf(TEXT("WORLD bp-a GoldenGun beginplay-add=%d endplay-remove=%d addAmmo-null-safe=%d; GoldenGunRush beginplay-add=%d endplay-remove=%d (want all 1)\n"),
+								(AfterSpawnG == Before + 1) ? 1 : 0, (AfterEndG == Before + 1) ? 1 : 0, 1, (AfterSpawnGR == Before + 2) ? 1 : 0, (AfterEndGR == Before) ? 1 : 0);
+						}
+						if (!bOK) ++Fail;
+					}
+
+					// --- APBGameMode_SpecOps_BP_C ---
+					{
+						bool bOK = false;
+						GPBCoreRecompGmResetTrace();
+						APBGameMode_SpecOps_BP_C* S = W->SpawnActor<APBGameMode_SpecOps_BP_C>();
+						if (S)
+						{
+							const int32 Before = CoreEM->ZoneOccupationScoreIncreaseEvent.Num();
+							S->SetUpScorePointsEvent();
+							const bool bAdd = (CoreEM->ZoneOccupationScoreIncreaseEvent.Num() == Before + 1);
+							S->ScorePointFromCapturableZone(3);
+							const bool bScore = (GPBCoreRecompGmScoreCampCalls == 1 && GPBCoreRecompGmLastCampID == 3);
+							S->K2_OnSetRoundState(FName(TEXT("InProgress")));
+							const bool bZones = (GPBCoreRecompActiveZoneCalls == CoreZoneNum);
+							S->ExecuteUbergraph_PBGameMode_SpecOps_BP(218);
+							const bool bRm = (CoreEM->ZoneOccupationScoreIncreaseEvent.Num() == Before);
+							bOK = bAdd && bScore && bZones && bRm;
+							Out += FString::Printf(TEXT("WORLD bp-a SpecOps setup-add=%d score=%d zones=%d endplay-remove=%d (want all 1)\n"), bAdd ? 1 : 0, bScore ? 1 : 0, bZones ? 1 : 0, bRm ? 1 : 0);
+						}
+						if (!bOK) ++Fail;
+					}
+
+					// --- APBGameMode_Capture_BP_C + APBGameMode_Voxel_BP_C ---
+					{
+						bool bOK = false;
+						GPBCoreRecompGmResetTrace();
+						APBGameMode_Capture_BP_C* C = W->SpawnActor<APBGameMode_Capture_BP_C>();
+						if (C)
+						{
+							const int32 Before = CoreEM->ZoneOccupationScoreIncreaseEvent.Num();
+							C->SetUpScorePointsEvent();
+							const bool bAdd = (CoreEM->ZoneOccupationScoreIncreaseEvent.Num() == Before + 1);
+							C->K2_OnSetRoundState(FName(TEXT("InProgress")));
+							const bool bOn = (GPBCoreRecompActiveZoneCalls == CoreZoneNum && GPBCoreRecompActiveZoneLastValue == 1);
+							C->K2_OnSetRoundState(FName(TEXT("WaitingPostRound")));
+							const bool bOff = (GPBCoreRecompActiveZoneCalls == CoreZoneNum * 2 && GPBCoreRecompActiveZoneLastValue == 0);
+							C->K2_OnSetRoundState(FName(TEXT("Other")));
+							const bool bOther = (GPBCoreRecompActiveZoneCalls == CoreZoneNum * 2);
+							C->ScorePointFromCapturableZone(4);
+							const bool bScore = (GPBCoreRecompGmScoreCampCalls == 1 && GPBCoreRecompGmLastCampID == 4);
+							C->ExecuteUbergraph_PBGameMode_Capture_BP(295);
+							const bool bRm = (CoreEM->ZoneOccupationScoreIncreaseEvent.Num() == Before);
+							APBGameMode_Voxel_BP_C* V = W->SpawnActor<APBGameMode_Voxel_BP_C>();
+							const bool bVoxel = V && V->IsA(APBGameMode_Capture_BP_C::StaticClass());
+							if (V) V->ExecuteUbergraph_PBGameMode_Voxel_BP(10);   // empty ubergraph
+							bOK = bAdd && bOn && bOff && bOther && bScore && bRm && bVoxel;
+							Out += FString::Printf(TEXT("WORLD bp-a Capture setup-add=%d zones-on=%d zones-off=%d other-noop=%d score=%d endplay-remove=%d Voxel=%d (want all 1)\n"),
+								bAdd ? 1 : 0, bOn ? 1 : 0, bOff ? 1 : 0, bOther ? 1 : 0, bScore ? 1 : 0, bRm ? 1 : 0, bVoxel ? 1 : 0);
+						}
+						if (!bOK) ++Fail;
+					}
+
+					// --- empty GameMode subclasses registered ---
+					{
+						const bool bEmptyOK = APBGameMode_BP_C::StaticClass() && ABP_PBGameMode_Developer_C::StaticClass() &&
+							ABP_PBGameMode_Test_BP_C::StaticClass() && ABP_PBGameMode_Rush_PVE_Easy_C::StaticClass() &&
+							ABP_PBGameMode_Rush_PVE_Normal_C::StaticClass() && ABP_PBGameMode_Rush_PVE_Hard_C::StaticClass() &&
+							ABP_PBGameMode_Developer_C::StaticClass()->GetSuperClass() == APBGameMode_BP_C::StaticClass() &&
+							ABP_PBGameMode_Rush_PVE_Easy_C::StaticClass()->GetSuperClass() == APBGameMode_Rush_BP_C::StaticClass();
+						Out += FString::Printf(TEXT("WORLD bp-a empty GameMode subclasses (Developer/Test/Rush_PVE_Easy+Normal+Hard) classes=%d (want 1)\n"), bEmptyOK ? 1 : 0);
+						if (!bEmptyOK) ++Fail;
+					}
+				}
+				// ===== end bp-a assertions =====
+				// ===== bp-b assertions (task-10): UI K2 rewrite batch 3 =====
+				{
+					// TitleScreen_C: Construct -> 62 -> jump 10: PlayAnimation(Title, 0, 1, Forward, 1, false)
+					bool bBpBTitleOK = false;
+					{
+						UTitleScreen_C* TS = Cast<UTitleScreen_C>(
+							UWidgetBlueprintLibrary::Create(W, UTitleScreen_C::StaticClass(), nullptr));
+						if (TS)
+						{
+							TS->NativeConstruct();   // Title == null -> guarded no-op
+							bBpBTitleOK = true;
+							Out += TEXT("WORLD bp-b TitleScreen Construct+PlayAnimation(null Title) OK\n");
+							TS->RemoveFromParent();
+						}
+						if (!bBpBTitleOK) ++Fail;
+					}
+					// UMG_SinglePlayerSettle_C: SetPlayerInfo(name, score, kill, death, assist)
+					bool bBpBSettleOK = false;
+					{
+						UUMG_SinglePlayerSettle_C* SS = Cast<UUMG_SinglePlayerSettle_C>(
+							UWidgetBlueprintLibrary::Create(W, UUMG_SinglePlayerSettle_C::StaticClass(), nullptr));
+						if (SS)
+						{
+							SS->Score = NewObject<UTextBlock>(SS);
+							SS->kill = NewObject<UTextBlock>(SS);
+							SS->death = NewObject<UTextBlock>(SS);
+							SS->Assist = NewObject<UTextBlock>(SS);
+							SS->PlayerName = NewObject<UTextBlock>(SS);
+							SS->SetPlayerInfo(TEXT("Alice"), 1234, 5, 2, 3);
+							const bool bOk = (SS->Score->GetText().ToString() == TEXT("1234"))
+								&& (SS->kill->GetText().ToString() == TEXT("5"))
+								&& (SS->death->GetText().ToString() == TEXT("2"))
+								&& (SS->Assist->GetText().ToString() == TEXT("3"))
+								&& (SS->PlayerName->GetText().ToString() == TEXT("Alice"));
+							bBpBSettleOK = bOk;
+							Out += FString::Printf(TEXT("WORLD bp-b SinglePlayerSettle SetPlayerInfo score=%s kill=%s death=%s assist=%s name=%s (want 1234/5/2/3/Alice)\n"),
+								*SS->Score->GetText().ToString(), *SS->kill->GetText().ToString(), *SS->death->GetText().ToString(),
+								*SS->Assist->GetText().ToString(), *SS->PlayerName->GetText().ToString());
+							SS->RemoveFromParent();
+						}
+						if (!bBpBSettleOK) ++Fail;
+					}
+					// UMG_MVPPlayerInfo_C: SetPlayerInfo(FPlayerMatchResultInfo, IsMVP) -> MVP / SVP titles
+					bool bBpBMVPOK = false;
+					{
+						UUMG_MVPPlayerInfo_C* MV = Cast<UUMG_MVPPlayerInfo_C>(
+							UWidgetBlueprintLibrary::Create(W, UUMG_MVPPlayerInfo_C::StaticClass(), nullptr));
+						if (MV)
+						{
+							MV->PlayerName = NewObject<UTextBlock>(MV);
+							MV->KillNumber = NewObject<UTextBlock>(MV);
+							MV->MVPTitle = NewObject<UTextBlock>(MV);
+							FPlayerMatchResultInfo Info;
+							Info.PlayerName = TEXT("Bob");
+							Info.Kill = 7;
+							MV->SetPlayerInfo(Info, true);
+							const bool bMvp = (MV->PlayerName->GetText().ToString() == TEXT("Bob"))
+								&& (MV->KillNumber->GetText().ToString() == TEXT("7"))
+								&& (MV->MVPTitle->GetText().ToString() == TEXT("MVP"));
+							MV->SetPlayerInfo(Info, false);
+							const bool bSvp = (MV->MVPTitle->GetText().ToString() == TEXT("SVP"));
+							bBpBMVPOK = bMvp && bSvp;
+							Out += FString::Printf(TEXT("WORLD bp-b MVPPlayerInfo mvp=%d svp=%d name=%s kill=%s (want all 1 / Bob / 7)\n"),
+								bMvp ? 1 : 0, bSvp ? 1 : 0, *MV->PlayerName->GetText().ToString(), *MV->KillNumber->GetText().ToString());
+							MV->RemoveFromParent();
+						}
+						if (!bBpBMVPOK) ++Fail;
+					}
+				}
+				// ===== bp-b assertions (task-10): UI K2 rewrite batch 4 =====
+				{
+					// UMG_MVPPlayerDisplay_C: K2_SetMVPPlayerInfo -> MVPPlayerInfo::SetPlayerInfo(MVPInfo,true)
+					//   + SVPPlayerInfo::SetPlayerInfo(SVPInfo,false)  (uses batch-3 UMG_MVPPlayerInfo_C)
+					bool bBpBMVPDisplayOK = false;
+					{
+						UUMG_MVPPlayerDisplay_C* MD = Cast<UUMG_MVPPlayerDisplay_C>(
+							UWidgetBlueprintLibrary::Create(W, UUMG_MVPPlayerDisplay_C::StaticClass(), nullptr));
+						if (MD)
+						{
+							MD->MVPPlayerInfo = NewObject<UUMG_MVPPlayerInfo_C>(MD);
+							MD->SVPPlayerInfo = NewObject<UUMG_MVPPlayerInfo_C>(MD);
+							MD->MVPPlayerInfo->PlayerName = NewObject<UTextBlock>(MD->MVPPlayerInfo);
+							MD->MVPPlayerInfo->KillNumber = NewObject<UTextBlock>(MD->MVPPlayerInfo);
+							MD->MVPPlayerInfo->MVPTitle = NewObject<UTextBlock>(MD->MVPPlayerInfo);
+							MD->SVPPlayerInfo->PlayerName = NewObject<UTextBlock>(MD->SVPPlayerInfo);
+							MD->SVPPlayerInfo->KillNumber = NewObject<UTextBlock>(MD->SVPPlayerInfo);
+							MD->SVPPlayerInfo->MVPTitle = NewObject<UTextBlock>(MD->SVPPlayerInfo);
+							MD->MVPInfo.PlayerName = TEXT("MvpName"); MD->MVPInfo.Kill = 9;
+							MD->SVPInfo.PlayerName = TEXT("SvpName"); MD->SVPInfo.Kill = 4;
+							MD->K2_SetMVPPlayerInfo();
+							const bool bMvp = (MD->MVPPlayerInfo->MVPTitle->GetText().ToString() == TEXT("MVP"))
+								&& (MD->MVPPlayerInfo->PlayerName->GetText().ToString() == TEXT("MvpName"))
+								&& (MD->MVPPlayerInfo->KillNumber->GetText().ToString() == TEXT("9"));
+							const bool bSvp = (MD->SVPPlayerInfo->MVPTitle->GetText().ToString() == TEXT("SVP"))
+								&& (MD->SVPPlayerInfo->PlayerName->GetText().ToString() == TEXT("SvpName"))
+								&& (MD->SVPPlayerInfo->KillNumber->GetText().ToString() == TEXT("4"));
+							bBpBMVPDisplayOK = bMvp && bSvp;
+							Out += FString::Printf(TEXT("WORLD bp-b MVPPlayerDisplay mvp=%d svp=%d (want both 1)\n"), bMvp ? 1 : 0, bSvp ? 1 : 0);
+							MD->RemoveFromParent();
+						}
+						if (!bBpBMVPDisplayOK) ++Fail;
+					}
+					// WIPMark_A_C: Construct -> 53 -> 10: CanvasPenel_LabelFrench_Text->SetVisibility(0 = Visible)
+					bool bBpBWipAOK = false;
+					{
+						UWIPMark_A_C* WA = Cast<UWIPMark_A_C>(
+							UWidgetBlueprintLibrary::Create(W, UWIPMark_A_C::StaticClass(), nullptr));
+						if (WA)
+						{
+							WA->CanvasPenel_LabelFrench_Text = NewObject<UTextBlock>(WA);
+							WA->CanvasPenel_LabelFrench_Text->SetVisibility(ESlateVisibility::Collapsed);
+							WA->NativeConstruct();
+							const int32 V = (int32)WA->CanvasPenel_LabelFrench_Text->GetVisibility();
+							bBpBWipAOK = (V == 0);
+							Out += FString::Printf(TEXT("WORLD bp-b WIPMark_A Construct visibility=%d (want 0 Visible)\n"), V);
+							WA->RemoveFromParent();
+						}
+						if (!bBpBWipAOK) ++Fail;
+					}
+					// WIPMark_B_C: Construct -> 10: empty ubergraph
+					bool bBpBWipBOK = false;
+					{
+						UWIPMark_B_C* WB = Cast<UWIPMark_B_C>(
+							UWidgetBlueprintLibrary::Create(W, UWIPMark_B_C::StaticClass(), nullptr));
+						if (WB)
+						{
+							WB->Image_LabelFrench_Main = NewObject<UImage>(WB);
+							WB->NativeConstruct();
+							bBpBWipBOK = true;
+							Out += TEXT("WORLD bp-b WIPMark_B Construct(10) empty-graph OK\n");
+							WB->RemoveFromParent();
+						}
+						if (!bBpBWipBOK) ++Fail;
+					}
+					// UMG_CollectiveInfo1_C: PreConstruct -> 81: PlayAnimation(Flash) then Coins->SetColorAndOpacity(...)
+					bool bBpBCollectiveOK = false;
+					{
+						UUMG_CollectiveInfo1_C* CI = Cast<UUMG_CollectiveInfo1_C>(
+							UWidgetBlueprintLibrary::Create(W, UUMG_CollectiveInfo1_C::StaticClass(), nullptr));
+						if (CI)
+						{
+							CI->Coins = NewObject<UImage>(CI);
+							CI->NativePreConstruct();   // Flash == null -> guarded; still tints Coins
+							const bool bColor = CI->Coins->ColorAndOpacity.Equals(FLinearColor(0.013702f, 0.068478f, 0.177888f, 1.0f));
+							bBpBCollectiveOK = bColor;
+							Out += FString::Printf(TEXT("WORLD bp-b CollectiveInfo1 PreConstruct coin-tint=%d (want 1)\n"), bColor ? 1 : 0);
+							CI->RemoveFromParent();
+						}
+						if (!bBpBCollectiveOK) ++Fail;
+					}
+				}
+				// ===== end bp-b assertions =====
 				W->SetGameInstance(GI);
 				if (Params.Contains(TEXT("gi295")))
 				{

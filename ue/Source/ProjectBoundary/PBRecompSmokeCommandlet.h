@@ -26,8 +26,13 @@ class UPBRecompSmokeK2Widget : public UPBWidget
 public:
 	UFUNCTION()
 	void K2_UpdateMemberIcons();
+	// round 30 (native task-11): receiver for UPBSettingWidget::CheckNeedToSave's InHoldEvent delegate
+	// (native 0x16C9220 FScriptDelegate::ExecuteIfBound -> FindFunction -> ProcessEvent).
+	UFUNCTION()
+	void K2_SmokeHoldEvent();
 
 	int32 K2UpdateMemberIconsCalls = 0;
+	int32 K2SmokeHoldEventCalls = 0;
 };
 
 // round 25: smoke-only HUD receiver proving the MyPBHUD -> ProcessEvent("K2_StartKillCamera") branch of
