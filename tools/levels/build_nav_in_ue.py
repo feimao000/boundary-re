@@ -6,13 +6,18 @@ The rebuild itself only places a NavMeshBoundsVolume + calls `RebuildNavigation`
 `wait_seconds` per map, checks whether a RecastNavMesh actor appeared, optionally saves, then moves to the next map.
 
 Config (env DSH_LEVELS_NAV_CONFIG or DSH_LEVELS_REBUILD_CONFIG):
-  {"jobs":[{"map":"...","asset":"/Game/Maps/LevelsRebuilt/..."}], "results_dir":"...", "log":"...", "wait_seconds":25, "save":true}
+  {"jobs":[{"map":"...","asset":"/Game/Maps/LevelsRebuilt/..."}], "rebuild_results_dir":"...", "results_dir":"...", "wait_seconds":25, "save":true}
 Writes <results_dir>/<map with __>.json: {"map","asset","load_ok","wait_seconds","recast_found","nav_actors":[...],"saved","elapsed_s","error"}
 """
-import unreal, json, os, time, traceback
+import unreal, json, os, sys, time, traceback
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from nav_bounds import load_block_reason, prepare_pass
 
 CFG_PATH = os.environ.get("DSH_LEVELS_NAV_CONFIG", "") or os.environ.get("DSH_LEVELS_REBUILD_CONFIG", "")
-CFG = json.load(open(CFG_PATH, encoding="utf-8"))
+with open(CFG_PATH, encoding="utf-8-sig") as f:
+    CFG = json.load(f)
+prepare_pass(CFG, "nav")
 LOG = CFG.get("log") or os.path.join(CFG["results_dir"], "nav.log")
 RESULTS = CFG["results_dir"]
 os.makedirs(RESULTS, exist_ok=True)
@@ -52,25 +57,44 @@ def _write_result(st):
     with open(os.path.join(RESULTS, st["map"].replace("/", "__") + ".json"), "w", encoding="utf-8") as f:
         json.dump(st, f, ensure_ascii=False, indent=1)
 
-def _start_next():
-    if state["i"] >= len(CFG["jobs"]):
-        log("=== nav done ===")
+def _finish():
+    state["phase"] = "done"
+    if state["handle"] is not None:
         try:
-            unreal.SystemLibrary.quit_editor()
+            unreal.unregister_slate_post_tick_callback(state["handle"])
         except Exception:
             pass
+    log("=== nav done ===")
+    unreal.SystemLibrary.quit_editor()
+
+
+def _start_next():
+    state["phase"] = "loading"
+    while state["i"] < len(CFG["jobs"]):
+        job = CFG["jobs"][state["i"]]
+        st = {"map": job["map"], "asset": job["asset"], "load_ok": False, "wait_seconds": WAIT,
+              "recast_found": False, "nav_actors": [], "saved": False, "elapsed_s": 0.0}
+        reason = load_block_reason(CFG, job, need_nav=True)
+        if not reason:
+            break
+        st.update(nav_skip=reason, error="navigation preflight: " + reason)
+        _write_result(st)
+        log("skip before load", job["map"], reason)
+        state["i"] += 1
+    else:
+        _finish()
         return
-    job = CFG["jobs"][state["i"]]
-    st = {"map": job["map"], "asset": job["asset"], "load_ok": False, "wait_seconds": WAIT,
-          "recast_found": False, "nav_actors": [], "saved": False, "elapsed_s": 0.0}
-    state["job"] = job; state["st"] = st; state["ever_found"] = False
+    state["job"] = job
+    state["st"] = st
+    state["ever_found"] = False
     try:
         st["load_ok"] = bool(unreal.EditorLevelLibrary.load_level(job["asset"]))
         world = unreal.EditorLevelLibrary.get_editor_world()
         st["world"] = world.get_path_name() if world else None
         if st["load_ok"] and world:
             try:
-                st["cmd_ok"] = bool(unreal.SystemLibrary.execute_console_command(world, "RebuildNavigation"))
+                unreal.SystemLibrary.execute_console_command(world, "RebuildNavigation")
+                st["cmd_ok"] = True
             except Exception as e:
                 st["cmd_ok"] = False
                 st["cmd_error"] = repr(e)
@@ -83,21 +107,30 @@ def _start_next():
     except Exception:
         st["error"] = traceback.format_exc()[-900:]
         log("start exception " + st["error"][-300:])
-    state["start"] = time.time()
+    if st.get("error") or not st.get("cmd_ok"):
+        _write_result(st)
+        state["i"] += 1
+        state["phase"] = "next"
+        return
+    state["start"] = time.monotonic()
     state["phase"] = "wait"
 
 def tick(*args):
     try:
+        if state["phase"] == "next":
+            _start_next()
+            return
         if state["phase"] != "wait":
             return
-        j = state["job"]; st = state["st"]
-        el = time.time() - state["start"]
+        st = state["st"]
+        el = time.monotonic() - state["start"]
         if int(el * 2) != int((el - 0.02) * 2):
             acts = _recast_actors()
             if acts:
                 state["ever_found"] = True
                 st["nav_actors"] = acts
         if el >= WAIT:
+            state["phase"] = "saving"
             st["elapsed_s"] = round(el, 1)
             st["nav_actors"] = _recast_actors()
             st["recast_found"] = bool(st["nav_actors"])
@@ -113,9 +146,9 @@ def tick(*args):
                 st["map"], st["elapsed_s"], st["recast_found"], st["nav_actors"][:4], st["saved"]))
             state["i"] += 1
             state["phase"] = "next"
-            _start_next()
     except Exception:
         log("tick exception " + traceback.format_exc()[-500:])
+        _finish()
 
 def main():
     log("=== nav build start === config=%s jobs=%d wait=%ss" % (CFG_PATH, len(CFG["jobs"]), WAIT))
@@ -124,6 +157,7 @@ def main():
         log("registered tick callback")
     except Exception:
         log("register tick callback FAILED " + traceback.format_exc()[-500:])
+        raise
     _start_next()
 
 try:

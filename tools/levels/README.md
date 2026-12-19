@@ -21,8 +21,9 @@
 | `make_coverage.py` | 合并 `export_index.tsv` + `rebuild_orig/*.json`（没有则 `rebuild_real` / `rebuild`）→ `coverage.tsv`（每图状态/还原程度/缺口）；`--rebuild-subdir/--out` 可切 |
 | `make_report_appendix.py` | 用 `coverage.tsv` 重新生成 `RE/out/team/levels.md` 的 §6 汇总 + 附录 A 逐图清单 |
 | `make_material_deps.py` | 材质/贴图依赖闭包（uasset import 表 BFS）+ 权威 slot 默认材质（`mesh_default_materials_slots.json`）+ `--copy-to` 拷贝到 UE Content |
-| `build_nav_in_ue.py` | 编辑器内 navmesh build：load map → `RebuildNavigation` → `register_slate_post_tick_callback` 泵 30s → 检查 `RecastNavMesh` → save |
-| `add_entities_in_ue.py` | 编辑器内「实体补全」：volume / 反射捕获 / Camera / TextRender / PlayerStart（**本轮被 load_level 触发的 nav 自动 build 卡住，未落地**；修好 nav bounds 后用） |
+| `nav_bounds.py` | 估算可玩区，检查已保存的导航范围是否适合加载 |
+| `build_nav_in_ue.py` | 加载前检查导航范围，发起构建，等待编辑器 tick 并记录 Recast 实例 |
+| `add_entities_in_ue.py` | 使用相同的加载前检查，补全体积、反射捕获、Camera、TextRender 和 PlayerStart |
 
 ## 复现（从零）
 
@@ -73,8 +74,7 @@ python tools\levels\make_coverage.py --work-dir $wd
   逐属性写回（Intensity、LightColor、AttenuationRadius、SourceWidth/Height、Inner/OuterConeAngle、BarnDoor*、Temperature、
   Mobility、CastShadows、IndirectLightingIntensity 等；snake_case 映射 + 类型转换；失败计数 `prop_fail`）。
 - **PlayerStart**：`other` 中 cls=PlayerStart 的 actor 用 `unreal.PlayerStart` 重建。
-- **导航**：每张有几何的图放一个 `NavMeshBoundsVolume` 覆盖可建 mesh 的 bbox（±1200，中心对齐），并执行
-  `RebuildNavigation` 控制台命令（仅记录 `nav_rebuild_cmd=1`，**未验证 navmesh 真的生成**）。
+- **导航**：按实际放置的网格位置估算可玩区，保留每侧 1,200 cm 余量。范围过大时优先使用出生点周围的网格，无法定位出生点时尝试包含多数网格的中心区域。找不到合适范围时仍保存几何，结果中用 `nav_skip` 标明原因。
 - **未重建**：BlockingVolume / NavMeshBoundsVolume（原图）/ PostProcessVolume / ReflectionCapture / Decal / SkeletalMeshActor /
   BP actor（玩法逻辑、蓝图组件）/ SkeletalMesh / 粒子 / 流送子关卡合并 / 材质贴图重连。详见 `coverage.tsv` 的 gaps。
 
@@ -127,15 +127,31 @@ powershell ... run_ue_python.ps1 -Script tools\levels\rebuild_in_ue.py -Config $
 - 官方包本身缺：材质 3（`light_bright_cold_4`、`IFF_LightSolid_Red1_3`、`light_bright_blue_4`）；mesh 7（见 `RE/out/team/levels.md` §7）。
 - A/B：`--prefix /Game/Maps/LevelsRebuilt_AB --results-subdir rebuild_ab --range 47:47` → Warehouse 原 mesh 版 `sm=1628 (engine 195 + orig 1433)`, mat ov 2394 + def 510, fail 22。
 
-## navmesh build 验证（Warehouse 已做）
+## 导航构建与旧地图复验
 
+`Earth_LOGO_Shot` 的旧版导航范围包含遥远背景，加载时曾请求 1,073,741,824 个导航块。UE 在 `load_level` 返回前就可能自动构建，`wait_seconds` 仅控制显式构建之后的等待时间。
+
+新建导航体积的各轴半长上限为 30,000 / 30,000 / 12,000 cm，包含余量。这是脚本的保守默认值，跨度更大的可玩区可能只覆盖一部分。检查重建结果中的 `nav_source`、`nav_center`、`nav_target_extent`、`nav_actual_extent` 和 `nav_outliers`。出现 `nav_skip` 时应先核对原因。已有地图不会随脚本更新自动缩小。
+
+测试旧图时保留原配置中的网格、材质和任务设置，选择新的资产前缀及结果目录。以下示例使用已有导出和前文定义的 `$wd`，将两类场景输出到独立目录。需要沿用自定义的材质或网格参数时，在生成配置的命令里保留相应选项。
+
+```powershell
+$cfg = Join-Path $wd 'rebuild_nav_check.json'
+python tools\levels\make_rebuild_config.py --work-dir $wd --only Earth_LOGO_Shot,Warehouse `
+  --prefix /Game/Maps/NavCheck --results-subdir rebuild_nav_check --out $cfg
+if ($LASTEXITCODE) { throw '配置生成失败' }
+& .\tools\levels\run_ue_python.ps1 -Script tools\levels\rebuild_in_ue.py -Config $cfg -Log "$wd\ue_nav_check_rebuild.log"
+if ($LASTEXITCODE) { throw '地图重建失败' }
+& .\tools\levels\run_ue_python.ps1 -Script tools\levels\build_nav_in_ue.py -Config $cfg -Log "$wd\ue_nav_check_build.log"
 ```
-run_ue_python.ps1 -Script tools\levels\build_nav_in_ue.py -Config nav_config_wh.json -WatchLog $wd\nav_run.log
-```
-- 脚本：`load_level(asset)` → `execute_console_command(world, "RebuildNavigation")` → `unreal.register_slate_post_tick_callback(tick)` 泵 30s（`Build()` 是异步/需 tick）→ 查 `RecastNavMesh` actor → `save_current_level` → 下一个。
+
+直接复用生成的重建配置时，后续导航与实体步骤分别写入重建结果目录下的 `nav/` 和 `entities/`。单独的配置可指定 `rebuild_results_dir`，指向同一批地图的重建结果目录，保留相同的 `map` 和 `asset`。缺少重建记录时，只有未指定此目录且提供原始 `job.json` 路径的任务才能按旧版算法检查。仅含地图名和资产路径的旧配置需要补上 `rebuild_results_dir`。确认这些记录与当前资产对应，手工替换过地图后请重新生成记录。
+
+导航和实体步骤在加载前跳过范围过大、记录不匹配或无法核实的地图，并继续下一张。没有导航体积的已验证地图可以补全实体。导航构建默认等待 25 秒，`cmd_ok` 表示控制台调用未抛错，`recast_found` 表示看到了 Recast 实例。寻路及实际覆盖范围仍需在编辑器中验证。
+
+在仓库根目录执行 `python -B -m unittest discover -s tools/levels -p test_nav_bounds.py -v` 可在无 UE 环境下检查边界计算和模拟编辑器调用。
+
 - 实测 WH：`LogNavigationDataBuild: UNavigationSystemV1::Build started... Building NavData: Name Default class /Script/NavigationSystem.RecastNavMesh agent radius 35.0; Build total 0.08s`；回读 .umap 多了 `RecastNavMesh-Default`（26,856B 导出）+ `NavigationSystemModuleConfig`。
-- **坑1**：`spawn_nav` 的 bounds 用全部 mesh loc 的 bbox（±1200）；含远景/天空 outliers 的图会大到离谱：`Earth_LOGO_Shot` load 触发 `Navmesh bounds are too large! Limiting requested tiles count (1073741824)` → 卡死 10 分钟。**下一轮要先修 bounds**（裁 outliers/取分位/解析原 NavMeshBoundsVolume 的 Model）。
-- **坑2**：`load_level` 会自动触发 navmesh build；因此**不要**用 load_level 的实体 pass 去跑 nav bounds 过大的图（`add_entities_in_ue.py` 本轮因此卡在首图、0 结果）。
 - 回读：`python RE\out\levels_work\probe\verify_nav.py <umap>`。
 
 ## 共享工程整合（lead 批准 (a)）
