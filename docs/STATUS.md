@@ -1,11 +1,11 @@
-# 现状一页纸（2026-12-19 · round 34 后）
+# 现状一页纸（2026-12-19 · round 35 后）
 
 > 唯一「当前状态」文档；过程细节见 [`k2/progress.md`](k2/progress.md)，方向见 [`ROADMAP.md`](ROADMAP.md)。
 > 数字全部来自实测；主观定位/缺口详见 [`k2/gap-to-opensource.md`](k2/gap-to-opensource.md)。
 
 ## 一句话
 
-研究/分析层基本做完；UE4.27 重编译子集可编译、可跑 smoke（**92 个 BP 类**、native 119 个实现、pending 1,628）；资源可编辑化与关卡重建已起步（见下文 round 31）；
+研究/分析层基本做完；UE4.27 重编译子集可编译、可跑 smoke（**157 个 BP 类**（含 Option 设置簇 46 类）、native 123 个实现、pending 1,624）；资源可编辑化与关卡重建已起步（见下文 round 31）；
 6624 ConfirmPage 在 `-lpconfirm` + `FSlateApplication::Create()` 下跑通（commandlet + 真 Slate 对象，**不是 PIE**）。
 离「可用的开源版」还差：BP 全量、native 全量、资源可编辑化、关卡重建、组装与可玩验证。**fwk 方向见 `ROADMAP.md`。**
 
@@ -165,3 +165,13 @@ UBT exit 0；`-world -lp` smoke **RESULT 0 fail**（native-round34 18/18、bp-b 
 | bp-b | batch8 **6 个 full-only UI 类**（UMG_DisplayActor / UMG_CrossHair_AmmoCount + UMG_Missile_Count / UMG_UnderConstructionSign / UMG_DetailedCareerData / UMG_WaterMarkGroup）→ **45 个 UI 类**（35 组，45/830）；40 行断言全 1；`decode_full` 扫完：493 full-only = **9 ported / 375 draft-decoded / 109 empty / 0 pending**（2 个 timeout 类除外） |
 | assets | **save_false 47 → 0**（fallback `save_asset(path)`，47/47 saved）；other 136（NiagaraSystem 48 等，+5 crash_deterministic）；**saved 21,487 / cooked_restored 994 / crash_deterministic 22 / crash 1 / load_none 4 / pending 8,112**（73.4%）；**DataTable 值级导出**（`ue_dump_datatables.py` + `pb_structs.py`）：**156 表 → 148 ok / 8 no_columns；101,479 行 / 482 列**（最大 DT_ItemType 40,462 行）→ `export/datatables/` + `manifests/datatables.tsv` |
 | levels | `add_entities_in_ue.py` 等；材质/导航 + Pass O 92 图进行中（共享工程整合待拷贝） |
+
+## 2026-12-19 · round 35（commit 见 git log；UBT exit 0 + smoke RESULT 0 fail）
+
+| 线 | 进展（实测） |
+|---|---|
+| bp-a | `APBGameState_Conquest_BP_C` + `APBGameState_Hardcore_BP_C`（各 7 函数，两者 ubergraph 相同；Is_Attack_Team/PlaySound(Zone)/订阅 ActiveCapturableZone+UpdateZoneStatus）；PBGenerated r5（EM 2 事件 + ZoneName/ShowCapturableZone + IsRoundWinner 占位 + 音效 trace）；删 4 个 Apply* stub（native 接管） |
+| native | `PBRecompNativeOptionsApply.cpp`：Apply* 4 个真实现（`native-round35 options-apply tested=4 failed=0`）；`PBRecompNativeOptions.cpp` 加 **未映射 FName fallback map**（`GPBRecompExtraBoolOptions`，StreamerMode 等 UI 名有存储；20 项真链不变） |
+| bp-b | **batch9 = Option 设置簇 46 类**（9 个 `BP_Option_*` 基类 + 37 个 `Option_*` 叶子：DisplayMode/MouseSensitivity×4/Brightness/MainVolume/AntiAliasing/MotionBlur/VSync/StreamerMode/语言/音量族…）→ UI 类累计 ~100/830；smoke 40+ 行断言全 1 |
+| levels | **Pass O 92/92**（原 cooked mesh 13,810 + 引擎 1,636 + 占位 156；灯 1,414；材质 override 19,047 + default 10,365 / set_fail 0）；**共享工程整合完成**：`ProjectBoundary/Content` 5,955→**11,187 文件/1.88GB**（633 cooked SM + 材质闭包 + Pass O 92 图）；**Warehouse navmesh 已验证持久化**（RecastNavMesh-Default 落盘）；坑：nav bounds 取全体 mesh bbox 会爆（Earth_LOGO_Shot）→ 待改为可玩区 |
+| assets | save_false 47→0；**saved 21,487 / pending 8,112（73.4%）**；DataTable 值级 156 表 / 101,479 行 / 482 列 |
