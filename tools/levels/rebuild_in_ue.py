@@ -23,11 +23,15 @@ Config schema:
 """
 import unreal, json, os, sys, time, traceback, re
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from nav_bounds import START_TYPES, check_rebuild, plan_bounds, safe_extent, vector
+
 CFG_PATH = os.environ.get("DSH_LEVELS_REBUILD_CONFIG", "")
 if not CFG_PATH or not os.path.exists(CFG_PATH):
     # fallback: look for default config next to script
     CFG_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "rebuild_config.json")
-CFG = json.load(open(CFG_PATH, encoding="utf-8"))
+with open(CFG_PATH, encoding="utf-8-sig") as f:
+    CFG = json.load(f)
 LOG = CFG.get("log") or os.path.join(CFG["results_dir"], "rebuild.log")
 RESULTS = CFG["results_dir"]
 os.makedirs(RESULTS, exist_ok=True)
@@ -87,7 +91,8 @@ MESH_DEFAULTS = {}
 _md_file = CFG.get("mesh_defaults_file") or ""
 if APPLY_MAT and _md_file and os.path.exists(_md_file):
     try:
-        MESH_DEFAULTS = json.load(open(_md_file, encoding="utf-8"))
+        with open(_md_file, encoding="utf-8-sig") as f:
+            MESH_DEFAULTS = json.load(f)
     except Exception:
         MESH_DEFAULTS = {}
 _mat_cache = {}
@@ -326,28 +331,32 @@ def spawn_playerstart(item, stats):
     stats["playerstart_fail"] += 1
     return False
 
-def spawn_nav(world, items, stats):
-    locs = [it["loc"] for it in items if it.get("kind") == "static_mesh" and it.get("mesh")]
-    if not locs:
+def spawn_nav(world, meshes, starts, stats):
+    stats.update(plan_bounds(meshes, starts))
+    if "nav_skip" in stats:
+        log("skip navigation", stats["map"], stats["nav_skip"])
         return
-    mn = [min(l[k] for l in locs) - 1200.0 for k in range(3)]
-    mx = [max(l[k] for l in locs) + 1200.0 for k in range(3)]
-    ctr = [(mn[k] + mx[k]) * 0.5 for k in range(3)]
-    target = [max(400.0, (mx[k] - mn[k]) * 0.5) for k in range(3)]
+    ctr, target = stats["nav_center"], stats["nav_target_extent"]
+    actor = None
     try:
         actor = unreal.EditorLevelLibrary.spawn_actor_from_class(unreal.NavMeshBoundsVolume, V(ctr), R([0, 0, 0]))
         if actor is None:
-            stats["nav_spawn_fail"] += 1
-            return
-        origin, extent = actor.get_actor_bounds(False)
-        base = [max(abs(extent.x), 1.0), max(abs(extent.y), 1.0), max(abs(extent.z), 1.0)]
+            raise RuntimeError("cannot spawn navigation volume")
+        _, extent = actor.get_actor_bounds(False)
+        base = vector([extent.x, extent.y, extent.z])
+        if not base or min(base) < 1.0:
+            raise ValueError("invalid brush dimensions")
         actor.set_actor_scale3d(V([target[k] / base[k] for k in range(3)]))
+        _, extent = actor.get_actor_bounds(False)
+        actual = [extent.x, extent.y, extent.z]
+        if not safe_extent(actual):
+            raise ValueError("unexpected scaled brush dimensions")
+        stats["nav_actual_extent"] = actual
         try:
             actor.set_actor_label("NavMeshBounds_Rebuilt")
         except Exception:
             pass
         stats["nav_bounds_spawned"] += 1
-        stats["nav_target_extent"] = [round(x, 1) for x in target]
         # try to trigger an editor navmesh rebuild (may be a no-op in this unattended editor)
         try:
             unreal.SystemLibrary.execute_console_command(world, "RebuildNavigation")
@@ -357,13 +366,16 @@ def spawn_nav(world, items, stats):
     except Exception as e:
         stats["nav_spawn_fail"] += 1
         stats.setdefault("errors", []).append("Nav: %r" % e)
+        if actor is not None and not unreal.EditorLevelLibrary.destroy_actor(actor):
+            raise RuntimeError("cannot remove invalid navigation volume; refusing to save")
 
 def rebuild_one(job):
     rel = job["map"]
-    data = json.load(open(job["json"], encoding="utf-8"))
+    with open(job["json"], encoding="utf-8-sig") as f:
+        data = json.load(f)
     items = data["items"]
     asset = job["asset"]
-    stats = {"map": rel, "asset": asset, "sm_engine": 0, "sm_placeholder": 0, "sm_remap": 0, "sm_orig": 0, "sm_missing": 0,
+    stats = {"map": rel, "asset": asset, "sm_engine": 0, "sm_placeholder": 0, "sm_remap": 0, "sm_orig": 0, "sm_missing": 0, "sm_missing_mesh": 0,
              "sm_spawn_fail": 0, "sm_setmesh_fail": 0, "sm_scale_fail": 0, "sm_mob_fail": 0,
              "light_spawned": 0, "light_unsupported": 0, "light_spawn_fail": 0, "light_nocomp": 0,
              "playerstart_spawned": 0, "playerstart_fail": 0, "prop_set": 0, "prop_fail": 0, "prop_unknown": 0,
@@ -384,8 +396,11 @@ def rebuild_one(job):
         max_items = int(CFG.get("max_items") or 0)
         n_sm = 0
         skipped = 0
+        meshes, starts = [], []
         for it in items:
             kind = it.get("kind")
+            if kind == "other" and it.get("cls") in START_TYPES:
+                starts.append(it.get("loc"))
             if kind == "static_mesh":
                 if not it.get("mesh"):
                     stats["sm_missing"] += 1
@@ -393,20 +408,27 @@ def rebuild_one(job):
                 if max_items and n_sm >= max_items:
                     skipped += 1
                     continue
+                if vector(it.get("loc")) is None:
+                    stats["sm_invalid_location"] = stats.get("sm_invalid_location", 0) + 1
+                    continue
                 if spawn_static_mesh(it, stats):
                     n_sm += 1
+                    meshes.append(it["loc"])
             elif kind == "light":
                 spawn_light(it, stats)
             elif kind == "other" and it.get("cls") == "PlayerStart":
-                spawn_playerstart(it, stats)
+                if vector(it.get("loc")) is not None:
+                    spawn_playerstart(it, stats)
+                else:
+                    stats["playerstart_fail"] += 1
         stats["sm_total_spawned"] = n_sm
         stats["sm_skipped_budget"] = skipped
         if CFG.get("nav", True):
-            spawn_nav(world, items, stats)
+            spawn_nav(world, meshes, starts, stats)
         saved = bool(unreal.EditorLevelLibrary.save_current_level())
         stats["saved"] = saved
         stats["all_actor_count"] = len(unreal.EditorLevelLibrary.get_all_level_actors())
-        stats["ok"] = bool(saved)
+        stats["ok"] = bool(saved) and not stats["nav_spawn_fail"]
     except Exception:
         stats["ok"] = False
         stats["errors"] = stats.get("errors", []) + [traceback.format_exc()[-1200:]]
@@ -421,10 +443,15 @@ def main():
         rpath = os.path.join(RESULTS, job["map"].replace("/", "__") + ".json")
         if CFG.get("skip_existing", True) and os.path.exists(rpath):
             try:
-                old = json.load(open(rpath, encoding="utf-8"))
-                if old.get("ok"):
-                    log("[%d/%d] skip existing ok %s" % (i + 1, len(CFG["jobs"]), job["map"]))
-                    done += 1
+                with open(rpath, encoding="utf-8-sig") as f:
+                    old = json.load(f)
+                if old.get("ok") and old.get("asset") == job["asset"]:
+                    reason = check_rebuild(old, job, need_nav=False)
+                    if reason:
+                        log("unsafe existing map; rebuild into a new prefix and results_dir", job["map"], reason)
+                    else:
+                        log("[%d/%d] skip existing ok %s" % (i + 1, len(CFG["jobs"]), job["map"]))
+                        done += 1
                     continue
             except Exception:
                 pass

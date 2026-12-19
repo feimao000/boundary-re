@@ -12,10 +12,15 @@ Config (env DSH_LEVELS_ENT_CONFIG or DSH_LEVELS_REBUILD_CONFIG): same shape as r
   {"jobs":[{"map","json","asset"}], "results_dir","log","skip_existing":true}
 Writes <results_dir>/<map with __>.json with per-class counts.
 """
-import unreal, json, os, time, traceback, re
+import unreal, json, os, sys, time, traceback, re
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from nav_bounds import load_block_reason, prepare_pass
 
 CFG_PATH = os.environ.get("DSH_LEVELS_ENT_CONFIG", "") or os.environ.get("DSH_LEVELS_REBUILD_CONFIG", "")
-CFG = json.load(open(CFG_PATH, encoding="utf-8"))
+with open(CFG_PATH, encoding="utf-8-sig") as f:
+    CFG = json.load(f)
+prepare_pass(CFG, "entities")
 LOG = CFG.get("log") or os.path.join(CFG["results_dir"], "entities.log")
 RESULTS = CFG["results_dir"]
 os.makedirs(RESULTS, exist_ok=True)
@@ -93,7 +98,9 @@ def main():
         rpath = os.path.join(RESULTS, job["map"].replace("/", "__") + ".json")
         if CFG.get("skip_existing", True) and os.path.exists(rpath):
             try:
-                if json.load(open(rpath, encoding="utf-8")).get("ok"):
+                with open(rpath, encoding="utf-8-sig") as f:
+                    old = json.load(f)
+                if old.get("ok") and old.get("asset") == job["asset"] and "ent_spawned" in old:
                     okn += 1
                     continue
             except Exception:
@@ -102,13 +109,15 @@ def main():
         st = {"map": job["map"], "asset": job["asset"], "ok": False, "ent_spawned": 0, "ent_spawn_fail": 0,
               "ent_skipped_total": 0, "ent_no_ucls": 0}
         try:
-            data = json.load(open(job["json"], encoding="utf-8"))
-            items = data["items"]
-            loaded = bool(unreal.EditorLevelLibrary.load_level(job["asset"]))
-            st["loaded"] = loaded
-            if loaded:
+            with open(job["json"], encoding="utf-8-sig") as f:
+                data = json.load(f)
+            reason = load_block_reason(CFG, job, need_nav=False, export=data)
+            if reason:
+                st.update(loaded=False, saved=False, nav_skip=reason, error="navigation preflight: " + reason)
+            elif unreal.EditorLevelLibrary.load_level(job["asset"]):
+                st["loaded"] = True
                 n_before = len(unreal.EditorLevelLibrary.get_all_level_actors())
-                for it in items:
+                for it in data["items"]:
                     if it.get("kind") in ("volume", "other"):
                         spawn_one(it, st)
                 st["actors_before"] = n_before
@@ -116,7 +125,7 @@ def main():
                 st["saved"] = bool(unreal.EditorLevelLibrary.save_current_level())
                 st["ok"] = bool(st["saved"])
             else:
-                st["error"] = "load_level failed"
+                st.update(loaded=False, error="load_level failed")
         except Exception:
             st["error"] = traceback.format_exc()[-1200:]
         st["elapsed_s"] = round(time.time() - t, 1)
