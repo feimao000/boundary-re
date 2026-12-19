@@ -107,6 +107,7 @@
 **2026-12-19 更新**：仓库整理（docs 重组 round29、PBGenerated 同步、全部改相对路径/环境变量 round30）；
 合并社区 PR #1（teacateet：本地逻辑服 TCP 分帧与在线状态隔离修复 —— `metaserver/gate-stream.js` + 8 项 `node --test` 回归，
 已在本机复验 8/8 通过；合并 commit `19397e7`）。
+**fwk 仓库已建（2026-12-19）**：https://github.com/feimao000/boundary-fwk —— 初始骨架：`README.md`、`docs/ROADMAP.md`、`docs/README.md`、`LICENSE`、`.gitignore`；尚未迁入工具（骨架阶段，见 ROADMAP 的毕业门槛）。
 
 ## 接下来（待定，供讨论）
 

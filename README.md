@@ -61,7 +61,7 @@
   smoke 四模式全绿、6624 ConfirmPage 在 `-lpconfirm`+Slate 下跑通（不是 PIE）；
   细节见 [`docs/k2/progress.md`](docs/k2/progress.md)，缺口见 [`docs/k2/gap-to-opensource.md`](docs/k2/gap-to-opensource.md)。
 - 支线：pak 签名 / NOVA-01 / metaserver / 无头 / modtools 见 [`docs/side-lines/README.md`](docs/side-lines/README.md)。
-- 方向：fwk 框架仓库与两条工具产品线见 [`docs/ROADMAP.md`](docs/ROADMAP.md)（方向稿，未开工）。
+- 方向：fwk 框架仓库与两条工具产品线见 [`docs/ROADMAP.md`](docs/ROADMAP.md)；**fwk 仓库已建**：https://github.com/feimao000/boundary-fwk（2026-12-19 骨架，工具尚未迁入）。
 - 旧快照/旧阶段/流水账在 `docs/archive/`（不再更新）。
 
 ## 相关项目 / 致谢

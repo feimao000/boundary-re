@@ -1959,3 +1959,10 @@ MaxAirTightnessPtr、AirTightnessPercentageFactor、WeaponPartMgr、CurrentBGMus
   `REPRODUCE.md` §0/§5 重写为「路径约定 + clone 流程」；`ue/README.md` 构建命令改为相对 `ue/` 工程。
 - 验证：全仓扫描 `[A-Za-z]:\` 只剩 48 处 `_UE427` 的 `%ProgramFiles%` 兜底（标准系统路径）与 1 处 `Program Files (x86)` 兜底；
   改过的 48 个 py 全 `py_compile` 通过（含一次 BOM 清理：26 个文件去 BOM）。
+
+## fwk 仓库建仓（2026-12-19）
+
+- 用户要求建立 fwk 仓库：GitHub 上其实已有用户 12-18 创建的 **`feimao000/boundary-fwk`**（public，只有一行 `# boundary-fwk` 的 Initial commit）→ 以它为 fwk 仓库，初始化骨架并 push（`8f537cb`）。
+- 本地：`C:\Users\33735\Desktop\Daily\boundary-fwk`；内容：`README.md`（定位 / 两条产品线 / 目录规划 / 当前状态）、`docs/ROADMAP.md`（方向稿，来自 boundary-re）、`docs/README.md`、`LICENSE`（MIT）、`.gitignore`。
+- GitHub 仓库 description/topics 已设（topics: boundary, framework, modding, ue4, boundary-game）。
+- 现状：**骨架阶段**，尚未迁入任何工具（按 ROADMAP 的毕业门槛）；boundary-re 的 ROADMAP / STATUS / README 已更新链接。
