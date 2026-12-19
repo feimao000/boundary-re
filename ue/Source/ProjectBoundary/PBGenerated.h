@@ -11468,6 +11468,11 @@ public:
 	// ---- bp-a (task-9): GameMode BP cluster dependency (SDK: void ActiveCapturableZone(bool)) ----
 	void ActiveCapturableZone(bool bNewIsActive);
 
+
+	// ---- bp-a (task-9) r5: Conquest/Hardcore GameState surface (SDK: FString ZoneName; ShowCapturableZone(bool)) ----
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	FString ZoneName;
+	void ShowCapturableZone(bool bNewIsShown);
 };
 
 UCLASS()
@@ -13352,6 +13357,9 @@ public:
 	int32 GetCampID() const;
 	bool IsTheLastAliveOfTheTeam() const;
 
+
+	// ---- bp-a (task-9) r5: Conquest/Hardcore GameState surface (SDK 20856) ----
+	bool IsRoundWinner() const;
 };
 
 UCLASS()
@@ -17348,6 +17356,9 @@ public:
 	TArray<FScriptDelegate> OccupyZoneEvent;
 	// ---- bp-a (task-9) r4: CapFlag GameState delegate (SDK 15212: void(AActor* InObject)) ----
 	TArray<FScriptDelegate> CarriedActorStatusChangedEvent;
+	// ---- bp-a (task-9) r5: Conquest/Hardcore GameState delegates (SDK 15191/15192) ----
+	TArray<FScriptDelegate> UpdateZoneStatusEvent;
+	TArray<FScriptDelegate> ActiveCapturableZoneEvent;
 
 };
 

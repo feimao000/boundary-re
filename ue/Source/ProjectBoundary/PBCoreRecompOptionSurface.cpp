@@ -33,7 +33,6 @@ namespace
 void UProjectBoundaryUserSettings::ApplyAdjustSoundVolume(const FName OptionName)  { PBApplyTrace(TEXT("AdjustSoundVolume")); }
 void UProjectBoundaryUserSettings::ApplyAdjustVoiceChatVolume()                    { PBApplyTrace(TEXT("AdjustVoiceChatVolume")); }
 void UProjectBoundaryUserSettings::ApplyAntiAliasing()                             { PBApplyTrace(TEXT("AntiAliasing")); }
-void UProjectBoundaryUserSettings::ApplyBrightness()                               { PBApplyTrace(TEXT("Brightness")); }
 void UProjectBoundaryUserSettings::ApplyColorDeficiency()                          { PBApplyTrace(TEXT("ColorDeficiency")); }
 void UProjectBoundaryUserSettings::ApplyDepthOfField()                             { PBApplyTrace(TEXT("DepthOfField")); }
 void UProjectBoundaryUserSettings::ApplyFrameRate()                                { PBApplyTrace(TEXT("FrameRate")); }
@@ -42,14 +41,11 @@ void UProjectBoundaryUserSettings::ApplyLanguage()                              
 void UProjectBoundaryUserSettings::ApplyMotionBlur()                               { PBApplyTrace(TEXT("MotionBlur")); }
 void UProjectBoundaryUserSettings::ApplyPostprocessingQuality()                    { PBApplyTrace(TEXT("PostprocessingQuality")); }
 void UProjectBoundaryUserSettings::ApplyRayTracing()                               { PBApplyTrace(TEXT("RayTracing")); }
-void UProjectBoundaryUserSettings::ApplyScoreboardMethod()                         { PBApplyTrace(TEXT("ScoreboardMethod")); }
 void UProjectBoundaryUserSettings::ApplyShadowQuality()                            { PBApplyTrace(TEXT("ShadowQuality")); }
 void UProjectBoundaryUserSettings::ApplySuperResolution()                          { PBApplyTrace(TEXT("SuperResolution")); }
-void UProjectBoundaryUserSettings::ApplyTextChat()                                 { PBApplyTrace(TEXT("TextChat")); }
 void UProjectBoundaryUserSettings::ApplyTextureQuality()                           { PBApplyTrace(TEXT("TextureQuality")); }
 void UProjectBoundaryUserSettings::ApplyVoiceChatRecordMode()                      { PBApplyTrace(TEXT("VoiceChatRecordMode")); }
 void UProjectBoundaryUserSettings::ApplyVoiceLanguage()                            { PBApplyTrace(TEXT("VoiceLanguage")); }
-void UProjectBoundaryUserSettings::ApplyVSync()                                    { PBApplyTrace(TEXT("VSync")); }
 
 bool UProjectBoundaryUserSettings::GetBoolGraphicsOptionConfigValue(const FName& OptionName, uint8 Value)
 {

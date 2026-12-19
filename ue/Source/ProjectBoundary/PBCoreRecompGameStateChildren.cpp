@@ -410,3 +410,307 @@ L_1008:
 L_1350:
 	return;
 }
+
+
+// =============================================================================================
+// Conquest / Hardcore GameState cluster (r5):
+//   native surface: UPBGameplayEventManager::UpdateZoneStatusEvent/ActiveCapturableZoneEvent (PBGenerated r5),
+//   APBCapturableZoneV2::ZoneName + ShowCapturableZone(bool), APBPlayerState::IsRoundWinner().
+// =============================================================================================
+int32 GPBCoreRecompStateSoundCalls = 0;
+FName GPBCoreRecompLastStateSoundName;
+
+bool APBPlayerState::IsRoundWinner() const
+{
+	// TODO(native): real body (did this player's camp win the round) not reconstructed -> conservative false.
+	return false;
+}
+
+void APBCapturableZoneV2::ShowCapturableZone(bool bNewIsShown)
+{
+	// SDK: void ShowCapturableZone(bool bNewIsShown) -- writes bIsShown (OnRep side effects not reconstructed).
+	bIsShown = bNewIsShown;
+}
+
+namespace
+{
+	UPBWorldManagerV2* PBStateWorldMgr()
+	{
+		return GPBCoreRecompWorldManagerFixture;
+	}
+
+	// Trace wrapper around the BP function library call (the sound backend is null in the commandlet,
+	// so the trace is what smoke asserts on: "Commander_*" event names / order).
+	void PBStateSound(const FName& InName, UObject* Ctx)
+	{
+		++GPBCoreRecompStateSoundCalls;
+		GPBCoreRecompLastStateSoundName = InName;
+		UFL_PlaySoundFunction_C::TriggerOtherSoundEvent(InName, Ctx);
+	}
+
+	// BP: Is Attack Team (1142B): local PC -> Cast<PBPlayerState_BP_C>(PC->PlayerState) -> world manager
+	// (BP_PBWorldManagerV2_C) -> GetCapturableZoneArray()[0] -> (PS.GetCampID() != Zone.InitialOwningCampID).
+	bool PBStateIsAttackTeam(APBGameState_BP_C* Self)
+	{
+		APlayerController* PC = UGameplayStatics::GetPlayerController(Self, 0);
+		APBPlayerState_BP_C* PS_BP = (PC && PC->PlayerState) ? Cast<APBPlayerState_BP_C>(PC->PlayerState) : nullptr;
+		if (!PS_BP)
+		{
+			return false;
+		}
+		UPBWorldManagerV2* WM = PBStateWorldMgr();
+		if (!WM)
+		{
+			return false;
+		}
+		TArray<APBCapturableZoneV2*> Zones = WM->GetCapturableZoneArray();
+		APBCapturableZoneV2* Zone = Zones.IsValidIndex(0) ? Zones[0] : nullptr;
+		if (!Zone)
+		{
+			return false;   // BP Array_Get(0) on empty array would be undefined; guarded
+		}
+		return PS_BP->GetCampID() != Zone->InitialOwningCampID;
+	}
+
+	// BP: PlaySound(APBCapturableZoneV2* InZone) (1436B):
+	//   ZoneStatus==CAPTURING(1): attack team -> "Commander_Invasion_Taking<ZoneName>Point"
+	//   ZoneStatus==LOSING(2):    non-attack -> "Commander_Invasion_Losing<ZoneName>Point"
+	void PBStatePlayZoneSound(APBGameState_BP_C* Self, APBCapturableZoneV2* InZone)
+	{
+		if (!InZone)
+		{
+			return;
+		}
+		const uint8 St = (uint8)InZone->ZoneStatus;
+		if (St == 1) // CAPTURING
+		{
+			if (!PBStateIsAttackTeam(Self)) return;
+			PBStateSound(FName(*(FString(TEXT("Commander_Invasion_Taking")) + InZone->ZoneName + FString(TEXT("Point")))), Self);
+		}
+		else if (St == 2) // LOSING
+		{
+			if (PBStateIsAttackTeam(Self)) return;
+			PBStateSound(FName(*(FString(TEXT("Commander_Invasion_Losing")) + InZone->ZoneName + FString(TEXT("Point")))), Self);
+		}
+	}
+
+	// ubergraph body shared by PBGameState_Conquest_BP_C and PBGameState_Hardcore_BP_C (bytecode-identical).
+	void PBConquestUbergraph(APBGameState_BP_C* Self, int32 EntryPoint,
+		APBCapturableZoneV2*& K2Node_CustomEvent_Zone, APBCapturableZoneV2*& K2Node_CustomEvent_Zone_2, bool& K2Node_CustomEvent_bIsActive)
+	{
+		bool CallFunc_HasAuthority_ReturnValue = false;
+		bool CallFunc_HasAuthority_ReturnValue_2 = false;
+		bool CallFunc_HasAuthority_ReturnValue_3 = false;
+		bool CallFunc_Is_Attack_Team_IsAttackArmay = false;
+		bool CallFunc_Is_Attack_Team_IsAttackArmay_2 = false;
+		bool CallFunc_Is_Attack_Team_IsAttackArmay_3 = false;
+		bool CallFunc_Is_Attack_Team_IsAttackArmay_4 = false;
+		bool CallFunc_IsRoundWinner_ReturnValue = false;
+		bool CallFunc_IsRoundWinner_ReturnValue_2 = false;
+		bool Temp_bool_Variable = false;
+		APlayerController* CallFunc_GetPlayerController_ReturnValue = nullptr;
+		APBPlayerState* K2Node_DynamicCast_AsPBPlayer_State = nullptr;
+		bool K2Node_DynamicCast_bSuccess = false;
+		FScriptDelegate K2Node_CreateDelegate_OutputDelegate;
+		FScriptDelegate K2Node_CreateDelegate_OutputDelegate_2;
+		FString CallFunc_Concat_StrStr_ReturnValue;
+		FString CallFunc_Concat_StrStr_ReturnValue_2;
+		FString CallFunc_Concat_StrStr_ReturnValue_3;
+		FString CallFunc_Concat_StrStr_ReturnValue_4;
+		FName CallFunc_Conv_StringToName_ReturnValue;
+		FName CallFunc_Conv_StringToName_ReturnValue_2;
+
+		switch (EntryPoint)
+		{
+		case 247: goto L_247;
+		case 443: goto L_443;
+		case 988: goto L_988;
+		case 1003: goto L_1003;
+		case 1617: goto L_1617;
+		default: return;
+		}
+
+	L_10:
+		if (Self->PBGameplayEventManager)
+		{
+			K2Node_CreateDelegate_OutputDelegate.BindUFunction(Self, FName(TEXT("CustomEvent")));
+			Self->PBGameplayEventManager->UpdateZoneStatusEvent.Add(K2Node_CreateDelegate_OutputDelegate);
+		}
+		goto L_1640;
+	L_109:
+		CallFunc_HasAuthority_ReturnValue = Self->HasAuthority();
+		if (!(CallFunc_HasAuthority_ReturnValue)) goto L_148;
+		goto L_1640;
+	L_148:
+		if (Self->PBGameplayEventManager)
+		{
+			K2Node_CreateDelegate_OutputDelegate_2.BindUFunction(Self, FName(TEXT("CustomEvent_2")));
+			Self->PBGameplayEventManager->ActiveCapturableZoneEvent.Add(K2Node_CreateDelegate_OutputDelegate_2);
+		}
+		goto L_10;
+	L_247:
+		Self->APBGameState_BP_C::K2_RoundHasStarted();
+		CallFunc_HasAuthority_ReturnValue_2 = Self->HasAuthority();
+		if (!(CallFunc_HasAuthority_ReturnValue_2)) goto L_296;
+		goto L_1640;
+	L_296:
+		CallFunc_Is_Attack_Team_IsAttackArmay = PBStateIsAttackTeam(Self);
+		if (!(CallFunc_Is_Attack_Team_IsAttackArmay)) goto L_388;
+		PBStateSound(FName(TEXT("Commander_AtkRoundStart")), Self);
+		goto L_1640;
+	L_388:
+		PBStateSound(FName(TEXT("Commander_DefRoundStart")), Self);
+		goto L_1640;
+	L_443:
+		Self->APBGameState_BP_C::K2_RoundHasEnded();
+		CallFunc_HasAuthority_ReturnValue_3 = Self->HasAuthority();
+		if (!(CallFunc_HasAuthority_ReturnValue_3)) goto L_492;
+		goto L_1640;
+	L_492:
+		CallFunc_GetPlayerController_ReturnValue = UGameplayStatics::GetPlayerController(Self, 0);
+		K2Node_DynamicCast_AsPBPlayer_State = (CallFunc_GetPlayerController_ReturnValue && CallFunc_GetPlayerController_ReturnValue->PlayerState)
+			? Cast<APBPlayerState>(CallFunc_GetPlayerController_ReturnValue->PlayerState) : nullptr;
+		K2Node_DynamicCast_bSuccess = (K2Node_DynamicCast_AsPBPlayer_State != nullptr);
+		if (!(K2Node_DynamicCast_bSuccess)) goto L_1640;
+		CallFunc_Is_Attack_Team_IsAttackArmay_2 = PBStateIsAttackTeam(Self);
+		if (!(CallFunc_Is_Attack_Team_IsAttackArmay_2)) goto L_767;
+		CallFunc_IsRoundWinner_ReturnValue_2 = K2Node_DynamicCast_AsPBPlayer_State->IsRoundWinner();
+		if (!(CallFunc_IsRoundWinner_ReturnValue_2)) goto L_933;
+		PBStateSound(FName(TEXT("Commander_RoundWin")), Self);
+		goto L_1640;
+	L_767:
+		CallFunc_IsRoundWinner_ReturnValue = K2Node_DynamicCast_AsPBPlayer_State->IsRoundWinner();
+		if (!(CallFunc_IsRoundWinner_ReturnValue)) goto L_878;
+		PBStateSound(FName(TEXT("Commander_RoundWin")), Self);
+		goto L_1640;
+	L_878:
+		PBStateSound(FName(TEXT("Commander_Invasion_RoundLost_ATK")), Self);
+		goto L_1640;
+	L_933:
+		PBStateSound(FName(TEXT("Commander_Invasion_RoundLost_Def")), Self);
+		goto L_1640;
+	L_988:
+		// BP: ReceiveBeginPlay() -- parent ReceiveBeginPlay already ran via Super::BeginPlay() in BeginPlay().
+		goto L_109;
+	L_1003:
+		if (!K2Node_CustomEvent_bIsActive) goto L_1022;
+		goto L_1640;
+	L_1022:
+		if (!(K2Node_CustomEvent_Zone_2 && K2Node_CustomEvent_Zone_2->bIsShown)) goto L_1640;
+		CallFunc_Is_Attack_Team_IsAttackArmay_3 = PBStateIsAttackTeam(Self);
+		Temp_bool_Variable = CallFunc_Is_Attack_Team_IsAttackArmay_3;
+		CallFunc_Concat_StrStr_ReturnValue = FString(TEXT("Commander_Invasion_Lost")) + K2Node_CustomEvent_Zone_2->ZoneName;
+		CallFunc_Concat_StrStr_ReturnValue_2 = CallFunc_Concat_StrStr_ReturnValue + FString(TEXT("Point"));
+		CallFunc_Concat_StrStr_ReturnValue_3 = FString(TEXT("Commander_Invasion_Took")) + K2Node_CustomEvent_Zone_2->ZoneName;
+		CallFunc_Conv_StringToName_ReturnValue = FName(*CallFunc_Concat_StrStr_ReturnValue_2);
+		CallFunc_Concat_StrStr_ReturnValue_4 = CallFunc_Concat_StrStr_ReturnValue_3 + FString(TEXT("Point"));
+		CallFunc_Conv_StringToName_ReturnValue_2 = FName(*CallFunc_Concat_StrStr_ReturnValue_4);
+		// BP switch Temp_bool_Variable: false -> "...Lost<ZoneName>Point"; true -> "...Took<ZoneName>Point"
+		PBStateSound(Temp_bool_Variable ? CallFunc_Conv_StringToName_ReturnValue_2 : CallFunc_Conv_StringToName_ReturnValue, Self);
+		CallFunc_Is_Attack_Team_IsAttackArmay_4 = PBStateIsAttackTeam(Self);
+		if (!(CallFunc_Is_Attack_Team_IsAttackArmay_4)) goto L_1562;
+		goto L_1640;
+	L_1562:
+		PBStateSound(FName(TEXT("Commander_Invasion_Retreat")), Self);
+		goto L_1640;
+	L_1617:
+		PBStatePlayZoneSound(Self, K2Node_CustomEvent_Zone);
+		goto L_1640;
+	L_1640:
+		return;
+	}
+}
+
+// =============================================================================================
+// APBGameState_Conquest_BP_C
+// =============================================================================================
+void APBGameState_Conquest_BP_C::BeginPlay()
+{
+	Super::BeginPlay();   // AActor::BeginPlay + base ReceiveBeginPlay (1217)
+	ExecuteUbergraph_PBGameState_Conquest_BP(988);
+}
+
+void APBGameState_Conquest_BP_C::K2_RoundHasStarted()
+{
+	ExecuteUbergraph_PBGameState_Conquest_BP(247);
+}
+
+void APBGameState_Conquest_BP_C::K2_RoundHasEnded()
+{
+	ExecuteUbergraph_PBGameState_Conquest_BP(443);
+}
+
+void APBGameState_Conquest_BP_C::CustomEvent(APBCapturableZoneV2* Zone)
+{
+	K2Node_CustomEvent_Zone = Zone;
+	ExecuteUbergraph_PBGameState_Conquest_BP(1617);
+}
+
+void APBGameState_Conquest_BP_C::CustomEvent_2(APBCapturableZoneV2* Zone, bool bIsActive)
+{
+	K2Node_CustomEvent_Zone_2 = Zone;
+	K2Node_CustomEvent_bIsActive = bIsActive;
+	ExecuteUbergraph_PBGameState_Conquest_BP(1003);
+}
+
+void APBGameState_Conquest_BP_C::Is_Attack_Team(bool& IsAttackArmay)
+{
+	IsAttackArmay = PBStateIsAttackTeam(this);
+}
+
+void APBGameState_Conquest_BP_C::PlaySound(APBCapturableZoneV2* InZone)
+{
+	PBStatePlayZoneSound(this, InZone);
+}
+
+void APBGameState_Conquest_BP_C::ExecuteUbergraph_PBGameState_Conquest_BP(int32 EntryPoint)
+{
+	PBConquestUbergraph(this, EntryPoint, K2Node_CustomEvent_Zone, K2Node_CustomEvent_Zone_2, K2Node_CustomEvent_bIsActive);
+}
+
+// =============================================================================================
+// APBGameState_Hardcore_BP_C  (same bytecode as Conquest)
+// =============================================================================================
+void APBGameState_Hardcore_BP_C::BeginPlay()
+{
+	Super::BeginPlay();
+	ExecuteUbergraph_PBGameState_Hardcore_BP(988);
+}
+
+void APBGameState_Hardcore_BP_C::K2_RoundHasStarted()
+{
+	ExecuteUbergraph_PBGameState_Hardcore_BP(247);
+}
+
+void APBGameState_Hardcore_BP_C::K2_RoundHasEnded()
+{
+	ExecuteUbergraph_PBGameState_Hardcore_BP(443);
+}
+
+void APBGameState_Hardcore_BP_C::CustomEvent(APBCapturableZoneV2* Zone)
+{
+	K2Node_CustomEvent_Zone = Zone;
+	ExecuteUbergraph_PBGameState_Hardcore_BP(1617);
+}
+
+void APBGameState_Hardcore_BP_C::CustomEvent_2(APBCapturableZoneV2* Zone, bool bIsActive)
+{
+	K2Node_CustomEvent_Zone_2 = Zone;
+	K2Node_CustomEvent_bIsActive = bIsActive;
+	ExecuteUbergraph_PBGameState_Hardcore_BP(1003);
+}
+
+void APBGameState_Hardcore_BP_C::Is_Attack_Team(bool& IsAttackArmay)
+{
+	IsAttackArmay = PBStateIsAttackTeam(this);
+}
+
+void APBGameState_Hardcore_BP_C::PlaySound(APBCapturableZoneV2* InZone)
+{
+	PBStatePlayZoneSound(this, InZone);
+}
+
+void APBGameState_Hardcore_BP_C::ExecuteUbergraph_PBGameState_Hardcore_BP(int32 EntryPoint)
+{
+	PBConquestUbergraph(this, EntryPoint, K2Node_CustomEvent_Zone, K2Node_CustomEvent_Zone_2, K2Node_CustomEvent_bIsActive);
+}

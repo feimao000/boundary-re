@@ -128,6 +128,12 @@ UProjectBoundaryUserSettings* UProjectBoundaryUserSettings::GetProjectBoundaryUs
 		}
 		if (UPBOptions* Opt = GEngine->GetEngineSubsystem<UPBOptions>())
 		{
+			if (!Opt->PBGameUserSettings)
+			{
+				// PORT ADAPTATION (round35): commandlet/world smoke has no engine UGameUserSettings instance;
+				// lazily create the settings object that Get/Set*Option + Apply* read via Opt->PBGameUserSettings.
+				Opt->PBGameUserSettings = NewObject<UProjectBoundaryUserSettings>(GetTransientPackage(), NAME_None, RF_Transient);
+			}
 			return Opt->PBGameUserSettings;
 		}
 	}

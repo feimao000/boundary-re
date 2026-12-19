@@ -17,6 +17,11 @@
 
 DEFINE_LOG_CATEGORY_STATIC(LogPBRecompNativeOptions, Log, All);
 
+// PORT EXTENSION (round35): FName not among the 20 native bool-chain literals (e.g. BP UI's
+// "StreamerMode") is stored here so option widgets still have storage; the shipping chain 0x177DAF0
+// would simply do nothing for such names. Known chain names always take the real field path.
+TMap<FName, bool> GPBRecompExtraBoolOptions;
+
 int32 GPBRecompPBOptionsBoolSetCalls = 0;
 int32 GPBRecompPBOptionsEnumSetCalls = 0;
 FName GPBRecompLastBoolOptionName;
@@ -144,6 +149,7 @@ bool PBRecompGetBoolSetting(UProjectBoundaryUserSettings* S, FName N)
 	if (N == FName(TEXT("TextChatFilter"))) { return S->TextChatFilter != 0; }
 	if (N == FName(TEXT("CustomPlayerName"))) { return S->CustomPlayerName != 0; }
 	if (N == FName(TEXT("DisableChatRoom"))) { return S->DisableChatRoom != 0; }
+	if (const bool* P = GPBRecompExtraBoolOptions.Find(N)) { return *P; }
 	return false;
 }
 
@@ -170,6 +176,7 @@ void PBRecompSetBoolSetting(UProjectBoundaryUserSettings* S, FName N, bool V)
 	if (N == FName(TEXT("DLSS"))) { S->TURNDLSS = V; return; }
 	if (N == FName(TEXT("FSR"))) { S->TURNFSR = V; return; }
 	if (N == FName(TEXT("XESS"))) { S->TURNXESS = V; return; }
+	GPBRecompExtraBoolOptions.Add(N, V);   // PORT EXTENSION: unmapped FName fallback (see top)
 }
 
 // ---- GetEnum / SetEnum (29 / 27 fields; native 0x175C030 / 0x177CFF0) ----

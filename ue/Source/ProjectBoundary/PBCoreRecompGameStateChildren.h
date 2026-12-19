@@ -78,3 +78,63 @@ public:
 	void DoubleScoring();
 	void ExecuteUbergraph_PBGameState_CapFlag_BP(int32 EntryPoint);
 };
+
+
+// sound trace (smoke assertions for Conquest/Hardcore GameState: "Commander_*" event names)
+extern int32 GPBCoreRecompStateSoundCalls;
+extern FName GPBCoreRecompLastStateSoundName;
+
+// ---------------------------------------------------------------------------------------------
+// APBGameState_Conquest_BP_C / APBGameState_Hardcore_BP_C (parent PBGameState_BP_C; 7 bytecode
+// functions each; the two ubergraphs are bytecode-identical except class name).
+// entries: 247 K2_RoundHasStarted / 443 K2_RoundHasEnded / 988 ReceiveBeginPlay /
+//          1003 CustomEvent_2(Zone, bIsActive) [ActiveCapturableZoneEvent] / 1617 CustomEvent(Zone) [UpdateZoneStatusEvent].
+// Sources: Online/GameState/PBGameState_{Conquest,Hardcore}_BP.uasset (offs2/conv_PBGameState_*.txt).
+// ---------------------------------------------------------------------------------------------
+UCLASS()
+class APBGameState_Conquest_BP_C : public APBGameState_BP_C
+{
+	GENERATED_BODY()
+
+public:
+	APBCapturableZoneV2* K2Node_CustomEvent_Zone = nullptr;
+	APBCapturableZoneV2* K2Node_CustomEvent_Zone_2 = nullptr;
+	bool K2Node_CustomEvent_bIsActive = false;
+
+	virtual void BeginPlay() override;             // ReceiveBeginPlay -> 988
+	virtual void K2_RoundHasEnded() override;      // 443
+	virtual void K2_RoundHasStarted() override;    // 247
+
+	UFUNCTION(BlueprintCallable, Category = "PBRecomp")
+	void CustomEvent(APBCapturableZoneV2* Zone);                        // -> 1617 (UpdateZoneStatusEvent)
+	UFUNCTION(BlueprintCallable, Category = "PBRecomp")
+	void CustomEvent_2(APBCapturableZoneV2* Zone, bool bIsActive);      // -> 1003 (ActiveCapturableZoneEvent)
+
+	void Is_Attack_Team(bool& IsAttackArmay);
+	void PlaySound(APBCapturableZoneV2* InZone);
+	void ExecuteUbergraph_PBGameState_Conquest_BP(int32 EntryPoint);
+};
+
+UCLASS()
+class APBGameState_Hardcore_BP_C : public APBGameState_BP_C
+{
+	GENERATED_BODY()
+
+public:
+	APBCapturableZoneV2* K2Node_CustomEvent_Zone = nullptr;
+	APBCapturableZoneV2* K2Node_CustomEvent_Zone_2 = nullptr;
+	bool K2Node_CustomEvent_bIsActive = false;
+
+	virtual void BeginPlay() override;             // ReceiveBeginPlay -> 988
+	virtual void K2_RoundHasEnded() override;      // 443
+	virtual void K2_RoundHasStarted() override;    // 247
+
+	UFUNCTION(BlueprintCallable, Category = "PBRecomp")
+	void CustomEvent(APBCapturableZoneV2* Zone);                        // -> 1617 (UpdateZoneStatusEvent)
+	UFUNCTION(BlueprintCallable, Category = "PBRecomp")
+	void CustomEvent_2(APBCapturableZoneV2* Zone, bool bIsActive);      // -> 1003 (ActiveCapturableZoneEvent)
+
+	void Is_Attack_Team(bool& IsAttackArmay);
+	void PlaySound(APBCapturableZoneV2* InZone);
+	void ExecuteUbergraph_PBGameState_Hardcore_BP(int32 EntryPoint);
+};

@@ -79,6 +79,14 @@
 #include "PBUIRecompCareerData.h"
 #include "PBUIRecompWaterMarkGroup.h"
 #include "Engine/Texture2D.h"
+// bp-b (task-10): UI K2 rewrite batch 9 (Option_* / BP_Option_* setting cluster; loads bp-a r4 option surface)
+#include "PBUIRecompOptionBases.h"
+#include "PBUIRecompOptionSimple.h"
+#include "PBUIRecompOptionApply.h"
+#include "PBUIRecompOptionDeps.h"
+#include "PBUIRecompOptionCustom.h"
+#include "PBCoreRecompOptionSurface.h"
+extern bool PBRecompGetBoolSetting(UProjectBoundaryUserSettings* S, FName N);
 #include "CommonTextBlock.h"
 #include "Components/Image.h"
 #include "Components/TextBlock.h"
@@ -126,6 +134,7 @@ extern void PBRecompResetGameData();
 extern bool PBRecompNativeGettersBatchSelfTest(UWorld* W, FString& Out);
 extern bool PBRecompNativeRound33SelfTest(UWorld* W, FString& Out);
 extern bool PBRecompNativeRound34SelfTest(UWorld* W, FString& Out);
+extern bool PBRecompNativeOptionsApplySelfTest(UWorld* W, FString& Out);
 extern int32 GPBRecompExitTutorialPopUpCalls;
 extern int32 GPBRecompSettingTrySaveCalls;
 extern int32 GPBRecompFreeCamEnterCalls;
@@ -656,6 +665,13 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 					const bool bR34OK = PBRecompNativeRound34SelfTest(W, R34Log);
 					Out += R34Log;
 					if (!bR34OK) ++Fail;
+				}
+				// ---- native round35 (task-11): options Apply* real bodies (PBRecompNativeOptionsApply.cpp) ----
+				{
+					FString R35Log;
+					const bool bR35OK = PBRecompNativeOptionsApplySelfTest(W, R35Log);
+					Out += R35Log;
+					if (!bR35OK) ++Fail;
 				}
 				// native round14: HandleLeaveOptionList (0x16CDAB0) == jmp TrySave body (0x16F88E0)
 				bool bLeaveOptionOK = false;
@@ -2298,8 +2314,8 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 							const bool bUserSet = (US->GetBoolUserSetting(FName(TEXT("SmokeOpt"))) == true) && (US->GetFloatUserSetting(FName(TEXT("SmokeOpt"))) == 7.0f)
 								&& (US->GetBoolUserSetting(FName(TEXT("NoSuchOpt"))) == false);
 							GPBCoreRecompOptionApplyCalls = 0;
-							US->ApplyVSync();
-							const bool bApply = (GPBCoreRecompOptionApplyCalls == 1) && (GPBCoreRecompLastOptionApplyName == FString(TEXT("VSync")));
+							US->ApplyAntiAliasing();
+							const bool bApply = (GPBCoreRecompOptionApplyCalls == 1) && (GPBCoreRecompLastOptionApplyName == FString(TEXT("AntiAliasing")));
 							const bool bCfgBool = US->GetBoolGraphicsOptionConfigValue(FName(TEXT("Opt")), 1) && !US->GetBoolGraphicsOptionConfigValue(FName(TEXT("Opt")), 0);
 							const bool bCfgEnum = (US->GetEnumGraphicsOptionConfigValue(FName(TEXT("Opt")), 2) == 2);
 							// option: OptionName field + K2 no-ops + ModifyValue trace + ManuallyInitialize + click broadcast
@@ -2332,6 +2348,82 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 								bEnum ? 1 : 0, bEnumInvalid ? 1 : 0, bFloat ? 1 : 0, bFloatInvalid ? 1 : 0, bCfg ? 1 : 0);
 						}
 						if (!bOptOK) ++Fail;
+					}
+					// --- APBGameState_Conquest_BP_C / APBGameState_Hardcore_BP_C (GameState children, bytecode-identical) ---
+					{
+						bool bCQOK = false;
+						APBGameState_Conquest_BP_C* CQ = W->SpawnActor<APBGameState_Conquest_BP_C>();
+						APBGameState_Hardcore_BP_C* HC = W->SpawnActor<APBGameState_Hardcore_BP_C>();
+						if (CQ && HC)
+						{
+							UPBGameplayEventManager* QEM = NewObject<UPBGameplayEventManager>(CQ);
+							CQ->PBGameplayEventManager = QEM;
+							UPBGameplayEventManager* HEM = NewObject<UPBGameplayEventManager>(HC);
+							HC->PBGameplayEventManager = HEM;
+
+							// zone fixture (CoreWM/CoreZone1 from the GameMode assertions block; CoreWM is the world-manager fixture)
+							APBCapturableZoneV2* Z = CoreZone1;
+							Z->ZoneName = FString(TEXT("A"));
+							Z->InitialOwningCampID = 1;
+							Z->bIsShown = true;
+							Z->ZoneStatus = EPBZoneStatus::CAPTURING;
+
+							// K2_RoundHasStarted -> child 247 -> parent 1296 (RemainingTimeUpdatedEvent.Add); HasAuthority true -> return
+							CQ->K2_RoundHasStarted();
+							const bool bCQStarted = (QEM->RemainingTimeUpdatedEvent.Num() == 1);
+
+							// Is_Attack_Team: no PlayerController in the commandlet world -> false
+							bool bAtk = true;
+							CQ->Is_Attack_Team(bAtk);
+							const bool bAtkFalse = (bAtk == false);
+
+							// CustomEvent(Zone) -> PlaySound (entry 1617):
+							//   ZoneStatus CAPTURING(1) + non-attack -> no sound; LOSING(2) + non-attack -> "Commander_Invasion_Losing<A>Point"
+							GPBCoreRecompStateSoundCalls = 0;
+							GPBCoreRecompLastStateSoundName = NAME_None;
+							CQ->CustomEvent(Z);
+							const bool bCapturingNoSound = (GPBCoreRecompStateSoundCalls == 0);
+							Z->ZoneStatus = EPBZoneStatus::LOSING;
+							CQ->CustomEvent(Z);
+							const bool bLosingSound = (GPBCoreRecompStateSoundCalls == 1) && (GPBCoreRecompLastStateSoundName == FName(TEXT("Commander_Invasion_LosingAPoint")));
+
+							// CustomEvent_2(Zone, bIsActive) -> entry 1003:
+							//   bIsActive true -> early return; false + bIsShown -> "Lost<A>Point" + non-attack retreat sound
+							GPBCoreRecompStateSoundCalls = 0;
+							CQ->CustomEvent_2(Z, true);
+							const bool bActiveEarly = (GPBCoreRecompStateSoundCalls == 0);
+							CQ->CustomEvent_2(Z, false);
+							const bool bInactive = (GPBCoreRecompStateSoundCalls == 2) && (GPBCoreRecompLastStateSoundName == FName(TEXT("Commander_Invasion_Retreat")));
+							GPBCoreRecompStateSoundCalls = 0;
+							Z->bIsShown = false;
+							CQ->CustomEvent_2(Z, false);
+							const bool bHiddenNoSound = (GPBCoreRecompStateSoundCalls == 0);
+							Z->bIsShown = true;
+
+							// Hardcore: same bytecode
+							GPBCoreRecompStateSoundCalls = 0;
+							GPBCoreRecompLastStateSoundName = NAME_None;
+							HC->K2_RoundHasStarted();
+							const bool bHCStarted = (HEM->RemainingTimeUpdatedEvent.Num() == 1);
+							HC->CustomEvent(Z);                       // Z still LOSING -> "LosingAPoint"
+							const bool bHCLosing = (GPBCoreRecompStateSoundCalls == 1) && (GPBCoreRecompLastStateSoundName == FName(TEXT("Commander_Invasion_LosingAPoint")));
+							HC->CustomEvent_2(Z, false);              // -> "LostAPoint" + "Retreat"
+							const bool bHCInactive = (GPBCoreRecompStateSoundCalls == 3) && (GPBCoreRecompLastStateSoundName == FName(TEXT("Commander_Invasion_Retreat")));
+
+							// native surface: IsRoundWinner placeholder false; ShowCapturableZone writes bIsShown
+							APBPlayerState_BP_C* PSB = NewObject<APBPlayerState_BP_C>(CQ);
+							const bool bWinnerPlaceholder = (PSB->IsRoundWinner() == false);
+							Z->ShowCapturableZone(false);
+							const bool bShow = (Z->bIsShown == false);
+							Z->bIsShown = true;
+
+							bCQOK = bCQStarted && bAtkFalse && bCapturingNoSound && bLosingSound && bActiveEarly && bInactive && bHiddenNoSound &&
+								bHCStarted && bHCLosing && bHCInactive && bWinnerPlaceholder && bShow;
+							Out += FString::Printf(TEXT("WORLD bp-a GameState_Conquest/Hardcore started=%d/%d IsAttackTeam-noPC=%d PlaySound capturing-nosnd=%d losing=%d ActiveEvt active-early=%d inactive(2 sounds)=%d hidden-nosnd=%d HC losing=%d HC inactive=%d IsRoundWinner=%d ShowCapturableZone=%d (want all 1)\n"),
+								bCQStarted ? 1 : 0, bHCStarted ? 1 : 0, bAtkFalse ? 1 : 0, bCapturingNoSound ? 1 : 0, bLosingSound ? 1 : 0,
+								bActiveEarly ? 1 : 0, bInactive ? 1 : 0, bHiddenNoSound ? 1 : 0, bHCLosing ? 1 : 0, bHCInactive ? 1 : 0, bWinnerPlaceholder ? 1 : 0, bShow ? 1 : 0);
+						}
+						if (!bCQOK) ++Fail;
 					}
 				}
 				// ===== end bp-a assertions =====
@@ -2968,6 +3060,170 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 						}
 						if (!bBpBWaterMarkGroupOK) ++Fail;
 					}
+				}
+				// ===== bp-b assertions (task-10): UI K2 rewrite batch 9 (Option cluster) =====
+				{
+					// the option graph helpers call UProjectBoundaryUserSettings::GetProjectBoundaryUserSettings(), which in the
+					// commandlet resolves through UPBOptions->PBGameUserSettings; stage a transient settings object if absent.
+					UPBOptions* OptSubsystem = GEngine ? GEngine->GetEngineSubsystem<UPBOptions>() : nullptr;
+					UProjectBoundaryUserSettings* OptSavedSetting = OptSubsystem ? OptSubsystem->PBGameUserSettings : nullptr;
+					UProjectBoundaryUserSettings* OptSet = UProjectBoundaryUserSettings::GetProjectBoundaryUserSettings();
+					if (!OptSet && OptSubsystem)
+					{
+						OptSet = NewObject<UProjectBoundaryUserSettings>(GetTransientPackage(), NAME_None, RF_Transient);
+						OptSubsystem->PBGameUserSettings = OptSet;
+					}
+					if (!OptSet)
+					{
+						Out += TEXT("WORLD bp-b Option settings object null - option assertions skipped\n");
+						++Fail;
+					}
+					else
+					{
+						// --- (S) enum: Option_DisplayMode_C K2_Modify -> SetUserSetting(Value) -> Value + bIsDirty + trace
+						{
+							UOption_DisplayMode_C* OptDM = NewObject<UOption_DisplayMode_C>(this);
+							OptDM->OptionName = FName(TEXT("DisplayMode"));
+							OptDM->Value = 2; OptDM->bIsDirty = false;
+							const int32 BeforeSet = GPBCoreRecompOptionSetUserSettingCalls;
+							OptDM->K2_Modify(true);
+							const bool bOk = (OptDM->Value == 2) && OptDM->bIsDirty && (GPBCoreRecompOptionSetUserSettingCalls > BeforeSet);
+							Out += FString::Printf(TEXT("WORLD bp-b Option_S(enum) DisplayMode value=%d dirty=%d trace=%d (want 2/1/1)\n"),
+								OptDM->Value, OptDM->bIsDirty ? 1 : 0, (GPBCoreRecompOptionSetUserSettingCalls > BeforeSet) ? 1 : 0);
+							if (!bOk) ++Fail;
+						}
+						// --- (S) float: Option_MouseSensitivity_C
+						{
+							UOption_MouseSensitivity_C* OptMS = NewObject<UOption_MouseSensitivity_C>(this);
+							OptMS->OptionName = FName(TEXT("MouseSensitivity"));
+							OptMS->Value = 0.75f; OptMS->bIsDirty = false;
+							OptMS->K2_Modify(false);
+							const bool bOk = (OptMS->Value == 0.75f) && OptMS->bIsDirty;
+							Out += FString::Printf(TEXT("WORLD bp-b Option_S(float) MouseSensitivity value=%.2f dirty=%d (want 0.75/1)\n"),
+								OptMS->Value, OptMS->bIsDirty ? 1 : 0);
+							if (!bOk) ++Fail;
+						}
+						// --- (S) bool: Option_StreamerMode_C -> bool SetUserSetting commits through native round34 bool store
+						{
+							UOption_StreamerMode_C* OptSt = NewObject<UOption_StreamerMode_C>(this);
+							OptSt->OptionName = FName(TEXT("StreamerMode"));
+							OptSt->Value = true; OptSt->K2_Modify(true);
+							const bool bOn = PBRecompGetBoolSetting(OptSet, FName(TEXT("StreamerMode")));
+							OptSt->Value = false; OptSt->K2_Modify(false);
+							const bool bOff = !PBRecompGetBoolSetting(OptSet, FName(TEXT("StreamerMode")));
+							Out += FString::Printf(TEXT("WORLD bp-b Option_S(bool) StreamerMode commit-on=%d commit-off=%d (want 1/1)\n"), bOn ? 1 : 0, bOff ? 1 : 0);
+							if (!(bOn && bOff)) ++Fail;
+						}
+						// --- (A) Option_Brightness_C: K2_Modify -> SetUserSetting(Value); K2_Apply -> ApplyBrightness()
+						{
+							UOption_Brightness_C* OptBr = NewObject<UOption_Brightness_C>(this);
+							OptBr->OptionName = FName(TEXT("Brightness"));
+							OptBr->Value = 0.6f; OptBr->bIsDirty = false;
+							OptBr->K2_Modify(false);
+							const bool bMod = (OptBr->Value == 0.6f) && OptBr->bIsDirty;
+							const int32 BeforeApply = GPBCoreRecompOptionApplyCalls;
+							OptBr->K2_Apply();
+							const bool bApply = (GPBCoreRecompOptionApplyCalls == BeforeApply + 1) && (GPBCoreRecompLastOptionApplyName == TEXT("Brightness"));
+							Out += FString::Printf(TEXT("WORLD bp-b Option_A Brightness modify=%d apply-trace=%d (want 1/1)\n"), bMod ? 1 : 0, bApply ? 1 : 0);
+							if (!(bMod && bApply)) ++Fail;
+						}
+						// --- (A, FName arg) Option_MainVolume_C: K2_Apply -> ApplyAdjustSoundVolume(FName("MainVolumn"))
+						{
+							UOption_MainVolume_C* OptMV = NewObject<UOption_MainVolume_C>(this);
+							OptMV->OptionName = FName(TEXT("MainVolume"));
+							OptMV->Value = 0.5f;
+							OptMV->K2_Apply();
+							const bool bApply = (GPBCoreRecompLastOptionApplyName == TEXT("AdjustSoundVolume"));
+							Out += FString::Printf(TEXT("WORLD bp-b Option_A MainVolume apply-trace=%s (want AdjustSoundVolume)\n"), *GPBCoreRecompLastOptionApplyName);
+							if (!bApply) ++Fail;
+						}
+						// --- (M enum) Option_AntiAliasing_C: K2_Modify -> ModifyViaDependencies (root self; value from GetGraphicsOptionConfigValue; children ModifyValue(true)); K2_Apply -> ApplyAntiAliasing()
+						{
+							UOption_AntiAliasing_C* OptAA = NewObject<UOption_AntiAliasing_C>(this);
+							OptAA->OptionName = FName(TEXT("AntiAliasing"));
+							OptAA->Value = 3; OptAA->bIsDirty = false;
+							UPBSettingOption* OptAAChild1 = NewObject<UPBSettingOption>(this);
+							UPBSettingOption* OptAAChild2 = NewObject<UPBSettingOption>(this);
+							OptAA->Children.Add(OptAAChild1); OptAA->Children.Add(OptAAChild2);
+							const int32 BeforeMod = GPBCoreRecompOptionModifyCalls;
+							OptAA->K2_Modify(true);   // -> ModifyViaDependencies(true)
+							const uint8 ExpectedAA = OptSet->GetEnumUserSetting(FName(TEXT("AntiAliasing")));
+							const bool bMod = (OptAA->Value == ExpectedAA) && OptAA->bIsDirty && (GPBCoreRecompOptionModifyCalls == BeforeMod + 2);
+							OptAA->K2_Apply();
+							const bool bApply = (GPBCoreRecompLastOptionApplyName == TEXT("AntiAliasing"));
+							Out += FString::Printf(TEXT("WORLD bp-b Option_M AntiAliasing modify(via-deps, value=%d==%d, child-mods=2)=%d apply-trace=%d (want 1/1)\n"),
+								(int32)OptAA->Value, (int32)ExpectedAA, bMod ? 1 : 0, bApply ? 1 : 0);
+							if (!(bMod && bApply)) ++Fail;
+						}
+						// --- (M bool graphics) Option_MotionBlur_C: K2_Modify -> ModifyViaDependencies(true) -> GetBoolGraphicsOptionConfigValue; K2_Apply -> ApplyMotionBlur()
+						{
+							UOption_MotionBlur_C* OptMB = NewObject<UOption_MotionBlur_C>(this);
+							OptMB->OptionName = FName(TEXT("MotionBlur"));
+							const bool bExpectedMB = OptSet->GetBoolGraphicsOptionConfigValue(FName(TEXT("MotionBlur")), OptSet->GetEnumUserSetting(FName(TEXT("MotionBlur"))));
+							OptMB->K2_Modify(true);
+							const bool bMod = (PBRecompGetBoolSetting(OptSet, FName(TEXT("MotionBlur"))) == bExpectedMB);
+							OptMB->K2_Apply();
+							const bool bApply = (GPBCoreRecompLastOptionApplyName == TEXT("MotionBlur"));
+							Out += FString::Printf(TEXT("WORLD bp-b Option_M MotionBlur modify(bool-cfg=%d)=%d apply-trace=%d (want 1/1)\n"), bExpectedMB ? 1 : 0, bMod ? 1 : 0, bApply ? 1 : 0);
+							if (!(bMod && bApply)) ++Fail;
+						}
+						// --- (configurable enum) Option_ManuallyClimbInput_C: ShouldBeConfigurable uses Parent->OptionName == 0 -> ModifyConfigurability sets OptionWidget->bConfigurable
+						{
+							UOption_ManuallyClimbInput_C* OptMC = NewObject<UOption_ManuallyClimbInput_C>(this);
+							UPBSettingOption* OptMCParent = NewObject<UPBSettingOption>(this);
+							OptMCParent->OptionName = FName(TEXT("AutoClimb"));
+							OptMC->Parent = OptMCParent;
+							OptMC->OptionWidget = NewObject<UPBOptionBaseWidget>(this);
+							OptMC->OptionWidget->bConfigurable = false;
+							OptMC->ModifyConfigurability();
+							const bool bExpectedCfg = (OptSet->GetEnumUserSetting(FName(TEXT("AutoClimb"))) == 0);
+							const bool bCfg = (OptMC->OptionWidget->bConfigurable == bExpectedCfg);
+							// base default: ShouldBeConfigurable -> true
+							UBP_Option_EnumConfigurableOption_C* OptCfgBase = NewObject<UBP_Option_EnumConfigurableOption_C>(this);
+							OptCfgBase->OptionWidget = NewObject<UPBOptionBaseWidget>(this);
+							OptCfgBase->OptionWidget->bConfigurable = false;
+							OptCfgBase->ModifyConfigurability();
+							const bool bBase = (OptCfgBase->OptionWidget->bConfigurable == true);
+							Out += FString::Printf(TEXT("WORLD bp-b Option_configurable ManuallyClimbInput cfg=%d(want %d) base-default=%d (want 1/1)\n"), bCfg ? 1 : 0, bExpectedCfg ? 1 : 0, bBase ? 1 : 0);
+							if (!(bCfg && bBase)) ++Fail;
+						}
+						// --- (AutoClimb) K2_Modify -> SetUserSetting(Value) then SetChildrenConfigurability: Value==0 -> children OptionWidgets configurable
+						{
+							UOption_AutoClimb_C* OptAC = NewObject<UOption_AutoClimb_C>(this);
+							OptAC->OptionName = FName(TEXT("AutoClimb"));
+							OptAC->OptionWidget = NewObject<UPBOptionBaseWidget>(this);
+							UPBSettingOption* OptACChild1 = NewObject<UPBSettingOption>(this);
+							UPBSettingOption* OptACChild2 = NewObject<UPBSettingOption>(this);
+							OptACChild1->OptionWidget = NewObject<UPBOptionBaseWidget>(this);
+							OptACChild2->OptionWidget = NewObject<UPBOptionBaseWidget>(this);
+							OptACChild1->OptionWidget->bConfigurable = false; OptACChild2->OptionWidget->bConfigurable = false;
+							OptAC->Children.Add(OptACChild1); OptAC->Children.Add(OptACChild2);
+							OptAC->Value = 0; OptAC->K2_Modify(true);
+							const bool bOn = OptACChild1->OptionWidget->bConfigurable && OptACChild2->OptionWidget->bConfigurable;
+							OptAC->Value = 1; OptAC->K2_Modify(false);
+							const bool bOff = !OptACChild1->OptionWidget->bConfigurable && !OptACChild2->OptionWidget->bConfigurable;
+							Out += FString::Printf(TEXT("WORLD bp-b Option_AutoClimb children-config value0=%d value1=%d (want 1/1)\n"), bOn ? 1 : 0, bOff ? 1 : 0);
+							if (!(bOn && bOff)) ++Fail;
+						}
+						// --- (BP base) EnumSettingBase::GetGraphicsOptionConfigValue + BP_Option_PostProcessing children loop
+						{
+							UBP_Option_EnumSettingBase_C* OptEB = NewObject<UBP_Option_EnumSettingBase_C>(this);
+							OptEB->OptionName = FName(TEXT("AntiAliasing"));
+							uint8 OptOutVal = 99;
+							const int32 BeforeCfg = GPBCoreRecompOptionConfigValueCalls;
+							OptEB->GetGraphicsOptionConfigValue(FName(TEXT("AntiAliasing")), OptOutVal);
+							const bool bCfg = (OptOutVal == OptSet->GetEnumUserSetting(FName(TEXT("AntiAliasing")))) && (GPBCoreRecompOptionConfigValueCalls == BeforeCfg + 1);
+							UBP_Option_PostProcessing_C* OptPP = NewObject<UBP_Option_PostProcessing_C>(this);
+							UPBSettingOption* OptPPChild = NewObject<UPBSettingOption>(this);
+							OptPP->Children.Add(OptPPChild);
+							const int32 BeforePP = GPBCoreRecompOptionModifyCalls;
+							OptPP->K2_Modify(true);
+							const bool bPP = (GPBCoreRecompOptionModifyCalls == BeforePP + 1);
+							Out += FString::Printf(TEXT("WORLD bp-b Option_base EnumSettingBase cfgvalue=%d(want %d) PostProcessing-child-mod=%d (want 1/1)\n"), (int32)OptOutVal, (int32)OptSet->GetEnumUserSetting(FName(TEXT("AntiAliasing"))), bPP ? 1 : 0);
+							if (!(bCfg && bPP)) ++Fail;
+						}
+					}
+					if (OptSubsystem) OptSubsystem->PBGameUserSettings = OptSavedSetting;
 				}
 				// ===== end bp-b assertions =====
 				W->SetGameInstance(GI);
