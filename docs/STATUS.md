@@ -190,3 +190,8 @@ teacateet（PR#1 作者）连续提交两个 PR，**都打在我们当天记录�
 - 说明：5 模式断言全过；本工作区编辑器进程 exit=1 为既有引擎 Content malformed-tag 基线（非断言失败），runner 会如实提示。
 
 回滚对照/时间线/证据：`RE/out/team/LEAD-LOG.md`、PR 页面验收结论（已附在 PR#2/#3 正文）。
+
+**PR#4（同作者，已合入 3422480）**：`tools/scene_batch/` —— 离线批处理 glTF/GLB（展开 `EXT_mesh_gpu_instancing` 实例至 50 万上限、
+贴图/材质修复、导航连通性巡检 + 路线试玩）。单测 8/8；`--demo` 实测 96,991 实例 → GLB 8.23 MB（connected，78 面 4 检查点全命中）。
+对接缺口「BP ISM 96,991 未展开」：levels 导出的 ISM 实例变换 → 转 EXT_mesh_gpu_instancing 场景 → SceneBatch 离线巡检（CrossDot 94,949 等）。
+维护者仅运行源码，未使用作者仓库的二进制发布件；未做 UE 关卡实测（与作者声明边界一致）。

@@ -2022,3 +2022,9 @@ MaxAirTightnessPtr、AirTightnessPercentageFactor、WeaponPartMgr、CurrentBGMus
 - **PR#3 验收合入**（rebase → cc04572）：`nav_bounds.py` 纯 Python 规划（钳制 300/300/120m、PlayerStart 锚定 → median 兜底 → nav_skip 带原因）、rebuild/nav/entities 加载旧图前 preflight、结果持久化校验。单测 16/16；实机（PBLevels）：Earth_LOGO_Shot 加载前拦截 0.3s（无卡顿）；Warehouse 导航体积 18919/52975/97345 → 6388/3673/2414 cm（median 锚定 1626 点、剔除 2 outlier、nav_actual 实测一致）。注意：旧 Pass-O 记录的超界体积会被 preflight 判为不安全 → 重跑需先以新脚本重建。
 - lead 后续调整：run_smoke.py `--project`/`PB_UE_PROJECT`（仓库外构建兼容）；两个 PR 均在页面附验收结论并关闭致谢。
 - 过程：PR2/PR3 文件不相交、依次 ff/rebase 合入；一次 index.lock 竞争重试解决；gh-proxy 429 重试推送。
+
+- **PR#4 验收合入**（rebase → 3422480）：`tools/scene_batch/`（scene_batch.py 1012 行 + 106 行测试 + README）。纯 Python 标准库（Tk GUI + CLI）：
+  批处理 glTF/GLB、展开 `EXT_mesh_gpu_instancing`（上限 50 万实例）、`*.scene.json` 贴图/材质槽修复（baseColor/metallicRoughness/normal/occlusion/emissive）、
+  基于用户指定可行走网格的离线导航连通性巡检（坡度/窄边筛选 + 检查点分段连通 + XZ 试玩路线）。单测 8/8；`--demo` 实测：96,991 实例 → GLB 8.23 MB，
+  status=connected、78 可行走面、4 检查点全命中。对接「BP ISM 96,991 未展开」缺口的离线路线（levels 导出 ISM → glTF 场景 → SceneBatch）待做转换器。
+  维护者仅运行源码（作者另有二进制发布件，未使用）。作者在 PR 页附有使用边界声明。
