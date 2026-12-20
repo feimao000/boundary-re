@@ -2028,3 +2028,10 @@ MaxAirTightnessPtr、AirTightnessPercentageFactor、WeaponPartMgr、CurrentBGMus
   基于用户指定可行走网格的离线导航连通性巡检（坡度/窄边筛选 + 检查点分段连通 + XZ 试玩路线）。单测 8/8；`--demo` 实测：96,991 实例 → GLB 8.23 MB，
   status=connected、78 可行走面、4 检查点全命中。对接「BP ISM 96,991 未展开」缺口的离线路线（levels 导出 ISM → glTF 场景 → SceneBatch）待做转换器。
   维护者仅运行源码（作者另有二进制发布件，未使用）。作者在 PR 页附有使用边界声明。
+
+- **PR#4 后续（lead，be4c66d）**：`tools/levels/ism_to_scenegltf.py` —— levels 导出 JSON → SceneBatch glTF 场景转换器
+  （纯标准库：UE cm/Z-up → glTF m/Y-up 平移/缩放/四元数（含基变换 M·R·M⁻¹）、按 mesh 引用 / BP actor_cls 分组、
+  `EXT_mesh_gpu_instancing` 节点级 TRS accessors、空 `.scene.json` sidecar）。实测 Tutorial_Combat（37,513 实例，
+  其中 CrossDot2m_10X10_BP 13,503 + CrossDotm_BP_Red 23,977 两族 BP 继承网格）：12 组 → SceneBatch 展开
+  **37,513/37,513** → GLB 7.17 MB，exit 0，约 1s。至此「BP ISM 离线展开+巡检」链路闭环；
+  引擎内落地仍需 BP 模板网格解析（375 draft-decoded 类）+ UInstancedStaticMeshComponent::AddInstance 自动化。

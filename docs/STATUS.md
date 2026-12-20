@@ -195,3 +195,8 @@ teacateet（PR#1 作者）连续提交两个 PR，**都打在我们当天记录�
 贴图/材质修复、导航连通性巡检 + 路线试玩）。单测 8/8；`--demo` 实测 96,991 实例 → GLB 8.23 MB（connected，78 面 4 检查点全命中）。
 对接缺口「BP ISM 96,991 未展开」：levels 导出的 ISM 实例变换 → 转 EXT_mesh_gpu_instancing 场景 → SceneBatch 离线巡检（CrossDot 94,949 等）。
 维护者仅运行源码，未使用作者仓库的二进制发布件；未做 UE 关卡实测（与作者声明边界一致）。
+
+**离线链路已闭环（lead，be4c66d）**：`tools/levels/ism_to_scenegltf.py` 把 levels 导出 JSON 的 ISM 实例
+（UE cm/Z-up → glTF m/Y-up 的 TRS 换算，含四元数基变换）转成 `EXT_mesh_gpu_instancing` 场景 →
+SceneBatch 展开。实测 Tutorial_Combat：12 组 / 37,513 实例（CrossDot2m 13,503 + CrossDotm_Red 23,977
+两族 BP 继承网格 + 6 组已解析引用）→ SceneBatch **37,513/37,513 全部展开** → GLB 7.17 MB（exit 0）。
