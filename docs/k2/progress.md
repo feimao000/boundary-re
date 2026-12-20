@@ -2035,3 +2035,13 @@ MaxAirTightnessPtr、AirTightnessPercentageFactor、WeaponPartMgr、CurrentBGMus
   其中 CrossDot2m_10X10_BP 13,503 + CrossDotm_BP_Red 23,977 两族 BP 继承网格）：12 组 → SceneBatch 展开
   **37,513/37,513** → GLB 7.17 MB，exit 0，约 1s。至此「BP ISM 离线展开+巡检」链路闭环；
   引擎内落地仍需 BP 模板网格解析（375 draft-decoded 类）+ UInstancedStaticMeshComponent::AddInstance 自动化。
+
+- **BP 模板网格解析（d408805）**：`tools/levels/bp_ism_mesh_resolve.py` —— 用 umap.Package 解析 BP uasset
+  （cooked 合并流 uasset+uexp；SCS GEN_VARIABLE InstancedStaticMeshComponent 模板的 StaticMesh 属性 → import 表路径）。
+  94,949 个 BP 继承实例的两个宿主类全部解出：Instancing_CrossDot2m_10X10_BP_C → Mesh_St_Env_CrossDot_75cm、
+  Instancing_CrossDotm_BP_Red_C → Mesh_St_Env_CrossDot_1X1（表：levels_work/ism_bp_mesh.json）。
+- **ism_to_scenegltf v3（真实几何）**：BP 组查表后直接嵌入 assets 的逐 mesh glTF 几何
+  （POSITION/NORMAL/TEXCOORD_0 + 索引，独立 bufferView/无 acc.byteOffset、自动补 POSITION min/max），
+  占位盒仅用于未解析类。实测：Tutorial_Combat 12 组 → SceneBatch **37,513/37,513 展开**，GLB 7.18 MB，exit 0。
+- 意义：BP ISM 离线巡检拿到**真实网格**；同时网格解析表打通了「引擎内落地」的最后一环依赖
+  （rebuild_in_ue 可按表 spawn ISMC——待额度恢复后作为 levels 下一批任务）。

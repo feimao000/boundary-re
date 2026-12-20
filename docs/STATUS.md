@@ -200,3 +200,8 @@ teacateet（PR#1 作者）连续提交两个 PR，**都打在我们当天记录�
 （UE cm/Z-up → glTF m/Y-up 的 TRS 换算，含四元数基变换）转成 `EXT_mesh_gpu_instancing` 场景 →
 SceneBatch 展开。实测 Tutorial_Combat：12 组 / 37,513 实例（CrossDot2m 13,503 + CrossDotm_Red 23,977
 两族 BP 继承网格 + 6 组已解析引用）→ SceneBatch **37,513/37,513 全部展开** → GLB 7.17 MB（exit 0）。
+
+**升级（d408805）**：`bp_ism_mesh_resolve.py` 解析 BP uasset（SCS GEN_VARIABLE ISM 模板的 StaticMesh 属性，
+cooked 合并流）→ 两个类的模板网格全部解出（CrossDot2m→Mesh_St_Env_CrossDot_75cm、CrossDotm_Red→_1X1）；
+`ism_to_scenegltf.py` v3 直接**嵌入真实网格几何**（assets 的逐 mesh glTF）——BP 继承的 37,480 实例不再用占位盒，
+SceneBatch 实测 37,513/37,513 展开、GLB 7.18 MB（exit 0）。剩余 4 个 tiny BP 类（25 实例）待同法解析。
