@@ -82,7 +82,7 @@ fwk/
 
 ## 5. 待用户拍板的问题（不阻塞，等结论）
 
-- **「开源版」的限定 —— ✅ 已拍板（2026-12-20）**：用 fwk 工具把游戏本体变成**可用 UE 4.27.5 打开的 UE 工程文件**
+- **「开源版」的限定 —— ✅ 已拍板（2026-12-20）**：用 fwk 工具把游戏本体变成**可用 UE 4.27.2 打开的 UE 工程文件**
   （Content + Source + 地图，可编辑工程路线，非成品包）。四条线的产出即 fwk 流水线：
   资产转换（assets）→ 关卡组装（levels）→ Source 代码（BP×2 + native）→ 组装验收（UE 打开 + 构建）。
 - **fwk 仓库**：已建 = https://github.com/feimao000/boundary-fwk（public；2026-12-19 初始化骨架；本地 `C:\Users\33735\Desktop\Daily\boundary-fwk`）。协作/可见性以后按需再定。
