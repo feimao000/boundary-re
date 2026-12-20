@@ -12,7 +12,7 @@ Writes <results_dir>/<map with __>.json: {"map","asset","load_ok","wait_seconds"
 import unreal, json, os, sys, time, traceback
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from nav_bounds import load_block_reason, prepare_pass
+from nav_bounds import load_block_reason, prepare_pass, plan_bounds
 
 CFG_PATH = os.environ.get("DSH_LEVELS_NAV_CONFIG", "") or os.environ.get("DSH_LEVELS_REBUILD_CONFIG", "")
 with open(CFG_PATH, encoding="utf-8-sig") as f:
@@ -21,7 +21,7 @@ prepare_pass(CFG, "nav")
 LOG = CFG.get("log") or os.path.join(CFG["results_dir"], "nav.log")
 RESULTS = CFG["results_dir"]
 os.makedirs(RESULTS, exist_ok=True)
-WAIT = float(CFG.get("wait_seconds", 25))
+WAIT = float(CFG.get("wait_seconds", 120))
 SAVE = bool(CFG.get("save", True))
 _t0 = time.time()
 
@@ -34,6 +34,54 @@ def log(*a):
         pass
 
 state = {"i": 0, "phase": "init", "start": 0.0, "handle": None, "job": None, "st": None, "ever_found": False}
+
+def _ensure_nav_bounds(job, st):
+    """Commandlet-built maps lack NavMeshBoundsVolume; spawn one from export positions."""
+    try:
+        vols = [a for a in unreal.EditorLevelLibrary.get_all_level_actors()
+                if a.get_class().get_name() == "NavMeshBoundsVolume"]
+        if vols:
+            st["nav_bounds_spawned"] = "existing"
+            return
+        exp = job.get("json")
+        if not exp or not os.path.exists(exp):
+            st["nav_bounds_error"] = "no export json"
+            return
+        with open(exp, encoding="utf-8-sig") as f:
+            data = json.load(f)
+        mesh_locs, starts = [], []
+        for it in data.get("items", []):
+            loc = it.get("loc")
+            if not loc:
+                continue
+            if it.get("kind") == "static_mesh":
+                mesh_locs.append(loc)
+            if it.get("cls") == "PlayerStart":
+                starts.append(loc)
+        plan = plan_bounds(mesh_locs, starts)
+        st.update(plan)
+        if "nav_skip" in plan:
+            st["nav_bounds_error"] = plan["nav_skip"]
+            return
+        ctr, target = plan["nav_center"], plan["nav_target_extent"]
+        actor = unreal.EditorLevelLibrary.spawn_actor_from_class(
+            unreal.NavMeshBoundsVolume, unreal.Vector(*ctr), unreal.Rotator(0, 0, 0))
+        if actor is None:
+            st["nav_bounds_error"] = "spawn failed"
+            return
+        _, extent = actor.get_actor_bounds(False)
+        if extent.x < 1.0 or extent.y < 1.0 or extent.z < 1.0:
+            st["nav_bounds_error"] = "invalid brush %r" % (extent,)
+            unreal.EditorLevelLibrary.destroy_actor(actor)
+            return
+        actor.set_actor_scale3d(unreal.Vector(
+            target[0] / extent.x, target[1] / extent.y, target[2] / extent.z))
+        st["nav_bounds_spawned"] = "spawned"
+        st["nav_center"] = ctr
+        st["nav_target_extent"] = target
+    except Exception:
+        st["nav_bounds_error"] = traceback.format_exc()[-300:]
+
 
 def _recast_actors():
     names = []
@@ -92,6 +140,7 @@ def _start_next():
         world = unreal.EditorLevelLibrary.get_editor_world()
         st["world"] = world.get_path_name() if world else None
         if st["load_ok"] and world:
+            _ensure_nav_bounds(job, st)
             try:
                 unreal.SystemLibrary.execute_console_command(world, "RebuildNavigation")
                 st["cmd_ok"] = True
