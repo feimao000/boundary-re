@@ -211,6 +211,7 @@ int32 UPBDeployISMCommandlet::Main(const FString& Params)
 			}
 		}
 
+		// save the world to .umap
 		const bool bSaved = UEditorLevelLibrary::SaveCurrentLevel();
 
 		const FString ResultJson = FString::Printf(
