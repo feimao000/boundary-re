@@ -1,0 +1,3622 @@
+{
+ "ACOGSightPartData_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "AKM_BRL_SRT_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "AKM_BRL_STD_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "AKM_GRP_CLASSIC_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "AKM_GRP_STD_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "AKM_HGD_CLASSIC_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "AKM_HGD_MR_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "AKM_HGD_STD_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "AKM_MAG_DRUM_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "AKM_MAG_STD_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "AKM_MZL_CLASSIC_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "AKM_MZL_FH_A_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "AKM_MZL_STD_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "AKM_SGTO_ACOG_4X_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "AKM_SGTO_IRON_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "AKM_SGTO_NITE_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "AKM_SGTO_RD_2X_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "AKM_SGT_I_1_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "AKM_STK_CLASSIC_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "AKM_STK_STD_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "APBLGM_SmallMissile_BP_C": {
+  "ancestor": "PBLGM_SmallMissile",
+  "prefix": "A",
+  "nf": 0
+ },
+ "APBLGM_SmallMissile_Mode_Direct_BP_C": {
+  "ancestor": "PBLGM_SmallMissile",
+  "prefix": "A",
+  "nf": 0
+ },
+ "APBLGM_TargetMissile_BP_C": {
+  "ancestor": "PBLGM_TargetMissile",
+  "prefix": "A",
+  "nf": 0
+ },
+ "AP_DamageType_C": {
+  "ancestor": "PBDamageType",
+  "prefix": "U",
+  "nf": 0
+ },
+ "Actor_DamageRadiatorPanel_GRiver_A1_C": {
+  "ancestor": "Actor",
+  "prefix": "A",
+  "nf": 0
+ },
+ "AutoCannonCameraRecoilShake_C": {
+  "ancestor": "MatineeCameraShake",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BB_GameMode_C": {
+  "ancestor": "GameModeBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BM_PlayerController_C": {
+  "ancestor": "PlayerController",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BPAnimNotify_PlaySound_C": {
+  "ancestor": "PBAnimNotify_PlaySound",
+  "prefix": "U",
+  "nf": 0
+ },
+ "BPM_Helpers_C": {
+  "ancestor": "Object",
+  "prefix": "U",
+  "nf": 0
+ },
+ "BP_APBSmokeGrenadeLauncher_BP_Squid_INF_C": {
+  "ancestor": "PBLauncher_Delay",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_CatchingModule_BP_NoCD_C": {
+  "ancestor": "PBCatchingModule",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_FlagBaseMessage_C": {
+  "ancestor": "PBFlagBaseMessage",
+  "prefix": "U",
+  "nf": 0
+ },
+ "BP_FlagMessage_C": {
+  "ancestor": "PBFlagMessage",
+  "prefix": "U",
+  "nf": 0
+ },
+ "BP_GE_MS_BulletHit_C": {
+  "ancestor": "PBGameplayEffect",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_GE_MS_Explosion_C": {
+  "ancestor": "PBGameplayEffect",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_HeadOrnamentBase_C": {
+  "ancestor": "PBHeadOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_HeadOrnament_NoticeBoard_C": {
+  "ancestor": "PBHeadOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_HO_DeskLamp_C": {
+  "ancestor": "PBHeadOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_HO_Eqpm_EqA_C": {
+  "ancestor": "PBHeadOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_HO_FixerAOHL_Scientist_G_C": {
+  "ancestor": "PBHeadOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_HO_GACTankMS_Engineer_C": {
+  "ancestor": "PBHeadOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_HO_GACVodka_Mask_C": {
+  "ancestor": "PBHeadOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_HO_HoofBuckle_C": {
+  "ancestor": "PBHeadOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_HO_LightBulb_C": {
+  "ancestor": "PBHeadOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_HO_MechaBearEar_A_Blue_C": {
+  "ancestor": "PBHeadOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_HO_MechaBearEar_A_Green_C": {
+  "ancestor": "PBHeadOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_HO_MechaBearEar_A_Pink_C": {
+  "ancestor": "PBHeadOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_HO_MechaBearEar_A_Red_C": {
+  "ancestor": "PBHeadOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_HO_MechaBearEar_A_Violet_C": {
+  "ancestor": "PBHeadOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_HO_MechaBearEar_A_Yellow_C": {
+  "ancestor": "PBHeadOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_HO_MechaBearEar_B_Blue_C": {
+  "ancestor": "PBHeadOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_HO_MechaBearEar_B_Green_C": {
+  "ancestor": "PBHeadOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_HO_MechaBearEar_B_Pink_C": {
+  "ancestor": "PBHeadOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_HO_MechaBearEar_B_Red_C": {
+  "ancestor": "PBHeadOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_HO_MechaBearEar_B_Violet_C": {
+  "ancestor": "PBHeadOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_HO_MechaBearEar_B_Yellow_C": {
+  "ancestor": "PBHeadOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_HO_MechaBearEar_C_Blue_C": {
+  "ancestor": "PBHeadOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_HO_MechaBearEar_C_Green_C": {
+  "ancestor": "PBHeadOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_HO_MechaBearEar_C_Pink_C": {
+  "ancestor": "PBHeadOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_HO_MechaBearEar_C_Red_C": {
+  "ancestor": "PBHeadOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_HO_MechaBearEar_C_Violet_C": {
+  "ancestor": "PBHeadOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_HO_MechaBearEar_C_Yellow_C": {
+  "ancestor": "PBHeadOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_HO_MechaBullHorn_Black_C": {
+  "ancestor": "PBHeadOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_HO_MechaBullHorn_Gold_C": {
+  "ancestor": "PBHeadOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_HO_MechaBullHorn_Pink_C": {
+  "ancestor": "PBHeadOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_HO_MechaBullHorn_Silver_C": {
+  "ancestor": "PBHeadOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_HO_MechaCatEars_A_Green_C": {
+  "ancestor": "PBHeadOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_HO_MechaCatEars_A_Pink_C": {
+  "ancestor": "PBHeadOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_HO_MechaCatEars_A_Red_C": {
+  "ancestor": "PBHeadOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_HO_MechaCatEars_A_Violet_C": {
+  "ancestor": "PBHeadOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_HO_MechaCatEars_A_Yellow_C": {
+  "ancestor": "PBHeadOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_HO_MechaCatEars_B_Blue_C": {
+  "ancestor": "PBHeadOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_HO_MechaCatEars_B_Green_C": {
+  "ancestor": "PBHeadOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_HO_MechaCatEars_B_Pink_C": {
+  "ancestor": "PBHeadOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_HO_MechaCatEars_B_Red_C": {
+  "ancestor": "PBHeadOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_HO_MechaCatEars_B_Violet_C": {
+  "ancestor": "PBHeadOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_HO_MechaCatEars_B_Yellow_C": {
+  "ancestor": "PBHeadOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_HO_MechaDogEar_A_Blue_C": {
+  "ancestor": "PBHeadOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_HO_MechaDogEar_A_Green_C": {
+  "ancestor": "PBHeadOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_HO_MechaDogEar_A_Pink_C": {
+  "ancestor": "PBHeadOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_HO_MechaDogEar_A_Red_C": {
+  "ancestor": "PBHeadOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_HO_MechaDogEar_A_Violet_C": {
+  "ancestor": "PBHeadOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_HO_MechaDogEar_A_Yellow_C": {
+  "ancestor": "PBHeadOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_HO_MechaDogEar_B_Blue_C": {
+  "ancestor": "PBHeadOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_HO_MechaDogEar_B_Pink_C": {
+  "ancestor": "PBHeadOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_HO_MechaDogEar_B_Red_C": {
+  "ancestor": "PBHeadOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_HO_MechaDogEar_B_Violet_C": {
+  "ancestor": "PBHeadOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_HO_MechaDogEar_B_Yellow_C": {
+  "ancestor": "PBHeadOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_HO_MechaDogEar_C_Blue_C": {
+  "ancestor": "PBHeadOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_HO_MechaDogEar_C_Green_C": {
+  "ancestor": "PBHeadOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_HO_MechaDogEar_C_Pink_C": {
+  "ancestor": "PBHeadOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_HO_MechaDogEar_C_Red_C": {
+  "ancestor": "PBHeadOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_HO_MechaDogEar_C_Violet_C": {
+  "ancestor": "PBHeadOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_HO_MechaDogEar_C_Yellow_C": {
+  "ancestor": "PBHeadOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_HO_MechaGoatHorn_Gold_C": {
+  "ancestor": "PBHeadOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_HO_MechaGoatHorn_Pink_C": {
+  "ancestor": "PBHeadOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_HO_MechaGoatHorn_Silver_C": {
+  "ancestor": "PBHeadOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_HO_MechaRhinocerosHorn_Gold_C": {
+  "ancestor": "PBHeadOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_HO_MechaRhinocerosHorn_Green_C": {
+  "ancestor": "PBHeadOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_HO_MechaRhinocerosHorn_Pink_C": {
+  "ancestor": "PBHeadOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_HO_MechaRhinocerosHorn_Silver_C": {
+  "ancestor": "PBHeadOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_HO_Military_C": {
+  "ancestor": "PBHeadOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_HO_None_C": {
+  "ancestor": "PBHeadOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_HO_Rocket_C": {
+  "ancestor": "PBHeadOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_HO_ScreenLight_C": {
+  "ancestor": "PBHeadOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_HO_SolarSatellite_C": {
+  "ancestor": "PBHeadOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_HO_SpikerHO_Stalker_C": {
+  "ancestor": "PBHeadOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_HO_SteelTarget_C": {
+  "ancestor": "PBHeadOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_HO_UFO_C": {
+  "ancestor": "PBHeadOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_HO_Unicorn_C": {
+  "ancestor": "PBHeadOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_HO_WireBreaker_C": {
+  "ancestor": "PBHeadOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_WO_AMD_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_WO_ASUS_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_WO_Artbook_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_WO_BoundaryLogo_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_WO_Cat_AoBai_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_WO_Cat_Ash_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_WO_Cat_Daisy_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_WO_Cat_DiDi_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_WO_Cat_FeiNiao_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_WO_Cat_Gold_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_WO_Cat_HanHan_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_WO_Cat_JiuKuaiJiu_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_WO_Cat_Maya_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_WO_Cat_NiuNiu_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_WO_Cat_Silver_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_WO_Cat_XiaoHei_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_WO_Cat_XiaoHu_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_WO_ChinaJoy_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_WO_DarkSun_Blue_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_WO_DarkSun_Green_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_WO_DarkSun_Red_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_WO_David_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_WO_DayRing_Blue_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_WO_DayRing_Red_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_WO_Deuterium_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_WO_FZZS_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_WO_FourPointedStar_A_Copper_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_WO_FourPointedStar_A_Gold_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_WO_FourPointedStar_A_Silver_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_WO_FourPointedStar_B_Copper_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_WO_FourPointedStar_B_Gold_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_WO_FourPointedStar_B_Sliver_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_WO_Gurentongxin_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_WO_HSK_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_WO_Hamster_A_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_WO_Hamster_B_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_WO_Hamster_Gold_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_WO_Hamster_Silver_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_WO_Helium3_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_WO_Helium_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_WO_Heybox_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_WO_Hujiaowangguan_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_WO_HuyaGZ_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_WO_HuyaZB_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_WO_Hydrangea_A_Blue_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_WO_Hydrangea_A_Green_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_WO_Hydrangea_A_Red_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_WO_Hydrangea_B_Blue_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_WO_Hydrangea_B_Green_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_WO_Hydrangea_B_Red_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_WO_IDW_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_WO_JCOffcial_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_WO_Koi_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_WO_Koi_Gold_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_WO_Koi_Silver_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_WO_LLXJS_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_WO_LMG_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_WO_LRGSR_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_WO_LevelCap_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_WO_Miao_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_WO_Mink_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_WO_Mink_Gold_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_WO_Mink_Silver_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_WO_NewMoon_Copper_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_WO_NewMoon_Gold_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_WO_NewMoon_Silver_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_WO_OST_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_WO_PSR_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_WO_Parrot_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_WO_Parrot_Gold_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_WO_Parrot_Silver_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_WO_Pentagram_A_Copper_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_WO_Pentagram_A_Gold_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_WO_Pentagram_A_Silver_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_WO_Pentagram_B_Copper_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_WO_Pentagram_B_Gold_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_WO_Pentagram_B_Silver_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_WO_Protium_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_WO_SG_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_WO_SMG_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_WO_SSSLogo_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_WO_Shenjingge_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_WO_StarRing_Blue_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_WO_StarRing_Green_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_WO_StarRing_Red_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_WO_Steelseries_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_WO_Thunder_Copper_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_WO_Thunder_Gold_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_WO_Thunder_Silver_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_WO_Tritium_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_WO_Twitch_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_WO_UFOGo2_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_WO_XSJS_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_WO_XSMR_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Inst_WO_YINU_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_Master_HeadOrnament_Tiger_Tank_C": {
+  "ancestor": "PBHeadOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_PAWN_MainMenuCamera_C": {
+  "ancestor": "Pawn",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_PBAIController_Easy_C": {
+  "ancestor": "PBAIController",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_PBAIController_Hard_C": {
+  "ancestor": "PBAIController",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_PBAIController_Normal_C": {
+  "ancestor": "PBAIController",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_PBCharacter_Assassin_AI_C": {
+  "ancestor": "PBCharacter",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_PBCharacter_Assault_AI_C": {
+  "ancestor": "PBCharacter",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_PBCharacter_Barrage-Reimu_C": {
+  "ancestor": "PBCharacter",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_PBCharacter_Medic_AI_C": {
+  "ancestor": "PBCharacter",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_PBCharacter_Recon_AI_C": {
+  "ancestor": "PBCharacter",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_PBCharacter_Sniper_AI_C": {
+  "ancestor": "PBCharacter",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_PBCharacter_Tank_AI_C": {
+  "ancestor": "PBCharacter",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_PBDisplayMeleeWeapon_C": {
+  "ancestor": "PBDisplayMeleeWeapon",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_PBDisplayMobilityModule_C": {
+  "ancestor": "PBDisplayMobilityModule",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_PBEMPGrenadeLauncher_BP_Delay_INF_C": {
+  "ancestor": "PBLauncher_Delay",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_PBFlagSpawnStart_C": {
+  "ancestor": "PBDynamicObjectSpawnStart",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_PBGameMode_Developer_C": {
+  "ancestor": "PBGameMode",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_PBGameMode_Rush_PVE_Easy_C": {
+  "ancestor": "PBGameMode",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_PBGameMode_Rush_PVE_Hard_C": {
+  "ancestor": "PBGameMode",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_PBGameMode_Rush_PVE_Normal_C": {
+  "ancestor": "PBGameMode",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_PBGameMode_ShowRoom_C": {
+  "ancestor": "PBGameMode_ShowRoom",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_PBGrenade_Event_C": {
+  "ancestor": "PBGrenade",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_PBGrenade_MADNESS_C": {
+  "ancestor": "PBGrenade",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_PBImpactEffect_BASE_C": {
+  "ancestor": "PBImpactEffect",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_PBImpactEffect_H_C": {
+  "ancestor": "PBImpactEffect",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_PBImpactEffect_L_C": {
+  "ancestor": "PBImpactEffect",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_PBImpactEffect_M_C": {
+  "ancestor": "PBImpactEffect",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_PBImpactEffect_S_C": {
+  "ancestor": "PBImpactEffect",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_PBImpulseGrenadeLauncher_INF_C": {
+  "ancestor": "PBLauncher_Delay",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_PBPlacedDisplayWeapon_C": {
+  "ancestor": "Actor",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_PBPostProcessingPC_C": {
+  "ancestor": "Actor",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_PBPostProcessingPS5_C": {
+  "ancestor": "Actor",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_PBWorldManagerV2_C": {
+  "ancestor": "PBWorldManagerV2",
+  "prefix": "U",
+  "nf": 0
+ },
+ "BP_SceneVolumeFog_C": {
+  "ancestor": "Actor",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_ScoreMessage_C": {
+  "ancestor": "PBScoreMessage",
+  "prefix": "U",
+  "nf": 0
+ },
+ "BP_WeaponOrnament_AO_NoLight_Assault_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_WeaponOrnament_AO_NoLight_Dark_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_WeaponOrnament_AO_NoLight_Light_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_WeaponOrnament_AO_NoLight_Reco_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_WeaponOrnament_AO_NoLight_Sniper_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_WeaponOrnament_AO_NoLight_Tank_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_WeaponOrnament_Child_DoubleNoLight_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_WeaponOrnament_Child_Light_SingleMesh_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_WeaponOrnament_Child_NoLight_SingleMesh_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_WeaponOrnament_Constellations_Light_BigDipper_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_WeaponOrnament_Constellations_Light_CanisMajor_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_WeaponOrnament_Constellations_Light_Cassiopeia_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_WeaponOrnament_Constellations_Light_Centaurus_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_WeaponOrnament_Constellations_Light_ConstellaOrion_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_WeaponOrnament_Constellations_Light_SouthCross_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_WeaponOrnament_Cosmos_NoLight_ButterflyNebula_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_WeaponOrnament_Cosmos_NoLight_CarinaNebula_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_WeaponOrnament_Cosmos_NoLight_CatsEyeNebula_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_WeaponOrnament_Cosmos_NoLight_CrabNebula_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_WeaponOrnament_Cosmos_NoLight_EagleNebula_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_WeaponOrnament_Cosmos_NoLight_Galaxy_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_WeaponOrnament_Cosmos_NoLight_OrionNebula_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_WeaponOrnament_LoongYear_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_WeaponOrnament_Planet_NoLight_Ceres_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_WeaponOrnament_Planet_NoLight_Earth_Moon_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_WeaponOrnament_Planet_NoLight_Eris_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_WeaponOrnament_Planet_NoLight_Haumea_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_WeaponOrnament_Planet_NoLight_Jupiter_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_WeaponOrnament_Planet_NoLight_Mars_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_WeaponOrnament_Planet_NoLight_Mercury_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_WeaponOrnament_Planet_NoLight_Neptune_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_WeaponOrnament_Planet_NoLight_Pluto_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_WeaponOrnament_Planet_NoLight_Saturn_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_WeaponOrnament_Planet_NoLight_Sun_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_WeaponOrnament_Planet_NoLight_Uranus_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_WeaponOrnament_Planet_NoLight_Venus_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_WeaponOrnament_Zodiac_NoLight_Aquarius_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_WeaponOrnament_Zodiac_NoLight_Aries_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_WeaponOrnament_Zodiac_NoLight_Cancer_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_WeaponOrnament_Zodiac_NoLight_Capricornus_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_WeaponOrnament_Zodiac_NoLight_Gemini_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_WeaponOrnament_Zodiac_NoLight_Leo_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_WeaponOrnament_Zodiac_NoLight_Libra_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_WeaponOrnament_Zodiac_NoLight_Pisces_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_WeaponOrnament_Zodiac_NoLight_Sagittarius_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_WeaponOrnament_Zodiac_NoLight_Scorpius_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_WeaponOrnament_Zodiac_NoLight_Tauru_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_WeaponOrnament_Zodiac_NoLight_Virgo_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_inst_WO_Cuboctahedron_Copper_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_inst_WO_Cuboctahedron_Gold_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_inst_WO_Cuboctahedron_Silver_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_inst_WO_Dodecahedron_Copper_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_inst_WO_Dodecahedron_Gold_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_inst_WO_Dodecahedron_Silver_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_inst_WO_EightSidedDice_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_inst_WO_EightSidedDice_Gold_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_inst_WO_EightSidedDice_Silver_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_inst_WO_FourSidedDiceA_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_inst_WO_FourSidedDiceA_Gold_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_inst_WO_FourSidedDiceA_Silver_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_inst_WO_FourSidedDiceB_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_inst_WO_FourSidedDiceB_Gold_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_inst_WO_FourSidedDiceB_Silver_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_inst_WO_LcosahedronDice_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_inst_WO_LcosahedronDice_Gold_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_inst_WO_LcosahedronDice_Silver_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_inst_WO_Octahedron_Copper_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_inst_WO_Octahedron_Gold_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_inst_WO_Octahedron_Silver_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_inst_WO_Tetrahedron_Copper_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_inst_WO_Tetrahedron_Gold_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_inst_WO_Tetrahedron_Silver_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_inst_WO_TetrakisHexahedron_Copper_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_inst_WO_TetrakisHexahedron_Gold_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_inst_WO_TetrakisHexahedron_Silver_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_inst_WO_TwelveSidedDice_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_inst_WO_TwelveSidedDice_Gold_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "BP_inst_WO_TwelveSidedDice_Silver_C": {
+  "ancestor": "PBOrnamentBase",
+  "prefix": "A",
+  "nf": 0
+ },
+ "Ball_DamageType_C": {
+  "ancestor": "PBDamageType",
+  "prefix": "U",
+  "nf": 0
+ },
+ "Barrel2PartData_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "BarrelLightData_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "BarrelPartData_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "BasePartDataHolder_BP_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "CSTMAKMDamageType_BP_C": {
+  "ancestor": "PBDamageType",
+  "prefix": "U",
+  "nf": 0
+ },
+ "CSTMFNCDamageType_BP_C": {
+  "ancestor": "PBDamageType",
+  "prefix": "U",
+  "nf": 0
+ },
+ "CSTMFNCSDamageType_BP_C": {
+  "ancestor": "PBDamageType",
+  "prefix": "U",
+  "nf": 0
+ },
+ "CSTMLSRDamageType_BP_C": {
+  "ancestor": "PBDamageType",
+  "prefix": "U",
+  "nf": 0
+ },
+ "CSTMNailDamageType_BP_C": {
+  "ancestor": "PBDamageType",
+  "prefix": "U",
+  "nf": 0
+ },
+ "CShake_AMR_General_C": {
+  "ancestor": "MatineeCameraShake",
+  "prefix": "A",
+  "nf": 0
+ },
+ "CShake_AR_ADS_C": {
+  "ancestor": "MatineeCameraShake",
+  "prefix": "A",
+  "nf": 0
+ },
+ "CShake_AR_Idle_C": {
+  "ancestor": "MatineeCameraShake",
+  "prefix": "A",
+  "nf": 0
+ },
+ "CShake_General_ADS_C": {
+  "ancestor": "MatineeCameraShake",
+  "prefix": "A",
+  "nf": 0
+ },
+ "CShake_General_Idle_C": {
+  "ancestor": "MatineeCameraShake",
+  "prefix": "A",
+  "nf": 0
+ },
+ "CShake_HAR_ADS_C": {
+  "ancestor": "MatineeCameraShake",
+  "prefix": "A",
+  "nf": 0
+ },
+ "CShake_HAR_Idle_C": {
+  "ancestor": "MatineeCameraShake",
+  "prefix": "A",
+  "nf": 0
+ },
+ "CShake_HeavyPistol_ADS_C": {
+  "ancestor": "MatineeCameraShake",
+  "prefix": "A",
+  "nf": 0
+ },
+ "CShake_HeavyPistol_Idle_C": {
+  "ancestor": "MatineeCameraShake",
+  "prefix": "A",
+  "nf": 0
+ },
+ "CShake_HeavyRifle_ADS_C": {
+  "ancestor": "MatineeCameraShake",
+  "prefix": "A",
+  "nf": 0
+ },
+ "CShake_HeavyRifle_Idle_C": {
+  "ancestor": "MatineeCameraShake",
+  "prefix": "A",
+  "nf": 0
+ },
+ "CShake_Heavy_ADS_C": {
+  "ancestor": "MatineeCameraShake",
+  "prefix": "A",
+  "nf": 0
+ },
+ "CShake_Heavy_Idle_C": {
+  "ancestor": "MatineeCameraShake",
+  "prefix": "A",
+  "nf": 0
+ },
+ "CShake_PTRD_ADS_C": {
+  "ancestor": "MatineeCameraShake",
+  "prefix": "A",
+  "nf": 0
+ },
+ "CShake_PTRD_Idle_C": {
+  "ancestor": "MatineeCameraShake",
+  "prefix": "A",
+  "nf": 0
+ },
+ "DMRSightPartData_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "DamageRadiatorPanel_GRiver_C_C": {
+  "ancestor": "PBProps",
+  "prefix": "A",
+  "nf": 0
+ },
+ "DashMelee_DamageType_C": {
+  "ancestor": "PBDamageType",
+  "prefix": "U",
+  "nf": 0
+ },
+ "DashModule_BP_C": {
+  "ancestor": "PBDashModule",
+  "prefix": "A",
+  "nf": 0
+ },
+ "EMP_DamageType_C": {
+  "ancestor": "PBDamageType",
+  "prefix": "U",
+  "nf": 0
+ },
+ "FireRecoil_C": {
+  "ancestor": "PBRecoilComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "FirstPersonCharacter_C": {
+  "ancestor": "BoundaryBenchmarkCharacter",
+  "prefix": "U",
+  "nf": 0
+ },
+ "FirstPersonProjectile_C": {
+  "ancestor": "BoundaryBenchmarkProjectile",
+  "prefix": "U",
+  "nf": 0
+ },
+ "FreeCamHUD_C": {
+  "ancestor": "PBUserWidget",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_AMHR_BRL_SRT_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_AMHR_BRL_STD_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_AMHR_GRP_1_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_AMHR_MAG_LONG_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_AMHR_MAG_STD_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_AMHR_MZL_CPT_A_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_AMHR_MZL_CPT_B_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_AMHR_MZL_FH_A_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_AMHR_MZL_STD_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_AMHR_STOG_IRON_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_AMHR_STOG_RD_2X_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_AMHR_STOG_RD_STD_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_AMLR_BRL_5_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_AMLR_BRL_LIT_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_AMLR_BRL_LONG_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_AMLR_BRL_NULL_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_AMLR_BRL_SRT_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_AMLR_BRL_STD_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_AMLR_GRP_1_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_AMLR_GRP_2_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_AMLR_HGD_LONG_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_AMLR_HGD_NULL_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_AMLR_HGD_SRT_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_AMLR_HGD_STD_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_AMLR_MAG_LONG_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_AMLR_MAG_STD_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_AMLR_MZL_CPT_A_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_AMLR_MZL_CPT_B_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_AMLR_MZL_FH_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_AMLR_MZL_IS_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_AMLR_MZL_MAD_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_AMLR_MZL_STD_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_AMLR_NullMZL_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_AMLR_NullRCVR_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_AMLR_STK_1_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_AMLR_STK_2_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_AMLR_STOG_IRON_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_AMLR_STOG_NITE_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_AMLR_STOG_RD_2X_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_AMLR_STOG_RD_STD_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_AMLR_STOG_WF_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_AMLR_URCVR_1_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_AMLR_URCVR_2_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_AR_BRL_HEAVY_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_AR_BRL_LIT_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_AR_BRL_SRT_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_AR_BRL_STD_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_AR_GRP_AUTO_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_AR_GRP_AUTO_RED_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_AR_HGD_LONG_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_AR_HGD_OLD_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_AR_HGD_SRT_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_AR_HGD_STD_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_AR_MAG_DRUM_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_AR_MAG_LONG_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_AR_MAG_STD_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_AR_MZL_4_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_AR_MZL_CPT_A_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_AR_MZL_CPT_B_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_AR_MZL_FH_A_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_AR_MZL_IS_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_AR_MZL_MAD_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_AR_MZL_STD_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_AR_NullBRL_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_AR_NullHGD_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_AR_NullMZL_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_AR_NullRCVR_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_AR_Rail1_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_AR_Rail2_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_AR_SGTI_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_AR_SGTO_AR_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_AR_SGTO_IS_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_AR_SGTO_NITE_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_AR_SGTO_RD_2X_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_AR_SGTO_RD_STD_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_AR_SGTO_WF_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_AR_STK_HIP_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_AR_STK_STD_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_AR_URCVR3_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_AR_URCVR_STD_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_AR_URCVR_Semi_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_DMR_BRL_HEAVY_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_DMR_BRL_LB_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_DMR_BRL_SRT_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_DMR_BRL_STD_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_DMR_GRP_BURST_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_DMR_GRP_STD_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_DMR_HGD_LONG_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_DMR_HGD_OLD_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_DMR_HGD_SRT_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_DMR_HGD_STD_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_DMR_MAG_LONG_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_DMR_MAG_STD_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_DMR_MZL_4_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_DMR_MZL_CPT_A_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_DMR_MZL_CPT_B_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_DMR_MZL_FH_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_DMR_MZL_IS_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_DMR_MZL_MAD_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_DMR_MZL_STD_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_DMR_NullBRL_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_DMR_NullHGD_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_DMR_NullMZL_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_DMR_NullRCVR_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_DMR_Rail1_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_DMR_Rail2_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_DMR_SGTO_IRON_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_DMR_SGTO_NITE_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_DMR_SGTO_RD_2X_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_DMR_SGTO_RD_STD_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_DMR_SGTO_WF_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_DMR_STD_URCVR_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_DMR_STK_1_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_DMR_URCVR3_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_DMR_URCVR_Semi_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_DMR__STK_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_MG_BRL_SRT_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_MG_BRL_STD_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_MG_GRP_STD_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_MG_HGD_Long_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_MG_HGD_NULL_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_MG_HGD_STD_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_MG_HGD_Short_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_MG_MAG_DRUM_60RD_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_MG_MAG_STD_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_MG_MZL_CPT_A_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_MG_MZL_CPT_B_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_MG_MZL_FH_A_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_MG_MZL_FH_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_MG_MZL_STD_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_MG_NullBRL_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_MG_NullHGD_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_MG_NullMZL_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_MG_NullRCVR_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_MG_SGTO_IRON_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_MG_SGTO_NITE_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_MG_SGTO_RD_2X_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_MG_SGTO_WF_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_MG_STK_2_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_MG_STK_STD_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_MG_URCVR_1_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_MP43_BRL_LB_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_MP43_BRL_SRT_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_MP43_BRL_STD_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_MP43_GRP_STD_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_MP43_MAG_DRUM_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_MP43_MAG_STD_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_MP43_MZL_CPT_A_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_MP43_MZL_CPT_B_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_MP43_MZL_FH_A_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_MP43_MZL_STD_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_MP43_SGTO_AR_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_MP43_SGTO_NITE_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_MP43_SGTO_RD_2X_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_MP43_SGTO_RD_STD_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_MP43_STK_NULL_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_MP43_STK_STD_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_MSP_GRP_AUTO_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_MSP_GRP_CJ_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_MSP_GRP_MAGDOWN_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_MSP_GRP_SEMI_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_MSP_HGD_STD_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_MSP_MAG_LONG_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_MSP_MAG_STD_1_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_MSP_MAG_ShotGun_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_MSP_MZL_1_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_MSP_MZL_5_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_MSP_MZL_CPT_A_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_MSP_MZL_CPT_B_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_MSP_MZL_FH_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_MSP_MZL_HEATSHIELD_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_MSP_MZL_IS_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_MSP_MZL_NULL_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_MSP_MZL_STD_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_MSP_NullBRL_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_MSP_NullHGD_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_MSP_NullMZL_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_MSP_NullRCVR_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_MSP_SGTO_ACOG_4X_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_MSP_SGTO_NITE_A_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_MSP_SGTO_NITE_B_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_MSP_SGTO_Null_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_MSP_SGTO_Null_Medic_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_MSP_SGTO_RD_2X_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_MSP_SGTO_RD_STD_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_MSP_SGTO_WF_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_MSP_STK_CJ_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_MSP_STK_NULL_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_MSP_STK_STD_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_PDW_BRL_SRT_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_PDW_GRP_STD_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_PDW_MAG_DRUM_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_PDW_MAG_STD_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_PDW_MZL_CPT_A_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_PDW_MZL_CPT_B_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_PDW_MZL_FH_A_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_PDW_MZL_STD_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_PDW_SGTO_AR_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_PDW_SGTO_NITE_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_PDW_SGTO_RD_2X_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_PDW_SGTO_RD_STD_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_PDW_STK_NULL_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_PDW_STK_STD_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_PDW_URCVR_STD_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_Pointer_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_SG_BRL_STD_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_SG_GRP_AUTO_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_SG_HGD_LONG_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_SG_HGD_SRT_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_SG_HGD_STD_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_SG_MAG_STD_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_SG_MZL_CHOKE_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_SG_MZL_CPT_A_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_SG_MZL_CPT_B_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_SG_MZL_CPT_STD_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_SG_MZL_FH_A_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_SG_MZL_IS_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_SG_MZL_MAD_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_SG_MZL_STD_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_SG_NullBRL_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_SG_NullMZL_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_SG_SGTO_RD_2X_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_SG_SGTO_RD_STD_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GSW_SG_SGTO_WF_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "GripPartData_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "HESH2_DamageType_C": {
+  "ancestor": "PBDamageType",
+  "prefix": "U",
+  "nf": 0
+ },
+ "HESH_BOOM_DamageType_C": {
+  "ancestor": "PBDamageType",
+  "prefix": "U",
+  "nf": 0
+ },
+ "HE_BOOM_DamageType_C": {
+  "ancestor": "PBDamageType",
+  "prefix": "U",
+  "nf": 0
+ },
+ "HE_DamageType_C": {
+  "ancestor": "PBDamageType",
+  "prefix": "U",
+  "nf": 0
+ },
+ "HandGuard2_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "HandGuardPartData_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "Interaction_AttachExpressTransit_C": {
+  "ancestor": "PBInteractionConfig",
+  "prefix": "U",
+  "nf": 0
+ },
+ "Interaction_CloseAirLockHatch_C": {
+  "ancestor": "PBInteractionConfig",
+  "prefix": "U",
+  "nf": 0
+ },
+ "Interaction_DepressurizeAirLock_C": {
+  "ancestor": "PBInteractionConfig",
+  "prefix": "U",
+  "nf": 0
+ },
+ "Interaction_DetachExpressTransit_C": {
+  "ancestor": "PBInteractionConfig",
+  "prefix": "U",
+  "nf": 0
+ },
+ "Interaction_FixAirTightness_C": {
+  "ancestor": "PBInteractionConfig",
+  "prefix": "U",
+  "nf": 0
+ },
+ "Interaction_OpenAirLockHatch_C": {
+  "ancestor": "PBInteractionConfig",
+  "prefix": "U",
+  "nf": 0
+ },
+ "Interaction_PickObject_C": {
+  "ancestor": "PBInteractionConfig",
+  "prefix": "U",
+  "nf": 0
+ },
+ "Interaction_PrepareCrabWeapon_C": {
+  "ancestor": "PBInteractionConfig",
+  "prefix": "U",
+  "nf": 0
+ },
+ "Interaction_PressurizeAirLock_C": {
+  "ancestor": "PBInteractionConfig",
+  "prefix": "U",
+  "nf": 0
+ },
+ "Interaction_RescueOther_C": {
+  "ancestor": "PBInteractionConfig",
+  "prefix": "U",
+  "nf": 0
+ },
+ "Interaction_SupplyPoint_C": {
+  "ancestor": "PBInteractionConfig",
+  "prefix": "U",
+  "nf": 0
+ },
+ "LauncherFireCameraShake_C": {
+  "ancestor": "MatineeCameraShake",
+  "prefix": "A",
+  "nf": 0
+ },
+ "MGDrumPartData_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "MGSightPartData_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "MS_ArmorBreakShake_C": {
+  "ancestor": "PBMatineeCameraShake",
+  "prefix": "U",
+  "nf": 0
+ },
+ "MS_BeHitShake_C": {
+  "ancestor": "PBMatineeCameraShake",
+  "prefix": "U",
+  "nf": 0
+ },
+ "MS_BlowTankShake_C": {
+  "ancestor": "MatineeCameraShake",
+  "prefix": "A",
+  "nf": 0
+ },
+ "MS_GrenadeExplosionShake_C": {
+  "ancestor": "PBMatineeCameraShake",
+  "prefix": "U",
+  "nf": 0
+ },
+ "MS_MicroMeteorImpactShake_C": {
+  "ancestor": "MatineeCameraShake",
+  "prefix": "A",
+  "nf": 0
+ },
+ "MZL_Mad_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "MagPartData_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "Muzzle2_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "Muzzle3_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "Muzzle4_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "MuzzleLitePartData_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "MuzzlePartData_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "Niddle_BP_C": {
+  "ancestor": "Actor",
+  "prefix": "A",
+  "nf": 0
+ },
+ "NullBRL_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "NullHGD_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "NullMZL_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "NullRCVR_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "PBALStun_DamageType_C": {
+  "ancestor": "PBDamageType",
+  "prefix": "U",
+  "nf": 0
+ },
+ "PBActorTrigger_C": {
+  "ancestor": "Actor",
+  "prefix": "A",
+  "nf": 0
+ },
+ "PBAuthManager_BP_C": {
+  "ancestor": "PBAuthManager",
+  "prefix": "U",
+  "nf": 0
+ },
+ "PBAutoCanonDamageType_BP_C": {
+  "ancestor": "PBDamageType",
+  "prefix": "U",
+  "nf": 0
+ },
+ "PBCapturableZoneV2_Conquest_BP_C": {
+  "ancestor": "PBCapturableZoneV2",
+  "prefix": "A",
+  "nf": 0
+ },
+ "PBCapturableZone_DMTN_C": {
+  "ancestor": "PBCapturableZoneV2",
+  "prefix": "A",
+  "nf": 0
+ },
+ "PBCharacter_BP_Assassin_C": {
+  "ancestor": "PBCharacter",
+  "prefix": "A",
+  "nf": 0
+ },
+ "PBCharacter_BP_Assassin_TTKTest_C": {
+  "ancestor": "PBCharacter",
+  "prefix": "A",
+  "nf": 0
+ },
+ "PBCharacter_BP_Assault_C": {
+  "ancestor": "PBCharacter",
+  "prefix": "A",
+  "nf": 0
+ },
+ "PBCharacter_BP_Assault_TTKtest_C": {
+  "ancestor": "PBCharacter",
+  "prefix": "A",
+  "nf": 0
+ },
+ "PBCharacter_BP_Medic_C": {
+  "ancestor": "PBCharacter",
+  "prefix": "A",
+  "nf": 0
+ },
+ "PBCharacter_BP_Recon_C": {
+  "ancestor": "PBCharacter",
+  "prefix": "A",
+  "nf": 0
+ },
+ "PBCharacter_BP_Sniper_C": {
+  "ancestor": "PBCharacter",
+  "prefix": "A",
+  "nf": 0
+ },
+ "PBCharacter_BP_Tank_TTKtest_C": {
+  "ancestor": "PBCharacter",
+  "prefix": "A",
+  "nf": 0
+ },
+ "PBCharacter_BP_TrainingStage_C": {
+  "ancestor": "PBCharacter",
+  "prefix": "A",
+  "nf": 0
+ },
+ "PBCustomizeUIManager_BP_C": {
+  "ancestor": "PBCustomizeUIManager",
+  "prefix": "U",
+  "nf": 0
+ },
+ "PBDMRDamageType_BP_C": {
+  "ancestor": "PBDamageType",
+  "prefix": "U",
+  "nf": 0
+ },
+ "PBDecoyDamageType_BP_C": {
+  "ancestor": "PBDamageType",
+  "prefix": "U",
+  "nf": 0
+ },
+ "PBEMPDamageType_BP_C": {
+  "ancestor": "PBDamageType",
+  "prefix": "U",
+  "nf": 0
+ },
+ "PBEMPGrenade_BP_C": {
+  "ancestor": "PBEMPGrenade",
+  "prefix": "A",
+  "nf": 0
+ },
+ "PBGSWDamageType_BP_C": {
+  "ancestor": "PBDamageType",
+  "prefix": "U",
+  "nf": 0
+ },
+ "PBGameMode_Prerequisite_BP_C": {
+  "ancestor": "PBGameMode_Prerequisite",
+  "prefix": "A",
+  "nf": 0
+ },
+ "PBGameMode_Range_BP_C": {
+  "ancestor": "PBGameMode_Range",
+  "prefix": "A",
+  "nf": 0
+ },
+ "PBGameMode_Test_BP_C": {
+  "ancestor": "PBGameMode",
+  "prefix": "A",
+  "nf": 0
+ },
+ "PBGrenadeBoomDamageType_BP_C": {
+  "ancestor": "PBDamageType",
+  "prefix": "U",
+  "nf": 0
+ },
+ "PBGrenadeDamageType_BP_C": {
+  "ancestor": "PBDamageType",
+  "prefix": "U",
+  "nf": 0
+ },
+ "PBGrenade_Auto_BP_C": {
+  "ancestor": "PBGrenade",
+  "prefix": "A",
+  "nf": 0
+ },
+ "PBGrenade_CQB_BP_C": {
+  "ancestor": "PBGrenade",
+  "prefix": "A",
+  "nf": 0
+ },
+ "PBGrenade_Longrange_BP_C": {
+  "ancestor": "PBGrenade",
+  "prefix": "A",
+  "nf": 0
+ },
+ "PBHandGunDamageType_BP_C": {
+  "ancestor": "PBDamageType",
+  "prefix": "U",
+  "nf": 0
+ },
+ "PBImpact50Cal_C": {
+  "ancestor": "PBImpactEffect",
+  "prefix": "A",
+  "nf": 0
+ },
+ "PBImpactEMP_BP_C": {
+  "ancestor": "PBImpactEffect",
+  "prefix": "A",
+  "nf": 0
+ },
+ "PBImpactGrenade_BP_C": {
+  "ancestor": "PBImpactEffect",
+  "prefix": "A",
+  "nf": 0
+ },
+ "PBImpactHarpoon_C": {
+  "ancestor": "PBImpactEffect",
+  "prefix": "A",
+  "nf": 0
+ },
+ "PBImpactMedic_C": {
+  "ancestor": "PBImpactEffect",
+  "prefix": "A",
+  "nf": 0
+ },
+ "PBImpactMelee_C": {
+  "ancestor": "PBImpactEffect",
+  "prefix": "A",
+  "nf": 0
+ },
+ "PBImpactMetal_C": {
+  "ancestor": "PBImpactEffect",
+  "prefix": "A",
+  "nf": 0
+ },
+ "PBImpactNail_C": {
+  "ancestor": "PBImpactEffect",
+  "prefix": "A",
+  "nf": 0
+ },
+ "PBMSAPDamageType_BP_C": {
+  "ancestor": "PBDamageType",
+  "prefix": "U",
+  "nf": 0
+ },
+ "PBMeleeDamageType_BP_C": {
+  "ancestor": "PBDamageType",
+  "prefix": "U",
+  "nf": 0
+ },
+ "PBMineDamageType_BP_C": {
+  "ancestor": "PBDamageType",
+  "prefix": "U",
+  "nf": 0
+ },
+ "PBMissileBoomDamageType_BP_C": {
+  "ancestor": "PBDamageType",
+  "prefix": "U",
+  "nf": 0
+ },
+ "PBMissilePierceDamageType_BP_C": {
+  "ancestor": "PBDamageType",
+  "prefix": "U",
+  "nf": 0
+ },
+ "PBPDWDamageType_BP_C": {
+  "ancestor": "PBDamageType",
+  "prefix": "U",
+  "nf": 0
+ },
+ "PBPlayerState_BP_C": {
+  "ancestor": "PBPlayerState",
+  "prefix": "A",
+  "nf": 0
+ },
+ "PBPrerequisiteManager_BP_C": {
+  "ancestor": "PBPrerequisiteManager",
+  "prefix": "U",
+  "nf": 0
+ },
+ "PBRAMLRDamageType_BP_C": {
+  "ancestor": "PBDamageType",
+  "prefix": "U",
+  "nf": 0
+ },
+ "PBRemoteRocketDamageType_BP_C": {
+  "ancestor": "PBDamageType",
+  "prefix": "U",
+  "nf": 0
+ },
+ "PBSHOTGUNDamageType_BP_C": {
+  "ancestor": "PBDamageType",
+  "prefix": "U",
+  "nf": 0
+ },
+ "PBSMGDamageType_BP_C": {
+  "ancestor": "PBDamageType",
+  "prefix": "U",
+  "nf": 0
+ },
+ "PBSensorDamageType_BP_C": {
+  "ancestor": "PBDamageType",
+  "prefix": "U",
+  "nf": 0
+ },
+ "PBShiledHoverLauncher_BP_C": {
+  "ancestor": "PBLauncher_Deploy",
+  "prefix": "A",
+  "nf": 0
+ },
+ "PBSpikeGunDamageType_BP_C": {
+  "ancestor": "PBDamageType",
+  "prefix": "U",
+  "nf": 0
+ },
+ "PBStun_DamageType_C": {
+  "ancestor": "PBDamageType",
+  "prefix": "U",
+  "nf": 0
+ },
+ "PBSuicideDamageType_BP_C": {
+  "ancestor": "PBDamageType",
+  "prefix": "U",
+  "nf": 0
+ },
+ "PBTeamManager_BP_C": {
+  "ancestor": "PBTeamManager",
+  "prefix": "U",
+  "nf": 0
+ },
+ "PB_AssaulterVehicle_BP_C": {
+  "ancestor": "PBVehicle",
+  "prefix": "A",
+  "nf": 0
+ },
+ "PB_EnduranceVehicle_BP_C": {
+  "ancestor": "PBVehicle",
+  "prefix": "A",
+  "nf": 0
+ },
+ "PB_SniperVehicle_BP_C": {
+  "ancestor": "PBVehicle",
+  "prefix": "A",
+  "nf": 0
+ },
+ "PB_StandardVehicle_BP_C": {
+  "ancestor": "PBVehicle",
+  "prefix": "A",
+  "nf": 0
+ },
+ "PileHammer_C": {
+  "ancestor": "PBMeleeWeapon",
+  "prefix": "A",
+  "nf": 0
+ },
+ "Ramlr_URCVR_Rail2_PartData_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "Ramlr_URCVR_Rail_PartData_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "RumbleShake_C": {
+  "ancestor": "MatineeCameraShake",
+  "prefix": "A",
+  "nf": 0
+ },
+ "SG_SaveFPSdata_C": {
+  "ancestor": "SaveGame",
+  "prefix": "U",
+  "nf": 0
+ },
+ "ShakeSteady_C": {
+  "ancestor": "MatineeCameraShake",
+  "prefix": "A",
+  "nf": 0
+ },
+ "SightNite_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "SightPartData_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "SightReddot_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "SingleShotShake_C": {
+  "ancestor": "MatineeCameraShake",
+  "prefix": "A",
+  "nf": 0
+ },
+ "SpawnArrow_BP_C": {
+  "ancestor": "Actor",
+  "prefix": "A",
+  "nf": 0
+ },
+ "Stock2_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "StockPartData_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "TestPartData2_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "TestPartData3_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "TestPartData_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "Tracer_DamageType_C": {
+  "ancestor": "PBDamageType",
+  "prefix": "U",
+  "nf": 0
+ },
+ "TutorialMacroLibrary_C": {
+  "ancestor": "Actor",
+  "prefix": "A",
+  "nf": 0
+ },
+ "UMG_TutorialHelp_C": {
+  "ancestor": "PBUserWidget",
+  "prefix": "U",
+  "nf": 0
+ },
+ "URCVR2PartData_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "URCVR3PartData_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "URCVR_DMR_Single_PartData_C": {
+  "ancestor": "PartDataHolderComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "VehicleGunCamShake_C": {
+  "ancestor": "MatineeCameraShake",
+  "prefix": "A",
+  "nf": 0
+ },
+ "VehicleGunFireShake_C": {
+  "ancestor": "MatineeCameraShake",
+  "prefix": "A",
+  "nf": 0
+ },
+ "WP_AKM_C": {
+  "ancestor": "PBWeapon_RayProjectile",
+  "prefix": "A",
+  "nf": 0
+ },
+ "WP_APS_C": {
+  "ancestor": "PBWeapon_RayProjectile",
+  "prefix": "A",
+  "nf": 0
+ },
+ "WP_GSW_AMHR_C": {
+  "ancestor": "PBWeapon_RayProjectile",
+  "prefix": "A",
+  "nf": 0
+ },
+ "WP_GSW_AMLR_C": {
+  "ancestor": "PBWeapon_RayProjectile",
+  "prefix": "A",
+  "nf": 0
+ },
+ "WP_GSW_AMLR_Fast_C": {
+  "ancestor": "PBWeapon_RayProjectile",
+  "prefix": "A",
+  "nf": 0
+ },
+ "WP_GSW_AR_C": {
+  "ancestor": "PBWeapon_RayProjectile",
+  "prefix": "A",
+  "nf": 0
+ },
+ "WP_GSW_CAR_C": {
+  "ancestor": "PBWeapon_RayProjectile",
+  "prefix": "A",
+  "nf": 0
+ },
+ "WP_GSW_CarKit_C": {
+  "ancestor": "PBWeapon_RayProjectile",
+  "prefix": "A",
+  "nf": 0
+ },
+ "WP_GSW_CombatRifle_C": {
+  "ancestor": "PBWeapon_RayProjectile",
+  "prefix": "A",
+  "nf": 0
+ },
+ "WP_GSW_DMR_C": {
+  "ancestor": "PBWeapon_RayProjectile",
+  "prefix": "A",
+  "nf": 0
+ },
+ "WP_GSW_IAR_C": {
+  "ancestor": "PBWeapon_RayProjectile",
+  "prefix": "A",
+  "nf": 0
+ },
+ "WP_GSW_LP_C": {
+  "ancestor": "PBWeapon_RayProjectile",
+  "prefix": "A",
+  "nf": 0
+ },
+ "WP_GSW_PDW_C": {
+  "ancestor": "PBWeapon_RayProjectile",
+  "prefix": "A",
+  "nf": 0
+ },
+ "WP_GSW_SG_C": {
+  "ancestor": "PBWeapon_RayProjectile",
+  "prefix": "A",
+  "nf": 0
+ },
+ "WP_KP9_C": {
+  "ancestor": "PBWeapon_RayProjectile",
+  "prefix": "A",
+  "nf": 0
+ },
+ "WP_MP43_PDW_C": {
+  "ancestor": "PBWeapon_RayProjectile",
+  "prefix": "A",
+  "nf": 0
+ },
+ "WP_Mosin_C": {
+  "ancestor": "PBWeapon_RayProjectile",
+  "prefix": "A",
+  "nf": 0
+ },
+ "WP_RPK_C": {
+  "ancestor": "PBWeapon_RayProjectile",
+  "prefix": "A",
+  "nf": 0
+ },
+ "WP_RU_PTRD_C": {
+  "ancestor": "PBWeapon_RayProjectile",
+  "prefix": "A",
+  "nf": 0
+ },
+ "WP_RU_SVD_C": {
+  "ancestor": "PBWeapon_RayProjectile",
+  "prefix": "A",
+  "nf": 0
+ },
+ "WP_RU_Saiga12_C": {
+  "ancestor": "PBWeapon_RayProjectile",
+  "prefix": "A",
+  "nf": 0
+ },
+ "WP_TP82_C": {
+  "ancestor": "PBWeapon_RayProjectile",
+  "prefix": "A",
+  "nf": 0
+ },
+ "WeapomFireRocoil_C": {
+  "ancestor": "PBRecoilComponent",
+  "prefix": "U",
+  "nf": 0
+ },
+ "jetcamerashake_BP_C": {
+  "ancestor": "MatineeCameraShake",
+  "prefix": "A",
+  "nf": 0
+ }
+}

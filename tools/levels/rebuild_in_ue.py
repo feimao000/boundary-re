@@ -26,6 +26,8 @@ import unreal, json, os, sys, time, traceback, re
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from nav_bounds import START_TYPES, check_rebuild, plan_bounds, safe_extent, vector
 
+BP_MESH_TABLE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "ism_bp_mesh.json")
+BP_MESH = json.load(open(BP_MESH_TABLE, encoding="utf-8")) if os.path.exists(BP_MESH_TABLE) else {}
 CFG_PATH = os.environ.get("DSH_LEVELS_REBUILD_CONFIG", "")
 if not CFG_PATH or not os.path.exists(CFG_PATH):
     # fallback: look for default config next to script
@@ -396,12 +398,22 @@ def rebuild_one(job):
         max_items = int(CFG.get("max_items") or 0)
         n_sm = 0
         skipped = 0
-        meshes, starts = [], []
+        meshes, starts, ism_groups = [], [], {}
         for it in items:
             kind = it.get("kind")
             if kind == "other" and it.get("cls") in START_TYPES:
                 starts.append(it.get("loc"))
             if kind == "static_mesh":
+                if not it.get("mesh") and it.get("source") == "ism":
+                    _r = BP_MESH.get(it.get("actor_cls") or "")
+                    if _r and _r.get("mesh"):
+                        it["mesh"] = _r["mesh"]  # BP-template mesh resolved offline (bp_ism_mesh.json)
+                if it.get("source") == "ism" and CFG.get("ism_as_ismc", True):
+                    if vector(it.get("loc")) is None:
+                        stats["sm_invalid_location"] = stats.get("sm_invalid_location", 0) + 1
+                        continue
+                    ism_groups.setdefault(it["mesh"], []).append(it)
+                    continue
                 if not it.get("mesh"):
                     stats["sm_missing"] += 1
                     continue
@@ -421,6 +433,43 @@ def rebuild_one(job):
                     spawn_playerstart(it, stats)
                 else:
                     stats["playerstart_fail"] += 1
+        stats["sm_ismc_groups"] = 0
+        stats["sm_ismc_instances"] = 0
+        for mi, (mpath, its) in enumerate(sorted(ism_groups.items())):
+            label = mpath.rsplit("/", 1)[-1].split(".")[-1][:40]
+            # resolve mesh; cooked meshes whose material/texture deps are broken fail to
+            # load -> fall back to the engine cube placeholder (positions stay exact; the
+            # offline SceneBatch route carries the real geometry for these).
+            mesh = None
+            try:
+                if unreal.EditorAssetLibrary:
+                    mesh = unreal.EditorAssetLibrary.load_asset(mpath)
+            except Exception as ex:
+                stats.setdefault("errors", []).append("load %s: %r" % (mpath.rsplit("/", 1)[-1], ex))
+            placeholder = False
+            if mesh is None:
+                mesh = unreal.load_object(None, "/Engine/BasicShapes/Cube.Cube")
+                placeholder = True
+                label = "PH_" + label
+            try:
+                # Python cannot construct FInstancedStaticMeshInstanceData in 4.27.2
+                # -> delegate to the native BPL (PBDeployISMBPLib in the built DLL)
+                tmp = os.path.join(os.environ.get("TEMP", "."), "pb_ism_inst.json")
+                payload = {"instances": [
+                    {"trs": [it["loc"][0], it["loc"][1], it["loc"][2],
+                             it["rot"][0], it["rot"][1], it["rot"][2],
+                             it["scale"][0], it["scale"][1], it["scale"][2]]}
+                    for it in its]}
+                json.dump(payload, open(tmp, "w"))
+                n = unreal.PBDeployISMBPLib.pb_deploy_ism_instances(mesh, tmp)
+                os.remove(tmp)
+                if n <= 0:
+                    raise RuntimeError("native deploy returned %d" % n)
+                stats["sm_ismc_groups"] += 1
+                stats["sm_ismc_instances"] += n
+                meshes.append(its[0].get("loc"))
+            except Exception as ex:
+                stats.setdefault("errors", []).append("ISMC %s: %r" % (label, ex))
         stats["sm_total_spawned"] = n_sm
         stats["sm_skipped_budget"] = skipped
         if CFG.get("nav", True):

@@ -5,7 +5,8 @@ public class ProjectBoundary : ModuleRules
 	public ProjectBoundary(ReadOnlyTargetRules Target) : base(Target)
 	{
 		PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
-		PublicDependencyModuleNames.AddRange(new string[] { "Core", "CoreUObject", "Engine", "InputCore", "UMG", "Slate", "SlateCore", "GameplayTags", "GameplayAbilities", "AIModule", "Niagara", "CommonUI", "CommonInput", "PhysicsCore", "Json" });
+		PublicDependencyModuleNames.AddRange(new string[] { "EditorScriptingUtilities" });
+	PublicDependencyModuleNames.AddRange(new string[] { "Core", "CoreUObject", "Engine", "InputCore", "UMG", "Slate", "SlateCore", "GameplayTags", "GameplayAbilities", "AIModule", "Niagara", "CommonUI", "CommonInput", "PhysicsCore", "Json" });
 	}
 }
 

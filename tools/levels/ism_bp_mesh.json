@@ -1,0 +1,8 @@
+{
+ "Instancing_CrossDot2m_10X10_BP_C": {
+  "mesh": "/Game/Blueprints/Test/Mesh_St_Env_CrossDot_75cm.Mesh_St_Env_CrossDot_75cm"
+ },
+ "Instancing_CrossDotm_BP_Red_C": {
+  "mesh": "/Game/Blueprints/Test/Mesh_St_Env_CrossDot_1X1.Mesh_St_Env_CrossDot_1X1"
+ }
+}
