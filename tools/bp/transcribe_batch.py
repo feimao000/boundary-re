@@ -1052,9 +1052,11 @@ def plan_class(cls, row, scripts, k2, pbgen_fields, parent_cpp, pbgen_methods, k
                 entries.add(int(m.group(1)))
 
     methods = []
+    fn_skips = []   # (fname, reason) for functions that could not be translated
     fn_names = [f for f in sorted(scripts)
                 if f != ug_name and not f.startswith("DelegateSignature") and not f.endswith("__DelegateSignature")]
     ctx.siblings = set(fn_names) | {ug_name}
+    specs = {}      # fname -> MethodSpec (translated)
     for fname in fn_names:
         stmts = conv_stmts(fname)
         param_set = prescan_params(stmts, fname)
@@ -1068,11 +1070,16 @@ def plan_class(cls, row, scripts, k2, pbgen_fields, parent_cpp, pbgen_methods, k
         ctx.ret_var = None
         spec = EVENT_OVERRIDES.get(fname)
         if not spec and fname in NATIVE_EVENT_FNS:
-            raise Skip("native-event:%s" % fname)
+            fn_skips.append((fname, "native-event"))
+            continue
         if spec:
             for pn, pt in spec["params"]:
                 ctx.req.setdefault(pn, pt)
-        lines, ret, params = build_function(fname, stmts, ctx, param_set, is_ug=False)
+        try:
+            lines, ret, params = build_function(fname, stmts, ctx, param_set, is_ug=False)
+        except Skip as ex:
+            fn_skips.append((fname, str(ex)))
+            continue
         cpp_name = fname
         override = False
         super_call = None
@@ -1080,28 +1087,70 @@ def plan_class(cls, row, scripts, k2, pbgen_fields, parent_cpp, pbgen_methods, k
             cpp_name = spec["cpp"]
             super_call = spec["super"]
             override = True
-        methods.append(MethodSpec(cpp_name, ret, params, lines, override, super_call))
+        specs[fname] = MethodSpec(cpp_name, ret, params, lines, override, super_call)
 
+    ug_ok = False
     if ug_name in scripts:
         stmts = conv_stmts(ug_name)
         ctx.rename = {}
         ctx.params = set()
         ctx.ret = None
         ctx.ret_var = None
-        lines, ret, params = build_function(ug_name, stmts, ctx, set(), is_ug=True, entries=entries)
-        methods.append(MethodSpec(ug_name, "void", [("EntryPoint", "int32")], lines, False, None))
+        try:
+            lines, ret, params = build_function(ug_name, stmts, ctx, set(), is_ug=True, entries=entries)
+            specs[ug_name] = MethodSpec(ug_name, "void", [("EntryPoint", "int32")], lines, False, None)
+            ug_ok = True
+        except Skip as ex:
+            fn_skips.append((ug_name, str(ex)))
 
+    # ---- dependency pruning: keep only functions whose references all survived
+    def spec_calls(sp):
+        txt = "\n".join(sp.body)
+        return set(re.findall(r"\b([A-Za-z_]\w*)\s*\(", txt))
+
+    def spec_refs(sp, names):
+        txt = "\n".join(sp.body)
+        return any(re.search(r"\b%s\b" % re.escape(n), txt) for n in names)
+
+    alive = set(specs.keys())
+    while True:
+        drop = set()
+        unknown_members = {n for n in ctx.instance if ctx.req.get(n) is None}
+        for f in sorted(alive):
+            sp = specs[f]
+            calls = spec_calls(sp)
+            if any(c in ctx.siblings and c != f and c not in alive for c in calls):
+                drop.add(f); continue
+            if not ug_ok and "ExecuteUbergraph_" in "\n".join(sp.body):
+                drop.add(f); continue
+            if unknown_members and spec_refs(sp, unknown_members):
+                drop.add(f); continue
+        if not drop:
+            break
+        alive -= drop
+        for f in drop:
+            fn_skips.append((f, "partial:dep"))
+    if not alive:
+        raise Skip(fn_skips[0][1] if fn_skips else "empty-plan")
+
+    methods = [specs[f] for f in sorted(alive)]
+
+    # ---- members: only those referenced by surviving functions, with a known type
+    live_txt = "\n".join("\n".join(specs[f].body) for f in alive)
     members = {}
     for name in sorted(ctx.instance):
+        if not re.search(r"\b%s\b" % re.escape(name), live_txt):
+            continue
         t = ctx.req.get(name)
         if t is None:
             raise Skip("member-type:%s" % name)
-        if t.startswith("TArray<") or t.startswith("TMap<"):
-            raise Skip("member-type:container:%s" % name)
+        if t.startswith("TArray<") or t.startswith("TMap<") or t.rstrip(" &") in NON_REFLECTED:
+            raise Skip("member-type:%s" % t.split("<")[0])
         if inherited_member(pbgen_fields, parent_cpp, name):
             continue
         members[name] = t
-    return dict(members=members, methods=methods, includes=set(ctx.includes), ret_any=ctx.ret)
+    return dict(members=members, methods=methods, includes=set(ctx.includes), ret_any=ctx.ret,
+                fn_skips=fn_skips, partial=len(fn_skips) > 0)
 
 
 def inherited_member(pbgen_fields, parent_cpp, name):
@@ -1127,12 +1176,15 @@ class Emitter:
         self.emit_dir = emit_dir
         self.pbgen_classes = pbgen_classes
 
-    def header_class(self, cls, parent_cpp, members, methods):
+    def header_class(self, cls, parent_cpp, members, methods, plan=None):
         base = cls[:-2]
         cpp = "U" + cls
         L = ["// bp-b (task-10, round 40): auto-generated by tools/bp/transcribe_batch.py from K2 drafts.",
-             "// class: %s   base: %s" % (cls, parent_cpp),
-             "UCLASS()",
+             "// class: %s   base: %s" % (cls, parent_cpp)]
+        if plan and plan.get("partial"):
+            L.append("// partial: %d function(s) not patternable -> see transcribe_fn_skips.tsv"
+                     % len(plan.get("fn_skips", [])))
+        L += ["UCLASS()",
              "class %s : public %s" % (cpp, parent_cpp),
              "{",
              "\tGENERATED_BODY()",
@@ -1292,11 +1344,15 @@ def main():
                 if len(scripts) < nf:
                     raise Skip("incomplete-drafts:%d/%d" % (len(scripts), nf))
                 plan = plan_class(cls, row, scripts, k2, pbgen_fields, parent_cpp, pbgen_methods, known_cpp)
-                rec.update(status="transcribed", parent_cpp=parent_cpp, plan=plan,
+                status = "partial" if plan.get("partial") else "transcribed"
+                rec.update(status=status, parent_cpp=parent_cpp, plan=plan,
                            members=len(plan["members"]), methods=len(plan["methods"]))
                 known_cpp.add("U" + cls)
                 progressed = True
-                print("OK   %-44s %-26s methods=%d members=%d" % (cls, parent_cpp, len(plan["methods"]), len(plan["members"])), flush=True)
+                tag = "PART" if status == "partial" else "OK  "
+                print("%s %-44s %-26s methods=%d members=%d fn_skips=%d" % (
+                    tag, cls, parent_cpp, len(plan["methods"]), len(plan["members"]),
+                    len(plan.get("fn_skips", []))), flush=True)
             except Skip as ex:
                 rec["reason"] = str(ex)
                 if rec["reason"].startswith("parent-unknown"):
@@ -1330,9 +1386,22 @@ def main():
         for rec in ordered:
             if rec["status"] == "skip":
                 w.writerow([rec["cls"], rec["parent"], rec["reason"]])
+    # function-level skip list (partial classes + complex-line handoff)
+    fsk = os.path.join(out_dir, "transcribe_fn_skips.tsv")
+    with open(fsk, "w", encoding="utf-8", newline="") as fh:
+        w = csv.writer(fh, delimiter="\t")
+        w.writerow(["cls", "fn", "reason"])
+        for rec in ordered:
+            plan = rec.get("plan")
+            if plan:
+                for fname, reason in plan.get("fn_skips", []):
+                    w.writerow([rec["cls"], fname, reason])
     n_tr = sum(1 for r in ordered if r["status"] == "transcribed")
+    n_pt = sum(1 for r in ordered if r["status"] == "partial")
+    n_fn = sum(len(r["plan"].get("fn_skips", [])) for r in ordered if r.get("plan"))
     hist = Counter(r["reason"].split(":")[0] for r in ordered if r["status"] == "skip")
-    print("targets=%d transcribed=%d skip=%d -> %s" % (len(ordered), n_tr, len(ordered) - n_tr, rep))
+    print("targets=%d transcribed=%d partial=%d skip=%d fn_skips=%d -> %s" % (
+        len(ordered), n_tr, n_pt, len(ordered) - n_tr - n_pt, n_fn, rep))
     print("skip reasons: %s" % dict(hist.most_common()))
 
     good = [r for r in ordered if r["plan"] is not None]
@@ -1342,7 +1411,7 @@ def main():
             for rec in good:
                 plan = rec["plan"]
                 print("=" * 30, rec["cls"])
-                print(em.header_class(rec["cls"], rec["parent_cpp"], plan["members"], plan["methods"]))
+                print(em.header_class(rec["cls"], rec["parent_cpp"], plan["members"], plan["methods"], plan))
                 print("\n".join('#include "%s"' % h for h in ["CoreMinimal.h", "PBGenerated.h"] + sorted(plan["includes"])))
                 print(em.cpp_class(rec["cls"], plan["members"], plan["methods"]))
         return
@@ -1374,7 +1443,7 @@ def main():
         h.append('#include "%s.generated.h"' % fname)
         h.append("")
         for rec in chunk:
-            h.append(em.header_class(rec["cls"], rec["parent_cpp"], rec["plan"]["members"], rec["plan"]["methods"]))
+            h.append(em.header_class(rec["cls"], rec["parent_cpp"], rec["plan"]["members"], rec["plan"]["methods"], rec["plan"]))
         c = ["// bp-b (task-10, round 40): auto-generated by tools/bp/transcribe_batch.py - do not hand-edit.",
              '#include "%s.h"' % fname]
         for inc in sorted(incs | cinc):
@@ -1389,10 +1458,10 @@ def main():
     man = os.path.join(out_dir, "emitted.tsv")
     with open(man, "w", encoding="utf-8", newline="") as fh:
         w = csv.writer(fh, delimiter="\t")
-        w.writerow(["cls", "parent_cpp", "chunk", "members", "methods"])
+        w.writerow(["cls", "parent_cpp", "chunk", "members", "methods", "status"])
         for ci, chunk in enumerate(chunks, 1):
             for rec in chunk:
-                w.writerow([rec["cls"], rec["parent_cpp"], "%s%d" % (stem, ci), rec["members"], rec["methods"]])
+                w.writerow([rec["cls"], rec["parent_cpp"], "%s%d" % (stem, ci), rec["members"], rec["methods"], rec["status"]])
 
 
 if __name__ == "__main__":

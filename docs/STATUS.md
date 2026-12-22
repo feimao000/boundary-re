@@ -255,3 +255,37 @@ SceneBatch 实测 37,513/37,513 展开、GLB 7.18 MB（exit 0）。剩余 4 个 
 - assets：resave 89.8% good / 100% attempted。
 - bp：157 真 port；724 空壳功能覆盖；~650 复杂类待 AI 转写。
 - native：119 implemented；简单 getter 池耗尽；154 complex 已分类待转写。
+
+## 2026-12-22 · round 40（native 线接力）：PBGenerated.h 基类错标大修——145 处一次构建全落地
+
+assets 线 triage（3,132 坏资产）的根因修复：`tools/assets/base_mislabel_audit.tsv`（eda1bde，145 行）→ 逐类改 PBGenerated.h 声明基类。
+工具：`tools/native/fix_base_mislabels.py`（幂等；逐行精确匹配 `class X : public <wrong>`，含 include 注入 + 逐类状态报告
+`RE/out/native_work/base_mislabel_fix_report.tsv`）。
+
+### 结果
+- **applied 134 / skip 11**（145 全对账，0 not_found / 0 ambiguous / 0 mismatch）。applied 覆盖约 1,022 资产行；skip 约 240 行：
+  LSM 状态机插件（LifecycleStateMachine）本机不存在 9 类（USMStateInstance/USMConduitInstance/USMStateMachineInstance/USMNodeInstance/USMInstance/USMTransitionInstance 族，含 USMStateInstance_Base）；
+  UGEAsyncAction_ListenForGameplayEvent 需 UUE5CancellableAsyncAction 插件（不存在）；APBEarthAndSunV2 需 ASkyAtmosphere（本机 UE_4.27 为裁剪版，引擎头不存在）。
+  插件可得后重跑 `fix_base_mislabels.py` 即可补齐（幂等）。首例实证 UPBSoundNodeVoice UObject→USoundNode 在列。
+- 引擎头注入：PBGenerated.h 新增 15 个 include（置于 `PBGenerated.generated.h` 之前，UHT 要求 generated.h 最后）。
+- Build.cs +6 模块：CinematicCamera、OnlineSubsystemUtils、Lobby（OnlineFramework 插件）、ReplicationGraph、SignificanceManager、GameplayCameras；
+  另补 **GameplayTasks**（GameplayAbilities 的 private 依赖，UAbilitySystemComponent 基类落地后链接需要——首轮 LNK2001 8 符号）。
+  三个 uproject（仓库 ue/ + ProjectBoundary + PBLevels）启用 OnlineFramework / ReplicationGraph / SignificanceManager（其余 EnabledByDefault=True 无需条目）。
+
+### 编译验证（唯一验收）
+- ProjectBoundary：UBT exit 0（UHT 全过 134 处基类变更；模块 unity 全量重编）。
+- PBLevels：UBT exit 0（全量重编 129s + 增量两轮），两工程 Source 与仓库逐字节一致（除 bp-b 的 PBUIRecompGenSimple1.* 故意未同步）。
+- smoke `-world`：**RESULT: 0 fail(s)**（getters 52/52、round33 5/5、round34 18/18、round35 4/4、complex-batch1 15/15）。
+- smoke `-lp`：**RESULT: 0 fail(s)**（真实 CreateLocalPlayer 链：lp-create/setplayer/subsystem/exitTut 全 1——ULocalPlayerSubsystem 族按新基类自动实例化成功）。
+  编辑器 exit=1 为本工作区 Content malformed-tag 既有基线（非断言失败）。
+
+### smoke 侧随动修复（新基类的 UCLASS(Within=...) 分配约束）
+UGameInstanceSubsystem→Within=GameInstance、ULocalPlayerSubsystem→Within=LocalPlayer、ULocalPlayer→Within=Engine（StaticAllocateObjectErrorTests 致命）。
+smoke commandlet 加 `PBRecompSmokeWithinOuter(UClass*)` helper（Engine→GEngine、GameInstance→共享 UPB_GameInstance_C、LocalPlayer→共享 ULocalPlayer）+
+getters selftest 的 UPBLocalPlayer 改 GEngine outer；ExitRange 负例 gate 语义保持（plain ULocalPlayer outer 仍被 Cast<UPBLocalPlayer> 拦下）。
+commits：f78894d（主体）/ 3c2d06e（GameplayTasks）/ 87ac461（fix2）/ ce2d872（fix3）/ 5f956e8（fix4）。
+
+### 边界与交接
+- **PBAssets 的 Source\ProjectBoundary 旧副本未动**（assets resave 工程在线，避免打断）；assets 按簇重跑 resave 前需同步该工程并重编，否则旧基类 DLL 仍会救不回。
+- APBGameMode AActor→AGameMode 整条派生链（含全部 _BP_C）编译零报错；UHT/编译器未揪出任何成员冲突。
+- 提交 ce2d872 里混入了 bp-b 的 transcribe_batch.py v2（共享工作树被其并行修改，git add -A 带入；内容完整保留，非我线改动）。
