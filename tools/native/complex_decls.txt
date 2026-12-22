@@ -1,0 +1,31 @@
+== APBCharacter (fields=0 decls=2)
+	TArray<APBInteractibleObjectBase*> GetInteractibleObjectArray() const;
+	TArray<APBWeapon*> GetWeaponArray() const;
+== APBDisplayActor (fields=1 decls=2)
+	bool bReserveFlag;   // native 0x288 (ClearReserveFlag=0 / MarkReserveFlag=1, 0x17DA9D0/0x17DABE0; schema missing -> port name)
+	void ClearReserveFlag();
+	void MarkReserveFlag();
+== APBGameState (fields=0 decls=1)
+	TArray<FPBTeamMemberIconInfo> GetMemberIconList() const;
+== APBLauncher (fields=1 decls=1)
+	FPBLauncherNetworkConfig SavedData;   // native 0x280 (16B = ID+SkinID FName pairs, 0x18191A0)
+	FPBLauncherNetworkConfig GetSavedData() const;
+== APBRayProjectile (fields=1 decls=1)
+	FTransform MuzzleWorldTransform;   // native 0x260 (3x movups 0x260/0x270/0x280, 0x185A150; schema missing -> method-derived port name)
+	FTransform GetMuzzleWorldTransform() const;
+== APBTankBase (fields=1 decls=1)
+	FTransform InitialTransform;   // native 0x310 (3x movups 0x310/0x320/0x330, 0x18778B0)
+	FTransform GetInitialTransform() const;
+== UPBDataTableManager (fields=0 decls=1)
+	TArray<FName> GetDefaultCharacterDefinitionTableIDScope() const;
+== UPBFlippingBook (fields=0 decls=1)
+	TArray<UObject*> GetBookItems() const;
+== UPBPersistentUser (fields=1 decls=1)
+	bool bDirty;   // native 0x44 (SetDirty: mov byte[rcx+0x44],1; 0x1843DA0; schema missing -> port name)
+	void SetDirty();
+== UPBWorldManagerV2 (fields=0 decls=5)
+	TArray<AActor*> GetCarriedComponentArray() const;
+	TArray<APBCarriedObject*> GetCarriedObjectArray() const;
+	TArray<APBFlagBase*> GetFlagBaseArray() const;
+	TArray<APBTeamStart*> GetTeamStartSpotArray() const;
+	TArray<APBTeamStartZone*> GetTeamStartZoneArray() const;

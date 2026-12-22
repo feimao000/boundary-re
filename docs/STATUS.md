@@ -11,7 +11,7 @@
 
 ## 第 28 轮基线
 
-下表保留第 28 轮的历史数字。第 35 轮的统计见页首，分轮结果见 [进度记录](k2/progress.md)。[原生函数跟踪表](../tools/native/tracker.tsv) 在第 34 轮记录了 119 项已实现、1,628 项待处理。第 35 轮又实现了 4 项，跟踪表尚未同步这 4 项。
+下表保留第 28 轮的历史数字。第 35 轮的统计见页首，分轮结果见 [进度记录](k2/progress.md)。[原生函数跟踪表](../tools/native/tracker.tsv) 在第 34 轮记录 119 项已实现；第 35 轮 +4（options Apply*）、第 36 轮 complex batch1 +17（TArray/struct 返回 + 标志 setter）后，跟踪表（2026-12-22 同步）记录 **136 项已实现 / 1,611 项待处理**（ProjectBoundary：132 implemented / 12 boundary / 1,611 pending）。
 
 | 项 | 数字 |
 |---|---|

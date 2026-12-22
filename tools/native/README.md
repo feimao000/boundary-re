@@ -19,6 +19,9 @@
 | `gen_getter_selftest.py` | round32：向 `PBRecompNativeGettersBatch.cpp` 追加 `PBRecompNativeGettersBatchSelfTest`（52 个 getter 逐一 NewObject→设字段→比对）。 |
 | `apply_r33_decls.py` | round33：向 `PBGenerated.h` 4 个 class 幂等插入 5 条声明（`// ---- PBRecomp native round33 (task-11) ----` 块）。`PBRecompNativeRound33.cpp` 是这 5 个实现 + `PBRecompNativeRound33SelfTest` 的快照。 |
 | `apply_r34_decls.py` | round34：向 `PBGenerated.h` 7 个 class 幂等插入 plain 字段（`CurrentCaughtData`/FVector 字段等）+ 17 条声明（`// ---- PBRecomp native round34 (task-11) ----` 块）。`PBRecompNativeRound34.cpp` 是 17 个实现 + `PBRecompNativeRound34SelfTest`（18 checks）的快照。 |
+| `analyze_complex.py` | round36：对 `getter_plan.tsv` 的 154 个 `kind=complex` 行分类（vdispatch 37 / real-logic 100 / 机械可转写 17）。`python analyze_complex.py summary|dump <rva...>`。 |
+| `gen_complex_batch.py` | round36：complex 机械批次生成器（TArray 按值返回 / FTransform·struct 返回 / 立即数标志 setter）；输出 `complex_batch.tsv`、`complex_pb_edits.json`、`complex_decls.txt`、`complex_skipped.tsv`、`PBRecompNativeComplexBatch.cpp`（16 实现 + selftest 15 checks）。`--write-src` 写入 repo source。`complex_skipped.tsv` 是 137 个未转写行 + 原因（37 vdispatch、100 real-logic）。 |
+| `apply_complex_decls.py` | round36：按 `complex_pb_edits.json` 向 `PBGenerated.h` 10 个 class 幂等插入标记块 `// ---- PBRecomp native complex-batch1 (task-11 r36) ----`（5 plain 字段 + 16 声明），保留文件 LF/CRLF 行尾。`complex_decls.txt` 为其可读版。 |
 | `tracker.tsv` | 列：`rva name class module kind status priority called_by_recompiled_bp evidence impl src note`。状态 `implemented / boundary / pending / engine-provided`。 |
 | `next_batch.tsv` | ProjectBoundary 的 P0/P1 pending 子集（按优先级排序），下一轮直接按此切。 |
 | `option_chains.tsv` / `implemented_natives.tsv` / `coverage_summary.md` | 提取结果 / 已实现清单 / 汇总。 |

@@ -1,0 +1,138 @@
+rva	name	category	n_ins	reason
+0x114DCF0	PBBoolOptionItemWidget::GetValue	real-logic	61	RPC/gameplay handler with calls/loops/allocations; not a mechanical getter
+0x1155E80	PBBoolOptionItemWidget::GetValue	real-logic	72	RPC/gameplay handler with calls/loops/allocations; not a mechanical getter
+0x1830AD0	PBMeshWidget::SetRelativeTransform	real-logic	53	RPC/gameplay handler with calls/loops/allocations; not a mechanical getter
+0xA77210	PBAirLockHatch::CloseHatch	real-logic	22	RPC/gameplay handler with calls/loops/allocations; not a mechanical getter
+0xA77230	PBProjectile::OnRep_IsDisabled	vdispatch	13	UFUNCTION exec thunk dispatches a virtual through this->vtable[slot]; real body is the virtual impl elsewhere
+0x114F380	PBEnumOptionItemWidget::SetValue	real-logic	82	RPC/gameplay handler with calls/loops/allocations; not a mechanical getter
+0x11576C0	PBEnumOptionItemWidget::SetValue	real-logic	77	RPC/gameplay handler with calls/loops/allocations; not a mechanical getter
+0x179D510	PBAimingComponent::GetAimingTarget	real-logic	9	RPC/gameplay handler with calls/loops/allocations; not a mechanical getter
+0x179D540	PBAIController::GetGenericTeamId	vdispatch	18	UFUNCTION exec thunk dispatches a virtual through this->vtable[slot]; real body is the virtual impl elsewhere
+0x17A3AC0	PBBenchmarkResultWidget::SetSystemInfo	real-logic	32	RPC/gameplay handler with calls/loops/allocations; not a mechanical getter
+0x17AC900	PBButton::AsyncSetBrushFromSoftTexture	real-logic	90	RPC/gameplay handler with calls/loops/allocations; not a mechanical getter
+0x17AD9E0	PBBulletHoleDisplayingComponent::SpawnBulletHoleOnScreen	real-logic	54	RPC/gameplay handler with calls/loops/allocations; not a mechanical getter
+0x17B9500	PBCharacter::CanADS	vdispatch	15	UFUNCTION exec thunk dispatches a virtual through this->vtable[slot]; real body is the virtual impl elsewhere
+0x17B9BA0	PBCatchingModule::ClientCancelPreparationOfLaunchHook	real-logic	63	RPC/gameplay handler with calls/loops/allocations; not a mechanical getter
+0x17B9BC0	PBCatchingModule::ClientConfirmLaunchHook	real-logic	54	RPC/gameplay handler with calls/loops/allocations; not a mechanical getter
+0x17B9C90	PBCharacter::ClientInterruptFixAirTightnessByMechUAV	real-logic	80	RPC/gameplay handler with calls/loops/allocations; not a mechanical getter
+0x17B9CB0	PBCharacter::ClientInterruptReplenish	real-logic	71	RPC/gameplay handler with calls/loops/allocations; not a mechanical getter
+0x17B9CD0	PBCharacter::ClientInterruptRescueOther	real-logic	62	RPC/gameplay handler with calls/loops/allocations; not a mechanical getter
+0x17B9CF0	PBCharacter::ClientKillEnemy	real-logic	53	RPC/gameplay handler with calls/loops/allocations; not a mechanical getter
+0x17B9D10	PBCatchingModule::ClientLaunchHookFailed	real-logic	44	RPC/gameplay handler with calls/loops/allocations; not a mechanical getter
+0x17B9DC0	PBCharacter::ClientStartMoveRelatively	real-logic	41	RPC/gameplay handler with calls/loops/allocations; not a mechanical getter
+0x17B9DE0	PBCharacter::ClientStopExclude	real-logic	32	RPC/gameplay handler with calls/loops/allocations; not a mechanical getter
+0x17B9E00	PBCharacter::ClientSwitchToPendingWeaponFailed	real-logic	23	RPC/gameplay handler with calls/loops/allocations; not a mechanical getter
+0x17BA900	PBAIController::GetGenericTeamId	vdispatch	18	UFUNCTION exec thunk dispatches a virtual through this->vtable[slot]; real body is the virtual impl elsewhere
+0x17BB290	PBCharacter::InstallSkill_WeaponMounted	real-logic	40	RPC/gameplay handler with calls/loops/allocations; not a mechanical getter
+0x17BB490	PBGameMode::ConditionalSendStateChangedRPCForAll	real-logic	23	RPC/gameplay handler with calls/loops/allocations; not a mechanical getter
+0x17BB6C0	PBCarriedComponent::IsDropAllowed	vdispatch	15	UFUNCTION exec thunk dispatches a virtual through this->vtable[slot]; real body is the virtual impl elsewhere
+0x17BB800	PBCharacter::IsFirstPerson	vdispatch	15	UFUNCTION exec thunk dispatches a virtual through this->vtable[slot]; real body is the virtual impl elsewhere
+0x17BB960	PBCharacter::IsInKilledStatus	vdispatch	15	UFUNCTION exec thunk dispatches a virtual through this->vtable[slot]; real body is the virtual impl elsewhere
+0x17BBAC0	PBCarriedComponent::IsPickupAllowed	vdispatch	15	UFUNCTION exec thunk dispatches a virtual through this->vtable[slot]; real body is the virtual impl elsewhere
+0x17BC3D0	PBCharacter::OnDetached	real-logic	44	RPC/gameplay handler with calls/loops/allocations; not a mechanical getter
+0x17BC970	PBCarriedComponent::OnRep_CarriedActorStatus	real-logic	41	RPC/gameplay handler with calls/loops/allocations; not a mechanical getter
+0x17BEE60	PBCharacter::ServerUndeployWeaponMounted	real-logic	68	RPC/gameplay handler with calls/loops/allocations; not a mechanical getter
+0x17D2A70	PBDailyLoginActivityPageWidget::RefreshLoginActivityInfo	real-logic	57	RPC/gameplay handler with calls/loops/allocations; not a mechanical getter
+0x17D71F0	PBCharacter::GetIsStunned	real-logic	11	RPC/gameplay handler with calls/loops/allocations; not a mechanical getter
+0x17DAB50	PBDisplayActor::GetDisplayActorCenterLocationInWorld	vdispatch	19	UFUNCTION exec thunk dispatches a virtual through this->vtable[slot]; real body is the virtual impl elsewhere
+0x17DABB0	PBWeapon::DoesSupportWeaponMounted	vdispatch	15	UFUNCTION exec thunk dispatches a virtual through this->vtable[slot]; real body is the virtual impl elsewhere
+0x17E5EC0	PBEvent_Attack::TriggerAttackEvent	real-logic	54	RPC/gameplay handler with calls/loops/allocations; not a mechanical getter
+0x17E66F0	PBEvent_MatchEnd::TriggerMatchEndEvent	real-logic	126	RPC/gameplay handler with calls/loops/allocations; not a mechanical getter
+0x17F4850	PBGameMode::CanDealDamage	vdispatch	15	UFUNCTION exec thunk dispatches a virtual through this->vtable[slot]; real body is the virtual impl elsewhere
+0x17F4920	PBGameMode::CanRoundLoopStart	vdispatch	15	UFUNCTION exec thunk dispatches a virtual through this->vtable[slot]; real body is the virtual impl elsewhere
+0x17F4950	PBGameMode::CanRoundStart	vdispatch	15	UFUNCTION exec thunk dispatches a virtual through this->vtable[slot]; real body is the virtual impl elsewhere
+0x17F4AA0	PBGameMode::DoesAllowScoreRoundPoints	vdispatch	15	UFUNCTION exec thunk dispatches a virtual through this->vtable[slot]; real body is the virtual impl elsewhere
+0x17F4CD0	PBGameInstance::GetAllPlayerRankInfo	real-logic	70	RPC/gameplay handler with calls/loops/allocations; not a mechanical getter
+0x17F4DF0	PBGameInstance::GetAllPlayerScoreInfo	real-logic	61	RPC/gameplay handler with calls/loops/allocations; not a mechanical getter
+0x17F5B00	PBGameMode::IsRoundInProgress	vdispatch	15	UFUNCTION exec thunk dispatches a virtual through this->vtable[slot]; real body is the virtual impl elsewhere
+0x17F5B30	PBGameMode::IsRoundInRoleSelection	vdispatch	15	UFUNCTION exec thunk dispatches a virtual through this->vtable[slot]; real body is the virtual impl elsewhere
+0x17F5B60	PBGameMode::IsRoundLoopInProgress	vdispatch	15	UFUNCTION exec thunk dispatches a virtual through this->vtable[slot]; real body is the virtual impl elsewhere
+0x17F5DE0	PBGameMode::NormalScoring	real-logic	8	RPC/gameplay handler with calls/loops/allocations; not a mechanical getter
+0x17F5E00	PBGameMode::NotifyAllClientsReturnToMainMenu	real-logic	44	RPC/gameplay handler with calls/loops/allocations; not a mechanical getter
+0x17F64F0	PBGameMode::ReadyToCountdownToStart_Round	vdispatch	15	UFUNCTION exec thunk dispatches a virtual through this->vtable[slot]; real body is the virtual impl elsewhere
+0x17F6520	PBGameMode::ReadyToEndGame_WaitingPostMatch	vdispatch	15	UFUNCTION exec thunk dispatches a virtual through this->vtable[slot]; real body is the virtual impl elsewhere
+0x17F6550	PBGameMode::ReadyToEndRoundLoop_Round	vdispatch	15	UFUNCTION exec thunk dispatches a virtual through this->vtable[slot]; real body is the virtual impl elsewhere
+0x17F6580	PBGameMode::ReadyToEndRound_Round	vdispatch	15	UFUNCTION exec thunk dispatches a virtual through this->vtable[slot]; real body is the virtual impl elsewhere
+0x17F65B0	PBGameMode::ReadyToExit_WaitingToStart	vdispatch	15	UFUNCTION exec thunk dispatches a virtual through this->vtable[slot]; real body is the virtual impl elsewhere
+0x17F65E0	PBGameMode::ReadyToMatchEnding_WaitingPostMatch	vdispatch	15	UFUNCTION exec thunk dispatches a virtual through this->vtable[slot]; real body is the virtual impl elsewhere
+0x17F6610	PBGameMode::ReadyToMatchIntro_WaitingToStart	vdispatch	15	UFUNCTION exec thunk dispatches a virtual through this->vtable[slot]; real body is the virtual impl elsewhere
+0x17F6640	PBGameMode::ReadyToNextRoundLoop_Round	vdispatch	15	UFUNCTION exec thunk dispatches a virtual through this->vtable[slot]; real body is the virtual impl elsewhere
+0x17F6670	PBGameMode::ReadyToRoleSelection_Round	vdispatch	15	UFUNCTION exec thunk dispatches a virtual through this->vtable[slot]; real body is the virtual impl elsewhere
+0x17F66A0	PBGameMode::ReadyToStartRound_Round	vdispatch	15	UFUNCTION exec thunk dispatches a virtual through this->vtable[slot]; real body is the virtual impl elsewhere
+0x17F6990	PBGameInstance::SaveMatchResultInfo	real-logic	127	RPC/gameplay handler with calls/loops/allocations; not a mechanical getter
+0x17FAC10	PBGameplayAbilityBase::ApplyEffectContainerSpec	real-logic	128	RPC/gameplay handler with calls/loops/allocations; not a mechanical getter
+0x17FB2B0	PBGameplayAbilityBase::MakeEffectContainerSpecFromContainer	real-logic	125	RPC/gameplay handler with calls/loops/allocations; not a mechanical getter
+0x1802D90	PBGameState::GetCurrentMyGameResult	vdispatch	15	UFUNCTION exec thunk dispatches a virtual through this->vtable[slot]; real body is the virtual impl elsewhere
+0x1803080	PBGameState::GetMatchResult	real-logic	98	RPC/gameplay handler with calls/loops/allocations; not a mechanical getter
+0x1804190	PBGameState::SortPlayerState	real-logic	36	RPC/gameplay handler with calls/loops/allocations; not a mechanical getter
+0x180F6E0	PBItemCSTM_Base::EditItem	real-logic	53	RPC/gameplay handler with calls/loops/allocations; not a mechanical getter
+0x180F700	PBItemCSTM_Base::EquipItem	real-logic	44	RPC/gameplay handler with calls/loops/allocations; not a mechanical getter
+0x1810270	PBItemCSTM_Base::PreviewItem	real-logic	58	RPC/gameplay handler with calls/loops/allocations; not a mechanical getter
+0x1810500	PBInventoryDataCompareWidget::RefreshCompareData_Weapon	real-logic	90	RPC/gameplay handler with calls/loops/allocations; not a mechanical getter
+0x1810AD0	PBItemCSTM_Base::UnlockItem	real-logic	62	RPC/gameplay handler with calls/loops/allocations; not a mechanical getter
+0x1814E00	PBItemInfoInterface::GetItemType	vdispatch	15	UFUNCTION exec thunk dispatches a virtual through this->vtable[slot]; real body is the virtual impl elsewhere
+0x1818DC0	PBLauncher::ExitProjectileControlMode	real-logic	66	RPC/gameplay handler with calls/loops/allocations; not a mechanical getter
+0x181A0E0	PBInputTipsImage::SetInputName	real-logic	61	RPC/gameplay handler with calls/loops/allocations; not a mechanical getter
+0x181EC90	PBDailyLoginActivityPageWidget::RefreshLoginActivityInfo	real-logic	50	RPC/gameplay handler with calls/loops/allocations; not a mechanical getter
+0x1822A00	PBLobbyState::GetLobbyMember	real-logic	68	RPC/gameplay handler with calls/loops/allocations; not a mechanical getter
+0x1823040	PBLobbyState::IsMember	real-logic	68	RPC/gameplay handler with calls/loops/allocations; not a mechanical getter
+0x1826F40	PBMarkableComponent::GetLocation	vdispatch	19	UFUNCTION exec thunk dispatches a virtual through this->vtable[slot]; real body is the virtual impl elsewhere
+0x182B490	PBMatchmakingManager::GetSelectedMode	real-logic	106	RPC/gameplay handler with calls/loops/allocations; not a mechanical getter
+0x1830850	PBModeRule::ReadyToEndRound	vdispatch	15	UFUNCTION exec thunk dispatches a virtual through this->vtable[slot]; real body is the virtual impl elsewhere
+0x1833EB0	PBOptionBaseWidget::CancelSelect	real-logic	47	RPC/gameplay handler with calls/loops/allocations; not a mechanical getter
+0x18355F0	PBSlotWidget_Base::EditSlot	real-logic	59	RPC/gameplay handler with calls/loops/allocations; not a mechanical getter
+0x1839F30	PBPartyManager::BP_InviteToParty	real-logic	64	RPC/gameplay handler with calls/loops/allocations; not a mechanical getter
+0x183A020	PBPartyManager::BP_IsTargetPartyLeader	real-logic	68	RPC/gameplay handler with calls/loops/allocations; not a mechanical getter
+0x183A120	PBPartyManager::BP_KickOutMember	real-logic	64	RPC/gameplay handler with calls/loops/allocations; not a mechanical getter
+0x183A210	PBPartyManager::BP_PromoteMember	real-logic	64	RPC/gameplay handler with calls/loops/allocations; not a mechanical getter
+0x183A480	PBPartyWidget::KickMember	real-logic	64	RPC/gameplay handler with calls/loops/allocations; not a mechanical getter
+0x183A7C0	PBPartyWidget::PromoteMember	real-logic	64	RPC/gameplay handler with calls/loops/allocations; not a mechanical getter
+0x18407F0	PBPlayerController::CanSelectRole	vdispatch	15	UFUNCTION exec thunk dispatches a virtual through this->vtable[slot]; real body is the virtual impl elsewhere
+0x1840D00	PBPlayerController::ClientDebugHitDraw	real-logic	67	RPC/gameplay handler with calls/loops/allocations; not a mechanical getter
+0x1841260	PBPlayerController::ClientEndOnlineGame	real-logic	111	RPC/gameplay handler with calls/loops/allocations; not a mechanical getter
+0x1841280	PBPlayerController::ClientExitSelectRole	real-logic	102	RPC/gameplay handler with calls/loops/allocations; not a mechanical getter
+0x1841420	PBPlayerController::ClientInstigatedAnyDamage	real-logic	46	RPC/gameplay handler with calls/loops/allocations; not a mechanical getter
+0x18415F0	PBPlayerController::ClientLoadHasCompleted	real-logic	78	RPC/gameplay handler with calls/loops/allocations; not a mechanical getter
+0x1841610	PBPlayerController::ClientMatchHasEnded	real-logic	69	RPC/gameplay handler with calls/loops/allocations; not a mechanical getter
+0x1841730	PBPlayerController::ClientMatchHasStarted	real-logic	72	RPC/gameplay handler with calls/loops/allocations; not a mechanical getter
+0x1841860	PBCharacter::ClientReadyAtStartSpot	real-logic	49	RPC/gameplay handler with calls/loops/allocations; not a mechanical getter
+0x1841C80	PBPlayerController::ClientRoundHasStarted	real-logic	81	RPC/gameplay handler with calls/loops/allocations; not a mechanical getter
+0x1841CA0	PBPlayerController::ClientSayGoodBye	real-logic	72	RPC/gameplay handler with calls/loops/allocations; not a mechanical getter
+0x1841E80	PBPlayerController::ClientStartMatchIntro	real-logic	133	RPC/gameplay handler with calls/loops/allocations; not a mechanical getter
+0x1841EA0	PBPlayerController::ClientStartOnlineGame	real-logic	127	RPC/gameplay handler with calls/loops/allocations; not a mechanical getter
+0x1841EC0	PBPlayerController::ClientStartRoleSelection	real-logic	118	RPC/gameplay handler with calls/loops/allocations; not a mechanical getter
+0x1841EE0	PBPlayerController::ClientStartShowingMatchResult	real-logic	109	RPC/gameplay handler with calls/loops/allocations; not a mechanical getter
+0x1841F00	PBPlayerController::ClientStartWaitingToJoin	real-logic	100	RPC/gameplay handler with calls/loops/allocations; not a mechanical getter
+0x1842770	PBAIController::GetGenericTeamId	vdispatch	18	UFUNCTION exec thunk dispatches a virtual through this->vtable[slot]; real body is the virtual impl elsewhere
+0x18435B0	PBPlayerController::ServerGetLoginVoiceServerToken	real-logic	53	RPC/gameplay handler with calls/loops/allocations; not a mechanical getter
+0x1843870	PBPlayerController::ServerQuickRespawn	real-logic	73	RPC/gameplay handler with calls/loops/allocations; not a mechanical getter
+0x18441E0	PBPlayerController::StartReportGameMatch	real-logic	51	RPC/gameplay handler with calls/loops/allocations; not a mechanical getter
+0x18486A0	PBPlayerState::ClientForceRep	real-logic	115	RPC/gameplay handler with calls/loops/allocations; not a mechanical getter
+0x1848D20	PBAIController::GetGenericTeamId	vdispatch	18	UFUNCTION exec thunk dispatches a virtual through this->vtable[slot]; real body is the virtual impl elsewhere
+0x184E400	PBPlayerWidget_RecentPlayer::AddToFriend	real-logic	64	RPC/gameplay handler with calls/loops/allocations; not a mechanical getter
+0x184E8C0	PBPlaylistManager::GetCurrentLanguageMappingStringWithFallback	real-logic	91	RPC/gameplay handler with calls/loops/allocations; not a mechanical getter
+0x184EF10	PBPlayerWidget_RecentPlayer::InspectRecentPlayerData	real-logic	64	RPC/gameplay handler with calls/loops/allocations; not a mechanical getter
+0x1854180	PBProjectile::GetLifeTime	vdispatch	15	UFUNCTION exec thunk dispatches a virtual through this->vtable[slot]; real body is the virtual impl elsewhere
+0x1854310	PBProjectile::MulticastExplode	real-logic	46	RPC/gameplay handler with calls/loops/allocations; not a mechanical getter
+0x18543E0	PBProjectile::OnBounce	real-logic	72	RPC/gameplay handler with calls/loops/allocations; not a mechanical getter
+0x1854510	PBProjectile::OnImpact	real-logic	52	RPC/gameplay handler with calls/loops/allocations; not a mechanical getter
+0x1862850	PBShowRoomDebugWidget::SpawnCharacter	real-logic	53	RPC/gameplay handler with calls/loops/allocations; not a mechanical getter
+0x1862F30	PBFieldModManager::SpawnWeapon	real-logic	53	RPC/gameplay handler with calls/loops/allocations; not a mechanical getter
+0x1863110	PBShowRoomDebugWidget::SpawnWeaponPart	real-logic	53	RPC/gameplay handler with calls/loops/allocations; not a mechanical getter
+0x1872C80	PBSpringComponent::SetStaticSpringConfig	real-logic	53	RPC/gameplay handler with calls/loops/allocations; not a mechanical getter
+0x1877560	PBStoreManagerV2::GetArmoryProductArray	real-logic	89	RPC/gameplay handler with calls/loops/allocations; not a mechanical getter
+0x1877B00	PBTargetType::GetTargets	real-logic	110	RPC/gameplay handler with calls/loops/allocations; not a mechanical getter
+0x1882840	PBUserManager::CacheNewUserObject_BP	real-logic	82	RPC/gameplay handler with calls/loops/allocations; not a mechanical getter
+0x1882C70	PBUserManager::GetUserObjectByPlatformId_BP	real-logic	68	RPC/gameplay handler with calls/loops/allocations; not a mechanical getter
+0x1882D70	PBUserObject::InitData	real-logic	109	RPC/gameplay handler with calls/loops/allocations; not a mechanical getter
+0x1882F10	PBUserManager::IsUserCached_BP	real-logic	68	RPC/gameplay handler with calls/loops/allocations; not a mechanical getter
+0x1883780	PBUserObject::SetLogicServerID	real-logic	64	RPC/gameplay handler with calls/loops/allocations; not a mechanical getter
+0x18838F0	PBUserObject::SetPlatformID	real-logic	64	RPC/gameplay handler with calls/loops/allocations; not a mechanical getter
+0x1887040	PBWeapon::AddAmmoInClip	vdispatch	15	UFUNCTION exec thunk dispatches a virtual through this->vtable[slot]; real body is the virtual impl elsewhere
+0x1887070	PBWeapon::ApplyPartModification	real-logic	71	RPC/gameplay handler with calls/loops/allocations; not a mechanical getter
+0x1887290	PBWeapon::BoardcastGoFree	real-logic	54	RPC/gameplay handler with calls/loops/allocations; not a mechanical getter
+0x1887BF0	PBWeapon::InitWeapon	real-logic	73	RPC/gameplay handler with calls/loops/allocations; not a mechanical getter
+0x188E0E0	PBWeapon_RayProjectile::GetCustomizedProjectileSequence	real-logic	54	RPC/gameplay handler with calls/loops/allocations; not a mechanical getter
+0x188E240	PBWeapon_RayProjectile::GetProjectileSpeed	vdispatch	15	UFUNCTION exec thunk dispatches a virtual through this->vtable[slot]; real body is the virtual impl elsewhere
+0x188E9A0	PBWeapon_Instant::ServerNotifyHit	real-logic	117	RPC/gameplay handler with calls/loops/allocations; not a mechanical getter
+0x2E12390	PBCarriedComponent::Drop	real-logic	77	RPC/gameplay handler with calls/loops/allocations; not a mechanical getter
