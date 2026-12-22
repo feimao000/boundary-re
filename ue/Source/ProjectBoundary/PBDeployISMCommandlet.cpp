@@ -10,7 +10,7 @@
 #include "Components/InstancedStaticMeshComponent.h"
 #include "Engine/StaticMesh.h"
 #include "Editor.h"
-#include "EditorLevelLibrary.h"
+#include "HAL/FileManager.h"
 #include "Misc/FileHelper.h"
 #include "Misc/Paths.h"
 #include "UObject/Package.h"
@@ -134,23 +134,12 @@ int32 UPBDeployISMCommandlet::Main(const FString& Params)
 			Resolved.FindOrAdd(Mesh).Add(IV);
 		}
 
-		// fresh level at the rebuilt asset path
-		UEditorLevelLibrary::NewLevel(AssetPath);
-		UWorld* World = nullptr;
-		if (GEngine)
-		{
-			for (FWorldContext Ctx : GEngine->GetWorldContexts())
-			{
-				if (Ctx.World() && Ctx.WorldType == EWorldType::Editor)
-				{
-					World = Ctx.World();
-					break;
-				}
-			}
-		}
+		// fresh world bound to the rebuilt asset package (pure Engine API, no editor modules)
+		UPackage* MapPkg = CreatePackage(*AssetPath);
+		UWorld* World = UWorld::CreateWorld(EWorldType::Game, false, NAME_None, MapPkg, false);
 		if (!World)
 		{
-			UE_LOG(LogTemp, Error, TEXT("PBDeployISM: no editor world for %s"), *MapName);
+			UE_LOG(LogTemp, Error, TEXT("PBDeployISM: CreateWorld failed for %s"), *MapName);
 			continue;
 		}
 
@@ -212,7 +201,9 @@ int32 UPBDeployISMCommandlet::Main(const FString& Params)
 		}
 
 		// save the world to .umap
-		const bool bSaved = UEditorLevelLibrary::SaveCurrentLevel();
+		FString MapFilename = FPackageName::LongPackageNameToFilename(AssetPath, FPackageName::GetMapPackageExtension());
+		IFileManager::Get().MakeDirectory(*FPaths::GetPath(MapFilename), true);
+		const bool bSaved = UPackage::SavePackage(MapPkg, World, RF_Public | RF_Standalone, *MapFilename, GError, nullptr, 0, false);
 
 		const FString ResultJson = FString::Printf(
 			TEXT("{\"map\":\"%s\",\"ok\":%s,\"spawned\":%d,\"ismc_groups\":%d,\"placeholders\":%d,"
