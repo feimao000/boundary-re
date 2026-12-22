@@ -966,7 +966,7 @@ bool PBRecompNativeGettersBatchSelfTest(UWorld* W, FString& Out)
 		}
 	}
 	{ // UPBLocalPlayer::GetLocalUserObject  field  native 0x1822B00  field LocalUserObject (UPBUserObject*)
-		UPBLocalPlayer* O = NewObject<UPBLocalPlayer>(GetTransientPackage());
+		UPBLocalPlayer* O = NewObject<UPBLocalPlayer>(GEngine ? static_cast<UObject*>(GEngine) : GetTransientPackage());   // round40: ULocalPlayer is Within=Engine
 		if (!O) { Check(TEXT("UPBLocalPlayer::GetLocalUserObject"), false); }
 		else
 		{
