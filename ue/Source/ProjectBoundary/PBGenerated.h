@@ -154,8 +154,25 @@
 #include "UObject/NoExportTypes.h"
 #include "UObject/SoftObjectPath.h"
 #include "Widgets/CommonActivatableWidgetContainer.h"
-#include "PBGenerated.generated.h"
+
+// round40: includes for corrected base classes (assets-line base_mislabel_audit)
+#include "AIController.h"
+#include "AbilitySystemComponent.h"
+#include "AttributeSet.h"
+#include "CineCameraComponent.h"
+#include "CommonGameViewportClient.h"
+#include "Engine/TargetPoint.h"
+#include "LobbyBeaconClient.h"
+#include "LobbyBeaconHost.h"
+#include "LobbyBeaconPlayerState.h"
+#include "LobbyBeaconState.h"
+#include "MatineeCameraShake.h"
+#include "OnlineBeaconHost.h"
+#include "OnlineSessionClient.h"
+#include "ReplicationGraph.h"
+#include "SignificanceManager.h"
 // F-stage: restored from Dumper SDK (generator omitted the class; no gameplay-event backend, impls record-only)
+#include "PBGenerated.generated.h"
 UCLASS()
 class UGESAsyncAction_ListenForGameplayEvent : public UObject
 {
@@ -11011,7 +11028,7 @@ public:
 };
 
 UCLASS()
-class AWSWaypoint : public AActor
+class AWSWaypoint : public ATargetPoint
 {
 	GENERATED_BODY()
 public:
@@ -11074,7 +11091,7 @@ public:
 };
 
 UCLASS()
-class UWSWaypointManager : public UObject
+class UWSWaypointManager : public UTickableWorldSubsystem
 {
 	GENERATED_BODY()
 public:
@@ -11109,7 +11126,7 @@ public:
 };
 
 UCLASS()
-class APBAIController : public AActor
+class APBAIController : public AAIController
 {
 	GENERATED_BODY()
 public:
@@ -11130,7 +11147,7 @@ public:
 };
 
 UCLASS()
-class APBBasicBoundaryVolume : public AActor
+class APBBasicBoundaryVolume : public AVolume
 {
 	GENERATED_BODY()
 public:
@@ -11233,7 +11250,7 @@ public:
 };
 
 UCLASS()
-class APBAttachedSoundVolume : public AActor
+class APBAttachedSoundVolume : public APhysicsVolume
 {
 	GENERATED_BODY()
 public:
@@ -11398,7 +11415,7 @@ public:
 };
 
 UCLASS()
-class APBCameraActor : public AActor
+class APBCameraActor : public ACameraActor
 {
 	GENERATED_BODY()
 public:
@@ -11407,7 +11424,7 @@ public:
 };
 
 UCLASS()
-class APBSimpleCollisionZone : public AActor
+class APBSimpleCollisionZone : public AStaticMeshActor
 {
 	GENERATED_BODY()
 public:
@@ -11975,7 +11992,7 @@ public:
 };
 
 UCLASS()
-class APBDemoSpectator : public AActor
+class APBDemoSpectator : public APlayerController
 {
 	GENERATED_BODY()
 public:
@@ -12171,7 +12188,7 @@ public:
 };
 
 UCLASS()
-class APBDynamicObjectSpawnStart : public AActor
+class APBDynamicObjectSpawnStart : public APlayerStart
 {
 	GENERATED_BODY()
 public:
@@ -12320,14 +12337,14 @@ public:
 };
 
 UCLASS()
-class APBGameEventManager : public AActor
+class APBGameEventManager : public AInfo
 {
 	GENERATED_BODY()
 public:
 };
 
 UCLASS()
-class APBGameMode : public AActor
+class APBGameMode : public AGameMode
 {
 	GENERATED_BODY()
 public:
@@ -12403,7 +12420,7 @@ public:
 };
 
 UCLASS()
-class APBGameMode_Menu : public AActor
+class APBGameMode_Menu : public AGameModeBase
 {
 	GENERATED_BODY()
 public:
@@ -12417,21 +12434,21 @@ public:
 };
 
 UCLASS()
-class APBGameMode_Range : public AActor
+class APBGameMode_Range : public AGameModeBase
 {
 	GENERATED_BODY()
 public:
 };
 
 UCLASS()
-class APBGameMode_Server : public AActor
+class APBGameMode_Server : public AGameMode
 {
 	GENERATED_BODY()
 public:
 };
 
 UCLASS()
-class APBGameMode_ShowRoom : public AActor
+class APBGameMode_ShowRoom : public AGameModeBase
 {
 	GENERATED_BODY()
 public:
@@ -12456,7 +12473,7 @@ public:
 };
 
 UCLASS()
-class APBGameSession : public AActor
+class APBGameSession : public AGameSession
 {
 	GENERATED_BODY()
 public:
@@ -12550,14 +12567,14 @@ public:
 };
 
 UCLASS()
-class APBGameState_Menu : public AActor
+class APBGameState_Menu : public AGameStateBase
 {
 	GENERATED_BODY()
 public:
 };
 
 UCLASS()
-class APBGameState_Range : public AActor
+class APBGameState_Range : public AGameStateBase
 {
 	GENERATED_BODY()
 public:
@@ -12591,7 +12608,7 @@ public:
 };
 
 UCLASS()
-class APBHUD : public AActor
+class APBHUD : public AHUD
 {
 	GENERATED_BODY()
 public:
@@ -12841,7 +12858,7 @@ public:
 };
 
 UCLASS()
-class APBLobbyBeaconClient : public AActor
+class APBLobbyBeaconClient : public ALobbyBeaconClient
 {
 	GENERATED_BODY()
 public:
@@ -12852,7 +12869,7 @@ public:
 };
 
 UCLASS()
-class APBLobbyBeaconHost : public AActor
+class APBLobbyBeaconHost : public ALobbyBeaconHost
 {
 	GENERATED_BODY()
 public:
@@ -12861,14 +12878,14 @@ public:
 };
 
 UCLASS()
-class APBLobbyBeaconListener : public AActor
+class APBLobbyBeaconListener : public AOnlineBeaconHost
 {
 	GENERATED_BODY()
 public:
 };
 
 UCLASS()
-class APBLobbyPlayerState : public AActor
+class APBLobbyPlayerState : public ALobbyBeaconPlayerState
 {
 	GENERATED_BODY()
 public:
@@ -12879,7 +12896,7 @@ public:
 };
 
 UCLASS()
-class APBLobbyState : public AActor
+class APBLobbyState : public ALobbyBeaconState
 {
 	GENERATED_BODY()
 public:
@@ -13082,7 +13099,7 @@ public:
 };
 
 UCLASS()
-class APBPawn_ShowRoom : public AActor
+class APBPawn_ShowRoom : public APawn
 {
 	GENERATED_BODY()
 public:
@@ -13154,7 +13171,7 @@ public:
 };
 
 UCLASS()
-class APBPlayerCameraManager : public AActor
+class APBPlayerCameraManager : public APlayerCameraManager
 {
 	GENERATED_BODY()
 public:
@@ -13293,14 +13310,14 @@ public:
 };
 
 UCLASS()
-class APBPlayerController_Menu : public AActor
+class APBPlayerController_Menu : public APlayerController
 {
 	GENERATED_BODY()
 public:
 };
 
 UCLASS()
-class APBPlayerController_ShowRoom : public AActor
+class APBPlayerController_ShowRoom : public APlayerController
 {
 	GENERATED_BODY()
 public:
@@ -13535,7 +13552,7 @@ public:
 };
 
 UCLASS()
-class APBShowRoomCameraActor : public AActor
+class APBShowRoomCameraActor : public ACameraActor
 {
 	GENERATED_BODY()
 public:
@@ -13583,7 +13600,7 @@ public:
 };
 
 UCLASS()
-class APBSimplePhysicsProp : public AActor
+class APBSimplePhysicsProp : public AStaticMeshActor
 {
 	GENERATED_BODY()
 public:
@@ -13661,7 +13678,7 @@ public:
 };
 
 UCLASS()
-class APBSpectatorPawn : public AActor
+class APBSpectatorPawn : public ASpectatorPawn
 {
 	GENERATED_BODY()
 public:
@@ -13688,7 +13705,7 @@ public:
 };
 
 UCLASS()
-class APBSpectatorPawn_Elimination : public AActor
+class APBSpectatorPawn_Elimination : public ASpectatorPawn
 {
 	GENERATED_BODY()
 public:
@@ -13771,7 +13788,7 @@ public:
 };
 
 UCLASS()
-class APBTeamStart : public AActor
+class APBTeamStart : public APlayerStart
 {
 	GENERATED_BODY()
 public:
@@ -13798,7 +13815,7 @@ public:
 };
 
 UCLASS()
-class APBTeamStartZone : public AActor
+class APBTeamStartZone : public AVolume
 {
 	GENERATED_BODY()
 public:
@@ -14051,7 +14068,7 @@ public:
 };
 
 UCLASS()
-class UAsyncTaskAttributeChanged : public UObject
+class UAsyncTaskAttributeChanged : public UBlueprintAsyncActionBase
 {
 	GENERATED_BODY()
 public:
@@ -14060,7 +14077,7 @@ public:
 };
 
 UCLASS()
-class UAsyncTaskGameplayTagAddedRemoved : public UObject
+class UAsyncTaskGameplayTagAddedRemoved : public UBlueprintAsyncActionBase
 {
 	GENERATED_BODY()
 public:
@@ -14096,7 +14113,7 @@ public:
 };
 
 UCLASS()
-class UPBAbilitySystemComponent : public UObject
+class UPBAbilitySystemComponent : public UAbilitySystemComponent
 {
 	GENERATED_BODY()
 public:
@@ -14139,7 +14156,7 @@ public:
 };
 
 UCLASS()
-class UPBActivityManager : public UObject
+class UPBActivityManager : public UGameInstanceSubsystem
 {
 	GENERATED_BODY()
 public:
@@ -14178,7 +14195,7 @@ public:
 };
 
 UCLASS()
-class UPBActorPoolManager : public UObject
+class UPBActorPoolManager : public UWorldSubsystem
 {
 	GENERATED_BODY()
 public:
@@ -14215,7 +14232,7 @@ public:
 };
 
 UCLASS()
-class UPBAdvancedSwitcherSlot : public UObject
+class UPBAdvancedSwitcherSlot : public UWidgetSwitcherSlot
 {
 	GENERATED_BODY()
 public:
@@ -14284,7 +14301,7 @@ public:
 };
 
 UCLASS()
-class UPBAnimInstance_BackPcak_Jet : public UObject
+class UPBAnimInstance_BackPcak_Jet : public UAnimInstance
 {
 	GENERATED_BODY()
 public:
@@ -14297,7 +14314,7 @@ public:
 };
 
 UCLASS()
-class UPBAnimInstance_MachArm : public UObject
+class UPBAnimInstance_MachArm : public UAnimInstance
 {
 	GENERATED_BODY()
 public:
@@ -14306,7 +14323,7 @@ public:
 };
 
 UCLASS()
-class UPBAnimNotify_PlaySound : public UObject
+class UPBAnimNotify_PlaySound : public UAnimNotify_PlaySound
 {
 	GENERATED_BODY()
 public:
@@ -14367,7 +14384,7 @@ public:
 };
 
 UCLASS()
-class UPBArmorComponent : public UObject
+class UPBArmorComponent : public UStaticMeshComponent
 {
 	GENERATED_BODY()
 public:
@@ -14417,7 +14434,7 @@ public:
 };
 
 UCLASS()
-class UPBArmoryManager : public UObject
+class UPBArmoryManager : public UGameInstanceSubsystem
 {
 	GENERATED_BODY()
 public:
@@ -14450,7 +14467,7 @@ public:
 };
 
 UCLASS()
-class UPBAssetManager : public UObject
+class UPBAssetManager : public UAssetManager
 {
 	GENERATED_BODY()
 public:
@@ -14470,14 +14487,14 @@ public:
 };
 
 UCLASS()
-class UPBAttributeSet : public UObject
+class UPBAttributeSet : public UAttributeSet
 {
 	GENERATED_BODY()
 public:
 };
 
 UCLASS()
-class UPBAuthManager : public UObject
+class UPBAuthManager : public ULocalPlayerSubsystem
 {
 	GENERATED_BODY()
 public:
@@ -14511,7 +14528,7 @@ public:
 };
 
 UCLASS()
-class UPBBTService_Base : public UObject
+class UPBBTService_Base : public UBTService
 {
 	GENERATED_BODY()
 public:
@@ -14588,14 +14605,14 @@ public:
 };
 
 UCLASS()
-class UPBBTTask_3DPathFinding : public UObject
+class UPBBTTask_3DPathFinding : public UBTTask_BlueprintBase
 {
 	GENERATED_BODY()
 public:
 };
 
 UCLASS()
-class UPBBTTask_Base : public UObject
+class UPBBTTask_Base : public UBTTask_BlackboardBase
 {
 	GENERATED_BODY()
 public:
@@ -14932,7 +14949,7 @@ public:
 };
 
 UCLASS()
-class UPBButton : public UObject
+class UPBButton : public UButton
 {
 	GENERATED_BODY()
 public:
@@ -14964,7 +14981,7 @@ public:
 };
 
 UCLASS()
-class UPBCareerManager : public UObject
+class UPBCareerManager : public ULocalPlayerSubsystem
 {
 	GENERATED_BODY()
 public:
@@ -14984,7 +15001,7 @@ public:
 };
 
 UCLASS()
-class UPBCarouselPanelWidget : public UObject
+class UPBCarouselPanelWidget : public UCanvasPanel
 {
 	GENERATED_BODY()
 public:
@@ -15046,7 +15063,7 @@ public:
 };
 
 UCLASS()
-class UPBCarriedObjectMessage : public UObject
+class UPBCarriedObjectMessage : public ULocalMessage
 {
 	GENERATED_BODY()
 public:
@@ -15060,7 +15077,7 @@ public:
 };
 
 UCLASS()
-class UPBCharacterAnimInstance_FP : public UObject
+class UPBCharacterAnimInstance_FP : public UAnimInstance
 {
 	GENERATED_BODY()
 public:
@@ -15127,7 +15144,7 @@ public:
 };
 
 UCLASS()
-class UPBCharacterAnimInstance_Post : public UObject
+class UPBCharacterAnimInstance_Post : public UAnimInstance
 {
 	GENERATED_BODY()
 public:
@@ -15138,7 +15155,7 @@ public:
 };
 
 UCLASS()
-class UPBCharacterAnimInstance_TP : public UObject
+class UPBCharacterAnimInstance_TP : public UAnimInstance
 {
 	GENERATED_BODY()
 public:
@@ -15167,7 +15184,7 @@ public:
 };
 
 UCLASS()
-class UPBCharacterMovement : public UObject
+class UPBCharacterMovement : public UCharacterMovementComponent
 {
 	GENERATED_BODY()
 public:
@@ -15218,7 +15235,7 @@ public:
 };
 
 UCLASS()
-class UPBChatManager : public UObject
+class UPBChatManager : public UGameInstanceSubsystem
 {
 	GENERATED_BODY()
 public:
@@ -15246,14 +15263,14 @@ public:
 };
 
 UCLASS()
-class UPBChatWidgetStyle : public UObject
+class UPBChatWidgetStyle : public USlateWidgetStyleContainerBase
 {
 	GENERATED_BODY()
 public:
 };
 
 UCLASS()
-class UPBCheatManager : public UObject
+class UPBCheatManager : public UCheatManager
 {
 	GENERATED_BODY()
 public:
@@ -15273,14 +15290,14 @@ public:
 };
 
 UCLASS()
-class UPBCommonButton : public UObject
+class UPBCommonButton : public UCommonButtonBase
 {
 	GENERATED_BODY()
 public:
 };
 
 UCLASS()
-class UPBCommonRichTextBlock : public UObject
+class UPBCommonRichTextBlock : public UCommonRichTextBlock
 {
 	GENERATED_BODY()
 public:
@@ -15971,14 +15988,14 @@ public:
 };
 
 UCLASS()
-class UPBCustomizeManager : public UObject
+class UPBCustomizeManager : public ULocalPlayerSubsystem
 {
 	GENERATED_BODY()
 public:
 };
 
 UCLASS()
-class UPBCustomizeUIManager : public UObject
+class UPBCustomizeUIManager : public ULocalPlayerSubsystem
 {
 	GENERATED_BODY()
 public:
@@ -16101,7 +16118,7 @@ public:
 };
 
 UCLASS()
-class UPBDamageType : public UObject
+class UPBDamageType : public UDamageType
 {
 	GENERATED_BODY()
 public:
@@ -16130,7 +16147,7 @@ public:
 };
 
 UCLASS()
-class UPBDataTableManager : public UObject
+class UPBDataTableManager : public UEngineSubsystem
 {
 	GENERATED_BODY()
 public:
@@ -16333,7 +16350,7 @@ public:
 };
 
 UCLASS()
-class UPBDestructibleMeshComponent : public UObject
+class UPBDestructibleMeshComponent : public UStaticMeshComponent
 {
 	GENERATED_BODY()
 public:
@@ -16740,7 +16757,7 @@ public:
 };
 
 UCLASS()
-class UPBEngine : public UObject
+class UPBEngine : public UGameEngine
 {
 	GENERATED_BODY()
 public:
@@ -16823,7 +16840,7 @@ public:
 };
 
 UCLASS()
-class UPBStateMachineManagerBase : public UObject
+class UPBStateMachineManagerBase : public UGameInstanceSubsystem
 {
 	GENERATED_BODY()
 public:
@@ -16847,7 +16864,7 @@ public:
 };
 
 UCLASS()
-class UPBEventTrackingManager : public UObject
+class UPBEventTrackingManager : public UGameInstanceSubsystem
 {
 	GENERATED_BODY()
 public:
@@ -17056,7 +17073,7 @@ public:
 };
 
 UCLASS()
-class UPBFeedbackManager : public UObject
+class UPBFeedbackManager : public ULocalPlayerSubsystem
 {
 	GENERATED_BODY()
 public:
@@ -17099,7 +17116,7 @@ public:
 };
 
 UCLASS()
-class UPBFieldModManager : public UObject
+class UPBFieldModManager : public UWorldSubsystem
 {
 	GENERATED_BODY()
 public:
@@ -17178,7 +17195,7 @@ public:
 };
 
 UCLASS()
-class UPBFlagBaseMessage : public UObject
+class UPBFlagBaseMessage : public ULocalMessage
 {
 	GENERATED_BODY()
 public:
@@ -17214,7 +17231,7 @@ public:
 };
 
 UCLASS()
-class UPBFlippingBook : public UObject
+class UPBFlippingBook : public UWidget
 {
 	GENERATED_BODY()
 public:
@@ -17278,7 +17295,7 @@ public:
 };
 
 UCLASS()
-class UPBFriendManager : public UObject
+class UPBFriendManager : public UGameInstanceSubsystem
 {
 	GENERATED_BODY()
 public:
@@ -17352,7 +17369,7 @@ public:
 };
 
 UCLASS()
-class UPBGameViewportClient : public UObject
+class UPBGameViewportClient : public UCommonGameViewportClient
 {
 	GENERATED_BODY()
 public:
@@ -17373,7 +17390,7 @@ public:
 };
 
 UCLASS()
-class UPBGameplayAbilityBase : public UObject
+class UPBGameplayAbilityBase : public UGameplayAbility
 {
 	GENERATED_BODY()
 public:
@@ -17384,7 +17401,7 @@ public:
 };
 
 UCLASS()
-class UPBGameplayEventManager : public UObject
+class UPBGameplayEventManager : public UWorldSubsystem
 {
 	GENERATED_BODY()
 public:
@@ -17726,14 +17743,14 @@ public:
 };
 
 UCLASS()
-class UPBInputComponent : public UObject
+class UPBInputComponent : public UInputComponent
 {
 	GENERATED_BODY()
 public:
 };
 
 UCLASS()
-class UPBInputSettings : public UObject
+class UPBInputSettings : public UInputSettings
 {
 	GENERATED_BODY()
 public:
@@ -17747,7 +17764,7 @@ public:
 };
 
 UCLASS()
-class UPBInputTipsImage : public UObject
+class UPBInputTipsImage : public UImage
 {
 	GENERATED_BODY()
 public:
@@ -17775,7 +17792,7 @@ public:
 };
 
 UCLASS()
-class UPBInteractionManager : public UObject
+class UPBInteractionManager : public ULocalPlayerSubsystem
 {
 	GENERATED_BODY()
 public:
@@ -18256,7 +18273,7 @@ public:
 };
 
 UCLASS()
-class UPBLevelStreamingConditional : public UObject
+class UPBLevelStreamingConditional : public ULevelStreaming
 {
 	GENERATED_BODY()
 public:
@@ -18355,7 +18372,7 @@ public:
 };
 
 UCLASS()
-class UPBLobbyManager : public UObject
+class UPBLobbyManager : public UGameInstanceSubsystem
 {
 	GENERATED_BODY()
 public:
@@ -18381,7 +18398,7 @@ public:
 };
 
 UCLASS()
-class UPBLocalPlayer : public UObject
+class UPBLocalPlayer : public ULocalPlayer
 {
 	GENERATED_BODY()
 public:
@@ -18453,7 +18470,7 @@ public:
 };
 
 UCLASS()
-class UPBMVPCineCameraComponent : public UObject
+class UPBMVPCineCameraComponent : public UCineCameraComponent
 {
 	GENERATED_BODY()
 public:
@@ -18549,7 +18566,7 @@ public:
 };
 
 UCLASS()
-class UPBMainMenuWarpper : public UObject
+class UPBMainMenuWarpper : public ULocalPlayerSubsystem
 {
 	GENERATED_BODY()
 public:
@@ -18577,7 +18594,7 @@ public:
 };
 
 UCLASS()
-class UPBMarkerManager : public UObject
+class UPBMarkerManager : public UWorldSubsystem
 {
 	GENERATED_BODY()
 public:
@@ -18661,7 +18678,7 @@ public:
 };
 
 UCLASS()
-class UPBMatchmakingManager : public UObject
+class UPBMatchmakingManager : public UGameInstanceSubsystem
 {
 	GENERATED_BODY()
 public:
@@ -18723,7 +18740,7 @@ public:
 };
 
 UCLASS()
-class UPBMatineeCameraShake : public UObject
+class UPBMatineeCameraShake : public UMatineeCameraShake
 {
 	GENERATED_BODY()
 public:
@@ -18792,21 +18809,21 @@ public:
 };
 
 UCLASS()
-class UPBMenuItemWidgetStyle : public UObject
+class UPBMenuItemWidgetStyle : public USlateWidgetStyleContainerBase
 {
 	GENERATED_BODY()
 public:
 };
 
 UCLASS()
-class UPBMenuSoundsWidgetStyle : public UObject
+class UPBMenuSoundsWidgetStyle : public USlateWidgetStyleContainerBase
 {
 	GENERATED_BODY()
 public:
 };
 
 UCLASS()
-class UPBMenuWidgetStyle : public UObject
+class UPBMenuWidgetStyle : public USlateWidgetStyleContainerBase
 {
 	GENERATED_BODY()
 public:
@@ -18833,7 +18850,7 @@ public:
 };
 
 UCLASS()
-class UPBMeshWidget : public UObject
+class UPBMeshWidget : public UWidget
 {
 	GENERATED_BODY()
 public:
@@ -18903,7 +18920,7 @@ public:
 };
 
 UCLASS()
-class UPBNiagaraPoolManager : public UObject
+class UPBNiagaraPoolManager : public UWorldSubsystem
 {
 	GENERATED_BODY()
 public:
@@ -18953,7 +18970,7 @@ public:
 };
 
 UCLASS()
-class UPBOnlineSessionClient : public UObject
+class UPBOnlineSessionClient : public UOnlineSessionClient
 {
 	GENERATED_BODY()
 public:
@@ -19151,7 +19168,7 @@ public:
 };
 
 UCLASS()
-class UPBOptionsWidgetStyle : public UObject
+class UPBOptionsWidgetStyle : public USlateWidgetStyleContainerBase
 {
 	GENERATED_BODY()
 public:
@@ -19210,7 +19227,7 @@ public:
 };
 
 UCLASS()
-class UPBPartyManager : public UObject
+class UPBPartyManager : public UGameInstanceSubsystem
 {
 	GENERATED_BODY()
 public:
@@ -19235,14 +19252,14 @@ public:
 };
 
 UCLASS()
-class UPBPathFollowingComponent : public UObject
+class UPBPathFollowingComponent : public UPathFollowingComponent
 {
 	GENERATED_BODY()
 public:
 };
 
 UCLASS()
-class UPBPelletManager : public UObject
+class UPBPelletManager : public UWorldSubsystem
 {
 	GENERATED_BODY()
 public:
@@ -19251,7 +19268,7 @@ public:
 };
 
 UCLASS()
-class UPBPersistentUser : public UObject
+class UPBPersistentUser : public USaveGame
 {
 	GENERATED_BODY()
 public:
@@ -19340,7 +19357,7 @@ public:
 };
 
 UCLASS()
-class UPBPlaylistManager : public UObject
+class UPBPlaylistManager : public UGameInstanceSubsystem
 {
 	GENERATED_BODY()
 public:
@@ -19399,7 +19416,7 @@ public:
 };
 
 UCLASS()
-class UPBPrerequisiteManager : public UObject
+class UPBPrerequisiteManager : public UGameInstanceSubsystem
 {
 	GENERATED_BODY()
 public:
@@ -19484,7 +19501,7 @@ public:
 };
 
 UCLASS()
-class UPBProgressionManager : public UObject
+class UPBProgressionManager : public UGameInstanceSubsystem
 {
 	GENERATED_BODY()
 public:
@@ -19594,7 +19611,7 @@ public:
 };
 
 UCLASS()
-class UPBQosManager : public UObject
+class UPBQosManager : public UGameInstanceSubsystem
 {
 	GENERATED_BODY()
 public:
@@ -19623,7 +19640,7 @@ public:
 };
 
 UCLASS()
-class UPBQuestManager : public UObject
+class UPBQuestManager : public UGameInstanceSubsystem
 {
 	GENERATED_BODY()
 public:
@@ -19636,7 +19653,7 @@ public:
 };
 
 UCLASS()
-class UPBRadioButtonPanelWidget : public UObject
+class UPBRadioButtonPanelWidget : public UCanvasPanel
 {
 	GENERATED_BODY()
 public:
@@ -19739,7 +19756,7 @@ public:
 };
 
 UCLASS()
-class UPBReplicationGraph : public UObject
+class UPBReplicationGraph : public UReplicationGraph
 {
 	GENERATED_BODY()
 public:
@@ -19756,7 +19773,7 @@ public:
 };
 
 UCLASS()
-class UPBReplicationGraphNode_AlwaysRelevant_ForConnection : public UObject
+class UPBReplicationGraphNode_AlwaysRelevant_ForConnection : public UReplicationGraphNode
 {
 	GENERATED_BODY()
 public:
@@ -19765,14 +19782,14 @@ public:
 };
 
 UCLASS()
-class UPBReplicationGraphNode_PlayerStateFrequencyLimiter : public UObject
+class UPBReplicationGraphNode_PlayerStateFrequencyLimiter : public UReplicationGraphNode
 {
 	GENERATED_BODY()
 public:
 };
 
 UCLASS()
-class UPBRichTextDecorator_ActionIcon : public UObject
+class UPBRichTextDecorator_ActionIcon : public URichTextBlockDecorator
 {
 	GENERATED_BODY()
 public:
@@ -19881,21 +19898,21 @@ public:
 };
 
 UCLASS()
-class UPBScoreMessage : public UObject
+class UPBScoreMessage : public ULocalMessage
 {
 	GENERATED_BODY()
 public:
 };
 
 UCLASS()
-class UPBScoreboardWidgetStyle : public UObject
+class UPBScoreboardWidgetStyle : public USlateWidgetStyleContainerBase
 {
 	GENERATED_BODY()
 public:
 };
 
 UCLASS()
-class UPBScrollBox : public UObject
+class UPBScrollBox : public UScrollBox
 {
 	GENERATED_BODY()
 public:
@@ -20008,7 +20025,7 @@ public:
 };
 
 UCLASS()
-class UPBShowRoomManager : public UObject
+class UPBShowRoomManager : public UWorldSubsystem
 {
 	GENERATED_BODY()
 public:
@@ -20045,7 +20062,7 @@ public:
 };
 
 UCLASS()
-class UPBSignificanceManager : public UObject
+class UPBSignificanceManager : public USignificanceManager
 {
 	GENERATED_BODY()
 public:
@@ -20265,7 +20282,7 @@ public:
 };
 
 UCLASS()
-class UPBSoundManager : public UObject
+class UPBSoundManager : public UGameInstanceSubsystem
 {
 	GENERATED_BODY()
 public:
@@ -20348,7 +20365,7 @@ public:
 };
 
 UCLASS()
-class UPBSoundNodeVoice : public UObject
+class UPBSoundNodeVoice : public USoundNode
 {
 	GENERATED_BODY()
 public:
@@ -20384,14 +20401,14 @@ public:
 };
 
 UCLASS()
-class UPBSpectatorCameraComponent : public UObject
+class UPBSpectatorCameraComponent : public UCameraComponent
 {
 	GENERATED_BODY()
 public:
 };
 
 UCLASS()
-class UPBSphereComponent : public UObject
+class UPBSphereComponent : public USphereComponent
 {
 	GENERATED_BODY()
 public:
@@ -20570,7 +20587,7 @@ public:
 };
 
 UCLASS()
-class UPBStaticMeshComponent : public UObject
+class UPBStaticMeshComponent : public UStaticMeshComponent
 {
 	GENERATED_BODY()
 public:
@@ -20586,7 +20603,7 @@ public:
 };
 
 UCLASS()
-class UPBStoreManagerV2 : public UObject
+class UPBStoreManagerV2 : public UGameInstanceSubsystem
 {
 	GENERATED_BODY()
 public:
@@ -20679,7 +20696,7 @@ public:
 };
 
 UCLASS()
-class UPBTeamManager : public UObject
+class UPBTeamManager : public UWorldSubsystem
 {
 	GENERATED_BODY()
 public:
@@ -20692,7 +20709,7 @@ public:
 };
 
 UCLASS()
-class UPBThreatSystem : public UObject
+class UPBThreatSystem : public UWorldSubsystem
 {
 	GENERATED_BODY()
 public:
@@ -20757,7 +20774,7 @@ public:
 };
 
 UCLASS()
-class UPBTransformComponent : public UObject
+class UPBTransformComponent : public USplineComponent
 {
 	GENERATED_BODY()
 public:
@@ -20793,7 +20810,7 @@ public:
 };
 
 UCLASS()
-class UPBTrophyManager : public UObject
+class UPBTrophyManager : public UGameInstanceSubsystem
 {
 	GENERATED_BODY()
 public:
@@ -20839,7 +20856,7 @@ public:
 };
 
 UCLASS()
-class UPBUserManager : public UObject
+class UPBUserManager : public UGameInstanceSubsystem
 {
 	GENERATED_BODY()
 public:
@@ -20976,7 +20993,7 @@ public:
 };
 
 UCLASS()
-class UPBWeaponPartManager : public UObject
+class UPBWeaponPartManager : public UGameInstanceSubsystem
 {
 	GENERATED_BODY()
 public:
@@ -21112,7 +21129,7 @@ public:
 };
 
 UCLASS()
-class UPBWorldManagerV2 : public UObject
+class UPBWorldManagerV2 : public UWorldSubsystem
 {
 	GENERATED_BODY()
 public:
@@ -21199,7 +21216,7 @@ public:
 };
 
 UCLASS()
-class UProjectBoundaryUserSettings : public UObject
+class UProjectBoundaryUserSettings : public UGameUserSettings
 {
 	GENERATED_BODY()
 public:
@@ -21430,7 +21447,7 @@ public:
 };
 
 UCLASS()
-class URayProjectileManager : public UObject
+class URayProjectileManager : public UWorldSubsystem
 {
 	GENERATED_BODY()
 public:
@@ -21441,7 +21458,7 @@ public:
 };
 
 UCLASS()
-class USoundNodeLocalPlayer : public UObject
+class USoundNodeLocalPlayer : public USoundNode
 {
 	GENERATED_BODY()
 public:
