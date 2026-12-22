@@ -138,3 +138,47 @@ public:
 	void PlaySound(APBCapturableZoneV2* InZone);
 	void ExecuteUbergraph_PBGameState_Hardcore_BP(int32 EntryPoint);
 };
+
+
+// ---------------------------------------------------------------------------------------------
+// APBGameState_Capture_BP_C (parent PBGameState_BP_C; 10 bytecode functions).
+// entries: 2238 ReceiveBeginPlay / 2253 K2_RoundHasStarted / 2278 K2_RoundHasEnded /
+//          2303 CustomEvent_1(Zone) [UpdateZoneStatusEvent handler].
+// Sources: Online/GameState/PBGameState_Capture_BP.uasset (offs2/conv_PBGameState_Capture_BP_C.txt).
+// ---------------------------------------------------------------------------------------------
+extern int32 GPBCoreRecompNormalScoringCalls;
+
+UCLASS()
+class APBGameState_Capture_BP_C : public APBGameState_BP_C
+{
+	GENERATED_BODY()
+
+public:
+	APBCapturableZoneV2* K2Node_CustomEvent_Zone = nullptr;
+
+	// BP persistent vars (used across the zone-status state machine blocks)
+	bool OnceTakedZone = false;
+	FString EventName_Prefix;
+	FString EventName_Suffix;
+	FString EventType;
+
+	virtual void BeginPlay() override;             // ReceiveBeginPlay -> 2238
+	virtual void K2_RoundHasStarted() override;    // 2253
+	virtual void K2_RoundHasEnded() override;      // 2278
+
+	UFUNCTION(BlueprintCallable, Category = "PBRecomp")
+	void CustomEvent_1(APBCapturableZoneV2* Zone);   // -> 2303 (UpdateZoneStatusEvent handler)
+
+	// K2_SetRoundEventTimer binds by name -> these three must be UFUNCTION with the BP names
+	UFUNCTION(BlueprintCallable, Category = "PBRecomp")
+	void ScoringSpreeUIShow();
+	UFUNCTION(BlueprintCallable, Category = "PBRecomp")
+	void EnterScoringSpree();
+	UFUNCTION(BlueprintCallable, Category = "PBRecomp")
+	void EndScoringSpree();
+
+	void ScoringSpreeTimer();
+	void TryToProhibitPlayersFromJoiningTheMatch();
+	void Try_to_Play_All_Zone_Are_Captured_Sound(FName SoundName, bool& PlayedSound);
+	void ExecuteUbergraph_PBGameState_Capture_BP(int32 EntryPoint);
+};

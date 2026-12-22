@@ -11247,6 +11247,12 @@ class APBLauncher : public APBAttachables
 	GENERATED_BODY()
 public:
 
+
+
+	// ---- PBRecomp native complex-batch1 (task-11 r36) ----
+	FPBLauncherNetworkConfig SavedData;   // native 0x280 (16B = ID+SkinID FName pairs, 0x18191A0)
+	FPBLauncherNetworkConfig GetSavedData() const;
+	// ---- end PBRecomp native complex-batch1 (task-11 r36) ----
 	// ---- PBRecomp native getters (task-11 r32) ----
 	bool IsDeloyingOrDeployed();
 	bool IsDeploying();
@@ -11529,6 +11535,12 @@ class APBCharacter : public ACharacter
 public:
 
 
+
+
+	// ---- PBRecomp native complex-batch1 (task-11 r36) ----
+	TArray<APBInteractibleObjectBase*> GetInteractibleObjectArray() const;
+	TArray<APBWeapon*> GetWeaponArray() const;
+	// ---- end PBRecomp native complex-batch1 (task-11 r36) ----
 	// ---- PBRecomp native round34 (task-11) ----
 	// native offsets: CurrentCaughtData 0x11b8 (CaughtObjectType 0x11e0); GamepadRotateInput 0xb50;
 	// AxisInputToController 0xb5c; AnimSimulateMovementInput 0xc04; MovementInput 0xbf8;
@@ -12035,6 +12047,13 @@ class APBDisplayActor : public AActor
 {
 	GENERATED_BODY()
 public:
+
+
+	// ---- PBRecomp native complex-batch1 (task-11 r36) ----
+	bool bReserveFlag;   // native 0x288 (ClearReserveFlag=0 / MarkReserveFlag=1, 0x17DA9D0/0x17DABE0; schema missing -> port name)
+	void ClearReserveFlag();
+	void MarkReserveFlag();
+	// ---- end PBRecomp native complex-batch1 (task-11 r36) ----
 	UPROPERTY(EditAnywhere)
 	TMap<FName, APBDisplayActor*> ChildDisplayActorMap;
 	UPROPERTY(EditAnywhere)
@@ -12378,6 +12397,9 @@ public:
 
 	// ---- bp-a (task-9) r3: GameState BP children surface (SDK: void APBGameMode::DoubleScoring()) ----
 	virtual void DoubleScoring();
+
+	// ---- bp-a (task-9) r6: Capture GameState surface (SDK 1064) ----
+	virtual void NormalScoring();
 };
 
 UCLASS()
@@ -12448,6 +12470,11 @@ class APBGameState : public AGameState
 	GENERATED_BODY()
 public:
 
+
+
+	// ---- PBRecomp native complex-batch1 (task-11 r36) ----
+	TArray<FPBTeamMemberIconInfo> GetMemberIconList() const;
+	// ---- end PBRecomp native complex-batch1 (task-11 r36) ----
 	// ---- PBRecomp native getters (task-11 r32) ----
 	EPBGameMode GetCurrentGameModeEnum();
 	int32 GetMatchGoalScore();
@@ -13451,6 +13478,12 @@ class APBRayProjectile : public APBProjectileBase
 {
 	GENERATED_BODY()
 public:
+
+
+	// ---- PBRecomp native complex-batch1 (task-11 r36) ----
+	FTransform MuzzleWorldTransform;   // native 0x260 (3x movups 0x260/0x270/0x280, 0x185A150; schema missing -> method-derived port name)
+	FTransform GetMuzzleWorldTransform() const;
+	// ---- end PBRecomp native complex-batch1 (task-11 r36) ----
 	UPROPERTY(EditAnywhere)
 	float AimTraceLength;
 	UPROPERTY(EditAnywhere)
@@ -13692,6 +13725,12 @@ class APBTankBase : public APBInteractibleObjectBase
 {
 	GENERATED_BODY()
 public:
+
+
+	// ---- PBRecomp native complex-batch1 (task-11 r36) ----
+	FTransform InitialTransform;   // native 0x310 (3x movups 0x310/0x320/0x330, 0x18778B0)
+	FTransform GetInitialTransform() const;
+	// ---- end PBRecomp native complex-batch1 (task-11 r36) ----
 	UPROPERTY(EditAnywhere)
 	UObject* MainComponent;
 	UPROPERTY(EditAnywhere)
@@ -16095,6 +16134,11 @@ class UPBDataTableManager : public UObject
 {
 	GENERATED_BODY()
 public:
+
+
+	// ---- PBRecomp native complex-batch1 (task-11 r36) ----
+	TArray<FName> GetDefaultCharacterDefinitionTableIDScope() const;
+	// ---- end PBRecomp native complex-batch1 (task-11 r36) ----
 	UPROPERTY(EditAnywhere)
 	TSoftObjectPtr<UDataTable> ItemTypeMappingDataTable;
 	UPROPERTY(EditAnywhere)
@@ -17175,6 +17219,11 @@ class UPBFlippingBook : public UObject
 	GENERATED_BODY()
 public:
 
+
+
+	// ---- PBRecomp native complex-batch1 (task-11 r36) ----
+	TArray<UObject*> GetBookItems() const;
+	// ---- end PBRecomp native complex-batch1 (task-11 r36) ----
 	// ---- PBRecomp native getters (task-11 r32) ----
 	bool IsFirstPage();
 	// ---- end PBRecomp native getters (task-11 r32) ----
@@ -19206,6 +19255,12 @@ class UPBPersistentUser : public UObject
 {
 	GENERATED_BODY()
 public:
+
+
+	// ---- PBRecomp native complex-batch1 (task-11 r36) ----
+	bool bDirty;   // native 0x44 (SetDirty: mov byte[rcx+0x44],1; 0x1843DA0; schema missing -> port name)
+	void SetDirty();
+	// ---- end PBRecomp native complex-batch1 (task-11 r36) ----
 	UPROPERTY(EditAnywhere)
 	bool bIsFirstEnterGame;
 	UPROPERTY(EditAnywhere)
@@ -21062,6 +21117,15 @@ class UPBWorldManagerV2 : public UObject
 	GENERATED_BODY()
 public:
 
+
+
+	// ---- PBRecomp native complex-batch1 (task-11 r36) ----
+	TArray<AActor*> GetCarriedComponentArray() const;
+	TArray<APBCarriedObject*> GetCarriedObjectArray() const;
+	TArray<APBFlagBase*> GetFlagBaseArray() const;
+	TArray<APBTeamStart*> GetTeamStartSpotArray() const;
+	TArray<APBTeamStartZone*> GetTeamStartZoneArray() const;
+	// ---- end PBRecomp native complex-batch1 (task-11 r36) ----
 	// ---- PBRecomp native getters (task-11 r32) ----
 	AActor* GetOutboundPawn();
 	// ---- end PBRecomp native getters (task-11 r32) ----
@@ -21095,6 +21159,10 @@ public:
 	// ---- bp-a (task-9): GameMode BP cluster dependencies (SDK decls) ----
 	TArray<APBCapturableZoneV2*> GetCapturableZoneArray() const;
 
+
+	// ---- bp-a (task-9) r6: Capture GameState surface (SDK 25164/25165) ----
+	bool CheckIsAllZonesCapturedByAlly() const;
+	bool CheckIsAllZonesCapturedByEnemy() const;
 };
 
 UCLASS()

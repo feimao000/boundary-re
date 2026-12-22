@@ -8,6 +8,9 @@
 #include "Kismet/KismetMathLibrary.h"
 #include "Kismet/KismetSystemLibrary.h"
 #include "TimerManager.h"
+#include "UObject/UnrealType.h"
+#include "Blueprint/UserWidget.h"
+#include "Blueprint/WidgetBlueprintLibrary.h"
 #include "PBCoreRecompGameModes.h"
 #include "PBRecompFLPlaySoundFunction.h"
 
@@ -713,4 +716,308 @@ void APBGameState_Hardcore_BP_C::PlaySound(APBCapturableZoneV2* InZone)
 void APBGameState_Hardcore_BP_C::ExecuteUbergraph_PBGameState_Hardcore_BP(int32 EntryPoint)
 {
 	PBConquestUbergraph(this, EntryPoint, K2Node_CustomEvent_Zone, K2Node_CustomEvent_Zone_2, K2Node_CustomEvent_bIsActive);
+}
+
+
+// =============================================================================================
+// Capture GameState cluster (r6):
+//   native surface: APBGameMode::NormalScoring(), UPBWorldManagerV2::CheckIsAllZonesCapturedByAlly/Enemy
+// =============================================================================================
+int32 GPBCoreRecompNormalScoringCalls = 0;
+
+void APBGameMode::NormalScoring()
+{
+	// TODO(native): real APBGameMode::NormalScoring body not reconstructed; record trace.
+	++GPBCoreRecompNormalScoringCalls;
+	UE_LOG(LogPBCoreGameStateChildren, Verbose, TEXT("APBGameMode::NormalScoring()"));
+}
+
+bool UPBWorldManagerV2::CheckIsAllZonesCapturedByAlly() const
+{
+	// TODO(native): real predicate (are all capturable zones captured by the local player's camp) not
+	// reconstructed -> conservative false (BP: Try_to_Play_All_Zone_Are_Captured_Sound then falls through).
+	return false;
+}
+
+bool UPBWorldManagerV2::CheckIsAllZonesCapturedByEnemy() const
+{
+	// TODO(native): real predicate not reconstructed -> conservative false.
+	return false;
+}
+
+namespace
+{
+	UClass* PBCaptureFindWidgetClass(const TCHAR* Path)
+	{
+		return LoadObject<UClass>(nullptr, Path, nullptr, LOAD_NoWarn | LOAD_Quiet);
+	}
+
+	// BP: ScoringSpreeNotify_C.OriginalTheTimeOfScoringSpree = 15.0f (UI BP class not C++ yet -> by reflection).
+	void PBCaptureSetFloatProperty(UObject* Obj, FName Name, float Value)
+	{
+		if (!Obj) return;
+		if (FFloatProperty* Prop = FindFProperty<FFloatProperty>(Obj->GetClass(), Name))
+		{
+			Prop->SetPropertyValue_InContainer(Obj, Value);
+		}
+	}
+
+	// BP: Format(text " {EventType}{Event_Prefix}{Zone}{Event_Suffix}" ...) -- leading space is verbatim
+	// from the bytecode's format literal.
+	FString PBCaptureFormatEventName(const FString& InEventType, const FString& InPrefix, const FString& InZoneName, const FString& InSuffix)
+	{
+		FString S = FString(TEXT(" {EventType}{Event_Prefix}{Zone}{Event_Suffix}"));
+		S = S.Replace(TEXT("{EventType}"), *InEventType);
+		S = S.Replace(TEXT("{Event_Prefix}"), *InPrefix);
+		S = S.Replace(TEXT("{Zone}"), *InZoneName);
+		S = S.Replace(TEXT("{Event_Suffix}"), *InSuffix);
+		return S;
+	}
+}
+
+// =============================================================================================
+// APBGameState_Capture_BP_C  (parent PBGameState_BP_C; 92-stmt ubergraph + 6 helper bodies)
+// =============================================================================================
+void APBGameState_Capture_BP_C::BeginPlay()
+{
+	Super::BeginPlay();   // AActor::BeginPlay + base ReceiveBeginPlay (1217)
+	ExecuteUbergraph_PBGameState_Capture_BP(2238);
+}
+
+void APBGameState_Capture_BP_C::K2_RoundHasStarted()
+{
+	ExecuteUbergraph_PBGameState_Capture_BP(2253);
+}
+
+void APBGameState_Capture_BP_C::K2_RoundHasEnded()
+{
+	ExecuteUbergraph_PBGameState_Capture_BP(2278);
+}
+
+void APBGameState_Capture_BP_C::CustomEvent_1(APBCapturableZoneV2* Zone)
+{
+	K2Node_CustomEvent_Zone = Zone;
+	ExecuteUbergraph_PBGameState_Capture_BP(2303);
+}
+
+void APBGameState_Capture_BP_C::ScoringSpreeUIShow()
+{
+	bool CallFunc_IsDedicatedServer_ReturnValue = false;
+	CallFunc_IsDedicatedServer_ReturnValue = UKismetSystemLibrary::IsDedicatedServer(this);
+	if (!CallFunc_IsDedicatedServer_ReturnValue) goto L_40;
+	goto L_224;
+L_40:
+	{
+		// BP: Create(this, ScoringSpreeNotify_C, nullptr) -- UI BP (bp-b scope, not C++ yet) -> dynamic lookup.
+		UClass* Cls = PBCaptureFindWidgetClass(TEXT("/Game/Online/GameModeTestAssets/ScoringSpreeNotify.ScoringSpreeNotify_C"));
+		UUserWidget* W = Cls ? UWidgetBlueprintLibrary::Create(this, Cls, nullptr) : nullptr;
+		if (!W) goto L_224;   // BP: IsValid(Create(...)) guard
+		PBCaptureSetFloatProperty(W, FName(TEXT("OriginalTheTimeOfScoringSpree")), 15.0f);
+		if (UPBUserWidget* PUW = Cast<UPBUserWidget>(W))
+		{
+			PUW->PBAddWidgetToViewport(EWidgetContainerType::HUD, 0);
+		}
+	}
+L_224:
+	return;
+}
+
+void APBGameState_Capture_BP_C::EnterScoringSpree()
+{
+	// BP: dyncast<PBGameMode>(AuthorityGameMode) -> DoubleScoring()
+	APBGameMode* GM = Cast<APBGameMode>(GetWorld() ? GetWorld()->GetAuthGameMode() : nullptr);
+	if (GM)
+	{
+		GM->DoubleScoring();
+	}
+}
+
+void APBGameState_Capture_BP_C::EndScoringSpree()
+{
+	// BP: dyncast<PBGameMode>(AuthorityGameMode) -> NormalScoring()
+	APBGameMode* GM = Cast<APBGameMode>(GetWorld() ? GetWorld()->GetAuthGameMode() : nullptr);
+	if (GM)
+	{
+		GM->NormalScoring();
+	}
+}
+
+void APBGameState_Capture_BP_C::ScoringSpreeTimer()
+{
+	K2_SetRoundEventTimer(this, FString(TEXT("ScoringSpreeUIShow")), 45.0f, false, 0.0f, 0.0f);
+	K2_SetRoundEventTimer(this, FString(TEXT("EnterScoringSpree")), 60.0f, false, 0.0f, 0.0f);
+	K2_SetRoundEventTimer(this, FString(TEXT("EndScoringSpree")), 120.0f, false, 0.0f, 0.0f);
+}
+
+void APBGameState_Capture_BP_C::TryToProhibitPlayersFromJoiningTheMatch()
+{
+	// Same body as APBGameState_Rush_BP_C::TryToProhibitPlayersFromJoiningTheMatch (841B, identical bytecode).
+	bool CallFunc_IsServer_ReturnValue = false;
+	bool CallFunc_IsLastRound_bIsLastRound = false;
+	FPBRoundRuleSetting CallFunc_GetCurrentRoundRuleSetting_ReturnValue;
+	int32 CallFunc_Subtract_IntInt_ReturnValue = 0;
+	int32 CallFunc_Max_ReturnValue = 0;
+	float CallFunc_Conv_IntToFloat_ReturnValue = 0.0f;
+	FTimerHandle CallFunc_K2_SetRoundEventTimer_ReturnValue;
+
+	CallFunc_IsServer_ReturnValue = UKismetSystemLibrary::IsServer(this);
+	if (!(CallFunc_IsServer_ReturnValue)) goto L_321;
+	IsLastRound(&CallFunc_IsLastRound_bIsLastRound);
+	if (!(CallFunc_IsLastRound_bIsLastRound)) goto L_321;
+	CallFunc_GetCurrentRoundRuleSetting_ReturnValue = UPBGameplayStatics::GetCurrentRoundRuleSetting(this);
+	CallFunc_Subtract_IntInt_ReturnValue = UKismetMathLibrary::Subtract_IntInt(CallFunc_GetCurrentRoundRuleSetting_ReturnValue.RoundTime, 180);
+	CallFunc_Max_ReturnValue = FMath::Max(CallFunc_Subtract_IntInt_ReturnValue, 0);
+	CallFunc_Conv_IntToFloat_ReturnValue = (float)CallFunc_Max_ReturnValue;
+	CallFunc_K2_SetRoundEventTimer_ReturnValue = K2_SetRoundEventTimer(this, FString(TEXT("Prohibit Players from Joining the Match")), CallFunc_Conv_IntToFloat_ReturnValue, false, 0.0f, 0.0f);
+L_321:
+	return;
+}
+
+void APBGameState_Capture_BP_C::Try_to_Play_All_Zone_Are_Captured_Sound(FName SoundName, bool& PlayedSound)
+{
+	UPBWorldManagerV2* WM = GPBCoreRecompWorldManagerFixture;
+	if (WM && WM->CheckIsAllZonesCapturedByAlly())
+	{
+		PBStateSound(SoundName, this);
+		PlayedSound = true;
+		return;
+	}
+	if (WM && WM->CheckIsAllZonesCapturedByEnemy())
+	{
+		PBStateSound(SoundName, this);
+		PlayedSound = true;
+		return;
+	}
+	PlayedSound = false;
+	return;
+}
+
+void APBGameState_Capture_BP_C::ExecuteUbergraph_PBGameState_Capture_BP(int32 EntryPoint)
+{
+	FScriptDelegate K2Node_CreateDelegate_OutputDelegate;
+	TArray<int32> FlowStack;
+	int32 FlowPC = EntryPoint;
+	FlowStack.Push(2327);
+	goto Dispatch;
+
+Dispatch:
+	switch (FlowPC)
+	{
+	case 15: goto L_15;
+	case 145: goto L_145;
+	case 1877: goto L_1877;
+	case 2095: goto L_2095;
+	case 2238: goto L_2238;
+	case 2253: goto L_2253;
+	case 2278: goto L_2278;
+	case 2303: goto L_2303;
+	case 2327: goto L_2327;
+	default: return;
+	}
+
+L_15:
+	if (PBGameplayEventManager)
+	{
+		K2Node_CreateDelegate_OutputDelegate.BindUFunction(this, FName(TEXT("CustomEvent_1")));
+		PBGameplayEventManager->UpdateZoneStatusEvent.Add(K2Node_CreateDelegate_OutputDelegate);
+	}
+	if (FlowStack.Num() > 0) { FlowPC = FlowStack.Pop(); goto Dispatch; }
+	return;
+
+L_110:
+	if (!HasAuthority()) goto L_15;
+	if (FlowStack.Num() > 0) { FlowPC = FlowStack.Pop(); goto Dispatch; }
+	return;
+
+L_145:
+	// BP switch on Zone->ZoneStatus (EPBZoneStatus): CAPTURING=1, DEFFEND=3, CONTESTED=4, CAPTURED=5, BEINGCAPTURED=6
+	if (!K2Node_CustomEvent_Zone) { if (FlowStack.Num() > 0) { FlowPC = FlowStack.Pop(); goto Dispatch; } return; }
+	switch ((uint8)K2Node_CustomEvent_Zone->ZoneStatus)
+	{
+	case 1: goto L_481;
+	case 3: goto L_1807;
+	case 4: goto L_1964;
+	case 5: goto L_2015;
+	case 6: goto L_2182;
+	default: if (FlowStack.Num() > 0) { FlowPC = FlowStack.Pop(); goto Dispatch; } return;
+	}
+
+L_481:
+	EventName_Prefix = FString(TEXT("Taking"));
+	EventName_Suffix = FString(TEXT("Point"));
+	goto L_532;
+
+L_1807:
+	FlowStack.Push(1877);
+	OnceTakedZone = true;
+	EventName_Prefix = FString(TEXT("Took"));
+	EventName_Suffix = FString(TEXT("Point"));
+	goto L_532;
+
+L_1877:
+	{
+		bool PlayedSound_2 = false;
+		Try_to_Play_All_Zone_Are_Captured_Sound(FName(TEXT("Commander_AllPointTook")), PlayedSound_2);
+	}
+	UFL_PlaySoundFunction_C::TriggerEventUISound(FName(TEXT("UI_PointTook")), this);
+	if (FlowStack.Num() > 0) { FlowPC = FlowStack.Pop(); goto Dispatch; }
+	return;
+
+L_1964:
+	PBStateSound(FName(TEXT("Commander_PointIsStalemating")), this);
+	if (FlowStack.Num() > 0) { FlowPC = FlowStack.Pop(); goto Dispatch; }
+	return;
+
+L_2015:
+	FlowStack.Push(2095);
+	if (!OnceTakedZone) { FlowPC = FlowStack.Pop(); goto Dispatch; }
+	OnceTakedZone = false;
+	EventName_Prefix = FString(TEXT("Lost"));
+	EventName_Suffix = FString(TEXT("Point"));
+	goto L_532;
+
+L_2095:
+	{
+		bool PlayedSound = false;
+		Try_to_Play_All_Zone_Are_Captured_Sound(FName(TEXT("Commander_AllPointLost")), PlayedSound);
+	}
+	UFL_PlaySoundFunction_C::TriggerEventUISound(FName(TEXT("UI_PointLost")), this);
+	if (FlowStack.Num() > 0) { FlowPC = FlowStack.Pop(); goto Dispatch; }
+	return;
+
+L_2182:
+	EventName_Prefix = FString(TEXT("Losing"));
+	EventName_Suffix = FString(TEXT("Point"));
+	goto L_532;
+
+L_532:
+	EventType = FString(TEXT("Commander_"));
+	{
+		const FString ZoneName = K2Node_CustomEvent_Zone ? K2Node_CustomEvent_Zone->ZoneName : FString();
+		PBStateSound(FName(*PBCaptureFormatEventName(EventType, EventName_Prefix, ZoneName, EventName_Suffix)), this);
+	}
+	if (FlowStack.Num() > 0) { FlowPC = FlowStack.Pop(); goto Dispatch; }
+	return;
+
+L_2238:
+	// BP: ReceiveBeginPlay() -- parent ReceiveBeginPlay already ran via Super::BeginPlay() in BeginPlay().
+	goto L_110;
+
+L_2253:
+	APBGameState_BP_C::K2_RoundHasStarted();
+	TryToProhibitPlayersFromJoiningTheMatch();
+	if (FlowStack.Num() > 0) { FlowPC = FlowStack.Pop(); goto Dispatch; }
+	return;
+
+L_2278:
+	APBGameState_BP_C::K2_RoundHasEnded();
+	EndScoringSpree();
+	if (FlowStack.Num() > 0) { FlowPC = FlowStack.Pop(); goto Dispatch; }
+	return;
+
+L_2303:
+	goto L_145;
+
+L_2327:
+	return;
 }

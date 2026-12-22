@@ -137,6 +137,7 @@ extern bool PBRecompNativeGettersBatchSelfTest(UWorld* W, FString& Out);
 extern bool PBRecompNativeRound33SelfTest(UWorld* W, FString& Out);
 extern bool PBRecompNativeRound34SelfTest(UWorld* W, FString& Out);
 extern bool PBRecompNativeOptionsApplySelfTest(UWorld* W, FString& Out);
+extern bool PBRecompNativeComplexBatchSelfTest(UWorld* W, FString& Out);
 extern int32 GPBRecompExitTutorialPopUpCalls;
 extern int32 GPBRecompSettingTrySaveCalls;
 extern int32 GPBRecompFreeCamEnterCalls;
@@ -716,6 +717,13 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 					const bool bR35OK = PBRecompNativeOptionsApplySelfTest(W, R35Log);
 					Out += R35Log;
 					if (!bR35OK) ++Fail;
+				}
+				// ---- native round36 (task-11): complex getter batch1 (PBRecompNativeComplexBatch.cpp) ----
+				{
+					FString R36Log;
+					const bool bR36OK = PBRecompNativeComplexBatchSelfTest(W, R36Log);
+					Out += R36Log;
+					if (!bR36OK) ++Fail;
 				}
 				// native round14: HandleLeaveOptionList (0x16CDAB0) == jmp TrySave body (0x16F88E0)
 				bool bLeaveOptionOK = false;
@@ -2471,6 +2479,88 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 								bActiveEarly ? 1 : 0, bInactive ? 1 : 0, bHiddenNoSound ? 1 : 0, bHCLosing ? 1 : 0, bHCInactive ? 1 : 0, bWinnerPlaceholder ? 1 : 0, bShow ? 1 : 0);
 						}
 						if (!bCQOK) ++Fail;
+					}
+					// --- APBGameState_Capture_BP_C (GameState child: entries 2238/2253/2278/2303 + ScoringSpree helpers) ---
+					{
+						bool bCapGSOK = false;
+						APBGameState_Capture_BP_C* CAP = W->SpawnActor<APBGameState_Capture_BP_C>();
+						if (CAP)
+						{
+							UPBGameplayEventManager* CapEM = NewObject<UPBGameplayEventManager>(CAP);
+							CAP->PBGameplayEventManager = CapEM;
+
+							APBCapturableZoneV2* ZC = CoreZone1;
+							ZC->ZoneName = FString(TEXT("A"));
+							ZC->bIsShown = true;
+
+							// K2_RoundHasStarted -> child 2253 -> parent 1296 (RemainingTimeUpdatedEvent.Add) + TryToProhibit (IsServer false)
+							CAP->K2_RoundHasStarted();
+							const bool bStarted = (CapEM->RemainingTimeUpdatedEvent.Num() == 1);
+
+							// CustomEvent_1(Zone) -> 2303 -> 145 switch on ZoneStatus -> formatted " Commander_<Prefix><Zone>Point"
+							// (leading space is verbatim from the BP Format literal)
+							const FName ExpTaking(TEXT(" Commander_TakingAPoint"));
+							const FName ExpTook(TEXT(" Commander_TookAPoint"));
+							const FName ExpLost(TEXT(" Commander_LostAPoint"));
+							const FName ExpLosing(TEXT(" Commander_LosingAPoint"));
+							GPBCoreRecompStateSoundCalls = 0; GPBCoreRecompLastStateSoundName = NAME_None;
+							ZC->ZoneStatus = EPBZoneStatus::CAPTURING;
+							CAP->CustomEvent_1(ZC);
+							const bool bTaking = (GPBCoreRecompStateSoundCalls == 1) && (GPBCoreRecompLastStateSoundName == ExpTaking);
+							GPBCoreRecompStateSoundCalls = 0;
+							ZC->ZoneStatus = EPBZoneStatus::DEFFEND;
+							CAP->CustomEvent_1(ZC);
+							const bool bTook = (GPBCoreRecompStateSoundCalls == 1) && (GPBCoreRecompLastStateSoundName == ExpTook) && (CAP->OnceTakedZone == true);
+							GPBCoreRecompStateSoundCalls = 0;
+							ZC->ZoneStatus = EPBZoneStatus::CONTESTED;
+							CAP->CustomEvent_1(ZC);
+							const bool bStalemate = (GPBCoreRecompStateSoundCalls == 1) && (GPBCoreRecompLastStateSoundName == FName(TEXT("Commander_PointIsStalemating")));
+							GPBCoreRecompStateSoundCalls = 0;
+							ZC->ZoneStatus = EPBZoneStatus::BEINGCAPTURED;
+							CAP->CustomEvent_1(ZC);
+							const bool bLosing = (GPBCoreRecompStateSoundCalls == 1) && (GPBCoreRecompLastStateSoundName == ExpLosing);
+							GPBCoreRecompStateSoundCalls = 0;
+							ZC->ZoneStatus = EPBZoneStatus::CAPTURED;   // OnceTakedZone true -> Lost<Zone>Point + OnceTakedZone=false
+							CAP->CustomEvent_1(ZC);
+							const bool bLost = (GPBCoreRecompStateSoundCalls == 1) && (GPBCoreRecompLastStateSoundName == ExpLost) && (CAP->OnceTakedZone == false);
+							GPBCoreRecompStateSoundCalls = 0;
+							CAP->CustomEvent_1(ZC);                     // OnceTakedZone false -> skips per-zone sound (L_2095 only)
+							const bool bCapturedAgainNoSound = (GPBCoreRecompStateSoundCalls == 0);
+							GPBCoreRecompStateSoundCalls = 0;
+							ZC->ZoneStatus = EPBZoneStatus::CAPTURE;    // 0 = other -> Pop, no sound
+							CAP->CustomEvent_1(ZC);
+							const bool bOtherNoSound = (GPBCoreRecompStateSoundCalls == 0);
+
+							// ScoringSpreeTimer -> 3 K2_SetRoundEventTimer calls ("ScoringSpreeUIShow" 45 / "EnterScoringSpree" 60 / "EndScoringSpree" 120)
+							GPBCoreRecompRoundEventTimerCalls = 0; GPBCoreRecompLastRoundEventTimerName.Empty();
+							CAP->ScoringSpreeTimer();
+							const bool bTimer3 = (GPBCoreRecompRoundEventTimerCalls == 3) && (GPBCoreRecompLastRoundEventTimerName == FString(TEXT("EndScoringSpree")));
+							// ScoringSpreeUIShow: non-dedicated + dynamic widget class null -> safe
+							CAP->ScoringSpreeUIShow();
+							// Enter/EndScoringSpree: world has no GameMode -> no-op; NormalScoring trace via APBGameMode directly
+							GPBCoreRecompNormalScoringCalls = 0;
+							CAP->EnterScoringSpree();
+							CAP->EndScoringSpree();
+							const bool bNoGM = (GPBCoreRecompNormalScoringCalls == 0);
+							APBGameMode_BP_C* GMDummy2 = NewObject<APBGameMode_BP_C>(GetTransientPackage(), NAME_None, RF_Transient);
+							if (GMDummy2) { GMDummy2->NormalScoring(); }
+							const bool bNormalScoringTrace = (GPBCoreRecompNormalScoringCalls == 1);
+							// Try_to_Play_All_Zone_Are_Captured_Sound: ally/enemy predicates placeholder false -> PlayedSound=false, no sound
+							GPBCoreRecompStateSoundCalls = 0;
+							bool bPlayed = true;
+							CAP->Try_to_Play_All_Zone_Are_Captured_Sound(FName(TEXT("X")), bPlayed);
+							const bool bAllZoneFalse = (bPlayed == false) && (GPBCoreRecompStateSoundCalls == 0);
+							// TryToProhibit direct: IsServer false -> no timer
+							const int32 TBefore = GPBCoreRecompRoundEventTimerCalls;
+							CAP->TryToProhibitPlayersFromJoiningTheMatch();
+							const bool bPNoTimer = (GPBCoreRecompRoundEventTimerCalls == TBefore);
+
+							bCapGSOK = bStarted && bTaking && bTook && bStalemate && bLosing && bLost && bCapturedAgainNoSound && bOtherNoSound && bTimer3 && bNoGM && bNormalScoringTrace && bAllZoneFalse && bPNoTimer;
+							Out += FString::Printf(TEXT("WORLD bp-a GameState_Capture started=%d sounds taking=%d took=%d stalemate=%d losing=%d lost=%d captured-again-nosnd=%d other-nosnd=%d ScoringSpree-timers=%d noGM=%d NormalScoring(trace)=%d allzone-false=%d prohibit-notimer=%d (want all 1)\n"),
+								bStarted ? 1 : 0, bTaking ? 1 : 0, bTook ? 1 : 0, bStalemate ? 1 : 0, bLosing ? 1 : 0, bLost ? 1 : 0,
+								bCapturedAgainNoSound ? 1 : 0, bOtherNoSound ? 1 : 0, bTimer3 ? 1 : 0, bNoGM ? 1 : 0, bNormalScoringTrace ? 1 : 0, bAllZoneFalse ? 1 : 0, bPNoTimer ? 1 : 0);
+						}
+						if (!bCapGSOK) ++Fail;
 					}
 				}
 				// ===== end bp-a assertions =====

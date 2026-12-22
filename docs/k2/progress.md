@@ -2045,3 +2045,12 @@ MaxAirTightnessPtr、AirTightnessPercentageFactor、WeaponPartMgr、CurrentBGMus
   占位盒仅用于未解析类。实测：Tutorial_Combat 12 组 → SceneBatch **37,513/37,513 展开**，GLB 7.18 MB，exit 0。
 - 意义：BP ISM 离线巡检拿到**真实网格**；同时网格解析表打通了「引擎内落地」的最后一环依赖
   （rebuild_in_ue 可按表 spawn ISMC——待额度恢复后作为 levels 下一批任务）。
+
+
+## round 39（2026-12-22）· BP 复杂类转写启动（bp-a）
+
+- **`APBGameState_Capture_BP_C`（10 函数）**：`PBCoreRecompGameStateChildren.*` + PBGenerated r6（`APBGameMode::NormalScoring()`、`UPBWorldManagerV2::CheckIsAllZonesCapturedByAlly/Enemy`）；
+  92 语句 FlowStack ubergraph + ScoringSpree（ScoringSpreeUIShow/Enter/End/Timer，动态 `ScoringSpreeNotify_C`）+ ZoneStatus 音效状态机（Taking/Took/Lost/Losing/Stalemate/AllPointTook/AllPointLost）。
+  UBT exit 0（`-ForceHeaderGeneration`）+ `-world -lp` smoke **RESULT 0 fail**（bp-a 16 行断言全 1，native round32–36 全 0 failed；日志 `RE/out/bp-a_work/build_bp-a15.log`、`smoke_bp-a_world_lp8.log`）。
+- `PBGameState_Purge_BP_C` 阻塞：依赖 `GameplayEventSystem`（`UGESAsyncAction_ListenForGameplayEvent` + `FPBGameplayEventParam_CharacterBe*`），尚未 port → 跳过并记录。
+- P0 余 9 类 / 52 函数（GameState: Purge 11；GameMode: CapFlag 10/Conquest 7/Hardcore 7/Tutorials 5；PBGameStateMenu 4；PBPlayerController_Menu 2；ShowRoom 2 类）。
