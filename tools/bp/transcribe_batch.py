@@ -223,14 +223,17 @@ NATIVE_EVENT_FNS = {"OnMouseButtonDown", "OnMouseButtonUp", "OnMouseMove", "OnMo
                     "OnDrop", "OnTouchStarted", "OnTouchMoved", "OnTouchEnded", "OnTouchGesture"}
 
 EVENT_OVERRIDES = {
-    "PreConstruct": dict(cpp="NativePreConstruct", params=[], super="Super::NativePreConstruct();", alias={}),
-    "Construct": dict(cpp="NativeConstruct", params=[], super="Super::NativeConstruct();", alias={}),
-    "Destruct": dict(cpp="NativeDestruct", params=[], super="Super::NativeDestruct();", alias={}),
+    "PreConstruct": dict(cpp="NativePreConstruct", params=[], super="Super::NativePreConstruct();"),
+    "Construct": dict(cpp="NativeConstruct", params=[], super="Super::NativeConstruct();"),
+    "Destruct": dict(cpp="NativeDestruct", params=[], super="Super::NativeDestruct();"),
     "Tick": dict(cpp="NativeTick",
                  params=[("const FGeometry &", "MyGeometry"), ("float", "InDeltaTime")],
-                 super="Super::NativeTick(MyGeometry, InDeltaTime);",
-                 alias={"K2Node_Event_MyGeometry": "MyGeometry", "K2Node_Event_InDeltaTime": "InDeltaTime"}),
+                 super="Super::NativeTick(MyGeometry, InDeltaTime);"),
 }
+
+# non-reflected struct arg types: cannot be UPROPERTY members -> classes whose event args need them
+# as persistent state go to the complex line (only when the ubergraph actually reads the value)
+NON_REFLECTED = {"FGeometry", "const FGeometry &", "FPointerEvent", "FFocusEvent", "FKeyEvent", "FReply"}
 
 SLATE_VIS = {0: "ESlateVisibility::Visible", 1: "ESlateVisibility::Collapsed", 2: "ESlateVisibility::Hidden",
              3: "ESlateVisibility::HitTestInvisible", 4: "ESlateVisibility::SelfHitTestInvisible"}
@@ -366,8 +369,9 @@ class Ctx:
         self.instance = set()            # instance-variable names seen
         self.rename = {}                 # per-function param renames (collision with members)
         self.params = set()              # per-function parameter names (raw BP names)
-        self.current_alias = {}          # per-function override alias K2Node_Event_X -> param name
         self.links = {}                  # lhs <-> param type-propagation pairs (custom events)
+        self.owner_map = {}              # ident -> owning function/class name (class-level prepass)
+        self.event_reads = {}            # K2Node_Event_X -> number of read occurrences across scripts
         self.siblings = set()            # function names translated in this same class
         self.parent_methods = set()      # method names declared on the parent chain (PBGenerated)
         self.includes = set()
@@ -383,6 +387,8 @@ class Ctx:
                 continue
             old = self.req.get(nm)
             if old is not None:
+                if old == cpptype:
+                    continue
                 # a pointer requirement is satisfied by any pointer type (e.g. UTextBlock* -> UObject*)
                 if cpptype == "UObject*" and old.endswith("*"):
                     continue
@@ -418,9 +424,7 @@ def translate_arg(a, at, ctx):
             raise Skip("ref-arg:%s" % a[:40])
         ctx.need(nm, at[len("ref:"):])
         return nm
-    if at and at.endswith("::StaticClass"):
-        raise Skip("staticclass-arg")
-    return translate_expr(a, at if (at and not at.endswith("*")) or at in ("bool", "int32", "float", "FName", "FString", "FText") else None, ctx)
+    return translate_expr(a, at, ctx)
 
 
 def translate_expr(expr, want, ctx, rawhint=""):
@@ -551,8 +555,7 @@ def translate_expr(expr, want, ctx, rawhint=""):
 def emit_member_call(recv, meth, args, ctx):
     """member method call with recv-type/ownership validation -> cpp line (no trailing ;)."""
     spec = METHODS[meth]
-    ow = spec.get("ow")
-    o = ctx.member_owner.get(recv, "")
+    o = ctx.owner_map.get(recv, "")
     if recv in ctx.instance or (o and o != ctx.current_fn and not o.startswith("ExecuteUbergraph")):
         ctx.need(recv, RECV_TYPE[spec["recv"]])
         ctx.instance.add(recv)
@@ -620,27 +623,25 @@ def translate_stmts(stmts, ctx, fname, decls=None):
 
             # BP persistent event-arg locals: K2Node_Event_X = Param
             if lhs.startswith("K2Node_Event_"):
-                if lhs in ctx.current_alias:
-                    if rhs != ctx.current_alias[lhs]:
-                        raise Skip("event-arg-mismatch:%s!=%s" % (lhs, rhs))
-                    ctx.rename[lhs] = ctx.current_alias[lhs]
-                    continue
-                if ctx.current_fn in EVENT_OVERRIDES:
-                    raise Skip("event-arg-native:%s" % lhs)
-                if rhs == "IsDesignTime":
+                if rhs == "IsDesignTime" and ctx.current_fn == "PreConstruct":
                     ctx.need(lhs, "bool")
                     ctx.instance.add(lhs)
+                    ctx.rename[lhs] = "IsDesignTime()"
                     lines.append("\t%s = IsDesignTime();" % lhs)
                     continue
-                pn = rhs
-                if pn not in ctx.params:
-                    raise Skip("event-arg-wrapper:%s" % rhs)
-                real = ctx.rename.get(pn, pn)
-                ctx.links[lhs] = real
-                ctx.links[real] = lhs
-                ctx.instance.add(lhs)
-                lines.append("\t%s = %s;" % (lhs, real))
-                continue
+                if rhs in ctx.params:
+                    real = ctx.rename.get(rhs, rhs)
+                    if ctx.current_fn in EVENT_OVERRIDES and ctx.req.get(real, "") in NON_REFLECTED:
+                        if ctx.event_reads.get(lhs, 0) > 0:
+                            raise Skip("event-arg:%s" % lhs)
+                        continue        # value never read anywhere -> drop the copy
+                    ctx.links[lhs] = real
+                    ctx.links[real] = lhs
+                    ctx.instance.add(lhs)
+                    ctx.rename[lhs] = real      # in-wrapper reads use the parameter
+                    lines.append("\t%s = %s;" % (lhs, real))
+                    continue
+                raise Skip("event-arg-wrapper:%s" % rhs)
             if lhs.startswith("K2Node_"):
                 raise Skip("k2node-assign:%s" % lhs)
 
@@ -665,6 +666,8 @@ def translate_stmts(stmts, ctx, fname, decls=None):
                 val = translate_expr(rhs, None, ctx, raw)
                 t = infer_expr_type(rhs, ctx, raw)
                 if decls is not None:
+                    if t and lhs not in ctx.req:
+                        ctx.req[lhs] = t
                     if not any(n == lhs for _, n in decls):
                         decls.append((t or "auto", lhs))
                     lines.append("\t%s = %s;" % (lhs, val))
@@ -948,14 +951,10 @@ def infer_expr_type(expr, ctx, raw):
             return EXPR_FUNCS[name][3]
         if name in SUBSYSTEM_STATIC:
             return SUBSYSTEM_STATIC[name][1]
-        if name in STATIC_FUNCS.get(("x", "x"), ()) if False else None:
-            pass
         if name in BARE_STATIC:
             return STATIC_FUNCS[BARE_STATIC[name]][2]
         if name in SELF_CALLS:
             return SELF_CALLS[name][0]
-        if name in ("Conv_",):
-            pass
         if name.startswith("Conv_") and name.endswith("ToText"):
             return "FText"
         if name.startswith("Conv_") and name.endswith("ToString"):
@@ -1026,6 +1025,21 @@ def plan_class(cls, row, scripts, k2, pbgen_fields, parent_cpp, pbgen_methods, k
             for ident, (o, kd) in owners_of(r).items():
                 if o and o != fname and not o.startswith("ExecuteUbergraph") and not o.startswith("K2Node"):
                     ctx.instance.add(ident)
+                    ctx.owner_map[ident] = o
+
+    # prepass: K2Node_Event_X read occurrences (outside their own assignment line)
+    assign_re = {}
+    for fname in scripts:
+        for off, c, r in conv_stmts(fname):
+            mm = re.fullmatch(r"(K2Node_Event_\w+) = (.+);", (c or "").strip())
+            if mm:
+                assign_re.setdefault(mm.group(1), set()).add((fname, off))
+    for fname in scripts:
+        for off, raw in scripts[fname]:
+            raw = raw or ""
+            for ident in set(re.findall(r"(K2Node_Event_\w+)", raw)):
+                if (fname, off) not in assign_re.get(ident, set()):
+                    ctx.event_reads[ident] = ctx.event_reads.get(ident, 0) + 1
 
     # wrapper entries (ExecuteUbergraph_X(N) calls)
     entries = set()
@@ -1053,16 +1067,12 @@ def plan_class(cls, row, scripts, k2, pbgen_fields, parent_cpp, pbgen_methods, k
         ctx.ret = None
         ctx.ret_var = None
         spec = EVENT_OVERRIDES.get(fname)
+        if not spec and fname in NATIVE_EVENT_FNS:
+            raise Skip("native-event:%s" % fname)
         if spec:
-            ctx.current_alias = spec["alias"]
-        else:
-            ctx.current_alias = {}
-            if fname in NATIVE_EVENT_FNS:
-                raise Skip("native-event:%s" % fname)
-        try:
-            lines, ret, params = build_function(fname, stmts, ctx, param_set, is_ug=False)
-        finally:
-            ctx.current_alias = {}
+            for pn, pt in spec["params"]:
+                ctx.req.setdefault(pn, pt)
+        lines, ret, params = build_function(fname, stmts, ctx, param_set, is_ug=False)
         cpp_name = fname
         override = False
         super_call = None
@@ -1070,12 +1080,6 @@ def plan_class(cls, row, scripts, k2, pbgen_fields, parent_cpp, pbgen_methods, k
             cpp_name = spec["cpp"]
             super_call = spec["super"]
             override = True
-            # override args are function params, not members
-            for lhs in spec["alias"]:
-                ctx.instance.discard(lhs)
-                ctx.req.pop(lhs, None)
-            for pn, pt in spec["params"]:
-                ctx.req.setdefault(pn, pt if not pt.endswith("*") else pt)
         methods.append(MethodSpec(cpp_name, ret, params, lines, override, super_call))
 
     if ug_name in scripts:
@@ -1084,7 +1088,6 @@ def plan_class(cls, row, scripts, k2, pbgen_fields, parent_cpp, pbgen_methods, k
         ctx.params = set()
         ctx.ret = None
         ctx.ret_var = None
-        ctx.current_alias = {}
         lines, ret, params = build_function(ug_name, stmts, ctx, set(), is_ug=True, entries=entries)
         methods.append(MethodSpec(ug_name, "void", [("EntryPoint", "int32")], lines, False, None))
 
