@@ -117,7 +117,6 @@ def pb_ue_project(arg=""):
     cands = [
         os.path.join(os.path.dirname(REPO_ROOT), "UEProjects", "PBAssets"),
         os.path.join(os.environ.get("SystemDrive", "C:") + os.sep, "UEProjects", "PBAssets"),
-        os.path.join(os.environ.get("SystemDrive", "C:") + os.sep, "UEProjects", "ProjectBoundary"),
     ]
     for c in cands:
         if os.path.isdir(c):
