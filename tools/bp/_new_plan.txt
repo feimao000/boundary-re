@@ -1,0 +1,381 @@
+def translate_stmts(stmts, ctx, decls=None):
+    """Translate simple (non-control) statements: list of (conv, raw). -> cpp lines.
+    decls: if a list is given, temporal locals are appended as (ctype, name) for hoisting (goto-safe)."""
+    lines = []
+    for conv, raw in stmts:
+        c = (conv or "").strip()
+        if c in ("return;", "; // nothing", "/* ENDOFSCRIPT */", "", "ComputedJump(EntryPoint);"):
+            continue
+        ow = owners_of(raw or "")
+
+        # ---- ubergraph dispatch call inside a wrapper
+        m = re.fullmatch(r"ExecuteUbergraph_(\w+)\((\d+)\);", c)
+        if m:
+            lines.append("\tExecuteUbergraph_%s(%s);" % (m.group(1), m.group(2)))
+            continue
+
+        # ---- assignment:  X = expr;
+        m = re.fullmatch(r"([A-Za-z_]\w*) = (.+);", c)
+        if m:
+            lhs, rhs = m.group(1), m.group(2)
+            o, kd = ow.get(lhs, ("", ""))
+            is_member = (o and o != "__fn__") and (not is_temp_name(lhs)) and (not lhs.startswith("K2Node_"))
+
+            # BP persistent event-arg locals: K2Node_Event_X = Param
+            if lhs.startswith("K2Node_Event_"):
+                if rhs == "IsDesignTime":
+                    ctx.need(lhs, "bool")
+                    ctx.instance.add(lhs)
+                    lines.append("\t%s = IsDesignTime();" % lhs)
+                else:
+                    raise Skip("event-arg-wrapper:%s" % rhs)
+                continue
+            if lhs.startswith("K2Node_"):
+                raise Skip("k2node-assign:%s" % lhs)
+
+            # assignment to a non-temp local that is not a parameter -> return value
+            if (not is_member) and (not is_temp_name(lhs)) and (lhs not in ctx.rename):
+                val = translate_expr(rhs, None, ctx, raw)
+                if ctx.ret is None:
+                    ctx.ret = infer_expr_type(rhs, ctx, raw) or "FText"
+                ctx.ret_var = lhs
+                if decls is not None:
+                    if not any(n == lhs for _, n in decls):
+                        decls.append((ctx.ret, lhs))
+                    lines.append("\t%s = %s;" % (lhs, val))
+                else:
+                    lines.append("\treturn %s;" % val)
+                continue
+
+            if not is_member:
+                val = translate_expr(rhs, None, ctx, raw)
+                t = infer_expr_type(rhs, ctx, raw)
+                if decls is not None:
+                    if t is None:
+                        raise Skip("local-type:%s" % lhs)
+                    if not any(n == lhs for _, n in decls):
+                        decls.append((t, lhs))
+                    lines.append("\t%s = %s;" % (lhs, val))
+                elif t:
+                    ctx.req[lhs] = t
+                    lines.append("\t%s %s = %s;" % (t, lhs, val))
+                else:
+                    lines.append("\tauto %s = %s;" % (lhs, val))
+                continue
+
+            # member assignment
+            want = ctx.req.get(lhs) or infer_literal_type(rhs)
+            val = translate_expr(rhs, want, ctx, raw)
+            if lhs not in ctx.req:
+                t = infer_expr_type(rhs, ctx, raw)
+                if t:
+                    ctx.need(lhs, t)
+            ctx.instance.add(lhs)
+            lines.append("\t%s = %s;" % (lhs, val))
+            continue
+
+        # ---- member call:  Recv-><nopath>->Method(args);
+        m = re.fullmatch(r"([A-Za-z_]\w*)-><nopath>->(\w+)\((.*)\);", c)
+        if m:
+            recv, meth, argstr = m.group(1), m.group(2), m.group(3)
+            if meth not in METHODS:
+                raise Skip("method:%s" % meth)
+            spec = METHODS[meth]
+            owr = ow.get(recv, ("", ""))
+            o = owr[0]
+            if recv in ctx.instance or (o and o != "__fn__" and not o.startswith("ExecuteUbergraph")):
+                ctx.need(recv, RECV_TYPE[spec["recv"]])
+                ctx.instance.add(recv)
+            else:
+                raise Skip("recv:%s(%s)" % (recv, o or "?"))
+            args = split_args(argstr)
+            if len(args) != len(spec["args"]):
+                raise Skip("argc:%s %d" % (meth, len(args)))
+            cppargs = []
+            for a, at in zip(args, spec["args"]):
+                if meth == "SetVisibility":
+                    if not re.fullmatch(r"\d+", a.strip()):
+                        raise Skip("visibility:%s" % a)
+                    n = int(a)
+                    if n not in SLATE_VIS:
+                        raise Skip("visibility-val:%d" % n)
+                    cppargs.append(SLATE_VIS[n])
+                else:
+                    cppargs.append(translate_expr(a, at, ctx))
+            ctx.includes.add(spec["inc"])
+            lines.append("\t%s->%s(%s);" % (recv, meth, ", ".join(cppargs)))
+            continue
+
+        raise Skip("stmt:%s" % c[:70])
+    return lines
+
+
+def translate_cond(cond, ctx):
+    """condition conv text -> cpp bool expression (identifiers / simple literals only)."""
+    c = cond.strip()
+    if c in ("true", "false"):
+        return c
+    if re.fullmatch(r"[A-Za-z_]\w*", c):
+        nm = ctx.rename.get(c, c)
+        t = ctx.req.get(nm)
+        if t not in ("bool", None):
+            raise Skip("cond-type:%s=%s" % (c, t))
+        return nm
+    raise Skip("cond:%s" % c[:50])
+
+
+def analyze_ops(stmts):
+    """[(off, conv, raw)] -> op dicts; raises Skip for unsupported control constructs"""
+    ops = []
+    for off, conv, raw in stmts:
+        c = (conv or "").strip()
+        if c in ("; // nothing", "/* ENDOFSCRIPT */", "", "ComputedJump(EntryPoint);"):
+            continue
+        if c == "return;":
+            ops.append(dict(k="return", off=off)); continue
+        m = re.fullmatch(r"L_(\d+):", c)
+        if m:
+            ops.append(dict(k="label", name="L_" + m.group(1), off=off)); continue
+        m = re.fullmatch(r"goto L_(\d+);", c)
+        if m:
+            ops.append(dict(k="goto", target="L_" + m.group(1), off=off)); continue
+        m = re.fullmatch(r"if \(!\((.+)\)\) goto L_(\d+);", c)
+        if m:
+            ops.append(dict(k="ifgoto", cond=m.group(1), target="L_" + m.group(2), off=off)); continue
+        m = re.fullmatch(r"PushExecutionFlow\((\d+)\);", c)
+        if m:
+            ops.append(dict(k="push", n=int(m.group(1)), off=off)); continue
+        if c == "PopExecutionFlow();":
+            ops.append(dict(k="pop", off=off)); continue
+        m = re.fullmatch(r"if \(!\((.+)\)\) PopExecutionFlow\(\);", c)
+        if m:
+            ops.append(dict(k="popifnot", cond=m.group(1), off=off)); continue
+        if c.startswith("switch ") or " switch " in c or c.startswith("case ") or "\n  case " in c:
+            raise Skip("switch")
+        ops.append(dict(k="simple", c=c, raw=raw, off=off))
+    return ops
+
+
+def _ensure_labels(ops, targets):
+    """make sure every target offset has a label op; insert a label before the first statement at/after it."""
+    have = {op["name"] for op in ops if op["k"] == "label"}
+    for t in sorted(targets):
+        nm = "L_%d" % t
+        if nm in have:
+            continue
+        # find insertion point: first op with off >= t
+        idx = None
+        for i, op in enumerate(ops):
+            if op.get("off", -1) >= t:
+                idx = i
+                break
+        if idx is None:
+            ops.append(dict(k="label", name=nm, off=t))
+        else:
+            ops.insert(idx, dict(k="label", name=nm, off=t))
+        have.add(nm)
+
+
+def build_function(funcname, stmts, ctx, param_set, is_ug=False, entries=None):
+    """stmts: [(off, conv, raw)] -> (lines, ret_type, params). Whole-body translation with labels/goto/flow-stack."""
+    ops = analyze_ops(stmts)
+    targets = set()
+    push_targets = set()
+    for op in ops:
+        if op["k"] in ("goto", "ifgoto"):
+            targets.add(int(op["target"][2:]))
+        elif op["k"] == "push":
+            push_targets.add(op["n"])
+    targets |= push_targets
+    if is_ug and entries:
+        targets |= set(entries)
+    _ensure_labels(ops, targets)
+
+    decls = []
+    out = []
+    if is_ug and entries:
+        cases = " ".join("case %d: goto L_%d;" % (e, e) for e in sorted(entries))
+        out.append("\tswitch (EntryPoint) { %s default: return; }" % cases)
+    # translate statements in order
+    for op in ops:
+        k = op["k"]
+        if k == "simple":
+            c = op["c"]
+            if c.startswith("ExecuteUbergraph_") and is_ug:
+                raise Skip("nested-ubergraph")
+            out.extend(translate_stmts([(c, op["raw"])], ctx, decls))
+        elif k == "label":
+            out.append(op["name"] + ":")
+        elif k == "goto":
+            out.append("\tgoto %s;" % op["target"])
+        elif k == "ifgoto":
+            cond = translate_cond(op["cond"], ctx)
+            out.append("\tif (!(%s)) goto %s;" % (cond, op["target"]))
+        elif k == "push":
+            out.append("\t__flow[__sp++] = %d;" % op["n"])
+        elif k == "pop":
+            out.append(_pop_code(push_targets))
+        elif k == "popifnot":
+            cond = translate_cond(op["cond"], ctx)
+            out.append("\tif (!(%s)) %s" % (cond, _pop_code(push_targets)))
+        elif k == "return":
+            if ctx.ret and ctx.ret != "void":
+                if ctx.ret_var:
+                    out.append("\treturn %s;" % ctx.ret_var)
+                else:
+                    raise Skip("return-without-value")
+            else:
+                out.append("\treturn;")
+    # ensure non-void returns
+    if ctx.ret and ctx.ret != "void" and ctx.ret_var and (not out or out[-1] not in ("\treturn %s;" % ctx.ret_var,)):
+        out.append("\treturn %s;" % ctx.ret_var)
+
+    header = ["\tint32 __flow[64];", "\tint32 __sp = 0;"]
+    for t, n in decls:
+        header.append("\t%s %s;" % (t, n))
+    lines = header + out
+
+    ret = ctx.ret or "void"
+    # params: from param_set + rename (rename created by caller)
+    params = collect_params(stmts, ctx, funcname, param_set)
+    return lines, ret, params
+
+
+def _pop_code(targets):
+    if not targets:
+        raise Skip("pop-without-push")
+    cases = " ".join("case %d: goto L_%d;" % (t, t) for t in sorted(targets))
+    return "\t{ const int32 __t = __flow[--__sp]; switch (__t) { %s } }" % cases
+
+
+def prescan_params(stmts, funcname):
+    """names owned by funcname that are not temps and never assigned -> BP parameters"""
+    owner_names = {}
+    assigned = set()
+    for off, conv, raw in stmts:
+        if raw:
+            for ident, o, kd in all_owners(raw):
+                if o == funcname:
+                    owner_names.setdefault(ident, kd)
+        c = (conv or "").strip()
+        m = re.match(r"([A-Za-z_]\w*) = ", c)
+        if m:
+            assigned.add(m.group(1))
+    out = set()
+    for ident in owner_names:
+        if is_temp_name(ident) or ident in assigned or ident == "IsDesignTime":
+            continue
+        out.add(ident)
+    return out
+
+
+def collect_params(stmts, ctx, funcname, param_set):
+    order = []
+    for off, conv, raw in stmts:
+        for ident in owners_of(raw or ""):
+            if ident not in order:
+                order.append(ident)
+    params = []
+    for ident in order:
+        if ident not in param_set and ident not in ctx.rename.values():
+            continue
+        nm = ctx.rename.get(ident, ident)
+        t = ctx.req.get(nm) or ctx.req.get(ident)
+        if not t:
+            raise Skip("param-type:%s" % ident)
+        if (nm, t) not in params:
+            params.append((nm, t))
+    for ident in param_set:
+        nm = ctx.rename.get(ident, ident)
+        if not any(p[0] == nm for p in params):
+            t = ctx.req.get(nm) or ctx.req.get(ident)
+            if not t:
+                raise Skip("param-type:%s" % ident)
+            params.append((nm, t))
+    return params
+
+
+def plan_class(cls, row, scripts, k2, pbgen_fields, parent_cpp):
+    """-> dict(members, methods, includes, ret_any); raises Skip"""
+    base = cls[:-2]
+    ug_name = "ExecuteUbergraph_" + base
+
+    def conv_stmts(fname):
+        out = []
+        for off, r in scripts[fname]:
+            c = k2.cpp.conv_stmt(r)
+            out.append((off, c, r))
+        return out
+
+    # prepass: instance-variable names (owner is a class / ancestor, not a function local)
+    ctx = Ctx(base, [row.get("parent", "")])
+    for fname in scripts:
+        for _, r in scripts[fname]:
+            for ident, (o, kd) in owners_of(r).items():
+                if o and o != fname and not o.startswith("ExecuteUbergraph") and not o.startswith("K2Node"):
+                    ctx.instance.add(ident)
+
+    # wrapper entries (ExecuteUbergraph_X(N) calls)
+    entries = set()
+    for fname in scripts:
+        if fname == ug_name:
+            continue
+        for off, c, r in conv_stmts(fname):
+            m = re.fullmatch(r"ExecuteUbergraph_%s\((\d+)\);" % re.escape(base), (c or "").strip())
+            if m:
+                entries.add(int(m.group(1)))
+
+    methods = []
+    fn_names = [f for f in sorted(scripts)
+                if f != ug_name and not f.startswith("DelegateSignature") and not f.endswith("__DelegateSignature")]
+    for fname in fn_names:
+        stmts = conv_stmts(fname)
+        param_set = prescan_params(stmts, fname)
+        rename = {}
+        for pn in param_set:
+            if pn in ctx.instance or (pn in ctx.req):
+                rename[pn] = pn + "_Arg"
+        ctx.rename = rename
+        ctx.ret = None
+        ctx.ret_var = None
+        lines, ret, params = build_function(fname, stmts, ctx, param_set, is_ug=False)
+        cpp_name = fname
+        override = False
+        super_call = None
+        if fname in EVENT_OVERRIDES:
+            cpp_name, super_call = EVENT_OVERRIDES[fname]
+            override = True
+        methods.append(MethodSpec(cpp_name, ret, params, lines, override, super_call))
+
+    if ug_name in scripts:
+        stmts = conv_stmts(ug_name)
+        ctx.rename = {}
+        ctx.ret = None
+        ctx.ret_var = None
+        lines, ret, params = build_function(ug_name, stmts, ctx, set(), is_ug=True, entries=entries)
+        methods.append(MethodSpec(ug_name, "void", [], lines, False, None))
+
+    members = {}
+    for name in sorted(ctx.instance):
+        t = ctx.req.get(name)
+        if t is None:
+            raise Skip("member-type:%s" % name)
+        if inherited_member(pbgen_fields, parent_cpp, name):
+            continue
+        members[name] = t
+    return dict(members=members, methods=methods, includes=set(ctx.includes), ret_any=ctx.ret)
+
+
+def inherited_member(pbgen_fields, parent_cpp, name):
+    """if PBGenerated parent chain has this member -> return its type (str) else None"""
+    cur = parent_cpp
+    seen = set()
+    while cur and cur not in seen:
+        seen.add(cur)
+        if cur not in pbgen_fields:
+            return None
+        par, fs = pbgen_fields[cur]
+        if name in fs:
+            return fs[name]
+        cur = par
+    return None

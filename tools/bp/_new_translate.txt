@@ -1,0 +1,152 @@
+def translate_body(cm, funcname, stmts, ctx, param_set):
+    """stmts = list of (conv, raw). Straight-line only. -> cpp lines (list[str])"""
+    lines = []
+    returned = False
+
+    def local_owner(o):
+        return (o == "" or o == funcname or o.startswith("ExecuteUbergraph"))
+
+    for conv, raw in stmts:
+        c = (conv or "").strip()
+        if c in ("return;", "; // nothing", "/* ENDOFSCRIPT */", "", "ComputedJump(EntryPoint);"):
+            if c == "return;" and ctx.ret and ctx.ret != "void" and not returned:
+                raise Skip("return-without-value")
+            continue
+        if c.startswith("goto ") or c.startswith("L_") or c.startswith("if (") or "PushExecutionFlow" in c or "PopExecutionFlow" in c:
+            raise Skip("control-flow:%s" % c[:50])
+
+        ow = owners_of(raw or "")
+
+        # ---- assignment:  X = expr;
+        m = re.fullmatch(r"([A-Za-z_]\w*) = (.+);", c)
+        if m:
+            lhs, rhs = m.group(1), m.group(2)
+            o, kd = ow.get(lhs, ("", ""))
+            is_member = (not local_owner(o)) and (not is_temp_name(lhs)) and (not lhs.startswith("K2Node_"))
+
+            # BP persistent event-arg locals: K2Node_Event_X = Param
+            if lhs.startswith("K2Node_Event_"):
+                if rhs == "IsDesignTime":
+                    ctx.need(lhs, "bool")
+                    ctx.instance.add(lhs)
+                    lines.append("\t%s = IsDesignTime();" % lhs)
+                # else: event arg stored into a persistent var -> drop (param taken directly)
+                continue
+            if lhs.startswith("K2Node_"):
+                raise Skip("k2node-assign:%s" % lhs)
+
+            # assignment to a non-temp local that is not a parameter -> return value
+            if (not is_member) and (not is_temp_name(lhs)) and (lhs not in ctx.rename) and (lhs not in param_set):
+                val = translate_expr(rhs, None, ctx, raw)
+                if ctx.ret is None:
+                    ctx.ret = infer_expr_type(rhs, ctx, raw) or "FText"
+                ctx.ret_var = lhs
+                lines.append("\treturn %s;" % val)
+                returned = True
+                continue
+
+            if not is_member:
+                val = translate_expr(rhs, None, ctx, raw)
+                t = infer_expr_type(rhs, ctx, raw)
+                if t:
+                    ctx.req[lhs] = t
+                    lines.append("\t%s %s = %s;" % (t, lhs, val))
+                else:
+                    lines.append("\tauto %s = %s;" % (lhs, val))
+                continue
+
+            # member assignment
+            want = ctx.req.get(lhs) or infer_literal_type(rhs)
+            val = translate_expr(rhs, want, ctx, raw)
+            if lhs not in ctx.req:
+                t = infer_expr_type(rhs, ctx, raw)
+                if t:
+                    ctx.need(lhs, t)
+            ctx.instance.add(lhs)
+            lines.append("\t%s = %s;" % (lhs, val))
+            continue
+
+        # ---- member call:  Recv-><nopath>->Method(args);
+        m = re.fullmatch(r"([A-Za-z_]\w*)-><nopath>->(\w+)\((.*)\);", c)
+        if m:
+            recv, meth, argstr = m.group(1), m.group(2), m.group(3)
+            if meth not in METHODS:
+                raise Skip("method:%s" % meth)
+            spec = METHODS[meth]
+            owr = ow.get(recv, ("", ""))
+            if recv in ctx.instance or (owr[0] and not local_owner(owr[0])):
+                ctx.need(recv, RECV_TYPE[spec["recv"]])
+                ctx.instance.add(recv)
+                ctx.member_kind[recv] = spec["recv"]
+            else:
+                raise Skip("recv:%s(%s)" % (recv, owr[0] or "?"))
+            args = split_args(argstr)
+            if len(args) != len(spec["args"]):
+                raise Skip("argc:%s %d" % (meth, len(args)))
+            cppargs = []
+            for a, at in zip(args, spec["args"]):
+                if meth == "SetVisibility":
+                    if not re.fullmatch(r"\d+", a.strip()):
+                        raise Skip("visibility:%s" % a)
+                    n = int(a)
+                    if n not in SLATE_VIS:
+                        raise Skip("visibility-val:%d" % n)
+                    cppargs.append(SLATE_VIS[n])
+                else:
+                    cppargs.append(translate_expr(a, at, ctx))
+            ctx.includes.add(spec["inc"])
+            lines.append("\t%s->%s(%s);" % (recv, meth, ", ".join(cppargs)))
+            continue
+
+        raise Skip("stmt:%s" % c[:70])
+    return lines
+
+
+def prescan_params(stmts, funcname):
+    """names owned by funcname that are not temps and never assigned in the body -> BP parameters"""
+    owner_names = {}
+    assigned = set()
+    for conv, raw in stmts:
+        if raw:
+            for ident, (o, kd) in owners_of(raw).items():
+                if o == funcname:
+                    owner_names.setdefault(ident, kd)
+        c = (conv or "").strip()
+        m = re.match(r"([A-Za-z_]\w*) = ", c)
+        if m:
+            assigned.add(m.group(1))
+    out = set()
+    for ident in owner_names:
+        if is_temp_name(ident) or ident in assigned or ident == "IsDesignTime":
+            continue
+        out.add(ident)
+    return out
+
+
+def collect_params(stmts, ctx, funcname, param_set, rename):
+    """parameters in first-appearance order; types from inferred requirements."""
+    order = []
+    for conv, raw in stmts:
+        for ident in owners_of(raw or ""):
+            if ident not in order:
+                order.append(ident)
+    params = []
+    for ident in order:
+        if ident not in param_set and ident not in rename.values():
+            continue
+        nm = rename.get(ident, ident)
+        t = ctx.req.get(nm) or ctx.req.get(ident)
+        if not t:
+            raise Skip("param-type:%s" % ident)
+        if (nm, t) not in params:
+            params.append((nm, t))
+    for ident in param_set:
+        nm = rename.get(ident, ident)
+        if not any(p[0] == nm for p in params):
+            t = ctx.req.get(nm) or ctx.req.get(ident)
+            if not t:
+                raise Skip("param-type:%s" % ident)
+            params.append((nm, t))
+    return params
+
+

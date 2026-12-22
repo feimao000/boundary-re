@@ -154,8 +154,10 @@ int32 UPBDeployISMCommandlet::Main(const FString& Params)
 				++Placeholders;
 			}
 			const FVector Origin = VecFromJson(G.Value[0]->AsObject()->GetArrayField(TEXT("loc")));
+			// NOTE: must NOT be RF_Transient: SavePackage skips transient objects (SavePackage.cpp:227/238),
+			// which previously made the deployed ISM actors silently disappear from the saved .umap
+			// (deploy said spawned=37488/saved=1 but the map only had Level+nav). Default spawn flags are saved normally.
 			FActorSpawnParameters SP;
-			SP.ObjectFlags |= RF_Transient;
 			AStaticMeshActor* Owner = World->SpawnActor<AStaticMeshActor>(
 				AStaticMeshActor::StaticClass(), Origin, FRotator::ZeroRotator, SP);
 			if (!Owner)

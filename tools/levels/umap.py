@@ -418,7 +418,7 @@ def parse_ism_tail(rest):
     if p + 12 > len(rest): return None
     bc = struct.unpack_from("<i", rest, p)[0]; p += 4
     esz, cnt = struct.unpack_from("<ii", rest, p); p += 8
-    if bc != 1 or esz != 64 or cnt < 0 or cnt > 20000: return None
+    if bc not in (0, 1) or esz != 64 or cnt < 0 or cnt > 40000: return None
     mats = []
     for i in range(cnt):
         mats.append(struct.unpack_from("<16f", rest, p)); p += 64
@@ -427,10 +427,12 @@ def parse_ism_tail(rest):
     if cesz != 4 or ccnt < 0 or ccnt > 200000: return None
     custom = list(struct.unpack_from("<%df" % ccnt, rest, p)) if ccnt else []
     p += ccnt*4
-    if p + 8 > len(rest): return None
-    rds = struct.unpack_from("<Q", rest, p)[0]; p += 8
+    rds = 0
+    if bc == 1:  # cooked ISM: trailing render data blob; editor-saved ISM has bCooked=0 and none
+        if p + 8 > len(rest): return None
+        rds = struct.unpack_from("<Q", rest, p)[0]; p += 8
     return {"instances":[fmat_to_trs(m) for m in mats], "custom": custom,
-            "render_data_size": rds, "left": len(rest)-p, "matrices": mats}
+            "render_data_size": rds, "left": len(rest)-p, "matrices": mats, "cooked": bc}
 
 
 # ============================================================

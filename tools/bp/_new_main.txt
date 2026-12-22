@@ -1,0 +1,143 @@
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--work", default=DEFAULT_WORK)
+    ap.add_argument("--re-out", default=DEFAULT_RE_OUT)
+    ap.add_argument("--emit", default=DEFAULT_EMIT)
+    ap.add_argument("--out", default=None)
+    ap.add_argument("--class", dest="one", default=None)
+    ap.add_argument("--classes", default=None, help="comma separated class list")
+    ap.add_argument("--pilot", action="store_true")
+    ap.add_argument("--all", action="store_true")
+    ap.add_argument("--write", action="store_true")
+    ap.add_argument("--dry", action="store_true")
+    ap.add_argument("--analyze", action="store_true")
+    args = ap.parse_args()
+    out_dir = args.out or os.path.join(args.work, "transcribe_out")
+    os.makedirs(out_dir, exist_ok=True)
+
+    k2 = K2(args.re_out)
+    rows = {r["cls"]: r for r in csv.DictReader(open(os.path.join(args.work, "full_ui_index.tsv"), encoding="utf-8"), delimiter="\t")}
+    cov = {r["cls"]: r for r in csv.DictReader(open(os.path.join(args.work, "ui_full_coverage.tsv"), encoding="utf-8"), delimiter="\t")}
+    pbgen_fields = load_pbgen_fields()
+    known_cpp = set()
+    for fn in os.listdir(args.emit):
+        if fn.endswith(".h"):
+            try:
+                t = open(os.path.join(args.emit, fn), encoding="utf-8", errors="ignore").read()
+                known_cpp |= set(re.findall(r"class\s+(?:[A-Z0-9_]+_API\s+)?(U\w+)\s*:", t))
+            except Exception:
+                pass
+
+    if args.one:
+        targets = [args.one if args.one.endswith("_C") else args.one + "_C"]
+    elif args.classes:
+        targets = [c if c.endswith("_C") else c + "_C" for c in args.classes.split(",")]
+    elif args.pilot:
+        targets = PILOT
+    else:
+        targets = sorted([c for c, r in cov.items() if r["status"] == "draft-decoded"])
+
+    results = []   # list of dict(cls,parent,status,reason,members,methods,plan,parent_cpp)
+    for cls in targets:
+        row = rows.get(cls)
+        rec = dict(cls=cls, parent=(row or {}).get("parent", ""), status="skip", reason="", members=0,
+                   methods=0, plan=None, parent_cpp="")
+        try:
+            if row is None:
+                raise Skip("not-in-index")
+            parent_cpp = resolve_parent(row["parent"], pbgen_fields, known_cpp)
+            if parent_cpp is None:
+                raise Skip("parent-unknown:%s" % row["parent"])
+            asset = row["file"]
+            if not os.path.exists(asset):
+                raise Skip("asset-missing")
+            scripts = decode_scripts(k2, asset)
+            nf = int(row["nf"])
+            if len(scripts) < nf:
+                raise Skip("incomplete-drafts:%d/%d" % (len(scripts), nf))
+            plan = plan_class(cls, row, scripts, k2, pbgen_fields, parent_cpp)
+            rec.update(status="transcribed", parent_cpp=parent_cpp, plan=plan,
+                       members=len(plan["members"]), methods=len(plan["methods"]))
+            print("OK   %-44s %-26s methods=%d members=%d" % (cls, parent_cpp, len(plan["methods"]), len(plan["members"])), flush=True)
+        except Skip as ex:
+            rec["reason"] = str(ex)
+            print("SKIP %-44s %s" % (cls, rec["reason"]), flush=True)
+        except Exception as ex:
+            rec["reason"] = "error:%r" % (ex,)
+            print("ERR  %-44s %r" % (cls, ex), flush=True)
+        results.append(rec)
+
+    # ---- reports
+    rep = os.path.join(out_dir, "transcribe_report.tsv")
+    with open(rep, "w", encoding="utf-8", newline="") as fh:
+        w = csv.writer(fh, delimiter="\t")
+        w.writerow(["cls", "parent", "status", "reason", "members", "methods"])
+        for rec in results:
+            w.writerow([rec["cls"], rec["parent_cpp"] or rec["parent"], rec["status"], rec["reason"], rec["members"], rec["methods"]])
+    sk = os.path.join(out_dir, "transcribe_skips.tsv")
+    skips_only = getattr(args, "skips_only", False)
+    with open(sk, "w", encoding="utf-8", newline="") as fh:
+        w = csv.writer(fh, delimiter="\t")
+        w.writerow(["cls", "parent", "reason"])
+        for rec in results:
+            if rec["status"] == "skip":
+                w.writerow([rec["cls"], rec["parent"], rec["reason"]])
+    n_tr = sum(1 for r in results if r["status"] == "transcribed")
+    print("targets=%d transcribed=%d skip=%d  -> %s" % (len(results), n_tr, len(results) - n_tr, rep))
+
+    good = [r for r in results if r["plan"] is not None]
+    if args.dry or args.one:
+        em = Emitter(args.emit)
+        for rec in good:
+            plan = rec["plan"]
+            print("=" * 30, rec["cls"])
+            print(em.header_class(rec["cls"], rec["parent_cpp"], plan["members"], plan["methods"]))
+            print("\n".join('#include "%s"' % h for h in ["CoreMinimal.h", "PBGenerated.h"] + sorted(plan["includes"])))
+            print(em.cpp_class(rec["cls"], plan["members"], plan["methods"]))
+        return
+
+    if not args.write or not good:
+        return
+
+    # ---- emit chunked header/cpp pairs
+    em = Emitter(args.emit)
+    CHUNK = 24
+    stem = "PBUIRecompGenSimple"
+    # remove previous chunks to keep the emitted set in sync
+    for fn in os.listdir(args.emit):
+        if re.fullmatch(re.escape(stem) + r"\d+\.(h|cpp)", fn):
+            os.remove(os.path.join(args.emit, fn))
+    chunks = [good[i:i + CHUNK] for i in range(0, len(good), CHUNK)]
+    for ci, chunk in enumerate(chunks, 1):
+        fname = "%s%d" % (stem, ci)
+        incs = set()
+        for rec in chunk:
+            incs |= set(rec["plan"]["includes"])
+        h = ["// bp-b (task-10, round 39): auto-generated by tools/bp/transcribe_batch.py - do not hand-edit.",
+             "// chunk %d/%d: %d classes (see RE/out/bp-b_work/transcribe_out/transcribe_report.tsv)" % (ci, len(chunks), len(chunk)),
+             "#pragma once", "", '#include "CoreMinimal.h"', '#include "PBGenerated.h"',
+             '#include "%s.generated.h"' % fname, ""]
+        for rec in chunk:
+            h.append(em.header_class(rec["cls"], rec["parent_cpp"], rec["plan"]["members"], rec["plan"]["methods"]))
+        c = ["// bp-b (task-10, round 39): auto-generated by tools/bp/transcribe_batch.py - do not hand-edit.",
+             '#include "%s.h"' % fname]
+        for inc in sorted(incs):
+            c.append('#include "%s"' % inc)
+        c.append("")
+        for rec in chunk:
+            c.append(em.cpp_class(rec["cls"], rec["plan"]["members"], rec["plan"]["methods"]))
+        open(os.path.join(args.emit, fname + ".h"), "w", encoding="utf-8").write("\n".join(h) + "\n")
+        open(os.path.join(args.emit, fname + ".cpp"), "w", encoding="utf-8").write("\n".join(c) + "\n")
+        print("wrote %s.h/.cpp (%d classes)" % (fname, len(chunk)))
+    # manifest
+    man = os.path.join(out_dir, "emitted.tsv")
+    with open(man, "w", encoding="utf-8", newline="") as fh:
+        w = csv.writer(fh, delimiter="\t")
+        w.writerow(["cls", "parent_cpp", "chunk", "members", "methods"])
+        for ci, chunk in enumerate(chunks, 1):
+            for rec in chunk:
+                w.writerow([rec["cls"], rec["parent_cpp"], "%s%d" % (stem, ci), rec["members"], rec["methods"]])
+
+
+if __name__ == "__main__":
+    main()
