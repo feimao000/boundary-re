@@ -43,7 +43,7 @@
 - 证据 2（导出结构）：`export/structure/Sounds/Voice/Commander/CapFlag/V_Cmd_Bomb_Drop.json` 导出 0 = `PBSoundNodeVoice`（size **59**）；其 serial 只有 `ChildNodes`（ArrayProperty，12B）+ `None` 终止 + 6B 尾。
 - 证据 3（UE 源码）：`LinkerLoad.cpp:4262` 的 `Got` = 按当前 C++ 类布局读出的字节数（57），`Expected` = 包内 `Export.SerialSize`（59）。
 - 证据 4（SDK）：`RE/out/sdk_schema.json` → `UPBSoundNodeVoice: {"base": "USoundNode", "props": []}`。
-- 证据 5（引擎源码）：`USoundNode::Serialize()` 在 `Super::Serialize()` 之后读 `FStripDataFlags`（**2 字节**）→ 正好补上 59−57 = 2。
+- 证据 5（引擎源码）：`USoundNode::Serialize()` 在 `Super::Serialize()`（tagged props，45B+None 8B）之后读 `FStripDataFlags`（2B）+ `GraphNode` 指针（4B，editor data 未 strip） = 尾 6B；`USoundNode` 的 `ChildNodes` UPROPERTY 才匹配 export 里的 `ChildNodes` tag。→ 改父类后 45+8+2+4 = **59**，与 Export.SerialSize 一致。
 - **修复（1 行）**：`ue/Source/ProjectBoundary/PBGenerated.h:20296`
   `class UPBSoundNodeVoice : public UObject` → `class UPBSoundNodeVoice : public USoundNode`
   （需重编 PB 模块 + 重跑这 289 个 SoundCue；本轮只做了分析定位，**未改共享源/未重编**，留给共享构建空窗做。）
