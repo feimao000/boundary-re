@@ -242,7 +242,10 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 			++Fail;
 			return;
 		}
-		UObject* Inst = NewObject<UObject>(GetTransientPackage(), C, NAME_None, RF_Transient);
+		// round40: ULocalPlayer-derived classes have UCLASS(Within=Engine) -> must allocate with
+		// the Engine as outer (StaticAllocateObjectErrorTests fatal otherwise).
+		UObject* Outer = C->IsChildOf(ULocalPlayer::StaticClass()) ? static_cast<UObject*>(GEngine) : GetTransientPackage();
+		UObject* Inst = NewObject<UObject>(Outer, C, NAME_None, RF_Transient);
 		if (!Inst)
 		{
 			Out += FString::Printf(TEXT("FAIL %s : NewObject() returned nullptr\n"), Label);
@@ -285,7 +288,7 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 		Out += FString::Printf(TEXT("CALL STD_Text UpdateText(upper) -> has-value=%d upper-ok=%d\n"), K->UMG_STD_Text->TextContent.IsEmpty() ? 0 : 1, K->UMG_STD_Text->TextContent.ToString().Equals(TEXT("KILLER NAME")) ? 1 : 0);
 		Out += TEXT("CALL OK KillerInfoShowDemo::ExecuteUbergraph(10), UpdateContent(nullptr)\n");
 
-		UPBLocalPlayer_BP_C* L = NewObject<UPBLocalPlayer_BP_C>(GetTransientPackage(), NAME_None, RF_Transient);
+		UPBLocalPlayer_BP_C* L = NewObject<UPBLocalPlayer_BP_C>(GEngine, NAME_None, RF_Transient);   // round40: Within=Engine
 		L->ExecuteUbergraph_PBLocalPlayer_BP(1115);
 		L->ExecuteUbergraph_PBLocalPlayer_BP(838);
 		Out += TEXT("CALL OK PBLocalPlayer_BP::ExecuteUbergraph(1115), (838)\n");
@@ -412,7 +415,7 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 				UCard_ConfirmPage_C* CP = (UCard_ConfirmPage_C*)UWidgetBlueprintLibrary::Create(W, UCard_ConfirmPage_C::StaticClass(), nullptr);
 				if (CP)
 				{
-					UPBLocalPlayer_BP_C* LPX = NewObject<UPBLocalPlayer_BP_C>(GetTransientPackage(), NAME_None, RF_Transient);
+					UPBLocalPlayer_BP_C* LPX = NewObject<UPBLocalPlayer_BP_C>(GEngine, NAME_None, RF_Transient);   // round40: Within=Engine
 					FScriptDelegate D; D.BindUFunction(LPX, FName(TEXT("OnConfirmFromUI")));
 					CP->Set_Info(NSLOCTEXT("PBRecomp","T","Title"), NSLOCTEXT("PBRecomp","D","Desc"), NSLOCTEXT("PBRecomp","Y","Yes"), NSLOCTEXT("PBRecomp","N","No"), false, true, true, D);
 					CP->Confirm(true);
@@ -620,7 +623,7 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 					UPBCustomizeUIManager* CM30 = NewObject<UPBCustomizeUIManager>(GetTransientPackage());
 					CM30->ExitRange(1.5f);
 					const bool bExitGate0 = GPBRecompLocalPlayerExitRangeCalls == ER0;   // outer not UPBLocalPlayer -> gate blocks
-					UPBLocalPlayer_BP_C* LP30 = NewObject<UPBLocalPlayer_BP_C>(GetTransientPackage(), NAME_None, RF_Transient);
+					UPBLocalPlayer_BP_C* LP30 = NewObject<UPBLocalPlayer_BP_C>(GEngine, NAME_None, RF_Transient);   // round40: Within=Engine
 					UPBCustomizeUIManager* CM30b = NewObject<UPBCustomizeUIManager>(LP30);
 					CM30b->ExitRange(1.5f);   // outer is UPBLocalPlayer -> 0x166E250 dispatch recorded
 					const bool bExitGate1 = GPBRecompLocalPlayerExitRangeCalls == ER0 + 1 && GPBRecompLastExitRangeDelay == 1.5f;
