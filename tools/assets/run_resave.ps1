@@ -47,7 +47,7 @@ $script = Join-Path $PSScriptRoot 'ue_resave.py'
 $env:PBASSETS_WORK = $Work
 if (-not $List) { $List = Join-Path $Work 'resave_list.tsv' }
 $env:PBASSETS_LIST = $List
-$env:PBASSETS_OUT = Join-Path $Work 'manifests\ue_resave.tsv'
+if (-not $env:PBASSETS_OUT) { $env:PBASSETS_OUT = Join-Path $Work 'manifests\ue_resave.tsv' }
 $env:PBASSETS_LIMIT = "$Limit"
 if (-not (Test-Path $env:PBASSETS_LIST)) {
     python (Join-Path $PSScriptRoot 'make_resave_list.py') $Work
