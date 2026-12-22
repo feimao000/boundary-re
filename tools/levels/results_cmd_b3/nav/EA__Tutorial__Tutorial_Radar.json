@@ -1,0 +1,30 @@
+{
+ "map": "EA/Tutorial/Tutorial_Radar",
+ "asset": "/Game/Maps/LevelsRebuilt/EA/Tutorial/Tutorial_Radar",
+ "load_ok": true,
+ "wait_seconds": 120.0,
+ "recast_found": true,
+ "nav_actors": [
+  "RecastNavMesh-Default[RecastNavMesh]"
+ ],
+ "saved": true,
+ "elapsed_s": 120.0,
+ "world": "/Game/Maps/LevelsRebuilt/EA/Tutorial/Tutorial_Radar.Tutorial_Radar",
+ "nav_center": [
+  -13972.23045,
+  7742.642599999999,
+  5752.3828
+ ],
+ "nav_target_extent": [
+  17572.23045,
+  9942.6426,
+  7952.3828
+ ],
+ "nav_source": "all",
+ "nav_points_used": 13507,
+ "nav_outliers": 0,
+ "nav_bounds_spawned": "spawned",
+ "cmd_ok": true,
+ "nav_actors_initial": [],
+ "ever_found": true
+}

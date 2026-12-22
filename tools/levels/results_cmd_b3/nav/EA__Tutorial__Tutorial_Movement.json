@@ -1,0 +1,30 @@
+{
+ "map": "EA/Tutorial/Tutorial_Movement",
+ "asset": "/Game/Maps/LevelsRebuilt/EA/Tutorial/Tutorial_Movement",
+ "load_ok": true,
+ "wait_seconds": 120.0,
+ "recast_found": true,
+ "nav_actors": [
+  "RecastNavMesh-Default[RecastNavMesh]"
+ ],
+ "saved": true,
+ "elapsed_s": 120.0,
+ "world": "/Game/Maps/LevelsRebuilt/EA/Tutorial/Tutorial_Movement.Tutorial_Movement",
+ "nav_center": [
+  499.78684999999996,
+  649.8071999999999,
+  -1525.00025
+ ],
+ "nav_target_extent": [
+  4200.21315,
+  3049.8078,
+  4425.00025
+ ],
+ "nav_source": "all",
+ "nav_points_used": 16134,
+ "nav_outliers": 0,
+ "nav_bounds_spawned": "spawned",
+ "cmd_ok": true,
+ "nav_actors_initial": [],
+ "ever_found": true
+}

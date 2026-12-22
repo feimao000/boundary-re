@@ -20,16 +20,16 @@ Outputs: <results_dir>/<map with __>.json  (+ append to log).
 import unreal, json, os, time, traceback, re
 
 CFG_PATH = os.environ.get("DSH_LEVELS_ENT_CONFIG", "") or os.environ.get("DSH_LEVELS_REBUILD_CONFIG", "")
-CFG = json.load(open(CFG_PATH, encoding="utf-8"))
+CFG = json.load(open(CFG_PATH, encoding="utf-8-sig"))
 LOG = CFG.get("log") or os.path.join(CFG["results_dir"], "apply_cmd_run.log")
 RESULTS = CFG["results_dir"]
 os.makedirs(RESULTS, exist_ok=True)
 DEFAULTS = {}
 if CFG.get("defaults") and os.path.exists(CFG["defaults"]):
-    DEFAULTS = json.load(open(CFG["defaults"], encoding="utf-8"))
+    DEFAULTS = json.load(open(CFG["defaults"], encoding="utf-8-sig"))
 BP_TABLE = {}
 if CFG.get("bp_table") and os.path.exists(CFG["bp_table"]):
-    BP_TABLE = json.load(open(CFG["bp_table"], encoding="utf-8"))
+    BP_TABLE = json.load(open(CFG["bp_table"], encoding="utf-8-sig"))
 DEF_BY_BASE = {}
 for k, v in DEFAULTS.items():
     DEF_BY_BASE.setdefault(k.split(".")[0], v)
@@ -255,7 +255,7 @@ def main():
         rpath = os.path.join(RESULTS, job["map"].replace("/", "__") + ".json")
         if CFG.get("skip_existing", True) and os.path.exists(rpath):
             try:
-                if json.load(open(rpath, encoding="utf-8")).get("ok"):
+                if json.load(open(rpath, encoding="utf-8-sig")).get("ok"):
                     okn += 1; continue
             except Exception:
                 pass
@@ -264,7 +264,7 @@ def main():
               "light_spawned": 0, "light_unsupported": 0, "light_spawn_fail": 0, "light_nocomp": 0,
               "playerstart_spawned": 0, "playerstart_fail": 0}
         try:
-            data = json.load(open(job["json"], encoding="utf-8"))
+            data = json.load(open(job["json"], encoding="utf-8-sig"))
             items = data["items"]
             loaded = bool(unreal.EditorLevelLibrary.load_level(job["asset"]))
             st["loaded"] = loaded

@@ -1,0 +1,30 @@
+{
+ "map": "EA/Tutorial/Tutorial_Combat",
+ "asset": "/Game/Maps/LevelsRebuilt/EA/Tutorial/Tutorial_Combat",
+ "load_ok": true,
+ "wait_seconds": 120.0,
+ "recast_found": true,
+ "nav_actors": [
+  "RecastNavMesh-Default[RecastNavMesh]"
+ ],
+ "saved": true,
+ "elapsed_s": 120.0,
+ "world": "/Game/Maps/LevelsRebuilt/EA/Tutorial/Tutorial_Combat.Tutorial_Combat",
+ "nav_center": [
+  -13387.23045,
+  7242.642599999999,
+  5437.3818
+ ],
+ "nav_target_extent": [
+  18157.23045,
+  10442.6426,
+  8267.3838
+ ],
+ "nav_source": "all",
+ "nav_points_used": 37510,
+ "nav_outliers": 0,
+ "nav_bounds_spawned": "spawned",
+ "cmd_ok": true,
+ "nav_actors_initial": [],
+ "ever_found": true
+}

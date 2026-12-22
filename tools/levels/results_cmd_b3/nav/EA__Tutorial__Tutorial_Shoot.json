@@ -1,0 +1,30 @@
+{
+ "map": "EA/Tutorial/Tutorial_Shoot",
+ "asset": "/Game/Maps/LevelsRebuilt/EA/Tutorial/Tutorial_Shoot",
+ "load_ok": true,
+ "wait_seconds": 120.0,
+ "recast_found": true,
+ "nav_actors": [
+  "RecastNavMesh-Default[RecastNavMesh]"
+ ],
+ "saved": true,
+ "elapsed_s": 120.0,
+ "world": "/Game/Maps/LevelsRebuilt/EA/Tutorial/Tutorial_Shoot.Tutorial_Shoot",
+ "nav_center": [
+  -13972.23045,
+  7339.092549999999,
+  5752.3828
+ ],
+ "nav_target_extent": [
+  17572.23045,
+  10346.192649999999,
+  7952.3828
+ ],
+ "nav_source": "all",
+ "nav_points_used": 27876,
+ "nav_outliers": 0,
+ "nav_bounds_spawned": "spawned",
+ "cmd_ok": true,
+ "nav_actors_initial": [],
+ "ever_found": true
+}

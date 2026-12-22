@@ -1,0 +1,67 @@
+{
+ "map": "EA/Tutorial/Tutorial_Radar",
+ "asset": "/Game/Maps/LevelsRebuilt/EA/Tutorial/Tutorial_Radar",
+ "ok": true,
+ "prop_set": 25,
+ "prop_fail": 0,
+ "prop_unknown": 0,
+ "light_spawned": 2,
+ "light_unsupported": 0,
+ "light_spawn_fail": 0,
+ "light_nocomp": 0,
+ "playerstart_spawned": 1,
+ "playerstart_fail": 0,
+ "loaded": true,
+ "ism_components": 4,
+ "ism_instances": 13506,
+ "ism_with_materials": 4,
+ "mat_slots": 4,
+ "mat_set": 4,
+ "mat_override": 1,
+ "mat_default": 3,
+ "mat_load_fail": 0,
+ "mat_skip": 0,
+ "mat_overflow": 0,
+ "ism_no_mesh": 0,
+ "ism_groups": [
+  {
+   "mesh": "/Game/Blueprints/Test/Mesh_St_Env_CrossDot_75cm",
+   "instances": 13503,
+   "slots": 1,
+   "set": 1,
+   "ov": 0,
+   "def": 1,
+   "fail": 0
+  },
+  {
+   "mesh": "/Game/Maps/EA/Tutorial/Circle_TrackEle",
+   "instances": 1,
+   "slots": 1,
+   "set": 1,
+   "ov": 0,
+   "def": 1,
+   "fail": 0
+  },
+  {
+   "mesh": "/Game/Maps/EA/Tutorial/Sphere_Shoot_StaticMesh",
+   "instances": 1,
+   "slots": 1,
+   "set": 1,
+   "ov": 1,
+   "def": 0,
+   "fail": 0
+  },
+  {
+   "mesh": "/Game/Environments/Natural_Landscapes/star_BG",
+   "instances": 1,
+   "slots": 1,
+   "set": 1,
+   "ov": 0,
+   "def": 1,
+   "fail": 0
+  }
+ ],
+ "actors_after": 9,
+ "saved": true,
+ "elapsed_s": 1.0
+}

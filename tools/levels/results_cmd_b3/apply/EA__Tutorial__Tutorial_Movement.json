@@ -1,0 +1,67 @@
+{
+ "map": "EA/Tutorial/Tutorial_Movement",
+ "asset": "/Game/Maps/LevelsRebuilt/EA/Tutorial/Tutorial_Movement",
+ "ok": true,
+ "prop_set": 35,
+ "prop_fail": 0,
+ "prop_unknown": 0,
+ "light_spawned": 5,
+ "light_unsupported": 0,
+ "light_spawn_fail": 0,
+ "light_nocomp": 0,
+ "playerstart_spawned": 1,
+ "playerstart_fail": 0,
+ "loaded": true,
+ "ism_components": 4,
+ "ism_instances": 16130,
+ "ism_with_materials": 4,
+ "mat_slots": 5,
+ "mat_set": 5,
+ "mat_override": 0,
+ "mat_default": 5,
+ "mat_load_fail": 0,
+ "mat_skip": 0,
+ "mat_overflow": 0,
+ "ism_no_mesh": 0,
+ "ism_groups": [
+  {
+   "mesh": "/Game/Blueprints/Test/Mesh_St_Env_CrossDot_75cm",
+   "instances": 13503,
+   "slots": 1,
+   "set": 1,
+   "ov": 0,
+   "def": 1,
+   "fail": 0
+  },
+  {
+   "mesh": "/Game/Blueprints/Test/Mesh_St_Env_CrossDot_1X1",
+   "instances": 2625,
+   "slots": 1,
+   "set": 1,
+   "ov": 0,
+   "def": 1,
+   "fail": 0
+  },
+  {
+   "mesh": "/Game/Maps/EA/Tutorial/Box_MovementTrainEle_StaticMesh",
+   "instances": 1,
+   "slots": 1,
+   "set": 1,
+   "ov": 0,
+   "def": 1,
+   "fail": 0
+  },
+  {
+   "mesh": "/Game/Maps/EA/Tutorial/Box_MovmentTrain_StaticMesh",
+   "instances": 1,
+   "slots": 2,
+   "set": 2,
+   "ov": 0,
+   "def": 2,
+   "fail": 0
+  }
+ ],
+ "actors_after": 12,
+ "saved": true,
+ "elapsed_s": 1.0
+}

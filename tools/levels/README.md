@@ -154,6 +154,21 @@ if ($LASTEXITCODE) { throw '地图重建失败' }
 - 实测 WH：`LogNavigationDataBuild: UNavigationSystemV1::Build started... Building NavData: Name Default class /Script/NavigationSystem.RecastNavMesh agent radius 35.0; Build total 0.08s`；回读 .umap 多了 `RecastNavMesh-Default`（26,856B 导出）+ `NavigationSystemModuleConfig`。
 - 回读：`python RE\out\levels_work\probe\verify_nav.py <umap>`。
 
+## commandlet 产物后处理（材质/灯/PlayerStart，2026-12-22）
+
+`PBDeployISMCommandlet`（C++，绕开 Python 无法构造 `FInstancedStaticMeshInstanceData` 的限制）重建的 6 张 CrossDot 大户图只落 ISM；材质、灯、PlayerStart 由 `apply_cmd_slots_in_ue.py` 在编辑器会话里补（一次会话顺序跑全部 job）：
+
+1. 每张图 `load_level` → 枚举全部 `InstancedStaticMeshComponent`；
+2. slot i 材质：export JSON 的 OverrideMaterials（`mat_valid` 过滤 `/Game|/Engine` 以外的引用，如 PersistentLevel 内联 MID）优先，回退 `mesh_default_materials.json`（cooked `static_materials` 权威槽序）→ `comp.set_material(i, mat)`；
+3. export JSON 的 `kind=light`（Point/Rect/Spot/Directional/Sky/ExponentialHeightFog）逐属性 `set_editor_property`，`kind=other && cls=PlayerStart` spawn；
+4. `save_current_level` + 每图统计 JSON（`results_dir/<map__>.json`）。
+
+配置经 `-Config`（env `DSH_LEVELS_REBUILD_CONFIG`）：`{jobs:[{map,json,asset}], results_dir, defaults, bp_table, spawn_lights, spawn_playerstarts}`；`bp_table`= `ism_bp_mesh.json`（BP 模板网格 → 材质回退键）。实测（levels_work/apply_cmd，快照 `results_cmd_b3/`）：6/6 ok，ISM 94,990 实例 26/26 材质槽全设（ov 2 + def 24，fail/skip 0），灯 28、PlayerStart 4、灯光属性 159/0 fail。
+
+- **坑（2026-12-22 修复）**：PowerShell `Set-Content -Encoding UTF8` 写的配置带 BOM，本脚本 `json.load(encoding="utf-8")` 在模块级即抛 `Unexpected UTF-8 BOM`——脚本不进 main、不写日志、不 quit_editor，编辑器空转到超时。所有 json 读点已改 `utf-8-sig`（与 `build_nav_in_ue.py` 一致），配置也可用无 BOM 写法。
+- 这些图的 nav 需在 ISM 落盘**之后**跑（`build_nav_in_ue.py`，5/6 recast，Minifarm 空图 preflight 跳过）；顺序反了会在空壳上白跑。
+- 共享工程同步：6 umap + `Mesh_St_Env_CrossDot_{75cm,1X1}` uasset/uexp（PBLevels 独有、umap 的 ISM 依赖）拷到 `ProjectBoundary/Content` 同相对路径；材质 `Inst_Atest_Prop_CrossDot*` 两工程已有。
+
 ## 共享工程整合（lead 批准 (a)）
 
 - 共享 `C:\UEProjects\ProjectBoundary\Content`：5,955 文件/0.49GB → **11,187 文件/1.88GB**。

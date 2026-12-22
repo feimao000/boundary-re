@@ -1,0 +1,30 @@
+{
+ "map": "GunFight_MAP/MiniFarm/Minifarm_MODE_DMTN",
+ "asset": "/Game/Maps/LevelsRebuilt/GunFight_MAP/MiniFarm/Minifarm_MODE_DMTN",
+ "load_ok": true,
+ "wait_seconds": 120.0,
+ "recast_found": true,
+ "nav_actors": [
+  "RecastNavMesh-Default[RecastNavMesh]"
+ ],
+ "saved": true,
+ "elapsed_s": 120.0,
+ "world": "/Game/Maps/LevelsRebuilt/GunFight_MAP/MiniFarm/Minifarm_MODE_DMTN.Minifarm_MODE_DMTN",
+ "nav_center": [
+  -14.999499999999898,
+  2.4990999999999985,
+  448.24485
+ ],
+ "nav_target_extent": [
+  6060.0005,
+  2752.5,
+  1563.24485
+ ],
+ "nav_source": "all",
+ "nav_points_used": 28,
+ "nav_outliers": 0,
+ "nav_bounds_spawned": "spawned",
+ "cmd_ok": true,
+ "nav_actors_initial": [],
+ "ever_found": true
+}

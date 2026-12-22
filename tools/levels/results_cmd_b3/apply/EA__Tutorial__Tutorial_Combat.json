@@ -1,0 +1,103 @@
+{
+ "map": "EA/Tutorial/Tutorial_Combat",
+ "asset": "/Game/Maps/LevelsRebuilt/EA/Tutorial/Tutorial_Combat",
+ "ok": true,
+ "prop_set": 54,
+ "prop_fail": 0,
+ "prop_unknown": 0,
+ "light_spawned": 12,
+ "light_unsupported": 0,
+ "light_spawn_fail": 0,
+ "light_nocomp": 0,
+ "playerstart_spawned": 1,
+ "playerstart_fail": 0,
+ "loaded": true,
+ "ism_components": 8,
+ "ism_instances": 37488,
+ "ism_with_materials": 8,
+ "mat_slots": 9,
+ "mat_set": 9,
+ "mat_override": 0,
+ "mat_default": 9,
+ "mat_load_fail": 0,
+ "mat_skip": 0,
+ "mat_overflow": 0,
+ "ism_no_mesh": 0,
+ "ism_groups": [
+  {
+   "mesh": "/Game/Blueprints/Test/Mesh_St_Env_CrossDot_75cm",
+   "instances": 13503,
+   "slots": 1,
+   "set": 1,
+   "ov": 0,
+   "def": 1,
+   "fail": 0
+  },
+  {
+   "mesh": "/Game/Blueprints/Test/Mesh_St_Env_CrossDot_1X1",
+   "instances": 23977,
+   "slots": 1,
+   "set": 1,
+   "ov": 0,
+   "def": 1,
+   "fail": 0
+  },
+  {
+   "mesh": "/Game/Maps/EA/Tutorial/Box_Combat_StaticMesh",
+   "instances": 1,
+   "slots": 2,
+   "set": 2,
+   "ov": 0,
+   "def": 2,
+   "fail": 0
+  },
+  {
+   "mesh": "/Game/Maps/IC/Box_CombatEle_StaticMesh",
+   "instances": 1,
+   "slots": 1,
+   "set": 1,
+   "ov": 0,
+   "def": 1,
+   "fail": 0
+  },
+  {
+   "mesh": "/Game/Maps/EA/Tutorial/Box_CombatPillar_StaticMesh",
+   "instances": 3,
+   "slots": 1,
+   "set": 1,
+   "ov": 0,
+   "def": 1,
+   "fail": 0
+  },
+  {
+   "mesh": "/Game/Maps/EA/Tutorial/Box_CombatPillarEle_StaticMesh",
+   "instances": 1,
+   "slots": 1,
+   "set": 1,
+   "ov": 0,
+   "def": 1,
+   "fail": 0
+  },
+  {
+   "mesh": "/Game/Maps/EA/Tutorial/Sphere_Shoot_StaticMesh",
+   "instances": 1,
+   "slots": 1,
+   "set": 1,
+   "ov": 0,
+   "def": 1,
+   "fail": 0
+  },
+  {
+   "mesh": "/Game/Environments/Natural_Landscapes/star_BG",
+   "instances": 1,
+   "slots": 1,
+   "set": 1,
+   "ov": 0,
+   "def": 1,
+   "fail": 0
+  }
+ ],
+ "actors_after": 23,
+ "saved": true,
+ "elapsed_s": 0.8
+}

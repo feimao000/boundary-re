@@ -1,0 +1,12 @@
+{
+ "map": "GunFight_MAP/MiniFarm/Minifarm",
+ "asset": "/Game/Maps/LevelsRebuilt/GunFight_MAP/MiniFarm/Minifarm",
+ "load_ok": false,
+ "wait_seconds": 120.0,
+ "recast_found": false,
+ "nav_actors": [],
+ "saved": false,
+ "elapsed_s": 0.0,
+ "nav_skip": "no navigation volume",
+ "error": "navigation preflight: no navigation volume"
+}
