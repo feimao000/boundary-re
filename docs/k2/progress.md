@@ -2054,3 +2054,25 @@ MaxAirTightnessPtr、AirTightnessPercentageFactor、WeaponPartMgr、CurrentBGMus
   UBT exit 0（`-ForceHeaderGeneration`）+ `-world -lp` smoke **RESULT 0 fail**（bp-a 16 行断言全 1，native round32–36 全 0 failed；日志 `RE/out/bp-a_work/build_bp-a15.log`、`smoke_bp-a_world_lp8.log`）。
 - `PBGameState_Purge_BP_C` 阻塞：依赖 `GameplayEventSystem`（`UGESAsyncAction_ListenForGameplayEvent` + `FPBGameplayEventParam_CharacterBe*`），尚未 port → 跳过并记录。
 - P0 余 9 类 / 52 函数（GameState: Purge 11；GameMode: CapFlag 10/Conquest 7/Hardcore 7/Tutorials 5；PBGameStateMenu 4；PBPlayerController_Menu 2；ShowRoom 2 类）。
+
+## round 40（2026-12-22）· BP 简单类批量转写器 v2（bp-b-v2）
+
+- **转写器 v2**（`tools/bp/transcribe_batch.py`，接力 e046963 v1）：模式库扩展全部对照本机 UE 4.27 头文件核实
+  （kismet 比较/算术/布尔、FVector2D、IsValid/GetDisplayName/GameplayStatics、USubsystemBlueprintLibrary Get*Subsystem、
+  UWidgetBlueprintLibrary::Create、ClearChildren/SetActiveWidgetIndex/SetWidthOverride/SetScalarParameterValue 等
+  成员调用、PlayAnimation*/StopAnimation/GetOwningPlayer 引擎自调用、PBGenerated 父链方法校验自调用、
+  K2Node_Event_X 自定义事件参数成员化 + NativeTick override、BreakVector2D 多出参、Default__* 静态调用、
+  FTimerHandle 定时器成员、enum cast 参数）；bug 修复（重复函数/条件 __flow/尾 label/FText 默认返回值/
+  A 前缀类名/已 port 冲突跳过等）。
+- **函数级 partial 模式**：逐函数 trial + 依赖修剪（兄弟调用/ubergraph 派发/未类型化成员/未声明标识符检测），
+  失败函数全部进 skip 清单（复杂线精确工单）。
+- **产出 85 类**（8 全量 + 77 partial）→ `PBUIRecompGenSimple1–4`（24/24/24/13），沿用 PBUIRecomp* 组织；
+  pilot 5 类先行 UBT exit 0 → 全量 **UBT exit 0**（build_full_v2j.log，RE/out/bp-b_work/，10 轮构建迭代实证修复：
+  actor BP A 前缀、chunk 拓扑序+父类 include、空格函数名清洗、uint8 比较转换、ERoundingMode 普通枚举、
+  遮蔽重命名、Super:: 同名父调用）；`-world -lp` smoke **RESULT 0 fail(s)**（editor exit 1 = 既有 Content 基线）。
+- **统计**：329 目标 = 8 全量 + 77 partial（可编译产出 85）+ 244 类级 skip；函数级 skip 664 条
+  （`RE/out/bp-b_work/transcribe_out/transcribe_{skips,fn_skips}.tsv`，大头：链式调用 153 / delegate 107 /
+  参数类型 76 / 依赖丢弃 190）。v1 基线 7 类 → v2 产出 85 类。
+- 共享文件小改：`PBRecompSmokeCommandlet.cpp` +6 include +1 extern（unity 分组重排暴露的旧隐患），
+  仓库与两 UE 工程同步；PBLevels 工程已同步 GenSimple 8 文件。未触碰 PBGenerated.h（native-v2 领地）。
+- 提交：`64576ae`（转写器 v2）+ `82162fe`（全量生成）已推 origin/main；报告 `RE/out/bp-b_work/report_tail40.md`。
