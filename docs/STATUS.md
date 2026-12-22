@@ -205,3 +205,53 @@ SceneBatch 展开。实测 Tutorial_Combat：12 组 / 37,513 实例（CrossDot2m
 cooked 合并流）→ 两个类的模板网格全部解出（CrossDot2m→Mesh_St_Env_CrossDot_75cm、CrossDotm_Red→_1X1）；
 `ism_to_scenegltf.py` v3 直接**嵌入真实网格几何**（assets 的逐 mesh glTF）——BP 继承的 37,480 实例不再用占位盒，
 SceneBatch 实测 37,513/37,513 展开、GLB 7.18 MB（exit 0）。剩余 4 个 tiny BP 类（25 实例）待同法解析。
+
+## round37–38（12-20/22，lead）：自动化周末——引擎内 ISM/导航/resave 收官
+
+**主线：把「量」的活全部交给自动化工具，AI 只做设计。** 四线自动化天花板全部探明。
+
+### 原生 ISMC 引擎内落地（levels 线关键突破）
+- **PBDeployISMBPLib + PBDeployISMCommandlet（C++）**：4.27.2 的 Python 无法构造
+  `FInstancedStaticMeshInstanceData`，逐 actor spawn 又会 OOM（Tutorial_Combat 20.8GB 崩溃实证）。
+  新增原生 BPL（当前编辑器世界 ISMC 批量 AddInstance）+ 原生 Commandlet（CreateWorld + SavePackage，
+  **不依赖被裁剪的 UnrealEd/EditorScriptingUtilities 头**——ESU 依赖曾导致整模块 OS 加载失败，已回退为纯 Engine API）。
+- **6 张 CrossDot 大户图全部落地并保存（94,990 实例）**：Combat 37,488 / Movement 16,130 /
+  Radar 13,506 / Shoot 27,846 / DMTN 20 / Minifarm 0（空图）。每会话仅 1-2GB（旧法 20GB 崩溃）。
+- `PBLevels` 工程需与主工程 `Source/ProjectBoundary` 保持同步（曾因旧 Source 缺新类导致
+  "could not find the class" ×6）。
+- 教训：`-run=X` 的 commandlet 查找发生在游戏模块加载前后的窗口里，工程模块 DLL 一旦
+  OS 加载失败即静默降级——新 C++ 类必须两个工程同时构建验证。
+
+### 导航网格（nav build 修复）
+- 症状：commandlet 产物地图 `recast_found=False` 全军覆没。根因：**命令行建图没有 NavMeshBoundsVolume**
+  （旧 python 流程由 rebuild_in_ue 的 spawn_nav 放置）。
+- 修复（纯 python）：`build_nav_in_ue.py` 加载地图后自查——无边界体则从导出 JSON 的实例位置
+  经 `nav_bounds.plan_bounds`（300×300×120m 钳制）算边界并 spawn；等待 25s→120s。
+- 结果：**5/6 图 RecastNavMesh-Default 生成并落图**（Minifarm 空图跳过，符合预期）。
+
+### resave 收官（assets 线）
+- **30,620 / 30,620 全量尝试（100%）**，成功 **27,488（89.8%）**（saved 26,494 + cooked_restored 994）。
+- 不可救清单 **3,132**：load_none 1,767（cooked 加载即失败）+ crash 1,298（加载崩溃，含
+  AnimSequence/Niagara/PB 原生类布局不一致等确定性崩溃）+ save_false 45 + 确定性 22。
+- 工具改造：`run_resave.ps1` 支持 `PBASSETS_OUT` 覆盖 → **4 分区并行**（速度 ×4，~1,300 行/小时）；
+  崩溃敏感簇按行跳过（断点安全）。
+- 尾段惊喜：最后 1,381 行（纯崩溃预期）实际救回 **1,129 个**。
+
+### BP 线与 native 线：自动化天花板探明
+- `bp_chain.json`：724 个零函数 BP 类的继承链映射（运行时查表，无需 UE 编译）——ISM 部署已全覆盖。
+- native getter 简单模式**池子耗尽实证**：classify 全量重跑（268 行可分类）→ 生成 10 个候选 →
+  编译验证全部为 round34 已实现的重复项。剩余 1,628 pending 均为复杂模式（154 已分类 complex
+  + 未分类），需要 AI 逐个转写。
+
+### fwk 产出
+- **BoundaryForge.exe（C++ Win32，167KB）**：暗色主题 GUI（游戏本体目录 + 导出目录 + 开始按钮 +
+  进度条 + 日志），repak 解包 + PBDeployISM 关卡重建两步已接入；零外部依赖，启动 <100ms。
+  已推 boundary-fwk（`src/BoundaryForge.cpp` + `build.bat`，cl /O2 /utf-8 /SUBSYSTEM:WINDOWS）。
+- 决策：fwk 仓库只放**成品 exe**，不放脚本源码；脚本留在 boundary-re 成熟后打包。
+
+### 数据快照（12-22）
+- levels：92 图引擎内重建 ~100%（85 python 流程 + 6 commandlet + 1 空图）；ISM 95,990（含
+  37,480+2 族解析）已部署；nav 5 图 recast ✓。
+- assets：resave 89.8% good / 100% attempted。
+- bp：157 真 port；724 空壳功能覆盖；~650 复杂类待 AI 转写。
+- native：119 implemented；简单 getter 池耗尽；154 complex 已分类待转写。
