@@ -2,6 +2,7 @@
 #include "PBRecompUMGHitTargetFeedbackFork.h"
 #include "Misc/CoreMisc.h"   // IsRunningCommandlet (port: no Slate renderer in commandlet)
 #include "PBRecompFLPlaySoundFunction.h"
+#include "PBRecompGES.h"
 #include "PBRecompSettingDeps.h"
 
 #include "Blueprint/UserWidget.h"
@@ -14,8 +15,6 @@
 #include "Slate/SlateBrushAsset.h"
 #include "Blueprint/SlateBlueprintLibrary.h"
 #include "TimerManager.h"
-
-DEFINE_LOG_CATEGORY_STATIC(LogPBRecompHitFork, Log, All);
 
 void UUMG_InGameUI_HitTargetFeedbackFork_C::NativeOnInitialized()
 {
@@ -30,6 +29,27 @@ void UUMG_InGameUI_HitTargetFeedbackFork_C::NativeOnInitialized()
 		AsPB->OnClientInstigatedAnyDamage.Add(Delegate);
 	}
 	ExecuteUbergraph_UMG_InGameUI_HitTargetFeedbackFork(397);
+}
+
+void UUMG_InGameUI_HitTargetFeedbackFork_C::NativeConstruct()
+{
+	Super::NativeConstruct();
+	// 同一实例移除后再挂回，NativeOnInitialized 不会再次执行。
+	ExecuteUbergraph_UMG_InGameUI_HitTargetFeedbackFork(397);
+}
+
+void UUMG_InGameUI_HitTargetFeedbackFork_C::CancelGameplayListeners()
+{
+	if (IsValid(KillEnemyListener)) KillEnemyListener->Cancel();
+	if (IsValid(ArmorDestroyListener)) ArmorDestroyListener->Cancel();
+	KillEnemyListener = nullptr;
+	ArmorDestroyListener = nullptr;
+}
+
+void UUMG_InGameUI_HitTargetFeedbackFork_C::NativeDestruct()
+{
+	CancelGameplayListeners();
+	Super::NativeDestruct();
 }
 
 void UUMG_InGameUI_HitTargetFeedbackFork_C::NativeTick(const FGeometry& MyGeometry, float InDeltaTime)
@@ -248,7 +268,7 @@ void UUMG_InGameUI_HitTargetFeedbackFork_C::UpdateLocation(const FGeometry& Geom
 	if (HitFeedback) HitFeedback->SetRenderTranslation(Translation);
 }
 
-// ---- gameplay-event paths (dead in this port: ListenForGameplayEvent returns null) ----
+// ---- 本地界面事件 ----
 
 void UUMG_InGameUI_HitTargetFeedbackFork_C::ClientKilltagertHandle(const FPBEventAttackDetailInfo& AttackInfo)
 {
@@ -268,15 +288,15 @@ void UUMG_InGameUI_HitTargetFeedbackFork_C::ClientKillSound()
 
 void UUMG_InGameUI_HitTargetFeedbackFork_C::OnMessageReceived_KillEnemy(UObject* ProxyObject)
 {
-	// uber 240: payload extraction + ClientKilltagertHandle - dead path (no gameplay-event backend)
-	(void)ProxyObject;
-	UE_LOG(LogPBRecompHitFork, Log, TEXT("OnMessageReceived_KillEnemy fired but the gameplay-event payload backend is absent"));
+	if (ProxyObject != KillEnemyListener || !IsValid(KillEnemyListener)) return;
+	ExecuteUbergraph_UMG_InGameUI_HitTargetFeedbackFork(240);
 }
 
 void UUMG_InGameUI_HitTargetFeedbackFork_C::OnMessageReceived_ArmorDestroy(UObject* ProxyObject)
 {
-	// uber 808 -> 30 -> 15: ArmorDestoryHandle
-	(void)ProxyObject;
+	if (ProxyObject != ArmorDestroyListener || !IsValid(ArmorDestroyListener)) return;
+	APlayerController* PC = GetOwningPlayer();
+	if (!IsValid(PC) || !PC->IsLocalController()) return;
 	ExecuteUbergraph_UMG_InGameUI_HitTargetFeedbackFork(15);
 }
 
@@ -288,13 +308,40 @@ void UUMG_InGameUI_HitTargetFeedbackFork_C::ExecuteUbergraph_UMG_InGameUI_HitTar
 		ArmorDestoryHandle();
 		break;
 	case 240:
-		// KillEnemy gameplay-event path (dead in this port)
+	{
+		APlayerController* PC = GetOwningPlayer();
+		if (!IsValid(PC) || !PC->IsLocalController() || !IsValid(KillEnemyListener)) break;
+		FPBGameplayEventParam_CharacterKillEnemy Payload{};
+		if (!KillEnemyListener->GetPayload(Payload)) break;
+		const FPBEventAttackDetailInfo& Attack = Payload.AttackInfo;
+		if (Attack.InstigatorController && Attack.InstigatorController != PC) break;
+		if (Attack.InstigatorPlayerState && Attack.InstigatorPlayerState != PC->PlayerState) break;
+		ClientKilltagertHandle(Attack);
 		break;
+	}
 	case 397:
 	{
-		// register both gameplay-event listeners; ListenForGameplayEvent returns null -> guards skip
-		(void)UGESAsyncAction_ListenForGameplayEvent::ListenForGameplayEvent(this, FGameplayTag(), false);
-		(void)UGESAsyncAction_ListenForGameplayEvent::ListenForGameplayEvent(this, FGameplayTag(), false);
+		APlayerController* PC = GetOwningPlayer();
+		if (!IsValid(PC) || !PC->IsLocalController())
+		{
+			CancelGameplayListeners();
+			break;
+		}
+		auto BindLocal = [this](UGESAsyncAction_ListenForGameplayEvent*& Listener, const TCHAR* Tag, FName Handler)
+		{
+			if (IsValid(Listener) && Listener->IsActive()) return;
+			Listener = UGESAsyncAction_ListenForGameplayEvent::ListenForGameplayEvent(
+				this, PBRecompGESTag(Tag), true, false, false, nullptr, 0.f, -1, EGESEventMatch::ExactMatch);
+			if (!Listener) return;
+			FScriptDelegate Delegate;
+			Delegate.BindUFunction(this, Handler);
+			Listener->OnMessageReceived.Add(Delegate);
+			Listener->Activate();
+		};
+		BindLocal(KillEnemyListener, TEXT("Event.Character.KillEnemy"),
+			GET_FUNCTION_NAME_CHECKED(UUMG_InGameUI_HitTargetFeedbackFork_C, OnMessageReceived_KillEnemy));
+		BindLocal(ArmorDestroyListener, TEXT("Event.Character.ArmorDestroy"),
+			GET_FUNCTION_NAME_CHECKED(UUMG_InGameUI_HitTargetFeedbackFork_C, OnMessageReceived_ArmorDestroy));
 		break;
 	}
 	case 859:
