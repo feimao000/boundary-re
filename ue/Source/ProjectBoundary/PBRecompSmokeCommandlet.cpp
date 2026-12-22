@@ -200,6 +200,39 @@ void UPBRecompSmokePromptReceiver::K2_SmokePromptOption(int32 Index)
 	LastIndex = Index;
 }
 
+// round40: corrected base classes carry UCLASS(Within=...) allocation requirements
+// (UGameInstanceSubsystem -> GameInstance, ULocalPlayerSubsystem -> LocalPlayer, ULocalPlayer -> Engine;
+// World/Engine subsystems stay unconstrained). Standalone smoke allocations need a conforming outer.
+static UObject* PBRecompSmokeWithinOuter(UClass* C)
+{
+	UClass* Within = nullptr;
+	for (UClass* K = C; K && !Within; K = K->GetSuperClass())
+	{
+		Within = K->ClassWithin;
+	}
+	if (!Within || Within == UObject::StaticClass())
+	{
+		return GetTransientPackage();
+	}
+	static UPB_GameInstance_C* SmokeGI = nullptr;   // Within=GameInstance provider
+	static ULocalPlayer* SmokeLP = nullptr;         // Within=LocalPlayer provider
+	if (GEngine && GEngine->IsA(Within))
+	{
+		return GEngine;
+	}
+	if (Within->IsChildOf(UGameInstance::StaticClass()))
+	{
+		if (!SmokeGI) { SmokeGI = GEngine ? NewObject<UPB_GameInstance_C>(GEngine, NAME_None, RF_Transient) : nullptr; }
+		return SmokeGI;
+	}
+	if (Within->IsChildOf(ULocalPlayer::StaticClass()))
+	{
+		if (!SmokeLP) { SmokeLP = GEngine ? NewObject<ULocalPlayer>(GEngine, NAME_None, RF_Transient) : nullptr; }
+		return SmokeLP;
+	}
+	return GetTransientPackage();
+}
+
 int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 {
 	// The runner uses a unique report. Keep the legacy filename for direct invocations.
@@ -242,9 +275,7 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 			++Fail;
 			return;
 		}
-		// round40: ULocalPlayer-derived classes have UCLASS(Within=Engine) -> must allocate with
-		// the Engine as outer (StaticAllocateObjectErrorTests fatal otherwise).
-		UObject* Outer = C->IsChildOf(ULocalPlayer::StaticClass()) ? static_cast<UObject*>(GEngine) : GetTransientPackage();
+		UObject* Outer = PBRecompSmokeWithinOuter(C);
 		UObject* Inst = NewObject<UObject>(Outer, C, NAME_None, RF_Transient);
 		if (!Inst)
 		{
@@ -519,7 +550,7 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 				UFL_PlaySoundFunction_C::ClearAllSoundsAndVoices(W);
 				// direct manager call -> record-only counters prove the wiring
 				const int32 Calls0 = GPBRecompSoundUISoundCalls;
-				UPBSoundManager* SM = NewObject<UPBSoundManager>(GetTransientPackage());
+				UPBSoundManager* SM = NewObject<UPBSoundManager>(PBRecompSmokeWithinOuter(UPBSoundManager::StaticClass()));
 				SM->TriggerEvent_UISound(FName(TEXT("UI_Smoke")));
 				const bool bUISoundOK = (GPBRecompSoundUISoundCalls == Calls0 + 1) && GPBRecompLastUISoundID == FName(TEXT("UI_Smoke"));
 				// native round13: ContinueToPlayCurrentBGMusic / PauseCurrentBGMusic fade-state ops (native 0x1751040 / 0x1771F60)
@@ -584,7 +615,7 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 					bGameData30OK = g1 && GDMap.Num() == 0 && GPBRecompSetGameDataCalls == GD0 + 2;
 					// audio backend boundary: all 9 TODO entry points increment the record + are null-safe
 					const int32 A0 = GPBRecompAudioBackendCalls;
-					UPBSoundManager* SM30 = NewObject<UPBSoundManager>(GetTransientPackage());
+					UPBSoundManager* SM30 = NewObject<UPBSoundManager>(PBRecompSmokeWithinOuter(UPBSoundManager::StaticClass()));
 					SM30->ClearAllSoundsAndVoices();
 					SM30->StopCurrentBGMusic();
 					SM30->StopInGameSoundByEventGroup(FName(TEXT("G1")));
@@ -620,7 +651,9 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 					MW30->ToShow();
 					const bool bFocus = GPBRecompBackLastFocusCalls == F0 + 1 && GPBRecompToShowCalls == T0 + 1;
 					const int32 ER0 = GPBRecompLocalPlayerExitRangeCalls;
-					UPBCustomizeUIManager* CM30 = NewObject<UPBCustomizeUIManager>(GetTransientPackage());
+					// plain ULocalPlayer outer: passes Within=LocalPlayer allocation, still fails the
+					// Cast<UPBLocalPlayer> gate below (negative case semantics preserved)
+					UPBCustomizeUIManager* CM30 = NewObject<UPBCustomizeUIManager>(PBRecompSmokeWithinOuter(UPBCustomizeUIManager::StaticClass()));
 					CM30->ExitRange(1.5f);
 					const bool bExitGate0 = GPBRecompLocalPlayerExitRangeCalls == ER0;   // outer not UPBLocalPlayer -> gate blocks
 					UPBLocalPlayer_BP_C* LP30 = NewObject<UPBLocalPlayer_BP_C>(GEngine, NAME_None, RF_Transient);   // round40: Within=Engine
@@ -982,7 +1015,7 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 						APBWeapon* TmpW2 = W->SpawnActor<APBWeapon>();
 						if (TmpW2)
 						{
-							UPBWeaponPartManager* TmpMgr = NewObject<UPBWeaponPartManager>(TmpW2);
+							UPBWeaponPartManager* TmpMgr = NewObject<UPBWeaponPartManager>(PBRecompSmokeWithinOuter(UPBWeaponPartManager::StaticClass()));
 							TmpW2->WeaponPartMgr = TmpMgr;
 							bPartMgrOK = (TmpW2->GetWeaponPartMgr() == TmpMgr);
 							TmpW2->WeaponPartMgr = nullptr;
@@ -1031,7 +1064,7 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 					// native_rva 0x1BAE710 is a TLS guard) = WeaponSlotMap.Find(weapon) -> copy of TypePartMap.
 					bool bSlotMapOK = false;
 					{
-						UPBWeaponPartManager* TmpPM2 = NewObject<UPBWeaponPartManager>(GetTransientPackage());
+						UPBWeaponPartManager* TmpPM2 = NewObject<UPBWeaponPartManager>(PBRecompSmokeWithinOuter(UPBWeaponPartManager::StaticClass()));
 						APBWeapon* TmpW3 = W->SpawnActor<APBWeapon>();
 						APBWeapon* TmpOtherW = W->SpawnActor<APBWeapon>();
 						UPartDataHolderComponent* TmpHolder2 = NewObject<UPartDataHolderComponent>(TmpPM2);
