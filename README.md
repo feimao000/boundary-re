@@ -23,7 +23,7 @@
 | [SceneBatch](tools/scene_batch/README.md) | 离线批处理 glTF / GLB 场景，修复贴图引用、展开 GPU 实例并检查导航路线。内置原创巡检关卡。 |
 | `tools/` | 原创 Python 工具：pak 索引解析（`pakindex.py`）、uasset 解析（`uasset_parse.py` 等）、DataTable 读写（`datatable*.py`）、Blueprint 字节码提取与解码（`kismet_*.py`，含磁盘格式解码器 `kismet_ondisk.py`）、地址/符号处理、exe 补丁（`patch_unlock_hasitem.py`）、SDK→UE 头文件生成（`gen_ue_types.py`）等 |
 | `ghidra/` | Ghidra 12.2 脚本（Java）+ 批处理：导入/函数边界/逐函数反编译/命名回填/导出 |
-| `ue/` | UE 4.27 工程源码（`PBNewWeaponCommandlet`、`PBKismetDumpCommandlet`、`PBTypes.h`、Build/Target 文件）、`.uproject`、`DefaultEngine.ini` 示例 |
+| [ue/](ue/README.md) | UE 4.27.2 源码工程、构建预检与命令行测试（不含游戏资源）。无需引擎可运行 `python ue/project_check.py --project ue --source-only`。 |
 | `patches/` | exe 补丁与 pak 签名工具（`apply_patch.py`、`sign_pak.py` 等）、我们的 RSA-4096 密钥（`ours-key.xml`） |
 | `modtools/` | **Boundary Mod Toolkit**：`core`（exe 补丁状态/打包签名/manifest/mod 部署/BRT 探测）、`bml`（Tkinter 加载器）、`bmm`（Tkinter 制作器：打包器 + 新增武器模板） |
 | `metaserver/` | 本地 meta 服务器（Node.js，改写自上游 ProjectRebound，见其 `LICENSE.txt` 为 AGPL-3.0）、proto 定义、Web 控制页 |

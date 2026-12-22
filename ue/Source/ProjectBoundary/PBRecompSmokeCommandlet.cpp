@@ -22,7 +22,12 @@
 #include "PBRecompUMGHitTargetFeedbackFork.h"
 #include "PBRecompPlayerControllerBP.h"
 #include "PBRecompFLPlaySoundFunction.h"
+#if __has_include("PBRecompGES.h")
 #include "PBRecompGES.h"
+#define PB_SMOKE_HAS_GES 1
+#else
+#define PB_SMOKE_HAS_GES 0
+#endif
 #include "PBRecompBlackFader.h"
 #include "PBRecompUMGSTDText.h"
 #include "PBRecompUIMenuTitleSmall.h"
@@ -36,7 +41,6 @@
 #include "PBRecompUMGCommonSettingInRange.h"
 #include "PBRecompUMGCommonSetting.h"
 #include "PBRecompCountDown.h"
-#include "PBRecompPBGameInstance.h"
 // bp-b (task-10): UI K2 rewrite batch 1
 #include "PBUIRecompCapFlagMessages.h"
 #include "PBUIRecompFlagResetCountDown.h"
@@ -64,19 +68,11 @@
 #include "PBUIRecompSquadMemberInfo.h"
 #include "PBUIRecompPersonalGameData.h"
 #include "PBUIRecompTopTeamScore.h"
-#include "PBRecompUMGSTDText.h"
-#include "PBRecompUIMenuTitleSmall.h"
-#include "PBRecompPBMainMenuManagerBP.h"
-#include "PBRecompPCDeps.h"
-#include "PBRecompEffectSubWinBoard.h"
-#include "PBRecompEffectWinBoard.h"
-#include "Subsystems/SubsystemBlueprintLibrary.h"
 #include "Components/SizeBox.h"
 #include "Materials/Material.h"
 // bp-b (task-10): UI K2 rewrite batch 6
 #include "PBUIRecompFieldModRoleTile.h"
 #include "PBUIRecompWidgetProgressBar.h"
-#include "PBUIRecompWidgetProgressBlock.h"
 #include "PBUIRecompWidgetCharacterQuota.h"
 #include "PBUIRecompDoubleScoreState.h"
 #include "PBUIRecompRoleComponentTitle.h"
@@ -109,7 +105,6 @@ extern bool PBRecompGetBoolSetting(UProjectBoundaryUserSettings* S, FName N);
 #include "PBCoreRecompGameModes.h"
 #include "PBCoreRecompGameStateBP.h"
 #include "PBCoreRecompGameStateChildren.h"
-#include "PBCoreRecompOptionSurface.h"
 #include "Framework/Application/SlateApplication.h"
 #include "Framework/Application/NavigationConfig.h"
 #include "CommonInputSubsystem.h"
@@ -146,12 +141,11 @@ extern FName GPBRecompLastAudioEvent;
 extern int32 GPBRecompGESListenCalls;
 extern int32 GPBRecompGESActivateCalls;
 extern int32 GPBRecompGESPayloadCalls;
+#if PB_SMOKE_HAS_GES
 extern int32 GPBRecompGESBroadcastCalls;
 extern int32 GPBRecompGESDeliverCalls;
 extern int32 GPBRecompGESRegisterCalls;
-extern int32 GPBRecompAttachedSoundCalls;
-extern FName GPBRecompLastAttachedSoundEvent;
-extern FName GPBRecompLastAttachedSoundGroup;
+#endif
 extern int32 GPBRecompDamageNormGetCalls;
 extern const TMap<FString, FString>& PBRecompGetGameDataMap();
 extern void PBRecompResetGameData();
@@ -648,6 +642,8 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 					SM30->TriggerOtherSoundEvent(FName(TEXT("S5")));
 					SM30->TriggerRoleSoundEvent(FName(TEXT("S6")), static_cast<EPBRole>(0), nullptr);
 					bAudioRec30OK = (GPBRecompAudioBackendCalls == A0 + 9) && GPBRecompLastAudioEvent == FName(TEXT("S6"));
+#if PB_SMOKE_HAS_GES
+					Out += TEXT("WORLD GES mode=event-chain\n");
 					// r41 GES minimal port (PBRecompGES): listen -> bind -> activate -> typed broadcast ->
 					// payload -> handler. Replaces the round30 "backend absent" boundary block.
 					const int32 G0 = GPBRecompGESListenCalls + GPBRecompGESActivateCalls + GPBRecompGESPayloadCalls
@@ -690,6 +686,28 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 					const bool bGES = bGESChain
 						&& (GPBRecompGESListenCalls + GPBRecompGESActivateCalls + GPBRecompGESPayloadCalls
 							+ GPBRecompGESBroadcastCalls + GPBRecompGESDeliverCalls + GPBRecompGESRegisterCalls) == G0 + 12;
+#else
+					// 仓库只有三参数接口时，实测空后端约定，不能把完整事件链记作通过。
+					Out += TEXT("WORLD GES mode=boundary-only; SKIP event-chain (PBRecompGES.h absent)\n");
+					const int32 ListenBefore = GPBRecompGESListenCalls;
+					const int32 ActivateBefore = GPBRecompGESActivateCalls;
+					const int32 PayloadBefore = GPBRecompGESPayloadCalls;
+					auto* G30 = UGESAsyncAction_ListenForGameplayEvent::ListenForGameplayEvent(W, FGameplayTag(), false);
+					auto* GInst = NewObject<UGESAsyncAction_ListenForGameplayEvent>(GetTransientPackage());
+					GInst->Activate();
+					int32 GPayload = 123;
+					const bool bGotPayload = GInst->GetPayload(GPayload);
+					const bool bGES = !G30 && !bGotPayload && GPayload == 0
+						&& GPBRecompGESListenCalls == ListenBefore + 1
+						&& GPBRecompGESActivateCalls == ActivateBefore + 1
+						&& GPBRecompGESPayloadCalls == PayloadBefore + 1;
+#endif
+#undef PB_SMOKE_HAS_GES
+					if (!bGES)
+					{
+						Out += TEXT("FAIL WORLD GES contract\n");
+						++Fail;
+					}
 					const int32 L0 = GPBRecompSetLayerVisibilityCalls;
 					UBlueprintFunctions::SetLayerVisibility(W, nullptr, static_cast<EWidgetContainerType>(2), ESlateVisibility::Visible);
 					UPBGameViewportClient::SetLayerVisibility(W, nullptr, static_cast<EWidgetContainerType>(2), ESlateVisibility::Visible);

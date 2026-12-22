@@ -2,6 +2,7 @@
 
 from contextlib import redirect_stderr, redirect_stdout
 from io import StringIO
+import os
 from pathlib import Path
 import sys
 import tempfile
@@ -30,6 +31,29 @@ class SmokeRunnerTests(unittest.TestCase):
         self.saved.mkdir()
         self.previous = self.saved / "PBRecompSmoke.txt"
         self.previous.write_text(REFLECTION + SUCCESS, encoding="utf-8")
+
+    def test_project_file_or_directory_and_engine_precedence(self):
+        default = Path(run_smoke.__file__).resolve().with_name("ProjectBoundary.uproject")
+        env = {"PB_UE_PROJECT": "", "UE427_ROOT": "", "ProgramFiles": str(self.root),
+               "HOME": str(self.root), "USERPROFILE": str(self.root)}
+        with patch.dict(os.environ, env):
+            self.assertEqual(run_smoke.project_path(), default)
+            self.assertEqual(run_smoke.engine_root(), self.root.resolve() / "Epic Games" / "UE_4.27")
+            os.environ["PB_UE_PROJECT"] = "~/Project Folder"
+            os.environ["UE427_ROOT"] = "~/Engine Root"
+            self.assertEqual(run_smoke.project_path(), self.root.resolve() / "Project Folder" / default.name)
+            self.assertEqual(run_smoke.engine_root(), self.root.resolve() / "Engine Root")
+            os.environ["PB_UE_PROJECT"] = str(self.project)
+            self.assertEqual(run_smoke.project_path(), self.project.resolve())
+            self.assertEqual(run_smoke.project_path("relative.UPROJECT"), Path("relative.UPROJECT").resolve())
+            self.assertEqual(run_smoke.engine_root("relative"), Path("relative").resolve())
+
+    def test_cli_project_directory_and_all(self):
+        argv = ["run_smoke.py", "--mode", "all", "--project", str(self.root), "--engine", str(self.root)]
+        with patch.object(sys, "argv", argv), patch("run_smoke.run_smoke", return_value=1) as run:
+            self.assertEqual(run_smoke.main(), 1)
+        run.assert_called_once_with(self.root.resolve() / "Engine" / "Binaries" / "Win64" / "UE4Editor-Cmd.exe",
+                                    self.root.resolve() / "ProjectBoundary.uproject", "all")
 
     def simulate(self, report, *, mode="default", flags=(), code=0, encoding="utf-8"):
         # Use a real child process to check cwd, argument boundaries, report identity and exit codes.
@@ -65,6 +89,42 @@ class SmokeRunnerTests(unittest.TestCase):
                 self.assertEqual(status, 0, err)
                 self.assertIn("PASS " + mode, out)
         self.assertEqual(len(list(self.saved.glob("PBRecompSmoke-*.txt"))), 5)
+
+    def test_boundary_only_coverage_is_visible_and_failing_contract_rejected(self):
+        coverage = "WORLD GES mode=boundary-only; SKIP event-chain (PBRecompGES.h absent)\n"
+        report = REFLECTION + WORLD + coverage
+        status, out, err = self.simulate(report + SUCCESS, mode="world", flags=("-world",))
+        self.assertEqual(status, 0, err)
+        self.assertIn(coverage, out)
+        with self.assertRaisesRegex(ValueError, "failure reported"):
+            run_smoke.check_report(report + "FAIL WORLD GES contract\n" + SUCCESS, "world")
+
+    def test_all_modes_continue_after_missing_report_without_reusing_previous_success(self):
+        reports = {(): "", ("-world",): WORLD, ("-world", "-pcr"): WORLD + PCR,
+                   ("-world", "-lp"): WORLD + LP, ("-world", "-lp", "-lpconfirm"): WORLD + CONFIRM + LP}
+        for omit_pcr in (False, True):
+            with self.subTest(omit_pcr=omit_pcr):
+                if omit_pcr:
+                    del reports[("-world", "-pcr")]
+                self.project.write_text(
+                    "from pathlib import Path\n"
+                    "import sys\n"
+                    "run = sys.argv[2].split('=')[1]\n"
+                    f"checks = {reports!r}.get(tuple(sys.argv[3:-4]))\n"
+                    "if checks is not None:\n"
+                    "    out = Path('Saved') / ('PBRecompSmoke-' + run + '.txt')\n"
+                    f"    out.write_text({REFLECTION!r} + checks + {SUCCESS!r}, encoding='utf-8')\n",
+                    encoding="utf-8",
+                )
+                with redirect_stdout(StringIO()) as out, redirect_stderr(StringIO()) as err:
+                    status = run_smoke.run_smoke(Path(sys.executable), self.project, "all")
+                self.assertEqual(status, 1 if omit_pcr else 0, err.getvalue())
+                if omit_pcr:
+                    self.assertIn("No report for this run", err.getvalue())
+                self.assertEqual(out.getvalue().split("Summary:\n")[-1].splitlines(),
+                                 ["  default: PASS", "  world: PASS", "  pcr: FAIL(1)" if omit_pcr else "  pcr: PASS",
+                                  "  lp: PASS", "  lpconfirm: PASS"])
+        self.assertEqual(len(list(self.saved.glob("PBRecompSmoke-*.txt"))), 9)
 
     def test_legacy_success_cannot_mask_missing_report(self):
         status, out, err = self.simulate(None)
