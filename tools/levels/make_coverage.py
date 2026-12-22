@@ -2,66 +2,69 @@
 # -*- coding: utf-8 -*-
 """make_coverage.py -- merge export_index.tsv + rebuild/<map>.json into RE/out/levels_work/coverage.tsv.
 
-coverage.tsv is the single per-map ledger (92 rows):
+coverage.tsv is the single per-map ledger:
   map / category / status / fidelity / export stats / rebuild stats / gaps / notes
 """
-import argparse, glob, json, os, sys, time
+import argparse, csv, glob, json, os, time
 from collections import Counter
+from pathlib import Path
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, HERE)
+
+
+def project_dir(value):
+    value = value or os.environ.get("PB_UE_PROJECT") or os.environ.get("UE_PROJECT")
+    if value:
+        path = Path(value).expanduser().resolve()
+        return path.parent if path.suffix.lower() == ".uproject" else path
+    repo = Path(HERE).parents[1]
+    external = repo.parent / "UEProjects" / "ProjectBoundary"
+    return external if external.is_dir() else repo / "ue"
+
+
+def count(value):
+    # 缺失或非法计数不等于实测的 0。
+    return int(value) if str(value).isdecimal() else None
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--work-dir", required=True)
     ap.add_argument("--maps-root", default="")
-    ap.add_argument("--ue-project", default="", help="UE project dir (default: $PB_UE_PROJECT or <repo>/../UEProjects/ProjectBoundary)")
+    ap.add_argument("--ue-project", default="", help="UE project directory or .uproject (PB_UE_PROJECT, UE_PROJECT, sibling UEProjects/ProjectBoundary, repo ue/)")
     ap.add_argument("--rebuilt-dir", default="", help="rebuilt .umap dir (default: <ue-project>/Content/Maps/LevelsRebuilt)")
-    ap.add_argument("--rebuild-subdir", default="", help="rebuild result subdir (default: rebuild_real if non-empty, else rebuild)")
+    ap.add_argument("--rebuild-subdir", default="", help="rebuild results (default: rebuild_orig, rebuild_real, then rebuild)")
     ap.add_argument("--out", default="", help="coverage output (default <work-dir>/coverage.tsv)")
     args = ap.parse_args()
     wd = os.path.abspath(args.work_dir)
-    repo = os.path.abspath(os.path.join(HERE, "..", ".."))
-    ue_project = args.ue_project or os.environ.get("PB_UE_PROJECT") or os.environ.get("UE_PROJECT") or ""
-    if not ue_project:
-        for cand in (os.path.join(repo, "..", "UEProjects", "ProjectBoundary"),
-                     os.path.join(repo, "..", "..", "..", "..", "..", "UEProjects", "ProjectBoundary")):
-            if os.path.isdir(cand):
-                ue_project = cand
-                break
-        if not ue_project:
-            ue_project = os.path.join(repo, "..", "UEProjects", "ProjectBoundary")
-    rebuilt_root = os.path.abspath(args.rebuilt_dir or os.path.join(ue_project, "Content", "Maps", "LevelsRebuilt"))
+    rebuilt_root = os.path.abspath(args.rebuilt_dir or project_dir(args.ue_project) / "Content/Maps/LevelsRebuilt")
 
-    exp = {}
-    for line in open(os.path.join(wd, "export_index.tsv"), encoding="utf-8"):
-        p = line.rstrip("\n").split("\t")
-        if p[0] == "map":
-            cols = p; continue
-        d = dict(zip(cols, p))
-        exp[d["map"]] = d
+    with open(os.path.join(wd, "export_index.tsv"), encoding="utf-8-sig", newline="") as f:
+        exp = {d["map"]: d for d in csv.DictReader(f, delimiter="\t")}
 
     # extra per-map facts from export JSON
     extra = {}
     for f in glob.glob(os.path.join(wd, "export", "*.json")):
         try:
-            j = json.load(open(f, encoding="utf-8"))
-        except Exception:
+            j = json.loads(Path(f).read_text(encoding="utf-8-sig"))
+        except (OSError, ValueError):
+            continue
+        if not isinstance(j, dict) or not isinstance(j.get("map"), str) or not isinstance(j.get("items"), list):
             continue
         items = j["items"]
+        if not all(isinstance(i, dict) and i.get("kind") for i in items):
+            continue
         sm = [i for i in items if i["kind"] == "static_mesh"]
         buildable = [i for i in sm if i.get("mesh")]
         skipped = [i for i in sm if not i.get("mesh")]
-        other_cls = Counter(i["cls"] for i in items if i["kind"] == "other")
-        vol_cls = Counter(i["cls"] for i in items if i["kind"] == "volume")
-        light_cls = Counter(i["cls"] for i in items if i["kind"] == "light")
+        other_cls = Counter(i.get("cls", "?") for i in items if i["kind"] == "other")
+        vol_cls = Counter(i.get("cls", "?") for i in items if i["kind"] == "volume")
+        light_cls = Counter(i.get("cls", "?") for i in items if i["kind"] == "light")
         extra[j["map"]] = {
             "buildable": len(buildable),
             "skipped_nomesh": len(skipped),
             "skipped_ism": sum(1 for i in skipped if i.get("source") == "ism"),
             "other_cls": other_cls, "vol_cls": vol_cls, "light_cls": light_cls,
-            "meshes": j["mesh_histogram"], "bounds": j.get("bounds"),
         }
 
     rsub = args.rebuild_subdir
@@ -75,9 +78,9 @@ def main():
     res = {}
     for f in glob.glob(os.path.join(wd, rsub, "*.json")):
         try:
-            r = json.load(open(f, encoding="utf-8"))
+            r = json.loads(Path(f).read_text(encoding="utf-8-sig"))
             res[r["map"]] = r
-        except Exception:
+        except (OSError, ValueError, KeyError, TypeError):
             pass
     print("rebuild results dir: %s (%d)" % (rsub, len(res)))
 
@@ -85,14 +88,14 @@ def main():
     if os.path.isdir(rebuilt_root):
         for root, dirs, files in os.walk(rebuilt_root):
             for fn in files:
-                if fn.endswith(".umap"):
+                if fn.lower().endswith(".umap"):
                     rebuilt_files[os.path.relpath(os.path.join(root, fn), rebuilt_root).replace("\\", "/")[:-5]] = os.path.join(root, fn)
     print("rebuilt dir: %s (%d .umap)" % (rebuilt_root, len(rebuilt_files)))
 
     cols = ["map", "category", "status", "fidelity", "export_ok", "exports", "actors_src", "static_mesh_buildable",
             "static_mesh_nonmesh_skipped", "ism_instances_src", "lights_src", "volumes_src", "others_src",
             "unique_meshes", "rebuilt_sm", "rebuilt_sm_engine", "rebuilt_sm_orig", "rebuilt_sm_placeholder", "rebuilt_sm_remap",
-            "rebuilt_lights", "props_set", "props_fail", "mat_override", "mat_default", "mat_load_fail", "mat_overflow",
+            "rebuilt_lights", "props_set", "props_fail", "mat_override", "mat_default", "mat_load_fail", "mat_overflow", "mat_set_fail",
             "nav_bounds", "saved", "rebuild_s", "umap_bytes_rebuilt",
             "lights_by_class", "other_top", "gaps"]
     rows = []
@@ -101,60 +104,70 @@ def main():
         e = exp[rel]
         x = extra.get(rel, {})
         r = res.get(rel)
-        b = x.get("buildable", 0)
-        lights = int(e.get("lights") or 0)
+        b = x.get("buildable")
+        lights = count(e.get("lights"))
+        umap_path = rebuilt_files.get(rel)
+        umap_size = os.path.getsize(umap_path) if umap_path and os.path.isfile(umap_path) else None
+        gaps = []
         if r is None:
             status = "exported_only"
-            fidelity = "F0 未重建（仅导出）"
-        elif r.get("ok"):
-            status = "rebuilt"
-            orig = int(r.get("sm_orig", 0) or 0) + int(r.get("sm_remap", 0) or 0)
-            mats_set = int(r.get("mat_from_override", 0) or 0) + int(r.get("mat_from_default", 0) or 0)
-            if orig > 0:
-                f = "F4 原 cooked 网格+材质槽重连" if mats_set > 0 else "F3 真实网格（未接材质）"
-                if int(r.get("sm_placeholder", 0) or 0) > 0:
-                    f += "（含占位 %d）" % int(r.get("sm_placeholder", 0) or 0)
-                fidelity = f
-            elif int(r.get("sm_engine", 0) or 0) > 0 or b > 0:
-                fidelity = "F2 引擎/占位几何 + 原始灯光" + (" + 材质" if mats_set > 0 else "")
-            elif lights > 0 or int(e.get("others") or 0) > 0:
+            fidelity = "F0 缺少有效重建记录"
+            gaps.append("缺少有效重建记录")
+        else:
+            if r.get("ok") is not True:
+                gaps.append("未确认重建成功（ok 非 true）")
+            if r.get("saved") is not True:
+                gaps.append("未确认保存（saved 非 true）")
+            if umap_size is None:
+                gaps.append("缺少对应 .umap")
+            elif not umap_size:
+                gaps.append(".umap 为空")
+            status = "rebuild_failed" if gaps else "rebuilt"
+            fidelity = "F0 重建失败或产物未确认"
+        if status == "rebuilt":
+            orig, remap, engine, placeholder = (count(r.get(k)) for k in ("sm_orig", "sm_remap", "sm_engine", "sm_placeholder"))
+            mo, md = count(r.get("mat_from_override")), count(r.get("mat_from_default"))
+            if orig or remap:
+                fidelity = "F4 真实网格+材质槽记录" if mo or md else "F3 真实网格"
+                if placeholder:
+                    fidelity += "（含占位 %d）" % placeholder
+            elif engine or placeholder or b:
+                fidelity = "F2 引擎/占位几何" + (" + 材质" if mo or md else "")
+            elif lights or count(e.get("others")):
                 fidelity = "F1 实体骨架（无静态几何：灯光/玩法 actor 元数据）"
             else:
-                fidelity = "F1 空图骨架（原图无几何/灯光）"
-        else:
-            status = "rebuild_failed"
-            fidelity = "F0 重建失败"
-        umap_path = rebuilt_files.get(rel)
-        gaps = []
-        if status != "rebuilt":
-            gaps.append("尚未重建")
-        else:
-            mo = int(r.get("mat_from_override", 0) or 0); md = int(r.get("mat_from_default", 0) or 0)
-            if r.get("sm_orig", 0) > 0:
-                gaps.append("原 cooked StaticMesh %d 个（原 LOD/材质槽）" % r.get("sm_orig", 0))
-            if r.get("sm_remap", 0) > 0:
-                gaps.append("glTF 回退网格 %d 个" % r.get("sm_remap", 0))
-            if r.get("sm_engine", 0) > 0:
-                gaps.append("引擎 BasicShapes %d 个" % r.get("sm_engine", 0))
-            if r.get("sm_placeholder", 0) > 0:
-                gaps.append("%d 个 /Game mesh 原资产缺失→Cube 占位" % r.get("sm_placeholder", 0))
-            if mo or md:
-                gaps.append("材质槽 set %d（override %d + default %d；load_fail %d、overflow %d）" % (mo + md, mo, md, int(r.get("mat_load_fail", 0) or 0), int(r.get("mat_overflow", 0) or 0)))
+                fidelity = "F1 空图骨架" if b == lights == 0 else "F1 缺少源统计"
+            if orig:
+                gaps.append("原 cooked StaticMesh %d 个（原 LOD/材质槽）" % orig)
+            if remap:
+                gaps.append("glTF 回退网格 %d 个" % remap)
+            if engine:
+                gaps.append("引擎 BasicShapes %d 个" % engine)
+            if placeholder:
+                gaps.append("%d 个 /Game mesh 原资产缺失→Cube 占位" % placeholder)
+            if mo is None or md is None:
+                gaps.append("材质槽统计不全")
+            elif mo or md:
+                gaps.append("材质槽 set %d（override %d + default %d）" % (mo + md, mo, md))
             else:
                 gaps.append("未接材质")
+            for field in ("load_fail", "overflow", "set_fail"):
+                failures = count(r.get("mat_" + field))
+                if failures != 0:
+                    gaps.append("材质槽 %s %s" % (field, failures if failures is not None else "未知"))
             if x.get("skipped_nomesh", 0) > 0:
-                gaps.append("BP/ISM 实例 %d 个无本地 mesh 引用（模板继承，未展开）" % x.get("skipped_nomesh", 0))
+                gaps.append("源数据 %d 个实例无本地 mesh 引用" % x["skipped_nomesh"])
             if x.get("other_cls"):
                 top = ", ".join("%s×%d" % kv for kv in x["other_cls"].most_common(6))
-                gaps.append("未重建 other actor: " + top)
-            if int(e.get("volumes") or 0) > 0:
-                gaps.append("volume 仅记录未重建（%s）" % ", ".join("%s×%d" % kv for kv in x["vol_cls"].most_common(4)))
-            gaps.append("反射捕获/Decal/PostProcess/BlockingVolume/SkeletalMesh/Niagara 等未建；导航仅 NavMeshBoundsVolume（WH 已验证 RecastNavMesh 持久化，其余未 build）；无流送/子关卡合并；无玩法逻辑")
+                gaps.append("源 other actor: " + top)
+            if count(e.get("volumes")):
+                gaps.append("源 volume（%s）" % ", ".join("%s×%d" % kv for kv in x.get("vol_cls", Counter()).most_common(4)))
+            gaps.append("本表不验证导航持久化、寻路、流送或玩法")
         rows.append({
             "map": rel, "category": e.get("category"), "status": status, "fidelity": fidelity,
             "export_ok": e.get("parse_ok"), "exports": e.get("actors"), "actors_src": e.get("actors"),
-            "static_mesh_buildable": b, "static_mesh_nonmesh_skipped": x.get("skipped_nomesh", 0),
-            "ism_instances_src": e.get("ism_instances"), "lights_src": lights, "volumes_src": e.get("volumes"),
+            "static_mesh_buildable": b if b is not None else "", "static_mesh_nonmesh_skipped": x.get("skipped_nomesh", ""),
+            "ism_instances_src": e.get("ism_instances"), "lights_src": lights if lights is not None else "", "volumes_src": e.get("volumes"),
             "others_src": e.get("others"), "unique_meshes": e.get("unique_meshes"),
             "rebuilt_sm": (r or {}).get("sm_total_spawned", ""),
             "rebuilt_sm_engine": (r or {}).get("sm_engine", ""),
@@ -165,10 +178,11 @@ def main():
             "props_set": (r or {}).get("prop_set", ""), "props_fail": (r or {}).get("prop_fail", ""),
             "mat_override": (r or {}).get("mat_from_override", ""), "mat_default": (r or {}).get("mat_from_default", ""),
             "mat_load_fail": (r or {}).get("mat_load_fail", ""), "mat_overflow": (r or {}).get("mat_overflow", ""),
+            "mat_set_fail": (r or {}).get("mat_set_fail", ""),
             "nav_bounds": (r or {}).get("nav_bounds_spawned", ""),
             "saved": (r or {}).get("saved", ""),
             "rebuild_s": (r or {}).get("elapsed_s", ""),
-            "umap_bytes_rebuilt": os.path.getsize(umap_path) if umap_path and os.path.exists(umap_path) else "",
+            "umap_bytes_rebuilt": umap_size if umap_size is not None else "",
             "lights_by_class": ", ".join("%s×%d" % kv for kv in x.get("light_cls", {}).most_common()) if x.get("light_cls") else "",
             "other_top": ", ".join("%s×%d" % kv for kv in x.get("other_cls", {}).most_common(5)) if x.get("other_cls") else "",
             "gaps": "；".join(gaps),
@@ -177,10 +191,10 @@ def main():
         summary["fidelity:" + fidelity.split(" ")[0]] += 1
 
     out = args.out or os.path.join(wd, "coverage.tsv")
-    with open(out, "w", encoding="utf-8", newline="\n") as f:
-        f.write("\t".join(cols) + "\n")
-        for r in rows:
-            f.write("\t".join(str(r.get(c, "")) for c in cols) + "\n")
+    with open(out, "w", encoding="utf-8", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=cols, delimiter="\t", lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(rows)
     summ = {"generated": time.strftime("%Y-%m-%d %H:%M:%S"), "maps": len(rows), "status": {k: v for k, v in summary.items() if not k.startswith("fidelity:")},
             "fidelity": {k[9:]: v for k, v in summary.items() if k.startswith("fidelity:")}}
     summ["rebuild_results_dir"] = rsub

@@ -9,13 +9,15 @@
 #include "Engine/StaticMeshActor.h"
 #include "Components/InstancedStaticMeshComponent.h"
 #include "Engine/StaticMesh.h"
-#include "Editor.h"
 #include "HAL/FileManager.h"
 #include "Misc/FileHelper.h"
+#include "Misc/PackageName.h"
+#include "Misc/Parse.h"
 #include "Misc/Paths.h"
 #include "UObject/Package.h"
 #include "Serialization/JsonSerializer.h"
 #include "Serialization/JsonReader.h"
+#include "Serialization/JsonWriter.h"
 #include "Dom/JsonObject.h"
 
 UPBDeployISMCommandlet::UPBDeployISMCommandlet(const FObjectInitializer& ObjectInitializer)
@@ -24,12 +26,15 @@ UPBDeployISMCommandlet::UPBDeployISMCommandlet(const FObjectInitializer& ObjectI
 	LogToConsole = true;
 }
 
-static UStaticMesh* LoadMeshOrCube(const FString& MeshPath)
+#if WITH_EDITOR
+static UStaticMesh* LoadMeshOrCube(const FString& MeshPath, bool& bPlaceholder)
 {
 	if (UStaticMesh* Mesh = LoadObject<UStaticMesh>(nullptr, *MeshPath))
 	{
+		bPlaceholder = false;
 		return Mesh;
 	}
+	bPlaceholder = true;
 	return LoadObject<UStaticMesh>(nullptr, TEXT("/Engine/BasicShapes/Cube.Cube"));
 }
 
@@ -38,13 +43,22 @@ static FVector VecFromJson(const TArray<TSharedPtr<FJsonValue>>& Arr)
 	return Arr.Num() >= 3 ? FVector(Arr[0]->AsNumber(), Arr[1]->AsNumber(), Arr[2]->AsNumber())
 	                      : FVector::ZeroVector;
 }
+#endif
 
 int32 UPBDeployISMCommandlet::Main(const FString& Params)
 {
-	FString ConfigPath, OutDir = TEXT("C:/Users/33735/Desktop/Daily/RE/out/levels_work/deploy_results"), BPTable;
+#if !WITH_EDITOR
+	UE_LOG(LogTemp, Error, TEXT("PBDeployISM requires the editor target"));
+	return 2;
+#else
+	FString ConfigPath, OutDir, BPTable;
 	FParse::Value(*Params, TEXT("Config="), ConfigPath);
 	FParse::Value(*Params, TEXT("OutDir="), OutDir);
 	FParse::Value(*Params, TEXT("BPTable="), BPTable);
+	if (OutDir.IsEmpty())
+	{
+		OutDir = FPaths::ProjectSavedDir() / TEXT("PBDeployISM");
+	}
 	if (ConfigPath.IsEmpty() || BPTable.IsEmpty())
 	{
 		UE_LOG(LogTemp, Error, TEXT("PBDeployISM: -Config= and -BPTable= are required"));
@@ -60,13 +74,18 @@ int32 UPBDeployISMCommandlet::Main(const FString& Params)
 	TSharedPtr<FJsonObject> CfgRoot;
 	{
 		TSharedRef<TJsonReader<>> Reader = TJsonReaderFactory<>::Create(CfgRaw);
-		if (!FJsonSerializer::Deserialize(Reader, CfgRoot))
+		if (!FJsonSerializer::Deserialize(Reader, CfgRoot) || !CfgRoot.IsValid())
 		{
 			UE_LOG(LogTemp, Error, TEXT("PBDeployISM: bad config json"));
 			return 2;
 		}
 	}
-	const TArray<TSharedPtr<FJsonValue>> Jobs = CfgRoot->GetArrayField(TEXT("jobs"));
+	const TArray<TSharedPtr<FJsonValue>>* Jobs = nullptr;
+	if (!CfgRoot->TryGetArrayField(TEXT("jobs"), Jobs) || !Jobs || Jobs->Num() == 0)
+	{
+		UE_LOG(LogTemp, Error, TEXT("PBDeployISM: expected a non-empty jobs array"));
+		return 2;
+	}
 
 	FString BPTableRaw;
 	if (!FFileHelper::LoadFileToString(BPTableRaw, *BPTable))
@@ -77,18 +96,52 @@ int32 UPBDeployISMCommandlet::Main(const FString& Params)
 	TSharedPtr<FJsonObject> BPT;
 	{
 		TSharedRef<TJsonReader<>> Reader = TJsonReaderFactory<>::Create(BPTableRaw);
-		FJsonSerializer::Deserialize(Reader, BPT);
+		if (!FJsonSerializer::Deserialize(Reader, BPT) || !BPT.IsValid())
+		{
+			UE_LOG(LogTemp, Error, TEXT("PBDeployISM: bad bp table json %s"), *BPTable);
+			return 2;
+		}
 	}
 
-	IFileManager::Get().MakeDirectory(*OutDir, true);
-	int32 TotalOk = 0;
-	for (const TSharedPtr<FJsonValue>& JV : Jobs)
+	if (!IFileManager::Get().DirectoryExists(*OutDir) && !IFileManager::Get().MakeDirectory(*OutDir, true))
 	{
-		TSharedPtr<FJsonObject> Job = JV->AsObject();
-		const FString MapName = Job->GetStringField(TEXT("map"));
-		const FString AssetPath = Job->GetStringField(TEXT("asset"));
-		const FString ExportPath = Job->GetStringField(TEXT("json"));
+		UE_LOG(LogTemp, Error, TEXT("PBDeployISM: cannot create report directory %s"), *OutDir);
+		return 2;
+	}
+	int32 TotalOk = 0;
+	for (const TSharedPtr<FJsonValue>& JV : *Jobs)
+	{
+		TSharedPtr<FJsonObject> Job;
+		if (JV.IsValid()) Job = JV->AsObject();
+		FString MapName, AssetPath, ExportPath, MapFilename;
+		if (!Job.IsValid() || !Job->TryGetStringField(TEXT("map"), MapName) || MapName.IsEmpty()
+			|| !Job->TryGetStringField(TEXT("asset"), AssetPath)
+			|| !Job->TryGetStringField(TEXT("json"), ExportPath) || ExportPath.IsEmpty()
+			|| !FPackageName::IsValidLongPackageName(AssetPath)
+			|| !FPackageName::TryConvertLongPackageNameToFilename(AssetPath, MapFilename, FPackageName::GetMapPackageExtension()))
+		{
+			UE_LOG(LogTemp, Error, TEXT("PBDeployISM: invalid map, asset or json field (%s)"), *MapName);
+			continue;
+		}
 
+		// 复用批次目录时，读取输入失败也不能留下上次的成功状态。
+		const FString ResPath = OutDir / (FPaths::MakeValidFileName(MapName.Replace(TEXT("/"), TEXT("__"))) + TEXT(".json"));
+		TSharedRef<FJsonObject> Result = MakeShared<FJsonObject>();
+		Result->SetStringField(TEXT("map"), MapName);
+		Result->SetStringField(TEXT("asset"), AssetPath);
+		Result->SetBoolField(TEXT("ok"), false);
+		Result->SetBoolField(TEXT("saved"), false);
+		auto WriteResult = [&Result, &ResPath]()
+		{
+			FString ResultJson;
+			auto Writer = TJsonWriterFactory<>::Create(&ResultJson);
+			if (FJsonSerializer::Serialize(Result, Writer)
+				&& FFileHelper::SaveStringToFile(ResultJson, *ResPath, FFileHelper::EEncodingOptions::ForceUTF8WithoutBOM))
+				return true;
+			UE_LOG(LogTemp, Error, TEXT("PBDeployISM: cannot write report %s"), *ResPath);
+			return false;
+		};
+		if (!WriteResult()) continue;
 		FString ExportRaw;
 		if (!FFileHelper::LoadFileToString(ExportRaw, *ExportPath))
 		{
@@ -98,17 +151,24 @@ int32 UPBDeployISMCommandlet::Main(const FString& Params)
 		TSharedPtr<FJsonObject> Export;
 		{
 			TSharedRef<TJsonReader<>> Reader = TJsonReaderFactory<>::Create(ExportRaw);
-			if (!FJsonSerializer::Deserialize(Reader, Export))
+			if (!FJsonSerializer::Deserialize(Reader, Export) || !Export.IsValid())
 			{
 				UE_LOG(LogTemp, Error, TEXT("PBDeployISM: bad export json %s"), *ExportPath);
 				continue;
 			}
 		}
-		const TArray<TSharedPtr<FJsonValue>>& Items = Export->GetArrayField(TEXT("items"));
+		const TArray<TSharedPtr<FJsonValue>>* ItemList = nullptr;
+		if (!Export->TryGetArrayField(TEXT("items"), ItemList) || !ItemList ||
+			ItemList->ContainsByPredicate([](const TSharedPtr<FJsonValue>& V) { return !V.IsValid() || !V->AsObject().IsValid(); }))
+		{
+			UE_LOG(LogTemp, Error, TEXT("PBDeployISM: invalid items array %s"), *ExportPath);
+			continue;
+		}
+		const TArray<TSharedPtr<FJsonValue>>& Items = *ItemList;
 
 		// group static_mesh items by resolved mesh
 		TMap<FString, TArray<TSharedPtr<FJsonValue>>> Resolved;
-		int32 Missing = 0;
+		int32 Missing = 0, Expected = 0;
 		for (const TSharedPtr<FJsonValue>& IV : Items)
 		{
 			TSharedPtr<FJsonObject> It = IV->AsObject();
@@ -116,14 +176,16 @@ int32 UPBDeployISMCommandlet::Main(const FString& Params)
 			{
 				continue;
 			}
-			FString Mesh = It->GetStringField(TEXT("mesh"));
+			++Expected;
+			FString Mesh;
+			It->TryGetStringField(TEXT("mesh"), Mesh);
 			if (Mesh.IsEmpty())
 			{
 				const FString Cls = It->GetStringField(TEXT("actor_cls"));
-				const TSharedPtr<FJsonObject>& R = BPT->GetObjectField(Cls);
-				if (R.IsValid())
+				const TSharedPtr<FJsonObject>* R = nullptr;
+				if (BPT->TryGetObjectField(Cls, R) && R && R->IsValid())
 				{
-					Mesh = R->GetStringField(TEXT("mesh"));
+					(*R)->TryGetStringField(TEXT("mesh"), Mesh);
 				}
 			}
 			if (Mesh.IsEmpty())
@@ -147,8 +209,13 @@ int32 UPBDeployISMCommandlet::Main(const FString& Params)
 		for (const TPair<FString, TArray<TSharedPtr<FJsonValue>>>& G : Resolved)
 		{
 			const FString& MeshPath = G.Key;
-			UStaticMesh* Mesh = LoadMeshOrCube(MeshPath);
-			const bool bPlaceholder = Mesh->GetPathName().Contains(TEXT("BasicShapes"));
+			bool bPlaceholder = false;
+			UStaticMesh* Mesh = LoadMeshOrCube(MeshPath, bPlaceholder);
+			if (!Mesh)
+			{
+				UE_LOG(LogTemp, Error, TEXT("PBDeployISM: mesh and fallback missing for %s"), *MeshPath);
+				continue;
+			}
 			if (bPlaceholder)
 			{
 				++Placeholders;
@@ -188,8 +255,7 @@ int32 UPBDeployISMCommandlet::Main(const FString& Params)
 					VecFromJson(Loc),
 					Scl.Num() >= 3 ? FVector(Scl[0]->AsNumber(), Scl[1]->AsNumber(), Scl[2]->AsNumber())
 					               : FVector(1, 1, 1));
-				ISMC->AddInstance(Xf);
-				++Count;
+				if (ISMC->AddInstance(Xf) != INDEX_NONE) ++Count;
 			}
 			++IsmcGroups;
 			Spawned += Count;
@@ -203,21 +269,29 @@ int32 UPBDeployISMCommandlet::Main(const FString& Params)
 		}
 
 		// save the world to .umap
-		FString MapFilename = FPackageName::LongPackageNameToFilename(AssetPath, FPackageName::GetMapPackageExtension());
 		IFileManager::Get().MakeDirectory(*FPaths::GetPath(MapFilename), true);
 		const bool bSaved = UPackage::SavePackage(MapPkg, World, RF_Public | RF_Standalone, *MapFilename, GError, nullptr, 0, false);
-
-		const FString ResultJson = FString::Printf(
-			TEXT("{\"map\":\"%s\",\"ok\":%s,\"spawned\":%d,\"ismc_groups\":%d,\"placeholders\":%d,"
-			     "\"lights_pending\":%d,\"missing\":%d,\"saved\":%s}"),
-			*MapName, TEXT("true"), Spawned, IsmcGroups, Placeholders, Lights, Missing,
-			bSaved ? TEXT("true") : TEXT("false"));
-		const FString ResPath = OutDir / (MapName.Replace(TEXT("/"), TEXT("__")) + TEXT(".json"));
-		FFileHelper::SaveStringToFile(ResultJson, *ResPath);
+		const bool bOk = bSaved && Spawned == Expected && Placeholders == 0;
+		Result->SetBoolField(TEXT("ok"), bOk);
+		Result->SetNumberField(TEXT("expected"), Expected);
+		Result->SetNumberField(TEXT("spawned"), Spawned);
+		Result->SetNumberField(TEXT("ismc_groups"), IsmcGroups);
+		Result->SetNumberField(TEXT("placeholders"), Placeholders);
+		Result->SetNumberField(TEXT("lights_pending"), Lights);
+		Result->SetNumberField(TEXT("missing"), Missing);
+		Result->SetBoolField(TEXT("saved"), bSaved);
+		if (!WriteResult()) continue;
+		if (!bOk)
+		{
+			UE_LOG(LogTemp, Error, TEXT("PBDeployISM: failed %s saved=%d spawned=%d/%d placeholders=%d missing=%d"),
+				*MapName, bSaved ? 1 : 0, Spawned, Expected, Placeholders, Missing);
+			continue;
+		}
 		++TotalOk;
 		UE_LOG(LogTemp, Display, TEXT("PBDeployISM: %s ok spawned=%d groups=%d placeholders=%d lights=%d missing=%d saved=%d"),
 			*MapName, Spawned, IsmcGroups, Placeholders, Lights, Missing, bSaved ? 1 : 0);
 	}
-	UE_LOG(LogTemp, Display, TEXT("PBDeployISM: ALL-DONE ok=%d"), TotalOk);
-	return 0;
+	UE_LOG(LogTemp, Display, TEXT("PBDeployISM: ALL-DONE ok=%d total=%d"), TotalOk, Jobs->Num());
+	return TotalOk == Jobs->Num() ? 0 : 1;
+#endif
 }
