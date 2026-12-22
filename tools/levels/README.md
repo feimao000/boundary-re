@@ -60,7 +60,9 @@ python tools\levels\make_coverage.py --work-dir $wd
 - 并发：若别的 agent 正在 UBT 构建、替换 `UE4Editor-ProjectBoundary.dll`，编辑器启动会报 `Unable to load module ... couldn't be loaded by the OS` 并退出；等构建结束重跑即可（本轮遇到一次）。长时间编辑器自动化建议用**独立工程副本**（把工程拷到短路径副本，`$PB_UE_PROJECT` 指向它），别占共享工程的 DLL。
 - 重跑时 `skip_existing=true` 会跳过已有 `ok=true` 的 `rebuild/<map>.json`；强制重来给 `make_rebuild_config.py` 加 `--no-skip-existing`（必要时先删 `rebuild/` 下对应结果）。
 - **OOM**：单进程 `new_level`+spawn 连续 51 张图后编辑器在 SpawnActor 时 `Ran out of memory ...`（Peak UsedVirtual 89GB）。用 `make_rebuild_config.py --range 1:30` 等把 jobs 切片，**每批一个新编辑器进程**（本轮 5 批：1:30 / 31:40 / 41:47 / 48:78 / 79:92）。
-- **退出挂起**：脚本 `quit_editor()` 后进程可能停在 shutdown（日志停在 Audio shutdown、CPU 仍走）；runner 的 `HasExited` 会一直等到 `TimeoutSec`。做法：盯 `rebuild*_run.log` 出现 `=== rebuild done ===` 后就 `taskkill` 对应的 PBLevels `UE4Editor`（结果已写盘）；下一轮可直接改 runner。
+- **路径与退出码**：`run_ue_python.ps1` 优先用 `-Project`，其次 `PB_UE_PROJECT`，两者支持目录或 .uproject 文件。均未指定时先查相邻 `UEProjects/ProjectBoundary/ProjectBoundary.uproject`，再用仓库 `ue/`。显式指定错误时不回退。进程正常结束时返回其退出码；超时返回 124。可用 `-WatchLog` 监视任务日志本次追加的完成标记，发现后给编辑器最多 2.5 秒正常退出；被强制结束不算成功。请用独立的追加式任务日志。
+- **覆盖表**：`rebuilt` 要求结果明确为 `ok=true`、`saved=true`，且目标目录下对应的 .umap 文件非空。若工程使用自定义地图目录，请用 `--rebuilt-dir` 显式指定。文件存在并不证明位置、材质或寻路正确。
+- **原生任务报告**：`PBDeployISM` 的 `-OutDir` 缺省为所选工程的 `Saved/PBDeployISM/`。保存失败、实例数不足或使用回退占位时不再标为成功；写报告失败也返回非零。请为每批任务指定独立报告目录，不能单凭旧文件判断本次成功。灯光仍单独记录为 `lights_pending`。
 - UE 若不在默认 `%ProgramFiles%\Epic Games\UE_4.27`（例如装在用户目录），设 `$env:UE427_ROOT` 指向 UE 4.27 安装目录。
 
 ## 重建策略（两轮：占位几何 → 真网格 remap）

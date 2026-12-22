@@ -1,4 +1,4 @@
-"""Run a single PBRecompSmoke mode and verify only its own report."""
+"""Run one or all PBRecompSmoke modes, checking a fresh report for each."""
 
 import argparse
 import os
@@ -9,14 +9,18 @@ import sys
 import uuid
 
 
-def _default_project():
-    # Repo checkout builds in-repo; this workspace builds out-of-tree (PB_UE_PROJECT).
-    env = os.environ.get("PB_UE_PROJECT")
-    if env:
-        return Path(env) / "ProjectBoundary.uproject"
-    return Path(__file__).resolve().with_name("ProjectBoundary.uproject")
+def project_path(value=None) -> Path:
+    path = Path(value or os.environ.get("PB_UE_PROJECT") or Path(__file__).parent).expanduser()
+    if path.suffix.lower() != ".uproject" or path.is_dir():
+        path = path / "ProjectBoundary.uproject"
+    return path.resolve()
 
-PROJECT = _default_project()
+
+def engine_root(value=None) -> Path:
+    default = Path(os.environ.get("ProgramFiles", r"C:\Program Files")) / "Epic Games" / "UE_4.27"
+    return Path(value or os.environ.get("UE427_ROOT") or default).expanduser().resolve()
+
+
 MODES = {
     "default": (),
     "world": ("-world",),
@@ -64,6 +68,17 @@ def run_smoke(editor: Path, project: Path, mode: str) -> int:
         if not path.is_file():
             print(f"Missing file: {path}", file=sys.stderr)
             return 2
+    if mode != "all":
+        return _run_mode(editor, project, mode)
+    results = {name: _run_mode(editor, project, name) for name in MODES}
+    print("Summary:")
+    for name, code in results.items():
+        status = "PASS" if code == 0 else f"FAIL({code})"
+        print(f"  {name}: {status}")
+    return max(results.values())
+
+
+def _run_mode(editor: Path, project: Path, mode: str) -> int:
     run_id = uuid.uuid4().hex
     report = project.parent / "Saved" / f"PBRecompSmoke-{run_id}.txt"
     if report.exists():
@@ -79,13 +94,17 @@ def run_smoke(editor: Path, project: Path, mode: str) -> int:
         return 2
     print(f"Editor exit: {result.returncode}", flush=True)
     try:
-        check_report(read_report(report), mode)
+        report_text = read_report(report)
+        check_report(report_text, mode)
     except FileNotFoundError:
         print("No report for this run. Check the editor log and rebuild the commandlet.", file=sys.stderr)
         return 1
     except (OSError, ValueError) as exc:
         print(f"Invalid smoke report: {exc}", file=sys.stderr)
         return 1
+    for line in report_text.splitlines():
+        if line.startswith("WORLD GES mode="):
+            print(line)
     if result.returncode != 0:
         print("Smoke assertions passed, but the editor exited abnormally. Check Saved/Logs.", file=sys.stderr)
         return 1
@@ -94,15 +113,14 @@ def run_smoke(editor: Path, project: Path, mode: str) -> int:
 
 
 def main() -> int:
-    default_root = Path(os.environ.get("ProgramFiles", r"C:\Program Files")) / "Epic Games" / "UE_4.27"
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--engine", type=Path, default=Path(os.environ.get("UE427_ROOT") or default_root))
-    parser.add_argument("--mode", choices=MODES, default="default")
-    parser.add_argument("--project", type=Path, default=PROJECT,
-                        help="uproject path (default: PB_UE_PROJECT or the in-repo ue/ project)")
+    parser.add_argument("--engine", type=Path, help="engine root (default: UE427_ROOT or UE_4.27 under Program Files)")
+    parser.add_argument("--mode", choices=(*MODES, "all"), default="default")
+    parser.add_argument("--project", type=Path,
+                        help=".uproject file or directory (default: PB_UE_PROJECT or the in-repo ue/ project)")
     args = parser.parse_args()
-    editor = args.engine.resolve() / "Engine" / "Binaries" / "Win64" / "UE4Editor-Cmd.exe"
-    return run_smoke(editor, args.project.resolve(), args.mode)
+    editor = engine_root(args.engine) / "Engine" / "Binaries" / "Win64" / "UE4Editor-Cmd.exe"
+    return run_smoke(editor, project_path(args.project), args.mode)
 
 
 if __name__ == "__main__":

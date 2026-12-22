@@ -24,7 +24,7 @@ UE 工程中已有手工维护的生成头文件，重新生成的限制见 [工
 | `work/` | Ghidra 工程、临时、备份 | 不入库 |
 | `_handoff/` | 手工放置的输入：`01-sdk/`（Dumper-7 SDK）、`06-exe/ProjectBoundarySteam-Win64-Shipping.exe` 等 | 不入库 |
 | `thirdparty/` | 第三方工具（Ghidra / JDK / repak / …，见 `thirdparty/README.md`）| 不入库 |
-| `ue/` | UE 4.27 工程（`.uproject` + `Source/` + `DefaultEngine.ini`）；构建产物 `ue/Saved`、`ue/Intermediate`、`ue/Binaries` | **入库**（`Source` 等）|
+| [ue/](ue/README.md) | UE 工程（`.uproject` + `Source/` + `Config/DefaultEngine.ini`） | 源码和默认配置入库；`Content/`、`Saved/`、`Intermediate/`、`Binaries/` 不入库 |
 | `tools/` `ghidra/` `patches/` `modtools/` `metaserver/` | 源码与脚本 | **入库** |
 
 外置路径走环境变量（都有默认值，通常不用设）：
@@ -33,7 +33,8 @@ UE 工程中已有手工维护的生成头文件，重新生成的限制见 [工
 |---|---|---|
 | `RE_ROOT` | 工作区根 | 仓库根 |
 | `BOUNDARY_GAME_DIR` | 游戏根目录（`ProjectBoundary\Binaries\Win64\…exe` 所在）| `<仓库>/../boundary-game` |
-| `UE427_ROOT` | UE 4.27 安装目录 | `%ProgramFiles%\Epic Games\UE_4.27` |
+| `UE427_ROOT` | UE 4.27.2 安装目录（包含 Engine） | `%ProgramFiles%\Epic Games\UE_4.27` |
+| `PB_UE_PROJECT` | 主工程目录或 .uproject（预检、smoke 和编辑器启动脚本）；资产工具使用独立 PBAssets 目录，勿全局共用 | 预检、smoke 默认 `ue/`；启动脚本优先外置工程，详见 [关卡说明](tools/levels/README.md) |
 | `BRT_DIR` | BRT 相关外部文件（`ourmod.bin` 等）| `<RE_ROOT>/BRT` |
 | `PB_CL` / `PB_DUMPBIN` / `PB_LLVM_OBJDUMP` | C 阶段编译对拍工具（可选）| `cl.exe` / `dumpbin.exe` / `llvm-objdump.exe`（PATH）|
 
@@ -53,8 +54,7 @@ UE 工程中已有手工维护的生成头文件，重新生成的限制见 [工
 - Ghidra：`ghidra/` 下脚本 + `run_*.bat`（导入 → 函数边界 `.pdata` → 逐函数反编译 → 命名回填 → 导出）
 - SDK：用 Dumper-7 从游戏生成（本仓库不含 SDK），放到 `_handoff/01-sdk/` 形态；
   `tools/gen_ue_types.py` 把它转成 UE 头文件。**`ue/Source/ProjectBoundary/PBGenerated.h` 已在仓库里**
-  （含 E/F、深水区、native round10–28 的手补）；若重新生成，需再跑 `ue/apply_pbgenerated_patches.py`
-  并按 `docs/k2/progress.md` 补回之后各轮的字段/方法（见 `ue/README.md`）。
+  （含第 40 轮基类修订）。构建使用仓库版本；历史生成与补丁脚本不能重现全部手补，请勿在主工程上直接运行。
 
 ## 3. Blueprint 字节码
 
@@ -72,11 +72,10 @@ UE 工程中已有手工维护的生成头文件，重新生成的限制见 [工
 
 ## 5. 编辑资源（UE 4.27）
 
-- 工程：`ue/`（`ProjectBoundary.uproject`、`Source/`、`DefaultEngine.ini`）——它本身就是一个可构建的 UE 工程目录
+- [工程检查和构建](ue/README.md)：`python ue/project_check.py --project ue --source-only` 无需引擎；装好 UE 4.27.2 和 C++ 工具链后，`python ue/project_check.py --project ue --build --smoke all`。如果使用外部副本，把 `ue` 换成其目录并加 `--compare-source`。
 - 参考 `docs/side-lines/nova-01/editor-pipeline.md`：
   - 直接用 `ue\ProjectBoundary.uproject` 当工程；若路径太长/含中文，可把 `ue\` 拷到本地短路径（如 `<你的目录>\UEProjects\ProjectBoundary`）
   - 把解包出来的 `Content/GameData/...` 需要的表放到 `ue\Content\...`
-  - Build：`%UE427_ROOT%\Engine\Build\BatchFiles\Build.bat ProjectBoundaryEditor Win64 Development ue\ProjectBoundary.uproject -WaitMutex`
   - 新增武器：`%UE427_ROOT%\Engine\Binaries\Win64\UE4Editor-Cmd.exe ue\ProjectBoundary.uproject -run=PBNewWeapon -stdout -log -unattended -nosplash`
   - Cook：`UE4Editor-Cmd.exe <uproject> -run=cook -targetplatform=WindowsNoEditor -cookall -unversioned ...`
     （cook 前把 `Content\UI` 挪走，否则可能失败）

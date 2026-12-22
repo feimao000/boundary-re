@@ -18,6 +18,7 @@
 import argparse
 import json
 import os
+from pathlib import Path
 import shutil
 import subprocess
 import sys
@@ -54,12 +55,41 @@ bAllowUnversionedContentInEditor=True
 """
 
 
+def check_project_dir(proj):
+    """PB_UE_PROJECT 也供主工程使用，初始化前必须确认目标是独立目录。"""
+    path = Path(proj)
+    root = path.resolve()
+
+    def refuse(reason):
+        sys.exit(f"Refusing PBAssets target {path}: {reason}. Use --project <PBAssets directory>.")
+
+    if any(p.name.lower().endswith(".uproject") for p in (path, root)) or root.is_file():
+        refuse("expected a directory, not a project file")
+    if root.is_relative_to((Path(REPO) / "ue").resolve()):
+        refuse("inside the repository UE project")
+    if not root.exists():
+        return
+    for entry in root.iterdir():
+        name = entry.name.lower()
+        if name.endswith(".uproject") and name != "pbassets.uproject":
+            refuse(f"contains another project ({entry.name})")
+
+    # 独立工程下的写入路径也可能通过符号链接或目录联接指回主工程。
+    for rel in ("PBAssets.uproject", "Config", "Config/DefaultEngine.ini", "Source",
+                "Source/ProjectBoundary", "Source/PBDataTable", "Source/PBAssetsEditor.Target.cs",
+                "Binaries/Win64"):
+        dst = root / rel
+        if dst.resolve() != dst:
+            refuse(f"redirected output ({rel})")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--content-junction-only", action="store_true")
-    ap.add_argument("--project", default="")
+    ap.add_argument("--project", default="", help="Dedicated PBAssets directory, not a .uproject file")
     args = ap.parse_args()
     proj = _paths.pb_ue_project(args.project)
+    check_project_dir(proj)
     content_src = os.path.join(WORK, "repak_content", "ProjectBoundary", "Content")
     if not os.path.isdir(content_src):
         sys.exit("missing %s (run tools/assets/unpack_paks.py first)" % content_src)
