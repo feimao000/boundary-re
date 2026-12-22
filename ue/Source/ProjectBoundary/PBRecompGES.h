@@ -149,6 +149,7 @@ private:
 	UPROPERTY(Transient)
 	TArray<UGESAsyncAction_ListenForGameplayEvent*> Listeners;
 
+	int32 BroadcastDepth = 0;
 	bool bShuttingDown = false;
 };
 
@@ -163,4 +164,7 @@ public:
 	int32 HandlerCalls = 0;
 	FName LastTagName;
 	TWeakObjectPtr<UGESAsyncAction_ListenForGameplayEvent> LastProxy;
+#if WITH_DEV_AUTOMATION_TESTS
+	TFunction<void(UGESAsyncAction_ListenForGameplayEvent*)> OnProbe;
+#endif
 };

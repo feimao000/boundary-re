@@ -157,4 +157,62 @@ bool FPBRecompGESLifecycleTest::RunTest(const FString& Parameters)
 	return !HasAnyErrors();
 }
 
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FPBRecompGESReentryTest, "ProjectBoundary.GES.Reentry",
+	EAutomationTestFlags::EditorContext | EAutomationTestFlags::CommandletContext | EAutomationTestFlags::EngineFilter)
+
+bool FPBRecompGESReentryTest::RunTest(const FString& Parameters)
+{
+	using namespace PBRecompGESTests;
+	FScopedGESTestWorld TestWorld;
+	UWorld* World = TestWorld.World;
+	const FGameplayTag Tag = PBRecompGESTag(TEXT("Event.Character.Killed"));
+	auto* First = FTestGESListener::ListenForGameplayEvent(World, Tag, false);
+	auto* Removed = FTestGESListener::ListenForGameplayEvent(World, Tag, false);
+	auto* Late = FTestGESListener::ListenForGameplayEvent(World, Tag, true);
+	if (!First || !Removed || !Late)
+	{
+		AddError(TEXT("Failed to create reentry listeners"));
+		return false;
+	}
+	auto* FirstProbe = BindProbe(First);
+	auto* RemovedProbe = BindProbe(Removed);
+	auto* LateProbe = BindProbe(Late);
+	First->Activate();
+	Removed->Activate();
+	FirstProbe->OnProbe = [this, World, Tag, Removed, Late](FTestGESListener* Proxy)
+	{
+		int32 Value = 0;
+		TestTrue(TEXT("Payload available during dispatch"), Proxy->GetPayload(Value));
+		if (Value != 11) return;
+		Removed->Cancel();
+		Late->Activate();
+		const int32 Count = UGESEventManager::K2_BroadcastEvent(World, Tag, EGESEventRole::Server, 22);
+		TestEqual(TEXT("Nested call sees the new listener"), Count, 2);
+		TestTrue(TEXT("Outer frame restored"), Proxy->GetPayload(Value) && Value == 11
+			&& Proxy->GetReceivedRole() == EGESEventRole::Local);
+	};
+	const int32 Count = UGESEventManager::K2_BroadcastEvent(World, Tag, EGESEventRole::Local, 11);
+	TestEqual(TEXT("Outer snapshot skips cancelled listener"), Count, 1);
+	TestEqual(TEXT("Two frames on first listener"), FirstProbe->HandlerCalls, 2);
+	TestEqual(TEXT("Cancelled before its turn"), RemovedProbe->HandlerCalls, 0);
+	int32 Payload = 0;
+	TestTrue(TEXT("Late listener got only the inner event"), LateProbe->HandlerCalls == 1
+		&& Late->GetPayload(Payload) && Payload == 22);
+
+	// 即使转发形成环，也应在达到上限时停止，且退出后仍可正常发送。
+	FirstProbe->OnProbe = [World, Tag](FTestGESListener* Proxy)
+	{
+		int32 Value = 0;
+		if (Proxy->GetPayload(Value) && Value < 40)
+			UGESEventManager::K2_BroadcastEvent(World, Tag, EGESEventRole::Local, Value + 1);
+	};
+	UGESEventManager::K2_BroadcastEvent(World, Tag, EGESEventRole::Local, 1);
+	FirstProbe->OnProbe = nullptr;
+	TestEqual(TEXT("Cyclic forwarding bounded at 32 frames"), FirstProbe->HandlerCalls, 34);
+	TestEqual(TEXT("Subsequent event still delivered"),
+		UGESEventManager::K2_BroadcastEvent(World, Tag, EGESEventRole::Local, 99), 1);
+	First->Cancel();
+	return !HasAnyErrors();
+}
+
 #endif // WITH_DEV_AUTOMATION_TESTS

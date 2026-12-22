@@ -136,6 +136,9 @@ int32 UGESEventManager::Broadcast(UObject* Context, const FGameplayTag& Tag, EGE
 {
 	UGESEventManager* Bus = Resolve(Context);
 	if (!Bus || !Tag.IsValid() || (Source && !IsValid(Source))) return 0;
+	// 错误的互相转发不应耗尽游戏线程栈。每个世界单独计数。
+	if (Bus->BroadcastDepth >= 32) return 0;
+	TGuardValue<int32> DepthGuard(Bus->BroadcastDepth, Bus->BroadcastDepth + 1);
 	++GPBRecompGESBroadcastCalls;
 	TSharedPtr<FPBGESMessage> Message = MakeShared<FPBGESMessage>();
 	Message->Tag = Tag;
@@ -150,14 +153,14 @@ int32 UGESEventManager::Broadcast(UObject* Context, const FGameplayTag& Tag, EGE
 	}
 
 	// 同步快照：回调新增的监听从下一次广播开始；已撤销的监听立即失效。
-	using FListener = UGESAsyncAction_ListenForGameplayEvent;
-	TArray<TWeakObjectPtr<FListener>> Snapshot;
+	using FGESListener = UGESAsyncAction_ListenForGameplayEvent;
+	TArray<TWeakObjectPtr<FGESListener>> Snapshot;
 	Snapshot.Reserve(Bus->Listeners.Num());
-	for (FListener* Listener : Bus->Listeners) Snapshot.Add(Listener);
+	for (FGESListener* Listener : Bus->Listeners) Snapshot.Add(TWeakObjectPtr<FGESListener>(Listener));
 	int32 Delivered = 0;
 	for (const auto& Weak : Snapshot)
 	{
-		FListener* Listener = Weak.Get();
+		FGESListener* Listener = Weak.Get();
 		if (!Listener) continue;
 		if (!Listener->IsActive())
 		{
@@ -169,7 +172,7 @@ int32 UGESEventManager::Broadcast(UObject* Context, const FGameplayTag& Tag, EGE
 			|| (Role == EGESEventRole::Server && Listener->bListenToServer);
 		if (!bRole || (Listener->bFilterBySource && Listener->Filter.Get() != Source)) continue;
 		const bool bMatch = Listener->MatchPolicy == EGESEventMatch::ExactMatch
-			? Tag == Listener->EventName : Tag.MatchesTag(Listener->EventName);
+			? Message->Tag == Listener->EventName : Message->Tag.MatchesTag(Listener->EventName);
 		if (!bMatch) continue;
 		Listener->Receive(Message);
 		++Delivered;
@@ -242,4 +245,7 @@ void UPBRecompGESProbe::PBProbeGESHandler(UObject* ProxyObject)
 	++HandlerCalls;
 	LastTagName = Proxy->GetReceivedTag().GetTagName();
 	LastProxy = Proxy;
+#if WITH_DEV_AUTOMATION_TESTS
+	if (OnProbe) OnProbe(Proxy);
+#endif
 }
