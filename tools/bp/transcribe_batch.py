@@ -99,7 +99,7 @@ RECV_TYPE = {"text": "UTextBlock*", "widget": "UWidget*", "percent": "UProgressB
 EXPR_FUNCS = {
     "Conv_StringToText": ("UKismetTextLibrary::Conv_StringToText", ["FString"], "Kismet/KismetTextLibrary.h", "FText"),
     "Conv_IntToText": ("UKismetTextLibrary::Conv_IntToText", ["int32", "bool", "bool", "int32", "int32"], "Kismet/KismetTextLibrary.h", "FText"),
-    "Conv_FloatToText": ("UKismetTextLibrary::Conv_FloatToText", ["float", "enum:ERoundingMode::Type", "bool", "bool", "int32", "int32", "int32", "int32"], "Kismet/KismetTextLibrary.h", "FText"),
+    "Conv_FloatToText": ("UKismetTextLibrary::Conv_FloatToText", ["float", "enum:ERoundingMode", "bool", "bool", "int32", "int32", "int32", "int32"], "Kismet/KismetTextLibrary.h", "FText"),
     "Conv_ObjectToText": ("UKismetTextLibrary::Conv_ObjectToText", ["UObject*"], "Kismet/KismetTextLibrary.h", "FText"),
     "Conv_BoolToText": ("UKismetTextLibrary::Conv_BoolToText", ["bool"], "Kismet/KismetTextLibrary.h", "FText"),
     "Conv_TextToString": ("UKismetTextLibrary::Conv_TextToString", ["FText"], "Kismet/KismetTextLibrary.h", "FString"),
@@ -117,8 +117,8 @@ EXPR_FUNCS = {
     "Greater_IntInt": ("(({a}) > ({b}))", ["int32", "int32"], "", "bool"),
     "LessEqual_IntInt": ("(({a}) <= ({b}))", ["int32", "int32"], "", "bool"),
     "GreaterEqual_IntInt": ("(({a}) >= ({b}))", ["int32", "int32"], "", "bool"),
-    "EqualEqual_ByteByte": ("(({a}) == ({b}))", ["int32", "int32"], "", "bool"),
-    "NotEqual_ByteByte": ("(({a}) != ({b}))", ["int32", "int32"], "", "bool"),
+    "EqualEqual_ByteByte": ("((uint8)({a}) == (uint8)({b}))", ["int32", "int32"], "", "bool"),
+    "NotEqual_ByteByte": ("((uint8)({a}) != (uint8)({b}))", ["int32", "int32"], "", "bool"),
     "EqualEqual_FloatFloat": ("(({a}) == ({b}))", ["float", "float"], "", "bool"),
     "NotEqual_FloatFloat": ("(({a}) != ({b}))", ["float", "float"], "", "bool"),
     "Less_FloatFloat": ("(({a}) < ({b}))", ["float", "float"], "", "bool"),
@@ -206,9 +206,9 @@ SELF_CALLS = {
     "GetDesiredSize": ("FVector2D", []),
     "IsAnimationPlaying": ("bool", ["UWidgetAnimation*"]),
     "StopAnimation": ("void", ["UWidgetAnimation*"]),
-    "PlayAnimation": (None, ["UWidgetAnimation*", "float", "int32", "enum:EUMGSequencePlayMode::Type", "float", "bool"]),
-    "PlayAnimationForward": (None, ["UWidgetAnimation*", "float", "bool"]),
-    "PlayAnimationReverse": (None, ["UWidgetAnimation*", "float", "bool"]),
+    "PlayAnimation": ("UUMGSequencePlayer*", ["UWidgetAnimation*", "float", "int32", "enum:EUMGSequencePlayMode::Type", "float", "bool"]),
+    "PlayAnimationForward": ("UUMGSequencePlayer*", ["UWidgetAnimation*", "float", "bool"]),
+    "PlayAnimationReverse": ("UUMGSequencePlayer*", ["UWidgetAnimation*", "float", "bool"]),
     "RemoveFromParent": ("void", []),
 }
 
@@ -243,11 +243,11 @@ TEMP_PREFIXES = ("CallFunc_", "K2Node_", "Temp_", "CallFunc_Array_", "K2Node_Sel
 
 # engine U-classes reachable from PBGenerated.h includes (no forward declaration needed in chunk headers)
 ENGINE_PROVIDED = {
-    "UTextBlock", "UImage", "UProgressBar", "UWidget", "UPanelWidget", "UWidgetSwitcher", "USizeBox",
+    "UTextBlock", "UImage", "UProgressBar", "UWidget", "UPanelWidget", "UWidgetSwitcher",
     "UMaterialInstanceDynamic", "UMaterialInterface", "UTexture", "UTexture2D", "UUserWidget",
     "UCommonActivatableWidget", "UCommonButtonBase", "UCommonUserWidget", "APlayerController", "APawn",
     "UGameInstance", "ULocalPlayer", "UWorld", "AGameStateBase", "AGameModeBase", "UPanelSlot",
-    "UUMGSequencePlayer",  # forward decl candidate only (cpp uses auto temps)
+    "UUMGSequencePlayer",  # forward-declared via Blueprint/UserWidget.h include chain
 }
 
 # BP-native parent names that map to engine A-prefixed classes
@@ -369,6 +369,7 @@ class Ctx:
         self.instance = set()            # instance-variable names seen
         self.rename = {}                 # per-function param renames (collision with members)
         self.params = set()              # per-function parameter names (raw BP names)
+        self.current_raw = ""            # raw (unsanitized) current function name
         self.links = {}                  # lhs <-> param type-propagation pairs (custom events)
         self.owner_map = {}              # ident -> owning function/class name (class-level prepass)
         self.event_reads = {}            # K2Node_Event_X -> number of read occurrences across scripts
@@ -527,6 +528,10 @@ def translate_expr(expr, want, ctx, rawhint=""):
             return "%s(%s)" % (name, ", ".join(cppargs))
         if name in ctx.siblings or name in ctx.parent_methods:
             cppargs = [translate_expr(a, None, ctx) for a in args]
+            if name == ctx.current_fn and name in ctx.parent_methods:
+                return "Super::%s(%s)" % (name, ", ".join(cppargs))
+            if name == ctx.current_fn:
+                raise Skip("self-recursion:%s" % name)
             return "%s(%s)" % (name, ", ".join(cppargs))
         raise Skip("expr:%s" % e[:60])
 
@@ -556,7 +561,7 @@ def emit_member_call(recv, meth, args, ctx):
     """member method call with recv-type/ownership validation -> cpp line (no trailing ;)."""
     spec = METHODS[meth]
     o = ctx.owner_map.get(recv, "")
-    if recv in ctx.instance or (o and o != ctx.current_fn and not o.startswith("ExecuteUbergraph")):
+    if recv in ctx.instance or (o and o != ctx.current_fn and o != ctx.current_raw and not o.startswith("ExecuteUbergraph")):
         ctx.need(recv, RECV_TYPE[spec["recv"]])
         ctx.instance.add(recv)
     else:
@@ -619,7 +624,7 @@ def translate_stmts(stmts, ctx, fname, decls=None):
         if m:
             lhs, rhs = m.group(1), m.group(2)
             o, kd = ow.get(lhs, ("", ""))
-            is_member = (o and o != fname) and (not is_temp_name(lhs)) and (not lhs.startswith("K2Node_"))
+            is_member = (o and o != fname and o != ctx.current_raw) and (not is_temp_name(lhs)) and (not lhs.startswith("K2Node_"))
 
             # BP persistent event-arg locals: K2Node_Event_X = Param
             if lhs.startswith("K2Node_Event_"):
@@ -647,35 +652,45 @@ def translate_stmts(stmts, ctx, fname, decls=None):
 
             # assignment to a non-temp local that is not a parameter -> return value
             if (not is_member) and (not is_temp_name(lhs)) and (lhs not in ctx.rename) and (lhs not in ctx.params):
+                if lhs in ctx.instance:
+                    ctx.rename[lhs] = lhs + "_Local"    # would shadow the member (C4458)
+                nm = ctx.rename.get(lhs, lhs)
                 val = translate_expr(rhs, None, ctx, raw)
                 t = infer_expr_type(rhs, ctx, raw)
                 if ctx.ret is None:
                     if not t:
                         raise Skip("ret-type:%s" % lhs)
                     ctx.ret = t
-                ctx.ret_var = lhs
+                ctx.ret_var = nm
                 if decls is not None:
-                    if not any(n == lhs for _, n in decls):
-                        decls.append((ctx.ret, lhs))
-                    lines.append("\t%s = %s;" % (lhs, val))
+                    if not any(n == nm for _, n in decls):
+                        decls.append((ctx.ret, nm))
+                    lines.append("\t%s = %s;" % (nm, val))
                 else:
                     lines.append("\treturn %s;" % val)
                 continue
 
             if not is_member:
+                # a graph temp sharing its name with a class member would shadow it (C4458 is an error here)
+                if lhs in ctx.instance and lhs not in ctx.rename:
+                    ctx.rename[lhs] = lhs + "_Local"
+                nm = ctx.rename.get(lhs, lhs)
                 val = translate_expr(rhs, None, ctx, raw)
                 t = infer_expr_type(rhs, ctx, raw)
                 if decls is not None:
-                    if t and lhs not in ctx.req:
-                        ctx.req[lhs] = t
-                    if not any(n == lhs for _, n in decls):
-                        decls.append((t or "auto", lhs))
-                    lines.append("\t%s = %s;" % (lhs, val))
+                    if t is None:
+                        # cannot hoist a declaration without a type (goto-safe scoping) -> drop this function
+                        raise Skip("local-type:%s" % lhs)
+                    if t and nm not in ctx.req:
+                        ctx.req[nm] = t
+                    if not any(n == nm for _, n in decls):
+                        decls.append((t, nm))
+                    lines.append("\t%s = %s;" % (nm, val))
                 elif t:
-                    ctx.req[lhs] = t
-                    lines.append("\t%s %s = %s;" % (t, lhs, val))
+                    ctx.req[nm] = t
+                    lines.append("\t%s %s = %s;" % (t, nm, val))
                 else:
-                    lines.append("\tauto %s = %s;" % (lhs, val))
+                    lines.append("\tauto %s = %s;" % (nm, val))
                 continue
 
             # member assignment
@@ -720,7 +735,12 @@ def translate_stmts(stmts, ctx, fname, decls=None):
                 continue
             if name in ctx.siblings or name in ctx.parent_methods:
                 cppargs = [translate_expr(a, None, ctx) for a in args]
-                lines.append("\t%s(%s);" % (name, ", ".join(cppargs)))
+                if name == fname and name in ctx.parent_methods:
+                    lines.append("\tSuper::%s(%s);" % (name, ", ".join(cppargs)))
+                elif name == fname:
+                    raise Skip("self-recursion:%s" % name)
+                else:
+                    lines.append("\t%s(%s);" % (name, ", ".join(cppargs)))
                 continue
             raise Skip("stmt:%s" % c[:70])
 
@@ -877,14 +897,14 @@ def _pop_code(targets):
     return "{ const int32 __t = __flow[--__sp]; switch (__t) { %s } }" % cases
 
 
-def prescan_params(stmts, funcname):
+def prescan_params(stmts, funcname, rawname=None):
     """names owned by funcname that are not temps and never assigned -> BP parameters"""
     owner_names = {}
     assigned = set()
     for off, conv, raw in stmts:
         if raw:
             for ident, o, kd in all_owners(raw):
-                if o == funcname:
+                if o == funcname or (rawname and o == rawname):
                     owner_names.setdefault(ident, kd)
         c = (conv or "").strip()
         m = re.match(r"([A-Za-z_]\w*) = ", c)
@@ -997,6 +1017,15 @@ def plan_class(cls, row, scripts, k2, pbgen_fields, parent_cpp, pbgen_methods, k
     base = cls[:-2]
     ug_name = "ExecuteUbergraph_" + base
 
+    # BP function names may contain spaces/punctuation -> sanitize once; keep raw for owner matching
+    raw_scripts = scripts
+    scripts = {}
+    raw_of = {}
+    for k, v in raw_scripts.items():
+        s = re.sub(r"\W", "_", k)
+        scripts[s] = v
+        raw_of[s] = k
+
     def conv_stmts(fname):
         out = []
         for off, r in scripts[fname]:
@@ -1059,7 +1088,7 @@ def plan_class(cls, row, scripts, k2, pbgen_fields, parent_cpp, pbgen_methods, k
     specs = {}      # fname -> MethodSpec (translated)
     for fname in fn_names:
         stmts = conv_stmts(fname)
-        param_set = prescan_params(stmts, fname)
+        param_set = prescan_params(stmts, fname, raw_of.get(fname))
         rename = {}
         for pn in param_set:
             if pn in ctx.instance or (pn in ctx.req):
@@ -1068,6 +1097,7 @@ def plan_class(cls, row, scripts, k2, pbgen_fields, parent_cpp, pbgen_methods, k
         ctx.params = param_set
         ctx.ret = None
         ctx.ret_var = None
+        ctx.current_raw = raw_of.get(fname, "")
         spec = EVENT_OVERRIDES.get(fname)
         if not spec and fname in NATIVE_EVENT_FNS:
             fn_skips.append((fname, "native-event"))
@@ -1096,6 +1126,7 @@ def plan_class(cls, row, scripts, k2, pbgen_fields, parent_cpp, pbgen_methods, k
         ctx.params = set()
         ctx.ret = None
         ctx.ret_var = None
+        ctx.current_raw = raw_of.get(ug_name, "")
         try:
             lines, ret, params = build_function(ug_name, stmts, ctx, set(), is_ug=True, entries=entries)
             specs[ug_name] = MethodSpec(ug_name, "void", [("EntryPoint", "int32")], lines, False, None)
@@ -1118,18 +1149,25 @@ def plan_class(cls, row, scripts, k2, pbgen_fields, parent_cpp, pbgen_methods, k
         unknown_members = {n for n in ctx.instance if ctx.req.get(n) is None}
         for f in sorted(alive):
             sp = specs[f]
+            body_txt = "\n".join(sp.body)
             calls = spec_calls(sp)
             if any(c in ctx.siblings and c != f and c not in alive for c in calls):
                 drop.add(f); continue
-            if not ug_ok and "ExecuteUbergraph_" in "\n".join(sp.body):
+            if not ug_ok and "ExecuteUbergraph_" in body_txt:
                 drop.add(f); continue
             if unknown_members and spec_refs(sp, unknown_members):
+                drop.add(f); continue
+            param_names = {nm for nm, _ in sp.params}
+            bad = bare_unknown_idents(body_txt, ctx.instance | param_names)
+            if bad:
+                fn_skips.append((f, "undeclared:%s" % ",".join(sorted(bad)[:3])))
                 drop.add(f); continue
         if not drop:
             break
         alive -= drop
         for f in drop:
-            fn_skips.append((f, "partial:dep"))
+            if not any(s[0] == f for s in fn_skips):
+                fn_skips.append((f, "partial:dep"))
     if not alive:
         raise Skip(fn_skips[0][1] if fn_skips else "empty-plan")
 
@@ -1171,14 +1209,74 @@ def inherited_member(pbgen_fields, parent_cpp, name):
 # =============================================================================================
 # emit
 # =============================================================================================
+# tokens that are always legal bare identifiers in generated bodies (C++/UE keywords, types, internals)
+KNOWN_TOKENS = {
+    "if", "else", "for", "while", "return", "goto", "switch", "case", "default", "const", "true",
+    "false", "nullptr", "this", "break", "continue", "sizeof", "void", "bool", "int32", "float",
+    "double", "auto", "int", "uint8", "Super", "TEXT", "__flow", "__sp",
+    "FText", "FString", "FName", "FVector2D", "FTimerHandle", "FGeometry", "FReply",
+    "UUMGSequencePlayer", "UObject", "UWidgetAnimation", "UClass", "UTexture", "UTexture2D",
+    "UTextBlock", "UWidget", "UPanelWidget", "UWidgetSwitcher", "USizeBox",
+    "UMaterialInstanceDynamic", "UImage", "UPanelSlot", "UUserWidget", "UMaterialInterface",
+    "APlayerController", "UUMG_STD_Text_C", "UKismetTextLibrary", "UKismetStringLibrary",
+    "UKismetSystemLibrary", "UKismetMathLibrary", "UGameplayStatics",
+    "USubsystemBlueprintLibrary", "UWidgetBlueprintLibrary",
+}
+
+
+def bare_unknown_idents(txt, known):
+    """bare identifiers in a generated body that would be undeclared in C++."""
+    txt = re.sub(r'TEXT\("([^"]*)"\)', "TEXT", txt)
+    txt = re.sub(r'"[^"]*"', "STR", txt)
+    declared = set()
+    for line in txt.splitlines():
+        m0 = re.match(r"\s*([A-Za-z_][\w:]*)\s+([A-Za-z_]\w*)\s*(;|=)", line)
+        if m0 and m0.group(1) in KNOWN_TOKENS:
+            declared.add(m0.group(2))
+    out = set()
+    for line in txt.splitlines():
+        for m in re.finditer(r"[A-Za-z_]\w*", line):
+            t = m.group(0)
+            if t in KNOWN_TOKENS or t in known or t in declared:
+                continue
+            post = line[m.end():]
+            pre = line[:m.start()]
+            if re.match(r"\s*\(", post):
+                continue                    # call/function name
+            if re.match(r"\s*::", post):
+                continue                    # scoped name (enum type, namespace)
+            if pre.rstrip().endswith(("::", "->", ".")):
+                continue                    # member/scoped access on the left of the token
+            if re.fullmatch(r"L_\d+", t):
+                continue                    # label
+            out.add(t)
+    return out
+
+
+def cpp_class_name(cls, parent_cpp):
+    """BP class -> C++ class name; actor-parented BPs use the A prefix (UHT requirement)."""
+    prefix = "A" if parent_cpp.startswith("A") else "U"
+    return prefix + cls
+
+
 class Emitter:
     def __init__(self, emit_dir, pbgen_classes):
         self.emit_dir = emit_dir
         self.pbgen_classes = pbgen_classes
+        # cpp class name -> defining header (for external parent includes in chunk headers)
+        self.parent_hdr = {}
+        for fn in os.listdir(emit_dir):
+            if not fn.endswith(".h"):
+                continue
+            try:
+                t = open(os.path.join(emit_dir, fn), encoding="utf-8", errors="ignore").read()
+            except Exception:
+                continue
+            for m in re.finditer(r"^class\s+([AU]\w+)\s*:\s*public", t, re.M):
+                self.parent_hdr.setdefault(m.group(1), fn)
 
     def header_class(self, cls, parent_cpp, members, methods, plan=None):
-        base = cls[:-2]
-        cpp = "U" + cls
+        cpp = cpp_class_name(cls, parent_cpp)
         L = ["// bp-b (task-10, round 40): auto-generated by tools/bp/transcribe_batch.py from K2 drafts.",
              "// class: %s   base: %s" % (cls, parent_cpp)]
         if plan and plan.get("partial"):
@@ -1203,8 +1301,8 @@ class Emitter:
         L.append("")
         return "\n".join(L)
 
-    def cpp_class(self, cls, members, methods):
-        cpp = "U" + cls
+    def cpp_class(self, cls, parent_cpp, members, methods):
+        cpp = cpp_class_name(cls, parent_cpp)
         L = []
         for m in methods:
             plist = ", ".join("%s %s" % (t, nm) for nm, t in m.params)
@@ -1219,11 +1317,18 @@ class Emitter:
             L.append("")
         return "\n".join(L)
 
-    def chunk_extras(self, chunk):
+    def chunk_extras(self, chunk, chunk_fname=None):
         """(fwd_decls, header_includes, cpp_includes) for a chunk of planned records."""
         provided = set(ENGINE_PROVIDED) | self.pbgen_classes
         fwd, hinc, cinc = [], set(), set()
         for rec in chunk:
+            # external parent class -> include its defining header in this chunk (never our own
+            # chunks: the topological sort guarantees same/earlier-chunk definitions precede use)
+            p = rec["parent_cpp"]
+            if p not in provided and p in self.parent_hdr:
+                h = self.parent_hdr[p]
+                if h != chunk_fname:
+                    hinc.add(h)
             plan = rec["plan"]
             for t in plan["members"].values():
                 inc = TYPE_INC.get(t)
@@ -1330,7 +1435,7 @@ def main():
                     raise Skip("not-in-index")
                 if cls in SLOW_DECODE:
                     raise Skip("decode-timeout-known")
-                if "U" + cls in known_cpp:
+                if cpp_class_name(cls, "A") in known_cpp or cpp_class_name(cls, "U") in known_cpp:
                     raise Skip("already-ported")
                 parent_cpp = resolve_parent(row["parent"], pbgen_fields, known_cpp)
                 if parent_cpp is None:
@@ -1347,7 +1452,8 @@ def main():
                 status = "partial" if plan.get("partial") else "transcribed"
                 rec.update(status=status, parent_cpp=parent_cpp, plan=plan,
                            members=len(plan["members"]), methods=len(plan["methods"]))
-                known_cpp.add("U" + cls)
+                known_cpp.add(cpp_class_name(cls, parent_cpp))
+                known_cpp.add("U" + cls)  # also block widget-prefix re-checks
                 progressed = True
                 tag = "PART" if status == "partial" else "OK  "
                 print("%s %-44s %-26s methods=%d members=%d fn_skips=%d" % (
@@ -1405,6 +1511,21 @@ def main():
     print("skip reasons: %s" % dict(hist.most_common()))
 
     good = [r for r in ordered if r["plan"] is not None]
+    # parent classes must be emitted before children (same or earlier chunk)
+    bycls = {r["cls"]: r for r in good}
+    visited = set()
+    topo = []
+    def _visit(c):
+        if c in visited or c not in bycls:
+            return
+        visited.add(c)
+        p = bycls[c]["parent"]
+        if p in bycls:
+            _visit(p)
+        topo.append(bycls[c])
+    for r in good:
+        _visit(r["cls"])
+    good = topo
     if args.dry or args.analyze:
         if args.dry:
             em = Emitter(args.emit, set(pbgen_fields.keys()))
@@ -1413,7 +1534,7 @@ def main():
                 print("=" * 30, rec["cls"])
                 print(em.header_class(rec["cls"], rec["parent_cpp"], plan["members"], plan["methods"], plan))
                 print("\n".join('#include "%s"' % h for h in ["CoreMinimal.h", "PBGenerated.h"] + sorted(plan["includes"])))
-                print(em.cpp_class(rec["cls"], plan["members"], plan["methods"]))
+                print(em.cpp_class(rec["cls"], rec["parent_cpp"], plan["members"], plan["methods"]))
         return
 
     if not args.write or not good:
@@ -1429,7 +1550,7 @@ def main():
     chunks = [good[i:i + CHUNK] for i in range(0, len(good), CHUNK)]
     for ci, chunk in enumerate(chunks, 1):
         fname = "%s%d" % (stem, ci)
-        fwd, hinc, cinc = em.chunk_extras(chunk)
+        fwd, hinc, cinc = em.chunk_extras(chunk, fname)
         incs = set()
         for rec in chunk:
             incs |= set(rec["plan"]["includes"])
@@ -1450,7 +1571,7 @@ def main():
             c.append('#include "%s"' % inc)
         c.append("")
         for rec in chunk:
-            c.append(em.cpp_class(rec["cls"], rec["plan"]["members"], rec["plan"]["methods"]))
+            c.append(em.cpp_class(rec["cls"], rec["parent_cpp"], rec["plan"]["members"], rec["plan"]["methods"]))
         open(os.path.join(args.emit, fname + ".h"), "w", encoding="utf-8").write("\n".join(h) + "\n")
         open(os.path.join(args.emit, fname + ".cpp"), "w", encoding="utf-8").write("\n".join(c) + "\n")
         print("wrote %s.h/.cpp (%d classes)" % (fname, len(chunk)))

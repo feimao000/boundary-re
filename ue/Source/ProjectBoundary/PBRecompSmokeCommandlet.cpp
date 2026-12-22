@@ -22,8 +22,15 @@
 #include "PBRecompUMGHitTargetFeedbackFork.h"
 #include "PBRecompPlayerControllerBP.h"
 #include "PBRecompFLPlaySoundFunction.h"
+#include "PBRecompGES.h"
 #include "PBRecompBlackFader.h"
 #include "PBRecompUMGSTDText.h"
+#include "PBRecompUIMenuTitleSmall.h"
+#include "PBRecompPBMainMenuManagerBP.h"
+#include "PBRecompPCDeps.h"
+#include "PBRecompEffectSubWinBoard.h"
+#include "PBRecompEffectWinBoard.h"
+#include "Subsystems/SubsystemBlueprintLibrary.h"
 #include "PBRecompUMGChatInMatching.h"
 #include "PBRecompCardConfirmPage.h"
 #include "PBRecompUMGCommonSettingInRange.h"
@@ -58,6 +65,12 @@
 #include "PBUIRecompPersonalGameData.h"
 #include "PBUIRecompTopTeamScore.h"
 #include "PBRecompUMGSTDText.h"
+#include "PBRecompUIMenuTitleSmall.h"
+#include "PBRecompPBMainMenuManagerBP.h"
+#include "PBRecompPCDeps.h"
+#include "PBRecompEffectSubWinBoard.h"
+#include "PBRecompEffectWinBoard.h"
+#include "Subsystems/SubsystemBlueprintLibrary.h"
 #include "Components/SizeBox.h"
 #include "Materials/Material.h"
 // bp-b (task-10): UI K2 rewrite batch 6
@@ -106,6 +119,9 @@ extern bool PBRecompGetBoolSetting(UProjectBoundaryUserSettings* S, FName N);
 #include "TimerManager.h"
 #include "InputCoreTypes.h"
 
+// bp-b round40: extern decl for a global that unity-build composition used to provide
+extern int32 GPBRecompStartKillCameraCalls;
+
 DEFINE_LOG_CATEGORY_STATIC(LogPBRecompSmoke, Log, All);
 
 extern FPBModeRuleSetting GPBRecompModeRuleSettingFixture;
@@ -130,6 +146,12 @@ extern FName GPBRecompLastAudioEvent;
 extern int32 GPBRecompGESListenCalls;
 extern int32 GPBRecompGESActivateCalls;
 extern int32 GPBRecompGESPayloadCalls;
+extern int32 GPBRecompGESBroadcastCalls;
+extern int32 GPBRecompGESDeliverCalls;
+extern int32 GPBRecompGESRegisterCalls;
+extern int32 GPBRecompAttachedSoundCalls;
+extern FName GPBRecompLastAttachedSoundEvent;
+extern FName GPBRecompLastAttachedSoundGroup;
 extern int32 GPBRecompDamageNormGetCalls;
 extern const TMap<FString, FString>& PBRecompGetGameDataMap();
 extern void PBRecompResetGameData();
@@ -626,15 +648,48 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 					SM30->TriggerOtherSoundEvent(FName(TEXT("S5")));
 					SM30->TriggerRoleSoundEvent(FName(TEXT("S6")), static_cast<EPBRole>(0), nullptr);
 					bAudioRec30OK = (GPBRecompAudioBackendCalls == A0 + 9) && GPBRecompLastAudioEvent == FName(TEXT("S6"));
-					// boundary dispatch records: GES / layer / flushing / projection / focus / ToShow / ExitRange gate
-					const int32 G0 = GPBRecompGESListenCalls + GPBRecompGESActivateCalls + GPBRecompGESPayloadCalls;
-					UGESAsyncAction_ListenForGameplayEvent* G30 = UGESAsyncAction_ListenForGameplayEvent::ListenForGameplayEvent(W, FGameplayTag(), false);
-					UGESAsyncAction_ListenForGameplayEvent* GInst = NewObject<UGESAsyncAction_ListenForGameplayEvent>(GetTransientPackage());
-					GInst->Activate();
-					int32 GPayload = 123;
-					const bool bGPaid = GInst->GetPayload(GPayload);
-					const bool bGES = (G30 == nullptr) && !bGPaid && GPayload == 0
-						&& (GPBRecompGESListenCalls + GPBRecompGESActivateCalls + GPBRecompGESPayloadCalls) == G0 + 3;
+					// r41 GES minimal port (PBRecompGES): listen -> bind -> activate -> typed broadcast ->
+					// payload -> handler. Replaces the round30 "backend absent" boundary block.
+					const int32 G0 = GPBRecompGESListenCalls + GPBRecompGESActivateCalls + GPBRecompGESPayloadCalls
+						+ GPBRecompGESBroadcastCalls + GPBRecompGESDeliverCalls + GPBRecompGESRegisterCalls;
+					UGESAsyncAction_ListenForGameplayEvent* G30 = UGESAsyncAction_ListenForGameplayEvent::ListenForGameplayEvent(W, PBRecompGESTag(TEXT("Event.Character.Killed")), true, true, true, nullptr, 0.0f, -1, EGESEventMatch::ExactMatch);
+					UPBRecompGESProbe* GProbe = NewObject<UPBRecompGESProbe>(GetTransientPackage());
+					bool bGESChain = false;
+					if (G30 && GProbe)
+					{
+						const bool bFields = (G30->EventName == PBRecompGESTag(TEXT("Event.Character.Killed")))
+							&& G30->bListenToLocal && G30->bListenToSimulated && G30->bListenToServer
+							&& G30->NumTrigger == -1 && !G30->IsActive() && !G30->bOnlyTriggerOnce;
+						FScriptDelegate GDel;
+						GDel.BindUFunction(GProbe, FName(TEXT("PBProbeGESHandler")));
+						G30->OnMessageReceived.Add(GDel);
+						G30->Activate();
+						APBCharacter* GChar = NewObject<APBCharacter>(GetTransientPackage());
+						FPBGameplayEventParam_CharacterBeKilled GPay;
+						GPay.BeKilledCharacter = GChar;
+						UGESEventManager::BroadcastGameplayEventPayload(W, PBRecompGESTag(TEXT("Event.Character.Killed")), EGESEventRole::Server, GPay, TEXT("FPBGameplayEventParam_CharacterBeKilled"));
+						FPBGameplayEventParam_CharacterBeKilled GOut;
+						const bool bGot = G30->GetPayload(GOut) && GOut.BeKilledCharacter == GChar;
+						int32 GInt = 123;
+						const bool bNoInt = !G30->GetPayload(GInt) && GInt == 0;
+						// wrong tag -> no delivery; int32 K2 broadcast -> delivers the tag only
+						const int32 HC1 = GProbe->HandlerCalls;
+						UGESEventManager::BroadcastGameplayEventPayload(W, PBRecompGESTag(TEXT("Event.Character.Rescued")), EGESEventRole::Server, FPBGameplayEventParam_CharacterBeRescued(), TEXT("FPBGameplayEventParam_CharacterBeRescued"));
+						UGESEventManager::K2_BroadcastEvent(W, PBRecompGESTag(TEXT("Event.Character.Killed")), EGESEventRole::Server, 77);
+						const bool bFilter = (GProbe->HandlerCalls == HC1 + 1) && GProbe->LastTagName == FName(TEXT("Event.Character.Killed"))
+							&& GProbe->LastProxy.Get() == G30;
+						// role gate: Local broadcast vs Server-only listener -> no delivery
+						UGESEventManager::K2_BroadcastEvent(W, PBRecompGESTag(TEXT("Event.Character.Killed")), EGESEventRole::Local, 0);
+						const bool bRoleGate = GProbe->HandlerCalls == HC1 + 1;
+						// Cancel unregisters -> later broadcast does not deliver
+						G30->Cancel();
+						UGESEventManager::K2_BroadcastEvent(W, PBRecompGESTag(TEXT("Event.Character.Killed")), EGESEventRole::Server, 0);
+						const bool bCancel = !G30->IsActive() && GProbe->HandlerCalls == HC1 + 1;
+						bGESChain = bFields && bGot && bNoInt && bFilter && bRoleGate && bCancel;
+					}
+					const bool bGES = bGESChain
+						&& (GPBRecompGESListenCalls + GPBRecompGESActivateCalls + GPBRecompGESPayloadCalls
+							+ GPBRecompGESBroadcastCalls + GPBRecompGESDeliverCalls + GPBRecompGESRegisterCalls) == G0 + 12;
 					const int32 L0 = GPBRecompSetLayerVisibilityCalls;
 					UBlueprintFunctions::SetLayerVisibility(W, nullptr, static_cast<EWidgetContainerType>(2), ESlateVisibility::Visible);
 					UPBGameViewportClient::SetLayerVisibility(W, nullptr, static_cast<EWidgetContainerType>(2), ESlateVisibility::Visible);
