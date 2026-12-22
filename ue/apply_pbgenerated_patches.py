@@ -325,24 +325,12 @@ def main():
             "UCLASS()\nclass APBDeployableADS : public APBProjectile",
             1,
         )
-    if "class UGESAsyncAction_ListenForGameplayEvent :" not in s:
-        s = _insert_after(
-            '#include "PBGenerated.generated.h"',
-            "\n// F-stage: restored from Dumper SDK (generator omitted the class; no gameplay-event backend, impls record-only)\n"
-            "UCLASS()\n"
-            "class UGESAsyncAction_ListenForGameplayEvent : public UObject\n"
-            "{\n\tGENERATED_BODY()\npublic:\n"
-            "\tUPROPERTY(EditAnywhere)\n"
-            "\tbool bOnlyTriggerOnce = false;\n"
-            "\t// SDK: TMulticastDelegate<void(FGameplayEvent)>; FScriptDelegate is the port approximation\n"
-            "\tTArray<FScriptDelegate> OnMessageReceived;\n"
-            "\tstatic UGESAsyncAction_ListenForGameplayEvent* ListenForGameplayEvent(class UObject* WorldContextObject, const struct FGameplayTag& EventName, bool bOnlyTriggerOnce);\n"
-            "\tvoid Activate();\n"
-            "\tbool GetPayload(int32& OutPayload);\n"
-            "};",
-            s,
-            must=True,
-        )
+    # 事件代理现在由独立模块头声明，不能重新注入旧的空实现。
+    if '#include "PBRecompGES.h"' not in s and "class UGESAsyncAction_ListenForGameplayEvent :" not in s:
+        generated = '#include "PBGenerated.generated.h"'
+        if generated not in s:
+            raise SystemExit("missing PBGenerated.generated.h include")
+        s = s.replace(generated, '#include "PBRecompGES.h"\n' + generated, 1)
 
     # 30) FPBEventAttackDetailInfo needs BlueprintType for the hit-fork UFUNCTION signatures
     #     (all members are BP-supported: floats / EPBHitZone / TSubclassOf<UDamageType> / object pointers)
