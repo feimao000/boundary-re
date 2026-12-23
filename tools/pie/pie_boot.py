@@ -148,10 +148,20 @@ def do_census():
         except Exception as ex:
             log("ERR gms_probe %r" % ex)
         try:
-            gm = unreal.find_object(None, "/Script/ProjectBoundary.APBGameMode")
-            log("PROBE_APBGameMode %s" % (gm.get_path_name() if gm else "NOT_FOUND"))
+            inst = unreal.GameMapsSettings.get_game_maps_settings()
+            log("GMS_LIVE_global_default_game_mode %s" % getattr(inst, "global_default_game_mode", "NO_ATTR"))
         except Exception as ex:
-            log("ERR gm_probe %r" % ex)
+            log("ERR gms_live %r" % ex)
+        try:
+            # python find_object CANNOT find UClass objects -- load_class is the way
+            for cls_name in ("/Script/ProjectBoundary.APBGameMode",
+                             "/Script/ProjectBoundary.WSWaypointManager",
+                             "/Script/ProjectBoundary.PBGameInstance",
+                             "/Script/ProjectBoundary.APBGameMode_Menu"):
+                o = safe("load_class", unreal.load_class, None, cls_name)
+                log("PROBE_load_class %s -> %s" % (cls_name, o.get_path_name() if o else "NOT_FOUND"))
+        except Exception as ex:
+            log("ERR loadclass_probe %r" % ex)
         try:
             log("PROBE_hasattr APBGameMode=%s WSWaypointManager=%s GameMapsSettings=%s PBGameMode=%s" % (
                 hasattr(unreal, "APBGameMode"), hasattr(unreal, "WSWaypointManager"),
