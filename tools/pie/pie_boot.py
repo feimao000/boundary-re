@@ -293,13 +293,13 @@ def tick(delta_time=None):  # 4.27 slate post-tick callbacks receive one arg (de
             if "Tutorial_Radar" in pn:
                 state["map_ready"] = True
                 state["map_ready_at"] = time.time()
-                state["manual_window_until"] = time.time() + 3.0 + 240.0
+                state["manual_window_until"] = time.time() + 3.0 + 600.0
                 log("MAP_READY T+%.1fs %s" % (t, pn))
                 do_census()
                 if state["real_trigger_api"]:
                     log("REAL_API_AVAILABLE %s -- will trigger at map_ready+3s" % state["real_trigger_api"])
                 else:
-                    log("NO_PY_REAL_TRIGGER -- MANUAL PLAY WINDOW OPEN 240s (press Play button or Alt+P NOW; NO simulate fallback this round)")
+                    log("NO_PY_REAL_TRIGGER -- MANUAL PLAY WINDOW OPEN 600s (press Play button or Alt+P NOW; NO simulate fallback this round)")
         except Exception as ex:
             if t - state["last_log"] >= 4.5:
                 state["last_log"] = t
