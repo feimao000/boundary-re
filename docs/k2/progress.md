@@ -2076,3 +2076,30 @@ MaxAirTightnessPtr、AirTightnessPercentageFactor、WeaponPartMgr、CurrentBGMus
 - 共享文件小改：`PBRecompSmokeCommandlet.cpp` +6 include +1 extern（unity 分组重排暴露的旧隐患），
   仓库与两 UE 工程同步；PBLevels 工程已同步 GenSimple 8 文件。未触碰 PBGenerated.h（native-v2 领地）。
 - 提交：`64576ae`（转写器 v2）+ `82162fe`（全量生成）已推 origin/main；报告 `RE/out/bp-b_work/report_tail40.md`。
+
+
+## round 41（2026-12-23）· PR#6 GES 集成 + Purge GameState 端（bp-a-v3）
+
+- **PR#6 GES 事件系统集成**（teacateet 973 行，lead 审查批准）：`--no-ff` 合并 `83629fa` —— per-world
+  UGESEventManager (UWorldSubsystem) 总线 + UGESAsyncAction_ListenForGameplayEvent（角色过滤
+  Local/Simulated/Server + ExactMatch/IncludeChildren + FStructOnScope 类型化载荷 + 嵌套广播保护
+  Depth=32 + AddReferencedObjects GC 安全）。bp-a 前任的自研 GES 草稿按 lead 指示弃用
+  （备份 patch `RE/out/bp-a_work/r41_ges_purge_wip.patch`）；round30 nullptr 占位随之移除
+  （NativeExt2 三计数器迁至 PBRecompGES.cpp，smoke 链由 PR 的 bGESChain 接管）。
+- 验证：两工程 UBT exit 0；`-world -lp` smoke **RESULT 0 fail(s)**，`WORLD GES event-chain OK
+  broadcasts=5 deliveries=2 payload-checks=2`（editor exit=1 = 既有 Content malformed-tag 基线）。
+  集成期间撞上一次并发写窗口（bp-b 同步 GenSimple 与我方头文件同时落盘 → UHT 中间态误报
+  PBRecompGES.h 委托宏错误），写入停止后重跑即绿——共享树多代理并发的既知风险。
+- **`APBGameState_Purge_BP_C`（7 函数，前任阻塞点解锁）**：`PBCoreRecompGameStateChildren.*`。
+  entries 1149/1109/26/387/748。K2_RoundHasStarted 注册 3 个 GES 监听（KnockedDown/Killed/Rescued，
+  ListenForGameplayEvent + OnMessageReceived.AddDynamic + Activate）；payload 处理器经 GetPayload<T>
+  模板取 BeDisabled/BeKilled/BeRescuedCharacter 走 PBPurgePlayCharacterStateSound 守卫链
+  （IsValid → PlayerState≠PC 的 → Get_Camp==Friend → !DedicatedServer → PC 根组件挂
+  Be*_Purge 音效，组 "Purge"）。TryToProhibit（Purge 变体）：IsServer → RoundsRuleSetting 长度
+  − CurrentRoundCount == 2 → Prohibit_Players_from_Joining_the_Match 直接调用。
+  BP 的 TMulticastInlineDelegate<(Proxy, Tag)> 双参签名由 PR#6 单参动态委托承载，ActualEvent
+  经代理 GetReceivedTag() 回填 BP 变量（语义等价）。
+- `ProjectBoundary.cpp` 补注册 native tag `Event.Character.KnockedDown`（PR#6 只注册了 4 个）；
+  `PBRecompFLPlaySoundFunction.cpp` 恢复 sound-attached 冒烟计数器；smoke 新增 Purge 7 断言全 1。
+  提交 `3cb66c1` 已推。
+- P0 余：GameMode Menu/ShowRoom 等 + Menu/ShowRoom 受影响类批次（下一批）。
