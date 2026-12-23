@@ -160,11 +160,31 @@ def shot(tag):
     safe("execute_console_command", unreal.SystemLibrary.execute_console_command, None, "HighResShot 1920x1080")
 
 
+def ensure_map():
+    """Verify the editor world is Tutorial_Radar; open it via API if the cmdline map arg failed."""
+    try:
+        w = unreal.EditorLevelLibrary.get_editor_world()
+        pn = w.get_path_name() if w else ""
+        if "Tutorial_Radar" in pn:
+            return
+        log("MAP_MISMATCH:", pn, "-- opening via API")
+        asset = unreal.EditorAssetLibrary.load_asset("/Game/Maps/LevelsRebuilt/EA/Tutorial/Tutorial_Radar")
+        if asset is None:
+            log("MAP_LOAD_FAIL: asset None")
+            return
+        unreal.EditorLevelLibrary.open_level(asset)
+        w2 = unreal.EditorLevelLibrary.get_editor_world()
+        log("MAP_AFTER_OPEN:", w2.get_path_name() if w2 else None)
+    except Exception as e:
+        log("ERR ensure_map", repr(e))
+
+
 def tick():
     t = time.time() - T0
 
-    # staged trigger
+    # staged trigger (map verified first)
     if not state["triggered"] and t >= 2.0:
+        ensure_map()
         try_trigger()
 
     # poll every 1.0s
