@@ -6,6 +6,7 @@
 #include "Components/ProgressBar.h"
 #include "Components/TextBlock.h"
 #include "Components/Widget.h"
+#include "Components/WidgetSwitcher.h"
 #include "Kismet/GameplayStatics.h"
 #include "Kismet/KismetMathLibrary.h"
 #include "Kismet/KismetStringLibrary.h"
@@ -13,9 +14,24 @@
 #include "Kismet/KismetTextLibrary.h"
 #include "PBRecompUMGSTDText.h"
 #include "Subsystems/SubsystemBlueprintLibrary.h"
+#include "UObject/ScriptDelegates.h"
+
+void UConfirmPage_C::SetDefaultFocus()
+{
+	APlayerController* CallFunc_GetPlayerController_ReturnValue;
+	CallFunc_GetPlayerController_ReturnValue = UGameplayStatics::GetPlayerController(this, 0);
+	PageFocuser->SetUserFocus(CallFunc_GetPlayerController_ReturnValue);
+	return;
+}
 
 void UGameEffect_BP_C::RefreshMemberInfo()
 {
+	return;
+}
+
+void UGameEffect_BP_C::RemoveRealChallengeWidget()
+{
+	AchiFeedBackWidget->RemoveFromParent();
 	return;
 }
 
@@ -190,6 +206,45 @@ void UUMG_Card_GamepadKeyBinding_C::K2_Ready_To_Record_Key()
 	return;
 }
 
+void UUMG_CareerCrew_C::InitFocus()
+{
+	UWidget* CallFunc_GetChildAt_ReturnValue;
+	bool CallFunc_IsValid_ReturnValue;
+	CallFunc_GetChildAt_ReturnValue = WrapBox_Character->GetChildAt(0);
+	CallFunc_IsValid_ReturnValue = UKismetSystemLibrary::IsValid(CallFunc_GetChildAt_ReturnValue);
+	if (!(CallFunc_IsValid_ReturnValue)) goto L_169;
+	CallFunc_GetChildAt_ReturnValue = WrapBox_Character->GetChildAt(0);
+	CallFunc_GetChildAt_ReturnValue->SetFocus();
+L_169:
+	return;
+}
+
+void UUMG_CareerWeapon_C::FocusOnFirstWeapon()
+{
+	UWidget* CallFunc_GetChildAt_ReturnValue;
+	bool CallFunc_IsValid_ReturnValue;
+	CallFunc_GetChildAt_ReturnValue = VerticalBox_WeaponList->GetChildAt(0);
+	CallFunc_IsValid_ReturnValue = UKismetSystemLibrary::IsValid(CallFunc_GetChildAt_ReturnValue);
+	if (!(CallFunc_IsValid_ReturnValue)) goto L_169;
+	CallFunc_GetChildAt_ReturnValue = VerticalBox_WeaponList->GetChildAt(0);
+	CallFunc_GetChildAt_ReturnValue->SetFocus();
+L_169:
+	return;
+}
+
+void UUMG_CareerWeapon_C::RestoreFocus()
+{
+	bool CallFunc_IsValid_ReturnValue;
+	CallFunc_IsValid_ReturnValue = UKismetSystemLibrary::IsValid(CurrentSelectedWeapon);
+	if (!(CallFunc_IsValid_ReturnValue)) goto L_80;
+	CurrentSelectedWeapon->SetFocus();
+	goto L_94;
+L_80:
+	FocusOnFirstWeapon();
+L_94:
+	return;
+}
+
 void UUMG_CharacterShortInfo_C::ExecuteUbergraph_UMG_CharacterShortInfo(int32 EntryPoint)
 {
 	switch (EntryPoint) { case 10: goto L_10; default: return; }
@@ -250,6 +305,49 @@ void UUMG_EndGameWidget_C::UpdateFocus()
 	return;
 }
 
+void UUMG_EventTaskProgress_C::ExecuteUbergraph_UMG_EventTaskProgress(int32 EntryPoint)
+{
+	switch (EntryPoint) { case 29: goto L_29; case 34: goto L_34; default: return; }
+L_10:
+	RefreshProgress();
+	goto L_34;
+L_29:
+	goto L_10;
+L_34:
+	return;
+}
+
+void UUMG_EventTaskProgress_C::NativePreConstruct()
+{
+	Super::NativePreConstruct();
+	K2Node_Event_IsDesignTime = IsDesignTime();
+	ExecuteUbergraph_UMG_EventTaskProgress(29);
+	return;
+}
+
+void UUMG_EventTaskProgress_C::RefreshProgress()
+{
+	int32 CallFunc_GetChildrenCount_ReturnValue;
+	int32 CallFunc_Multiply_IntInt_ReturnValue;
+	int32 CallFunc_Multiply_IntInt_ReturnValue_2;
+	int32 CallFunc_Subtract_IntInt_ReturnValue;
+	int32 CallFunc_Subtract_IntInt_ReturnValue_2;
+	float CallFunc_Conv_IntToFloat_ReturnValue;
+	float CallFunc_Conv_IntToFloat_ReturnValue_2;
+	float CallFunc_Divide_FloatFloat_ReturnValue;
+	CallFunc_GetChildrenCount_ReturnValue = HorizontalBox_RewardList->GetChildrenCount();
+	TotalCount = CallFunc_GetChildrenCount_ReturnValue;
+	CallFunc_Multiply_IntInt_ReturnValue = ((TotalCount) * (2));
+	CallFunc_Multiply_IntInt_ReturnValue_2 = ((CurrentIndex) * (2));
+	CallFunc_Subtract_IntInt_ReturnValue = ((CallFunc_Multiply_IntInt_ReturnValue) - (1));
+	CallFunc_Subtract_IntInt_ReturnValue_2 = ((CallFunc_Multiply_IntInt_ReturnValue_2) - (1));
+	CallFunc_Conv_IntToFloat_ReturnValue = (float)(CallFunc_Subtract_IntInt_ReturnValue);
+	CallFunc_Conv_IntToFloat_ReturnValue_2 = (float)(CallFunc_Subtract_IntInt_ReturnValue_2);
+	CallFunc_Divide_FloatFloat_ReturnValue = ((CallFunc_Conv_IntToFloat_ReturnValue_2) / (CallFunc_Conv_IntToFloat_ReturnValue));
+	ProgressBar_102->SetPercent(CallFunc_Divide_FloatFloat_ReturnValue);
+	return;
+}
+
 void UUMG_FieldModQuotaItem_C::NativeConstruct()
 {
 	Super::NativeConstruct();
@@ -269,70 +367,33 @@ L_58:
 	return;
 }
 
-void UUMG_FriendSocial_Tips_C::HiddenSocialTips()
+void UUMG_FriendEntrance_C::ExecuteUbergraph_UMG_FriendEntrance(int32 EntryPoint)
 {
-	UMG_SocialTip_Invite->SetVisibility(ESlateVisibility::Collapsed);
-	return;
-}
-
-void UUMG_GeneralSettingPage_C::NativeConstruct()
-{
-	Super::NativeConstruct();
-	ExecuteUbergraph_UMG_GeneralSettingPage(30);
-	return;
-}
-
-void UUMG_GeneralSettingPage_C::ExecuteUbergraph_UMG_GeneralSettingPage(int32 EntryPoint)
-{
-	switch (EntryPoint) { case 25: goto L_25; case 30: goto L_30; default: return; }
+	FText CallFunc_Conv_IntToText_ReturnValue;
+	switch (EntryPoint) { case 151: goto L_151; case 156: goto L_156; case 161: goto L_161; default: return; }
 L_10:
-	Construct();
-	goto L_35;
-L_25:
-	goto L_35;
-L_30:
+	Default__FL_PlaySoundFunction_C->TriggerEventUISound(FName(TEXT("UI_Focus_General")), this);
+	goto L_255;
+L_65:
+	Image_Focus->SetVisibility(ESlateVisibility::Collapsed);
+	goto L_255;
+L_108:
+	Image_Focus->SetVisibility(ESlateVisibility::SelfHitTestInvisible);
 	goto L_10;
-L_35:
+L_151:
+	goto L_108;
+L_156:
+	goto L_65;
+L_161:
+	CallFunc_Conv_IntToText_ReturnValue = UKismetTextLibrary::Conv_IntToText(LoginGameFriendsNum, false, false, 1, 324);
+	TextBlock_PlayerNumber->SetText(CallFunc_Conv_IntToText_ReturnValue);
+L_255:
 	return;
 }
 
-void UUMG_GeneralSettingPage_C::OnInitialized()
+void UUMG_FriendEntrance_C::K2_RefreshFriendsListCompleted()
 {
-	ExecuteUbergraph_UMG_GeneralSettingPage(25);
-	return;
-}
-
-void UUMG_GeneralSettingPage_C::On_Use_Option_End_Record()
-{
-	return;
-}
-
-void UUMG_HelmetHUD_Braking_C::RefreshInfo()
-{
-	RefreshNameInfo();
-	return;
-}
-
-void UUMG_HelmetHUD_Braking_C::RefreshNameInfo()
-{
-	Text_Name->SetText(OwnerMobilityDisplayName);
-	return;
-}
-
-void UUMG_HelmetHUD_CatchingHint_C::RefreshActivateInfo()
-{
-	return;
-}
-
-void UUMG_HelmetHUD_Catching_C::RefreshInfo()
-{
-	RefreshNameInfo();
-	return;
-}
-
-void UUMG_HelmetHUD_Catching_C::RefreshNameInfo()
-{
-	Text_Name->SetText(OwnerMobilityDisplayName);
+	ExecuteUbergraph_UMG_FriendEntrance(161);
 	return;
 }
 

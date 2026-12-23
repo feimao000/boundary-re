@@ -4,14 +4,62 @@
 #include "Components/Image.h"
 #include "Components/PanelWidget.h"
 #include "Components/ProgressBar.h"
-#include "Components/SizeBox.h"
 #include "Components/TextBlock.h"
 #include "Components/Widget.h"
 #include "Kismet/KismetStringLibrary.h"
 #include "Kismet/KismetSystemLibrary.h"
 #include "Kismet/KismetTextLibrary.h"
-#include "PBRecompUMGSTDText.h"
 #include "Subsystems/SubsystemBlueprintLibrary.h"
+#include "UObject/ScriptDelegates.h"
+
+void UUMG_LimitedTimeLoginPage_C::OnCloseNewItemPage()
+{
+	bCanClosePage = true;
+	return;
+}
+
+void UUMG_MainMenuPlayCard_C::SetUpStyle()
+{
+	return;
+}
+
+void UUMG_MainMenuPlayCard_C::StopMatch()
+{
+	Image_AssignmentTag->SetVisibility(ESlateVisibility::Collapsed);
+	return;
+}
+
+void UUMG_MainMenu_C::InitCharacterLevelList()
+{
+	return;
+}
+
+void UUMG_MatchmakingRegionList_C::SetLeaderDisplay()
+{
+	DisplayLeader->SetVisibility(ESlateVisibility::Visible);
+	DisplayMember->SetVisibility(ESlateVisibility::Hidden);
+	return;
+}
+
+void UUMG_MatchmakingRegionList_C::SetMemberDisplay()
+{
+	DisplayLeader->SetVisibility(ESlateVisibility::Hidden);
+	DisplayMember->SetVisibility(ESlateVisibility::Visible);
+	return;
+}
+
+void UUMG_Medal_Small_C::SetDefaultFocus()
+{
+	Button_Main->SetFocus();
+	return;
+}
+
+void UUMG_Medal_Small_C::SetUnselected()
+{
+	IsSelected = false;
+	Image_Selected->SetVisibility(ESlateVisibility::Collapsed);
+	return;
+}
 
 void UUMG_MessagePanel_C::NativeConstruct()
 {
@@ -35,6 +83,18 @@ L_56:
 void UUMG_MessagePanel_C::RemoveMessage()
 {
 	VerticalBox_1->ClearChildren();
+	return;
+}
+
+void UUMG_NewItemPageForRedemption_C::SetItemIDArray(TArray<UWidget*> InItemIDArray)
+{
+	ItemIDArray = InItemIDArray;
+	return;
+}
+
+void UUMG_NewItemPage_C::InitializeFocus()
+{
+	Button_Close->SetFocus();
 	return;
 }
 
@@ -213,6 +273,26 @@ L_90:
 	return;
 }
 
+void UUMG_PartyMember_Widget_C::ExecuteUbergraph_UMG_PartyMember_Widget(int32 EntryPoint)
+{
+	switch (EntryPoint) { case 151: goto L_151; case 156: goto L_156; default: return; }
+L_10:
+	Default__FL_PlaySoundFunction_C->TriggerEventUISound(FName(TEXT("UI_Focus_General")), this);
+	goto L_161;
+L_65:
+	Image_Focus->SetVisibility(ESlateVisibility::Collapsed);
+	goto L_161;
+L_108:
+	Image_Focus->SetVisibility(ESlateVisibility::SelfHitTestInvisible);
+	goto L_10;
+L_151:
+	goto L_108;
+L_156:
+	goto L_65;
+L_161:
+	return;
+}
+
 void UUMG_PartyMember_Widget_C::OnAvatarRefreshed(UTexture2D* InAvatar)
 {
 	PartyMemberAvatar->SetBrushFromTexture(InAvatar, false);
@@ -259,6 +339,14 @@ void UUMG_ProfileCharacterInfo_C::SetInfoVisible(bool bIsVisible)
 L_57:
 	VerticalBox_79->SetVisibility(ESlateVisibility::Hidden);
 L_95:
+	return;
+}
+
+void UUMG_Progression_SubPage_Weapon_C::FocusOnFirstWeapon()
+{
+	UWidget* CallFunc_GetChildAt_ReturnValue;
+	CallFunc_GetChildAt_ReturnValue = VerticalBox_WeaponList->GetChildAt(0);
+	CallFunc_GetChildAt_ReturnValue->SetFocus();
 	return;
 }
 
@@ -317,106 +405,18 @@ L_397:
 	return;
 }
 
-void UUMG_ReconnectionButton_C::BP_OnClicked()
+void UUMG_QuestInfoSeasonEXP_C::ExecuteUbergraph_UMG_QuestInfoSeasonEXP(int32 EntryPoint)
 {
-	ExecuteUbergraph_UMG_ReconnectionButton(10);
-	return;
-}
-
-void UUMG_ReconnectionButton_C::ExecuteUbergraph_UMG_ReconnectionButton(int32 EntryPoint)
-{
-	switch (EntryPoint) { case 10: goto L_10; default: return; }
+	switch (EntryPoint) { case 65: goto L_65; case 108: goto L_108; default: return; }
 L_10:
-	return;
-}
-
-void UUMG_RedemptationPrompt_C::SetErrorReason(FText InText)
-{
-	Text_Discription->SetText(InText);
-	return;
-}
-
-void UUMG_RedemptionCodeTextBlock_C::SetHoverStyle()
-{
-	BGNormal->SetVisibility(ESlateVisibility::Hidden);
-	BGHover->SetVisibility(ESlateVisibility::Visible);
-	return;
-}
-
-void UUMG_RedemptionCodeTextBlock_C::SetNormalStyle()
-{
-	BGNormal->SetVisibility(ESlateVisibility::Visible);
-	BGHover->SetVisibility(ESlateVisibility::Hidden);
-	return;
-}
-
-void UUMG_RedemptionCodeWidget_C::HideButtonBlock()
-{
-	TextUnaavailable->SetVisibility(ESlateVisibility::Hidden);
-	ImageUnavailable->SetVisibility(ESlateVisibility::Hidden);
-	return;
-}
-
-void UUMG_RedemptionCodeWidget_C::ShowButtonBlock()
-{
-	TextUnaavailable->SetVisibility(ESlateVisibility::Visible);
-	ImageUnavailable->SetVisibility(ESlateVisibility::Visible);
-	return;
-}
-
-void UUMG_STD_Art_FX_C::UpdateHeight(float Height)
-{
-	SizeForHighlight->SetHeightOverride(Height);
-	return;
-}
-
-void UUMG_STD_Art_FX_C::UpdateMaterial(UMaterialInterface* FXMaterial)
-{
-	FocusLine->SetBrushFromMaterial(FXMaterial);
-	return;
-}
-
-void UUMG_STD_Art_IconButton_C::UpdateBG_Material(UMaterialInterface* Material)
-{
-	BG->SetBrushFromMaterial(Material);
-	return;
-}
-
-void UUMG_STD_Art_ImageBox_2_C::SetSelect(bool IsSelecting)
-{
-	if (!(IsSelecting)) goto L_57;
-	Image_SelectFlag->SetVisibility(ESlateVisibility::HitTestInvisible);
-	goto L_95;
-L_57:
-	Image_SelectFlag->SetVisibility(ESlateVisibility::Collapsed);
-L_95:
-	return;
-}
-
-void UUMG_STD_Art_ImageBox_5_C::SetLock(bool IsLocking)
-{
-	if (!(IsLocking)) goto L_57;
-	Overlay_Lock->SetVisibility(ESlateVisibility::HitTestInvisible);
-	goto L_95;
-L_57:
-	Overlay_Lock->SetVisibility(ESlateVisibility::Collapsed);
-L_95:
-	return;
-}
-
-void UUMG_STD_Art_ImageBox_6_C::SetLockText(FText NewParam)
-{
-	TextBlock_UnlockTip->SetText(NewParam);
-	return;
-}
-
-void UUMG_STD_Art_ImageBox_6_C::SetText(FText Text1, FText Text2, UTexture2D* Texture)
-{
-	FText CallFunc_TextToUpper_ReturnValue;
-	GameMode->SetText(Text1);
-	CallFunc_TextToUpper_ReturnValue = UKismetTextLibrary::TextToUpper(Text2);
-	GameDelegate->SetText(CallFunc_TextToUpper_ReturnValue);
-	ModeImage->SetBrushFromTexture(Texture, false);
+	Default__FL_PlaySoundFunction_C->TriggerEventUISound(FName(TEXT("UI_Focus_General")), this);
+	goto L_146;
+L_65:
+	BorderImage->SetVisibility(ESlateVisibility::Visible);
+	goto L_10;
+L_108:
+	BorderImage->SetVisibility(ESlateVisibility::Hidden);
+L_146:
 	return;
 }
 
