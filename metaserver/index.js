@@ -1099,6 +1099,9 @@ app.post("/connectServer", (req, res) => {
 
     if (!check.ok) {
         console.log("[AUTH] WARN database unavailable, allowing (degraded mode): " + check.error);
+        // 降级放行同样要记住 playerId：否则后续 RPC（档案/改枪/组队/商城/签到）
+        // 全部落到 "unknown" 会话，GetPlayerArchiveV2 也读不到本人档案。
+        if (!ForcedPlayerId) lastPlayerId = String(playerId);
     } else if (!check.found) {
         console.log("[AUTH] REJECT steamId " + playerId + " not registered on web");
         errorCode = 403;
@@ -1606,6 +1609,100 @@ P34_RPC.set('/mission.Mission/RefreshDailyActivity', (sid, bytes) => {
   return P34_EMPTY;
 });
 
+// ── definitions 懒加载（dt-export 已补 149 张；缺表 → 空表，逻辑照常跑）──
+const P34_defCache = new Map();
+function P34_defs(name) {
+  if (P34_defCache.has(name)) return P34_defCache.get(name);
+  let rows = {};
+  try {
+    const j = JSON.parse(fs.readFileSync(path.join(__dirname, 'game', 'definitions', name + '.json'), 'utf8'));
+    rows = j[0]['Rows'] || {};
+  } catch (e) { rows = {}; }
+  P34_defCache.set(name, rows);
+  return rows;
+}
+// RewardItemList 形如 ("FIXER_RU-SAIGA12","PEACE_...") 的字符串 → id 数组
+function P34_rewardIds(row) {
+  const out = [];
+  const raw = row && row.RewardItemList;
+  if (typeof raw === 'string') {
+    const re = /"([^"]+)"/g;
+    let m; while ((m = re.exec(raw))) out.push(m[1]);
+  } else if (Array.isArray(raw)) {
+    for (const x of raw) if (typeof x === 'string') out.push(x);
+  }
+  return out;
+}
+// 商城购买：DT_StoreProduct.RewardItemList → 武器解锁（Unlocks 表）。
+// 响应 schema 字段号未证实 → 空回执；逻辑真实落库（表到位即活）。
+function P34_purchase(sid, bytes, kind) {
+  const productId = P34_strField(bytes, 1);
+  const rows = P34_defs('DT_StoreProduct');
+  const row = rows[productId];
+  const rewards = P34_rewardIds(row);
+  let unlocked = 0;
+  try {
+    const db = progress.getDb();
+    for (const rid of rewards) {
+      const wid = progress.stripRolePrefix(rid);
+      if (progress.getWeaponDef(wid) || progress.getWeaponDef(rid)) {
+        db.prepare('INSERT OR IGNORE INTO Unlocks (SteamId64, WeaponId, UnlockedAt) VALUES (?, ?, ?)')
+          .run(sid, wid, Date.now());
+        unlocked++;
+      }
+    }
+  } catch (e) { console.log(`[STORE] unlock failed: ${e.message}`); }
+  console.log(`[STORE] ${kind} sid=${sid} product=${productId || "?"} known=${row ? "yes" : "no"} rewardIds=${rewards.length} unlocked=${unlocked}`);
+}
+
+// ── store.Store（4）：军械库/黑市 查询+购买。DT_StoreProduct 190 行已就位；
+//    Query* 响应 schema 字段号未证实 → 空回执（数据侧已可读）。──
+P34_RPC.set('/store.Store/QueryArmory', (sid) => {
+  const n = Object.keys(P34_defs('DT_StoreProduct')).length;
+  console.log(`[STORE] queryArmory sid=${sid} DT_StoreProduct=${n}`);
+  return P34_EMPTY;
+});
+P34_RPC.set('/store.Store/PurchaseInArmory', (sid, bytes) => {
+  P34_purchase(sid, bytes, 'purchaseInArmory');
+  return P34_EMPTY;
+});
+P34_RPC.set('/store.Store/QueryPersonalBlackMarket', (sid) => {
+  console.log(`[STORE] queryPersonalBlackMarket sid=${sid} (BlackMarketProduct.pool 字段号未证实 → 空回执)`);
+  return P34_EMPTY;
+});
+P34_RPC.set('/store.Store/PurchaseInBlackMarket', (sid, bytes) => {
+  P34_purchase(sid, bytes, 'purchaseInBlackMarket');
+  return P34_EMPTY;
+});
+
+// ── gameplay.Gameplay（4）：进局登记 + 最近对局/队友（数据在 MatchRecords /
+//    P34_JoinEvents；Query*Resp 字段号未证实 → 空回执 + 日志留档）。──
+P34_RPC.set('/gameplay.Gameplay/PlayerJoinMatch', (sid, bytes) => {
+  const userId = P34_strField(bytes, 1) || sid;
+  P34_JoinEvents.push({ at: Date.now(), sid, userId });
+  if (P34_JoinEvents.length > 200) P34_JoinEvents.shift();
+  console.log(`[GAMEPLAY] playerJoinMatch sid=${sid} userId=${userId} events=${P34_JoinEvents.length}`);
+  return P34_EMPTY;
+});
+P34_RPC.set('/gameplay.Gameplay/QueryLastMatchData', (sid) => {
+  let rows = [];
+  try { rows = progress.getRecentMatches(sid, 1); } catch (e) {}
+  const last = rows[0];
+  console.log(`[GAMEPLAY] queryLastMatchData sid=${sid} -> ${last ? (last.MatchId + " " + last.Result + " k=" + last.Kills) : "none"} (Resp schema 未证实 → 空回执)`);
+  return P34_EMPTY;
+});
+P34_RPC.set('/gameplay.Gameplay/QueryRecentMatch', (sid) => {
+  let rows = [];
+  try { rows = progress.getRecentMatches(sid, 10); } catch (e) {}
+  console.log(`[GAMEPLAY] queryRecentMatch sid=${sid} -> ${rows.length} record(s)`);
+  return P34_EMPTY;
+});
+P34_RPC.set('/gameplay.Gameplay/QueryRecentPlayer', (sid) => {
+  const recent = P34_JoinEvents.slice(-10).map(e => e.userId);
+  console.log(`[GAMEPLAY] queryRecentPlayer sid=${sid} events=${P34_JoinEvents.length} sample=${recent.slice(0, 3).join(",")}`);
+  return P34_EMPTY;
+});
+
 function handleP34(RPCPath, MessageBytes, socket, MessageId) {
   const sid = lastPlayerId || "unknown";
   const bytes = MessageBytes || P34_EMPTY;
@@ -2084,7 +2181,7 @@ const server = net.createServer((socket) => {
         }
         const ticket = {
           ticketId: crypto.randomUUID(),
-          userId: socket.playerId || UserIdToMatchmake || "",
+          userId: lastPlayerId || socket.playerId || UserIdToMatchmake || "",
           gameMode: mmGameMode,
           status: assigned ? "found" : "queued",
           dsHost: assigned ? assigned.host : DsHost,

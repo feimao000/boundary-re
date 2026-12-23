@@ -222,6 +222,17 @@ function gateProbe(results) {
         await rpcCall(id++, '/mission.Mission/SignIn');
         await rpcCall(id++, '/mission.Mission/RefreshDailyActivity', pbStr(1, 'DAILY_001'));
 
+        // 7) P3/P4 Batch3：gameplay 4 路 + store 4 路
+        //    store 购买用 DT_StoreProduct 真 productId（WeaponTest → 解锁 RewardItemList 武器）。
+        await rpcCall(id++, '/gameplay.Gameplay/PlayerJoinMatch', pbStr(1, uid));
+        await rpcCall(id++, '/gameplay.Gameplay/QueryLastMatchData');
+        await rpcCall(id++, '/gameplay.Gameplay/QueryRecentMatch');
+        await rpcCall(id++, '/gameplay.Gameplay/QueryRecentPlayer');
+        await rpcCall(id++, '/store.Store/QueryArmory');
+        await rpcCall(id++, '/store.Store/PurchaseInArmory', pbStr(1, 'WeaponTest'));
+        await rpcCall(id++, '/store.Store/QueryPersonalBlackMarket');
+        await rpcCall(id++, '/store.Store/PurchaseInBlackMarket', pbStr(1, 'WeaponTest'));
+
         socket.destroy();
         resolve();
       } catch (e) {

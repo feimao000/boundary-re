@@ -112,7 +112,7 @@ async function fixture(t, outside = false) {
       const servers = await discover();
       assert.equal(servers.length, 2);
       assert.ok(servers.every(s => s.ipv4 === host && s.port === mm));
-      return { connect: () => client(rpc, sockets), servers, discover };
+      return { connect: () => client(rpc, sockets), servers, discover, http };
     } catch (e) {
       if (e.cause?.code !== 'ECONNREFUSED') throw e;
       await delay(40);
@@ -411,4 +411,46 @@ test('P3/P4 Batch2：party 生命周期 7 路 + mission 签到/刷新 2 路（�
   c.send(frame(450, queryPresence));
   const alive = response.decode((await c.read()).subarray(4));
   assert.deepEqual([alive.MessageId, alive.RPCPath, alive.ErrorCode], [450, queryPresence, 0]);
+});
+
+test('P3/P4 Batch3：gameplay 4 路 + store 4 路逐条应答（含 DT_StoreProduct 购买路径）', async t => {
+  const server = await fixture(t);
+  const c = await server.connect();
+  const pb = (fieldNo, s) => {
+    const b = Buffer.from(String(s), 'utf8');
+    return Buffer.concat([Buffer.from([(fieldNo << 3) | 2, b.length]), b]);
+  };
+  const calls = [
+    ['/gameplay.Gameplay/PlayerJoinMatch', pb(1, '76561198222833676')],
+    ['/gameplay.Gameplay/QueryLastMatchData', Buffer.alloc(0)],
+    ['/gameplay.Gameplay/QueryRecentMatch', Buffer.alloc(0)],
+    ['/gameplay.Gameplay/QueryRecentPlayer', Buffer.alloc(0)],
+    ['/store.Store/QueryArmory', Buffer.alloc(0)],
+    ['/store.Store/PurchaseInArmory', pb(1, 'WeaponTest')],
+    ['/store.Store/QueryPersonalBlackMarket', Buffer.alloc(0)],
+    ['/store.Store/PurchaseInBlackMarket', pb(1, 'WeaponTest')],
+  ];
+  for (const [i, [route, body]] of calls.entries()) {
+    c.send(frame(500 + i, route, body));
+    const w = response.decode((await c.read()).subarray(4));
+    assert.deepEqual([w.MessageId, w.RPCPath, w.ErrorCode], [500 + i, route, 0]);
+    assert.equal(w.Message.length, 0);
+  }
+  c.send(frame(550, queryPresence));
+  const alive = response.decode((await c.read()).subarray(4));
+  assert.deepEqual([alive.MessageId, alive.RPCPath, alive.ErrorCode], [550, queryPresence, 0]);
+});
+
+test('降级模式 connectServer 也要记住 playerId（后续 RPC 不落 unknown 会话）', async t => {
+  const server = await fixture(t);
+  const sid = '76561198222833676';
+  const res = await fetch('http://' + host + ':' + server.http + '/connectServer', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ playerId: sid, platform: 'steam', version: '1.0' }),
+  });
+  assert.equal(res.status, 200);
+  assert.equal((await res.json()).error, 0);
+  // 无账号库（降级放行）时 /api/me 以 lastPlayerId 为准 → 必须已被 connectServer 记住
+  const me = await (await fetch('http://' + host + ':' + server.http + '/api/me')).json();
+  assert.equal(me.steamId64, sid);
 });
