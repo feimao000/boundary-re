@@ -178,6 +178,26 @@ def do_census():
             if gmc:
                 names = [n for n in dir(gmc) if "game" in n.lower()][:12]
                 log("PROBE_GameMapsSettings_attrs %s" % names)
+            # ground truth: enumerate live UClasses of package /Script/ProjectBoundary
+            try:
+                it = unreal.ClassIterator()
+                pb_count = 0
+                gm_names = []
+                for cls in it:
+                    try:
+                        nm = cls.get_name()
+                        outer = cls.get_outermost() if hasattr(cls, "get_outermost") else None
+                        pk = outer.get_name() if outer else ""
+                        if pk == "ProjectBoundary":
+                            pb_count += 1
+                            if "GameMode" in nm and len(gm_names) < 30:
+                                gm_names.append(nm)
+                    except Exception:
+                        continue
+                log("PROBE_pb_class_count %d" % pb_count)
+                log("PROBE_live_gamemode_classes %s" % sorted(set(gm_names)))
+            except Exception as ex:
+                log("ERR classiter %r" % ex)
         except Exception as ex:
             log("ERR probe2 %r" % ex)
     except Exception as ex:
