@@ -152,6 +152,24 @@ def do_census():
             log("PROBE_APBGameMode %s" % (gm.get_path_name() if gm else "NOT_FOUND"))
         except Exception as ex:
             log("ERR gm_probe %r" % ex)
+        try:
+            log("PROBE_hasattr APBGameMode=%s WSWaypointManager=%s GameMapsSettings=%s PBGameMode=%s" % (
+                hasattr(unreal, "APBGameMode"), hasattr(unreal, "WSWaypointManager"),
+                hasattr(unreal, "GameMapsSettings"), hasattr(unreal, "PBGameMode")))
+            try:
+                pb = getattr(unreal, "PBGameMode", None)
+                if pb is not None and hasattr(pb, "get_path_name"):
+                    log("PROBE_PyPBGameMode path=%s class=%s" % (pb.get_path_name(), pb.get_class().get_name()))
+            except Exception as ex:
+                log("ERR pbgm_probe %r" % ex)
+            lc = safe("load_class", unreal.load_class, None, "/Script/ProjectBoundary.APBGameMode")
+            log("PROBE_load_class APBGameMode %s" % (lc.get_path_name() if lc else "FAILED"))
+            gmc = getattr(unreal, "GameMapsSettings", None)
+            if gmc:
+                names = [n for n in dir(gmc) if "game" in n.lower()][:12]
+                log("PROBE_GameMapsSettings_attrs %s" % names)
+        except Exception as ex:
+            log("ERR probe2 %r" % ex)
     except Exception as ex:
         log("ERR census %r" % ex)
 
