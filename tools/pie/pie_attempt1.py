@@ -88,25 +88,22 @@ def dump_intro():
 
 
 def pick_trigger():
-    """Return callable + name for the best PIE trigger available."""
+    """Return callable + name for the best REAL PIE trigger available.
+    Simulate is NOT accepted here -- it is reserved for the +180s fallback."""
     best = []
     try:
         for n in dir(unreal.EditorLevelLibrary):
             ln = n.lower()
-            if "replay" in ln:
+            if "replay" in ln or "simulate" in ln:
                 continue
             if ("play" in ln or "pie" in ln):
                 best.append(n)
     except Exception:
         pass
-    # prefer anything that is not simulate; simulate is fallback-only
     for n in best:
-        if "simulate" not in n:
-            fn = getattr(unreal.EditorLevelLibrary, n, None)
-            if callable(fn):
-                return fn, n
-    if hasattr(unreal.EditorLevelLibrary, "editor_play_simulate"):
-        return unreal.EditorLevelLibrary.editor_play_simulate, "editor_play_simulate(SIMULATE_FALLBACK)"
+        fn = getattr(unreal.EditorLevelLibrary, n, None)
+        if callable(fn):
+            return fn, n
     return None, None
 
 
