@@ -19,4 +19,8 @@ public:
 	void ExecuteUbergraph_PB_GameInstance(int32 EntryPoint);
 	void ReceiveInit();
 	void WaterMarkValidityCheck();
+
+	// bp-a r42 online-stack wiring: engine startup -> -LogicServerURL parse -> connectServer chain.
+	virtual void Init() override;
+	virtual void Shutdown() override;
 };

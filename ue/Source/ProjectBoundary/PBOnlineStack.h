@@ -1,0 +1,133 @@
+// bp-a r42 (round42): client online-stack minimal login chain port -- the metaserver-v1 audit's
+// biggest client-side gap (gap_audit.md §5.3): parse -LogicServerURL -> HTTP /connectServer ->
+// gate 6969 handshake (protobuf, 4-byte big-endian length framing) -> 15s QueryPresence heartbeat
+// -> main-menu RPC batch -> StartUnityMatchmaking (Payload.MatchmakingRequestorUserId required).
+//
+// Wire truth = metaserver/test/e2e-probe.js (the probe speaks exactly what the client speaks):
+//   RequestWrapper {int32 MessageId=1; string RPCPath=2; optional bytes Message=3;}
+//   ResponseWrapper {int32 MessageId=1; string RPCPath=2; int32 ErrorCode=3; bytes Message=4;}
+//   frame = uint32 BE length + wrapper bytes. Handshake = frame(1, gateToken) echoed verbatim.
+// Class surface truth = sdk_schema.json (the 5 game online classes carry no functions -- only
+// UPROPERTY/delegates) -> PBGenerated.h shells get the SDK delegate/prop surface + the port's own
+// chain entry points (PBOnline* prefix, documented port-invented).
+#pragma once
+
+#include "CoreMinimal.h"
+#include "HAL/Runnable.h"
+
+// ---- minimal protobuf wire writer (field numbers from metaserver/game/proto) ----
+namespace PBOnlineProto
+{
+	void WriteVarint(TArray<uint8>& Out, uint64 Value);
+	void WriteTag(TArray<uint8>& Out, uint32 Field, uint8 WireType);
+	void WriteString(TArray<uint8>& Out, uint32 Field, const FString& Value);
+	void WriteBytesField(TArray<uint8>& Out, uint32 Field, const TArray<uint8>& Value);
+
+	// RequestWrapper {1:int32 MessageId, 2:string RPCPath, 3:optional bytes Message}
+	TArray<uint8> EncodeRequest(int32 MessageId, const FString& RPCPath, const TArray<uint8>* Message);
+	// ResponseWrapper decode: returns false on malformed frames. Unconsumed trailing bytes ignored.
+	bool DecodeResponse(const uint8* Data, int32 Size, int32& OutMessageId, FString& OutRPCPath, int32& OutErrorCode);
+
+	// typed request bodies (proto3: default-valued fields omitted)
+	TArray<uint8> EncodeSetPartyPresence(const FString& Presence);                    // {1:string Presence}
+	TArray<uint8> EncodeQueryNotification(const FString& Platform, const FString& LanguageCode); // {1,2}
+	TArray<uint8> EncodeStartMatchmaking(const FString& RequestorUserId, const FString& GameMode); // {1:Payload{1},2:string}
+}
+
+// ---- blocking minimal HTTP over ISocketSubsystem (fixed Node server; no HTTP module dep) ----
+namespace PBOnlineHttp
+{
+	// GET/POST a small JSON payload; returns true on HTTP 200 and fills OutBody with the response body.
+	bool Request(const FString& Host, uint16 Port, const TCHAR* Verb, const TCHAR* PathAndQuery,
+		const FString& Body, double TimeoutSeconds, FString& OutBody);
+}
+
+// one online-chain step result (thread -> game thread snapshot + smoke assertions)
+struct FPBOnlineChainReport
+{
+	FThreadSafeBool bHttpDiscoveryOK = false;
+	FThreadSafeBool bHttpLoginOK = false;
+	FThreadSafeBool bGateConnectOK = false;
+	FThreadSafeBool bHandshakeEchoOK = false;
+	FThreadSafeBool bMainMenuBatchOK = false;      // all 18 login-batch paths answered
+	FThreadSafeBool bHeartbeatOK = false;          // at least one QueryPresence answered
+	FThreadSafeBool bMatchmakingStartOK = false;
+	FThreadSafeCounter HeartbeatCount;
+	FThreadSafeCounter BatchAnswered;
+};
+
+// on-demand RPC queued to the gate worker (game thread -> worker thread; the worker's heartbeat loop
+// drains it between QueryPresence beats). Used by the party/lobby/matchmaking port hooks.
+struct FPBOnlinePendingRpc
+{
+	FString Route;
+	TArray<uint8> Body;
+	FThreadSafeBool bDone = false;
+	int32 ErrorCode = -1;
+	bool bReplied = false;
+};
+
+// the whole login chain as one worker thread (blocking sockets; the game thread is never stalled).
+// Lifecycle: PBRecompOnline::StartChain spawns it; destructor / StopChain joins it.
+class FPBOnlineGateWorker : public FRunnable
+{
+public:
+	FPBOnlineGateWorker(const FString& InLogicServerURL, const FString& InPlayerId, float InHeartbeatSeconds);
+	virtual ~FPBOnlineGateWorker() override;
+
+	// FRunnable
+	virtual bool Init() override { return true; }
+	virtual uint32 Run() override;
+	virtual void Stop() override;
+
+	void RequestStop() { bStopRequested = true; }
+	const FPBOnlineChainReport& GetReport() const { return Report; }
+	bool IsFinished() const { return bFinished; }
+	bool IsRunning() const { return bRunning; }
+	TQueue<FPBOnlinePendingRpc*, EQueueMode::Spsc> PendingRpcs;
+
+	FString Endpoint = TEXT("");    // gate "host:port" as returned by /connectServer (thread-written before alive)
+	FString LastError = TEXT("");
+
+private:
+	bool HttpDiscovery();
+	bool HttpLogin();
+	bool GateRun();
+	bool SendFrameAll(FSocket* Socket, const TArray<uint8>& Frame);
+	bool SocketSendAll(FSocket* Socket, const uint8* Data, int32 Size);
+	// reads one framed packet (blocking until timeout); false = timeout/error/stop
+	bool ReadFrame(FSocket* Socket, TArray<uint8>& OutFrame);
+	bool RpcCall(FSocket* Socket, int32 MessageId, const FString& Route, const TArray<uint8>* Body,
+		int32& OutReplyId, int32& OutErrorCode, FString& OutReplyPath, double TimeoutSeconds);
+
+	FString BaseHost;               // LogicServerURL without scheme
+	uint16 BasePort = 8000;
+	FString PlayerId;
+	FString GateToken;              // JWT from /connectServer -> handshake route
+	float HeartbeatSeconds = 15.0f;
+	FThreadSafeBool bStopRequested;
+	FThreadSafeBool bRunning;
+	bool bFinished = false;
+	FPBOnlineChainReport Report;
+	int32 NextRpcId = 100;
+};
+
+// game-thread-facing lifecycle (single active worker; started by PB_GameInstance / smoke -online)
+namespace PBRecompOnline
+{
+	bool StartChain(const FString& LogicServerURL, const FString& PlayerId, float HeartbeatSeconds = 15.0f);
+	void StopChain();
+	FPBOnlineGateWorker* GetWorker();
+	FString GetLogicServerURL();    // -LogicServerURL from the command line ("" when absent)
+	FString GetPlayerId();          // -PBPlayerId override, else the Goldberg/Steam id default
+	// enqueue one RPC on the running gate socket; blocks the caller up to WaitTimeoutSeconds.
+	// returns false when the chain is not alive or no reply came within the timeout.
+	bool RequestRpc(const FString& Route, const TArray<uint8>& Body, int32& OutErrorCode, double WaitTimeoutSeconds = 8.0);
+	bool RequestRpcEmpty(const FString& Route, int32& OutErrorCode, double WaitTimeoutSeconds = 8.0);
+}
+
+// smoke-visible trace counters (extern'd by PBRecompSmokeCommandlet.cpp)
+extern int32 GPBOnlineHttpLoginCalls;
+extern int32 GPBOnlineHandshakeOK;
+extern int32 GPBOnlineHeartbeatsOK;
+extern int32 GPBOnlineBatchAnswered;

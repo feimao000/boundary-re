@@ -1,6 +1,7 @@
 // E-stage port of BP class PB_GameInstance_C (from K2 rewrite / SDK type map).
 #include "PBRecompPBGameInstance.h"
 #include "PBRecompUMGWaterMark.h"
+#include "PBOnlineStack.h"
 
 #include "Engine/EngineTypes.h"
 #include "Kismet/GameplayStatics.h"
@@ -8,6 +9,31 @@
 #include "Blueprint/UserWidget.h"
 #include "Blueprint/WidgetBlueprintLibrary.h"
 #include "GameFramework/PlayerController.h"
+
+void UPB_GameInstance_C::Init()
+{
+	Super::Init();
+	// bp-a r42: the E-stage ubergraph entry 295 (ReceiveInit -> WaterMark) was never hooked to engine
+	// startup; wire it here, then the metaserver login chain (gap_audit 5.3 step 1-2):
+	//   -LogicServerURL=<http://host:8000> -> HTTP /connectServer -> gate 6969 handshake -> batch/bpm.
+	ExecuteUbergraph_PB_GameInstance(295);
+	const FString LogicServerURL = PBRecompOnline::GetLogicServerURL();
+	if (!LogicServerURL.IsEmpty())
+	{
+		UE_LOG(LogTemp, Display, TEXT("PBOnline: -LogicServerURL=%s -> starting login chain"), *LogicServerURL);
+		PBRecompOnline::StartChain(LogicServerURL, PBRecompOnline::GetPlayerId(), 15.0f);
+	}
+	else
+	{
+		UE_LOG(LogTemp, Display, TEXT("PBOnline: no -LogicServerURL on the command line -> online chain stays dormant"));
+	}
+}
+
+void UPB_GameInstance_C::Shutdown()
+{
+	PBRecompOnline::StopChain();
+	Super::Shutdown();
+}
 
 void UPB_GameInstance_C::ReceiveInit()
 {

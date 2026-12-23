@@ -110,6 +110,7 @@ extern bool PBRecompGetBoolSetting(UProjectBoundaryUserSettings* S, FName N);
 #include "PBCoreRecompGameStateBP.h"
 #include "PBCoreRecompGameStateChildren.h"
 #include "PBRecompMenuShowRoomBatch1.h"
+#include "PBOnlineStack.h"
 #include "PBCoreRecompOptionSurface.h"
 #include "Framework/Application/SlateApplication.h"
 #include "Framework/Application/NavigationConfig.h"
@@ -3660,6 +3661,63 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 			}
 			GEngine->DestroyWorldContext(W);
 			W->DestroyWorld(true);
+		}
+	}
+
+	// ===== bp-a r42: opt-in online login chain check (-world -online; needs a running metaserver) =====
+	if (FParse::Param(*Params, TEXT("online")))
+	{
+		const FString OnlineURL = PBRecompOnline::GetLogicServerURL();
+		if (OnlineURL.IsEmpty())
+		{
+			Out += TEXT("ONLINE skipped: -LogicServerURL not given\n");
+		}
+		else
+		{
+			PBRecompOnline::StopChain();
+			GPBOnlineHandshakeOK = 0;
+			GPBOnlineHeartbeatsOK = 0;
+			GPBOnlineBatchAnswered = 0;
+			const bool bStarted = PBRecompOnline::StartChain(OnlineURL, PBRecompOnline::GetPlayerId(), 2.0f);
+			FPBOnlineGateWorker* Worker = PBRecompOnline::GetWorker();
+			// wait: HTTP login -> handshake -> full main-menu batch -> >=2 QueryPresence heartbeats
+			const double Deadline = FPlatformTime::Seconds() + 45.0;
+			bool bReady = false;
+			while (Worker && FPlatformTime::Seconds() < Deadline)
+			{
+				const FPBOnlineChainReport& R = Worker->GetReport();
+				if (R.bHandshakeEchoOK && R.bMainMenuBatchOK && R.HeartbeatCount.GetValue() >= 2)
+				{
+					bReady = true;
+					break;
+				}
+				if (Worker->IsFinished()) break;
+				FPlatformProcess::Sleep(0.2f);
+			}
+			// matchmaking trio through the on-demand queue (client flow step 6: Start carries
+			// Payload.MatchmakingRequestorUserId; poll Query; Stop)
+			bool bStartOK = false, bQueryOK = false, bStopOK = false;
+			if (bReady && Worker)
+			{
+				const TArray<uint8> StartBody = PBOnlineProto::EncodeStartMatchmaking(PBRecompOnline::GetPlayerId(), TEXT("Rush_PVE_Normal"));
+				int32 E1 = -1, E2 = -1, E3 = -1;
+				if (PBRecompOnline::RequestRpc(TEXT("/matchmaking.Matchmaking/StartUnityMatchmaking"), StartBody, E1) && E1 == 0) bStartOK = true;
+				if (PBRecompOnline::RequestRpcEmpty(TEXT("/matchmaking.Matchmaking/QueryUnityMatchmaking"), E2) && E2 == 0) bQueryOK = true;
+				if (PBRecompOnline::RequestRpcEmpty(TEXT("/matchmaking.Matchmaking/StopUnityMatchmaking"), E3) && E3 == 0) bStopOK = true;
+				UE_LOG(LogTemp, Display, TEXT("PBOnline smoke: matchmaking start=%d query=%d stop=%d errors=%d/%d/%d"), bStartOK ? 1 : 0, bQueryOK ? 1 : 0, bStopOK ? 1 : 0, E1, E2, E3);
+			}
+			const bool bHttpLogin = Worker ? (bool)Worker->GetReport().bHttpLoginOK : false;
+			const bool bHandshake = Worker ? (bool)Worker->GetReport().bHandshakeEchoOK : false;
+			const bool bBatch = Worker ? (bool)Worker->GetReport().bMainMenuBatchOK : false;
+			const bool bHeartbeat = Worker ? (bool)Worker->GetReport().bHeartbeatOK : false;
+			const int32 BatchCount = Worker ? Worker->GetReport().BatchAnswered.GetValue() : 0;
+			const int32 HeartbeatCount = Worker ? Worker->GetReport().HeartbeatCount.GetValue() : 0;
+			const bool bOnlineOK = bStarted && bHttpLogin && bHandshake && bBatch && bHeartbeat && bStartOK && bQueryOK && bStopOK;
+			Out += FString::Printf(TEXT("ONLINE chain http-login=%d handshake=%d batch=%d(count %d) heartbeats=%d matchmaking-trio=%d (want all 1)\n"),
+				bHttpLogin ? 1 : 0, bHandshake ? 1 : 0, bBatch ? 1 : 0, BatchCount, HeartbeatCount,
+				(bStartOK && bQueryOK && bStopOK) ? 1 : 0);
+			if (!bOnlineOK) ++Fail;
+			PBRecompOnline::StopChain();
 		}
 	}
 

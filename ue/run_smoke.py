@@ -23,6 +23,7 @@ MODES = {
     "pcr": ("-world", "-pcr"),
     "lp": ("-world", "-lp"),
     "lpconfirm": ("-world", "-lp", "-lpconfirm"),
+    "online": ("-world", "-lp", "-online", "-LogicServerURL=http://127.0.0.1:8000"),
 }
 
 
@@ -61,6 +62,9 @@ def check_report(text: str, mode: str) -> None:
                     "WORLD LP round28 confirm-delegate-bound=1 confirm-callback=1 ")
         if not all(any(line.startswith(prefix) for line in lines) for prefix in required):
             raise ValueError("confirmation flow or callback did not complete")
+    if "-online" in flags:
+        if not re.search(r"^ONLINE chain http-login=1 handshake=1 batch=1\(count \d+\) heartbeats=\d+ matchmaking-trio=1 \(want all 1\)$", text, re.M):
+            raise ValueError("online login-chain checks did not pass (needs a running metaserver + -LogicServerURL)")
 
 
 def run_smoke(editor: Path, project: Path, mode: str) -> int:

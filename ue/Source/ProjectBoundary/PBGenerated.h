@@ -12474,6 +12474,13 @@ class APBGameSession : public AGameSession
 public:
 	UPROPERTY(EditAnywhere)
 	APBPlayerController* CurrentGameMatchReporter;
+	// bp-a r42: original exe FUN_167de00 was not ported (gap_audit 1.2) -> server registration hook
+	// (the port's HTTP/DS registration is a documented log-only boundary; the login chain covers the
+	// client->metaserver plane that the e2e acceptance exercises).
+	UFUNCTION(BlueprintCallable, Category = "PBRecomp|Online")
+	void RegisterServer();
+	UFUNCTION(BlueprintCallable, Category = "PBRecomp|Online")
+	void UnregisterServer();
 };
 
 UCLASS()
@@ -14503,6 +14510,15 @@ public:
 	TSubclassOf<UPBLoginGateWidget> LoginGateClass;
 	UPROPERTY(EditAnywhere)
 	TSubclassOf<UPBRealNameVerifyWidget> RealNameVerifyClass;
+	// ---- bp-a r42 online-stack port: login/account flow driver ----
+	UPROPERTY(Transient)
+	bool bPBLoggedIn = false;
+	UFUNCTION(BlueprintCallable, Category = "PBRecomp|Online")
+	bool PBOnlineLogin();
+	UFUNCTION(BlueprintCallable, Category = "PBRecomp|Online")
+	void PBOnlineLogout();
+	UFUNCTION(BlueprintPure, Category = "PBRecomp|Online")
+	FString PBOnlineServerURL() const;
 };
 
 UCLASS()
@@ -18381,6 +18397,33 @@ public:
 	APBLobbyBeaconHost* PBLobbyBeaconHost;
 	UPROPERTY(EditAnywhere)
 	APBLobbyBeaconClient* PBLobbyBeaconClient;
+	// ---- bp-a r42 online-stack port: SDK delegate surface (beacon pointers above stay dead code:
+	// the official protocol does not use beacons -- gap_audit.md 1.2) ----
+	TArray<FScriptDelegate> OnLobbyInfoUpdate;
+	TArray<FScriptDelegate> OnPlayerJoinedDelegate;
+	TArray<FScriptDelegate> OnPlayerLeftDelegate;
+	TArray<FScriptDelegate> OnLobbyStartedDelegate;
+	TArray<FScriptDelegate> OnLobbyTimeUpdateDelegate;
+	TArray<FScriptDelegate> OnLobbyStateUpdateDelegate;
+	TArray<FScriptDelegate> OnLobbyPlayersUpdateDelegate;
+	TArray<FScriptDelegate> OnStartWaitingPlayerDelegate;
+	TArray<FScriptDelegate> OnPrepareToEngageTimeOutDelegate;
+	TArray<FScriptDelegate> OnDeployingTimeOutDelegate;
+	TArray<FScriptDelegate> OnOutdatedClientDelegate;
+	// lobby RPC hooks (main-menu batch is auto-sent by the worker after the handshake; these are the
+	// on-demand lattice: operating events / progress / login record / notifications / currency / profile)
+	UFUNCTION(BlueprintCallable, Category = "PBRecomp|Online")
+	bool PBOnlineEnterHall();
+	UFUNCTION(BlueprintCallable, Category = "PBRecomp|Online")
+	bool PBOnlineQueryNotifications();
+	UFUNCTION(BlueprintCallable, Category = "PBRecomp|Online")
+	bool PBOnlineQueryAssets();
+	UFUNCTION(BlueprintCallable, Category = "PBRecomp|Online")
+	bool PBOnlineGetPlayerArchive();
+	UFUNCTION(BlueprintCallable, Category = "PBRecomp|Online")
+	bool PBOnlineQueryCurrency();
+	UFUNCTION(BlueprintPure, Category = "PBRecomp|Online")
+	bool PBOnlineIsInHall() const;
 };
 
 UCLASS()
@@ -18435,6 +18478,19 @@ class UPBLogicServerLibrary : public UBlueprintFunctionLibrary
 {
 	GENERATED_BODY()
 public:
+	// ---- bp-a r42 online-stack port: -LogicServerURL + chain status helpers ----
+	UFUNCTION(BlueprintPure, Category = "PBRecomp|Online")
+	static FString PBOnlineGetLogicServerURL();
+	UFUNCTION(BlueprintPure, Category = "PBRecomp|Online")
+	static FString PBOnlineGetPlayerId();
+	UFUNCTION(BlueprintPure, Category = "PBRecomp|Online")
+	static bool PBOnlineIsChainConnected();
+	UFUNCTION(BlueprintPure, Category = "PBRecomp|Online")
+	static FString PBOnlineGetGateEndpoint();
+	UFUNCTION(BlueprintCallable, Category = "PBRecomp|Online")
+	static bool PBOnlineBeginLogin();
+	UFUNCTION(BlueprintCallable, Category = "PBRecomp|Online")
+	static void PBOnlineEndLogin();
 };
 
 UCLASS()
@@ -18681,6 +18737,25 @@ public:
 	TArray<FString> RegionNameArrayForMatchmaking;
 	UPROPERTY(EditAnywhere)
 	UPBMatchmakingPolicy* MatchmakingPolicy;
+	// ---- bp-a r42 online-stack port: SDK delegate surface + matchmaking trio ----
+	TArray<FScriptDelegate> OnMatchmakingStateChangedDelegate;
+	TArray<FScriptDelegate> OnPlayerJoinGameDelegate;
+	TArray<FScriptDelegate> OnChangeModeToSearch;
+	TArray<FScriptDelegate> OnRegionsForMatchmakingChanged;
+	TArray<FScriptDelegate> OnAvailableMatchmakingregionListUpdated;
+	// StartUnityMatchmaking always carries Payload.MatchmakingRequestorUserId (audit 5.3 / crash fix 779efab)
+	UFUNCTION(BlueprintCallable, Category = "PBRecomp|Online")
+	bool PBOnlineStartMatchmaking(const FString& GameMode);
+	UFUNCTION(BlueprintCallable, Category = "PBRecomp|Online")
+	bool PBOnlineQueryMatchmaking();
+	UFUNCTION(BlueprintCallable, Category = "PBRecomp|Online")
+	bool PBOnlineStopMatchmaking();
+	UFUNCTION(BlueprintCallable, Category = "PBRecomp|Online")
+	bool PBOnlineQueryMatchmakingRegion();
+	UFUNCTION(BlueprintCallable, Category = "PBRecomp|Online")
+	bool PBOnlineQueryPlayList();
+	UFUNCTION(BlueprintPure, Category = "PBRecomp|Online")
+	int32 PBOnlineLastMatchmakingError() const;
 };
 
 UCLASS()
@@ -18969,6 +19044,15 @@ class UPBOnlineSessionClient : public UOnlineSessionClient
 {
 	GENERATED_BODY()
 public:
+	// ---- bp-a r42 online-stack port (PBOnlineStack.h/.cpp) ----
+	// SDK: no properties/functions on this class (gap_audit.md 1.2 shell table) -> the port hangs the
+	// login-chain lifecycle here: Start -> HTTP /connectServer -> gate 6969 JWT handshake -> batch ->
+	// 15s QueryPresence heartbeat. Chain state lives in the worker (PBRecompOnline::GetWorker()).
+	void PBOnlineStartChain(const FString& LogicServerURL);
+	void PBOnlineStopChain();
+	bool PBOnlineIsChainAlive() const;
+	bool PBOnlineHandshakeSucceeded() const;
+	static FString PBOnlineResolveLogicServerURL();
 };
 
 UCLASS()
@@ -19228,6 +19312,22 @@ class UPBPartyManager : public UGameInstanceSubsystem
 public:
 	UPROPERTY(EditAnywhere)
 	TArray<UPBUserObject*> PartyMemberObjects;
+	// ---- bp-a r42 online-stack port: SDK delegates + party RPC hooks ----
+	// TMulticastInlineDelegate<void()> port approximation (FScriptDelegate arrays, no subscribers yet)
+	TArray<FScriptDelegate> OnPromoteMemberInMatchmakingDelegate;
+	TArray<FScriptDelegate> OnCreatePartySuccessfullyDelegate;
+	TArray<FScriptDelegate> OnJoinPartyFinishedNativeDelegate;
+	TArray<FScriptDelegate> OnPromoteMemberFinishedNativeDelegate;
+	UFUNCTION(BlueprintCallable, Category = "PBRecomp|Online")
+	bool PBOnlinePartyCreate();
+	UFUNCTION(BlueprintCallable, Category = "PBRecomp|Online")
+	bool PBOnlinePartyGet();
+	UFUNCTION(BlueprintCallable, Category = "PBRecomp|Online")
+	bool PBOnlineSetPresence(const FString& Presence);
+	UFUNCTION(BlueprintCallable, Category = "PBRecomp|Online")
+	bool PBOnlineQueryPresence();
+	UFUNCTION(BlueprintCallable, Category = "PBRecomp|Online")
+	bool PBOnlinePartyReady();
 };
 
 UCLASS()
