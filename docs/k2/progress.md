@@ -2132,3 +2132,48 @@ MaxAirTightnessPtr、AirTightnessPercentageFactor、WeaponPartMgr、CurrentBGMus
   `SpawnCarriedObject`（+ BP_PBFlag_C/BP_PBFlagSpawnStart_C 两 BP 类草稿已在 offs2）——事件面已就绪
   （PBGenerated 17404 CarriedActorLifeStatusChangedEvent/BaseRecycleFlagEvent + 12396
   ScoreRoundPointsToCampDirectly + 21164 GetCapturableZoneArray），下一批补 2 入口 + 2 类即可。
+
+
+## round 42（2026-12-23）· 客户端在线栈最小登录链 port（bp-a-v3）
+
+**meta server-v1 审计（gap_audit.md §5.3）的最大客户端断点**：在线 5 类全空壳、无 -LogicServerURL 解析。
+真值三件套：SDK 签名（5 个游戏类无函数面、仅 UPROPERTY/delegates）+ vanilla 抓包（12-16）+ metaserver
+契约（index.js 23 路 RPC + e2e-probe.js —— 探针的 frame() = 4 字节大端长度 + RequestWrapper protobuf，
+握手 = frame(1, gateToken-172B-JWT) 原字节回显，RPC 应答 = 4 字节长度 + ResponseWrapper）。
+
+### 实现（`PBOnlineStack.h/.cpp` 新文件，1367 行；提交 `46e846c` 已推）
+- **传输层**：手写 protobuf wire（varint/string/bytes；RequestWrapper 编码 + ResponseWrapper 解码 +
+  SetPartyPresence/QueryNotification/StartMatchmaking 三个请求体）；最小阻塞 HTTP/1.1 over ISocketSubsystem
+  （GET / 发现、POST /connectServer JSON，从应答取 endpoint + gateToken）；TCP 门服 6969（帧收发、
+  握手回显比对、逐路 RPC、MessageId=-1 推送帧跳过）。**无新模块依赖**（Build.cs 仅加 Sockets）。
+- **链路 worker**（FRunnable，不卡游戏线程）：HTTP GET / → POST /connectServer → gate connect →
+  frame(1, gateToken) 握手回显 → 主菜单 RPC 批（探针 ack 8 路 + typed 11 路：QueryCurrency/
+  QueryNotification(steam,en)/QueryAssets/GetPlayerArchiveV2/UpdateRoleArchiveV2/UpdateWeaponArchiveV2/
+  GetDataStatisticsInfo/Create/SetPresence(InHall)/QueryPresence/Ready）→ region+playlist →
+  **15s QueryPresence 心跳**（可配；smoke 用 2s）→ 退出。另有按需 RPC 队列（游戏线程→worker，8s 超时）
+  供 party/lobby/matchmaking 钩子使用。
+- **5 类 + 接线**：`UPBOnlineSessionClient`（链生命周期）、`UPBAuthManager`（PBOnlineLogin/Logout——
+  -LogicServerURL 驱动）、`UPBPartyManager`（SDK 4 委托 + Create/Get/SetPresence/QueryPresence/Ready）、
+  `UPBLobbyManager`（SDK 11 委托 + EnterHall/QueryNotifications/QueryAssets/GetPlayerArchive/QueryCurrency/
+  IsInHall；3 个 beacon 指针保留为死代码）、`UPBMatchmakingManager`（SDK 5 委托 + Start/Query/Stop/
+  QueryRegion/QueryPlayList；**StartUnityMatchmaking 必带 Payload.MatchmakingRequestorUserId**）、
+  `APBGameSession::RegisterServer/UnregisterServer`（原 FUN_167de00 未移植 → 日志边界）、
+  `UPBLogicServerLibrary`（-LogicServerURL/PlayerId/链状态静态帮助）、`PB_GameInstance_C::Init/Shutdown`
+  （补上从未挂接的 ubergraph 295 → ReceiveInit→WaterMark；再解析 -LogicServerURL 启动链）。
+- **smoke**：`run_smoke.py --mode online`（-world -lp -online -LogicServerURL=http://127.0.0.1:8000），
+  PBRecompSmokeCommandlet 的 `-online` opt-in 块等待 http-login/handshake/batch/≥2 心跳后跑匹配三件套，
+  断言行 `ONLINE chain http-login=.. handshake=.. batch=..(count ..) heartbeats=.. matchmaking-trio=..`。
+
+### 验证状态（**编译通过、待联调** —— lead 22:32 紧急约束：禁启编辑器/客户端进程）
+- **UBT exit 0 两工程**（主工程 build_online_pb9.log；PBLevels build_online_pblevels2.log）。
+- 联调在禁令前已实跑到：HTTP GET / 发现 OK（ipv4=127.0.0.1 port=9000）→ POST /connectServer OK
+  （endpoint=127.0.0.1:6969，gateToken 172B）→ gate TCP connect OK；随后 handshake echo mismatch。
+  **静态定位根因**：EncodeRequest 只产 RequestWrapper 正文、从未加 4 字节 BE 长度头 → 服务端
+  frameReader 把正文前 4 字节当长度（>16MB 上限）直接断连。修复：SendFrameAll 统一加帧头；
+  EncodeRequest 始终编码 Message 字段（`1a 00`，与探针字节完全一致，避免服务端 `MessageBytes.length`
+  取到 undefined）。修复后仅编译验证，未再起进程。
+- 过程记录：`-world` 不带 `-lp` 时 Purge 夹具的 CreateLocalPlayer 会走 CommonInput→SlateApplication::Get
+  断言崩溃（既有环境约束）→ online 模式带上 `-lp`；本地起过的 metaserver 已按禁令 kill。
+- 下一步（用户发话后）：`node metaserver/index.js` + `python ue/run_smoke.py --mode online`
+  （或带 -LogicServerURL 启编辑器）→ 看 `ONLINE chain ... want all 1` 与 metaserver 端
+  `=== Client connected ===` / `[RECV] ...` 日志。
