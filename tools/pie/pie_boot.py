@@ -163,7 +163,22 @@ def tick(delta_time=None):  # 4.27 slate post-tick callbacks receive one arg (de
         if not introspect():
             if t - state["last_types_log"] >= 10.0:
                 state["last_types_log"] = t
-                log("TYPES_PENDING T+%.0fs (EditorLevelLibrary not generated yet)" % t)
+                log("TYPES_PENDING T+%.0fs" % t)
+                try:
+                    names = dir(unreal)
+                    log("probe len(dir(unreal))=%d" % len(names))
+                    sel = [n for n in names if "Editor" in n or "Level" in n][:25]
+                    log("probe editor-ish names=%s" % sel)
+                    import sys as _sys
+                    log("probe sys.modules unreal_*=%s" % [m for m in _sys.modules if m.startswith("unreal")][:12])
+                    ed = _sys.modules.get("unreal_editor")
+                    log("probe unreal_editor=%s names=%s" % (
+                        bool(ed), [n for n in dir(ed) if not n.startswith("_")][:20] if ed else None))
+                    log("probe attrs: EditorLevelLibrary=%s EditorActorSubsystem=%s LevelEditorSubsystem=%s editor=%s" % (
+                        hasattr(unreal, "EditorLevelLibrary"), hasattr(unreal, "EditorActorSubsystem"),
+                        hasattr(unreal, "LevelEditorSubsystem"), hasattr(unreal, "editor")))
+                except Exception as ex:
+                    log("probe ERR %r" % ex)
             write_status()
             return
 
