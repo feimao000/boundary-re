@@ -86,8 +86,16 @@ void UBlackFader_C::Fade(float PlaybackSpeed)
 
 void UBlackFader_C::Fade_Out_Show_Func()
 {
-	// BP: FadeOutShowDispatcher.Broadcast() - the BP custom-event dispatcher has no C++ subscribers yet.
-	// TODO(E): expose as a dynamic multicast delegate once a subscriber exists.
+	// BP: FadeOutShowDispatcher.Broadcast(). r41: the dispatcher is a real member now (FScriptDelegate
+	// port approximation; APBGameStateMenu_BP_C::FaderWidgetShow is the first Clear() consumer).
+	uint8 ZeroParamScratch = 0;   // zero-param UFUNCTION: ProcessEvent never reads the params block
+	for (const FScriptDelegate& D : FadeOutShowDispatcher)
+	{
+		if (D.IsBound())
+		{
+			D.ProcessDelegate<UObject>(&ZeroParamScratch);
+		}
+	}
 }
 
 void UBlackFader_C::Fade_In()

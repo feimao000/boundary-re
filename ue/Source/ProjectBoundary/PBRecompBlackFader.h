@@ -33,6 +33,11 @@ public:
 	UPROPERTY(Transient)
 	UWidgetAnimation* FadeOut = nullptr;
 
+	// BP custom-event dispatcher FadeOutShowDispatcher (TMulticastInlineDelegate<void()>; FScriptDelegate
+	// is the port approximation). r41: APBGameStateMenu_BP_C::FaderWidgetShow Clear()s it -- the
+	// E-stage TODO "expose once a subscriber exists" lands here.
+	TArray<FScriptDelegate> FadeOutShowDispatcher;
+
 	// BP events -> native virtual hooks
 	virtual void NativeConstruct() override;
 	virtual void NativeTick(const FGeometry& MyGeometry, float InDeltaTime) override;

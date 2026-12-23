@@ -109,6 +109,7 @@ extern bool PBRecompGetBoolSetting(UProjectBoundaryUserSettings* S, FName N);
 #include "PBCoreRecompGameModes.h"
 #include "PBCoreRecompGameStateBP.h"
 #include "PBCoreRecompGameStateChildren.h"
+#include "PBRecompMenuShowRoomBatch1.h"
 #include "PBCoreRecompOptionSurface.h"
 #include "Framework/Application/SlateApplication.h"
 #include "Framework/Application/NavigationConfig.h"
@@ -2766,6 +2767,75 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 								bRescuedChain ? 1 : 0, bTagFilter ? 1 : 0, bProhibitDormant ? 1 : 0);
 						}
 						if (!bPurgeOK) ++Fail;
+					}
+					// --- Menu/ShowRoom batch 1 (bp-a r41: Menu_PC input-mode beginplay, GameStateMenu
+					// fader create/show, ShowRoomCamera setcam-mode/tick guards; bases fixed in round40) ---
+					{
+						bool bMenuBatchOK = false;
+						FString MenuBatchNote;
+						// APBPlayerController_Menu_BP_C: BeginPlay -> Delay(0.2, approximated immediate)
+						// -> SetInputMode_UIOnlyEx (Slate call IsRunningCommandlet-guarded; smoke runs
+						// under commandlet so the guard path is what executes here).
+						APBPlayerController_Menu_BP_C* MenuPC = W->SpawnActor<APBPlayerController_Menu_BP_C>();
+						const bool bMenuPC = (MenuPC != nullptr);
+						if (MenuPC)
+						{
+							MenuPC->BeginPlay();
+						}
+						// CreateWidget refuses a player-less OwningPlayer (engine 4.27 behavior; the real
+						// menu match always has an attached player) -> attach a fresh GI+LocalPlayer to the
+						// world's PC0 for the fader leg and restore the null-GI baseline afterwards
+						// (same proven fixture as the Purge block above).
+						FString MenuBatchLPError;
+						UPB_GameInstance_C* MenuGI = NewObject<UPB_GameInstance_C>(GEngine);
+						ULocalPlayer* MenuLP = MenuGI ? MenuGI->CreateLocalPlayer(0, MenuBatchLPError, /*bSpawnPlayerController*/false) : nullptr;
+						UGameInstance* PrevMenuGI = W->GetGameInstance();
+						W->SetGameInstance(MenuGI);
+						if (MenuPC && MenuLP)
+						{
+							MenuPC->SetPlayer(MenuLP);
+						}
+						// APBGameStateMenu_BP_C: FaderWidgetShow with no fader -> CreateFaderWidget
+						// -> PBAddWidgetToViewport + Fade(1.0) + FadeOutShowDispatcher.Clear()
+						APBGameStateMenu_BP_C* GMenu = W->SpawnActor<APBGameStateMenu_BP_C>();
+						bool bMenuGS = false;
+						if (GMenu)
+						{
+							GMenu->FaderWidgetShow();
+							const bool bCreated = (GMenu->FaderWidget != nullptr);
+							// second show: valid fader + no running animation -> Fade again, dispatcher cleared
+							GMenu->FaderWidgetShow();
+							// empty-body functions callable
+							GMenu->ExitShootingRangeSettingPage();
+							GMenu->EnterTestFieldDelegate__DelegateSignature();
+							bMenuGS = bCreated && IsValid(GMenu->FaderWidget)
+								&& (GMenu->FaderWidget->FadeOutShowDispatcher.Num() == 0);
+						}
+						// ABP_PBShowRoomCameraActor_ShowRoom_C: guards-only in the cooked port (no DT /
+						// timeline / spring-arm assets) -> both paths must no-op without touching state.
+						ABP_PBShowRoomCameraActor_ShowRoom_C* Cam = NewObject<ABP_PBShowRoomCameraActor_ShowRoom_C>(GetTransientPackage(), NAME_None, RF_Transient);
+						bool bCamOK = false;
+						if (Cam)
+						{
+							Cam->StartRoll = true;
+							Cam->K2_SetCameraMode(FName(TEXT("Cam1")));
+							Cam->Tick(0.016f);
+							Cam->Timeline_0__UpdateFunc();     // DT null -> row fetch false -> lerp block skipped
+							Cam->Timeline_0__FinishedFunc();
+							bCamOK = (Cam->K2Node_Event_NewCamMode == FName(TEXT("Cam1")))
+								&& (Cam->CamPosUpdateAlpha == 0.0f)
+								&& (Cam->GetActorRotation() == FRotator::ZeroRotator);
+						}
+						bMenuBatchOK = bMenuPC && bMenuGS && bCamOK;
+						// restore the null-GI baseline before the later assertion groups run
+						W->SetGameInstance(PrevMenuGI);
+						if (MenuPC)
+						{
+							MenuPC->Destroy();
+						}
+						Out += FString::Printf(TEXT("WORLD bp-a MenuShowRoom batch1 menu-pc=%d gamestate-menu-fader=%d showroom-camera-guards=%d (want all 1)\n"),
+							bMenuPC ? 1 : 0, bMenuGS ? 1 : 0, bCamOK ? 1 : 0);
+						if (!bMenuBatchOK) ++Fail;
 					}
 				}
 				// ===== end bp-a assertions =====
