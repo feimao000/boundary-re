@@ -155,7 +155,7 @@ def trigger(name):
         return False
 
 
-def tick():
+def tick(delta_time=None):  # 4.27 slate post-tick callbacks receive one arg (delta time)
     t = time.time() - T0
 
     # ---- phase 0: delayed python types ----
