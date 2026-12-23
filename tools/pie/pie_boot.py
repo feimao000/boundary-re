@@ -147,6 +147,11 @@ def do_census():
                 log("GMS_CDO_NOT_FOUND")
         except Exception as ex:
             log("ERR gms_probe %r" % ex)
+        try:
+            gm = unreal.find_object(None, "/Script/ProjectBoundary.APBGameMode")
+            log("PROBE_APBGameMode %s" % (gm.get_path_name() if gm else "NOT_FOUND"))
+        except Exception as ex:
+            log("ERR gm_probe %r" % ex)
     except Exception as ex:
         log("ERR census %r" % ex)
 
