@@ -1473,6 +1473,139 @@ P34_RPC.set('/collector.Collector/LogGameEvent', (sid, bytes) => {
   return P34_EMPTY;
 });
 
+// ── best-effort 请求字段读取：字段号按 proto_schema_strings.txt 的字段声明序推断
+//    （单字段消息必为 1；多字段按出现序 1,2,3…）。只用于读请求做状态机，
+//    响应仍为空回执，绝不把推断字段号用于编码回包。──
+function P34_strField(bytes, fieldNo) {
+  try {
+    const reader = new protobuf.Reader(bytes);
+    while (reader.pos < reader.len) {
+      const tag = reader.uint32();
+      const field = tag >>> 3, wire = tag & 7;
+      if (wire === 2) {
+        const s = reader.string();
+        if (field === fieldNo) return s;
+      } else if (wire === 0) { reader.uint64(); }
+      else if (wire === 1) { reader.fixed64(); }
+      else if (wire === 5) { reader.fixed32(); }
+      else { break; }
+    }
+  } catch (e) { /* 解不出当空 */ }
+  return "";
+}
+function P34_strFieldAll(bytes, fieldNo) {
+  const out = [];
+  try {
+    const reader = new protobuf.Reader(bytes);
+    while (reader.pos < reader.len) {
+      const tag = reader.uint32();
+      const field = tag >>> 3, wire = tag & 7;
+      if (wire === 2) {
+        const s = reader.string();
+        if (field === fieldNo) out.push(s);
+      } else if (wire === 0) { reader.uint64(); }
+      else if (wire === 1) { reader.fixed64(); }
+      else if (wire === 5) { reader.fixed32(); }
+      else { break; }
+    }
+  } catch (e) { /* 解不出当空 */ }
+  return out;
+}
+function P34_ensureParty(partyId) {
+  if (!P34_Parties.has(partyId)) {
+    P34_Parties.set(partyId, { id: partyId, leader: "", members: new Set(), invites: new Set(), createdAt: Date.now() });
+  }
+  return P34_Parties.get(partyId);
+}
+
+// ── party.party 生命周期（7）：AcceptInvitation/Join/Kick/Leave/Promote/
+//    RejectInvitation/SendInvitation。请求字段按 schema strings 推断：
+//    JoinReq{partyId=1} LeaveReq{partyId=1} KickReq{partyId=1,targetMemberId=2}
+//    PromoteReq{partyId=1,targetMemberId=2} AcceptInvitationReq{partyId=1}
+//    RejectInvitationReq{invitorId=1} SendInvitationReq{partyId=1,recipientId=2} ──
+P34_RPC.set('/party.party/Join', (sid, bytes) => {
+  const partyId = P34_strField(bytes, 1);
+  const p = P34_ensureParty(partyId || '(missing)');
+  p.members.add(sid);
+  console.log(`[PARTY] join sid=${sid} party=${partyId || "?"} members=${p.members.size}`);
+  return P34_EMPTY;
+});
+P34_RPC.set('/party.party/Leave', (sid, bytes) => {
+  const partyId = P34_strField(bytes, 1);
+  const p = P34_Parties.get(partyId);
+  if (p) {
+    p.members.delete(sid);
+    if (p.leader === sid) {
+      const next = [...p.members][0] || "";
+      p.leader = next;
+    }
+    if (p.members.size === 0) P34_Parties.delete(partyId);
+    console.log(`[PARTY] leave sid=${sid} party=${partyId} left=${p.members.size} leader=${p.leader || "-"}`);
+  } else {
+    console.log(`[PARTY] leave sid=${sid} party=${partyId || "?"} (unknown party)`);
+  }
+  return P34_EMPTY;
+});
+P34_RPC.set('/party.party/Kick', (sid, bytes) => {
+  const partyId = P34_strField(bytes, 1);
+  const target = P34_strField(bytes, 2);
+  const p = P34_Parties.get(partyId);
+  if (p && target) p.members.delete(target);
+  console.log(`[PARTY] kick sid=${sid} party=${partyId || "?"} target=${target || "?"}`);
+  return P34_EMPTY;
+});
+P34_RPC.set('/party.party/Promote', (sid, bytes) => {
+  const partyId = P34_strField(bytes, 1);
+  const target = P34_strField(bytes, 2);
+  const p = P34_Parties.get(partyId);
+  if (p && target) { p.leader = target; p.members.add(target); }
+  console.log(`[PARTY] promote sid=${sid} party=${partyId || "?"} target=${target || "?"} leader=${p ? p.leader : "-"}`);
+  return P34_EMPTY;
+});
+P34_RPC.set('/party.party/AcceptInvitation', (sid, bytes) => {
+  const partyId = P34_strField(bytes, 1);
+  const p = P34_ensureParty(partyId || '(missing)');
+  p.members.add(sid); p.invites.delete(sid);
+  console.log(`[PARTY] acceptInvitation sid=${sid} party=${partyId || "?"} members=${p.members.size}`);
+  return P34_EMPTY;
+});
+P34_RPC.set('/party.party/RejectInvitation', (sid, bytes) => {
+  const invitorId = P34_strField(bytes, 1);
+  console.log(`[PARTY] rejectInvitation sid=${sid} invitor=${invitorId || "?"}`);
+  return P34_EMPTY;
+});
+P34_RPC.set('/party.party/SendInvitation', (sid, bytes) => {
+  const partyId = P34_strField(bytes, 1);
+  const recipientId = P34_strField(bytes, 2);
+  const p = P34_ensureParty(partyId || '(missing)');
+  if (recipientId) p.invites.add(recipientId);
+  if (!p.leader) p.leader = sid;
+  console.log(`[PARTY] sendInvitation sid=${sid} party=${partyId || "?"} recipient=${recipientId || "?"}`);
+  return P34_EMPTY;
+});
+
+// ── mission.Mission 签到/日常刷新（2）──
+P34_RPC.set('/mission.Mission/SignIn', (sid) => {
+  // SignInReq 无字段；以 connection 身份记每日签到（内存态，重启清零）。
+  const today = P34_today();
+  const rec = P34_SignIns.get(sid) || { lastDay: "", streak: 0, total: 0 };
+  if (rec.lastDay !== today) {
+    const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+    rec.streak = rec.lastDay === yesterday ? rec.streak + 1 : 1;
+    rec.lastDay = today;
+    rec.total += 1;
+    P34_SignIns.set(sid, rec);
+  }
+  console.log(`[SIGNIN] sid=${sid} day=${today} streak=${rec.streak} total=${rec.total}`);
+  return P34_EMPTY;
+});
+P34_RPC.set('/mission.Mission/RefreshDailyActivity', (sid, bytes) => {
+  // RefreshDailyActivityReq{questID=1} → Resp{newQuestID,oldQuestID}（字段号未证实 → 空回执）
+  const questID = P34_strField(bytes, 1);
+  console.log(`[DAILY] refresh sid=${sid} questID=${questID || "?"} hex=${P34_hexSample(bytes)}`);
+  return P34_EMPTY;
+});
+
 function handleP34(RPCPath, MessageBytes, socket, MessageId) {
   const sid = lastPlayerId || "unknown";
   const bytes = MessageBytes || P34_EMPTY;
@@ -1819,7 +1952,11 @@ const server = net.createServer((socket) => {
 
         let CreatePartyResponseType = Root.lookupType("ProjectBoundary.CreatePartyResponse");
 
-        let CreatePartyResponse = CreatePartyResponseType.create({StatusCode: 0, PartyId: crypto.randomUUID().toString(), PartyMembers: [TEMP_USER_ID]});
+        // P3/P4：登记到 P34_Parties，供 Join/Leave/Kick/Promote/Invitation 生命周期引用
+        const CreatedPartyId = crypto.randomUUID().toString();
+        P34_Parties.set(CreatedPartyId, { id: CreatedPartyId, leader: lastPlayerId || TEMP_USER_ID, members: new Set([lastPlayerId || TEMP_USER_ID]), invites: new Set(), createdAt: Date.now() });
+
+        let CreatePartyResponse = CreatePartyResponseType.create({StatusCode: 0, PartyId: CreatedPartyId, PartyMembers: [TEMP_USER_ID]});
 
         let ResponseBytes = CreatePartyResponseType.encode(CreatePartyResponse).finish();
 

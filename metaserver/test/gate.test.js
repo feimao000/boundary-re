@@ -377,3 +377,38 @@ test('P3/P4 Batch1：chat.chat 7 路 + collector.Collector 2 路逐条应答', a
     '/collector.Collector/LogGameEvent',
   ]);
 });
+
+test('P3/P4 Batch2：party 生命周期 7 路 + mission 签到/刷新 2 路（真实 partyId 走链）', async t => {
+  const server = await fixture(t);
+  const c = await server.connect();
+  c.send(frame(400, '/party.party/Create'));
+  const cw = response.decode((await c.read()).subarray(4));
+  assert.deepEqual([cw.MessageId, cw.RPCPath, cw.ErrorCode], [400, '/party.party/Create', 0]);
+  const party = type('Response', 'CreatePartyResponse').decode(cw.Message);
+  assert.ok(party.PartyId.length > 0);
+  // 请求字段号按 proto_schema_strings 的字段声明序推断（单字段=1，多字段=1,2…）
+  const pb = (fieldNo, s) => {
+    const b = Buffer.from(String(s), 'utf8');
+    return Buffer.concat([Buffer.from([(fieldNo << 3) | 2, b.length]), b]);
+  };
+  const calls = [
+    ['/party.party/Join', pb(1, party.PartyId)],
+    ['/party.party/SendInvitation', Buffer.concat([pb(1, party.PartyId), pb(2, 'friend')])],
+    ['/party.party/AcceptInvitation', pb(1, party.PartyId)],
+    ['/party.party/Promote', Buffer.concat([pb(1, party.PartyId), pb(2, 'friend')])],
+    ['/party.party/Kick', Buffer.concat([pb(1, party.PartyId), pb(2, 'friend')])],
+    ['/party.party/RejectInvitation', pb(1, 'friend')],
+    ['/party.party/Leave', pb(1, party.PartyId)],
+    ['/mission.Mission/SignIn', Buffer.alloc(0)],
+    ['/mission.Mission/RefreshDailyActivity', pb(1, 'DAILY_001')],
+  ];
+  for (const [i, [route, body]] of calls.entries()) {
+    c.send(frame(401 + i, route, body));
+    const w = response.decode((await c.read()).subarray(4));
+    assert.deepEqual([w.MessageId, w.RPCPath, w.ErrorCode], [401 + i, route, 0]);
+    assert.equal(w.Message.length, 0);
+  }
+  c.send(frame(450, queryPresence));
+  const alive = response.decode((await c.read()).subarray(4));
+  assert.deepEqual([alive.MessageId, alive.RPCPath, alive.ErrorCode], [450, queryPresence, 0]);
+});

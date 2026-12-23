@@ -174,7 +174,8 @@ function gateProbe(results) {
         await rpcCall(id++, '/assets.Assets/UpdateWeaponArchiveV2',
           type('Request', 'UpdateWeaponArchiveV2Request').encode({ PlayerId: PLAYER_ID }).finish());
         await rpcCall(id++, '/playerdata.PlayerDataClient/GetDataStatisticsInfo');
-        await rpcCall(id++, '/party.party/Create');
+        const partyWrap = await rpcCall(id++, '/party.party/Create');
+        const partyId = partyWrap ? type('Response', 'CreatePartyResponse').decode(partyWrap.Message).PartyId : '';
         const presence = type('Request', 'SetPartyPresenceRequest');
         await rpcCall(id++, '/party.party/SetPresence', presence.encode({ Presence: 'InHall' }).finish());
         await rpcCall(id++, '/party.party/QueryPresence');
@@ -203,6 +204,23 @@ function gateProbe(results) {
           '/collector.Collector/LogGameEvent',
         ];
         for (const route of p34AckPaths) await rpcCall(id++, route);
+
+        // 6) P3/P4 Batch2：party 生命周期 7 路 + mission.SignIn/RefreshDailyActivity 2 路
+        //    用 Create 返回的 partyId 走真实生命周期（请求字段号按 schema strings 推断）。
+        const pbStr = (fieldNo, s) => {
+          const b = Buffer.from(String(s), 'utf8');
+          return Buffer.concat([Buffer.from([(fieldNo << 3) | 2, b.length]), b]);
+        };
+        const uid = '76561198222833676';
+        await rpcCall(id++, '/party.party/Join', pbStr(1, partyId));
+        await rpcCall(id++, '/party.party/SendInvitation', Buffer.concat([pbStr(1, partyId), pbStr(2, uid)]));
+        await rpcCall(id++, '/party.party/AcceptInvitation', pbStr(1, partyId));
+        await rpcCall(id++, '/party.party/Promote', Buffer.concat([pbStr(1, partyId), pbStr(2, uid)]));
+        await rpcCall(id++, '/party.party/Kick', Buffer.concat([pbStr(1, partyId), pbStr(2, uid)]));
+        await rpcCall(id++, '/party.party/RejectInvitation', pbStr(1, uid));
+        await rpcCall(id++, '/party.party/Leave', pbStr(1, partyId));
+        await rpcCall(id++, '/mission.Mission/SignIn');
+        await rpcCall(id++, '/mission.Mission/RefreshDailyActivity', pbStr(1, 'DAILY_001'));
 
         socket.destroy();
         resolve();
