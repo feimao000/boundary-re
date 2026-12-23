@@ -11082,6 +11082,14 @@ class UWSWaypointManager : public UTickableWorldSubsystem
 {
 	GENERATED_BODY()
 public:
+	// 空壳 stub：UTickableWorldSubsystem 的 GetStatId() 是纯虚，不实现会在 PIE 首个
+	// world tick 直接 fatal（FTickableGameObject::TickObjects）。空壳无逻辑可 tick，
+	// IsTickable=false 语义最安全（原版 BP 有 tick 逻辑时由后续真实 port 覆盖）。
+	virtual bool IsTickable() const override { return false; }
+	virtual TStatId GetStatId() const override
+	{
+		RETURN_QUICK_DECLARE_CYCLE_STAT(UWSWaypointManager, STATGROUP_Tickables);
+	}
 };
 
 UCLASS()
