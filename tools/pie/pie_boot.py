@@ -295,8 +295,8 @@ def tick(delta_time=None):  # 4.27 slate post-tick callbacks receive one arg (de
                 mark = state["next_alive_mark"]
                 state["alive_marks"].append(mark)
                 log("SIMULATE_ALIVE_%ds" % mark)
-                if mark == 10:
-                    do_census_game_world()
+                if mark >= 10:
+                    do_census_game_world()  # every mark: catch late-spawning project classes
                 if mark >= 30 and not state["pie_stopped"]:
                     state["pie_stopped"] = True
                     log("SIMULATE_STOP_REQUESTED (quit editor directly; no PC in simulate)")
