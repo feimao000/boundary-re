@@ -188,6 +188,22 @@ function gateProbe(results) {
           type('Request', 'StartMatchmakingRequest').encode({ GameMode: 'Rush_PVE_Normal' }).finish());
         await rpcCall(id++, '/matchmaking.Matchmaking/QueryUnityMatchmaking');
         await rpcCall(id++, '/matchmaking.Matchmaking/StopUnityMatchmaking');
+
+        // 5) P3/P4 全量补齐面（Batch1：chat.chat 7 + collector.Collector 2）
+        //    请求体无 schema 证据 → 空正文；断言同号应答 ErrorCode=0。
+        const p34AckPaths = [
+          '/chat.chat/Create',
+          '/chat.chat/Join',
+          '/chat.chat/Leave',
+          '/chat.chat/AddMember',
+          '/chat.chat/RemoveMember',
+          '/chat.chat/QueryJoined',
+          '/chat.chat/SendChatMessage',
+          '/collector.Collector/LogClientEvent',
+          '/collector.Collector/LogGameEvent',
+        ];
+        for (const route of p34AckPaths) await rpcCall(id++, route);
+
         socket.destroy();
         resolve();
       } catch (e) {

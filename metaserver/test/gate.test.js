@@ -347,3 +347,33 @@ test('长度错误只关闭对应连接，原有连接和新连接仍能收发',
   next.send(ping);
   await next.expect(ping);
 });
+
+// ── P3/P4 全量补齐：每批新增路径的逐条应答回归（schema 字段号未证实 → 空回执）──
+async function expectAckBatch(t, routes, firstId = 200) {
+  const server = await fixture(t);
+  const c = await server.connect();
+  for (const [i, route] of routes.entries()) {
+    c.send(frame(firstId + i, route));
+    const wrap = response.decode((await c.read()).subarray(4));
+    assert.deepEqual([wrap.MessageId, wrap.RPCPath, wrap.ErrorCode], [firstId + i, route, 0]);
+    assert.equal(wrap.Message.length, 0);
+  }
+  // 连接存活：紧跟一路既有 RPC 应有应答
+  c.send(frame(firstId + 90, queryPresence));
+  const alive = response.decode((await c.read()).subarray(4));
+  assert.deepEqual([alive.MessageId, alive.RPCPath, alive.ErrorCode], [firstId + 90, queryPresence, 0]);
+}
+
+test('P3/P4 Batch1：chat.chat 7 路 + collector.Collector 2 路逐条应答', async t => {
+  await expectAckBatch(t, [
+    '/chat.chat/Create',
+    '/chat.chat/Join',
+    '/chat.chat/Leave',
+    '/chat.chat/AddMember',
+    '/chat.chat/RemoveMember',
+    '/chat.chat/QueryJoined',
+    '/chat.chat/SendChatMessage',
+    '/collector.Collector/LogClientEvent',
+    '/collector.Collector/LogGameEvent',
+  ]);
+});

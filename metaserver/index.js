@@ -1392,6 +1392,106 @@ function BuildRegionList() {
 
 let fs = require("fs");
 
+// ══════════════════════════════════════════════════════════════
+//  P3/P4：RPC 全量补齐（chat / collector / party 生命周期 / gameplay /
+//  store / challenge / redeem / account / feedback / 局内资产 / DGS /
+//  v1 旧版与内部方法）。
+//  证据：RE/out/proto_schema_strings.txt（客户端 exe UTF-16 schema 字符串，
+//  字段名可见、字段号未证实）+ captures/gate_matchmaking.log（真实会话）。
+//  原则（与 StartUnityMatchmaking 的 Payload?. 同款防御）：
+//  - 响应字段号未证实 → 空正文回执（proto3 默认值），绝不猜字段号；
+//  - 请求字段一律 ?. 防御（多数请求体无 schema，不做 decode）；
+//  - 有真实语义的（解锁/签到/挑战/组队/频道）维护状态机；
+//  - 每路落 console 日志，请求 hex 已由 gate_matchmaking.log 全量留档，
+//    schema 逆向落地后即可回填正文。
+// ══════════════════════════════════════════════════════════════
+const P34_EMPTY = Buffer.alloc(0);
+const P34_ChatRooms = new Map();          // roomId -> { members:Set, messages:[] }
+const P34_Parties = new Map();            // partyId -> { leader, members:Set, invites:Set }
+const P34_SignIns = new Map();            // sid -> { lastDay, streak, total }
+const P34_ChallengeProgress = new Map();  // sid -> { groups: Map(groupId -> {trigger, progress}) }
+const P34_RedeemedCodes = new Map();      // code -> { sid, at }
+const P34_Feedbacks = [];                 // { at, sid, kind, bytes }
+const P34_JoinEvents = [];                // gameplay.PlayerJoinMatch 最近事件
+
+function P34_today() { return new Date().toISOString().slice(0, 10); }
+function P34_hexSample(bytes, max = 96) {
+  const hex = Buffer.from(bytes || P34_EMPTY).toString('hex');
+  return hex.length > max ? hex.slice(0, max) + '…' : hex;
+}
+function P34_collectorLine(RPCPath, bytes) {
+  try {
+    fs.appendFileSync(path.join(__dirname, 'captures', 'collector-events.log'),
+      JSON.stringify({ t: Date.now(), path: RPCPath, len: (bytes || P34_EMPTY).length, hex: P34_hexSample(bytes, 512) }) + "\n");
+  } catch (e) { /* 日志失败不影响回执 */ }
+}
+
+// 每路一个 handler：(sid, bytes) -> 响应正文 Buffer。
+const P34_RPC = new Map();
+
+// ── chat.chat（7）：频道/成员/消息（内存态；*Resp 字段号未证实 → 空回执）──
+P34_RPC.set('/chat.chat/Create', (sid, bytes) => {
+  const roomId = crypto.randomUUID();
+  P34_ChatRooms.set(roomId, { id: roomId, owner: sid, members: new Set([sid]), messages: [] });
+  console.log(`[CHAT] create room=${roomId} owner=${sid} req=${bytes.length}B`);
+  return P34_EMPTY; // CreateResp.roomId 字段号未证实，空回执为主
+});
+P34_RPC.set('/chat.chat/Join', (sid, bytes) => {
+  console.log(`[CHAT] join sid=${sid} req=${bytes.length}B hex=${P34_hexSample(bytes)}`);
+  return P34_EMPTY;
+});
+P34_RPC.set('/chat.chat/Leave', (sid, bytes) => {
+  console.log(`[CHAT] leave sid=${sid} req=${bytes.length}B hex=${P34_hexSample(bytes)}`);
+  return P34_EMPTY;
+});
+P34_RPC.set('/chat.chat/AddMember', (sid, bytes) => {
+  console.log(`[CHAT] addMember sid=${sid} req=${bytes.length}B hex=${P34_hexSample(bytes)}`);
+  return P34_EMPTY;
+});
+P34_RPC.set('/chat.chat/RemoveMember', (sid, bytes) => {
+  console.log(`[CHAT] removeMember sid=${sid} req=${bytes.length}B hex=${P34_hexSample(bytes)}`);
+  return P34_EMPTY;
+});
+P34_RPC.set('/chat.chat/QueryJoined', (sid, bytes) => {
+  // 查询自己加入的频道（QueryJoined 无 Req schema 字符串 → 以 connection 身份为准）
+  const joined = [...P34_ChatRooms.values()].filter(r => r.members.has(sid)).map(r => r.id);
+  console.log(`[CHAT] queryJoined sid=${sid} joined=${joined.length}`);
+  return P34_EMPTY; // *Resp 字段号未证实
+});
+P34_RPC.set('/chat.chat/SendChatMessage', (sid, bytes) => {
+  console.log(`[CHAT] sendMessage sid=${sid} req=${bytes.length}B hex=${P34_hexSample(bytes)}`);
+  return P34_EMPTY;
+});
+
+// ── collector.Collector（2）：遥测（只留档，不回传数据）──
+P34_RPC.set('/collector.Collector/LogClientEvent', (sid, bytes) => {
+  P34_collectorLine('/collector.Collector/LogClientEvent', bytes);
+  return P34_EMPTY;
+});
+P34_RPC.set('/collector.Collector/LogGameEvent', (sid, bytes) => {
+  P34_collectorLine('/collector.Collector/LogGameEvent', bytes);
+  return P34_EMPTY;
+});
+
+function handleP34(RPCPath, MessageBytes, socket, MessageId) {
+  const sid = lastPlayerId || "unknown";
+  const bytes = MessageBytes || P34_EMPTY;
+  const handler = P34_RPC.get(RPCPath);
+  let body = P34_EMPTY;
+  if (handler) {
+    try {
+      body = handler(sid, bytes) || P34_EMPTY;
+    } catch (e) {
+      // handler 异常不得杀死连接：回空正文并留日志。
+      console.log(`[P34] handler failed ${RPCPath}: ${e.message}`);
+      body = P34_EMPTY;
+    }
+  } else {
+    console.log(`[P34] unhandled path ${RPCPath}`);
+  }
+  socket.write(WrapMessageAndSerialize(MessageId, RPCPath, body));
+}
+
 const server = net.createServer((socket) => {
   let PartyPresence = "InMatching";
   GateSockets.add(socket);
@@ -1997,6 +2097,9 @@ const server = net.createServer((socket) => {
         let ResponseBytes = QueryCurrencyResponseType.encode(QueryCurrencyResponse).finish();
 
         socket.write(WrapMessageAndSerialize(MessageId, RPCPath, ResponseBytes));
+      }
+      else if(P34_RPC.has(RPCPath)){
+        handleP34(RPCPath, MessageBytes, socket, MessageId);
       }
       else{
         console.log("[RECV] Undefined Message:\n", {
