@@ -2103,3 +2103,32 @@ MaxAirTightnessPtr、AirTightnessPercentageFactor、WeaponPartMgr、CurrentBGMus
   `PBRecompFLPlaySoundFunction.cpp` 恢复 sound-attached 冒烟计数器；smoke 新增 Purge 7 断言全 1。
   提交 `3cb66c1` 已推。
 - P0 余：GameMode Menu/ShowRoom 等 + Menu/ShowRoom 受影响类批次（下一批）。
+
+
+## round 41 续（2026-12-23）· Menu/ShowRoom 受影响类批次 1（bp-a-v3）
+
+- **3 类落地**（`PBRecompMenuShowRoomBatch1.*`，提交 `c0e3ae2` 已推；round40 修正基类上端口）：
+  - `APBPlayerController_Menu_BP_C`（2 函数）：BeginPlay → Delay(0.2s)（沿用代码库文档化"立即继续"近似）
+    → `SetInputMode_UIOnlyEx(this, nullptr, LockAlways)`——Slate 调用按 21fbf5 先例加 IsRunningCommandlet 守卫。
+  - `APBGameStateMenu_BP_C`（4 函数，2 空体）：CreateFaderWidget/FaderWidgetShow → `UBlackFader_C::Fade(1.0)`
+    + `FadeOutShowDispatcher.Clear()`；**激活了 E 阶段 TODO**——PBRecompBlackFader.h 补
+    FadeOutShowDispatcher（FScriptDelegate 近似）+ Fade_Out_Show_Func 接通广播。
+  - `ABP_PBShowRoomCameraActor_ShowRoom_C`（4 函数）：K2_SetCameraMode → Timeline_1 PlayFromStart；
+    Timeline update → CamPosUpdateAlpha + DT_ShowRoomCamDataTable 行 lerp（RLerp 旋转/FOV/光圈
+    + bOverride）；Tick → StartRoll 弹簧臂滚转。熟 cook 环境资产为 null → BP 自身守卫全路径静默。
+    `FShowRoomCamDataRow : FTableRowBase`（CamRotation/CamFOV/CamAperture，conv 草稿成员名去 GUID 后缀）。
+  - 空壳核验：`BP_PBPlayerController_ShowRoom_C` ubergraph 0 语句（纯 ComputedJump/return）→ 空壳覆盖，
+    无需端口；`PBGameMode_ShowRoom` 在 bp_chain.json（零函数链覆盖）；`PBPawn_ShowRoom` 无 BP 子类；
+    `APBGameMode_Menu_BP_C` E 阶段已端口。
+- **smoke 3 断言全 1**（`menu-pc=1 gamestate-menu-fader=1 showroom-camera-guards=1`）+ 全量回归
+  **RESULT 0 fail(s)**。测试脚手架教训：引擎 4.27 `CreateWidget` 拒绝未附加玩家的 OwningPlayer
+  （真局恒有玩家不触发）→ 冒烟用 Purge 块同款 GI+CreateLocalPlayer+SetPlayer 夹具；
+  `GetDataTableRowFromName` 的 `FTableRowBase&` 重载是 check(0) 存根 → 原生调用走
+  `Generic_GetDataTableRowFromName`；UHT 拦下 `CameraComponent` 遮蔽（引擎 ACameraActor 的
+  AllowPrivateAccess 成员）→ C++ 侧 `GetCameraComponent()`。
+- **批次 2 记录跳过**：`PBGameMode_Tutorials_C` decode 草稿只有函数头无函数体（5 函数 4,459B 字节码
+  未解码）→ 无法端口，待重跑 decode；`PBGameMode_CapFlag_BP_C / Conquest / Hardcore` 三份草稿完整
+  但依赖两个未端口入口：`UPBWorldManagerV2::QueryDynamicObjectSpawnStartArrayOfClass`、
+  `SpawnCarriedObject`（+ BP_PBFlag_C/BP_PBFlagSpawnStart_C 两 BP 类草稿已在 offs2）——事件面已就绪
+  （PBGenerated 17404 CarriedActorLifeStatusChangedEvent/BaseRecycleFlagEvent + 12396
+  ScoreRoundPointsToCampDirectly + 21164 GetCapturableZoneArray），下一批补 2 入口 + 2 类即可。
