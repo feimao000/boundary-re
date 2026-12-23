@@ -85,7 +85,7 @@ def introspect():
                 continue
             if "play" in ln or "pie" in ln:
                 cands.append(n)
-        real = [n for n in cands if "simulate" not in n and n != "editor_end_play"]
+        real = [n for n in cands if "play" in ln_of(n) and "simulate" not in ln_of(n) and "end" not in ln_of(n)]
         state["candidates"] = cands
         state["has_simulate"] = "editor_play_simulate" in cands
         state["real_trigger_api"] = real[0] if real else None
@@ -98,6 +98,10 @@ def introspect():
         state["errors"].append(repr(ex))
         log("ERR introspect %r" % ex)
         return False
+
+
+def ln_of(name):
+    return name.lower()
 
 
 def do_census():
@@ -119,6 +123,28 @@ def do_census():
         log("player_starts %s" % state["player_starts"])
     except Exception as ex:
         log("ERR census %r" % ex)
+
+
+def do_census_game_world():
+    e = ell()
+    if e is None:
+        return
+    try:
+        gw = e.get_game_world()
+        if gw is None:
+            log("game_world NONE (no play world)")
+            return
+        log("game_world %s" % gw.get_path_name())
+        acts = unreal.GameplayStatics.get_all_actors_of_class(gw, unreal.Actor)
+        names = {}
+        for act in acts:
+            cn = act.get_class().get_name()
+            names[cn] = names.get(cn, 0) + 1
+        top = sorted(names.items(), key=lambda kv: -kv[1])[:40]
+        log("game_census %d actors %d kinds" % (len(acts), len(names)))
+        log("game_census_detail %s" % top)
+    except Exception as ex:
+        log("ERR game_census %r" % ex)
 
 
 def shot(tag):
@@ -269,6 +295,8 @@ def tick(delta_time=None):  # 4.27 slate post-tick callbacks receive one arg (de
                 mark = state["next_alive_mark"]
                 state["alive_marks"].append(mark)
                 log("SIMULATE_ALIVE_%ds" % mark)
+                if mark == 10:
+                    do_census_game_world()
                 if mark >= 30 and not state["pie_stopped"]:
                     state["pie_stopped"] = True
                     log("SIMULATE_STOP_REQUESTED (quit editor directly; no PC in simulate)")
