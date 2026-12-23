@@ -124,28 +124,27 @@ def do_census():
         log("census_detail %s" % top)
         state["player_starts"] = [a.get_path_name() for a in actors if a.get_class().get_name() == "PlayerStart"]
         log("player_starts %s" % state["player_starts"])
-        # GameMode decision-chain probe
-        if ws_actor is not None:
-            try:
-                log("WS_CLASS %s" % ws_actor.get_class().get_path_name())
-                ov = getattr(ws_actor, "game_mode_override", "NO_ATTR")
-                log("WS_GameModeOverride %s" % (ov.get_path_name() if hasattr(ov, "get_path_name") else ov))
-                dm = getattr(ws_actor, "default_game_mode", "NO_ATTR")
-                log("WS_DefaultGameMode %s" % (dm.get_path_name() if hasattr(dm, "get_path_name") else dm))
-            except Exception as ex:
-                log("ERR ws_probe %r" % ex)
+        # GameMode decision-chain probe (find_object based; WorldSettings is not a level actor)
         try:
-            gms = getattr(unreal, "GameMapsSettings", None)
-            if gms is not None:
-                cdo = None
-                for getter in ("get_default_object",):
-                    if hasattr(gms, getter):
-                        cdo = getattr(gms, getter)()
-                        break
-                if cdo is None:
-                    cdo = gms  # static-access fallback
-                log("GMS_global_default_game_mode %s" % getattr(cdo, "global_default_game_mode", "NO_ATTR"))
-                log("GMS_game_default_map %s" % getattr(cdo, "game_default_map", "NO_ATTR"))
+            e2 = e.get_editor_world()
+            pn = e2.get_path_name() if e2 else ""
+            ws = unreal.find_object(None, pn + ":PersistentLevel.WorldSettings")
+            if ws:
+                ov = getattr(ws, "game_mode_override", "NO_ATTR")
+                log("WS_GameModeOverride %s" % (ov.get_path_name() if hasattr(ov, "get_path_name") else ov))
+                dm = getattr(ws, "default_game_mode", "NO_ATTR")
+                log("WS_DefaultGameMode %s" % (dm.get_path_name() if hasattr(dm, "get_path_name") else dm))
+            else:
+                log("WS_NOT_FOUND %s" % (pn + ":PersistentLevel.WorldSettings"))
+        except Exception as ex:
+            log("ERR ws_probe %r" % ex)
+        try:
+            gms = unreal.find_object(None, "/Script/EngineSettings.Default__GameMapsSettings")
+            if gms:
+                log("GMS_global_default_game_mode %s" % getattr(gms, "global_default_game_mode", "NO_ATTR"))
+                log("GMS_game_default_map %s" % getattr(gms, "game_default_map", "NO_ATTR"))
+            else:
+                log("GMS_CDO_NOT_FOUND")
         except Exception as ex:
             log("ERR gms_probe %r" % ex)
     except Exception as ex:
