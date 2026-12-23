@@ -48,6 +48,10 @@ BOUNDARY_PUBLIC_HOST=你的公网IP node index.js
 | `web/` | Web 控制台（战绩/多人联机/开始游戏） |
 | `deploy/` | 部署产物：README、env.example、Dockerfile、systemd unit、Windows 启动脚本 |
 | `wire.py` | 抓包/调试用协议封装工具 |
+| `test/gate.test.js` | 协议回归（临时副本 + 回环端口 + 内存库，`npm test`） |
+| `test/e2e-probe.js` | 对**在跑**服务逐路发真实客户端调用面（HTTP 登录/发现 + 门服 23 路 RPC + UDP QoS），全绿 exit 0：`node test/e2e-probe.js` |
+
+本目录全部改动沿用 BoundaryMetaServer 的 **AGPL-3.0** 许可（见 `LICENSE.txt`），不与仓库其余 MIT 部分混同。
 
 ## 环境变量（部署相关，完整表见 deploy/README.md）
 
