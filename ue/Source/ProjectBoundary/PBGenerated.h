@@ -18756,6 +18756,11 @@ public:
 	bool PBOnlineQueryPlayList();
 	UFUNCTION(BlueprintPure, Category = "PBRecomp|Online")
 	int32 PBOnlineLastMatchmakingError() const;
+	// last ticket state learned from the server's JSON pushes (CreateTicketServerCall / QueryTicketServerCall)
+	UFUNCTION(BlueprintPure, Category = "PBRecomp|Online")
+	FString PBOnlineGetTicketId() const;
+	UFUNCTION(BlueprintPure, Category = "PBRecomp|Online")
+	FString PBOnlineGetGameServerIP() const;
 };
 
 UCLASS()

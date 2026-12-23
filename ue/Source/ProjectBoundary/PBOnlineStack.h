@@ -26,12 +26,20 @@ namespace PBOnlineProto
 	// RequestWrapper {1:int32 MessageId, 2:string RPCPath, 3:optional bytes Message}
 	TArray<uint8> EncodeRequest(int32 MessageId, const FString& RPCPath, const TArray<uint8>* Message);
 	// ResponseWrapper decode: returns false on malformed frames. Unconsumed trailing bytes ignored.
-	bool DecodeResponse(const uint8* Data, int32 Size, int32& OutMessageId, FString& OutRPCPath, int32& OutErrorCode);
+	// OutJsonMessage (optional): field 4 as string -- the JSON pushes use JSONResponseWrapper
+	// {1:MessageId, 2:RPCPath, 3:ErrorCode, 4:JSONMessage}; same field number 4, string payload.
+	bool DecodeResponse(const uint8* Data, int32 Size, int32& OutMessageId, FString& OutRPCPath, int32& OutErrorCode,
+		FString* OutJsonMessage = nullptr);
 
 	// typed request bodies (proto3: default-valued fields omitted)
 	TArray<uint8> EncodeSetPartyPresence(const FString& Presence);                    // {1:string Presence}
 	TArray<uint8> EncodeQueryNotification(const FString& Platform, const FString& LanguageCode); // {1,2}
 	TArray<uint8> EncodeStartMatchmaking(const FString& RequestorUserId, const FString& GameMode); // {1:Payload{1},2:string}
+	// matchmaking_ext.proto QueryUnityMatchmakingReq/StopUnityMatchmakingReq: the proto NAMES are
+	// reversed vs the wire semantics the server decodes (ready-room.cjs LocalTicketRequest): field 1
+	// carries the USER id (steamid), field 2 the TICKET id (uuid). Both encoders follow the wire truth.
+	TArray<uint8> EncodeQueryUnityMatchmaking(const FString& UserId, const FString& TicketId);
+	TArray<uint8> EncodeStopUnityMatchmaking(const FString& UserId, const FString& TicketId);
 }
 
 // ---- blocking minimal HTTP over ISocketSubsystem (fixed Node server; no HTTP module dep) ----
@@ -88,6 +96,17 @@ public:
 
 	FString Endpoint = TEXT("");    // gate "host:port" as returned by /connectServer (thread-written before alive)
 	FString LastError = TEXT("");
+	// ticket handoff from MessageId=-1 JSON pushes (CreateTicketServerCall / QueryTicketServerCall);
+	// written only by the worker thread (RpcCall), read by the game thread after the chain stopped.
+	FString LastTicketId;
+	FString LastGameServerIP;
+	// persistent socket bytes: one Recv can deliver several frames (Start reply + 2 ticket pushes);
+	// leftovers must survive between ReadFrame calls (local-buffer version dropped them).
+	TArray<uint8> ReadBuf;
+	const FString& GetTicketId() const { return LastTicketId; }
+	const FString& GetGameServerIP() const { return LastGameServerIP; }
+	// parse a push frame: JSONResponseWrapper JSONMessage {ticketId, userIds, gameServerIP, ...}
+	void NotePushFrame(const FString& PushPath, const FString& JsonMessage);
 
 private:
 	bool HttpDiscovery();
@@ -97,6 +116,10 @@ private:
 	bool SocketSendAll(FSocket* Socket, const uint8* Data, int32 Size);
 	// reads one framed packet (blocking until timeout); false = timeout/error/stop
 	bool ReadFrame(FSocket* Socket, TArray<uint8>& OutFrame);
+	// same as ReadFrame but gives up after MaxWaitSeconds (used to drain trailing push frames)
+	bool TryReadFrame(FSocket* Socket, TArray<uint8>& OutFrame, double MaxWaitSeconds);
+	// consume queued/soon-arriving frames after an RPC reply; MessageId=-1 JSON pushes feed NotePushFrame
+	void DrainPushes(FSocket* Socket, double IdleSeconds);
 	bool RpcCall(FSocket* Socket, int32 MessageId, const FString& Route, const TArray<uint8>* Body,
 		int32& OutReplyId, int32& OutErrorCode, FString& OutReplyPath, double TimeoutSeconds);
 
@@ -124,6 +147,9 @@ namespace PBRecompOnline
 	// returns false when the chain is not alive or no reply came within the timeout.
 	bool RequestRpc(const FString& Route, const TArray<uint8>& Body, int32& OutErrorCode, double WaitTimeoutSeconds = 8.0);
 	bool RequestRpcEmpty(const FString& Route, int32& OutErrorCode, double WaitTimeoutSeconds = 8.0);
+	// last matchmaking ticket state learned from the server's JSON pushes ("" until one arrived)
+	FString GetMatchTicketId();
+	FString GetGameServerIP();
 }
 
 // smoke-visible trace counters (extern'd by PBRecompSmokeCommandlet.cpp)

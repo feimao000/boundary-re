@@ -93,11 +93,12 @@ namespace PBOnlineProto
 		return false;
 	}
 
-	bool DecodeResponse(const uint8* Data, int32 Size, int32& OutMessageId, FString& OutRPCPath, int32& OutErrorCode)
+	bool DecodeResponse(const uint8* Data, int32 Size, int32& OutMessageId, FString& OutRPCPath, int32& OutErrorCode, FString* OutJsonMessage)
 	{
 		OutMessageId = 0;
 		OutRPCPath.Reset();
 		OutErrorCode = 0;
+		if (OutJsonMessage) OutJsonMessage->Reset();
 		int32 At = 0;
 		while (At < Size)
 		{
@@ -121,6 +122,12 @@ namespace PBOnlineProto
 				{
 					FUTF8ToTCHAR Conv(reinterpret_cast<const ANSICHAR*>(Data + At), (int32)Len);
 					OutRPCPath = FString(Conv.Length(), Conv.Get());
+				}
+				else if (Field == 4 && OutJsonMessage)
+				{
+					// JSONResponseWrapper.JSONMessage (string, field 4) / ResponseWrapper.Message (bytes): same tag
+					FUTF8ToTCHAR Conv(reinterpret_cast<const ANSICHAR*>(Data + At), (int32)Len);
+					*OutJsonMessage = FString(Conv.Length(), Conv.Get());
 				}
 				At += (int32)Len;
 			}
@@ -161,6 +168,25 @@ namespace PBOnlineProto
 			Out.Append(Payload);
 		}
 		WriteString(Out, 2, GameMode);
+		return Out;
+	}
+
+	TArray<uint8> EncodeQueryUnityMatchmaking(const FString& UserId, const FString& TicketId)
+	{
+		// wire truth (server index.js QueryUnityMatchmaking handler): field1 = userId (steamid),
+		// field2 = ticketId (uuid) -- the proto field NAMES are swapped in matchmaking_ext.proto.
+		TArray<uint8> Out;
+		WriteString(Out, 1, UserId);
+		WriteString(Out, 2, TicketId);
+		return Out;
+	}
+
+	TArray<uint8> EncodeStopUnityMatchmaking(const FString& UserId, const FString& TicketId)
+	{
+		// field1 = userId, field2 = ticketId (server stops by sreq.userId == field2 || field1)
+		TArray<uint8> Out;
+		WriteString(Out, 1, UserId);
+		WriteString(Out, 2, TicketId);
 		return Out;
 	}
 }
@@ -389,6 +415,18 @@ namespace PBRecompOnline
 		TArray<uint8> Empty;
 		return RequestRpc(Route, Empty, OutErrorCode, WaitTimeoutSeconds);
 	}
+
+	FString GetMatchTicketId()
+	{
+		FPBOnlineGateWorker* W = GPBOnlineWorker;
+		return W ? W->GetTicketId() : FString();
+	}
+
+	FString GetGameServerIP()
+	{
+		FPBOnlineGateWorker* W = GPBOnlineWorker;
+		return W ? W->GetGameServerIP() : FString();
+	}
 }
 
 // =============================================================================================
@@ -553,15 +591,27 @@ bool FPBOnlineGateWorker::SendFrameAll(FSocket* Socket, const TArray<uint8>& Pay
 	return SocketSendAll(Socket, Frame.GetData(), Frame.Num());
 }
 
-bool FPBOnlineGateWorker::ReadFrame(FSocket* Socket, TArray<uint8>& OutFrame)
+bool FPBOnlineGateWorker::TryReadFrame(FSocket* Socket, TArray<uint8>& OutFrame, double MaxWaitSeconds)
 {
-	ISocketSubsystem* Sockets = ISocketSubsystem::Get(PLATFORM_SOCKETSUBSYSTEM);
-	if (!Sockets) return false;
-
-	TArray<uint8> Buf;
+	// The server writes several frames back-to-back (Start reply + binary ticket push + JSON ticket
+	// push); one Recv can deliver them together. ReadBuf is a member so leftover bytes survive
+	// between calls -- the earlier local-buffer version silently dropped them (lost ticketId).
+	const double Deadline = FPlatformTime::Seconds() + MaxWaitSeconds;
 	for (;;)
 	{
 		if (bStopRequested) return false;
+		// peel one framed packet (4-byte BE length + payload) from the persistent buffer first
+		while (ReadBuf.Num() >= 4)
+		{
+			const uint32 Len = (uint32(ReadBuf[0]) << 24) | (uint32(ReadBuf[1]) << 16) | (uint32(ReadBuf[2]) << 8) | uint32(ReadBuf[3]);
+			if (Len > (1u << 22)) return false;   // 4MB sanity cap
+			if ((uint32)ReadBuf.Num() < 4u + Len) break;
+			OutFrame.SetNum(4 + (int32)Len, false);
+			FMemory::Memcpy(OutFrame.GetData(), ReadBuf.GetData(), 4 + Len);
+			ReadBuf.RemoveAt(0, 4 + Len);
+			return true;
+		}
+		if (FPlatformTime::Seconds() >= Deadline) return false;
 		if (Socket->Wait(ESocketWaitConditions::WaitForRead, FTimespan::FromMilliseconds(50.0)))
 		{
 			uint8 Chunk[8192];
@@ -572,24 +622,59 @@ bool FPBOnlineGateWorker::ReadFrame(FSocket* Socket, TArray<uint8>& OutFrame)
 			}
 			if (Read > 0)
 			{
-				Buf.Append(Chunk, Read);
+				ReadBuf.Append(Chunk, Read);
 			}
+		}
+	}
+}
+
+bool FPBOnlineGateWorker::ReadFrame(FSocket* Socket, TArray<uint8>& OutFrame)
+{
+	return TryReadFrame(Socket, OutFrame, 30.0);
+}
+
+void FPBOnlineGateWorker::DrainPushes(FSocket* Socket, double IdleSeconds)
+{
+	// consume frames already queued (or arriving within IdleSeconds) after an RPC reply and route the
+	// MessageId=-1 pushes to NotePushFrame -> ticketId / gameServerIP become available to the next RPC.
+	TArray<uint8> Frame;
+	while (TryReadFrame(Socket, Frame, IdleSeconds))
+	{
+		const uint8* Payload = Frame.GetData() + 4;
+		const int32 PayloadSize = Frame.Num() - 4;
+		int32 ReplyId = 0, ErrorCode = 0;
+		FString ReplyPath, JsonMessage;
+		if (!PBOnlineProto::DecodeResponse(Payload, PayloadSize, ReplyId, ReplyPath, ErrorCode, &JsonMessage))
+		{
+			break;
+		}
+		if (ReplyId == -1 || ReplyPath == TEXT("CreateTicketServerCall") || ReplyPath == TEXT("QueryTicketServerCall") || ReplyPath == TEXT("StartCreateTicketServerCall"))
+		{
+			NotePushFrame(ReplyPath, JsonMessage);
 		}
 		else
 		{
-			continue;   // bounded idle wait; also our stop poll point
+			UE_LOG(LogPBOnline, Display, TEXT("PBOnline: drain dropped frame id=%d path=%s (%dB)"), ReplyId, *ReplyPath, PayloadSize);
 		}
-		// try to peel one framed packet (4-byte BE length + payload)
-		while (Buf.Num() >= 4)
-		{
-			const uint32 Len = (uint32(Buf[0]) << 24) | (uint32(Buf[1]) << 16) | (uint32(Buf[2]) << 8) | uint32(Buf[3]);
-			if (Len > (1u << 22)) return false;   // 4MB sanity cap
-			if ((uint32)Buf.Num() < 4u + Len) break;
-			OutFrame.SetNum(4 + (int32)Len, false);
-			FMemory::Memcpy(OutFrame.GetData(), Buf.GetData(), 4 + Len);
-			Buf.RemoveAt(0, 4 + Len);
-			return true;
-		}
+	}
+}
+
+void FPBOnlineGateWorker::NotePushFrame(const FString& PushPath, const FString& JsonMessage)
+{
+	UE_LOG(LogPBOnline, Display, TEXT("PBOnline: push %s json=%s"), *PushPath, *JsonMessage.Left(240));
+	if (JsonMessage.IsEmpty()) return;
+	TSharedPtr<FJsonObject> Json;
+	TSharedRef<TJsonReader<>> Reader = TJsonReaderFactory<>::Create(JsonMessage);
+	if (!FJsonSerializer::Deserialize(Reader, Json) || !Json.IsValid()) return;
+	FString TicketId;
+	if (Json->TryGetStringField(TEXT("ticketId"), TicketId) && TicketId.Len())
+	{
+		LastTicketId = TicketId;
+	}
+	FString GameServerIP;
+	if (Json->TryGetStringField(TEXT("gameServerIP"), GameServerIP) && GameServerIP.Len())
+	{
+		LastGameServerIP = GameServerIP;
 	}
 }
 
@@ -614,7 +699,8 @@ bool FPBOnlineGateWorker::RpcCall(FSocket* Socket, int32 MessageId, const FStrin
 		int32 ReplyId = 0;
 		FString ReplyPath;
 		int32 ErrorCode = 0;
-		if (!PBOnlineProto::DecodeResponse(Payload, PayloadSize, ReplyId, ReplyPath, ErrorCode))
+		FString JsonMessage;
+		if (!PBOnlineProto::DecodeResponse(Payload, PayloadSize, ReplyId, ReplyPath, ErrorCode, &JsonMessage))
 		{
 			return false;
 		}
@@ -625,9 +711,10 @@ bool FPBOnlineGateWorker::RpcCall(FSocket* Socket, int32 MessageId, const FStrin
 			OutReplyPath = ReplyPath;
 			return true;
 		}
-		// push frame with a different MessageId (StartUnityMatchmaking appends a MessageId=-1 ticket
-		// push) -> logged and discarded for now; the probe re-queues it, the port logs it.
+		// push frame with another MessageId (-1): ticket pushes carry the matchmaking ticketId
+		// (CreateTicketServerCall / QueryTicketServerCall JSON) -> parse and remember.
 		UE_LOG(LogPBOnline, Display, TEXT("PBOnline: push frame id=%d path=%s err=%d (%dB)"), ReplyId, *ReplyPath, ErrorCode, PayloadSize);
+		NotePushFrame(ReplyPath, JsonMessage);
 	}
 }
 
@@ -785,6 +872,9 @@ bool FPBOnlineGateWorker::GateRun()
 				FString ReplyPath;
 				const bool bReplied = RpcCall(Socket, NextRpcId++, Pending->Route,
 					Pending->Body.Num() ? &Pending->Body : nullptr, ReplyId, ErrorCode, ReplyPath, 6.0);
+				// trailing pushes (Start's CreateTicketServerCall ticketId etc.) must be consumed before
+				// the game thread continues to the next RPC in the trio (Query/Stop need the ticketId).
+				if (bReplied) DrainPushes(Socket, 0.15);
 				Pending->bReplied = bReplied;
 				Pending->ErrorCode = ErrorCode;
 				Pending->bDone = true;
@@ -961,16 +1051,37 @@ bool UPBMatchmakingManager::PBOnlineStartMatchmaking(const FString& GameMode)
 
 bool UPBMatchmakingManager::PBOnlineQueryMatchmaking()
 {
+	// QueryUnityMatchmakingReq: field1 = userId, field2 = ticketId (wire semantics; see encoder).
+	// Server looks the ticket up by ticketId first, then falls back to a userId scan -> both carried.
 	int32 E = -1;
-	const bool bOK = PBRecompOnline::RequestRpcEmpty(TEXT("/matchmaking.Matchmaking/QueryUnityMatchmaking"), E) && E == 0;
+	FPBOnlineGateWorker* W = PBRecompOnline::GetWorker();
+	const FString TicketId = W ? W->GetTicketId() : FString();
+	const TArray<uint8> Body = PBOnlineProto::EncodeQueryUnityMatchmaking(PBRecompOnline::GetPlayerId(), TicketId);
+	const bool bOK = PBRecompOnline::RequestRpc(TEXT("/matchmaking.Matchmaking/QueryUnityMatchmaking"), Body, E) && E == 0;
 	GPBOnlineLastMatchmakingError = E;
 	return bOK;
 }
 
 bool UPBMatchmakingManager::PBOnlineStopMatchmaking()
 {
+	// StopUnityMatchmakingReq: field1 = userId, field2 = ticketId (server stops by field2 first)
 	int32 E = -1;
-	return PBRecompOnline::RequestRpcEmpty(TEXT("/matchmaking.Matchmaking/StopUnityMatchmaking"), E) && E == 0;
+	FPBOnlineGateWorker* W = PBRecompOnline::GetWorker();
+	const FString TicketId = W ? W->GetTicketId() : FString();
+	const TArray<uint8> Body = PBOnlineProto::EncodeStopUnityMatchmaking(PBRecompOnline::GetPlayerId(), TicketId);
+	const bool bOK = PBRecompOnline::RequestRpc(TEXT("/matchmaking.Matchmaking/StopUnityMatchmaking"), Body, E) && E == 0;
+	GPBOnlineLastMatchmakingError = E;
+	return bOK;
+}
+
+FString UPBMatchmakingManager::PBOnlineGetTicketId() const
+{
+	return PBRecompOnline::GetMatchTicketId();
+}
+
+FString UPBMatchmakingManager::PBOnlineGetGameServerIP() const
+{
+	return PBRecompOnline::GetGameServerIP();
 }
 
 bool UPBMatchmakingManager::PBOnlineQueryMatchmakingRegion()

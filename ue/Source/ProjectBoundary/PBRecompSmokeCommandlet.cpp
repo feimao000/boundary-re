@@ -3665,6 +3665,9 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 	}
 
 	// ===== bp-a r42: opt-in online login chain check (-world -online; needs a running metaserver) =====
+	// Sampling contract: the assertion line is built ONLY after the worker has been asked to stop AND
+	// its IsFinished() is observed (or a 10s stop deadline passed) -> every counter is frozen first, so
+	// the report can never hold an early snapshot that disagrees with the chain's own final log lines.
 	if (FParse::Param(*Params, TEXT("online")))
 	{
 		const FString OnlineURL = PBRecompOnline::GetLogicServerURL();
@@ -3680,13 +3683,14 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 			GPBOnlineBatchAnswered = 0;
 			const bool bStarted = PBRecompOnline::StartChain(OnlineURL, PBRecompOnline::GetPlayerId(), 2.0f);
 			FPBOnlineGateWorker* Worker = PBRecompOnline::GetWorker();
-			// wait: HTTP login -> handshake -> full main-menu batch -> >=2 QueryPresence heartbeats
+			// phase 1: wait for the ready state (HTTP login + handshake echo + full main-menu batch +
+			// >=2 QueryPresence heartbeats); leave early when the worker finishes (failed chain).
 			const double Deadline = FPlatformTime::Seconds() + 45.0;
 			bool bReady = false;
 			while (Worker && FPlatformTime::Seconds() < Deadline)
 			{
 				const FPBOnlineChainReport& R = Worker->GetReport();
-				if (R.bHandshakeEchoOK && R.bMainMenuBatchOK && R.HeartbeatCount.GetValue() >= 2)
+				if (R.bHttpLoginOK && R.bHandshakeEchoOK && R.bMainMenuBatchOK && R.HeartbeatCount.GetValue() >= 2)
 				{
 					bReady = true;
 					break;
@@ -3694,25 +3698,45 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 				if (Worker->IsFinished()) break;
 				FPlatformProcess::Sleep(0.2f);
 			}
-			// matchmaking trio through the on-demand queue (client flow step 6: Start carries
-			// Payload.MatchmakingRequestorUserId; poll Query; Stop)
+			// phase 2: matchmaking trio through the ported UPBMatchmakingManager API: Start carries
+			// Payload.MatchmakingRequestorUserId; Query/Stop carry field1=userId + field2=ticketId
+			// (ticketId learned from the CreateTicketServerCall/QueryTicketServerCall JSON pushes).
 			bool bStartOK = false, bQueryOK = false, bStopOK = false;
+			FString TicketIdSeen, GameServerIPSeen;
 			if (bReady && Worker)
 			{
-				const TArray<uint8> StartBody = PBOnlineProto::EncodeStartMatchmaking(PBRecompOnline::GetPlayerId(), TEXT("Rush_PVE_Normal"));
-				int32 E1 = -1, E2 = -1, E3 = -1;
-				if (PBRecompOnline::RequestRpc(TEXT("/matchmaking.Matchmaking/StartUnityMatchmaking"), StartBody, E1) && E1 == 0) bStartOK = true;
-				if (PBRecompOnline::RequestRpcEmpty(TEXT("/matchmaking.Matchmaking/QueryUnityMatchmaking"), E2) && E2 == 0) bQueryOK = true;
-				if (PBRecompOnline::RequestRpcEmpty(TEXT("/matchmaking.Matchmaking/StopUnityMatchmaking"), E3) && E3 == 0) bStopOK = true;
-				UE_LOG(LogTemp, Display, TEXT("PBOnline smoke: matchmaking start=%d query=%d stop=%d errors=%d/%d/%d"), bStartOK ? 1 : 0, bQueryOK ? 1 : 0, bStopOK ? 1 : 0, E1, E2, E3);
+				UObject* MMOuter = PBRecompSmokeWithinOuter(UPBMatchmakingManager::StaticClass());
+				UPBMatchmakingManager* MM = MMOuter ? NewObject<UPBMatchmakingManager>(MMOuter, NAME_None, RF_Transient) : nullptr;
+				if (MM)
+				{
+					bStartOK = MM->PBOnlineStartMatchmaking(TEXT("Rush_PVE_Normal"));
+					bQueryOK = MM->PBOnlineQueryMatchmaking();
+					TicketIdSeen = MM->PBOnlineGetTicketId();
+					GameServerIPSeen = MM->PBOnlineGetGameServerIP();
+					bStopOK = MM->PBOnlineStopMatchmaking();
+					UE_LOG(LogTemp, Display, TEXT("PBOnline smoke: matchmaking start=%d query=%d stop=%d ticket=%s ds=%s err=%d"), bStartOK ? 1 : 0, bQueryOK ? 1 : 0, bStopOK ? 1 : 0, *TicketIdSeen, *GameServerIPSeen, MM->PBOnlineLastMatchmakingError());
+				}
 			}
+			// phase 3: stop the worker and WAIT for IsFinished() -> counters are final before sampling
+			bool bFinished = false;
+			if (Worker)
+			{
+				Worker->RequestStop();
+				const double StopDeadline = FPlatformTime::Seconds() + 10.0;
+				while (!Worker->IsFinished() && FPlatformTime::Seconds() < StopDeadline)
+				{
+					FPlatformProcess::Sleep(0.05f);
+				}
+				bFinished = Worker->IsFinished();
+			}
+			// phase 4: sample the frozen final counters (report == log)
 			const bool bHttpLogin = Worker ? (bool)Worker->GetReport().bHttpLoginOK : false;
 			const bool bHandshake = Worker ? (bool)Worker->GetReport().bHandshakeEchoOK : false;
 			const bool bBatch = Worker ? (bool)Worker->GetReport().bMainMenuBatchOK : false;
 			const bool bHeartbeat = Worker ? (bool)Worker->GetReport().bHeartbeatOK : false;
 			const int32 BatchCount = Worker ? Worker->GetReport().BatchAnswered.GetValue() : 0;
 			const int32 HeartbeatCount = Worker ? Worker->GetReport().HeartbeatCount.GetValue() : 0;
-			const bool bOnlineOK = bStarted && bHttpLogin && bHandshake && bBatch && bHeartbeat && bStartOK && bQueryOK && bStopOK;
+			const bool bOnlineOK = bStarted && bFinished && bHttpLogin && bHandshake && bBatch && bHeartbeat && bStartOK && bQueryOK && bStopOK;
 			Out += FString::Printf(TEXT("ONLINE chain http-login=%d handshake=%d batch=%d(count %d) heartbeats=%d matchmaking-trio=%d (want all 1)\n"),
 				bHttpLogin ? 1 : 0, bHandshake ? 1 : 0, bBatch ? 1 : 0, BatchCount, HeartbeatCount,
 				(bStartOK && bQueryOK && bStopOK) ? 1 : 0);
