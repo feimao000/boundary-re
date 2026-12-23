@@ -11,6 +11,12 @@ static UPBSoundManager* PBGetSoundManager(UObject* WorldContext)
 	return Cast<UPBSoundManager>(USubsystemBlueprintLibrary::GetGameInstanceSubsystem(WorldContext, UPBSoundManager::StaticClass()));
 }
 
+// bp-a r41: smoke-visible trace for the attached in-game sound entry (BP Purge sound rules assert
+// through this record; extern'd by PBRecompSmokeCommandlet.cpp)
+int32 GPBRecompAttachedSoundCalls = 0;
+FName GPBRecompLastAttachedSoundEvent = NAME_None;
+FName GPBRecompLastAttachedSoundGroup = NAME_None;
+
 void UFL_PlaySoundFunction_C::TriggerEventUISound(FName InSoundEffectID, UObject* __WorldContext)
 {
 	if (UPBSoundManager* SM = PBGetSoundManager(__WorldContext)) SM->TriggerEvent_UISound(InSoundEffectID);
@@ -73,5 +79,8 @@ void UFL_PlaySoundFunction_C::ClearAllSoundsAndVoices(UObject* __WorldContext)
 
 void UFL_PlaySoundFunction_C::TriggerEventInGameSoundAttached(FName InSoundEventID, FName InEventGroup, USceneComponent* AttachComponent, TEnumAsByte<EAttachLocation::Type> LocationType, UObject* __WorldContext)
 {
+	++GPBRecompAttachedSoundCalls;
+	GPBRecompLastAttachedSoundEvent = InSoundEventID;
+	GPBRecompLastAttachedSoundGroup = InEventGroup;
 	if (UPBSoundManager* SM = PBGetSoundManager(__WorldContext)) SM->TriggerEvent_InGameSoundAttached(InSoundEventID, InEventGroup, AttachComponent, LocationType);
 }

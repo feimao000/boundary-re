@@ -182,3 +182,51 @@ public:
 	void Try_to_Play_All_Zone_Are_Captured_Sound(FName SoundName, bool& PlayedSound);
 	void ExecuteUbergraph_PBGameState_Capture_BP(int32 EntryPoint);
 };
+
+
+// ---------------------------------------------------------------------------------------------
+// APBGameState_Purge_BP_C (parent PBGameState_BP_C; 7 bytecode functions).
+// entries: 1149 K2_RoundHasEnded / 1109 K2_RoundHasStarted / 26|387|748 OnMessageReceived_* (the GES
+//          gameplay-event payload handlers) + OnCharacterBeHitDown/Killed/Rescued + Get Camp.
+// RoundHasStarted registers three listeners (Event.Character.KnockedDown/Killed/Rescued,
+// NumTrigger=-1) and the payload handlers route BeDisabledCharacter/BeKilledCharacter/BeRescuedCharacter
+// to the "BeHitDown_Purge"/"BeKilled_Purge"/"BeRescued_Purge" attached in-game sounds (group "Purge").
+// GES backend: PR#6 per-world bus (PBRecompGES.h) -- the BP TMulticastInlineDelegate<(ProxyObject,
+// ActualEvent)> is the dynamic delegate OnMessageReceived(void(UObject* ProxyObject)); the actual tag
+// is read back from the proxy via GetReceivedTag() into the BP var.
+// Source: Online/GameState/PBGameState_Purge_BP.uasset (offs2/conv_PBGameState_Purge_BP_C.txt).
+// ---------------------------------------------------------------------------------------------
+UCLASS()
+class APBGameState_Purge_BP_C : public APBGameState_BP_C
+{
+	GENERATED_BODY()
+
+public:
+	// BP persistent vars: the three GES custom-event payload pairs (proxy + actual tag).
+	UGESAsyncAction_ListenForGameplayEvent* K2Node_CustomEvent_ProxyObject = nullptr;      // Rescued
+	FGameplayTag K2Node_CustomEvent_ActualEvent;
+	UGESAsyncAction_ListenForGameplayEvent* K2Node_CustomEvent_ProxyObject_2 = nullptr;    // Killed
+	FGameplayTag K2Node_CustomEvent_ActualEvent_2;
+	UGESAsyncAction_ListenForGameplayEvent* K2Node_CustomEvent_ProxyObject_3 = nullptr;    // KnockedDown
+	FGameplayTag K2Node_CustomEvent_ActualEvent_3;
+
+	// BP event overrides
+	virtual void K2_RoundHasEnded() override;    // 1149 -> parent K2_RoundHasEnded (via ubergraph L_15)
+	virtual void K2_RoundHasStarted() override;  // 1109 -> parent + TryToProhibit + 3x GES listener registration
+
+	// OnMessageReceived dynamic-delegate targets bound by AddDynamic from the ubergraph -> UFUNCTION
+	// with the exact FPBGESMessageReceived signature void(UObject* ProxyObject).
+	UFUNCTION(BlueprintCallable, Category = "PBRecomp")
+	void OnMessageReceived_8CEB195949D35CBB083AEB952880C378(UObject* ProxyObject);   // 26  KnockedDown
+	UFUNCTION(BlueprintCallable, Category = "PBRecomp")
+	void OnMessageReceived_109BF58F4AC67E46E7298CA2E5D589CD(UObject* ProxyObject);   // 387 Killed
+	UFUNCTION(BlueprintCallable, Category = "PBRecomp")
+	void OnMessageReceived_344674CF479EDABC82EDE6B1D88855E1(UObject* ProxyObject);   // 748 Rescued
+
+	void OnCharacterBeHitDown(APBCharacter* InPawn);
+	void OnCharacterBeKilled(APBCharacter* InPawn);
+	void OnCharacterBeRescued(APBCharacter* InPawn);
+	void TryToProhibitPlayersFromJoiningTheMatch();
+	void Get_Camp(APBPlayerState* InPlayerStateLeft, APBPlayerState* InPlayerStateRight, EPBCamp& OutCamp);
+	void ExecuteUbergraph_PBGameState_Purge_BP(int32 EntryPoint);
+};

@@ -2669,6 +2669,104 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 						}
 						if (!bCapGSOK) ++Fail;
 					}
+					// --- APBGameState_Purge_BP_C (bp-a r41: unblocked by the PR#6 GES event bus; entries
+					// 1149/1109/26/387/748; 3x GES listener registration + typed payload -> Purge sounds) ---
+					{
+						bool bPurgeOK = false;
+						APBGameState_Purge_BP_C* PUR = W->SpawnActor<APBGameState_Purge_BP_C>();
+						if (PUR)
+						{
+							// base 1296/1401 dereference PBGameplayEventManager unguarded (same as the
+							// Rush/Capture blocks): provide the fixture manager before the round events.
+							UPBGameplayEventManager* PurgEM = NewObject<UPBGameplayEventManager>(PUR);
+							PUR->PBGameplayEventManager = PurgEM;
+							// RoundHasStarted: parent call + TryToProhibit + 3x GES listener registration
+							GPBRecompGESRegisterCalls = 0;
+							GPBRecompGESDeliverCalls = 0;
+							GPBRecompGESPayloadCalls = 0;
+							GPBRecompAttachedSoundCalls = 0;
+							GPBRecompLastAttachedSoundEvent = NAME_None;
+							PUR->K2_RoundHasStarted();
+							const bool bStarted3 = (GPBRecompGESRegisterCalls == 3)
+								&& (GPBRecompGESListenCalls >= 3) && (GPBRecompGESActivateCalls >= 3);
+							// RoundHasEnded: parent call only -> no listener, no sound, no delivery
+							PUR->K2_RoundHasEnded();
+							const bool bEndedQuiet = (GPBRecompGESDeliverCalls == 0) && (GPBRecompAttachedSoundCalls == 0);
+
+							// victim + local player states (same camp = Friend) so the sound rule passes.
+							// The smoke world has no GameInstance attached on purpose (dozens of other
+							// baseline asserts rely on null-resolved subsystems/GetPlayerController), so
+							// this block attaches a fresh GI+LocalPlayer+PC for the sound-leg exercise and
+							// restores the null-GI baseline right before leaving the block.
+							FString PurgeLPError;
+							UPB_GameInstance_C* PurgeGI = NewObject<UPB_GameInstance_C>(GEngine);
+							ULocalPlayer* PurgeLP = PurgeGI ? PurgeGI->CreateLocalPlayer(0, PurgeLPError, /*bSpawnPlayerController*/false) : nullptr;
+							APlayerController_BP_C* PurgePCL = W->SpawnActor<APlayerController_BP_C>();
+							if (PurgePCL && PurgeLP)
+							{
+								PurgePCL->SetPlayer(PurgeLP);
+							}
+							UGameInstance* PrevPurgeGI = W->GetGameInstance();
+							W->SetGameInstance(PurgeGI);
+							APBCharacter* Victim = NewObject<APBCharacter>(GetTransientPackage());
+							APBPlayerState* PSVictim = NewObject<APBPlayerState>(GetTransientPackage());
+							APBPlayerState* PSLocal = NewObject<APBPlayerState>(GetTransientPackage());
+							PSVictim->MyCampID = 1;
+							PSLocal->MyCampID = 1;
+							APlayerController* PurgePC = UGameplayStatics::GetPlayerController(PUR, 0);
+							const bool bPurgePC = (PurgePC == PurgePCL) && (PurgePC != nullptr);
+							if (PurgePC)
+							{
+								PurgePC->PlayerState = PSLocal;   // AController::PlayerState is public (APawn's is private -> SetPlayerState)
+							}
+							if (Victim)
+							{
+								Victim->SetPlayerState(PSVictim);
+							}
+							// Killed: broadcast through the GES bus -> AddDynamic handler -> typed payload -> sound
+							FPBGameplayEventParam_CharacterBeKilled PK;
+							PK.BeKilledCharacter = Victim;
+							UGESEventManager::BroadcastGameplayEventPayload(PUR, PBRecompGESTag(TEXT("Event.Character.Killed")), EGESEventRole::Server, PK);
+							const bool bKilledChain = bPurgePC && (GPBRecompGESDeliverCalls == 1) && (GPBRecompGESPayloadCalls == 1)
+								&& (GPBRecompAttachedSoundCalls == 1)
+								&& GPBRecompLastAttachedSoundEvent == FName(TEXT("BeKilled_Purge"))
+								&& GPBRecompLastAttachedSoundGroup == FName(TEXT("Purge"));
+							// KnockedDown: victim without player state -> null-camp Neutral guard -> no sound
+							APBCharacter* Victim2 = NewObject<APBCharacter>(GetTransientPackage());
+							FPBGameplayEventParam_CharacterBeDisabled PD;
+							PD.BeDisabledCharacter = Victim2;
+							UGESEventManager::BroadcastGameplayEventPayload(PUR, PBRecompGESTag(TEXT("Event.Character.KnockedDown")), EGESEventRole::Server, PD);
+							const bool bHitDownGuard = (GPBRecompGESDeliverCalls == 2) && (GPBRecompAttachedSoundCalls == 1);
+							// Rescued: PSVictim player state -> full chain -> "BeRescued_Purge"
+							FPBGameplayEventParam_CharacterBeRescued PR;
+							PR.BeRescuedCharacter = Victim;
+							UGESEventManager::BroadcastGameplayEventPayload(PUR, PBRecompGESTag(TEXT("Event.Character.Rescued")), EGESEventRole::Server, PR);
+							const bool bRescuedChain = (GPBRecompGESDeliverCalls == 3) && (GPBRecompGESPayloadCalls == 3)
+								&& (GPBRecompAttachedSoundCalls == 2)
+								&& GPBRecompLastAttachedSoundEvent == FName(TEXT("BeRescued_Purge"));
+							// wrong-payload-type broadcast on a matching tag -> delivery but no sound change
+							FPBGameplayEventParam_CharacterBeRescued PR2;
+							PR2.BeRescuedCharacter = nullptr;
+							UGESEventManager::BroadcastGameplayEventPayload(PUR, PBRecompGESTag(TEXT("Event.Character.Killed")), EGESEventRole::Server, PR2);
+							const bool bTagFilter = (GPBRecompGESDeliverCalls == 4) && (GPBRecompGESPayloadCalls == 4)
+								&& (GPBRecompAttachedSoundCalls == 2);
+							// TryToProhibit (Purge variant): IsServer false in the smoke world -> dormant
+							PUR->TryToProhibitPlayersFromJoiningTheMatch();
+							const bool bProhibitDormant = (GPBRecompGESDeliverCalls == 4) && (GPBRecompAttachedSoundCalls == 2);
+
+							// restore the null-GI baseline before the later assertion groups run
+							W->SetGameInstance(PrevPurgeGI);
+							if (PurgePCL)
+							{
+								PurgePCL->Destroy();
+							}
+							bPurgeOK = bStarted3 && bEndedQuiet && bKilledChain && bHitDownGuard && bRescuedChain && bTagFilter && bProhibitDormant;
+							Out += FString::Printf(TEXT("WORLD bp-a GameState_Purge started3=%d ended-quiet=%d killed-chain(pc=%d)=%d hitdown-camp-guard=%d rescued-chain=%d tag-filter=%d prohibit-dormant=%d (want all 1)\n"),
+								bStarted3 ? 1 : 0, bEndedQuiet ? 1 : 0, bPurgePC ? 1 : 0, bKilledChain ? 1 : 0, bHitDownGuard ? 1 : 0,
+								bRescuedChain ? 1 : 0, bTagFilter ? 1 : 0, bProhibitDormant ? 1 : 0);
+						}
+						if (!bPurgeOK) ++Fail;
+					}
 				}
 				// ===== end bp-a assertions =====
 				

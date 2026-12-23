@@ -1,4 +1,4 @@
-﻿// bp-a (task-9): BP GameState children group 1 + the native surface they call.
+// bp-a (task-9): BP GameState children group 1 + the native surface they call.
 // Translated from RE/out/bp-a_work/offs2/conv_PBGameState_Rush_BP_C.txt.
 #include "PBCoreRecompGameStateChildren.h"
 
@@ -1020,4 +1020,280 @@ L_2303:
 
 L_2327:
 	return;
+}
+
+
+// =============================================================================================
+// APBGameState_Purge_BP_C (parent PBGameState_BP_C; 7 bytecode functions).
+// Source: Online/GameState/PBGameState_Purge_BP.uasset (offs2/conv_PBGameState_Purge_BP_C.txt).
+// GES backend: PR#6 per-world bus (PBRecompGES.h/PBRecompGES.cpp) -- ListenForGameplayEvent +
+// OnMessageReceived.AddDynamic + typed template GetPayload.
+// =============================================================================================
+namespace
+{
+	// same route as PBCoreRecompGameStateBP.cpp PBGetModeRuleSettingState: GameMode -> ModeRuleSetting,
+	// falling back to the smoke fixture (no GameMode in the commandlet world).
+	FPBModeRuleSetting PBGetModeRuleSettingStatePurge(const UObject* WorldContextObject)
+	{
+		if (WorldContextObject)
+		{
+			if (APBGameMode* GM = Cast<APBGameMode>(UGameplayStatics::GetGameMode(WorldContextObject)))
+			{
+				return GM->GetModeRuleSetting();
+			}
+		}
+		if (GPBRecompModeRuleSettingFixtureSet)
+		{
+			return GPBRecompModeRuleSettingFixture;
+		}
+		return FPBModeRuleSetting();
+	}
+
+	// Purge OnCharacterBe* shared guard chain (three identical 507-byte bodies, sound names differ):
+	//   IsValid(InPawn) -> InPawn->PlayerState != GetPlayerController(this,0)->PlayerState
+	//   -> Get_Camp(Local, LocalPC's) == Friend(0) -> !IsDedicatedServer -> PC root -> attached sound.
+	// BP VM reads through a null context object are guarded (return null); the port mirrors that.
+	void PBPurgePlayCharacterStateSound(UObject* Context, APBCharacter* InPawn, FName SoundEventID)
+	{
+		if (!IsValid(InPawn))
+		{
+			return;
+		}
+		APBPlayerState* LocalPlayerState = Cast<APBPlayerState>(InPawn->GetPlayerState());
+		APlayerController* LocalPC = UGameplayStatics::GetPlayerController(Context, 0);
+		APlayerState* PCPlayerState = LocalPC ? LocalPC->PlayerState : nullptr;
+		if (!(LocalPlayerState != PCPlayerState))
+		{
+			return;   // NotEqual_ObjectObject false -> same (or both null) player state -> skip
+		}
+		EPBCamp CallFunc_Get_Camp_OutCamp = EPBCamp::Friend;
+		if (APBGameState_Purge_BP_C* GS = Cast<APBGameState_Purge_BP_C>(Context))
+		{
+			GS->Get_Camp(LocalPlayerState, Cast<APBPlayerState>(PCPlayerState), CallFunc_Get_Camp_OutCamp);
+		}
+		if ((uint8)CallFunc_Get_Camp_OutCamp != 0)
+		{
+			return;   // K2Node_SwitchEnum: only Friend (== 0) continues
+		}
+		if (UKismetSystemLibrary::IsDedicatedServer(Context))
+		{
+			return;
+		}
+		APlayerController* CallFunc_GetPlayerController_ReturnValue = UGameplayStatics::GetPlayerController(Context, 0);
+		USceneComponent* CallFunc_K2_GetRootComponent_ReturnValue = CallFunc_GetPlayerController_ReturnValue
+			? CallFunc_GetPlayerController_ReturnValue->K2_GetRootComponent()
+			: nullptr;
+		UFL_PlaySoundFunction_C::TriggerEventInGameSoundAttached(SoundEventID, FName(TEXT("Purge")), CallFunc_K2_GetRootComponent_ReturnValue, EAttachLocation::KeepRelativeOffset, Context);
+	}
+}
+
+void APBGameState_Purge_BP_C::K2_RoundHasEnded()
+{
+	ExecuteUbergraph_PBGameState_Purge_BP(1149);
+}
+
+void APBGameState_Purge_BP_C::K2_RoundHasStarted()
+{
+	ExecuteUbergraph_PBGameState_Purge_BP(1109);
+}
+
+void APBGameState_Purge_BP_C::OnMessageReceived_8CEB195949D35CBB083AEB952880C378(UObject* ProxyObject)
+{
+	// KnockedDown payload handler (entry 26). The BP custom event stored (ProxyObject, ActualEvent);
+	// the PR#6 dynamic delegate carries the proxy only -> the actual tag is read back from the proxy.
+	K2Node_CustomEvent_ProxyObject_3 = Cast<UGESAsyncAction_ListenForGameplayEvent>(ProxyObject);
+	K2Node_CustomEvent_ActualEvent_3 = K2Node_CustomEvent_ProxyObject_3
+		? K2Node_CustomEvent_ProxyObject_3->GetReceivedTag()
+		: FGameplayTag();
+	ExecuteUbergraph_PBGameState_Purge_BP(26);
+}
+
+void APBGameState_Purge_BP_C::OnMessageReceived_109BF58F4AC67E46E7298CA2E5D589CD(UObject* ProxyObject)
+{
+	// Killed payload handler (entry 387)
+	K2Node_CustomEvent_ProxyObject_2 = Cast<UGESAsyncAction_ListenForGameplayEvent>(ProxyObject);
+	K2Node_CustomEvent_ActualEvent_2 = K2Node_CustomEvent_ProxyObject_2
+		? K2Node_CustomEvent_ProxyObject_2->GetReceivedTag()
+		: FGameplayTag();
+	ExecuteUbergraph_PBGameState_Purge_BP(387);
+}
+
+void APBGameState_Purge_BP_C::OnMessageReceived_344674CF479EDABC82EDE6B1D88855E1(UObject* ProxyObject)
+{
+	// Rescued payload handler (entry 748)
+	K2Node_CustomEvent_ProxyObject = Cast<UGESAsyncAction_ListenForGameplayEvent>(ProxyObject);
+	K2Node_CustomEvent_ActualEvent = K2Node_CustomEvent_ProxyObject
+		? K2Node_CustomEvent_ProxyObject->GetReceivedTag()
+		: FGameplayTag();
+	ExecuteUbergraph_PBGameState_Purge_BP(748);
+}
+
+void APBGameState_Purge_BP_C::OnCharacterBeHitDown(APBCharacter* InPawn)
+{
+	PBPurgePlayCharacterStateSound(this, InPawn, FName(TEXT("BeHitDown_Purge")));
+}
+
+void APBGameState_Purge_BP_C::OnCharacterBeKilled(APBCharacter* InPawn)
+{
+	PBPurgePlayCharacterStateSound(this, InPawn, FName(TEXT("BeKilled_Purge")));
+}
+
+void APBGameState_Purge_BP_C::OnCharacterBeRescued(APBCharacter* InPawn)
+{
+	PBPurgePlayCharacterStateSound(this, InPawn, FName(TEXT("BeRescued_Purge")));
+}
+
+void APBGameState_Purge_BP_C::TryToProhibitPlayersFromJoiningTheMatch()
+{
+	// Purge variant (638B): IsServer -> Array_Length(GetModeRuleSetting().RoundsRuleSetting)
+	// - CurrentRoundCount == 2 -> Prohibit_Players_from_Joining_the_Match() (direct call, no timer).
+	bool CallFunc_IsServer_ReturnValue = UKismetSystemLibrary::IsServer(this);
+	if (!(CallFunc_IsServer_ReturnValue))
+	{
+		return;   // goto L_240
+	}
+	FPBModeRuleSetting CallFunc_GetModeRuleSetting_ReturnValue = PBGetModeRuleSettingStatePurge(this);
+	int32 CallFunc_Array_Length_ReturnValue = CallFunc_GetModeRuleSetting_ReturnValue.RoundsRuleSetting.Num();
+	int32 CallFunc_Subtract_IntInt_ReturnValue = UKismetMathLibrary::Subtract_IntInt(CallFunc_Array_Length_ReturnValue, CurrentRoundCount);
+	bool CallFunc_EqualEqual_IntInt_ReturnValue = (CallFunc_Subtract_IntInt_ReturnValue == 2);
+	if (!(CallFunc_EqualEqual_IntInt_ReturnValue))
+	{
+		return;   // goto L_240
+	}
+	Prohibit_Players_from_Joining_the_Match();
+}
+
+void APBGameState_Purge_BP_C::Get_Camp(APBPlayerState* InPlayerStateLeft, APBPlayerState* InPlayerStateRight, EPBCamp& OutCamp)
+{
+	// BP: dyncast both sides to PBPlayerState (success pins unused) -> GetCampAttitude -> OutCamp.
+	APBPlayerState* K2Node_DynamicCast_AsPBPlayer_State = Cast<APBPlayerState>(InPlayerStateLeft);
+	APBPlayerState* K2Node_DynamicCast_AsPBPlayer_State_2 = Cast<APBPlayerState>(InPlayerStateRight);
+	OutCamp = UPBGameplayStatics::GetCampAttitude(K2Node_DynamicCast_AsPBPlayer_State, K2Node_DynamicCast_AsPBPlayer_State_2);
+}
+
+void APBGameState_Purge_BP_C::ExecuteUbergraph_PBGameState_Purge_BP(int32 EntryPoint)
+{
+	// BP temp payload structs (the ubergraph copies GetPayload results through Temp_struct_Variable*)
+	FPBGameplayEventParam_CharacterBeDisabled Temp_struct_Variable;
+	FPBGameplayEventParam_CharacterBeKilled Temp_struct_Variable_4;
+	FPBGameplayEventParam_CharacterBeRescued Temp_struct_Variable_7;
+	UGESAsyncAction_ListenForGameplayEvent* CallFunc_ListenForGameplayEvent_ReturnValue = nullptr;
+	UGESAsyncAction_ListenForGameplayEvent* CallFunc_ListenForGameplayEvent_ReturnValue_2 = nullptr;
+	UGESAsyncAction_ListenForGameplayEvent* CallFunc_ListenForGameplayEvent_ReturnValue_3 = nullptr;
+	bool CallFunc_IsValid_ReturnValue = false;
+	bool CallFunc_IsValid_ReturnValue_2 = false;
+	bool CallFunc_IsValid_ReturnValue_3 = false;
+	TArray<int32> FlowStack;
+	int32 FlowPC = EntryPoint;
+	FlowStack.Push(1154);
+	goto Dispatch;
+
+Dispatch:
+	switch (FlowPC)
+	{
+	case 15: goto L_15;
+	case 26: goto L_26;
+	case 183: goto L_183;
+	case 383:
+	case 387: goto L_383;      // entry 387 ~= region start 383 (k2conv pc rounding)
+	case 540:
+	case 544: goto L_540;
+	case 740:
+	case 748: goto L_740;
+	case 897:
+	case 905: goto L_897;
+	case 1097:
+	case 1109: goto L_1097;    // entry 1109 ~= region start 1097
+	case 1149: goto L_1149;
+	case 1154: return;
+	default:
+		if (FlowStack.Num() > 0) { FlowPC = FlowStack.Pop(); goto Dispatch; }
+		return;
+	}
+
+L_15:
+	// 15: K2_RoundHasEnded() -- parent implementation (the override entry 1149 lands here; a self call
+	// would recurse forever, so the bytecode target is the parent's UFunction).
+	APBGameState_BP_C::K2_RoundHasEnded();
+	if (FlowStack.Num() > 0) { FlowPC = FlowStack.Pop(); goto Dispatch; }
+	return;
+
+L_26:
+	// KnockedDown payload: ProxyObject->GetPayload(Disabled) -> OnCharacterBeHitDown(BeDisabledCharacter)
+	if (K2Node_CustomEvent_ProxyObject_3)
+	{
+		K2Node_CustomEvent_ProxyObject_3->GetPayload(Temp_struct_Variable);
+	}
+	OnCharacterBeHitDown(Temp_struct_Variable.BeDisabledCharacter);
+	if (FlowStack.Num() > 0) { FlowPC = FlowStack.Pop(); goto Dispatch; }
+	return;
+
+L_183:
+	// KnockedDown listener registration: ListenForGameplayEvent -> IsValid -> AddDynamic bind + Activate
+	CallFunc_ListenForGameplayEvent_ReturnValue = UGESAsyncAction_ListenForGameplayEvent::ListenForGameplayEvent(this, PBRecompGESTag(TEXT("Event.Character.KnockedDown")), true, true, true, nullptr, 0.0f, -1, EGESEventMatch::ExactMatch);
+	CallFunc_IsValid_ReturnValue = IsValid(CallFunc_ListenForGameplayEvent_ReturnValue);
+	if (!CallFunc_IsValid_ReturnValue) goto L_Pop183;
+	CallFunc_ListenForGameplayEvent_ReturnValue->OnMessageReceived.AddDynamic(this, &APBGameState_Purge_BP_C::OnMessageReceived_8CEB195949D35CBB083AEB952880C378);
+	CallFunc_ListenForGameplayEvent_ReturnValue->Activate();
+L_Pop183:
+	if (FlowStack.Num() > 0) { FlowPC = FlowStack.Pop(); goto Dispatch; }
+	return;
+
+L_383:
+	// Killed payload: ProxyObject->GetPayload(Killed) -> OnCharacterBeKilled(BeKilledCharacter)
+	if (K2Node_CustomEvent_ProxyObject_2)
+	{
+		K2Node_CustomEvent_ProxyObject_2->GetPayload(Temp_struct_Variable_4);
+	}
+	OnCharacterBeKilled(Temp_struct_Variable_4.BeKilledCharacter);
+	if (FlowStack.Num() > 0) { FlowPC = FlowStack.Pop(); goto Dispatch; }
+	return;
+
+L_540:
+	// Killed listener registration
+	CallFunc_ListenForGameplayEvent_ReturnValue_2 = UGESAsyncAction_ListenForGameplayEvent::ListenForGameplayEvent(this, PBRecompGESTag(TEXT("Event.Character.Killed")), true, true, true, nullptr, 0.0f, -1, EGESEventMatch::ExactMatch);
+	CallFunc_IsValid_ReturnValue_2 = IsValid(CallFunc_ListenForGameplayEvent_ReturnValue_2);
+	if (!CallFunc_IsValid_ReturnValue_2) goto L_Pop540;
+	CallFunc_ListenForGameplayEvent_ReturnValue_2->OnMessageReceived.AddDynamic(this, &APBGameState_Purge_BP_C::OnMessageReceived_109BF58F4AC67E46E7298CA2E5D589CD);
+	CallFunc_ListenForGameplayEvent_ReturnValue_2->Activate();
+L_Pop540:
+	if (FlowStack.Num() > 0) { FlowPC = FlowStack.Pop(); goto Dispatch; }
+	return;
+
+L_740:
+	// Rescued payload: ProxyObject->GetPayload(Rescued) -> OnCharacterBeRescued(BeRescuedCharacter)
+	if (K2Node_CustomEvent_ProxyObject)
+	{
+		K2Node_CustomEvent_ProxyObject->GetPayload(Temp_struct_Variable_7);
+	}
+	OnCharacterBeRescued(Temp_struct_Variable_7.BeRescuedCharacter);
+	if (FlowStack.Num() > 0) { FlowPC = FlowStack.Pop(); goto Dispatch; }
+	return;
+
+L_897:
+	// Rescued listener registration
+	CallFunc_ListenForGameplayEvent_ReturnValue_3 = UGESAsyncAction_ListenForGameplayEvent::ListenForGameplayEvent(this, PBRecompGESTag(TEXT("Event.Character.Rescued")), true, true, true, nullptr, 0.0f, -1, EGESEventMatch::ExactMatch);
+	CallFunc_IsValid_ReturnValue_3 = IsValid(CallFunc_ListenForGameplayEvent_ReturnValue_3);
+	if (!CallFunc_IsValid_ReturnValue_3) goto L_Pop897;
+	CallFunc_ListenForGameplayEvent_ReturnValue_3->OnMessageReceived.AddDynamic(this, &APBGameState_Purge_BP_C::OnMessageReceived_344674CF479EDABC82EDE6B1D88855E1);
+	CallFunc_ListenForGameplayEvent_ReturnValue_3->Activate();
+L_Pop897:
+	if (FlowStack.Num() > 0) { FlowPC = FlowStack.Pop(); goto Dispatch; }
+	return;
+
+L_1097:
+	// K2_RoundHasStarted body: parent call first, then register the three listeners via the pushed
+	// flow chain: Push(905 Rescued) / Push(544 Killed) / Push(183 KnockedDown) -> TryToProhibit ->
+	// Pop chain: 183 -> 544 -> 897 -> 1154 (return).
+	APBGameState_BP_C::K2_RoundHasStarted();
+	FlowStack.Push(905);
+	FlowStack.Push(544);
+	FlowStack.Push(183);
+	TryToProhibitPlayersFromJoiningTheMatch();
+	if (FlowStack.Num() > 0) { FlowPC = FlowStack.Pop(); goto Dispatch; }
+	return;
+
+L_1149:
+	// K2_RoundHasEnded entry lands in the tail -> goto L_15 (parent call + pop)
+	goto L_15;
 }
