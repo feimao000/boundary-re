@@ -85,7 +85,7 @@ def introspect():
                 continue
             if "play" in ln or "pie" in ln:
                 cands.append(n)
-        real = [n for n in cands if "simulate" not in n]
+        real = [n for n in cands if "simulate" not in n and n != "editor_end_play"]
         state["candidates"] = cands
         state["has_simulate"] = "editor_play_simulate" in cands
         state["real_trigger_api"] = real[0] if real else None
