@@ -1,8 +1,10 @@
 # pie_boot.py -- runs INSIDE the editor via [Python] +StartupScripts config injection
-# (exec(open(...).read()) -- UE 4.27 runs StartupScripts via ExecPythonCommand at python init).
-# Timeline: wait for Tutorial_Radar -> try real PIE API candidates -> 90s manual Play window
-# (log asks a watching human to press Play/Alt+P) -> editor_play_simulate fallback ->
-# PIE telemetry via PlayerController detection, simulate telemetry time-based ->
+# (exec(open(...).read()) -- UE 4.27 runs StartupScripts via ExecPythonCommand at python init,
+# which is BEFORE the first tick => EditorLevelLibrary etc. are delayed-cast and only appear
+# after FPyWrapperTypeReinstancer processes pending types a few ticks in. All access is lazy.)
+# Timeline: wait types -> wait Tutorial_Radar -> try real PIE API candidates -> 90s manual
+# Play window (log asks a watching human to press Play/Alt+P) -> editor_play_simulate
+# fallback -> PIE telemetry via PlayerController detection (simulate time-based) ->
 # HighResShot at PIE+12/32s (real PIE only) -> stop at PIE+45s -> QUIT_EDITOR -> failsafes.
 import json
 import os
@@ -18,20 +20,21 @@ TRIGGER_FLAG = "C:/PiePIE/pie_trigger.flag"
 def log(msg):
     try:
         unreal.log_warning(LOGPFX + " " + msg)
-    except Exception as e:
-        print(LOGPFX, "logfail", repr(e))
+    except Exception as ex:
+        print(LOGPFX, "logfail", repr(ex))
 
 
 def safe(name, fn, *a, **kw):
     try:
         return fn(*a, **kw)
-    except Exception as e:
-        log("ERR %s %r" % (name, e))
+    except Exception as ex:
+        log("ERR %s %r" % (name, ex))
         return None
 
 
 state = {
     "phase": "boot",
+    "introspected": False,
     "candidates": [],
     "real_trigger_api": None,
     "has_simulate": False,
@@ -53,6 +56,7 @@ state = {
     "map_ready_at": 0.0,
     "manual_window_until": 0.0,
     "last_log": 0.0,
+    "last_types_log": 0.0,
     "errors": [],
 }
 
@@ -61,37 +65,47 @@ def write_status():
     try:
         with open(STATUS_PATH, "w", encoding="utf-8") as f:
             json.dump(state, f, ensure_ascii=False)
-    except Exception as e:
-        log("ERR write_status %r" % e)
+    except Exception as ex:
+        log("ERR write_status %r" % ex)
 
 
-# ---- immediate introspection ----
-log("boot_entered engine=%s" % safe("ver", unreal.SystemLibrary.get_engine_version))
-cands = []
-try:
-    for n in dir(unreal.EditorLevelLibrary):
-        ln = n.lower()
-        if "replay" in ln:
-            continue
-        if "play" in ln or "pie" in ln:
-            cands.append(n)
-    real = [n for n in cands if "simulate" not in n]
-    state["candidates"] = cands
-    state["has_simulate"] = "editor_play_simulate" in cands
-    state["real_trigger_api"] = real[0] if real else None
-except Exception as e:
-    state["errors"].append(repr(e))
-    log("ERR introspect %r" % e)
-state["has_level_utils"] = hasattr(unreal, "EditorLevelUtils")
-log("candidates %s real=%s simulate=%s level_utils=%s" %
-    (cands, state["real_trigger_api"], state["has_simulate"], state["has_level_utils"]))
-log("MAP_WAITING (StartupScripts run before first tick; census deferred to map-ready)")
-write_status()
+def ell():
+    return getattr(unreal, "EditorLevelLibrary", None)
+
+
+def introspect():
+    e = ell()
+    if e is None:
+        return False
+    try:
+        cands = []
+        for n in dir(e):
+            ln = n.lower()
+            if "replay" in ln:
+                continue
+            if "play" in ln or "pie" in ln:
+                cands.append(n)
+        real = [n for n in cands if "simulate" not in n]
+        state["candidates"] = cands
+        state["has_simulate"] = "editor_play_simulate" in cands
+        state["real_trigger_api"] = real[0] if real else None
+        state["has_level_utils"] = hasattr(unreal, "EditorLevelUtils")
+        state["introspected"] = True
+        log("candidates %s real=%s simulate=%s level_utils=%s" %
+            (cands, state["real_trigger_api"], state["has_simulate"], state["has_level_utils"]))
+        return True
+    except Exception as ex:
+        state["errors"].append(repr(ex))
+        log("ERR introspect %r" % ex)
+        return False
 
 
 def do_census():
+    e = ell()
+    if e is None:
+        return
     try:
-        actors = unreal.EditorLevelLibrary.get_all_level_actors()
+        actors = e.get_all_level_actors()
         names = {}
         for act in actors:
             cn = act.get_class().get_name()
@@ -103,8 +117,8 @@ def do_census():
         log("census_detail %s" % top)
         state["player_starts"] = [a.get_path_name() for a in actors if a.get_class().get_name() == "PlayerStart"]
         log("player_starts %s" % state["player_starts"])
-    except Exception as e:
-        log("ERR census %r" % e)
+    except Exception as ex:
+        log("ERR census %r" % ex)
 
 
 def shot(tag):
@@ -117,14 +131,17 @@ def shot(tag):
 
 
 def trigger(name):
+    e = ell()
+    if e is None:
+        return False
     state["trigger_api"] = name
     state["triggered"] = True
     log("TRIGGER_TRY %s" % name)
     try:
         if name == "editor_play_simulate":
-            unreal.EditorLevelLibrary.editor_play_simulate()
+            e.editor_play_simulate()
         else:
-            getattr(unreal.EditorLevelLibrary, name)()
+            getattr(e, name)()
         state["sim_entered_at"] = time.time()
         if name == "editor_play_simulate":
             state["mode"] = "simulate"
@@ -132,8 +149,8 @@ def trigger(name):
         else:
             log("TRIGGER_OK %s (awaiting PIE world)" % name)
         return True
-    except Exception as e:
-        log("TRIGGER_FAIL %s %r" % (name, e))
+    except Exception as ex:
+        log("TRIGGER_FAIL %s %r" % (name, ex))
         state["triggered"] = False
         return False
 
@@ -141,10 +158,20 @@ def trigger(name):
 def tick():
     t = time.time() - T0
 
-    # ---- phase: map ready? ----
+    # ---- phase 0: delayed python types ----
+    if not state["introspected"]:
+        if not introspect():
+            if t - state["last_types_log"] >= 10.0:
+                state["last_types_log"] = t
+                log("TYPES_PENDING T+%.0fs (EditorLevelLibrary not generated yet)" % t)
+            write_status()
+            return
+
+    # ---- phase 1: map ready? ----
     if not state["map_ready"]:
+        e = ell()
         try:
-            w = unreal.EditorLevelLibrary.get_editor_world()
+            w = e.get_editor_world()
             pn = w.get_path_name() if w else ""
             state["map_now"] = pn
             if "Tutorial_Radar" in pn:
@@ -157,15 +184,14 @@ def tick():
                     log("REAL_API_AVAILABLE %s -- will trigger at map_ready+3s" % state["real_trigger_api"])
                 else:
                     log("NO_PY_REAL_TRIGGER -- MANUAL PLAY WINDOW OPEN (press Play button or Alt+P NOW; auto-simulate in 90s)")
-        except Exception as e:
-            log("ERR world_poll %r" % e)
-        if int(t) % 5 == 0 and t - state["last_log"] >= 4.5:
-            state["last_log"] = t
-            log("MAP_WAITING T+%.0fs current=%s" % (t, state.get("map_now")))
+        except Exception as ex:
+            if t - state["last_log"] >= 4.5:
+                state["last_log"] = t
+                log("MAP_WAITING T+%.0fs current=%s err=%r" % (t, state.get("map_now"), ex))
         write_status()
         return
 
-    # ---- phase: trigger ----
+    # ---- phase 2: trigger ----
     if not state["triggered"]:
         if state["real_trigger_api"] and time.time() >= state["map_ready_at"] + 3.0:
             trigger(state["real_trigger_api"])
@@ -175,44 +201,43 @@ def tick():
                     want = open(TRIGGER_FLAG, encoding="utf-8").read().strip()
                 except OSError:
                     want = ""
-                if want == "SIMULATE" or want:
+                if want:
                     try:
                         os.remove(TRIGGER_FLAG)
                     except OSError:
                         pass
-                    if want in ("SIMULATE", "editor_play_simulate"):
-                        trigger("editor_play_simulate")
-                    else:
-                        trigger(want)
+                    trigger(want if want != "SIMULATE" else "editor_play_simulate")
             if not state["triggered"] and time.time() > state["manual_window_until"]:
                 log("MANUAL_WINDOW_EXPIRED -- simulate fallback")
                 trigger("editor_play_simulate")
 
-    # ---- phase: PIE telemetry (real PIE => PlayerController appears in GWorld) ----
+    # ---- phase 3: PIE telemetry ----
     if state["triggered"]:
-        pc = safe("gpc", unreal.GameplayStatics.get_player_controller, None, 0)
+        gs = getattr(unreal, "GameplayStatics", None)
+        pc = safe("gpc", gs.get_player_controller, None, 0) if gs else None
         if pc is not None and not state["pie_entered"]:
             state["pie_entered"] = True
             state["mode"] = "pie"
             state["pie_entered_at"] = time.time()
             state["pc_class"] = pc.get_class().get_name()
             log("PIE_ENTERED T+%.1fs pc=%s trigger=%s" % (t, state["pc_class"], state["trigger_api"]))
-            gm = safe("gm", unreal.GameplayStatics.get_game_mode, None)
+            gm = safe("gm", gs.get_game_mode, None)
             state["gamemode_class"] = gm.get_class().get_name() if gm else None
             log("gamemode %s" % state["gamemode_class"])
         elif pc is not None:
             pe = time.time() - state["pie_entered_at"]
             if pe >= state["next_alive_mark"]:
-                log("PIE_ALIVE_%ds" % state["next_alive_mark"])
-                state["alive_marks"].append(state["next_alive_mark"])
-                if state["next_alive_mark"] in (10, 30):
-                    log("PIE_SURVIVED_%ds" % state["next_alive_mark"])
-                    shot(state["next_alive_mark"])
-                if state["next_alive_mark"] == 10:
-                    pawn = safe("pawn", unreal.GameplayStatics.get_player_pawn, None, 0)
+                mark = state["next_alive_mark"]
+                log("PIE_ALIVE_%ds" % mark)
+                state["alive_marks"].append(mark)
+                if mark in (10, 30):
+                    log("PIE_SURVIVED_%ds" % mark)
+                    shot(mark)
+                if mark == 10:
+                    pawn = safe("pawn", gs.get_player_pawn, None, 0)
                     state["pawn_class"] = pawn.get_class().get_name() if pawn else "NONE_at_10s"
                     log("pawn %s" % state["pawn_class"])
-                state["next_alive_mark"] += 10
+                state["next_alive_mark"] = mark + 10
             if pe >= 45 and not state["pie_stopped"]:
                 state["pie_stopped"] = True
                 log("PIE_STOP_REQUESTED")
@@ -249,12 +274,13 @@ def tick():
                 state["quit_requested"] = True
                 log("FAILSAFE_QUIT_global_360s")
                 safe("quit_editor", unreal.SystemLibrary.quit_editor)
-        write_status()
+    write_status()
 
 
+log("boot_entered engine=%s" % safe("ver", unreal.SystemLibrary.get_engine_version))
 if hasattr(unreal, "register_slate_post_tick_callback"):
     H = unreal.register_slate_post_tick_callback(tick)
-    log("slate_registered %s phase=waiting_map" % H)
+    log("slate_registered %s phase=waiting_types" % H)
     log("READY_FOR_TRIGGER")
 else:
     log("FATAL no slate callback API")
