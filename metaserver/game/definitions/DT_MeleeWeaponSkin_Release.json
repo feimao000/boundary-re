@@ -1,0 +1,18 @@
+[
+  {
+    "Type": "DataTable",
+    "Name": "DT_MeleeWeaponSkin_Release",
+    "Class": "UScriptClass'DataTable'",
+    "Properties": {
+      "RowStruct": {
+        "ObjectName": "ScriptStruct'PBMeleeSkinRow'",
+        "ObjectPath": "/Script/ProjectBoundary"
+      }
+    },
+    "Rows": {
+      "1": {
+        "Description": "NSLOCTEXT(\"\", \"86A6AB5544BAB35CF366C890CAAE213C\", \"SkinTest\")"
+      }
+    }
+  }
+]

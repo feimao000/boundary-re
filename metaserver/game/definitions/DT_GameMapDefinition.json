@@ -1,0 +1,167 @@
+[
+  {
+    "Type": "DataTable",
+    "Name": "DT_GameMapDefinition",
+    "Class": "UScriptClass'DataTable'",
+    "Properties": {
+      "RowStruct": {
+        "ObjectName": "ScriptStruct'PBGameMapDefinitionRow'",
+        "ObjectPath": "/Script/ProjectBoundary"
+      }
+    },
+    "Rows": {
+      "OSS_PSX": {
+        "MapDescription": "",
+        "Image": "/Game/UI/Menu/Widgets/Loadout_V1/UI_CustomData/MapImg/findgame_oss_psx.findgame_oss_psx",
+        "BackgroundImage": "/Game/UI/Menu/Widgets/Loadout_V1/UI_CustomData/MapImg/oss_psx.oss_psx",
+        "SelectImage": "/Game/UI/Menu/Widgets/Loadout_V1/UI_CustomData/MapImg/vote_oss_psx.vote_oss_psx",
+        "ID": "1",
+        "Map": "None"
+      },
+      "GangesRiver": {
+        "MapDescription": "",
+        "Image": "/Game/UI/Menu/Widgets/Loadout_V1/UI_CustomData/MapImg/findgame_gangesRiver.findgame_gangesRiver",
+        "BackgroundImage": "/Game/UI/Menu/Widgets/Loadout_V1/UI_CustomData/MapImg/gangesRiver.gangesRiver",
+        "SelectImage": "/Game/UI/Menu/Widgets/Loadout_V1/UI_CustomData/MapImg/vote_gangesRiver.vote_gangesRiver",
+        "ID": "2",
+        "Map": "/Game/Maps/EA/Domination/GangesRiver/GangesRiver.GangesRiver"
+      },
+      "Oriolus": {
+        "MapDescription": "",
+        "Image": "/Game/UI/Menu/Widgets/Loadout_V1/UI_CustomData/MapImg/findgame_Oriolus.findgame_Oriolus",
+        "BackgroundImage": "/Game/UI/Menu/Widgets/Loadout_V1/UI_CustomData/MapImg/Oriolus.Oriolus",
+        "SelectImage": "/Game/UI/Menu/Widgets/Loadout_V1/UI_CustomData/MapImg/vote_Oriolus.vote_Oriolus",
+        "ID": "5",
+        "Map": "/Game/Maps/EA/Domination/Oriolus/Oriolus.Oriolus"
+      },
+      "Wreckage": {
+        "MapDescription": "",
+        "Image": "/Game/UI/Menu/Widgets/Loadout_V1/UI_CustomData/MapImg/findgame_Wreckage.findgame_Wreckage",
+        "BackgroundImage": "/Game/UI/Menu/Widgets/Loadout_V1/UI_CustomData/MapImg/wreckage.wreckage",
+        "SelectImage": "/Game/UI/Menu/Widgets/Loadout_V1/UI_CustomData/MapImg/Vote_Wreckage.Vote_Wreckage",
+        "ID": "13",
+        "Map": "None"
+      },
+      "GRiver_old": {
+        "MapDescription": "",
+        "Image": "/Game/UI/Menu/Widgets/Loadout_V1/UI_CustomData/MapImg/findgame_GangesRiver_Phase_I.findgame_GangesRiver_Phase_I",
+        "BackgroundImage": "/Game/UI/Menu/Widgets/Loadout_V1/UI_CustomData/MapImg/GRiverOld.GRiverOld",
+        "SelectImage": "/Game/UI/Menu/Widgets/Loadout_V1/UI_CustomData/MapImg/vote_GangesRiver_Phase_I.vote_GangesRiver_Phase_I",
+        "ID": "14",
+        "Map": "None"
+      },
+      "farmland1": {
+        "MapDescription": "",
+        "Image": "/Game/UI/Menu/Widgets/Loadout_V1/UI_CustomData/MapImg/findgame_Farmland.findgame_Farmland",
+        "BackgroundImage": "/Game/UI/Menu/Widgets/Loadout_V1/UI_CustomData/MapImg/farmland.farmland",
+        "SelectImage": "/Game/UI/Menu/Widgets/Loadout_V1/UI_CustomData/MapImg/vote_Farmland.vote_Farmland",
+        "ID": "15",
+        "Map": "None"
+      },
+      "GRphase1": {
+        "MapDescription": "",
+        "Image": "/Game/UI/Menu/Widgets/Loadout_V1/UI_CustomData/MapImg/findgame_GangesRiver_Phase_I.findgame_GangesRiver_Phase_I",
+        "BackgroundImage": "/Game/UI/Menu/Widgets/Loadout_V1/UI_CustomData/MapImg/Phase1.Phase1",
+        "SelectImage": "/Game/UI/Menu/Widgets/Loadout_V1/UI_CustomData/MapImg/vote_GangesRiver_Phase_I.vote_GangesRiver_Phase_I",
+        "ID": "16",
+        "Map": "None"
+      },
+      "warehouse": {
+        "MapDescription": "",
+        "Image": "None",
+        "BackgroundImage": "/Game/UI/Menu/Widgets/Loadout_V1/UI_CustomData/MapImg/warehouse.warehouse",
+        "SelectImage": "None",
+        "ID": "17",
+        "Map": "None"
+      },
+      "Farm": {
+        "MapDescription": "",
+        "Image": "None",
+        "BackgroundImage": "/Game/UI/Menu/Widgets/Loadout_V1/UI_CustomData/MapImg/Minifarm.Minifarm",
+        "SelectImage": "None",
+        "ID": "18",
+        "Map": "None"
+      },
+      "CircularX_Ran": {
+        "MapDescription": "",
+        "Image": "None",
+        "BackgroundImage": "/Game/UI/Menu/Widgets/Loadout_V1/UI_CustomData/MapImg/Tex_CircularLoading.Tex_CircularLoading",
+        "SelectImage": "None",
+        "ID": "19",
+        "Map": "None"
+      },
+      "SpaceHotel": {
+        "MapDescription": "",
+        "Image": "None",
+        "BackgroundImage": "/Game/UI/Menu/Widgets/Loadout_V1/UI_CustomData/MapImg/SpaceHotel.SpaceHotel",
+        "SelectImage": "None",
+        "ID": "20",
+        "Map": "None"
+      },
+      "CircularX": {
+        "MapDescription": "",
+        "Image": "None",
+        "BackgroundImage": "None",
+        "SelectImage": "None",
+        "ID": "0",
+        "Map": "None"
+      },
+      "MiniFarm": {
+        "MapDescription": "",
+        "Image": "None",
+        "BackgroundImage": "None",
+        "SelectImage": "None",
+        "ID": "0",
+        "Map": "None"
+      },
+      "OSS": {
+        "MapDescription": "",
+        "Image": "None",
+        "BackgroundImage": "None",
+        "SelectImage": "None",
+        "ID": "0",
+        "Map": "None"
+      },
+      "DataCenterWB": {
+        "MapDescription": "",
+        "Image": "None",
+        "BackgroundImage": "None",
+        "SelectImage": "None",
+        "ID": "0",
+        "Map": "None"
+      },
+      "RelayStation": {
+        "MapDescription": "",
+        "Image": "None",
+        "BackgroundImage": "None",
+        "SelectImage": "None",
+        "ID": "0",
+        "Map": "None"
+      },
+      "Museum": {
+        "MapDescription": "",
+        "Image": "None",
+        "BackgroundImage": "None",
+        "SelectImage": "None",
+        "ID": "0",
+        "Map": "None"
+      },
+      "DataCenter": {
+        "MapDescription": "",
+        "Image": "None",
+        "BackgroundImage": "None",
+        "SelectImage": "None",
+        "ID": "0",
+        "Map": "None"
+      },
+      "Dusty": {
+        "MapDescription": "",
+        "Image": "None",
+        "BackgroundImage": "None",
+        "SelectImage": "None",
+        "ID": "0",
+        "Map": "None"
+      }
+    }
+  }
+]

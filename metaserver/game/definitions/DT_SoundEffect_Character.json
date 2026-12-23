@@ -1,0 +1,279 @@
+[
+  {
+    "Type": "DataTable",
+    "Name": "DT_SoundEffect_Character",
+    "Class": "UScriptClass'DataTable'",
+    "Properties": {
+      "RowStruct": {
+        "ObjectName": "ScriptStruct'PBSoundEffect_Character'",
+        "ObjectPath": "/Script/ProjectBoundary"
+      }
+    },
+    "Rows": {
+      "aHalfHealthBreath_Assault": {
+        "Sound": "/Game/Sounds/sfx/Character/S_Player_Half_Health_Breath_Assault.S_Player_Half_Health_Breath_Assault",
+        "Type": "HalfHealth_Breath"
+      },
+      "aHalfHealthBreath_Assassin": {
+        "Sound": "/Game/Sounds/sfx/Character/S_Player_Half_Health_Breath_Assassin.S_Player_Half_Health_Breath_Assassin",
+        "Type": "HalfHealth_Breath"
+      },
+      "aHalfHealthBreath_Medic": {
+        "Sound": "/Game/Sounds/sfx/Character/S_Player_Half_Health_Breath_Medic.S_Player_Half_Health_Breath_Medic",
+        "Type": "HalfHealth_Breath"
+      },
+      "aHalfHealthBreath_Recon": {
+        "Sound": "/Game/Sounds/sfx/Character/S_Player_Half_Health_Breath_Recon.S_Player_Half_Health_Breath_Recon",
+        "Type": "HalfHealth_Breath"
+      },
+      "aHalfHealthBreath_Sniper": {
+        "Sound": "/Game/Sounds/sfx/Character/S_Player_Half_Health_Breath_Sniper.S_Player_Half_Health_Breath_Sniper",
+        "Type": "HalfHealth_Breath"
+      },
+      "aHalfHealthBreath_Tank": {
+        "Sound": "/Game/Sounds/sfx/Character/S_Player_Half_Health_Breath_Tank.S_Player_Half_Health_Breath_Tank",
+        "Type": "HalfHealth_Breath"
+      },
+      "HalfHealthHeartBeat_Assault": {
+        "Sound": "/Game/Sounds/sfx/Character/S_Player_Half_Health_Heartbeat.S_Player_Half_Health_Heartbeat",
+        "Type": "HalfHealth_HeartBeat"
+      },
+      "HalfHealthHeartBeat_Assassin": {
+        "Sound": "/Game/Sounds/sfx/Character/S_Player_Half_Health_Heartbeat.S_Player_Half_Health_Heartbeat",
+        "Type": "HalfHealth_HeartBeat"
+      },
+      "HalfHealthHeartBeat_Medic": {
+        "Sound": "/Game/Sounds/sfx/Character/S_Player_Half_Health_Heartbeat.S_Player_Half_Health_Heartbeat",
+        "Type": "HalfHealth_HeartBeat"
+      },
+      "HalfHealthHeartBeat_Recon": {
+        "Sound": "/Game/Sounds/sfx/Character/S_Player_Half_Health_Heartbeat.S_Player_Half_Health_Heartbeat",
+        "Type": "HalfHealth_HeartBeat"
+      },
+      "HalfHealthHeartBeat_Sniper": {
+        "Sound": "/Game/Sounds/sfx/Character/S_Player_Half_Health_Heartbeat.S_Player_Half_Health_Heartbeat",
+        "Type": "HalfHealth_HeartBeat"
+      },
+      "HalfHealthHeartBeat_Tank": {
+        "Sound": "/Game/Sounds/sfx/Character/S_Player_Half_Health_Heartbeat.S_Player_Half_Health_Heartbeat",
+        "Type": "HalfHealth_HeartBeat"
+      },
+      "AirLeaking": {
+        "Sound": "/Game/Sounds/sfx/Character/S_Char_Behit_AirLeak.S_Char_Behit_AirLeak",
+        "Type": "AirLeaking"
+      },
+      "ZeroHealth": {
+        "Sound": "/Game/Sounds/sfx/State/S_Char_Dead.S_Char_Dead",
+        "Type": "ZeroHealth"
+      },
+      "BeHit_Face": {
+        "Sound": "/Game/Sounds/sfx/Character/S_Player_Be_Hit_Face.S_Player_Be_Hit_Face",
+        "Type": "BeHit"
+      },
+      "BeHit_Head": {
+        "Sound": "/Game/Sounds/sfx/Character/S_Player_Be_Hit_Helmet.S_Player_Be_Hit_Helmet",
+        "Type": "BeHit"
+      },
+      "BeHit_Foot": {
+        "Sound": "/Game/Sounds/sfx/Character/S_Player_Be_Hit_Flesh.S_Player_Be_Hit_Flesh",
+        "Type": "BeHit"
+      },
+      "BeHit_Pelvis": {
+        "Sound": "/Game/Sounds/sfx/Character/S_Player_Be_Hit_Flesh.S_Player_Be_Hit_Flesh",
+        "Type": "BeHit"
+      },
+      "BeHit_Body": {
+        "Sound": "/Game/Sounds/sfx/Character/S_Player_Be_Hit_Flesh.S_Player_Be_Hit_Flesh",
+        "Type": "BeHit"
+      },
+      "BeHit_Chest": {
+        "Sound": "/Game/Sounds/sfx/Character/S_Player_Be_Hit_Chest.S_Player_Be_Hit_Chest",
+        "Type": "BeHit"
+      },
+      "BeHit_Tripe": {
+        "Sound": "/Game/Sounds/sfx/Character/S_Player_Be_Hit_Chest.S_Player_Be_Hit_Chest",
+        "Type": "BeHit"
+      },
+      "BeHit_Hip": {
+        "Sound": "/Game/Sounds/sfx/Character/S_Player_Be_Hit_Flesh.S_Player_Be_Hit_Flesh",
+        "Type": "BeHit"
+      },
+      "BeHit_UpperArm": {
+        "Sound": "/Game/Sounds/sfx/Character/S_Player_Be_Hit_Flesh.S_Player_Be_Hit_Flesh",
+        "Type": "BeHit"
+      },
+      "BeHit_ForeArm": {
+        "Sound": "/Game/Sounds/sfx/Character/S_Player_Be_Hit_Flesh.S_Player_Be_Hit_Flesh",
+        "Type": "BeHit"
+      },
+      "BeHit_Hand": {
+        "Sound": "/Game/Sounds/sfx/Character/S_Player_Be_Hit_Flesh.S_Player_Be_Hit_Flesh",
+        "Type": "BeHit"
+      },
+      "BeHit_Thigh": {
+        "Sound": "/Game/Sounds/sfx/Character/S_Player_Be_Hit_Flesh.S_Player_Be_Hit_Flesh",
+        "Type": "BeHit"
+      },
+      "BeHit_Shank": {
+        "Sound": "/Game/Sounds/sfx/Character/S_Player_Be_Hit_Flesh.S_Player_Be_Hit_Flesh",
+        "Type": "BeHit"
+      },
+      "MoveNormal_Forward": {
+        "Sound": "/Game/Sounds/sfx/player/movement/S_player_Move_Normal_Forward.S_player_Move_Normal_Forward",
+        "Type": "Move_Normal"
+      },
+      "MoveNormal_Back": {
+        "Sound": "/Game/Sounds/sfx/player/movement/S_Player_Move_Normal_Back.S_Player_Move_Normal_Back",
+        "Type": "Move_Normal"
+      },
+      "MoveNormal_Left": {
+        "Sound": "/Game/Sounds/sfx/player/movement/S_Player_Move_Normal_Left.S_Player_Move_Normal_Left",
+        "Type": "Move_Normal"
+      },
+      "MoveNormal_Right": {
+        "Sound": "/Game/Sounds/sfx/player/movement/S_Player_Move_Normal_Right.S_Player_Move_Normal_Right",
+        "Type": "Move_Normal"
+      },
+      "MoveNormal_Up": {
+        "Sound": "/Game/Sounds/sfx/player/movement/S_Player_Move_Normal_Up.S_Player_Move_Normal_Up",
+        "Type": "Move_Normal"
+      },
+      "MoveNormal_Down": {
+        "Sound": "/Game/Sounds/sfx/player/movement/S_Player_Move_Normal_Down.S_Player_Move_Normal_Down",
+        "Type": "Move_Normal"
+      },
+      "StopMove_Forward": {
+        "Sound": "/Game/Sounds/sfx/player/movement/S_Player_Move_Stop_Normal.S_Player_Move_Stop_Normal",
+        "Type": "Move_Normal"
+      },
+      "StopMove_Back": {
+        "Sound": "/Game/Sounds/sfx/player/movement/S_Player_Move_Stop_Back.S_Player_Move_Stop_Back",
+        "Type": "Move_Normal"
+      },
+      "StopMove_Left": {
+        "Sound": "/Game/Sounds/sfx/player/movement/S_Player_Move_Stop_Left.S_Player_Move_Stop_Left",
+        "Type": "Move_Normal"
+      },
+      "StopMove_Right": {
+        "Sound": "/Game/Sounds/sfx/player/movement/S_Player_Move_Stop_Right.S_Player_Move_Stop_Right",
+        "Type": "Move_Normal"
+      },
+      "StopMove_Up": {
+        "Sound": "/Game/Sounds/sfx/player/movement/S_Player_Move_Stop_Normal.S_Player_Move_Stop_Normal",
+        "Type": "Move_Normal"
+      },
+      "StopMove_Down": {
+        "Sound": "/Game/Sounds/sfx/player/movement/S_Player_Move_Stop_Normal.S_Player_Move_Stop_Normal",
+        "Type": "Move_Normal"
+      },
+      "MoveFast_Forward": {
+        "Sound": "/Game/Sounds/sfx/player/movement/S_Player_Move_Fast_Normal.S_Player_Move_Fast_Normal",
+        "Type": "Move_Fast"
+      },
+      "MoveFast_Back": {
+        "Sound": "/Game/Sounds/sfx/player/movement/S_Player_Move_Fast_Back.S_Player_Move_Fast_Back",
+        "Type": "Move_Fast"
+      },
+      "MoveFast_Left": {
+        "Sound": "/Game/Sounds/sfx/player/movement/S_Player_Move_Fast_Left.S_Player_Move_Fast_Left",
+        "Type": "Move_Fast"
+      },
+      "MoveFast_Right": {
+        "Sound": "/Game/Sounds/sfx/player/movement/S_Player_Move_Fast_Right.S_Player_Move_Fast_Right",
+        "Type": "Move_Fast"
+      },
+      "MoveFast_Up": {
+        "Sound": "/Game/Sounds/sfx/player/movement/S_Player_Move_Fast_Normal.S_Player_Move_Fast_Normal",
+        "Type": "Move_Fast"
+      },
+      "MoveFast_Down": {
+        "Sound": "/Game/Sounds/sfx/player/movement/S_Player_Move_Fast_Normal.S_Player_Move_Fast_Normal",
+        "Type": "Move_Fast"
+      },
+      "StopMoveFast_Forward": {
+        "Sound": "/Game/Sounds/sfx/player/movement/S_Player_Move_Fast_Normal_Stop.S_Player_Move_Fast_Normal_Stop",
+        "Type": "Move_Fast"
+      },
+      "StopMoveFast_Back": {
+        "Sound": "/Game/Sounds/sfx/player/movement/S_Player_Move_Fast_Back_Stop.S_Player_Move_Fast_Back_Stop",
+        "Type": "Move_Fast"
+      },
+      "StopMoveFast_Left": {
+        "Sound": "/Game/Sounds/sfx/player/movement/S_Player_Move_Fast_Left_Stop.S_Player_Move_Fast_Left_Stop",
+        "Type": "Move_Fast"
+      },
+      "StopMoveFast_Right": {
+        "Sound": "/Game/Sounds/sfx/player/movement/S_Player_Move_Fast_Right_Stop.S_Player_Move_Fast_Right_Stop",
+        "Type": "Move_Fast"
+      },
+      "StopMoveFast_Up": {
+        "Sound": "/Game/Sounds/sfx/player/movement/S_Player_Move_Fast_Normal_Stop.S_Player_Move_Fast_Normal_Stop",
+        "Type": "Move_Fast"
+      },
+      "StopMoveFast_Down": {
+        "Sound": "/Game/Sounds/sfx/player/movement/S_Player_Move_Fast_Normal_Stop.S_Player_Move_Fast_Normal_Stop",
+        "Type": "Move_Fast"
+      },
+      "DashForward": {
+        "Sound": "/Game/Sounds/sfx/weapon/Skill/S_Skill_Dash_Normal.S_Skill_Dash_Normal",
+        "Type": "None"
+      },
+      "DashBack": {
+        "Sound": "/Game/Sounds/sfx/weapon/Skill/S_Skill_Dash_Back.S_Skill_Dash_Back",
+        "Type": "None"
+      },
+      "DashLeft": {
+        "Sound": "/Game/Sounds/sfx/weapon/Skill/S_Skill_Dash_Left.S_Skill_Dash_Left",
+        "Type": "None"
+      },
+      "DashRight": {
+        "Sound": "/Game/Sounds/sfx/weapon/Skill/S_Skill_Dash_Right.S_Skill_Dash_Right",
+        "Type": "None"
+      },
+      "DashUp": {
+        "Sound": "/Game/Sounds/sfx/weapon/Skill/S_Skill_Dash_Normal.S_Skill_Dash_Normal",
+        "Type": "None"
+      },
+      "DashDown": {
+        "Sound": "/Game/Sounds/sfx/weapon/Skill/S_Skill_Dash_Normal.S_Skill_Dash_Normal",
+        "Type": "None"
+      },
+      "IdleBreath": {
+        "Sound": "None",
+        "Type": "IdleBreath"
+      },
+      "EMPWarning": {
+        "Sound": "/Game/Sounds/sfx/Character/S_Player_EMPWarning.S_Player_EMPWarning",
+        "Type": "EMPWarning"
+      },
+      "SystemRebooting": {
+        "Sound": "/Game/Sounds/sfx/Character/S_Player_SystemRebooting.S_Player_SystemRebooting",
+        "Type": "SystemRebooting"
+      },
+      "HitEnemy_Head": {
+        "Sound": "/Game/Sounds/sfx/UI/Fight/S_UI_Hit_Enemy_Head.S_UI_Hit_Enemy_Head",
+        "Type": "None"
+      },
+      "HitEnemy_Body": {
+        "Sound": "/Game/Sounds/sfx/UI/Fight/S_UI_Hit_Enemy_Flesh.S_UI_Hit_Enemy_Flesh",
+        "Type": "None"
+      },
+      "HitEnemy_Other": {
+        "Sound": "/Game/Sounds/sfx/UI/Fight/S_UI_Hit_Enemy_Shield.S_UI_Hit_Enemy_Shield",
+        "Type": "None"
+      },
+      "HitEnemy_Chest": {
+        "Sound": "/Game/Sounds/sfx/UI/Fight/S_UI_Hit_Enemy_Chest.S_UI_Hit_Enemy_Chest",
+        "Type": "None"
+      },
+      "KillEnemy": {
+        "Sound": "/Game/Sounds/sfx/UI/Fight/S_UI_Hit_Enemy_Kill.S_UI_Hit_Enemy_Kill",
+        "Type": "None"
+      },
+      "ClimbAmb": {
+        "Sound": "/Game/Sounds/sfx/AMB/S_Amb_Climb_Loop_Cue.S_Amb_Climb_Loop_Cue",
+        "Type": "ClimbAmb"
+      }
+    }
+  }
+]

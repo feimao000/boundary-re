@@ -1,0 +1,14 @@
+[
+  {
+    "Type": "PBDataTable",
+    "Name": "Setting_IntOptions",
+    "Class": "UScriptClass'PBDataTable'",
+    "Properties": {
+      "RowStruct": {
+        "ObjectName": "ScriptStruct'PBIntOption'",
+        "ObjectPath": "/Script/ProjectBoundary"
+      }
+    },
+    "Rows": {}
+  }
+]

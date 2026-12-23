@@ -1,0 +1,33 @@
+[
+  {
+    "Type": "DataTable",
+    "Name": "PBChallengeGroup",
+    "Class": "UScriptClass'DataTable'",
+    "Properties": {
+      "RowStruct": {
+        "ObjectName": "ScriptStruct'PBChallengeGroupDataTableRowBase'",
+        "ObjectPath": "/Script/ProjectBoundary"
+      }
+    },
+    "Rows": {
+      "61001": {
+        "ChallengeWeight": "0",
+        "ChallengeClass": "Weapon",
+        "LevelIDContainer": "(\"60100\",\"60006\")",
+        "RewardId": "424012001799"
+      },
+      "61002": {
+        "ChallengeWeight": "0",
+        "ChallengeClass": "Weapon",
+        "LevelIDContainer": "(\"60099\")",
+        "RewardId": "424009001899"
+      },
+      "61003": {
+        "ChallengeWeight": "0",
+        "ChallengeClass": "Weapon",
+        "LevelIDContainer": "(\"60093\")",
+        "RewardId": "424003001999"
+      }
+    }
+  }
+]

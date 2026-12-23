@@ -1,0 +1,303 @@
+[
+  {
+    "Type": "DataTable",
+    "Name": "DT_MedalsDetailInfo",
+    "Class": "UScriptClass'DataTable'",
+    "Properties": {
+      "RowStruct": {
+        "ObjectName": "ScriptStruct'PBMedalDetailsDataTableRowBase'",
+        "ObjectPath": "/Script/ProjectBoundary"
+      }
+    },
+    "Rows": {
+      "TDM": {
+        "Description": "",
+        "Image": "None"
+      },
+      "EM": {
+        "Description": "",
+        "Image": "None"
+      },
+      "SM": {
+        "Description": "",
+        "Image": "None"
+      },
+      "DMTN": {
+        "Description": "",
+        "Image": "None"
+      },
+      "DOUBLEKILL": {
+        "Description": "LOCTABLE(\"/Game/StringTable/GameInfo/GameInfo_MedalDes.GameInfo_MedalDes\", \"DOUBLEKILL\")",
+        "Image": "Texture2D'/Game/UI/Menu/Images/Medal/Tex_Icon_Medal_1DoubleKill.Tex_Icon_Medal_1DoubleKill'"
+      },
+      "TRIBLEKILL": {
+        "Description": "LOCTABLE(\"/Game/StringTable/GameInfo/GameInfo_MedalDes.GameInfo_MedalDes\", \"TRIBLEKILL\")",
+        "Image": "Texture2D'/Game/UI/Menu/Images/Medal/Tex_Icon_Medal_2TribleKill.Tex_Icon_Medal_2TribleKill'"
+      },
+      "ULTRAKILL": {
+        "Description": "LOCTABLE(\"/Game/StringTable/GameInfo/GameInfo_MedalDes.GameInfo_MedalDes\", \"QUADRAKILL\")",
+        "Image": "Texture2D'/Game/UI/Menu/Images/Medal/Tex_Icon_Medal_3UltraKill.Tex_Icon_Medal_3UltraKill'"
+      },
+      "PTANTAKILL": {
+        "Description": "LOCTABLE(\"/Game/StringTable/GameInfo/GameInfo_MedalDes.GameInfo_MedalDes\", \"PENTAKILL\")",
+        "Image": "Texture2D'/Game/UI/Menu/Images/Medal/Tex_Icon_Medal_4PantaKill.Tex_Icon_Medal_4PantaKill'"
+      },
+      "SWEEPER": {
+        "Description": "LOCTABLE(\"/Game/StringTable/GameInfo/GameInfo_MedalDes.GameInfo_MedalDes\", \"SWEEPER\")",
+        "Image": "Texture2D'/Game/UI/Menu/Images/Medal/Tex_Icon_Medal_Sweeper.Tex_Icon_Medal_Sweeper'"
+      },
+      "DMINATING": {
+        "Description": "LOCTABLE(\"/Game/StringTable/GameInfo/GameInfo_MedalDes.GameInfo_MedalDes\", \"DMINATING\")",
+        "Image": "Texture2D'/Game/UI/Menu/Images/Medal/Tex_Icon_Medal_Dominating.Tex_Icon_Medal_Dominating'"
+      },
+      "TERMINATOR": {
+        "Description": "LOCTABLE(\"/Game/StringTable/GameInfo/GameInfo_MedalDes.GameInfo_MedalDes\", \"TERMINATOR\")",
+        "Image": "Texture2D'/Game/UI/Menu/Images/Medal/Tex_Icon_Medal_Terminator.Tex_Icon_Medal_Terminator'"
+      },
+      "KINGSLAYER": {
+        "Description": "LOCTABLE(\"/Game/StringTable/GameInfo/GameInfo_MedalDes.GameInfo_MedalDes\", \"KINGSLAYER\")",
+        "Image": "Texture2D'/Game/UI/Menu/Images/Medal/Tex_Icon_Medal_KingSlayer.Tex_Icon_Medal_KingSlayer'"
+      },
+      "VENGEANCE": {
+        "Description": "LOCTABLE(\"/Game/StringTable/GameInfo/GameInfo_MedalDes.GameInfo_MedalDes\", \"VENGEANCE\")",
+        "Image": "Texture2D'/Game/UI/Menu/Images/Medal/Tex_Icon_Medal_Vengeance.Tex_Icon_Medal_Vengeance'"
+      },
+      "KILLBACK": {
+        "Description": "LOCTABLE(\"/Game/StringTable/GameInfo/GameInfo_MedalDes.GameInfo_MedalDes\", \"KILLBACK\")",
+        "Image": "Texture2D'/Game/UI/Menu/Images/Medal/Tex_Icon_Medal_KillBack.Tex_Icon_Medal_KillBack'"
+      },
+      "SAVIOUR": {
+        "Description": "LOCTABLE(\"/Game/StringTable/GameInfo/GameInfo_MedalDes.GameInfo_MedalDes\", \"SAVIOUR\")",
+        "Image": "Texture2D'/Game/UI/Menu/Images/Medal/Tex_Icon_Medal_Saviour.Tex_Icon_Medal_Saviour'"
+      },
+      "SURGEON": {
+        "Description": "LOCTABLE(\"/Game/StringTable/GameInfo/GameInfo_MedalDes.GameInfo_MedalDes\", \"SURGEON\")",
+        "Image": "Texture2D'/Game/UI/Menu/Images/Medal/Tex_Icon_Medal_Surgeon.Tex_Icon_Medal_Surgeon'"
+      },
+      "BACKSTAB": {
+        "Description": "LOCTABLE(\"/Game/StringTable/GameInfo/GameInfo_MedalDes.GameInfo_MedalDes\", \"BACKSTAB\")",
+        "Image": "Texture2D'/Game/UI/Menu/Images/Medal/Tex_Icon_Medal_BackStab.Tex_Icon_Medal_BackStab'"
+      },
+      "SLAY": {
+        "Description": "LOCTABLE(\"/Game/StringTable/GameInfo/GameInfo_MedalDes.GameInfo_MedalDes\", \"SLAY\")",
+        "Image": "Texture2D'/Game/UI/Menu/Images/Medal/Tex_Icon_Medal_Slay.Tex_Icon_Medal_Slay'"
+      },
+      "DOUBLEDOWN": {
+        "Description": "LOCTABLE(\"/Game/StringTable/GameInfo/GameInfo_MedalDes.GameInfo_MedalDes\", \"DOUBLEDOWN\")",
+        "Image": "Texture2D'/Game/UI/Menu/Images/Medal/Tex_Icon_Medal_DoubleDown.Tex_Icon_Medal_DoubleDown'"
+      },
+      "DIRECTHIT": {
+        "Description": "LOCTABLE(\"/Game/StringTable/GameInfo/GameInfo_MedalDes.GameInfo_MedalDes\", \"Direct_Hit\")",
+        "Image": "None"
+      },
+      "HEADSHOT": {
+        "Description": "LOCTABLE(\"/Game/StringTable/GameInfo/GameInfo_MedalDes.GameInfo_MedalDes\", \"HEADSHOT\")",
+        "Image": "Texture2D'/Game/UI/Menu/Images/Medal/Tex_Icon_Medal_HeadShot.Tex_Icon_Medal_HeadShot'"
+      },
+      "HELMETHIT": {
+        "Description": "LOCTABLE(\"/Game/StringTable/GameInfo/GameInfo_MedalDes.GameInfo_MedalDes\", \"HELMETHIT\")",
+        "Image": "Texture2D'/Game/UI/Menu/Images/Medal/Tex_Icon_Medal_HelmetHit.Tex_Icon_Medal_HelmetHit'"
+      },
+      "LONGSHOT": {
+        "Description": "LOCTABLE(\"/Game/StringTable/GameInfo/GameInfo_MedalDes.GameInfo_MedalDes\", \"LONGSHOT\")",
+        "Image": "Texture2D'/Game/UI/Menu/Images/Medal/Tex_Icon_Medal_LongShot.Tex_Icon_Medal_LongShot'"
+      },
+      "BLOOD": {
+        "Description": "LOCTABLE(\"/Game/StringTable/GameInfo/GameInfo_MedalDes.GameInfo_MedalDes\", \"BLOOD\")",
+        "Image": "Texture2D'/Game/UI/Menu/Images/Medal/Tex_Icon_Medal_CloseIn.Tex_Icon_Medal_CloseIn'"
+      },
+      "CIRCLE": {
+        "Description": "LOCTABLE(\"/Game/StringTable/GameInfo/GameInfo_MedalDes.GameInfo_MedalDes\", \"CIRCLE\")",
+        "Image": "Texture2D'/Game/UI/Menu/Images/Medal/Tex_Icon_Medal_Circle.Tex_Icon_Medal_Circle'"
+      },
+      "FASTKILL": {
+        "Description": "",
+        "Image": "None"
+      },
+      "SCAPEGOAT": {
+        "Description": "LOCTABLE(\"/Game/StringTable/GameInfo/GameInfo_MedalDes.GameInfo_MedalDes\", \"SCAPEGOAT\")",
+        "Image": "Texture2D'/Game/UI/Menu/Images/Medal/Tex_Icon_Medal_BuriedWithMe.Tex_Icon_Medal_BuriedWithMe'"
+      },
+      "SAFE": {
+        "Description": "LOCTABLE(\"/Game/StringTable/GameInfo/GameInfo_MedalDes.GameInfo_MedalDes\", \"SAFE\")",
+        "Image": "Texture2D'/Game/UI/Menu/Images/Medal/Tex_Icon_Medal_CloseCall.Tex_Icon_Medal_CloseCall'"
+      },
+      "EMPCONTROL": {
+        "Description": "LOCTABLE(\"/Game/StringTable/GameInfo/GameInfo_MedalDes.GameInfo_MedalDes\", \"EMPCONTROL\")",
+        "Image": "Texture2D'/Game/UI/Menu/Images/Medal/Tex_Icon_Medal_EMPControl.Tex_Icon_Medal_EMPControl'"
+      },
+      "COMEBACK": {
+        "Description": "LOCTABLE(\"/Game/StringTable/GameInfo/GameInfo_MedalDes.GameInfo_MedalDes\", \"COMEBACK\")",
+        "Image": "Texture2D'/Game/UI/Menu/Images/Medal/Tex_Icon_Medal_ComeBack.Tex_Icon_Medal_ComeBack'"
+      },
+      "INSTAKILL": {
+        "Description": "",
+        "Image": "None"
+      },
+      "OVERKLL": {
+        "Description": "",
+        "Image": "None"
+      },
+      "STEADYSHOT": {
+        "Description": "",
+        "Image": "None"
+      },
+      "RAMPAGE": {
+        "Description": "",
+        "Image": "None"
+      },
+      "BASTION": {
+        "Description": "",
+        "Image": "None"
+      },
+      "BARRICADED": {
+        "Description": "",
+        "Image": "None"
+      },
+      "SPOTTER": {
+        "Description": "",
+        "Image": "None"
+      },
+      "TAGGER": {
+        "Description": "",
+        "Image": "None"
+      },
+      "RECONSELFGUIDANCE": {
+        "Description": "",
+        "Image": "None"
+      },
+      "FIRSTAID": {
+        "Description": "",
+        "Image": "None"
+      },
+      "QUICKFIX": {
+        "Description": "",
+        "Image": "None"
+      },
+      "MECHANIC": {
+        "Description": "",
+        "Image": "None"
+      },
+      "ASSASSINATE": {
+        "Description": "",
+        "Image": "None"
+      },
+      "POINTBLANK": {
+        "Description": "",
+        "Image": "None"
+      },
+      "SMASH": {
+        "Description": "",
+        "Image": "None"
+      },
+      "ASSISTS": {
+        "Description": "LOCTABLE(\"/Game/StringTable/GameInfo/GameInfo_MedalDes.GameInfo_MedalDes\", \"ASSISTS\")",
+        "Image": "Texture2D'/Game/UI/Menu/Images/Medal/Tex_Icon_Medal_Assists.Tex_Icon_Medal_Assists'"
+      },
+      "REVIVE": {
+        "Description": "",
+        "Image": "None"
+      },
+      "GOODBYE": {
+        "Description": "LOCTABLE(\"/Game/StringTable/GameInfo/GameInfo_MedalDes.GameInfo_MedalDes\", \"GOODBYE\")",
+        "Image": "Texture2D'/Game/UI/Menu/Images/Medal/Tex_Icon_Medal_BonVoyage.Tex_Icon_Medal_BonVoyage'"
+      },
+      "VISIONMARK": {
+        "Description": "LOCTABLE(\"/Game/StringTable/GameInfo/GameInfo_MedalDes.GameInfo_MedalDes\", \"Mark\")",
+        "Image": "Texture2D'/Game/UI/Menu/Images/Medal/Tex_Icon_Medal_MarkAssists.Tex_Icon_Medal_MarkAssists'"
+      },
+      "MULTIMARK": {
+        "Description": "",
+        "Image": "None"
+      },
+      "SENTINEL": {
+        "Description": "",
+        "Image": "None"
+      },
+      "MARKASSISTS": {
+        "Description": "",
+        "Image": "None"
+      },
+      "DESIGNATION": {
+        "Description": "",
+        "Image": "None"
+      },
+      "DMTNSECURE": {
+        "Description": "",
+        "Image": "None"
+      },
+      "EMSECURE": {
+        "Description": "",
+        "Image": "None"
+      },
+      "SMSECURE": {
+        "Description": "",
+        "Image": "None"
+      },
+      "DMTNINVADE": {
+        "Description": "",
+        "Image": "None"
+      },
+      "DMTN|KODIN": {
+        "Description": "",
+        "Image": "None"
+      },
+      "DMTN|KODIE": {
+        "Description": "",
+        "Image": "None"
+      },
+      "DMTN|KODIF": {
+        "Description": "",
+        "Image": "None"
+      },
+      "DMTN|KINDO": {
+        "Description": "",
+        "Image": "None"
+      },
+      "DMTN|KIFDO": {
+        "Description": "",
+        "Image": "None"
+      },
+      "DMTN|KIEDO": {
+        "Description": "",
+        "Image": "None"
+      },
+      "DMTN|KINDIN": {
+        "Description": "",
+        "Image": "None"
+      },
+      "DMTN|KIFDIE": {
+        "Description": "",
+        "Image": "None"
+      },
+      "DMTN|KIEDIF": {
+        "Description": "",
+        "Image": "None"
+      },
+      "SM|KODIN": {
+        "Description": "",
+        "Image": "None"
+      },
+      "SM|KINDO": {
+        "Description": "",
+        "Image": "None"
+      },
+      "SM|KINDIN": {
+        "Description": "",
+        "Image": "None"
+      },
+      "EM|KODIN": {
+        "Description": "",
+        "Image": "None"
+      },
+      "EM|KINDO": {
+        "Description": "",
+        "Image": "None"
+      },
+      "EM|KINDIN": {
+        "Description": "",
+        "Image": "None"
+      }
+    }
+  }
+]

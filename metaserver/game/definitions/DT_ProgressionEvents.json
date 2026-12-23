@@ -1,0 +1,165 @@
+[
+  {
+    "Type": "PBDataTable",
+    "Name": "DT_ProgressionEvents",
+    "Class": "UScriptClass'PBDataTable'",
+    "Properties": {
+      "RowStruct": {
+        "ObjectName": "ScriptStruct'PBStateMachineEventRow'",
+        "ObjectPath": "/Script/ProjectBoundary"
+      }
+    },
+    "Rows": {
+      "AKM-Kill": {
+        "Description": ""
+      },
+      "AKM-HeadShot": {
+        "Description": ""
+      },
+      "AKM-50MKill": {
+        "Description": ""
+      },
+      "AKM-BackKill": {
+        "Description": ""
+      },
+      "AKM-3StreakKill": {
+        "Description": ""
+      },
+      "KP9-Kill": {
+        "Description": ""
+      },
+      "MOSIN-Kill": {
+        "Description": ""
+      },
+      "MOSIN-IronKill": {
+        "Description": ""
+      },
+      "APS-Kill": {
+        "Description": ""
+      },
+      "TP82-Kill": {
+        "Description": ""
+      },
+      "SVD-Kill": {
+        "Description": ""
+      },
+      "SVD-IronKill": {
+        "Description": ""
+      },
+      "SAIGA-Kill": {
+        "Description": ""
+      },
+      "PTRD-Kill": {
+        "Description": ""
+      },
+      "RPK-Kill": {
+        "Description": ""
+      },
+      "PEACE-Kill": {
+        "Description": ""
+      },
+      "PEACE-DMG": {
+        "Description": ""
+      },
+      "FORT-Kill": {
+        "Description": ""
+      },
+      "FORT-DMG": {
+        "Description": ""
+      },
+      "AKM-DMG750": {
+        "Description": ""
+      },
+      "CDP-DMG350": {
+        "Description": ""
+      },
+      "HE-Kill": {
+        "Description": ""
+      },
+      "BFG-Kill": {
+        "Description": ""
+      },
+      "HE-DMG150": {
+        "Description": ""
+      },
+      "BFG-DMG150": {
+        "Description": ""
+      },
+      "KNIFE-Kill": {
+        "Description": ""
+      },
+      "AR-Kill": {
+        "Description": ""
+      },
+      "AR-50MKill": {
+        "Description": ""
+      },
+      "AR-HeadShot": {
+        "Description": ""
+      },
+      "DMR-Kill": {
+        "Description": ""
+      },
+      "IDW-Kill": {
+        "Description": ""
+      },
+      "SMG-Kill": {
+        "Description": ""
+      },
+      "SG-Kill": {
+        "Description": ""
+      },
+      "MG-Kill": {
+        "Description": ""
+      },
+      "PSR-Kill": {
+        "Description": ""
+      },
+      "PSR-IronKill": {
+        "Description": ""
+      },
+      "PSRC-Kill": {
+        "Description": ""
+      },
+      "AMR-Kill": {
+        "Description": ""
+      },
+      "FOP-Kill": {
+        "Description": ""
+      },
+      "PCC-Kill": {
+        "Description": ""
+      },
+      "CDP-Kill": {
+        "Description": ""
+      },
+      "CARKIT-Kill": {
+        "Description": ""
+      },
+      "CHARACTER-DMG": {
+        "Description": ""
+      },
+      "CHARACTER-DMG500": {
+        "Description": ""
+      },
+      "CHARACTER-DMG1000": {
+        "Description": ""
+      },
+      "CHARACTER-DMG2000": {
+        "Description": ""
+      },
+      "CHARACTER-DMG5000": {
+        "Description": ""
+      },
+      "CHARACTER-DMG10000": {
+        "Description": ""
+      },
+      "ALL-KILL": {
+        "Description": ""
+      },
+      "ALL-HEADSHOTKILL": {
+        "Description": ""
+      }
+    }
+  }
+]

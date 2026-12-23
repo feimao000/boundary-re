@@ -1,0 +1,92 @@
+[
+  {
+    "Type": "DataTable",
+    "Name": "GameModeEXP",
+    "Class": "UScriptClass'DataTable'",
+    "Properties": {
+      "RowStruct": {
+        "ObjectName": "ScriptStruct'PBGameModeEXPDataTableRowBase'",
+        "ObjectPath": "/Script/ProjectBoundary"
+      }
+    },
+    "Rows": {
+      "TDM": {
+        "Kill": "100",
+        "Victory": "1500",
+        "Defeat": "500",
+        "Draw": "750",
+        "Map": "(\"OSS_PSX\",\"farmland1\",\"GRiver_old\",\"Minifarm\",\"Oriolus\",\"CircularX\",\"Wreckage\")",
+        "TempMap": "(\"GRiver_old\")",
+        "RevaluationCoefficient": "1.000000",
+        "DisplayName": "LOCTABLE(\"/Game/StringTable/GameInfo/GameInfo_ModeName.GameInfo_ModeName\", \"TeamDeathMatch\")",
+        "ID": "1"
+      },
+      "EM": {
+        "Kill": "150",
+        "Victory": "2000",
+        "Defeat": "500",
+        "Draw": "750",
+        "Map": "(\"GangesRiver\",\"Oriolus\",\"farmland1\",\"OSS_PSX\",\"CircularX\",\"Wreckage\",\"GRiver_old\")",
+        "TempMap": "(\"GangesRiver\")",
+        "RevaluationCoefficient": "1.000000",
+        "DisplayName": "LOCTABLE(\"/Game/StringTable/GameInfo/GameInfo_ModeName.GameInfo_ModeName\", \"OrbitalPurge\")",
+        "ID": "6"
+      },
+      "FFA": {
+        "Kill": "100",
+        "Victory": "1500",
+        "Defeat": "500",
+        "Draw": "750",
+        "Map": "(\"OSS_PSX\",\"Oriolus\",\"GangesRiver\")",
+        "TempMap": "(\"GRiver_old\")",
+        "RevaluationCoefficient": "1.000000",
+        "DisplayName": "LOCTABLE(\"/Game/StringTable/GameInfo/GameInfo_ModeName.GameInfo_ModeName\", \"FreeForAll\")",
+        "ID": "7"
+      },
+      "DMTN": {
+        "Kill": "50",
+        "Victory": "700",
+        "Defeat": "500",
+        "Draw": "350",
+        "Map": "(\"FarmRT\",\"Oriolus\",\"CircularX\",\"GangesRiver\",\"Warehouse\")",
+        "TempMap": "(\"GangesRiver\")",
+        "RevaluationCoefficient": "1.000000",
+        "DisplayName": "LOCTABLE(\"/Game/StringTable/GameInfo/GameInfo_ModeName.GameInfo_ModeName\", \"FacilityCapture\")",
+        "ID": "8"
+      },
+      "SM": {
+        "Kill": "100",
+        "Victory": "1000",
+        "Defeat": "600",
+        "Draw": "500",
+        "Map": "(\"FarmRT\",\"CircularX\",\"OSS\",\"SolarFarm\",\"Warehouse\",\"MiniFarm\")",
+        "TempMap": "(\"GangesRiver\")",
+        "RevaluationCoefficient": "1.000000",
+        "DisplayName": "LOCTABLE(\"/Game/StringTable/GameInfo/GameInfo_ModeName.GameInfo_ModeName\", \"skirmish\")",
+        "ID": "6"
+      },
+      "STDM": {
+        "Kill": "100",
+        "Victory": "1500",
+        "Defeat": "500",
+        "Draw": "750",
+        "Map": "(\"Minifarm\",\"warehouse\",\"SpaceHotel\")",
+        "TempMap": "(\"GRiver_old\")",
+        "RevaluationCoefficient": "1.000000",
+        "DisplayName": "LOCTABLE(\"/Game/StringTable/GameInfo/GameInfo_ModeName.GameInfo_ModeName\", \"SmallTeamDeathMatch\")",
+        "ID": "1"
+      },
+      "SDMTN": {
+        "Kill": "50",
+        "Victory": "1750",
+        "Defeat": "500",
+        "Draw": "750",
+        "Map": "(\"Minifarm\",\"warehouse\",\"SpaceHotel\")",
+        "TempMap": "(\"GangesRiver\")",
+        "RevaluationCoefficient": "1.000000",
+        "DisplayName": "LOCTABLE(\"/Game/StringTable/GameInfo/GameInfo_ModeName.GameInfo_ModeName\", \"SmallFacilityCapture\")",
+        "ID": "8"
+      }
+    }
+  }
+]

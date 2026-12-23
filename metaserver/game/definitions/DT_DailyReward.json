@@ -1,0 +1,42 @@
+[
+  {
+    "Type": "DataTable",
+    "Name": "DT_DailyReward",
+    "Class": "UScriptClass'DataTable'",
+    "Properties": {
+      "RowStruct": {
+        "ObjectName": "ScriptStruct'PBDailyRewardRow'",
+        "ObjectPath": "/Script/ProjectBoundary"
+      }
+    },
+    "Rows": {
+      "TOTAL": {
+        "Amount": "800"
+      },
+      "CHARACTERKILL": {
+        "Amount": "200"
+      },
+      "CHARACTERDAMAGE": {
+        "Amount": "100"
+      },
+      "WEAPONKILL": {
+        "Amount": "200"
+      },
+      "WEAPONDAMAGE": {
+        "Amount": "100"
+      },
+      "PODKILL": {
+        "Amount": "200"
+      },
+      "PODDAMAGE": {
+        "Amount": "100"
+      },
+      "MELEEKILL": {
+        "Amount": "300"
+      },
+      "DAILYFIX": {
+        "Amount": "200"
+      }
+    }
+  }
+]

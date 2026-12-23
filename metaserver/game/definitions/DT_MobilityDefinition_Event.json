@@ -1,0 +1,19 @@
+[
+  {
+    "Type": "DataTable",
+    "Name": "DT_MobilityDefinition_Event",
+    "Class": "UScriptClass'DataTable'",
+    "Properties": {
+      "RowStruct": {
+        "ObjectName": "ScriptStruct'PBMobilityDefinitionRow'",
+        "ObjectPath": "/Script/ProjectBoundary"
+      }
+    },
+    "Rows": {
+      "EVENT-FCM-GRAPPLE": {
+        "Quota": "4",
+        "MobilityClass": "/Game/Blueprints/SkillModule/BP_CatchingModule_BP_NoCD.BP_CatchingModule_BP_NoCD_C"
+      }
+    }
+  }
+]

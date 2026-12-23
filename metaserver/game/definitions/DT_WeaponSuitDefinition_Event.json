@@ -1,0 +1,29 @@
+[
+  {
+    "Type": "DataTable",
+    "Name": "DT_WeaponSuitDefinition_Event",
+    "Class": "UScriptClass'DataTable'",
+    "Properties": {
+      "RowStruct": {
+        "ObjectName": "ScriptStruct'PBWeaponSuiteDefinitionRow'",
+        "ObjectPath": "/Script/ProjectBoundary"
+      }
+    },
+    "Rows": {
+      "Event-FOP_Original": {
+        "PartSlotAndIDMap": "()",
+        "PartSlotAndSkinIDMap": "((Muzzle, \"PartOri\"),(Barrel, \"PartOri\"),(HandGuard, \"PartOri\"),(Receiver_Upper, \"\"),(Grip, \"PartOri\"),(Sight_Optical, \"PartOri\"),(Pointer, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PartOri\"),(Stock, \"PartOri\"),(ReceiverMain, \"PartOri\"))",
+        "WeaponOrnamentId": "None",
+        "CrossHairId": "None",
+        "WeaponSuitPaintingIDArray": "(\"Event-FOP_Original_PTMetalGold\")"
+      },
+      "Event-TP82_Original": {
+        "PartSlotAndIDMap": "()",
+        "PartSlotAndSkinIDMap": "((Muzzle, \"PartOri\"),(Barrel, \"PartOri\"),(HandGuard, \"PartOri\"),(Receiver_Upper, \"\"),(Grip, \"PartOri\"),(Sight_Optical, \"PartOri\"),(Pointer, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PartOri\"),(Stock, \"PartOri\"),(ReceiverMain, \"PartOri\"))",
+        "WeaponOrnamentId": "None",
+        "CrossHairId": "None",
+        "WeaponSuitPaintingIDArray": "(\"Event-TP82_Original_PTOriginal\")"
+      }
+    }
+  }
+]

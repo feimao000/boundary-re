@@ -1,0 +1,42 @@
+[
+  {
+    "Type": "CompositeDataTable",
+    "Name": "DT_ServerEvents",
+    "Class": "UScriptClass'CompositeDataTable'",
+    "Properties": {
+      "RowStruct": {
+        "ObjectName": "ScriptStruct'PBServerEventRow'",
+        "ObjectPath": "/Script/ProjectBoundary"
+      }
+    },
+    "Rows": {
+      "PEACE_LevelUp": {
+        "Description": ""
+      },
+      "PROBE_LevelUp": {
+        "Description": ""
+      },
+      "SNIPER_LevelUp": {
+        "Description": ""
+      },
+      "FORT_LevelUp": {
+        "Description": ""
+      },
+      "SPIKE_LevelUp": {
+        "Description": ""
+      },
+      "FIXER_LevelUp": {
+        "Description": ""
+      },
+      "Player_LevelUp": {
+        "Description": ""
+      },
+      "Player_LevelMax": {
+        "Description": ""
+      },
+      "Game_Play": {
+        "Description": ""
+      }
+    }
+  }
+]

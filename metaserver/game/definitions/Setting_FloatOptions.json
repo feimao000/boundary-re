@@ -1,0 +1,311 @@
+[
+  {
+    "Type": "PBDataTable",
+    "Name": "Setting_FloatOptions",
+    "Class": "UScriptClass'PBDataTable'",
+    "Properties": {
+      "RowStruct": {
+        "ObjectName": "ScriptStruct'PBFloatOption'",
+        "ObjectPath": "/Script/ProjectBoundary"
+      }
+    },
+    "Rows": {
+      "MouseSensitivity": {
+        "Des": "",
+        "bEffectiveImmediately": "True",
+        "bAutoSave": "False",
+        "MinValue": "0.000000",
+        "MaxValue": "10.000000",
+        "SettingOptionClass": "None"
+      },
+      "MouseHorizontalSensitivity": {
+        "Des": "",
+        "bEffectiveImmediately": "True",
+        "bAutoSave": "False",
+        "MinValue": "0.000000",
+        "MaxValue": "2.000000",
+        "SettingOptionClass": "None"
+      },
+      "MouseVerticalSensitivity": {
+        "Des": "",
+        "bEffectiveImmediately": "True",
+        "bAutoSave": "False",
+        "MinValue": "0.000000",
+        "MaxValue": "2.000000",
+        "SettingOptionClass": "None"
+      },
+      "MouseSensitivityADS": {
+        "Des": "",
+        "bEffectiveImmediately": "True",
+        "bAutoSave": "False",
+        "MinValue": "0.000000",
+        "MaxValue": "5.000000",
+        "SettingOptionClass": "None"
+      },
+      "MouseHorizontalSensitivityADS": {
+        "Des": "",
+        "bEffectiveImmediately": "True",
+        "bAutoSave": "False",
+        "MinValue": "0.000000",
+        "MaxValue": "2.000000",
+        "SettingOptionClass": "None"
+      },
+      "MouseVerticalSensitivityADS": {
+        "Des": "",
+        "bEffectiveImmediately": "True",
+        "bAutoSave": "False",
+        "MinValue": "0.000000",
+        "MaxValue": "2.000000",
+        "SettingOptionClass": "None"
+      },
+      "GamepadSpeed": {
+        "Des": "",
+        "bEffectiveImmediately": "True",
+        "bAutoSave": "False",
+        "MinValue": "0.000000",
+        "MaxValue": "10.000000",
+        "SettingOptionClass": "None"
+      },
+      "GamepadSpeedX": {
+        "Des": "",
+        "bEffectiveImmediately": "True",
+        "bAutoSave": "False",
+        "MinValue": "0.000000",
+        "MaxValue": "5.000000",
+        "SettingOptionClass": "None"
+      },
+      "GamepadSpeedY": {
+        "Des": "",
+        "bEffectiveImmediately": "True",
+        "bAutoSave": "False",
+        "MinValue": "0.000000",
+        "MaxValue": "5.000000",
+        "SettingOptionClass": "None"
+      },
+      "GamepadADSSpeed": {
+        "Des": "",
+        "bEffectiveImmediately": "True",
+        "bAutoSave": "False",
+        "MinValue": "0.000000",
+        "MaxValue": "1.000000",
+        "SettingOptionClass": "None"
+      },
+      "MotionSpeed": {
+        "Des": "",
+        "bEffectiveImmediately": "True",
+        "bAutoSave": "False",
+        "MinValue": "0.000000",
+        "MaxValue": "10.000000",
+        "SettingOptionClass": "None"
+      },
+      "MotionSpeedX": {
+        "Des": "",
+        "bEffectiveImmediately": "True",
+        "bAutoSave": "False",
+        "MinValue": "0.000000",
+        "MaxValue": "5.000000",
+        "SettingOptionClass": "None"
+      },
+      "MotionSpeedY": {
+        "Des": "",
+        "bEffectiveImmediately": "True",
+        "bAutoSave": "False",
+        "MinValue": "0.000000",
+        "MaxValue": "5.000000",
+        "SettingOptionClass": "None"
+      },
+      "MotionADSSpeed": {
+        "Des": "",
+        "bEffectiveImmediately": "True",
+        "bAutoSave": "False",
+        "MinValue": "0.000000",
+        "MaxValue": "5.000000",
+        "SettingOptionClass": "None"
+      },
+      "MotionADSSpeedX": {
+        "Des": "",
+        "bEffectiveImmediately": "True",
+        "bAutoSave": "False",
+        "MinValue": "0.000000",
+        "MaxValue": "5.000000",
+        "SettingOptionClass": "None"
+      },
+      "MotionADSSpeedY": {
+        "Des": "",
+        "bEffectiveImmediately": "True",
+        "bAutoSave": "False",
+        "MinValue": "0.000000",
+        "MaxValue": "5.000000",
+        "SettingOptionClass": "None"
+      },
+      "MainVolumn": {
+        "Des": "",
+        "bEffectiveImmediately": "True",
+        "bAutoSave": "False",
+        "MinValue": "0.000000",
+        "MaxValue": "100.000000",
+        "SettingOptionClass": "None"
+      },
+      "MusicVolumn": {
+        "Des": "",
+        "bEffectiveImmediately": "True",
+        "bAutoSave": "False",
+        "MinValue": "0.000000",
+        "MaxValue": "100.000000",
+        "SettingOptionClass": "None"
+      },
+      "ConversationVolumn": {
+        "Des": "",
+        "bEffectiveImmediately": "True",
+        "bAutoSave": "False",
+        "MinValue": "0.000000",
+        "MaxValue": "100.000000",
+        "SettingOptionClass": "None"
+      },
+      "EffectVolumn": {
+        "Des": "",
+        "bEffectiveImmediately": "True",
+        "bAutoSave": "False",
+        "MinValue": "0.000000",
+        "MaxValue": "100.000000",
+        "SettingOptionClass": "None"
+      },
+      "VoiceChatVolume": {
+        "Des": "",
+        "bEffectiveImmediately": "True",
+        "bAutoSave": "False",
+        "MinValue": "0.000000",
+        "MaxValue": "100.000000",
+        "SettingOptionClass": "None"
+      },
+      "Brightness": {
+        "Des": "",
+        "bEffectiveImmediately": "False",
+        "bAutoSave": "False",
+        "MinValue": "0.000000",
+        "MaxValue": "10.000000",
+        "SettingOptionClass": "None"
+      },
+      "IMAGEENHANCE": {
+        "Des": "",
+        "bEffectiveImmediately": "False",
+        "bAutoSave": "False",
+        "MinValue": "50.000000",
+        "MaxValue": "100.000000",
+        "SettingOptionClass": "None"
+      },
+      "FOV": {
+        "Des": "",
+        "bEffectiveImmediately": "False",
+        "bAutoSave": "False",
+        "MinValue": "70.000000",
+        "MaxValue": "90.000000",
+        "SettingOptionClass": "None"
+      },
+      "GunFunnel_Red": {
+        "Des": "",
+        "bEffectiveImmediately": "True",
+        "bAutoSave": "False",
+        "MinValue": "0.000000",
+        "MaxValue": "255.000000",
+        "SettingOptionClass": "None"
+      },
+      "GunFunnel_Green": {
+        "Des": "",
+        "bEffectiveImmediately": "True",
+        "bAutoSave": "False",
+        "MinValue": "0.000000",
+        "MaxValue": "255.000000",
+        "SettingOptionClass": "None"
+      },
+      "GunFunnel_Blue": {
+        "Des": "",
+        "bEffectiveImmediately": "True",
+        "bAutoSave": "False",
+        "MinValue": "0.000000",
+        "MaxValue": "255.000000",
+        "SettingOptionClass": "None"
+      },
+      "GunFunnel_LineWidth": {
+        "Des": "",
+        "bEffectiveImmediately": "True",
+        "bAutoSave": "False",
+        "MinValue": "1.000000",
+        "MaxValue": "10.000000",
+        "SettingOptionClass": "None"
+      },
+      "GunFunnel_Length": {
+        "Des": "",
+        "bEffectiveImmediately": "True",
+        "bAutoSave": "False",
+        "MinValue": "5.000000",
+        "MaxValue": "30.000000",
+        "SettingOptionClass": "None"
+      },
+      "HotLine_Red": {
+        "Des": "",
+        "bEffectiveImmediately": "True",
+        "bAutoSave": "False",
+        "MinValue": "0.000000",
+        "MaxValue": "255.000000",
+        "SettingOptionClass": "None"
+      },
+      "HotLine_Green": {
+        "Des": "",
+        "bEffectiveImmediately": "True",
+        "bAutoSave": "False",
+        "MinValue": "0.000000",
+        "MaxValue": "255.000000",
+        "SettingOptionClass": "None"
+      },
+      "HotLine_Blue": {
+        "Des": "",
+        "bEffectiveImmediately": "True",
+        "bAutoSave": "False",
+        "MinValue": "0.000000",
+        "MaxValue": "255.000000",
+        "SettingOptionClass": "None"
+      },
+      "HotLine_LineWidth": {
+        "Des": "",
+        "bEffectiveImmediately": "True",
+        "bAutoSave": "False",
+        "MinValue": "2.000000",
+        "MaxValue": "10.000000",
+        "SettingOptionClass": "None"
+      },
+      "HotLine_Length": {
+        "Des": "",
+        "bEffectiveImmediately": "True",
+        "bAutoSave": "False",
+        "MinValue": "5.000000",
+        "MaxValue": "30.000000",
+        "SettingOptionClass": "None"
+      },
+      "HDRBrightness": {
+        "Des": "",
+        "bEffectiveImmediately": "False",
+        "bAutoSave": "False",
+        "MinValue": "0.000000",
+        "MaxValue": "100.000000",
+        "SettingOptionClass": "None"
+      },
+      "LeftDeadZone": {
+        "Des": "",
+        "bEffectiveImmediately": "True",
+        "bAutoSave": "False",
+        "MinValue": "0.000000",
+        "MaxValue": "1.000000",
+        "SettingOptionClass": "None"
+      },
+      "RightDeadZone": {
+        "Des": "",
+        "bEffectiveImmediately": "True",
+        "bAutoSave": "False",
+        "MinValue": "0.000000",
+        "MaxValue": "1.000000",
+        "SettingOptionClass": "None"
+      }
+    }
+  }
+]

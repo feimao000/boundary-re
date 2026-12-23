@@ -1,0 +1,69 @@
+[
+  {
+    "Type": "CompositeDataTable",
+    "Name": "DT_CrossHairDefinition",
+    "Class": "UScriptClass'CompositeDataTable'",
+    "Properties": {
+      "RowStruct": {
+        "ObjectName": "ScriptStruct'PBCrossHairDefinitionRow'",
+        "ObjectPath": "/Script/ProjectBoundary"
+      }
+    },
+    "Rows": {
+      "CRH8X": {
+        "CrosshairSkinInfo": "/Game/GameData/SkinDataAsset/CrossHair/OpticalCrosshairHigh/Skin_DA_Inst_OpticalCrossHair_8X_DefaultCross.Skin_DA_Inst_OpticalCrossHair_8X_DefaultCross"
+      },
+      "CRH6X": {
+        "CrosshairSkinInfo": "/Game/GameData/SkinDataAsset/CrossHair/OpticalCrosshairHigh/Skin_DA_Inst_OpticalCrossHair_6X_DefaultCross.Skin_DA_Inst_OpticalCrossHair_6X_DefaultCross"
+      },
+      "CRH4XUPA": {
+        "CrosshairSkinInfo": "/Game/GameData/SkinDataAsset/CrossHair/OpticalCrosshairLow/Skin_DA_Inst_OpticalCrossHair_4X_UpArrow.Skin_DA_Inst_OpticalCrossHair_4X_UpArrow"
+      },
+      "CRH4XTURNV": {
+        "CrosshairSkinInfo": "/Game/GameData/SkinDataAsset/CrossHair/OpticalCrosshairLow/Skin_DA_Inst_OpticalCrossHair_4X_TurnV.Skin_DA_Inst_OpticalCrossHair_4X_TurnV"
+      },
+      "CRH2XSQUAREX": {
+        "CrosshairSkinInfo": "/Game/GameData/SkinDataAsset/CrossHair/OpticalCrosshairLow/Skin_DA_Inst_OpticalCrossHair_2X_SquareX.Skin_DA_Inst_OpticalCrossHair_2X_SquareX"
+      },
+      "CRH2XREGDOT": {
+        "CrosshairSkinInfo": "/Game/GameData/SkinDataAsset/CrossHair/OpticalCrosshairLow/Skin_DA_Inst_OpticalCrossHair_2X_RegularDot.Skin_DA_Inst_OpticalCrossHair_2X_RegularDot"
+      },
+      "CRHREDDMAGREEN": {
+        "CrosshairSkinInfo": "/Game/GameData/SkinDataAsset/CrossHair/ReflectCrossHair/Skin_DA_Inst_ReflectCrossHair_RedDot_1_5X_MirroArrowGreen.Skin_DA_Inst_ReflectCrossHair_RedDot_1_5X_MirroArrowGreen"
+      },
+      "CRHREDDDOTGREEN": {
+        "CrosshairSkinInfo": "/Game/GameData/SkinDataAsset/CrossHair/ReflectCrossHair/Skin_DA_Inst_ReflectCrossHair_RedDot_1_5X_DotGreen.Skin_DA_Inst_ReflectCrossHair_RedDot_1_5X_DotGreen"
+      },
+      "CRHREDDDOTCGREEN": {
+        "CrosshairSkinInfo": "/Game/GameData/SkinDataAsset/CrossHair/ReflectCrossHair/Skin_DA_Inst_ReflectCrossHair_RedDot_1_5X_DotGreen.Skin_DA_Inst_ReflectCrossHair_RedDot_1_5X_DotGreen"
+      },
+      "CRH2XCIRCLEDOT": {
+        "CrosshairSkinInfo": "/Game/GameData/SkinDataAsset/CrossHair/OpticalCrosshairLow/Skin_DA_Inst_OpticalCrossHair_2X_CircleDot.Skin_DA_Inst_OpticalCrossHair_2X_CircleDot"
+      },
+      "CRH3XREGDOT": {
+        "CrosshairSkinInfo": "/Game/GameData/SkinDataAsset/CrossHair/OpticalCrosshairLow/Skin_DA_Inst_OpticalCrossHair_3X_RegularDot.Skin_DA_Inst_OpticalCrossHair_3X_RegularDot"
+      },
+      "CRH3XDOTCROSS": {
+        "CrosshairSkinInfo": "/Game/GameData/SkinDataAsset/CrossHair/OpticalCrosshairLow/Skin_DA_Inst_OpticalCrossHair_3X_DottedCross.Skin_DA_Inst_OpticalCrossHair_3X_DottedCross"
+      },
+      "CRH3X1+1": {
+        "CrosshairSkinInfo": "/Game/GameData/SkinDataAsset/CrossHair/OpticalCrosshairLow/Skin_DA_Inst_OpticalCrossHair_3X_1+1.Skin_DA_Inst_OpticalCrossHair_3X_1+1"
+      },
+      "CRH4X1REGD": {
+        "CrosshairSkinInfo": "/Game/GameData/SkinDataAsset/CrossHair/OpticalCrosshairLow/Skin_DA_Inst_OpticalCrossHair_4X_RegularDot.Skin_DA_Inst_OpticalCrossHair_4X_RegularDot"
+      },
+      "CRHHOLOCIRCLEDOTA": {
+        "CrosshairSkinInfo": "/Game/GameData/SkinDataAsset/CrossHair/HoloCrossHair/Skin_DA_Inst_ReflectCrossHair_Holo_1_5X_DefaultCircleDotA.Skin_DA_Inst_ReflectCrossHair_Holo_1_5X_DefaultCircleDotA"
+      },
+      "CRH25XREGDOT": {
+        "CrosshairSkinInfo": "/Game/GameData/SkinDataAsset/CrossHair/OpticalCrosshairLow/Skin_DA_Inst_OpticalCrossHair_2_5X_RegularDot.Skin_DA_Inst_OpticalCrossHair_2_5X_RegularDot"
+      },
+      "CRH25XCIRCLEDOT": {
+        "CrosshairSkinInfo": "/Game/GameData/SkinDataAsset/CrossHair/OpticalCrosshairLow/Skin_DA_Inst_OpticalCrossHair_2_5X_CircleDot.Skin_DA_Inst_OpticalCrossHair_2_5X_CircleDot"
+      },
+      "CRH25XSQUAREX": {
+        "CrosshairSkinInfo": "/Game/GameData/SkinDataAsset/CrossHair/OpticalCrosshairLow/Skin_DA_Inst_OpticalCrossHair_2_5X_SquareX.Skin_DA_Inst_OpticalCrossHair_2_5X_SquareX"
+      }
+    }
+  }
+]

@@ -1,0 +1,114 @@
+[
+  {
+    "Type": "DataTable",
+    "Name": "DT_EventTrigger_Release",
+    "Class": "UScriptClass'DataTable'",
+    "Properties": {
+      "RowStruct": {
+        "ObjectName": "ScriptStruct'PBEventTriggerRow'",
+        "ObjectPath": "/Script/ProjectBoundary"
+      }
+    },
+    "Rows": {
+      "EnemyDown": {
+        "DisplayName": "LOCTABLE(\"/Game/StringTable/Localization/System/Behavior.Behavior\", \"System_Behavior_EnemyDown.Event\")"
+      },
+      "Revive": {
+        "DisplayName": "LOCTABLE(\"/Game/StringTable/Localization/System/Behavior.Behavior\", \"System_Behavior_Revive.Event\")"
+      },
+      "OccupyTarget": {
+        "DisplayName": "LOCTABLE(\"/Game/StringTable/Localization/System/Behavior.Behavior\", \"System_Behavior_OcuupyTarget.Event\")"
+      },
+      "OccupyingTarget": {
+        "DisplayName": "LOCTABLE(\"/Game/StringTable/Localization/System/Behavior.Behavior\", \"System_Behavior_OcuupyTarget.Event\")"
+      },
+      "MarkEnemy": {
+        "DisplayName": "LOCTABLE(\"/Game/StringTable/Localization/System/Behavior.Behavior\", \"System_Behavior_MarkEnemy.Event\")"
+      },
+      "GameWinner": {
+        "DisplayName": "LOCTABLE(\"/Game/StringTable/Localization/System/Behavior.Behavior\", \"System_Behavior_GameWinner.Event\")"
+      },
+      "OneShot": {
+        "DisplayName": "LOCTABLE(\"/Game/StringTable/Localization/System/Medal.Medal\", \"System_Medal_OneShot.Title\")"
+      },
+      "Headshot": {
+        "DisplayName": "LOCTABLE(\"/Game/StringTable/Localization/System/Medal.Medal\", \"System_Medal_HeadShot.Title\")"
+      },
+      "HelmetHit": {
+        "DisplayName": "LOCTABLE(\"/Game/StringTable/Localization/System/Medal.Medal\", \"System_Medal_HelmetKill.Title\")"
+      },
+      "DoubleKill": {
+        "DisplayName": "LOCTABLE(\"/Game/StringTable/Localization/System/Medal.Medal\", \"System_Medal_DoubleKill.Title\")"
+      },
+      "TripleKill": {
+        "DisplayName": "LOCTABLE(\"/Game/StringTable/Localization/System/Medal.Medal\", \"System_Medal_TipleKill.Title\")"
+      },
+      "QuadraKill": {
+        "DisplayName": "LOCTABLE(\"/Game/StringTable/Localization/System/Medal.Medal\", \"System_Medal_QuadraKill.Title\")"
+      },
+      "PantaKill": {
+        "DisplayName": "LOCTABLE(\"/Game/StringTable/Localization/System/Medal.Medal\", \"System_Medal_PentaKill.Title\")"
+      },
+      "Sweeper": {
+        "DisplayName": "LOCTABLE(\"/Game/StringTable/Localization/System/Medal.Medal\", \"System_Medal_Sweeper.Title\")"
+      },
+      "Dominating": {
+        "DisplayName": "LOCTABLE(\"/Game/StringTable/Localization/System/Medal.Medal\", \"System_Medal_Dominating.Title\")"
+      },
+      "Terminator": {
+        "DisplayName": "LOCTABLE(\"/Game/StringTable/Localization/System/Medal.Medal\", \"System_Medal_Terminator.Title\")"
+      },
+      "Vengeance": {
+        "DisplayName": "LOCTABLE(\"/Game/StringTable/Localization/System/Medal.Medal\", \"System_Medal_Vengeance.Title\")"
+      },
+      "KillBack": {
+        "DisplayName": "LOCTABLE(\"/Game/StringTable/Localization/System/Medal.Medal\", \"System_Medal_KillBack.Title\")"
+      },
+      "Saviour": {
+        "DisplayName": "LOCTABLE(\"/Game/StringTable/Localization/System/Medal.Medal\", \"System_Medal_Saviour.Title\")"
+      },
+      "SurgeOn": {
+        "DisplayName": "LOCTABLE(\"/Game/StringTable/Localization/System/Medal.Medal\", \"System_Medal_SurgeOn.Title\")"
+      },
+      "BackStab": {
+        "DisplayName": "LOCTABLE(\"/Game/StringTable/Localization/System/Medal.Medal\", \"System_Medal_BackStab.Title\")"
+      },
+      "DoubleDown": {
+        "DisplayName": "LOCTABLE(\"/Game/StringTable/Localization/System/Medal.Medal\", \"System_Medal_DoubleDown.Title\")"
+      },
+      "LongShot": {
+        "DisplayName": "LOCTABLE(\"/Game/StringTable/Localization/System/Medal.Medal\", \"System_Medal_LongShot.Title\")"
+      },
+      "CloseIn": {
+        "DisplayName": "LOCTABLE(\"/Game/StringTable/Localization/System/Medal.Medal\", \"System_Medal_CloseIn.Title\")"
+      },
+      "GotchaFinally": {
+        "DisplayName": "LOCTABLE(\"/Game/StringTable/Localization/System/Medal.Medal\", \"System_Medal_GotchaFinally.Title\")"
+      },
+      "BuriedWithMe": {
+        "DisplayName": "LOCTABLE(\"/Game/StringTable/Localization/System/Medal.Medal\", \"System_Medal_BuriedWithMe.Title\")"
+      },
+      "CloseCall": {
+        "DisplayName": "LOCTABLE(\"/Game/StringTable/Localization/System/Medal.Medal\", \"System_Medal_CloseCall.Title\")"
+      },
+      "EMPControll": {
+        "DisplayName": "LOCTABLE(\"/Game/StringTable/Localization/System/Medal.Medal\", \"System_Medal_EMPControll.Title\")"
+      },
+      "ComeBack": {
+        "DisplayName": "LOCTABLE(\"/Game/StringTable/Localization/System/Medal.Medal\", \"System_Medal_ComeBack.Title\")"
+      },
+      "BonVoyage": {
+        "DisplayName": "LOCTABLE(\"/Game/StringTable/Localization/System/Medal.Medal\", \"System_Medal_BonVoyage.Title\")"
+      },
+      "MarkAssist": {
+        "DisplayName": "LOCTABLE(\"/Game/StringTable/Localization/System/Behavior.Behavior\", \"System_Behavior_MarkAssist.Event\")"
+      },
+      "KillAssist": {
+        "DisplayName": "LOCTABLE(\"/Game/StringTable/Localization/System/Behavior.Behavior\", \"System_Behavior_KillAssist.Event\")"
+      },
+      "RecycleFlag": {
+        "DisplayName": "NSLOCTEXT(\"\", \"FC4FBE8E4FC536A922869BB38DDF638A\", \"BOMB ACTIVATED\")"
+      }
+    }
+  }
+]

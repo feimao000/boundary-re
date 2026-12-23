@@ -1,0 +1,37 @@
+[
+  {
+    "Type": "DataTable",
+    "Name": "DT_CharacterDefinition_FixRole",
+    "Class": "UScriptClass'DataTable'",
+    "Properties": {
+      "RowStruct": {
+        "ObjectName": "ScriptStruct'PBCharacterDefinitionRow'",
+        "ObjectPath": "/Script/ProjectBoundary"
+      }
+    },
+    "Rows": {
+      "SPIDER": {
+        "CustomScope": "(WeaponScope=(\"SPIDER_EVENT-TP82\"),PodScope=(\"SPIDER_EMP-INF\",\"SPIDER_EVENT-SQUID-INF\"),MeleeWeaponScope=(\"MELEE-KNIFE\"),MobilityScope=(\"EVENT-FCM-GRAPPLE\"),SpaceSuitSkinScope=(\"SPIKE_SPIDER\"),ArmBadgeScope=,HeadAccessoryScope=,VehicleScope=)",
+        "OwnedQuota": "20",
+        "bIsBot": "False",
+        "RadarID": "11001001",
+        "VehicleID": "6002001",
+        "RadarClass": "/Game/Blueprints/Radars/HeatDetector/PSXBaseHeatDetector_BP.PSXBaseHeatDetector_BP_C",
+        "VehicleClass": "/Game/Blueprints/EMU/PB_BurstVehicle_BP.PB_BurstVehicle_BP_C",
+        "CharacterClass": "/Game/Gameplay/Character/PBCharacter_BP_Assassin.PBCharacter_BP_Assassin_C",
+        "DefaultConfig": "/Game/GameData/DefalutData/PAX_Characters/MemeAO/DA_CharacterDefault_SPIDER.DA_CharacterDefault_SPIDER"
+      },
+      "BILL": {
+        "CustomScope": "(WeaponScope=(\"BILL_EVENT-FOP\"),PodScope=,MeleeWeaponScope=(\"EVENT-HAMMER\"),MobilityScope=(\"BILL_FCM-DASH\"),SpaceSuitSkinScope=(\"PEACE_ORIGINAL\",\"PEACE_TIGER\"),ArmBadgeScope=(\"ABGOrlanDefault\",\"ABGNSFW01\",\"ABGNoEntry\",\"ABGNoShow\",\"ABGOldMemory\",\"ABGNoSignal\",\"ABGForerunner\",\"ABGNSFW02\",\"ABGAnnihilator\",\"ABGHighLander\",\"ABGMeteorites\",\"ABGElectricShock\",\"ABGSenpai\",\"ABGNanShanOrbitalDfense\",\"ABGKOI\",\"ABGNightWatch\",\"ABGPioneerX\",\"ABGTiger\",\"ABGSpaceKitty\",\"ABGBanBenShu\",\"ABGMrBill\",\"ABGGuRenTongXin\",\"ABGHuJiaoWangGuan\",\"ABGATian\",\"ABGHeyBox\",\"ABGShenJingGe\",\"ABGMiao\",\"ABGQiYou\",\"ABGUU\",\"ABGXunYou\",\"ABGLeiGod\",\"ABGLevelCap\",\"ABGGamerSky\",\"ABGQingBaoJu\",\"ABGVGN\",\"ABGHuYaZhuBo\",\"ABGHuYaGuanZhong\",\"ABDDouYin\",\"ABGAMD\",\"ABGROG\",\"ABGSteelSeries\",\"ABGFoZhu\",\"ABGHuoShan\",\"ABGLangRen\",\"ABGYingYou\",\"ABGJiuCi\",\"ABGXiaoSong\",\"ABGFeiDie\",\"ABGLeiLei\",\"ABGXiaoSheng\"),HeadAccessoryScope=(\"HONONE\",\"HOGoatHorn\",\"HOBullHorn\",\"HORhinoHorn\",\"HOUFO\",\"HONoteBoard\",\"HORocket\",\"HOSatellite\",\"HOLightBulb\",\"HOSteelTarget\",\"HOUnicorn\",\"HOTigerHatSergey\"),VehicleScope=)",
+        "OwnedQuota": "20",
+        "bIsBot": "False",
+        "RadarID": "11001001",
+        "VehicleID": "6001002",
+        "RadarClass": "/Game/Blueprints/Radars/HeatDetector/PSXBaseHeatDetector_BP.PSXBaseHeatDetector_BP_C",
+        "VehicleClass": "/Game/Blueprints/EMU/PB_AssaulterVehicle_BP.PB_AssaulterVehicle_BP_C",
+        "CharacterClass": "/Game/Gameplay/Character/PBCharacter_BP_Assault.PBCharacter_BP_Assault_C",
+        "DefaultConfig": "/Game/GameData/DefalutData/Characters/EarlyAccess/DA_CharacterDefault_GoldenGun_Event.DA_CharacterDefault_GoldenGun_Event"
+      }
+    }
+  }
+]

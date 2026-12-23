@@ -1,0 +1,52 @@
+[
+  {
+    "Type": "DataTable",
+    "Name": "InputToNameTable",
+    "Class": "UScriptClass'DataTable'",
+    "Properties": {
+      "RowStruct": {
+        "ObjectName": "ScriptStruct'InputToName'",
+        "ObjectPath": "/Script/ProjectBoundary"
+      }
+    },
+    "Rows": {
+      "Fire": {},
+      "ADS": {},
+      "Reload": {},
+      "SwitchWeapon": {},
+      "Melee": {},
+      "Skill": {},
+      "MobilityAction": {},
+      "Brake": {},
+      "MoveUp": {},
+      "MoveDown": {},
+      "MoveLeft": {},
+      "MoveRight": {},
+      "MoveForward": {},
+      "MoveBackWard": {},
+      "Sprint": {},
+      "RollLeft": {},
+      "RollRight": {},
+      "LeftPylon": {},
+      "RightPylon": {},
+      "PickUpWeapon": {},
+      "Targeting": {},
+      "PatchSuit": {},
+      "Rescue": {},
+      "Respawn": {},
+      "Observe": {},
+      "Supply": {},
+      "Select": {},
+      "Back": {},
+      "Confirm": {},
+      "Cancel": {},
+      "EditWeapon": {},
+      "TestWeapon": {},
+      "Refresh": {},
+      "Friends": {},
+      "Setting": {},
+      "RingMenu": {},
+      "Camera": {}
+    }
+  }
+]

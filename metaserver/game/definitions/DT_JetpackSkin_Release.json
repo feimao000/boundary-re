@@ -1,0 +1,204 @@
+[
+  {
+    "Type": "DataTable",
+    "Name": "DT_JetpackSkin_Release",
+    "Class": "UScriptClass'DataTable'",
+    "Properties": {
+      "RowStruct": {
+        "ObjectName": "ScriptStruct'PBJetpackSkinRow'",
+        "ObjectPath": "/Script/ProjectBoundary"
+      }
+    },
+    "Rows": {
+      "266001002000": {
+        "Description": "NSLOCTEXT(\"\", \"44A4D4E1493F9500619797B25E4C1F1A\", \"Assault\")"
+      },
+      "266002001000": {
+        "Description": "NSLOCTEXT(\"\", \"F8A98C9F484C5F2E93A9E1A05E8DFC08\", \"Medic\")"
+      },
+      "266003001000": {
+        "Description": "NSLOCTEXT(\"\", \"96065E0044C317821FF709AD3D980A42\", \"Tank\")"
+      },
+      "266001002001": {
+        "Description": "NSLOCTEXT(\"\", \"50DE6A994AD0CEDD0F5E649DD85C90A1\", \"FrozenForest\")"
+      },
+      "266001002002": {
+        "Description": "NSLOCTEXT(\"\", \"3F2D5AE74A4CBC4934333C8103FE49EB\", \"ColorGlass\")"
+      },
+      "266001002003": {
+        "Description": "NSLOCTEXT(\"\", \"0F1171D04201E9579118FCAF4643ECA8\", \"SnowNight\")"
+      },
+      "266001002004": {
+        "Description": "NSLOCTEXT(\"\", \"4E650EAF46BBDD15029CCF9E9E19043A\", \"DuckWeed\")"
+      },
+      "266001002005": {
+        "Description": "NSLOCTEXT(\"\", \"D729367947A211E31A072CAB81AFD3E8\", \"SprayLeaf\")"
+      },
+      "266001002006": {
+        "Description": "NSLOCTEXT(\"\", \"300F97A44ADE2101BC51EE94C81ECA06\", \"Aluminium\")"
+      },
+      "266001002007": {
+        "Description": "NSLOCTEXT(\"\", \"26A3DF134B054D359B4342B933A01059\", \"StrawberryMilk\")"
+      },
+      "266001002008": {
+        "Description": "NSLOCTEXT(\"\", \"8380400C40B9973EDB41E5834657BA5B\", \"DigitalTriangle\")"
+      },
+      "266001002009": {
+        "Description": "NSLOCTEXT(\"\", \"7D81DB3548930F3C3C98BF9CBD174D61\", \"DartFrogRed\")"
+      },
+      "266001002010": {
+        "Description": "NSLOCTEXT(\"\", \"E01A7992477AB930751795A266934FA7\", \"DartFrogBlue\")"
+      },
+      "266001002011": {
+        "Description": "NSLOCTEXT(\"\", \"FB1ADDB347F86B8594525D9BB030659E\", \"Prism\")"
+      },
+      "266001002012": {
+        "Description": "NSLOCTEXT(\"\", \"429305F14DCD4F2A9182278E5EF4D347\", \"Copper\")"
+      },
+      "266001002013": {
+        "Description": "NSLOCTEXT(\"\", \"40B81E17420B59B902BD45915F367E25\", \"Bool\")"
+      },
+      "266001002014": {
+        "Description": "NSLOCTEXT(\"\", \"9CE87BAD4A5E040C0FBD649FF506E03D\", \"Ocean\")"
+      },
+      "266001002015": {
+        "Description": "NSLOCTEXT(\"\", \"7C3B932448C1FD6FA056C4A21C25142B\", \"CMB\")"
+      },
+      "266001002016": {
+        "Description": "NSLOCTEXT(\"\", \"23DFB1A3447CACFDC34F489833792ECE\", \"Galaxy\")"
+      },
+      "266001002017": {
+        "Description": "NSLOCTEXT(\"\", \"CA17B1FD492D21CFBBB2959F4F85A67B\", \"Silver\")"
+      },
+      "266001002018": {
+        "Description": "NSLOCTEXT(\"\", \"E0D31EC64FA9057D43730293F1F04D8A\", \"Gold\")"
+      },
+      "266001002019": {
+        "Description": "NSLOCTEXT(\"\", \"38AE234D4AF11D13DB3642A9D6657755\", \"Oran\")"
+      },
+      "266002001019": {
+        "Description": "NSLOCTEXT(\"\", \"5817582245D633C568D4839617FB57EE\", \"Emergency\")"
+      },
+      "266003001019": {
+        "Description": "NSLOCTEXT(\"\", \"9E1A451D43ADADB034A31FA1B02694B6\", \"PinkHoney\")"
+      },
+      "266003001001": {
+        "Description": "NSLOCTEXT(\"\", \"50DE6A994AD0CEDD0F5E649DD85C90A1\", \"FrozenForest\")"
+      },
+      "266003001002": {
+        "Description": "NSLOCTEXT(\"\", \"772300E34D3BF26FEF5462A94639CBE7\", \"ColorGlass\")"
+      },
+      "266003001003": {
+        "Description": "NSLOCTEXT(\"\", \"0F1171D04201E9579118FCAF4643ECA8\", \"SnowNight\")"
+      },
+      "266003001004": {
+        "Description": "NSLOCTEXT(\"\", \"4E650EAF46BBDD15029CCF9E9E19043A\", \"DuckWeed\")"
+      },
+      "266003001005": {
+        "Description": "NSLOCTEXT(\"\", \"D729367947A211E31A072CAB81AFD3E8\", \"SprayLeaf\")"
+      },
+      "266003001006": {
+        "Description": "NSLOCTEXT(\"\", \"300F97A44ADE2101BC51EE94C81ECA06\", \"Aluminium\")"
+      },
+      "266003001007": {
+        "Description": "NSLOCTEXT(\"\", \"26A3DF134B054D359B4342B933A01059\", \"StrawberryMilk\")"
+      },
+      "266003001008": {
+        "Description": "NSLOCTEXT(\"\", \"8380400C40B9973EDB41E5834657BA5B\", \"DigitalTriangle\")"
+      },
+      "266003001009": {
+        "Description": "NSLOCTEXT(\"\", \"4A3B65D240BEC4A1EB004CAB4E7AEA2B\", \"PoisonDartFrogRed\")"
+      },
+      "266003001010": {
+        "Description": "NSLOCTEXT(\"\", \"426B774A43CCBB9D27F4789FACF7391B\", \"PoisonDartFrogBlue\")"
+      },
+      "266003001011": {
+        "Description": "NSLOCTEXT(\"\", \"FB1ADDB347F86B8594525D9BB030659E\", \"Prism\")"
+      },
+      "266003001012": {
+        "Description": "NSLOCTEXT(\"\", \"429305F14DCD4F2A9182278E5EF4D347\", \"Copper\")"
+      },
+      "266003001013": {
+        "Description": "NSLOCTEXT(\"\", \"9A365949422948215468EAB9F7AE5E9B\", \"Bool\")"
+      },
+      "266003001014": {
+        "Description": "NSLOCTEXT(\"\", \"9CE87BAD4A5E040C0FBD649FF506E03D\", \"Ocean\")"
+      },
+      "266003001015": {
+        "Description": "NSLOCTEXT(\"\", \"7C3B932448C1FD6FA056C4A21C25142B\", \"CMB\")"
+      },
+      "266003001016": {
+        "Description": "NSLOCTEXT(\"\", \"23DFB1A3447CACFDC34F489833792ECE\", \"Galaxy\")"
+      },
+      "266003001017": {
+        "Description": "NSLOCTEXT(\"\", \"CA17B1FD492D21CFBBB2959F4F85A67B\", \"Silver\")"
+      },
+      "266003001018": {
+        "Description": "NSLOCTEXT(\"\", \"E0D31EC64FA9057D43730293F1F04D8A\", \"Gold\")"
+      },
+      "266002001001": {
+        "Description": "NSLOCTEXT(\"\", \"50DE6A994AD0CEDD0F5E649DD85C90A1\", \"FrozenForest\")"
+      },
+      "266002001002": {
+        "Description": "NSLOCTEXT(\"\", \"BC543A8C4DAF2E15C95A238C99D087D5\", \"ColorGlass\")"
+      },
+      "266002001003": {
+        "Description": "NSLOCTEXT(\"\", \"0F1171D04201E9579118FCAF4643ECA8\", \"SnowNight\")"
+      },
+      "266002001004": {
+        "Description": "NSLOCTEXT(\"\", \"4E650EAF46BBDD15029CCF9E9E19043A\", \"DuckWeed\")"
+      },
+      "266002001005": {
+        "Description": "NSLOCTEXT(\"\", \"D729367947A211E31A072CAB81AFD3E8\", \"SprayLeaf\")"
+      },
+      "266002001006": {
+        "Description": "NSLOCTEXT(\"\", \"300F97A44ADE2101BC51EE94C81ECA06\", \"Aluminium\")"
+      },
+      "266002001007": {
+        "Description": "NSLOCTEXT(\"\", \"26A3DF134B054D359B4342B933A01059\", \"StrawberryMilk\")"
+      },
+      "266002001008": {
+        "Description": "NSLOCTEXT(\"\", \"8380400C40B9973EDB41E5834657BA5B\", \"DigitalTriangle\")"
+      },
+      "266002001009": {
+        "Description": "NSLOCTEXT(\"\", \"4A3B65D240BEC4A1EB004CAB4E7AEA2B\", \"PoisonDartFrogRed\")"
+      },
+      "266002001010": {
+        "Description": "NSLOCTEXT(\"\", \"426B774A43CCBB9D27F4789FACF7391B\", \"PoisonDartFrogBlue\")"
+      },
+      "266002001011": {
+        "Description": "NSLOCTEXT(\"\", \"FB1ADDB347F86B8594525D9BB030659E\", \"Prism\")"
+      },
+      "266002001012": {
+        "Description": "NSLOCTEXT(\"\", \"429305F14DCD4F2A9182278E5EF4D347\", \"Copper\")"
+      },
+      "266002001013": {
+        "Description": "NSLOCTEXT(\"\", \"67E8D6614A16BFAFE82B09BF714B5922\", \"Bool\")"
+      },
+      "266002001014": {
+        "Description": "NSLOCTEXT(\"\", \"9CE87BAD4A5E040C0FBD649FF506E03D\", \"Ocean\")"
+      },
+      "266002001015": {
+        "Description": "NSLOCTEXT(\"\", \"7C3B932448C1FD6FA056C4A21C25142B\", \"CMB\")"
+      },
+      "266002001016": {
+        "Description": "NSLOCTEXT(\"\", \"23DFB1A3447CACFDC34F489833792ECE\", \"Galaxy\")"
+      },
+      "266002001017": {
+        "Description": "NSLOCTEXT(\"\", \"CA17B1FD492D21CFBBB2959F4F85A67B\", \"Silver\")"
+      },
+      "266002001018": {
+        "Description": "NSLOCTEXT(\"\", \"E0D31EC64FA9057D43730293F1F04D8A\", \"Gold\")"
+      },
+      "266001002099": {
+        "Description": "NSLOCTEXT(\"\", \"D78296004C6016B692A56E84AC8AF1DB\", \"Tiger\")"
+      },
+      "266002001099": {
+        "Description": "NSLOCTEXT(\"\", \"1FCCEDF44BE25E5D12443EB27362B74B\", \"Tiger\")"
+      },
+      "266003001099": {
+        "Description": "NSLOCTEXT(\"\", \"51C92481401790BB3E061D8BB55335D9\", \"Tiger\")"
+      }
+    }
+  }
+]

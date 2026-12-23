@@ -1,0 +1,30 @@
+[
+  {
+    "Type": "DataTable",
+    "Name": "DT_VehicleDefinition_Release",
+    "Class": "UScriptClass'DataTable'",
+    "Properties": {
+      "RowStruct": {
+        "ObjectName": "ScriptStruct'PBVehicleDefinitionRow'",
+        "ObjectPath": "/Script/ProjectBoundary"
+      }
+    },
+    "Rows": {
+      "6001001": {
+        "VehicleClass": "/Game/Blueprints/EMU/PB_StandardVehicle_BP.PB_StandardVehicle_BP_C"
+      },
+      "6001002": {
+        "VehicleClass": "/Game/Blueprints/EMU/PB_AssaulterVehicle_BP.PB_AssaulterVehicle_BP_C"
+      },
+      "6001003": {
+        "VehicleClass": "/Game/Blueprints/EMU/PB_SniperVehicle_BP.PB_SniperVehicle_BP_C"
+      },
+      "6002001": {
+        "VehicleClass": "/Game/Blueprints/EMU/PB_BurstVehicle_BP.PB_BurstVehicle_BP_C"
+      },
+      "6003001": {
+        "VehicleClass": "/Game/Blueprints/EMU/PB_EnduranceVehicle_BP.PB_EnduranceVehicle_BP_C"
+      }
+    }
+  }
+]

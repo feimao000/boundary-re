@@ -1,0 +1,762 @@
+[
+  {
+    "Type": "DataTable",
+    "Name": "DT_CountryRegion",
+    "Class": "UScriptClass'DataTable'",
+    "Properties": {
+      "RowStruct": {
+        "ObjectName": "ScriptStruct'PBCountryRegionInfoRow'",
+        "ObjectPath": "/Script/ProjectBoundary"
+      }
+    },
+    "Rows": {
+      "AF": {
+        "CountryRegion": "Southern Asia"
+      },
+      "AX": {
+        "CountryRegion": "Northern Europe"
+      },
+      "AL": {
+        "CountryRegion": "Southern Europe"
+      },
+      "DZ": {
+        "CountryRegion": "Northern Africa"
+      },
+      "AS": {
+        "CountryRegion": "Polynesia"
+      },
+      "AD": {
+        "CountryRegion": "Southern Europe"
+      },
+      "AO": {
+        "CountryRegion": "Sub-Saharan Africa"
+      },
+      "AI": {
+        "CountryRegion": "Latin America and the Caribbean"
+      },
+      "AQ": {
+        "CountryRegion": ""
+      },
+      "AG": {
+        "CountryRegion": "Latin America and the Caribbean"
+      },
+      "AR": {
+        "CountryRegion": "Latin America and the Caribbean"
+      },
+      "AM": {
+        "CountryRegion": "Western Asia"
+      },
+      "AW": {
+        "CountryRegion": "Latin America and the Caribbean"
+      },
+      "AU": {
+        "CountryRegion": "Australia and New Zealand"
+      },
+      "AT": {
+        "CountryRegion": "Western Europe"
+      },
+      "AZ": {
+        "CountryRegion": "Western Asia"
+      },
+      "BS": {
+        "CountryRegion": "Latin America and the Caribbean"
+      },
+      "BH": {
+        "CountryRegion": "Western Asia"
+      },
+      "BD": {
+        "CountryRegion": "Southern Asia"
+      },
+      "BB": {
+        "CountryRegion": "Latin America and the Caribbean"
+      },
+      "BY": {
+        "CountryRegion": "Eastern Europe"
+      },
+      "BE": {
+        "CountryRegion": "Western Europe"
+      },
+      "BZ": {
+        "CountryRegion": "Latin America and the Caribbean"
+      },
+      "BJ": {
+        "CountryRegion": "Sub-Saharan Africa"
+      },
+      "BM": {
+        "CountryRegion": "Northern America"
+      },
+      "BT": {
+        "CountryRegion": "Southern Asia"
+      },
+      "BO": {
+        "CountryRegion": "Latin America and the Caribbean"
+      },
+      "BQ": {
+        "CountryRegion": "Latin America and the Caribbean"
+      },
+      "BA": {
+        "CountryRegion": "Southern Europe"
+      },
+      "BW": {
+        "CountryRegion": "Sub-Saharan Africa"
+      },
+      "BV": {
+        "CountryRegion": "Latin America and the Caribbean"
+      },
+      "BR": {
+        "CountryRegion": "Latin America and the Caribbean"
+      },
+      "IO": {
+        "CountryRegion": "Sub-Saharan Africa"
+      },
+      "BN": {
+        "CountryRegion": "South-eastern Asia"
+      },
+      "BG": {
+        "CountryRegion": "Eastern Europe"
+      },
+      "BF": {
+        "CountryRegion": "Sub-Saharan Africa"
+      },
+      "BI": {
+        "CountryRegion": "Sub-Saharan Africa"
+      },
+      "CV": {
+        "CountryRegion": "Sub-Saharan Africa"
+      },
+      "KH": {
+        "CountryRegion": "South-eastern Asia"
+      },
+      "CM": {
+        "CountryRegion": "Sub-Saharan Africa"
+      },
+      "CA": {
+        "CountryRegion": "Northern America"
+      },
+      "KY": {
+        "CountryRegion": "Latin America and the Caribbean"
+      },
+      "CF": {
+        "CountryRegion": "Sub-Saharan Africa"
+      },
+      "TD": {
+        "CountryRegion": "Sub-Saharan Africa"
+      },
+      "CL": {
+        "CountryRegion": "Latin America and the Caribbean"
+      },
+      "CN": {
+        "CountryRegion": "Eastern Asia"
+      },
+      "CX": {
+        "CountryRegion": "Australia and New Zealand"
+      },
+      "CC": {
+        "CountryRegion": "Australia and New Zealand"
+      },
+      "CO": {
+        "CountryRegion": "Latin America and the Caribbean"
+      },
+      "KM": {
+        "CountryRegion": "Sub-Saharan Africa"
+      },
+      "CG": {
+        "CountryRegion": "Sub-Saharan Africa"
+      },
+      "CD": {
+        "CountryRegion": "Sub-Saharan Africa"
+      },
+      "CK": {
+        "CountryRegion": "Polynesia"
+      },
+      "CR": {
+        "CountryRegion": "Latin America and the Caribbean"
+      },
+      "CI": {
+        "CountryRegion": "Sub-Saharan Africa"
+      },
+      "HR": {
+        "CountryRegion": "Southern Europe"
+      },
+      "CU": {
+        "CountryRegion": "Latin America and the Caribbean"
+      },
+      "CW": {
+        "CountryRegion": "Latin America and the Caribbean"
+      },
+      "CY": {
+        "CountryRegion": "Western Asia"
+      },
+      "CZ": {
+        "CountryRegion": "Eastern Europe"
+      },
+      "DK": {
+        "CountryRegion": "Northern Europe"
+      },
+      "DJ": {
+        "CountryRegion": "Sub-Saharan Africa"
+      },
+      "DM": {
+        "CountryRegion": "Latin America and the Caribbean"
+      },
+      "DO": {
+        "CountryRegion": "Latin America and the Caribbean"
+      },
+      "EC": {
+        "CountryRegion": "Latin America and the Caribbean"
+      },
+      "EG": {
+        "CountryRegion": "Northern Africa"
+      },
+      "SV": {
+        "CountryRegion": "Latin America and the Caribbean"
+      },
+      "GQ": {
+        "CountryRegion": "Sub-Saharan Africa"
+      },
+      "ER": {
+        "CountryRegion": "Sub-Saharan Africa"
+      },
+      "EE": {
+        "CountryRegion": "Northern Europe"
+      },
+      "SZ": {
+        "CountryRegion": "Sub-Saharan Africa"
+      },
+      "ET": {
+        "CountryRegion": "Sub-Saharan Africa"
+      },
+      "FK": {
+        "CountryRegion": "Latin America and the Caribbean"
+      },
+      "FO": {
+        "CountryRegion": "Northern Europe"
+      },
+      "FJ": {
+        "CountryRegion": "Melanesia"
+      },
+      "FI": {
+        "CountryRegion": "Northern Europe"
+      },
+      "FR": {
+        "CountryRegion": "Western Europe"
+      },
+      "GF": {
+        "CountryRegion": "Latin America and the Caribbean"
+      },
+      "PF": {
+        "CountryRegion": "Polynesia"
+      },
+      "TF": {
+        "CountryRegion": "Sub-Saharan Africa"
+      },
+      "GA": {
+        "CountryRegion": "Sub-Saharan Africa"
+      },
+      "GM": {
+        "CountryRegion": "Sub-Saharan Africa"
+      },
+      "GE": {
+        "CountryRegion": "Western Asia"
+      },
+      "DE": {
+        "CountryRegion": "Western Europe"
+      },
+      "GH": {
+        "CountryRegion": "Sub-Saharan Africa"
+      },
+      "GI": {
+        "CountryRegion": "Southern Europe"
+      },
+      "GR": {
+        "CountryRegion": "Southern Europe"
+      },
+      "GL": {
+        "CountryRegion": "Northern America"
+      },
+      "GD": {
+        "CountryRegion": "Latin America and the Caribbean"
+      },
+      "GP": {
+        "CountryRegion": "Latin America and the Caribbean"
+      },
+      "GU": {
+        "CountryRegion": "Micronesia"
+      },
+      "GT": {
+        "CountryRegion": "Latin America and the Caribbean"
+      },
+      "GG": {
+        "CountryRegion": "Northern Europe"
+      },
+      "GN": {
+        "CountryRegion": "Sub-Saharan Africa"
+      },
+      "GW": {
+        "CountryRegion": "Sub-Saharan Africa"
+      },
+      "GY": {
+        "CountryRegion": "Latin America and the Caribbean"
+      },
+      "HT": {
+        "CountryRegion": "Latin America and the Caribbean"
+      },
+      "HM": {
+        "CountryRegion": "Australia and New Zealand"
+      },
+      "VA": {
+        "CountryRegion": "Southern Europe"
+      },
+      "HN": {
+        "CountryRegion": "Latin America and the Caribbean"
+      },
+      "HK": {
+        "CountryRegion": "Eastern Asia"
+      },
+      "HU": {
+        "CountryRegion": "Eastern Europe"
+      },
+      "IS": {
+        "CountryRegion": "Northern Europe"
+      },
+      "IN": {
+        "CountryRegion": "Southern Asia"
+      },
+      "ID": {
+        "CountryRegion": "South-eastern Asia"
+      },
+      "IR": {
+        "CountryRegion": "Southern Asia"
+      },
+      "IQ": {
+        "CountryRegion": "Western Asia"
+      },
+      "IE": {
+        "CountryRegion": "Northern Europe"
+      },
+      "IM": {
+        "CountryRegion": "Northern Europe"
+      },
+      "IL": {
+        "CountryRegion": "Western Asia"
+      },
+      "IT": {
+        "CountryRegion": "Southern Europe"
+      },
+      "JM": {
+        "CountryRegion": "Latin America and the Caribbean"
+      },
+      "JP": {
+        "CountryRegion": "Eastern Asia"
+      },
+      "JE": {
+        "CountryRegion": "Northern Europe"
+      },
+      "JO": {
+        "CountryRegion": "Western Asia"
+      },
+      "KZ": {
+        "CountryRegion": "Central Asia"
+      },
+      "KE": {
+        "CountryRegion": "Sub-Saharan Africa"
+      },
+      "KI": {
+        "CountryRegion": "Micronesia"
+      },
+      "KP": {
+        "CountryRegion": "Eastern Asia"
+      },
+      "KR": {
+        "CountryRegion": "Eastern Asia"
+      },
+      "KW": {
+        "CountryRegion": "Western Asia"
+      },
+      "KG": {
+        "CountryRegion": "Central Asia"
+      },
+      "LA": {
+        "CountryRegion": "South-eastern Asia"
+      },
+      "LV": {
+        "CountryRegion": "Northern Europe"
+      },
+      "LB": {
+        "CountryRegion": "Western Asia"
+      },
+      "LS": {
+        "CountryRegion": "Sub-Saharan Africa"
+      },
+      "LR": {
+        "CountryRegion": "Sub-Saharan Africa"
+      },
+      "LY": {
+        "CountryRegion": "Northern Africa"
+      },
+      "LI": {
+        "CountryRegion": "Western Europe"
+      },
+      "LT": {
+        "CountryRegion": "Northern Europe"
+      },
+      "LU": {
+        "CountryRegion": "Western Europe"
+      },
+      "MO": {
+        "CountryRegion": "Eastern Asia"
+      },
+      "MG": {
+        "CountryRegion": "Sub-Saharan Africa"
+      },
+      "MW": {
+        "CountryRegion": "Sub-Saharan Africa"
+      },
+      "MY": {
+        "CountryRegion": "South-eastern Asia"
+      },
+      "MV": {
+        "CountryRegion": "Southern Asia"
+      },
+      "ML": {
+        "CountryRegion": "Sub-Saharan Africa"
+      },
+      "MT": {
+        "CountryRegion": "Southern Europe"
+      },
+      "MH": {
+        "CountryRegion": "Micronesia"
+      },
+      "MQ": {
+        "CountryRegion": "Latin America and the Caribbean"
+      },
+      "MR": {
+        "CountryRegion": "Sub-Saharan Africa"
+      },
+      "MU": {
+        "CountryRegion": "Sub-Saharan Africa"
+      },
+      "YT": {
+        "CountryRegion": "Sub-Saharan Africa"
+      },
+      "MX": {
+        "CountryRegion": "Latin America and the Caribbean"
+      },
+      "FM": {
+        "CountryRegion": "Micronesia"
+      },
+      "MD": {
+        "CountryRegion": "Eastern Europe"
+      },
+      "MC": {
+        "CountryRegion": "Western Europe"
+      },
+      "MN": {
+        "CountryRegion": "Eastern Asia"
+      },
+      "ME": {
+        "CountryRegion": "Southern Europe"
+      },
+      "MS": {
+        "CountryRegion": "Latin America and the Caribbean"
+      },
+      "MA": {
+        "CountryRegion": "Northern Africa"
+      },
+      "MZ": {
+        "CountryRegion": "Sub-Saharan Africa"
+      },
+      "MM": {
+        "CountryRegion": "South-eastern Asia"
+      },
+      "NA": {
+        "CountryRegion": "Sub-Saharan Africa"
+      },
+      "NR": {
+        "CountryRegion": "Micronesia"
+      },
+      "NP": {
+        "CountryRegion": "Southern Asia"
+      },
+      "NL": {
+        "CountryRegion": "Western Europe"
+      },
+      "NC": {
+        "CountryRegion": "Melanesia"
+      },
+      "NZ": {
+        "CountryRegion": "Australia and New Zealand"
+      },
+      "NI": {
+        "CountryRegion": "Latin America and the Caribbean"
+      },
+      "NE": {
+        "CountryRegion": "Sub-Saharan Africa"
+      },
+      "NG": {
+        "CountryRegion": "Sub-Saharan Africa"
+      },
+      "NU": {
+        "CountryRegion": "Polynesia"
+      },
+      "NF": {
+        "CountryRegion": "Australia and New Zealand"
+      },
+      "MK": {
+        "CountryRegion": "Southern Europe"
+      },
+      "MP": {
+        "CountryRegion": "Micronesia"
+      },
+      "NO": {
+        "CountryRegion": "Northern Europe"
+      },
+      "OM": {
+        "CountryRegion": "Western Asia"
+      },
+      "PK": {
+        "CountryRegion": "Southern Asia"
+      },
+      "PW": {
+        "CountryRegion": "Micronesia"
+      },
+      "PS": {
+        "CountryRegion": "Western Asia"
+      },
+      "PA": {
+        "CountryRegion": "Latin America and the Caribbean"
+      },
+      "PG": {
+        "CountryRegion": "Melanesia"
+      },
+      "PY": {
+        "CountryRegion": "Latin America and the Caribbean"
+      },
+      "PE": {
+        "CountryRegion": "Latin America and the Caribbean"
+      },
+      "PH": {
+        "CountryRegion": "South-eastern Asia"
+      },
+      "PN": {
+        "CountryRegion": "Polynesia"
+      },
+      "PL": {
+        "CountryRegion": "Eastern Europe"
+      },
+      "PT": {
+        "CountryRegion": "Southern Europe"
+      },
+      "PR": {
+        "CountryRegion": "Latin America and the Caribbean"
+      },
+      "QA": {
+        "CountryRegion": "Western Asia"
+      },
+      "RE": {
+        "CountryRegion": "Sub-Saharan Africa"
+      },
+      "RO": {
+        "CountryRegion": "Eastern Europe"
+      },
+      "RU": {
+        "CountryRegion": "Eastern Europe"
+      },
+      "RW": {
+        "CountryRegion": "Sub-Saharan Africa"
+      },
+      "BL": {
+        "CountryRegion": "Latin America and the Caribbean"
+      },
+      "SH": {
+        "CountryRegion": "Sub-Saharan Africa"
+      },
+      "KN": {
+        "CountryRegion": "Latin America and the Caribbean"
+      },
+      "LC": {
+        "CountryRegion": "Latin America and the Caribbean"
+      },
+      "MF": {
+        "CountryRegion": "Latin America and the Caribbean"
+      },
+      "PM": {
+        "CountryRegion": "Northern America"
+      },
+      "VC": {
+        "CountryRegion": "Latin America and the Caribbean"
+      },
+      "WS": {
+        "CountryRegion": "Polynesia"
+      },
+      "SM": {
+        "CountryRegion": "Southern Europe"
+      },
+      "ST": {
+        "CountryRegion": "Sub-Saharan Africa"
+      },
+      "SA": {
+        "CountryRegion": "Western Asia"
+      },
+      "SN": {
+        "CountryRegion": "Sub-Saharan Africa"
+      },
+      "RS": {
+        "CountryRegion": "Southern Europe"
+      },
+      "SC": {
+        "CountryRegion": "Sub-Saharan Africa"
+      },
+      "SL": {
+        "CountryRegion": "Sub-Saharan Africa"
+      },
+      "SG": {
+        "CountryRegion": "South-eastern Asia"
+      },
+      "SX": {
+        "CountryRegion": "Latin America and the Caribbean"
+      },
+      "SK": {
+        "CountryRegion": "Eastern Europe"
+      },
+      "SI": {
+        "CountryRegion": "Southern Europe"
+      },
+      "SB": {
+        "CountryRegion": "Melanesia"
+      },
+      "SO": {
+        "CountryRegion": "Sub-Saharan Africa"
+      },
+      "ZA": {
+        "CountryRegion": "Sub-Saharan Africa"
+      },
+      "GS": {
+        "CountryRegion": "Latin America and the Caribbean"
+      },
+      "SS": {
+        "CountryRegion": "Sub-Saharan Africa"
+      },
+      "ES": {
+        "CountryRegion": "Southern Europe"
+      },
+      "LK": {
+        "CountryRegion": "Southern Asia"
+      },
+      "SD": {
+        "CountryRegion": "Northern Africa"
+      },
+      "SR": {
+        "CountryRegion": "Latin America and the Caribbean"
+      },
+      "SJ": {
+        "CountryRegion": "Northern Europe"
+      },
+      "SE": {
+        "CountryRegion": "Northern Europe"
+      },
+      "CH": {
+        "CountryRegion": "Western Europe"
+      },
+      "SY": {
+        "CountryRegion": "Western Asia"
+      },
+      "TW": {
+        "CountryRegion": "Eastern Asia"
+      },
+      "TJ": {
+        "CountryRegion": "Central Asia"
+      },
+      "TZ": {
+        "CountryRegion": "Sub-Saharan Africa"
+      },
+      "TH": {
+        "CountryRegion": "South-eastern Asia"
+      },
+      "TL": {
+        "CountryRegion": "South-eastern Asia"
+      },
+      "TG": {
+        "CountryRegion": "Sub-Saharan Africa"
+      },
+      "TK": {
+        "CountryRegion": "Polynesia"
+      },
+      "TO": {
+        "CountryRegion": "Polynesia"
+      },
+      "TT": {
+        "CountryRegion": "Latin America and the Caribbean"
+      },
+      "TN": {
+        "CountryRegion": "Northern Africa"
+      },
+      "TR": {
+        "CountryRegion": "Western Asia"
+      },
+      "TM": {
+        "CountryRegion": "Central Asia"
+      },
+      "TC": {
+        "CountryRegion": "Latin America and the Caribbean"
+      },
+      "TV": {
+        "CountryRegion": "Polynesia"
+      },
+      "UG": {
+        "CountryRegion": "Sub-Saharan Africa"
+      },
+      "UA": {
+        "CountryRegion": "Eastern Europe"
+      },
+      "AE": {
+        "CountryRegion": "Western Asia"
+      },
+      "GB": {
+        "CountryRegion": "Northern Europe"
+      },
+      "US": {
+        "CountryRegion": "Northern America"
+      },
+      "UM": {
+        "CountryRegion": "Micronesia"
+      },
+      "UY": {
+        "CountryRegion": "Latin America and the Caribbean"
+      },
+      "UZ": {
+        "CountryRegion": "Central Asia"
+      },
+      "VU": {
+        "CountryRegion": "Melanesia"
+      },
+      "VE": {
+        "CountryRegion": "Latin America and the Caribbean"
+      },
+      "VN": {
+        "CountryRegion": "South-eastern Asia"
+      },
+      "VG": {
+        "CountryRegion": "Latin America and the Caribbean"
+      },
+      "VI": {
+        "CountryRegion": "Latin America and the Caribbean"
+      },
+      "WF": {
+        "CountryRegion": "Polynesia"
+      },
+      "EH": {
+        "CountryRegion": "Northern Africa"
+      },
+      "YE": {
+        "CountryRegion": "Western Asia"
+      },
+      "ZM": {
+        "CountryRegion": "Sub-Saharan Africa"
+      },
+      "ZW": {
+        "CountryRegion": "Sub-Saharan Africa"
+      }
+    }
+  }
+]

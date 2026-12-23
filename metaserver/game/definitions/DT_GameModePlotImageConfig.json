@@ -1,0 +1,69 @@
+[
+  {
+    "Type": "DataTable",
+    "Name": "DT_GameModePlotImageConfig",
+    "Class": "UScriptClass'DataTable'",
+    "Properties": {
+      "RowStruct": {
+        "ObjectName": "ScriptStruct'PBGameModePlotImageDefinitionRow'",
+        "ObjectPath": "/Script/ProjectBoundary"
+      }
+    },
+    "Rows": {
+      "Capture": {
+        "PlotImage": "/Game/UI/BP_3D/AlbumPics/Tex_UI_GameMode_Capture.Tex_UI_GameMode_Capture"
+      },
+      "Duel": {
+        "PlotImage": "/Game/UI/BP_3D/AlbumPics/Tex_UI_GameMode_Duel.Tex_UI_GameMode_Duel"
+      },
+      "ModeVoxel": {
+        "PlotImage": "/Game/UI/BP_3D/AlbumPics/Tex_UI_GameMode_ModeVoxel.Tex_UI_GameMode_ModeVoxel"
+      },
+      "NavalBoarding": {
+        "PlotImage": "/Game/UI/BP_3D/AlbumPics/Tex_UI_GameMode_NavalBroating.Tex_UI_GameMode_NavalBroating"
+      },
+      "NavalBoardingCover": {
+        "PlotImage": "/Game/UI/BP_3D/AlbumPics/Tex_UI_GameMode_NavalBroatingCover.Tex_UI_GameMode_NavalBroatingCover"
+      },
+      "Rush": {
+        "PlotImage": "/Game/UI/BP_3D/AlbumPics/Tex_UI_GameMode_Rush.Tex_UI_GameMode_Rush"
+      },
+      "Touhou": {
+        "PlotImage": "/Game/UI/BP_3D/AlbumPics/Tex_UI_GameMode_Touhou.Tex_UI_GameMode_Touhou"
+      },
+      "Warhouse": {
+        "PlotImage": "/Game/UI/BP_3D/AlbumPics/Tex_UI_GameMode_Warhouse.Tex_UI_GameMode_Warhouse"
+      },
+      "WarhouseCover": {
+        "PlotImage": "/Game/UI/BP_3D/AlbumPics/Tex_UI_GameMode_WarhouseCover.Tex_UI_GameMode_WarhouseCover"
+      },
+      "Weekend": {
+        "PlotImage": "/Game/UI/Menu_V2/Textures/Assignment/Tex_UI_GameMode_Weekend.Tex_UI_GameMode_Weekend"
+      },
+      "GoldenGun": {
+        "PlotImage": "/Game/UI/BP_3D/AlbumPics/Tex_UI_GameMode_GoldenGun.Tex_UI_GameMode_GoldenGun"
+      },
+      "Hardcore": {
+        "PlotImage": "/Game/UI/BP_3D/AlbumPics/Tex_UI_GameMode_Hardcore.Tex_UI_GameMode_Hardcore"
+      },
+      "Dusty": {
+        "PlotImage": "/Game/UI/BP_3D/AlbumPics/Tex_UI_GameMode_Dusty.Tex_UI_GameMode_Dusty"
+      },
+      "Rush_PVE_Easy": {
+        "PlotImage": "/Game/UI/BP_3D/AlbumPics/Tex_UI_GameMode_PvE_Easy.Tex_UI_GameMode_PvE_Easy"
+      },
+      "Rush_PVE_Normal": {
+        "PlotImage": "/Game/UI/BP_3D/AlbumPics/Tex_UI_GameMode_PvE_Normal.Tex_UI_GameMode_PvE_Normal"
+      },
+      "Rush_PVE_Hard": {
+        "PlotImage": "/Game/UI/BP_3D/AlbumPics/Tex_UI_GameMode_PvE_Hard.Tex_UI_GameMode_PvE_Hard"
+      },
+      "QuickPlay": {
+        "PlotImage": "/Game/UI/BP_3D/AlbumPics/PBConcept_Solar_Panel_Farm.PBConcept_Solar_Panel_Farm"
+      },
+      "PVEBG": {
+        "PlotImage": "/Game/UI/BP_3D/AlbumPics/Tex_UI_GameMode_PvE_BG.Tex_UI_GameMode_PvE_BG"
+      }
+    }
+  }
+]

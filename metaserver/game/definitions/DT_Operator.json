@@ -1,0 +1,279 @@
+[
+  {
+    "Type": "CompositeDataTable",
+    "Name": "DT_Operator",
+    "Class": "UScriptClass'CompositeDataTable'",
+    "Properties": {
+      "RowStruct": {
+        "ObjectName": "ScriptStruct'PBOperatorSkinRow'",
+        "ObjectPath": "/Script/ProjectBoundary"
+      }
+    },
+    "Rows": {
+      "23001000": {
+        "Description": "NSLOCTEXT(\"\", \"64D65633475A1ABA0E39F2870682975F\", \"AssaultDefaultMesh\")",
+        "Mesh3PSkinInfo": "/Game/SkinSystem/CharacterSkin/OperatorSkin/OperatorSkinMesh/DA_Skin_AssaultOriginalMesh3P.DA_Skin_AssaultOriginalMesh3P"
+      },
+      "23002000": {
+        "Description": "NSLOCTEXT(\"\", \"C5A0F9AC42B4148039657EAC5392D25D\", \"ReconDefaultMesh\")",
+        "Mesh3PSkinInfo": "/Game/SkinSystem/CharacterSkin/OperatorSkin/OperatorSkinMesh/DA_Skin_ReconOriginalMesh3P.DA_Skin_ReconOriginalMesh3P"
+      },
+      "23003000": {
+        "Description": "NSLOCTEXT(\"\", \"5FC70404495B0CC2A54BEEAD35D599B9\", \"SniperDefaultMesh\")",
+        "Mesh3PSkinInfo": "/Game/SkinSystem/CharacterSkin/OperatorSkin/OperatorSkinMesh/DA_Skin_SniperOriginalMesh3P.DA_Skin_SniperOriginalMesh3P"
+      },
+      "23004000": {
+        "Description": "NSLOCTEXT(\"\", \"EBCF02F24A572FF4CC254DBB55C65674\", \"TankDefaultMesh\")",
+        "Mesh3PSkinInfo": "/Game/SkinSystem/CharacterSkin/OperatorSkin/OperatorSkinMesh/DA_Skin_TankOriginalMesh3P.DA_Skin_TankOriginalMesh3P"
+      },
+      "23005000": {
+        "Description": "NSLOCTEXT(\"\", \"36D21F1540065532364CEDA11BB43172\", \"AssasinDefaultMesh\")",
+        "Mesh3PSkinInfo": "/Game/SkinSystem/CharacterSkin/OperatorSkin/OperatorSkinMesh/DA_Skin_AssasinOriginalMesh3P.DA_Skin_AssasinOriginalMesh3P"
+      },
+      "23006000": {
+        "Description": "NSLOCTEXT(\"\", \"50E33F994916575604E836A5CCBC5783\", \"MedicDefaultMesh\")",
+        "Mesh3PSkinInfo": "/Game/SkinSystem/CharacterSkin/OperatorSkin/OperatorSkinMesh/DA_Skin_MedicOriginalMesh3P.DA_Skin_MedicOriginalMesh3P"
+      },
+      "23001001": {
+        "Description": "NSLOCTEXT(\"\", \"4ED650D9425B22610DBAFEAB35B4B6C6\", \"FrozenForest\")",
+        "Mesh3PSkinInfo": "/Game/SkinDataAsset/CharactersTest/Sergey/SkinTest/Green/Skin_DA_Mat_Sergey_BlendFrozenForest_3P.Skin_DA_Mat_Sergey_BlendFrozenForest_3P"
+      },
+      "23001002": {
+        "Description": "NSLOCTEXT(\"\", \"FFEF8E6B438D217D5A4EFEBB98DFB366\", \"ColorGlass\")",
+        "Mesh3PSkinInfo": "/Game/SkinDataAsset/CharactersTest/Sergey/SkinTest/Green/Skin_DA_Mat_Sergey_DigitalMottling_3P.Skin_DA_Mat_Sergey_DigitalMottling_3P"
+      },
+      "23001003": {
+        "Description": "NSLOCTEXT(\"\", \"259D0BC34C9C270349CD719CD926F223\", \"SnowNight\")",
+        "Mesh3PSkinInfo": "/Game/SkinDataAsset/CharactersTest/Sergey/SkinTest/Green/Skin_DA_Mat_Sergey_GeoSplinter_3P.Skin_DA_Mat_Sergey_GeoSplinter_3P"
+      },
+      "23001004": {
+        "Description": "NSLOCTEXT(\"\", \"50D4FD074741A52914E0B893E0F96D8D\", \"DuckWeed\")",
+        "Mesh3PSkinInfo": "/Game/SkinDataAsset/CharactersTest/Sergey/SkinTest/Green/Skin_DA_Mat_Sergey_RegularDiamond_3P.Skin_DA_Mat_Sergey_RegularDiamond_3P"
+      },
+      "23001005": {
+        "Description": "NSLOCTEXT(\"\", \"5F2205714D86241073F3F59A66B8F172\", \"SprayLeaf\")",
+        "Mesh3PSkinInfo": "/Game/SkinDataAsset/CharactersTest/Sergey/SkinTest/Green/Skin_DA_Mat_Sergey_SprayLeaf_3P.Skin_DA_Mat_Sergey_SprayLeaf_3P"
+      },
+      "23001006": {
+        "Description": "NSLOCTEXT(\"\", \"5360C5184BE9E2C2A0BE76BE5910C861\", \"Aluminium\")",
+        "Mesh3PSkinInfo": "/Game/SkinDataAsset/CharactersTest/Sergey/SkinTest/Metal/Aluminium/Skin_DA_Mat_Sergey_Aluminium_3P.Skin_DA_Mat_Sergey_Aluminium_3P"
+      },
+      "23001007": {
+        "Description": "NSLOCTEXT(\"\", \"EF24746F4F99E671F69C77A04DF3E258\", \"StrawberryMilk\")",
+        "Mesh3PSkinInfo": "/Game/SkinDataAsset/CharactersTest/Sergey/SkinTest/Blue/Skin_DA_Mat_Sergey_05_3P.Skin_DA_Mat_Sergey_05_3P"
+      },
+      "23001008": {
+        "Description": "NSLOCTEXT(\"\", \"F8A25C02433EFA6D825CEA8D9133362B\", \"DigitalTriangle\")",
+        "Mesh3PSkinInfo": "/Game/SkinDataAsset/CharactersTest/Sergey/SkinTest/Blue/Skin_DA_Mat_Sergey_DigitalTriangle_3P.Skin_DA_Mat_Sergey_DigitalTriangle_3P"
+      },
+      "23001009": {
+        "Description": "NSLOCTEXT(\"\", \"D3AFA6B4424214F6180A44928D41B85E\", \"PoisonDartFrogBlue\")",
+        "Mesh3PSkinInfo": "/Game/SkinDataAsset/CharactersTest/Sergey/SkinTest/Blue/Skin_DA_Mat_Sergey_RegularBiologyBlue_3P.Skin_DA_Mat_Sergey_RegularBiologyBlue_3P"
+      },
+      "23001010": {
+        "Description": "NSLOCTEXT(\"\", \"43E8BC8F44B1FCD11403869FA50AAEAF\", \"PoisonDartFrogRed\")",
+        "Mesh3PSkinInfo": "/Game/SkinDataAsset/CharactersTest/Sergey/SkinTest/Blue/Skin_DA_Mat_Sergey_RegularBiologyOrange_3P.Skin_DA_Mat_Sergey_RegularBiologyOrange_3P"
+      },
+      "23001011": {
+        "Description": "NSLOCTEXT(\"\", \"9C3097094B73A8118C68EFA4533C496E\", \"Prism\")",
+        "Mesh3PSkinInfo": "/Game/SkinDataAsset/CharactersTest/Sergey/SkinTest/Blue/Skin_DA_Mat_Sergey_RegularStereoscopic_3P.Skin_DA_Mat_Sergey_RegularStereoscopic_3P"
+      },
+      "23001012": {
+        "Description": "NSLOCTEXT(\"\", \"46DC6577433BA69E4FC6A89B98C8015C\", \"Copper\")",
+        "Mesh3PSkinInfo": "/Game/SkinDataAsset/CharactersTest/Sergey/SkinTest/Metal/Copper/Skin_DA_Mat_Sergey_Copper_3P.Skin_DA_Mat_Sergey_Copper_3P"
+      },
+      "23001013": {
+        "Description": "NSLOCTEXT(\"\", \"7956BEF74DC8ED501BEC5686AD3FA4EA\", \"Bool\")",
+        "Mesh3PSkinInfo": "/Game/SkinDataAsset/CharactersTest/Sergey/SkinTest/Emissive/Bool/Skin_DA_Mat_Sergey_Bool_3P.Skin_DA_Mat_Sergey_Bool_3P"
+      },
+      "23001014": {
+        "Description": "NSLOCTEXT(\"\", \"BA50B1654A191D05651E85BF841D548B\", \"Ocean\")",
+        "Mesh3PSkinInfo": "/Game/SkinDataAsset/CharactersTest/Sergey/SkinTest/Emissive/Ocean/Skin_DA_Mat_Sergey_MarineOrganism_3P.Skin_DA_Mat_Sergey_MarineOrganism_3P"
+      },
+      "23001015": {
+        "Description": "NSLOCTEXT(\"\", \"3BE16E9B467BBA1DB4944787C620D850\", \"CMB\")",
+        "Mesh3PSkinInfo": "/Game/SkinDataAsset/CharactersTest/Sergey/SkinTest/Emissive/CHAOCMB/Skin_DA_Mat_Sergey_ChaoCMB_3P.Skin_DA_Mat_Sergey_ChaoCMB_3P"
+      },
+      "23001016": {
+        "Description": "NSLOCTEXT(\"\", \"B5A899EC421C13CA29AD1D9E8181DEAE\", \"Galaxy\")",
+        "Mesh3PSkinInfo": "/Game/SkinDataAsset/CharactersTest/Sergey/SkinTest/Emissive/Galaxy/Skin_DA_Mat_Sergey_Galaxy_3P.Skin_DA_Mat_Sergey_Galaxy_3P"
+      },
+      "23001017": {
+        "Description": "NSLOCTEXT(\"\", \"28D5B07E4AAD7B06C6542D99CB596319\", \"Silver\")",
+        "Mesh3PSkinInfo": "/Game/SkinDataAsset/CharactersTest/Sergey/SkinTest/Metal/Silver/Skin_DA_Mat_Sergey_Silver_3P.Skin_DA_Mat_Sergey_Silver_3P"
+      },
+      "23001018": {
+        "Description": "NSLOCTEXT(\"\", \"F2EB70B54A12C9C404AC458638F93D72\", \"Gold\")",
+        "Mesh3PSkinInfo": "/Game/SkinDataAsset/CharactersTest/Sergey/SkinTest/Metal/Gold/Skin_DA_Mat_Sergey_Gold_3P.Skin_DA_Mat_Sergey_Gold_3P"
+      },
+      "23004001": {
+        "Description": "NSLOCTEXT(\"\", \"A4C88CB64B9D7A3C3D6FF6981A12118C\", \"FrozenForest\")",
+        "Mesh3PSkinInfo": "/Game/SkinDataAsset/CharactersTest/Alexandra/SkinTest/Green/Skin_DA_Mat_Alexandra_BlendFrozenForest_3P.Skin_DA_Mat_Alexandra_BlendFrozenForest_3P"
+      },
+      "23004002": {
+        "Description": "NSLOCTEXT(\"\", \"CBE5A7A24F9DE53CD4D69F9176AE74C0\", \"ColorGlass\")",
+        "Mesh3PSkinInfo": "/Game/SkinDataAsset/CharactersTest/Alexandra/SkinTest/Green/Skin_DA_Mat_Alexandra_DigitalMottling_3P.Skin_DA_Mat_Alexandra_DigitalMottling_3P"
+      },
+      "23004003": {
+        "Description": "NSLOCTEXT(\"\", \"259D0BC34C9C270349CD719CD926F223\", \"SnowNight\")",
+        "Mesh3PSkinInfo": "/Game/SkinDataAsset/CharactersTest/Alexandra/SkinTest/Green/Skin_DA_Mat_Alexandra_GeoSplinter_3P.Skin_DA_Mat_Alexandra_GeoSplinter_3P"
+      },
+      "23004004": {
+        "Description": "LOCTABLE(\"/Game/StringTable/Custom/Character/Custom_SapcesuitSkinName.Custom_SapcesuitSkinName\", \"DuckWeed\")",
+        "Mesh3PSkinInfo": "/Game/SkinDataAsset/CharactersTest/Alexandra/SkinTest/Green/Skin_DA_Mat_Alexandra_RegularDiamond_3P.Skin_DA_Mat_Alexandra_RegularDiamond_3P"
+      },
+      "23004005": {
+        "Description": "LOCTABLE(\"/Game/StringTable/Custom/Character/Custom_SapcesuitSkinName.Custom_SapcesuitSkinName\", \"DeadLeaves\")",
+        "Mesh3PSkinInfo": "/Game/SkinDataAsset/CharactersTest/Alexandra/SkinTest/Green/Skin_DA_Mat_Alexandra_SprayLeaf_3P.Skin_DA_Mat_Alexandra_SprayLeaf_3P"
+      },
+      "23004006": {
+        "Description": "LOCTABLE(\"/Game/StringTable/Custom/Character/Custom_SapcesuitSkinName.Custom_SapcesuitSkinName\", \"Alumimnium\")",
+        "Mesh3PSkinInfo": "/Game/SkinDataAsset/CharactersTest/Alexandra/SkinTest/Metal/Aluminium/Skin_DA_Mat_Alexandra_Aluminium_3P.Skin_DA_Mat_Alexandra_Aluminium_3P"
+      },
+      "23004007": {
+        "Description": "LOCTABLE(\"/Game/StringTable/Custom/Character/Custom_SapcesuitSkinName.Custom_SapcesuitSkinName\", \"StrawberryMilk\")",
+        "Mesh3PSkinInfo": "/Game/SkinDataAsset/CharactersTest/Alexandra/SkinTest/Blue/Skin_DA_Mat_Alexandra_05_3P.Skin_DA_Mat_Alexandra_05_3P"
+      },
+      "23004008": {
+        "Description": "LOCTABLE(\"/Game/StringTable/Custom/Character/Custom_SapcesuitSkinName.Custom_SapcesuitSkinName\", \"DigitalTriangle\")",
+        "Mesh3PSkinInfo": "/Game/SkinDataAsset/CharactersTest/Alexandra/SkinTest/Blue/Skin_DA_Mat_Alexandra_DigitalTriangle_3P.Skin_DA_Mat_Alexandra_DigitalTriangle_3P"
+      },
+      "23004009": {
+        "Description": "LOCTABLE(\"/Game/StringTable/Custom/Character/Custom_SapcesuitSkinName.Custom_SapcesuitSkinName\", \"DartFrogBlue\")",
+        "Mesh3PSkinInfo": "/Game/SkinDataAsset/CharactersTest/Alexandra/SkinTest/Blue/Skin_DA_Mat_Alexandra_RegularBiologyBlue_3P.Skin_DA_Mat_Alexandra_RegularBiologyBlue_3P"
+      },
+      "23004010": {
+        "Description": "LOCTABLE(\"/Game/StringTable/Custom/Character/Custom_SapcesuitSkinName.Custom_SapcesuitSkinName\", \"DartFrogRed\")",
+        "Mesh3PSkinInfo": "/Game/SkinDataAsset/CharactersTest/Alexandra/SkinTest/Blue/Skin_DA_Mat_Alexandra_RegularBiologyOrange_3P.Skin_DA_Mat_Alexandra_RegularBiologyOrange_3P"
+      },
+      "23004011": {
+        "Description": "LOCTABLE(\"/Game/StringTable/Custom/Character/Custom_SapcesuitSkinName.Custom_SapcesuitSkinName\", \"Prism\")",
+        "Mesh3PSkinInfo": "/Game/SkinDataAsset/CharactersTest/Alexandra/SkinTest/Blue/Skin_DA_Mat_Alexandra_RegularStereoscopic_3P.Skin_DA_Mat_Alexandra_RegularStereoscopic_3P"
+      },
+      "23004012": {
+        "Description": "LOCTABLE(\"/Game/StringTable/Custom/Character/Custom_SapcesuitSkinName.Custom_SapcesuitSkinName\", \"Copper\")",
+        "Mesh3PSkinInfo": "/Game/SkinDataAsset/CharactersTest/Alexandra/SkinTest/Metal/Copper/Skin_DA_Mat_Alexandra_Copper_3P.Skin_DA_Mat_Alexandra_Copper_3P"
+      },
+      "23004013": {
+        "Description": "LOCTABLE(\"/Game/StringTable/Custom/Character/Custom_SapcesuitSkinName.Custom_SapcesuitSkinName\", \"Bool\")",
+        "Mesh3PSkinInfo": "/Game/SkinDataAsset/CharactersTest/Alexandra/SkinTest/Emissive/Bool/Skin_DA_Mat_Alexandra_Bool_3P.Skin_DA_Mat_Alexandra_Bool_3P"
+      },
+      "23004014": {
+        "Description": "LOCTABLE(\"/Game/StringTable/Custom/Character/Custom_SapcesuitSkinName.Custom_SapcesuitSkinName\", \"Ocean\")",
+        "Mesh3PSkinInfo": "/Game/SkinDataAsset/CharactersTest/Alexandra/SkinTest/Emissive/Ocean/Skin_DA_Mat_Alexandra_MarineOrganism_3P.Skin_DA_Mat_Alexandra_MarineOrganism_3P"
+      },
+      "23004015": {
+        "Description": "LOCTABLE(\"/Game/StringTable/Custom/Character/Custom_SapcesuitSkinName.Custom_SapcesuitSkinName\", \"CMB\")",
+        "Mesh3PSkinInfo": "/Game/SkinDataAsset/CharactersTest/Alexandra/SkinTest/Emissive/CHAOCMB/Skin_DA_Mat_Alexandra_ChaoCMB_3P.Skin_DA_Mat_Alexandra_ChaoCMB_3P"
+      },
+      "23004016": {
+        "Description": "LOCTABLE(\"/Game/StringTable/Custom/Character/Custom_SapcesuitSkinName.Custom_SapcesuitSkinName\", \"Galaxy\")",
+        "Mesh3PSkinInfo": "/Game/SkinDataAsset/CharactersTest/Alexandra/SkinTest/Emissive/Galaxy/Skin_DA_Mat_Alexandra_Galaxy_3P.Skin_DA_Mat_Alexandra_Galaxy_3P"
+      },
+      "23004017": {
+        "Description": "LOCTABLE(\"/Game/StringTable/Custom/Character/Custom_SapcesuitSkinName.Custom_SapcesuitSkinName\", \"Silver\")",
+        "Mesh3PSkinInfo": "/Game/SkinDataAsset/CharactersTest/Alexandra/SkinTest/Metal/Silver/Skin_DA_Mat_Alexandra_Silver_3P.Skin_DA_Mat_Alexandra_Silver_3P"
+      },
+      "23004018": {
+        "Description": "LOCTABLE(\"/Game/StringTable/Custom/Character/Custom_SapcesuitSkinName.Custom_SapcesuitSkinName\", \"Gold\")",
+        "Mesh3PSkinInfo": "/Game/SkinDataAsset/CharactersTest/Alexandra/SkinTest/Metal/Gold/Skin_DA_Mat_Alexandra_Gold_3P.Skin_DA_Mat_Alexandra_Gold_3P"
+      },
+      "23006001": {
+        "Description": "LOCTABLE(\"/Game/StringTable/Custom/Character/Custom_SapcesuitSkinName.Custom_SapcesuitSkinName\", \"FrozenForest\")",
+        "Mesh3PSkinInfo": "/Game/SkinDataAsset/CharactersTest/YaoYi/SkinTest/Green/Skin_DA_Mat_YaoYi_BlendFrozenForest_3P.Skin_DA_Mat_YaoYi_BlendFrozenForest_3P"
+      },
+      "23006002": {
+        "Description": "LOCTABLE(\"/Game/StringTable/Custom/Character/Custom_SapcesuitSkinName.Custom_SapcesuitSkinName\", \"BrokenJade\")",
+        "Mesh3PSkinInfo": "/Game/SkinDataAsset/CharactersTest/YaoYi/SkinTest/Green/Skin_DA_Mat_YaoYi_DigitalMottling_3P.Skin_DA_Mat_YaoYi_DigitalMottling_3P"
+      },
+      "23006003": {
+        "Description": "LOCTABLE(\"/Game/StringTable/Custom/Character/Custom_SapcesuitSkinName.Custom_SapcesuitSkinName\", \"SnowNight\")",
+        "Mesh3PSkinInfo": "/Game/SkinDataAsset/CharactersTest/YaoYi/SkinTest/Green/Skin_DA_Mat_YaoYi_GeoSplinter_3P.Skin_DA_Mat_YaoYi_GeoSplinter_3P"
+      },
+      "23006004": {
+        "Description": "LOCTABLE(\"/Game/StringTable/Custom/Character/Custom_SapcesuitSkinName.Custom_SapcesuitSkinName\", \"BrokenJade\")",
+        "Mesh3PSkinInfo": "/Game/SkinDataAsset/CharactersTest/YaoYi/SkinTest/Green/Skin_DA_Mat_YaoYi_RegularDiamond_3P.Skin_DA_Mat_YaoYi_RegularDiamond_3P"
+      },
+      "23006005": {
+        "Description": "LOCTABLE(\"/Game/StringTable/Custom/Character/Custom_SapcesuitSkinName.Custom_SapcesuitSkinName\", \"DeadLeaves\")",
+        "Mesh3PSkinInfo": "/Game/SkinDataAsset/CharactersTest/YaoYi/SkinTest/Green/Skin_DA_Mat_YaoYi_SprayLeaf_3P.Skin_DA_Mat_YaoYi_SprayLeaf_3P"
+      },
+      "23006006": {
+        "Description": "LOCTABLE(\"/Game/StringTable/Custom/Character/Custom_SapcesuitSkinName.Custom_SapcesuitSkinName\", \"Alumimnium\")",
+        "Mesh3PSkinInfo": "/Game/SkinDataAsset/CharactersTest/YaoYi/SkinTest/Metal/Aluminium/Skin_DA_Mat_YaoYi_Aluminium_3P.Skin_DA_Mat_YaoYi_Aluminium_3P"
+      },
+      "23006007": {
+        "Description": "LOCTABLE(\"/Game/StringTable/Custom/Character/Custom_SapcesuitSkinName.Custom_SapcesuitSkinName\", \"StrawberryMilk\")",
+        "Mesh3PSkinInfo": "/Game/SkinDataAsset/CharactersTest/YaoYi/SkinTest/Blue/Skin_DA_Mat_YaoYi_05_3P.Skin_DA_Mat_YaoYi_05_3P"
+      },
+      "23006008": {
+        "Description": "LOCTABLE(\"/Game/StringTable/Custom/Character/Custom_SapcesuitSkinName.Custom_SapcesuitSkinName\", \"DigitalTriangle\")",
+        "Mesh3PSkinInfo": "/Game/SkinDataAsset/CharactersTest/YaoYi/SkinTest/Blue/Skin_DA_Mat_YaoYi_DigitalTriangle_3P.Skin_DA_Mat_YaoYi_DigitalTriangle_3P"
+      },
+      "23006009": {
+        "Description": "LOCTABLE(\"/Game/StringTable/Custom/Character/Custom_SapcesuitSkinName.Custom_SapcesuitSkinName\", \"DartFrogBlue\")",
+        "Mesh3PSkinInfo": "/Game/SkinDataAsset/CharactersTest/YaoYi/SkinTest/Blue/Skin_DA_Mat_YaoYi_RegularBiologyBlue_3P.Skin_DA_Mat_YaoYi_RegularBiologyBlue_3P"
+      },
+      "23006010": {
+        "Description": "LOCTABLE(\"/Game/StringTable/Custom/Character/Custom_SapcesuitSkinName.Custom_SapcesuitSkinName\", \"DartFrogRed\")",
+        "Mesh3PSkinInfo": "/Game/SkinDataAsset/CharactersTest/YaoYi/SkinTest/Blue/Skin_DA_Mat_YaoYi_RegularBiologyOrange_3P.Skin_DA_Mat_YaoYi_RegularBiologyOrange_3P"
+      },
+      "23006011": {
+        "Description": "LOCTABLE(\"/Game/StringTable/Custom/Character/Custom_SapcesuitSkinName.Custom_SapcesuitSkinName\", \"Prism\")",
+        "Mesh3PSkinInfo": "/Game/SkinDataAsset/CharactersTest/YaoYi/SkinTest/Blue/Skin_DA_Mat_YaoYi_RegularStereoscopic_3P.Skin_DA_Mat_YaoYi_RegularStereoscopic_3P"
+      },
+      "23006012": {
+        "Description": "LOCTABLE(\"/Game/StringTable/Custom/Character/Custom_SapcesuitSkinName.Custom_SapcesuitSkinName\", \"Copper\")",
+        "Mesh3PSkinInfo": "/Game/SkinDataAsset/CharactersTest/YaoYi/SkinTest/Metal/Copper/Skin_DA_Mat_YaoYi_Copper_3P.Skin_DA_Mat_YaoYi_Copper_3P"
+      },
+      "23006013": {
+        "Description": "LOCTABLE(\"/Game/StringTable/Custom/Character/Custom_SapcesuitSkinName.Custom_SapcesuitSkinName\", \"Bool\")",
+        "Mesh3PSkinInfo": "/Game/SkinDataAsset/CharactersTest/YaoYi/SkinTest/Emissive/Bool/Skin_DA_Mat_YaoYi_Bool_3P.Skin_DA_Mat_YaoYi_Bool_3P"
+      },
+      "23006014": {
+        "Description": "LOCTABLE(\"/Game/StringTable/Custom/Character/Custom_SapcesuitSkinName.Custom_SapcesuitSkinName\", \"Ocean\")",
+        "Mesh3PSkinInfo": "/Game/SkinDataAsset/CharactersTest/YaoYi/SkinTest/Emissive/Ocean/Skin_DA_Mat_YaoYi_MarineOrganism_3P.Skin_DA_Mat_YaoYi_MarineOrganism_3P"
+      },
+      "23006015": {
+        "Description": "LOCTABLE(\"/Game/StringTable/Custom/Character/Custom_SapcesuitSkinName.Custom_SapcesuitSkinName\", \"CMB\")",
+        "Mesh3PSkinInfo": "/Game/SkinDataAsset/CharactersTest/YaoYi/SkinTest/Emissive/CHAOCMB/Skin_DA_Mat_YaoYi_ChaoCMB_3P.Skin_DA_Mat_YaoYi_ChaoCMB_3P"
+      },
+      "23006016": {
+        "Description": "LOCTABLE(\"/Game/StringTable/Custom/Character/Custom_SapcesuitSkinName.Custom_SapcesuitSkinName\", \"Galaxy\")",
+        "Mesh3PSkinInfo": "/Game/SkinDataAsset/CharactersTest/YaoYi/SkinTest/Emissive/Galaxy/Skin_DA_Mat_YaoYi_Galaxy_3P.Skin_DA_Mat_YaoYi_Galaxy_3P"
+      },
+      "23006017": {
+        "Description": "LOCTABLE(\"/Game/StringTable/Custom/Character/Custom_SapcesuitSkinName.Custom_SapcesuitSkinName\", \"Silver\")",
+        "Mesh3PSkinInfo": "/Game/SkinDataAsset/CharactersTest/YaoYi/SkinTest/Metal/Silver/Skin_DA_Mat_YaoYi_Silver_3P.Skin_DA_Mat_YaoYi_Silver_3P"
+      },
+      "23006018": {
+        "Description": "LOCTABLE(\"/Game/StringTable/Custom/Character/Custom_SapcesuitSkinName.Custom_SapcesuitSkinName\", \"Gold\")",
+        "Mesh3PSkinInfo": "/Game/SkinDataAsset/CharactersTest/YaoYi/SkinTest/Metal/Gold/Skin_DA_Mat_YaoYi_Gold_3P.Skin_DA_Mat_YaoYi_Gold_3P"
+      },
+      "23001019": {
+        "Description": "LOCTABLE(\"/Game/StringTable/Custom/Character/Custom_SapcesuitSkinName.Custom_SapcesuitSkinName\", \"Oran\")",
+        "Mesh3PSkinInfo": "/Game/SkinDataAsset/CharactersTest/Sergey/SkinTest/Oran/DA_Oran_3P.DA_Oran_3P"
+      },
+      "23004019": {
+        "Description": "LOCTABLE(\"/Game/StringTable/Custom/Character/Custom_SapcesuitSkinName.Custom_SapcesuitSkinName\", \"PinkHoney\")",
+        "Mesh3PSkinInfo": "/Game/SkinDataAsset/CharactersTest/Alexandra/SkinTest/PinkHoney/DA_PinkHoney_3P.DA_PinkHoney_3P"
+      },
+      "23006019": {
+        "Description": "LOCTABLE(\"/Game/StringTable/Custom/Character/Custom_SapcesuitSkinName.Custom_SapcesuitSkinName\", \"Emergency\")",
+        "Mesh3PSkinInfo": "/Game/SkinDataAsset/CharactersTest/YaoYi/SkinTest/Emergency/DA_Emergency_3P.DA_Emergency_3P"
+      },
+      "23001099": {
+        "Description": "NSLOCTEXT(\"\", \"B711E7BC4B11F477E3191DB0F3DC04E3\", \"Tiger\")",
+        "Mesh3PSkinInfo": "/Game/SkinDataAsset/CharactersTest/Sergey/YearTiger/Skin_DA_Mat_Sergey_YearTiger_3P.Skin_DA_Mat_Sergey_YearTiger_3P"
+      },
+      "23004099": {
+        "Description": "NSLOCTEXT(\"\", \"E8F6BFD64CA6111677A2EA88C9F40E84\", \"Tiger\")",
+        "Mesh3PSkinInfo": "/Game/SkinDataAsset/CharactersTest/Alexandra/YearTiger/Skin_DA_Mat_Alexandra_Tiger_3P.Skin_DA_Mat_Alexandra_Tiger_3P"
+      },
+      "23006099": {
+        "Description": "NSLOCTEXT(\"\", \"E96DDC414F9D131A268FF893410FBB1F\", \"Tiger\")",
+        "Mesh3PSkinInfo": "/Game/SkinDataAsset/CharactersTest/YaoYi/YearTiger/Skin_DA_Mat_YaoYi_Tiger_3P.Skin_DA_Mat_YaoYi_Tiger_3P"
+      }
+    }
+  }
+]

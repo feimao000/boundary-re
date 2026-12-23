@@ -1,0 +1,1059 @@
+[
+  {
+    "Type": "PBDataTable",
+    "Name": "DT_Progression_YaoYi",
+    "Class": "UScriptClass'PBDataTable'",
+    "Properties": {
+      "RowStruct": {
+        "ObjectName": "ScriptStruct'PBProgressionNodeRow'",
+        "ObjectPath": "/Script/ProjectBoundary"
+      }
+    },
+    "Rows": {
+      "2001006100000": {
+        "PreNodeId": "None",
+        "PostNodeIdArray": "(\"2001006100001\",\"YaoYiSMGPart1\",\"YaoYiSMGSkin1\",\"YaoYiPCCPart1\",\"YaoYiPCCSkin1\",\"YaoYiCDPPart1\",\"YaoYiCDPSkin1\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Root"
+      },
+      "2001006100001": {
+        "PreNodeId": "2001006100000",
+        "PostNodeIdArray": "(\"2001006100002\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001006100002": {
+        "PreNodeId": "2001006100001",
+        "PostNodeIdArray": "(\"2001006100003\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001006100003": {
+        "PreNodeId": "2001006100002",
+        "PostNodeIdArray": "(\"2001006100004\",\"YaoYiFOPPart1\",\"YaoYiFOPSkin1\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001006100004": {
+        "PreNodeId": "2001006100003",
+        "PostNodeIdArray": "(\"2001006100005\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001006100005": {
+        "PreNodeId": "2001006100004",
+        "PostNodeIdArray": "(\"2001006100006\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001006100006": {
+        "PreNodeId": "2001006100005",
+        "PostNodeIdArray": "(\"2001006100007\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001006100007": {
+        "PreNodeId": "2001006100006",
+        "PostNodeIdArray": "(\"2001006100008\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001006100008": {
+        "PreNodeId": "2001006100007",
+        "PostNodeIdArray": "(\"2001006100009\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001006100009": {
+        "PreNodeId": "2001006100008",
+        "PostNodeIdArray": "(\"2001006100010\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001006100010": {
+        "PreNodeId": "2001006100009",
+        "PostNodeIdArray": "(\"2001006100011\",\"YaoYiDash\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "YaoYiDash": {
+        "PreNodeId": "2001006100010",
+        "PostNodeIdArray": "",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "2001006100011": {
+        "PreNodeId": "2001006100010",
+        "PostNodeIdArray": "(\"2001006100012\",\"YaoYiIDWPart1\",\"YaoYiIDWSkin1\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001006100012": {
+        "PreNodeId": "2001006100011",
+        "PostNodeIdArray": "(\"2001006100013\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001006100013": {
+        "PreNodeId": "2001006100012",
+        "PostNodeIdArray": "(\"2001006100014\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001006100014": {
+        "PreNodeId": "2001006100013",
+        "PostNodeIdArray": "(\"2001006100015\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001006100015": {
+        "PreNodeId": "2001006100014",
+        "PostNodeIdArray": "(\"2001006100016\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001006100016": {
+        "PreNodeId": "2001006100015",
+        "PostNodeIdArray": "(\"2001006100017\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001006100017": {
+        "PreNodeId": "2001006100016",
+        "PostNodeIdArray": "(\"2001006100018\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001006100018": {
+        "PreNodeId": "2001006100017",
+        "PostNodeIdArray": "(\"2001006100019\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001006100019": {
+        "PreNodeId": "2001006100018",
+        "PostNodeIdArray": "(\"2001006100020\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001006100020": {
+        "PreNodeId": "2001006100019",
+        "PostNodeIdArray": "(\"2001006100021\",\"YaoYiSGPart1\",\"YaoYiSGSkin1\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001006100021": {
+        "PreNodeId": "2001006100020",
+        "PostNodeIdArray": "(\"2001006100022\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001006100022": {
+        "PreNodeId": "2001006100021",
+        "PostNodeIdArray": "(\"2001006100023\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001006100023": {
+        "PreNodeId": "2001006100022",
+        "PostNodeIdArray": "(\"2001006100024\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001006100024": {
+        "PreNodeId": "2001006100023",
+        "PostNodeIdArray": "(\"2001006100025\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001006100025": {
+        "PreNodeId": "2001006100024",
+        "PostNodeIdArray": "(\"2001006100026\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001006100026": {
+        "PreNodeId": "2001006100025",
+        "PostNodeIdArray": "(\"2001006100027\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001006100027": {
+        "PreNodeId": "2001006100026",
+        "PostNodeIdArray": "(\"2001006100028\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001006100028": {
+        "PreNodeId": "2001006100027",
+        "PostNodeIdArray": "(\"2001006100029\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001006100029": {
+        "PreNodeId": "2001006100028",
+        "PostNodeIdArray": "(\"2001006100030\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001006100030": {
+        "PreNodeId": "2001006100029",
+        "PostNodeIdArray": "(\"2001006100031\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001006100031": {
+        "PreNodeId": "2001006100030",
+        "PostNodeIdArray": "(\"2001006100032\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001006100032": {
+        "PreNodeId": "2001006100031",
+        "PostNodeIdArray": "(\"2001006100033\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001006100033": {
+        "PreNodeId": "2001006100032",
+        "PostNodeIdArray": "(\"2001006100034\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001006100034": {
+        "PreNodeId": "2001006100033",
+        "PostNodeIdArray": "(\"2001006100035\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001006100035": {
+        "PreNodeId": "2001006100034",
+        "PostNodeIdArray": "(\"2001006100036\",\"YaoYiCarkitPart1\",\"YaoYiCarkitSkin1\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001006100036": {
+        "PreNodeId": "2001006100035",
+        "PostNodeIdArray": "(\"2001006100037\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001006100037": {
+        "PreNodeId": "2001006100036",
+        "PostNodeIdArray": "(\"2001006100038\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001006100038": {
+        "PreNodeId": "2001006100037",
+        "PostNodeIdArray": "(\"2001006100039\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001006100039": {
+        "PreNodeId": "2001006100038",
+        "PostNodeIdArray": "(\"2001006100040\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001006100040": {
+        "PreNodeId": "2001006100039",
+        "PostNodeIdArray": "(\"2001006100041\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001006100041": {
+        "PreNodeId": "2001006100040",
+        "PostNodeIdArray": "(\"2001006100042\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001006100042": {
+        "PreNodeId": "2001006100041",
+        "PostNodeIdArray": "(\"2001006100043\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001006100043": {
+        "PreNodeId": "2001006100042",
+        "PostNodeIdArray": "(\"2001006100044\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001006100044": {
+        "PreNodeId": "2001006100043",
+        "PostNodeIdArray": "(\"2001006100045\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001006100045": {
+        "PreNodeId": "2001006100044",
+        "PostNodeIdArray": "(\"2001006100046\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001006100046": {
+        "PreNodeId": "2001006100045",
+        "PostNodeIdArray": "(\"2001006100047\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001006100047": {
+        "PreNodeId": "2001006100046",
+        "PostNodeIdArray": "(\"2001006100048\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001006100048": {
+        "PreNodeId": "2001006100047",
+        "PostNodeIdArray": "(\"2001006100049\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001006100049": {
+        "PreNodeId": "2001006100048",
+        "PostNodeIdArray": "(\"2001006100050\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001006100050": {
+        "PreNodeId": "2001006100049",
+        "PostNodeIdArray": "(\"YaoYiPinkSkin\",\"YaoYiSMGPinkSkin\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "YaoYiPinkSkin": {
+        "PreNodeId": "2001006100050",
+        "PostNodeIdArray": "",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiSMGPinkSkin": {
+        "PreNodeId": "2001006100050",
+        "PostNodeIdArray": "",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiSMGPart1": {
+        "PreNodeId": "2001006100000",
+        "PostNodeIdArray": "(\"YaoYiSMGPart2\",\"YaoYiSMGPart3\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiSMGPart2": {
+        "PreNodeId": "YaoYiSMGPart1",
+        "PostNodeIdArray": "",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiSMGPart3": {
+        "PreNodeId": "YaoYiSMGPart1",
+        "PostNodeIdArray": "(\"YaoYiSMGPart4\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiSMGPart4": {
+        "PreNodeId": "YaoYiSMGPart3",
+        "PostNodeIdArray": "(\"YaoYiSMGPart5\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiSMGPart5": {
+        "PreNodeId": "YaoYiSMGPart4",
+        "PostNodeIdArray": "(\"YaoYiSMGPart6\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiSMGPart6": {
+        "PreNodeId": "YaoYiSMGPart5",
+        "PostNodeIdArray": "(\"YaoYiSMGPart7\",\"YaoYiSMGPart8\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiSMGPart7": {
+        "PreNodeId": "YaoYiSMGPart6",
+        "PostNodeIdArray": "",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiSMGPart8": {
+        "PreNodeId": "YaoYiSMGPart6",
+        "PostNodeIdArray": "(\"YaoYiSMGPart9\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiSMGPart9": {
+        "PreNodeId": "YaoYiSMGPart8",
+        "PostNodeIdArray": "(\"YaoYiSMGPart10\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiSMGPart10": {
+        "PreNodeId": "YaoYiSMGPart9",
+        "PostNodeIdArray": "(\"YaoYiSMGPart11\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiSMGPart11": {
+        "PreNodeId": "YaoYiSMGPart10",
+        "PostNodeIdArray": "(\"YaoYiSMGPart12\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiSMGPart12": {
+        "PreNodeId": "YaoYiSMGPart11",
+        "PostNodeIdArray": "(\"YaoYiSMGPart13\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiSMGPart13": {
+        "PreNodeId": "YaoYiSMGPart12",
+        "PostNodeIdArray": "(\"YaoYiSMGPart14\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiSMGPart14": {
+        "PreNodeId": "YaoYiSMGPart13",
+        "PostNodeIdArray": "(\"YaoYiSMGPart15\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiSMGPart15": {
+        "PreNodeId": "YaoYiSMGPart14",
+        "PostNodeIdArray": "(\"YaoYiSMGPart16\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiSMGPart16": {
+        "PreNodeId": "YaoYiSMGPart15",
+        "PostNodeIdArray": "(\"YaoYiSMGPart17\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiSMGPart17": {
+        "PreNodeId": "YaoYiSMGPart16",
+        "PostNodeIdArray": "",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiSMGSkin1": {
+        "PreNodeId": "2001006100000",
+        "PostNodeIdArray": "(\"YaoYiSMGSkin2\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiSMGSkin2": {
+        "PreNodeId": "YaoYiSMGSkin1",
+        "PostNodeIdArray": "(\"YaoYiSMGSkin3\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiSMGSkin3": {
+        "PreNodeId": "YaoYiSMGSkin2",
+        "PostNodeIdArray": "(\"YaoYiSMGSkin4\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiSMGSkin4": {
+        "PreNodeId": "YaoYiSMGSkin3",
+        "PostNodeIdArray": "(\"YaoYiSMGSkin5\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiSMGSkin5": {
+        "PreNodeId": "YaoYiSMGSkin4",
+        "PostNodeIdArray": "(\"YaoYiSMGSkin6\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiSMGSkin6": {
+        "PreNodeId": "YaoYiSMGSkin5",
+        "PostNodeIdArray": "",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiSGPart1": {
+        "PreNodeId": "2001006100020",
+        "PostNodeIdArray": "(\"YaoYiSGPart2\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiSGPart2": {
+        "PreNodeId": "YaoYiSGPart1",
+        "PostNodeIdArray": "(\"YaoYiSGPart3\",\"YaoYiSGPart4\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiSGPart3": {
+        "PreNodeId": "YaoYiSGPart2",
+        "PostNodeIdArray": "",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiSGPart4": {
+        "PreNodeId": "YaoYiSGPart2",
+        "PostNodeIdArray": "(\"YaoYiSGPart5\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiSGPart5": {
+        "PreNodeId": "YaoYiSGPart4",
+        "PostNodeIdArray": "(\"YaoYiSGPart6\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiSGPart6": {
+        "PreNodeId": "YaoYiSGPart5",
+        "PostNodeIdArray": "(\"YaoYiSGPart7\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiSGPart7": {
+        "PreNodeId": "YaoYiSGPart6",
+        "PostNodeIdArray": "(\"YaoYiSGPart8\",\"YaoYiSGPart9\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiSGPart8": {
+        "PreNodeId": "YaoYiSGPart7",
+        "PostNodeIdArray": "",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiSGPart9": {
+        "PreNodeId": "YaoYiSGPart7",
+        "PostNodeIdArray": "(\"YaoYiSGPart10\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiSGPart10": {
+        "PreNodeId": "YaoYiSGPart9",
+        "PostNodeIdArray": "(\"YaoYiSGPart11\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiSGPart11": {
+        "PreNodeId": "YaoYiSGPart10",
+        "PostNodeIdArray": "(\"YaoYiSGPart12\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiSGPart12": {
+        "PreNodeId": "YaoYiSGPart11",
+        "PostNodeIdArray": "(\"YaoYiSGPart13\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiSGPart13": {
+        "PreNodeId": "YaoYiSGPart12",
+        "PostNodeIdArray": "(\"YaoYiSGPart14\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiSGPart14": {
+        "PreNodeId": "YaoYiSGPart13",
+        "PostNodeIdArray": "(\"YaoYiSGPart15\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiSGPart15": {
+        "PreNodeId": "YaoYiSGPart14",
+        "PostNodeIdArray": "(\"YaoYiSGPart16\",\"YaoYiSGPart17\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiSGPart16": {
+        "PreNodeId": "YaoYiSGPart15",
+        "PostNodeIdArray": "",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiSGPart17": {
+        "PreNodeId": "YaoYiSGPart15",
+        "PostNodeIdArray": "(\"YaoYiSGPart18\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiSGPart18": {
+        "PreNodeId": "YaoYiSGPart17",
+        "PostNodeIdArray": "(\"YaoYiSGPart19\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiSGPart19": {
+        "PreNodeId": "YaoYiSGPart18",
+        "PostNodeIdArray": "",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiSGSkin1": {
+        "PreNodeId": "2001006100020",
+        "PostNodeIdArray": "(\"YaoYiSGSkin2\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiSGSkin2": {
+        "PreNodeId": "YaoYiSGSkin1",
+        "PostNodeIdArray": "(\"YaoYiSGSkin3\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiSGSkin3": {
+        "PreNodeId": "YaoYiSGSkin2",
+        "PostNodeIdArray": "(\"YaoYiSGSkin4\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiSGSkin4": {
+        "PreNodeId": "YaoYiSGSkin3",
+        "PostNodeIdArray": "(\"YaoYiSGSkin5\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiSGSkin5": {
+        "PreNodeId": "YaoYiSGSkin4",
+        "PostNodeIdArray": "(\"YaoYiSGSkin6\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiSGSkin6": {
+        "PreNodeId": "YaoYiSGSkin5",
+        "PostNodeIdArray": "",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiCarkitPart1": {
+        "PreNodeId": "2001006100035",
+        "PostNodeIdArray": "(\"YaoYiCarkitPart2\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiCarkitPart2": {
+        "PreNodeId": "YaoYiCarkitPart1",
+        "PostNodeIdArray": "(\"YaoYiCarkitPart3\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiCarkitPart3": {
+        "PreNodeId": "YaoYiCarkitPart2",
+        "PostNodeIdArray": "(\"YaoYiCarkitPart4\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiCarkitPart4": {
+        "PreNodeId": "YaoYiCarkitPart3",
+        "PostNodeIdArray": "(\"YaoYiCarkitPart5\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiCarkitPart5": {
+        "PreNodeId": "YaoYiCarkitPart4",
+        "PostNodeIdArray": "(\"YaoYiCarkitPart6\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiCarkitPart6": {
+        "PreNodeId": "YaoYiCarkitPart5",
+        "PostNodeIdArray": "(\"YaoYiCarkitPart7\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiCarkitPart7": {
+        "PreNodeId": "YaoYiCarkitPart6",
+        "PostNodeIdArray": "(\"YaoYiCarkitPart8\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiCarkitPart8": {
+        "PreNodeId": "YaoYiCarkitPart7",
+        "PostNodeIdArray": "(\"YaoYiCarkitPart9\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiCarkitPart9": {
+        "PreNodeId": "YaoYiCarkitPart8",
+        "PostNodeIdArray": "(\"YaoYiCarkitPart10\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiCarkitPart10": {
+        "PreNodeId": "YaoYiCarkitPart9",
+        "PostNodeIdArray": "(\"YaoYiCarkitPart11\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiCarkitPart11": {
+        "PreNodeId": "YaoYiCarkitPart10",
+        "PostNodeIdArray": "(\"YaoYiCarkitPart12\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiCarkitPart12": {
+        "PreNodeId": "YaoYiCarkitPart11",
+        "PostNodeIdArray": "",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiCarkitSkin1": {
+        "PreNodeId": "2001006100035",
+        "PostNodeIdArray": "(\"YaoYiCarkitSkin2\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiCarkitSkin2": {
+        "PreNodeId": "YaoYiCarkitSkin1",
+        "PostNodeIdArray": "(\"YaoYiCarkitSkin3\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiCarkitSkin3": {
+        "PreNodeId": "YaoYiCarkitSkin2",
+        "PostNodeIdArray": "(\"YaoYiCarkitSkin4\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiCarkitSkin4": {
+        "PreNodeId": "YaoYiCarkitSkin3",
+        "PostNodeIdArray": "(\"YaoYiCarkitSkin5\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiCarkitSkin5": {
+        "PreNodeId": "YaoYiCarkitSkin4",
+        "PostNodeIdArray": "(\"YaoYiCarkitSkin6\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiCarkitSkin6": {
+        "PreNodeId": "YaoYiCarkitSkin5",
+        "PostNodeIdArray": "",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiPCCPart1": {
+        "PreNodeId": "2001006100000",
+        "PostNodeIdArray": "(\"YaoYiPCCPart2\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiPCCPart2": {
+        "PreNodeId": "YaoYiPCCPart1",
+        "PostNodeIdArray": "(\"YaoYiPCCPart3\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiPCCPart3": {
+        "PreNodeId": "YaoYiPCCPart2",
+        "PostNodeIdArray": "(\"YaoYiPCCPart4\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiPCCPart4": {
+        "PreNodeId": "YaoYiPCCPart3",
+        "PostNodeIdArray": "(\"YaoYiPCCPart5\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiPCCPart5": {
+        "PreNodeId": "YaoYiPCCPart4",
+        "PostNodeIdArray": "(\"YaoYiPCCPart6\",\"YaoYiPCCPart7\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiPCCPart6": {
+        "PreNodeId": "YaoYiPCCPart5",
+        "PostNodeIdArray": "",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiPCCPart7": {
+        "PreNodeId": "YaoYiPCCPart5",
+        "PostNodeIdArray": "(\"YaoYiPCCPart8\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiPCCPart8": {
+        "PreNodeId": "YaoYiPCCPart7",
+        "PostNodeIdArray": "(\"YaoYiPCCPart9\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiPCCPart9": {
+        "PreNodeId": "YaoYiPCCPart8",
+        "PostNodeIdArray": "(\"YaoYiPCCPart10\",\"YaoYiPCCPart11\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiPCCPart10": {
+        "PreNodeId": "YaoYiPCCPart9",
+        "PostNodeIdArray": "",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiPCCPart11": {
+        "PreNodeId": "YaoYiPCCPart9",
+        "PostNodeIdArray": "(\"YaoYiPCCPart12\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiPCCPart12": {
+        "PreNodeId": "YaoYiPCCPart11",
+        "PostNodeIdArray": "(\"YaoYiPCCPart13\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiPCCPart13": {
+        "PreNodeId": "YaoYiPCCPart12",
+        "PostNodeIdArray": "(\"YaoYiPCCPart14\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiPCCPart14": {
+        "PreNodeId": "YaoYiPCCPart13",
+        "PostNodeIdArray": "(\"YaoYiPCCPart15\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiPCCPart15": {
+        "PreNodeId": "YaoYiPCCPart14",
+        "PostNodeIdArray": "(\"YaoYiPCCPart16\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiPCCPart16": {
+        "PreNodeId": "YaoYiPCCPart15",
+        "PostNodeIdArray": "(\"YaoYiPCCPart17\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiPCCPart17": {
+        "PreNodeId": "YaoYiPCCPart16",
+        "PostNodeIdArray": "(\"YaoYiPCCPart18\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiPCCPart18": {
+        "PreNodeId": "YaoYiPCCPart17",
+        "PostNodeIdArray": "",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiPCCSkin1": {
+        "PreNodeId": "2001006100000",
+        "PostNodeIdArray": "(\"YaoYiPCCSkin2\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiPCCSkin2": {
+        "PreNodeId": "YaoYiPCCSkin1",
+        "PostNodeIdArray": "(\"YaoYiPCCSkin3\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiPCCSkin3": {
+        "PreNodeId": "YaoYiPCCSkin2",
+        "PostNodeIdArray": "(\"YaoYiPCCSkin4\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiPCCSkin4": {
+        "PreNodeId": "YaoYiPCCSkin3",
+        "PostNodeIdArray": "(\"YaoYiPCCSkin5\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiPCCSkin5": {
+        "PreNodeId": "YaoYiPCCSkin4",
+        "PostNodeIdArray": "(\"YaoYiPCCSkin6\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiPCCSkin6": {
+        "PreNodeId": "YaoYiPCCSkin5",
+        "PostNodeIdArray": "",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiCDPPart1": {
+        "PreNodeId": "2001006100000",
+        "PostNodeIdArray": "(\"YaoYiCDPPart2\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiCDPPart2": {
+        "PreNodeId": "YaoYiCDPPart1",
+        "PostNodeIdArray": "(\"YaoYiCDPPart3\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiCDPPart3": {
+        "PreNodeId": "YaoYiCDPPart2",
+        "PostNodeIdArray": "(\"YaoYiCDPPart4\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiCDPPart4": {
+        "PreNodeId": "YaoYiCDPPart3",
+        "PostNodeIdArray": "(\"YaoYiCDPPart5\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiCDPPart5": {
+        "PreNodeId": "YaoYiCDPPart4",
+        "PostNodeIdArray": "(\"YaoYiCDPPart6\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiCDPPart6": {
+        "PreNodeId": "YaoYiCDPPart5",
+        "PostNodeIdArray": "",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiCDPSkin1": {
+        "PreNodeId": "2001006100000",
+        "PostNodeIdArray": "(\"YaoYiCDPSkin2\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiCDPSkin2": {
+        "PreNodeId": "YaoYiCDPSkin1",
+        "PostNodeIdArray": "(\"YaoYiCDPSkin3\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiCDPSkin3": {
+        "PreNodeId": "YaoYiCDPSkin2",
+        "PostNodeIdArray": "",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiFOPPart1": {
+        "PreNodeId": "2001006100003",
+        "PostNodeIdArray": "(\"YaoYiFOPPart2\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiFOPPart2": {
+        "PreNodeId": "YaoYiFOPPart1",
+        "PostNodeIdArray": "(\"YaoYiFOPPart3\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiFOPPart3": {
+        "PreNodeId": "YaoYiFOPPart2",
+        "PostNodeIdArray": "(\"YaoYiFOPPart4\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiFOPPart4": {
+        "PreNodeId": "YaoYiFOPPart3",
+        "PostNodeIdArray": "(\"YaoYiFOPPart5\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiFOPPart5": {
+        "PreNodeId": "YaoYiFOPPart4",
+        "PostNodeIdArray": "(\"YaoYiFOPPart6\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiFOPPart6": {
+        "PreNodeId": "YaoYiFOPPart5",
+        "PostNodeIdArray": "(\"YaoYiFOPPart7\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiFOPPart7": {
+        "PreNodeId": "YaoYiFOPPart6",
+        "PostNodeIdArray": "",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiFOPSkin1": {
+        "PreNodeId": "2001006100003",
+        "PostNodeIdArray": "(\"YaoYiFOPSkin2\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiFOPSkin2": {
+        "PreNodeId": "YaoYiFOPSkin1",
+        "PostNodeIdArray": "(\"YaoYiFOPSkin3\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiFOPSkin3": {
+        "PreNodeId": "YaoYiFOPSkin2",
+        "PostNodeIdArray": "",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiIDWPart1": {
+        "PreNodeId": "2001006100011",
+        "PostNodeIdArray": "(\"YaoYiIDWPart2\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiIDWPart2": {
+        "PreNodeId": "YaoYiIDWPart1",
+        "PostNodeIdArray": "(\"YaoYiIDWPart3\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiIDWPart3": {
+        "PreNodeId": "YaoYiIDWPart2",
+        "PostNodeIdArray": "(\"YaoYiIDWPart4\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiIDWPart4": {
+        "PreNodeId": "YaoYiIDWPart3",
+        "PostNodeIdArray": "(\"YaoYiIDWPart5\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiIDWPart5": {
+        "PreNodeId": "YaoYiIDWPart4",
+        "PostNodeIdArray": "(\"YaoYiIDWPart6\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiIDWPart6": {
+        "PreNodeId": "YaoYiIDWPart5",
+        "PostNodeIdArray": "(\"YaoYiIDWPart7\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiIDWPart7": {
+        "PreNodeId": "YaoYiIDWPart6",
+        "PostNodeIdArray": "(\"YaoYiIDWPart8\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiIDWPart8": {
+        "PreNodeId": "YaoYiIDWPart7",
+        "PostNodeIdArray": "",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiIDWSkin1": {
+        "PreNodeId": "2001006100011",
+        "PostNodeIdArray": "(\"YaoYiIDWSkin2\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiIDWSkin2": {
+        "PreNodeId": "YaoYiIDWSkin1",
+        "PostNodeIdArray": "(\"YaoYiIDWSkin3\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "YaoYiIDWSkin3": {
+        "PreNodeId": "YaoYiIDWSkin2",
+        "PostNodeIdArray": "",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      }
+    }
+  }
+]

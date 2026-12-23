@@ -1,0 +1,306 @@
+[
+  {
+    "Type": "CompositeDataTable",
+    "Name": "DT_OriginalWeaponSuitPaintingInfo",
+    "Class": "UScriptClass'CompositeDataTable'",
+    "Properties": {
+      "RowStruct": {
+        "ObjectName": "ScriptStruct'PBOriginalWeaponSuitePaintingRow'",
+        "ObjectPath": "/Script/ProjectBoundary"
+      }
+    },
+    "Rows": {
+      "PTOriginal": {
+        "SlotAndWeaponSlotSkinPaintingIDMap": "((Muzzle, \"PTOriginal\"),(Barrel, \"PTOriginal\"),(HandGuard, \"PTOriginal\"),(Receiver_Upper, \"\"),(Grip, \"PTOriginal\"),(Sight_Optical, \"PTOriginal\"),(Pointer, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PTOriginal\"),(Stock, \"PTOriginal\"),(ReceiverMain, \"PTOriginal\"))"
+      },
+      "PTUrbanGrey": {
+        "SlotAndWeaponSlotSkinPaintingIDMap": "((Muzzle, \"PTOriginal\"),(Barrel, \"PTUrbanGrey\"),(HandGuard, \"PTUrbanGrey\"),(Receiver_Upper, \"\"),(Grip, \"PTUrbanGrey\"),(Sight_Optical, \"PTUrbanGrey\"),(UnexistedSlot, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PTUrbanGrey\"),(Stock, \"PTUrbanGrey\"),(ReceiverMain, \"PTUrbanGrey\"))"
+      },
+      "PTODGreen": {
+        "SlotAndWeaponSlotSkinPaintingIDMap": "((Muzzle, \"PTOriginal\"),(Barrel, \"PTODGreen\"),(HandGuard, \"PTODGreen\"),(Receiver_Upper, \"\"),(Grip, \"PTODGreen\"),(Sight_Optical, \"PTODGreen\"),(UnexistedSlot, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PTODGreen\"),(Stock, \"PTODGreen\"),(ReceiverMain, \"PTODGreen\"))"
+      },
+      "PTMarsRed": {
+        "SlotAndWeaponSlotSkinPaintingIDMap": "((Muzzle, \"PTOriginal\"),(Barrel, \"PTMarsRed\"),(HandGuard, \"PTMarsRed\"),(Receiver_Upper, \"\"),(Grip, \"PTMarsRed\"),(Sight_Optical, \"PTMarsRed\"),(UnexistedSlot, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PTMarsRed\"),(Stock, \"PTMarsRed\"),(ReceiverMain, \"PTMarsRed\"))"
+      },
+      "PTGreyBlue": {
+        "SlotAndWeaponSlotSkinPaintingIDMap": "((Muzzle, \"PTOriginal\"),(Barrel, \"PTGreyBlue\"),(HandGuard, \"PTGreyBlue\"),(Receiver_Upper, \"\"),(Grip, \"PTGreyBlue\"),(Sight_Optical, \"PTGreyBlue\"),(UnexistedSlot, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PTGreyBlue\"),(Stock, \"PTGreyBlue\"),(ReceiverMain, \"PTGreyBlue\"))"
+      },
+      "PTDartFrogBlue": {
+        "SlotAndWeaponSlotSkinPaintingIDMap": "((Muzzle, \"PTOriginal\"),(Barrel, \"PTDartFrogBlue\"),(HandGuard, \"PTDartFrogBlue\"),(Receiver_Upper, \"\"),(Grip, \"PTDartFrogBlue\"),(Sight_Optical, \"PTDartFrogBlue\"),(UnexistedSlot, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PTDartFrogBlue\"),(Stock, \"PTDartFrogBlue\"),(ReceiverMain, \"PTDartFrogBlue\"))"
+      },
+      "PTDartFrogRed": {
+        "SlotAndWeaponSlotSkinPaintingIDMap": "((Muzzle, \"PTOriginal\"),(Barrel, \"PTDartFrogRed\"),(HandGuard, \"PTDartFrogRed\"),(Receiver_Upper, \"\"),(Grip, \"PTDartFrogRed\"),(Sight_Optical, \"PTDartFrogRed\"),(UnexistedSlot, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PTDartFrogRed\"),(Stock, \"PTDartFrogRed\"),(ReceiverMain, \"PTDartFrogRed\"))"
+      },
+      "PTDigitalTriangle": {
+        "SlotAndWeaponSlotSkinPaintingIDMap": "((Muzzle, \"PTOriginal\"),(Barrel, \"PTDigitalTriangle\"),(HandGuard, \"PTDigitalTriangle\"),(Receiver_Upper, \"\"),(Grip, \"PTDigitalTriangle\"),(Sight_Optical, \"PTDigitalTriangle\"),(UnexistedSlot, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PTDigitalTriangle\"),(Stock, \"PTDigitalTriangle\"),(ReceiverMain, \"PTDigitalTriangle\"))"
+      },
+      "PTPrism": {
+        "SlotAndWeaponSlotSkinPaintingIDMap": "((Muzzle, \"PTOriginal\"),(Barrel, \"PTPrism\"),(HandGuard, \"PTPrism\"),(Receiver_Upper, \"\"),(Grip, \"PTPrism\"),(Sight_Optical, \"PTPrism\"),(UnexistedSlot, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PTPrism\"),(Stock, \"PTPrism\"),(ReceiverMain, \"PTPrism\"))"
+      },
+      "PTForgedCarbonBlue": {
+        "SlotAndWeaponSlotSkinPaintingIDMap": "((Muzzle, \"PTOriginal\"),(Barrel, \"PTForgedCarbonBlue\"),(HandGuard, \"PTForgedCarbonBlue\"),(Receiver_Upper, \"\"),(Grip, \"PTForgedCarbonBlue\"),(Sight_Optical, \"PTForgedCarbonBlue\"),(UnexistedSlot, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PTForgedCarbonBlue\"),(Stock, \"PTForgedCarbonBlue\"),(ReceiverMain, \"PTForgedCarbonBlue\"))"
+      },
+      "PTForgedCarbonPink": {
+        "SlotAndWeaponSlotSkinPaintingIDMap": "((Muzzle, \"PTOriginal\"),(Barrel, \"PTForgedCarbonPink\"),(HandGuard, \"PTForgedCarbonPink\"),(Receiver_Upper, \"\"),(Grip, \"PTForgedCarbonPink\"),(Sight_Optical, \"PTForgedCarbonPink\"),(UnexistedSlot, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PTForgedCarbonPink\"),(Stock, \"PTForgedCarbonPink\"),(ReceiverMain, \"PTForgedCarbonPink\"))"
+      },
+      "PTForgedCarbonGold": {
+        "SlotAndWeaponSlotSkinPaintingIDMap": "((Muzzle, \"PTOriginal\"),(Barrel, \"PTForgedCarbonGold\"),(HandGuard, \"PTForgedCarbonGold\"),(Receiver_Upper, \"\"),(Grip, \"PTForgedCarbonGold\"),(Sight_Optical, \"PTForgedCarbonGold\"),(UnexistedSlot, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PTForgedCarbonGold\"),(Stock, \"PTForgedCarbonGold\"),(ReceiverMain, \"PTForgedCarbonGold\"))"
+      },
+      "PTElectroGreen": {
+        "SlotAndWeaponSlotSkinPaintingIDMap": "((Muzzle, \"PTOriginal\"),(Barrel, \"PTElectroGreen\"),(HandGuard, \"PTElectroGreen\"),(Receiver_Upper, \"\"),(Grip, \"PTElectroGreen\"),(Sight_Optical, \"PTElectroGreen\"),(UnexistedSlot, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PTElectroGreen\"),(Stock, \"PTElectroGreen\"),(ReceiverMain, \"PTElectroGreen\"))"
+      },
+      "PTElectroPink": {
+        "SlotAndWeaponSlotSkinPaintingIDMap": "((Muzzle, \"PTOriginal\"),(Barrel, \"PTElectroPink\"),(HandGuard, \"PTElectroPink\"),(Receiver_Upper, \"\"),(Grip, \"PTElectroPink\"),(Sight_Optical, \"PTElectroPink\"),(UnexistedSlot, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PTElectroPink\"),(Stock, \"PTElectroPink\"),(ReceiverMain, \"PTElectroPink\"))"
+      },
+      "PTElectroPurple": {
+        "SlotAndWeaponSlotSkinPaintingIDMap": "((Muzzle, \"PTOriginal\"),(Barrel, \"PTElectroPurple\"),(HandGuard, \"PTElectroPurple\"),(Receiver_Upper, \"\"),(Grip, \"PTElectroPurple\"),(Sight_Optical, \"PTElectroPurple\"),(UnexistedSlot, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PTElectroPurple\"),(Stock, \"PTElectroPurple\"),(ReceiverMain, \"PTElectroPurple\"))"
+      },
+      "PTBPOrange": {
+        "SlotAndWeaponSlotSkinPaintingIDMap": "((Muzzle, \"PTOriginal\"),(Barrel, \"PTBPOrange\"),(HandGuard, \"PTBPOrange\"),(Receiver_Upper, \"\"),(Grip, \"PTBPOrange\"),(Sight_Optical, \"PTBPOrange\"),(UnexistedSlot, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PTBPOrange\"),(Stock, \"PTBPOrange\"),(ReceiverMain, \"PTBPOrange\"))"
+      },
+      "PTBPAppleGreen": {
+        "SlotAndWeaponSlotSkinPaintingIDMap": "((Muzzle, \"PTOriginal\"),(Barrel, \"PTBPAppleGreen\"),(HandGuard, \"PTBPAppleGreen\"),(Receiver_Upper, \"\"),(Grip, \"PTBPAppleGreen\"),(Sight_Optical, \"PTBPAppleGreen\"),(UnexistedSlot, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PTBPAppleGreen\"),(Stock, \"PTBPAppleGreen\"),(ReceiverMain, \"PTBPAppleGreen\"))"
+      },
+      "PTGalaxyWP": {
+        "SlotAndWeaponSlotSkinPaintingIDMap": "((Muzzle, \"PTOriginal\"),(Barrel, \"PTGalaxyWP\"),(HandGuard, \"PTGalaxyWP\"),(Receiver_Upper, \"\"),(Grip, \"PTGalaxyWP\"),(Sight_Optical, \"PTGalaxyWP\"),(UnexistedSlot, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PTGalaxyWP\"),(Stock, \"PTGalaxyWP\"),(ReceiverMain, \"PTGalaxyWP\"))"
+      },
+      "PTElectroRed": {
+        "SlotAndWeaponSlotSkinPaintingIDMap": "((Muzzle, \"PTOriginal\"),(Barrel, \"PTElectroRed\"),(HandGuard, \"PTElectroRed\"),(Receiver_Upper, \"\"),(Grip, \"PTElectroRed\"),(Sight_Optical, \"PTElectroRed\"),(UnexistedSlot, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PTElectroRed\"),(Stock, \"PTElectroRed\"),(ReceiverMain, \"PTElectroRed\"))"
+      },
+      "PTFrozenForest": {
+        "SlotAndWeaponSlotSkinPaintingIDMap": "((Muzzle, \"PTOriginal\"),(Barrel, \"PTFrozenForest\"),(HandGuard, \"PTFrozenForest\"),(Receiver_Upper, \"\"),(Grip, \"PTFrozenForest\"),(Sight_Optical, \"PTFrozenForest\"),(UnexistedSlot, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PTFrozenForest\"),(Stock, \"PTFrozenForest\"),(ReceiverMain, \"PTFrozenForest\"))"
+      },
+      "PTAutumnWoods": {
+        "SlotAndWeaponSlotSkinPaintingIDMap": "((Muzzle, \"PTOriginal\"),(Barrel, \"PTAutumnWoods\"),(HandGuard, \"PTAutumnWoods\"),(Receiver_Upper, \"\"),(Grip, \"PTAutumnWoods\"),(Sight_Optical, \"PTAutumnWoods\"),(UnexistedSlot, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PTAutumnWoods\"),(Stock, \"PTAutumnWoods\"),(ReceiverMain, \"PTAutumnWoods\"))"
+      },
+      "PTDeadLeaves": {
+        "SlotAndWeaponSlotSkinPaintingIDMap": "((Muzzle, \"PTOriginal\"),(Barrel, \"PTDeadLeaves\"),(HandGuard, \"PTDeadLeaves\"),(Receiver_Upper, \"\"),(Grip, \"PTDeadLeaves\"),(Sight_Optical, \"PTDeadLeaves\"),(UnexistedSlot, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PTDeadLeaves\"),(Stock, \"PTDeadLeaves\"),(ReceiverMain, \"PTDeadLeaves\"))"
+      },
+      "PTDesert": {
+        "SlotAndWeaponSlotSkinPaintingIDMap": "((Muzzle, \"PTOriginal\"),(Barrel, \"PTDesert\"),(HandGuard, \"PTDesert\"),(Receiver_Upper, \"\"),(Grip, \"PTDesert\"),(Sight_Optical, \"PTDesert\"),(UnexistedSlot, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PTDesert\"),(Stock, \"PTDesert\"),(ReceiverMain, \"PTDesert\"))"
+      },
+      "PTSunnySea": {
+        "SlotAndWeaponSlotSkinPaintingIDMap": "((Muzzle, \"PTOriginal\"),(Barrel, \"PTSunnySea\"),(HandGuard, \"PTSunnySea\"),(Receiver_Upper, \"\"),(Grip, \"PTSunnySea\"),(Sight_Optical, \"PTSunnySea\"),(UnexistedSlot, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PTSunnySea\"),(Stock, \"PTSunnySea\"),(ReceiverMain, \"PTSunnySea\"))"
+      },
+      "PTJungle": {
+        "SlotAndWeaponSlotSkinPaintingIDMap": "((Muzzle, \"PTOriginal\"),(Barrel, \"PTJungle\"),(HandGuard, \"PTJungle\"),(Receiver_Upper, \"\"),(Grip, \"PTJungle\"),(Sight_Optical, \"PTJungle\"),(UnexistedSlot, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PTJungle\"),(Stock, \"PTJungle\"),(ReceiverMain, \"PTJungle\"))"
+      },
+      "PTMarble": {
+        "SlotAndWeaponSlotSkinPaintingIDMap": "((Muzzle, \"PTOriginal\"),(Barrel, \"PTMarble\"),(HandGuard, \"PTMarble\"),(Receiver_Upper, \"\"),(Grip, \"PTMarble\"),(Sight_Optical, \"PTMarble\"),(UnexistedSlot, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PTMarble\"),(Stock, \"PTMarble\"),(ReceiverMain, \"PTMarble\"))"
+      },
+      "PTLavender": {
+        "SlotAndWeaponSlotSkinPaintingIDMap": "((Muzzle, \"PTOriginal\"),(Barrel, \"PTLavender\"),(HandGuard, \"PTLavender\"),(Receiver_Upper, \"\"),(Grip, \"PTLavender\"),(Sight_Optical, \"PTLavender\"),(UnexistedSlot, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PTLavender\"),(Stock, \"PTLavender\"),(ReceiverMain, \"PTLavender\"))"
+      },
+      "PTSludge": {
+        "SlotAndWeaponSlotSkinPaintingIDMap": "((Muzzle, \"PTOriginal\"),(Barrel, \"PTSludge\"),(HandGuard, \"PTSludge\"),(Receiver_Upper, \"\"),(Grip, \"PTSludge\"),(Sight_Optical, \"PTSludge\"),(UnexistedSlot, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PTSludge\"),(Stock, \"PTSludge\"),(ReceiverMain, \"PTSludge\"))"
+      },
+      "PTMarine": {
+        "SlotAndWeaponSlotSkinPaintingIDMap": "((Muzzle, \"PTOriginal\"),(Barrel, \"PTMarine\"),(HandGuard, \"PTMarine\"),(Receiver_Upper, \"\"),(Grip, \"PTMarine\"),(Sight_Optical, \"PTMarine\"),(UnexistedSlot, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PTMarine\"),(Stock, \"PTMarine\"),(ReceiverMain, \"PTMarine\"))"
+      },
+      "PTTerra": {
+        "SlotAndWeaponSlotSkinPaintingIDMap": "((Muzzle, \"PTOriginal\"),(Barrel, \"PTTerra\"),(HandGuard, \"PTTerra\"),(Receiver_Upper, \"\"),(Grip, \"PTTerra\"),(Sight_Optical, \"PTTerra\"),(UnexistedSlot, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PTTerra\"),(Stock, \"PTTerra\"),(ReceiverMain, \"PTTerra\"))"
+      },
+      "PTDuckWeed": {
+        "SlotAndWeaponSlotSkinPaintingIDMap": "((Muzzle, \"PTOriginal\"),(Barrel, \"PTDuckWeed\"),(HandGuard, \"PTDuckWeed\"),(Receiver_Upper, \"\"),(Grip, \"PTDuckWeed\"),(Sight_Optical, \"PTDuckWeed\"),(UnexistedSlot, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PTDuckWeed\"),(Stock, \"PTDuckWeed\"),(ReceiverMain, \"PTDuckWeed\"))"
+      },
+      "PTBool": {
+        "SlotAndWeaponSlotSkinPaintingIDMap": "((Muzzle, \"PTOriginal\"),(Barrel, \"PTBool\"),(HandGuard, \"PTBool\"),(Receiver_Upper, \"\"),(Grip, \"PTBool\"),(Sight_Optical, \"PTBool\"),(UnexistedSlot, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PTBool\"),(Stock, \"PTBool\"),(ReceiverMain, \"PTBool\"))"
+      },
+      "PTSnakeScale01": {
+        "SlotAndWeaponSlotSkinPaintingIDMap": "((Muzzle, \"PTOriginal\"),(Barrel, \"PTSnakeScale01\"),(HandGuard, \"PTSnakeScale01\"),(Receiver_Upper, \"\"),(Grip, \"PTSnakeScale01\"),(Sight_Optical, \"PTSnakeScale01\"),(UnexistedSlot, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PTSnakeScale01\"),(Stock, \"PTSnakeScale01\"),(ReceiverMain, \"PTSnakeScale01\"))"
+      },
+      "PTSnakeScale02": {
+        "SlotAndWeaponSlotSkinPaintingIDMap": "((Muzzle, \"PTOriginal\"),(Barrel, \"PTSnakeScale02\"),(HandGuard, \"PTSnakeScale02\"),(Receiver_Upper, \"\"),(Grip, \"PTSnakeScale02\"),(Sight_Optical, \"PTSnakeScale02\"),(UnexistedSlot, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PTSnakeScale02\"),(Stock, \"PTSnakeScale02\"),(ReceiverMain, \"PTSnakeScale02\"))"
+      },
+      "PTSnakeScale03": {
+        "SlotAndWeaponSlotSkinPaintingIDMap": "((Muzzle, \"PTOriginal\"),(Barrel, \"PTSnakeScale03\"),(HandGuard, \"PTSnakeScale03\"),(Receiver_Upper, \"\"),(Grip, \"PTSnakeScale03\"),(Sight_Optical, \"PTSnakeScale03\"),(UnexistedSlot, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PTSnakeScale03\"),(Stock, \"PTSnakeScale03\"),(ReceiverMain, \"PTSnakeScale03\"))"
+      },
+      "PTFlecktarn": {
+        "SlotAndWeaponSlotSkinPaintingIDMap": "((Muzzle, \"PTOriginal\"),(Barrel, \"PTFlecktarn\"),(HandGuard, \"PTFlecktarn\"),(Receiver_Upper, \"\"),(Grip, \"PTFlecktarn\"),(Sight_Optical, \"PTFlecktarn\"),(UnexistedSlot, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PTFlecktarn\"),(Stock, \"PTFlecktarn\"),(ReceiverMain, \"PTFlecktarn\"))"
+      },
+      "PTGreenForest": {
+        "SlotAndWeaponSlotSkinPaintingIDMap": "((Muzzle, \"PTOriginal\"),(Barrel, \"PTGreenForest\"),(HandGuard, \"PTGreenForest\"),(Receiver_Upper, \"\"),(Grip, \"PTGreenForest\"),(Sight_Optical, \"PTGreenForest\"),(UnexistedSlot, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PTGreenForest\"),(Stock, \"PTGreenForest\"),(ReceiverMain, \"PTGreenForest\"))"
+      },
+      "PTNightSea": {
+        "SlotAndWeaponSlotSkinPaintingIDMap": "((Muzzle, \"PTOriginal\"),(Barrel, \"PTNightSea\"),(HandGuard, \"PTNightSea\"),(Receiver_Upper, \"\"),(Grip, \"PTNightSea\"),(Sight_Optical, \"PTNightSea\"),(UnexistedSlot, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PTNightSea\"),(Stock, \"PTNightSea\"),(ReceiverMain, \"PTNightSea\"))"
+      },
+      "PTSmokyMountain": {
+        "SlotAndWeaponSlotSkinPaintingIDMap": "((Muzzle, \"PTOriginal\"),(Barrel, \"PTSmokyMountain\"),(HandGuard, \"PTSmokyMountain\"),(Receiver_Upper, \"\"),(Grip, \"PTSmokyMountain\"),(Sight_Optical, \"PTSmokyMountain\"),(UnexistedSlot, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PTSmokyMountain\"),(Stock, \"PTSmokyMountain\"),(ReceiverMain, \"PTSmokyMountain\"))"
+      },
+      "PTPapaya": {
+        "SlotAndWeaponSlotSkinPaintingIDMap": "((Muzzle, \"PTOriginal\"),(Barrel, \"PTPapaya\"),(HandGuard, \"PTPapaya\"),(Receiver_Upper, \"\"),(Grip, \"PTPapaya\"),(Sight_Optical, \"PTPapaya\"),(UnexistedSlot, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PTPapaya\"),(Stock, \"PTPapaya\"),(ReceiverMain, \"PTPapaya\"))"
+      },
+      "PTChocolateMilk": {
+        "SlotAndWeaponSlotSkinPaintingIDMap": "((Muzzle, \"PTOriginal\"),(Barrel, \"PTChocolateMilk\"),(HandGuard, \"PTChocolateMilk\"),(Receiver_Upper, \"\"),(Grip, \"PTChocolateMilk\"),(Sight_Optical, \"PTChocolateMilk\"),(UnexistedSlot, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PTChocolateMilk\"),(Stock, \"PTChocolateMilk\"),(ReceiverMain, \"PTChocolateMilk\"))"
+      },
+      "PTPinkSalt": {
+        "SlotAndWeaponSlotSkinPaintingIDMap": "((Muzzle, \"PTOriginal\"),(Barrel, \"PTPinkSalt\"),(HandGuard, \"PTPinkSalt\"),(Receiver_Upper, \"\"),(Grip, \"PTPinkSalt\"),(Sight_Optical, \"PTPinkSalt\"),(UnexistedSlot, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PTPinkSalt\"),(Stock, \"PTPinkSalt\"),(ReceiverMain, \"PTPinkSalt\"))"
+      },
+      "PTRedLavaRock": {
+        "SlotAndWeaponSlotSkinPaintingIDMap": "((Muzzle, \"PTOriginal\"),(Barrel, \"PTRedLavaRock\"),(HandGuard, \"PTRedLavaRock\"),(Receiver_Upper, \"\"),(Grip, \"PTRedLavaRock\"),(Sight_Optical, \"PTRedLavaRock\"),(UnexistedSlot, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PTRedLavaRock\"),(Stock, \"PTRedLavaRock\"),(ReceiverMain, \"PTRedLavaRock\"))"
+      },
+      "PTCreamyCandy": {
+        "SlotAndWeaponSlotSkinPaintingIDMap": "((Muzzle, \"PTOriginal\"),(Barrel, \"PTCreamyCandy\"),(HandGuard, \"PTCreamyCandy\"),(Receiver_Upper, \"\"),(Grip, \"PTCreamyCandy\"),(Sight_Optical, \"PTCreamyCandy\"),(UnexistedSlot, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PTCreamyCandy\"),(Stock, \"PTCreamyCandy\"),(ReceiverMain, \"PTCreamyCandy\"))"
+      },
+      "PTStrawberryMilk": {
+        "SlotAndWeaponSlotSkinPaintingIDMap": "((Muzzle, \"PTOriginal\"),(Barrel, \"PTStrawberryMilk\"),(HandGuard, \"PTStrawberryMilk\"),(Receiver_Upper, \"\"),(Grip, \"PTStrawberryMilk\"),(Sight_Optical, \"PTStrawberryMilk\"),(UnexistedSlot, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PTStrawberryMilk\"),(Stock, \"PTStrawberryMilk\"),(ReceiverMain, \"PTStrawberryMilk\"))"
+      },
+      "PTWoodland": {
+        "SlotAndWeaponSlotSkinPaintingIDMap": "((Muzzle, \"PTOriginal\"),(Barrel, \"PTWoodland\"),(HandGuard, \"PTWoodland\"),(Receiver_Upper, \"\"),(Grip, \"PTWoodland\"),(Sight_Optical, \"PTWoodland\"),(UnexistedSlot, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PTWoodland\"),(Stock, \"PTWoodland\"),(ReceiverMain, \"PTWoodland\"))"
+      },
+      "PTSeawave": {
+        "SlotAndWeaponSlotSkinPaintingIDMap": "((Muzzle, \"PTOriginal\"),(Barrel, \"PTSeawave\"),(HandGuard, \"PTSeawave\"),(Receiver_Upper, \"\"),(Grip, \"PTSeawave\"),(Sight_Optical, \"PTSeawave\"),(UnexistedSlot, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PTSeawave\"),(Stock, \"PTSeawave\"),(ReceiverMain, \"PTSeawave\"))"
+      },
+      "PTNorthSnow": {
+        "SlotAndWeaponSlotSkinPaintingIDMap": "((Muzzle, \"PTOriginal\"),(Barrel, \"PTNorthSnow\"),(HandGuard, \"PTNorthSnow\"),(Receiver_Upper, \"\"),(Grip, \"PTNorthSnow\"),(Sight_Optical, \"PTNorthSnow\"),(UnexistedSlot, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PTNorthSnow\"),(Stock, \"PTNorthSnow\"),(ReceiverMain, \"PTNorthSnow\"))"
+      },
+      "PTBlackSnow": {
+        "SlotAndWeaponSlotSkinPaintingIDMap": "((Muzzle, \"PTOriginal\"),(Barrel, \"PTBlackSnow\"),(HandGuard, \"PTBlackSnow\"),(Receiver_Upper, \"\"),(Grip, \"PTBlackSnow\"),(Sight_Optical, \"PTBlackSnow\"),(UnexistedSlot, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PTBlackSnow\"),(Stock, \"PTBlackSnow\"),(ReceiverMain, \"PTBlackSnow\"))"
+      },
+      "PTDartFrogGreen": {
+        "SlotAndWeaponSlotSkinPaintingIDMap": "((Muzzle, \"PTOriginal\"),(Barrel, \"PTDartFrogGreen\"),(HandGuard, \"PTDartFrogGreen\"),(Receiver_Upper, \"\"),(Grip, \"PTDartFrogGreen\"),(Sight_Optical, \"PTDartFrogGreen\"),(UnexistedSlot, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PTDartFrogGreen\"),(Stock, \"PTDartFrogGreen\"),(ReceiverMain, \"PTDartFrogGreen\"))"
+      },
+      "PTSeaWave02": {
+        "SlotAndWeaponSlotSkinPaintingIDMap": "((Muzzle, \"PTOriginal\"),(Barrel, \"PTSeaWave02\"),(HandGuard, \"PTSeaWave02\"),(Receiver_Upper, \"\"),(Grip, \"PTSeaWave02\"),(Sight_Optical, \"PTSeaWave02\"),(UnexistedSlot, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PTSeaWave02\"),(Stock, \"PTSeaWave02\"),(ReceiverMain, \"PTSeaWave02\"))"
+      },
+      "PTSeaWave03": {
+        "SlotAndWeaponSlotSkinPaintingIDMap": "((Muzzle, \"PTOriginal\"),(Barrel, \"PTSeaWave03\"),(HandGuard, \"PTSeaWave03\"),(Receiver_Upper, \"\"),(Grip, \"PTSeaWave03\"),(Sight_Optical, \"PTSeaWave03\"),(UnexistedSlot, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PTSeaWave03\"),(Stock, \"PTSeaWave03\"),(ReceiverMain, \"PTSeaWave03\"))"
+      },
+      "PTSeaWave04": {
+        "SlotAndWeaponSlotSkinPaintingIDMap": "((Muzzle, \"PTOriginal\"),(Barrel, \"PTSeaWave04\"),(HandGuard, \"PTSeaWave04\"),(Receiver_Upper, \"\"),(Grip, \"PTSeaWave04\"),(Sight_Optical, \"PTSeaWave04\"),(UnexistedSlot, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PTSeaWave04\"),(Stock, \"PTSeaWave04\"),(ReceiverMain, \"PTSeaWave04\"))"
+      },
+      "PTScorpion": {
+        "SlotAndWeaponSlotSkinPaintingIDMap": "((Muzzle, \"PTOriginal\"),(Barrel, \"PTScorpion\"),(HandGuard, \"PTScorpion\"),(Receiver_Upper, \"\"),(Grip, \"PTScorpion\"),(Sight_Optical, \"PTScorpion\"),(UnexistedSlot, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PTScorpion\"),(Stock, \"PTScorpion\"),(ReceiverMain, \"PTScorpion\"))"
+      },
+      "PTBeardedDragon": {
+        "SlotAndWeaponSlotSkinPaintingIDMap": "((Muzzle, \"PTOriginal\"),(Barrel, \"PTBeardedDragon\"),(HandGuard, \"PTBeardedDragon\"),(Receiver_Upper, \"\"),(Grip, \"PTBeardedDragon\"),(Sight_Optical, \"PTBeardedDragon\"),(UnexistedSlot, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PTBeardedDragon\"),(Stock, \"PTBeardedDragon\"),(ReceiverMain, \"PTBeardedDragon\"))"
+      },
+      "PTMoss": {
+        "SlotAndWeaponSlotSkinPaintingIDMap": "((Muzzle, \"PTOriginal\"),(Barrel, \"PTBeardedDragon\"),(HandGuard, \"PTMoss\"),(Receiver_Upper, \"\"),(Grip, \"PTMoss\"),(Sight_Optical, \"PTMoss\"),(UnexistedSlot, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PTMoss\"),(Stock, \"PTMoss\"),(ReceiverMain, \"PTMoss\"))"
+      },
+      "PTLimestone": {
+        "SlotAndWeaponSlotSkinPaintingIDMap": "((Muzzle, \"PTOriginal\"),(Barrel, \"PTLimestone\"),(HandGuard, \"PTLimestone\"),(Receiver_Upper, \"\"),(Grip, \"PTLimestone\"),(Sight_Optical, \"PTLimestone\"),(UnexistedSlot, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PTLimestone\"),(Stock, \"PTLimestone\"),(ReceiverMain, \"PTLimestone\"))"
+      },
+      "PTOchre": {
+        "SlotAndWeaponSlotSkinPaintingIDMap": "((Muzzle, \"PTOriginal\"),(Barrel, \"PTOchre\"),(HandGuard, \"PTOchre\"),(Receiver_Upper, \"\"),(Grip, \"PTOchre\"),(Sight_Optical, \"PTOchre\"),(UnexistedSlot, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PTOchre\"),(Stock, \"PTOchre\"),(ReceiverMain, \"PTMoss\"))"
+      },
+      "PTFloatingIce": {
+        "SlotAndWeaponSlotSkinPaintingIDMap": "((Muzzle, \"PTOriginal\"),(Barrel, \"PTFloatingIce\"),(HandGuard, \"PTFloatingIce\"),(Receiver_Upper, \"\"),(Grip, \"PTFloatingIce\"),(Sight_Optical, \"PTFloatingIce\"),(UnexistedSlot, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PTFloatingIce\"),(Stock, \"PTFloatingIce\"),(ReceiverMain, \"PTFloatingIce\"))"
+      },
+      "PTSwamp": {
+        "SlotAndWeaponSlotSkinPaintingIDMap": "((Muzzle, \"PTOriginal\"),(Barrel, \"PTSwamp\"),(HandGuard, \"PTSwamp\"),(Receiver_Upper, \"\"),(Grip, \"PTSwamp\"),(Sight_Optical, \"PTSwamp\"),(UnexistedSlot, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PTSwamp\"),(Stock, \"PTSwamp\"),(ReceiverMain, \"PTSwamp\"))"
+      },
+      "PTWhiteShadow": {
+        "SlotAndWeaponSlotSkinPaintingIDMap": "((Muzzle, \"PTOriginal\"),(Barrel, \"PTWhiteShadow\"),(HandGuard, \"PTWhiteShadow\"),(Receiver_Upper, \"\"),(Grip, \"PTWhiteShadow\"),(Sight_Optical, \"PTWhiteShadow\"),(UnexistedSlot, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PTWhiteShadow\"),(Stock, \"PTWhiteShadow\"),(ReceiverMain, \"PTWhiteShadow\"))"
+      },
+      "PTOlivier": {
+        "SlotAndWeaponSlotSkinPaintingIDMap": "((Muzzle, \"PTOriginal\"),(Barrel, \"PTOlivier\"),(HandGuard, \"PTOlivier\"),(Receiver_Upper, \"\"),(Grip, \"PTOlivier\"),(Sight_Optical, \"PTOlivier\"),(UnexistedSlot, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PTOlivier\"),(Stock, \"PTOlivier\"),(ReceiverMain, \"PTOlivier\"))"
+      },
+      "PTMeltingSnow": {
+        "SlotAndWeaponSlotSkinPaintingIDMap": "((Muzzle, \"PTOriginal\"),(Barrel, \"PTMeltingSnow\"),(HandGuard, \"PTMeltingSnow\"),(Receiver_Upper, \"\"),(Grip, \"PTMeltingSnow\"),(Sight_Optical, \"PTMeltingSnow\"),(UnexistedSlot, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PTMeltingSnow\"),(Stock, \"PTMeltingSnow\"),(ReceiverMain, \"PTMeltingSnow\"))"
+      },
+      "PTDuckweed01": {
+        "SlotAndWeaponSlotSkinPaintingIDMap": "((Muzzle, \"PTOriginal\"),(Barrel, \"PTDuckweed01\"),(HandGuard, \"PTDuckweed01\"),(Receiver_Upper, \"\"),(Grip, \"PTDuckweed01\"),(Sight_Optical, \"PTDuckweed01\"),(UnexistedSlot, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PTDuckweed01\"),(Stock, \"PTDuckweed01\"),(ReceiverMain, \"PTDuckweed01\"))"
+      },
+      "PTGoldWave": {
+        "SlotAndWeaponSlotSkinPaintingIDMap": "((Muzzle, \"PTOriginal\"),(Barrel, \"PTGoldWave\"),(HandGuard, \"PTGoldWave\"),(Receiver_Upper, \"\"),(Grip, \"PTGoldWave\"),(Sight_Optical, \"PTGoldWave\"),(UnexistedSlot, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PTGoldWave\"),(Stock, \"PTGoldWave\"),(ReceiverMain, \"PTGoldWave\"))"
+      },
+      "PTLeafGap": {
+        "SlotAndWeaponSlotSkinPaintingIDMap": "((Muzzle, \"PTOriginal\"),(Barrel, \"PTLeafGap\"),(HandGuard, \"PTLeafGap\"),(Receiver_Upper, \"\"),(Grip, \"PTLeafGap\"),(Sight_Optical, \"PTLeafGap\"),(UnexistedSlot, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PTLeafGap\"),(Stock, \"PTLeafGap\"),(ReceiverMain, \"PTLeafGap\"))"
+      },
+      "PTSlime": {
+        "SlotAndWeaponSlotSkinPaintingIDMap": "((Muzzle, \"PTOriginal\"),(Barrel, \"PTSlime\"),(HandGuard, \"PTSlime\"),(Receiver_Upper, \"\"),(Grip, \"PTSlime\"),(Sight_Optical, \"PTSlime\"),(UnexistedSlot, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PTSlime\"),(Stock, \"PTSlime\"),(ReceiverMain, \"PTSlime\"))"
+      },
+      "PTSand": {
+        "SlotAndWeaponSlotSkinPaintingIDMap": "((Muzzle, \"PTOriginal\"),(Barrel, \"PTSand\"),(HandGuard, \"PTSand\"),(Receiver_Upper, \"\"),(Grip, \"PTSand\"),(Sight_Optical, \"PTSand\"),(UnexistedSlot, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PTSand\"),(Stock, \"PTSand\"),(ReceiverMain, \"PTSand\"))"
+      },
+      "PTBPBlack": {
+        "SlotAndWeaponSlotSkinPaintingIDMap": "((Muzzle, \"PTOriginal\"),(Barrel, \"PTBPBlack\"),(HandGuard, \"PTBPBlack\"),(Receiver_Upper, \"\"),(Grip, \"PTBPBlack\"),(Sight_Optical, \"PTBPBlack\"),(UnexistedSlot, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PTBPBlack\"),(Stock, \"PTBPBlack\"),(ReceiverMain, \"PTBPBlack\"))"
+      },
+      "PTBPBlue": {
+        "SlotAndWeaponSlotSkinPaintingIDMap": "((Muzzle, \"PTOriginal\"),(Barrel, \"PTBPBlue\"),(HandGuard, \"PTBPBlue\"),(Receiver_Upper, \"\"),(Grip, \"PTBPBlue\"),(Sight_Optical, \"PTBPBlue\"),(UnexistedSlot, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PTBPBlue\"),(Stock, \"PTBPBlue\"),(ReceiverMain, \"PTBPBlue\"))"
+      },
+      "PTBPGreyBlue": {
+        "SlotAndWeaponSlotSkinPaintingIDMap": "((Muzzle, \"PTOriginal\"),(Barrel, \"PTBPGreyBlue\"),(HandGuard, \"PTBPGreyBlue\"),(Receiver_Upper, \"\"),(Grip, \"PTBPGreyBlue\"),(Sight_Optical, \"PTBPGreyBlue\"),(UnexistedSlot, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PTBPGreyBlue\"),(Stock, \"PTBPGreyBlue\"),(ReceiverMain, \"PTBPBlue\"))"
+      },
+      "PTBPGreen": {
+        "SlotAndWeaponSlotSkinPaintingIDMap": "((Muzzle, \"PTOriginal\"),(Barrel, \"PTBPGreen\"),(HandGuard, \"PTBPGreen\"),(Receiver_Upper, \"\"),(Grip, \"PTBPGreen\"),(Sight_Optical, \"PTBPGreen\"),(UnexistedSlot, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PTBPGreen\"),(Stock, \"PTBPGreen\"),(ReceiverMain, \"PTBPGreen\"))"
+      },
+      "PTBPPeackockBlue": {
+        "SlotAndWeaponSlotSkinPaintingIDMap": "((Muzzle, \"PTOriginal\"),(Barrel, \"PTBPPeackockBlue\"),(HandGuard, \"PTBPPeackockBlue\"),(Receiver_Upper, \"\"),(Grip, \"PTBPPeackockBlue\"),(Sight_Optical, \"PTBPPeackockBlue\"),(UnexistedSlot, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PTBPPeackockBlue\"),(Stock, \"PTBPPeackockBlue\"),(ReceiverMain, \"PTBPPeackockBlue\"))"
+      },
+      "PTBPPink": {
+        "SlotAndWeaponSlotSkinPaintingIDMap": "((Muzzle, \"PTOriginal\"),(Barrel, \"PTBPPink\"),(HandGuard, \"PTBPPink\"),(Receiver_Upper, \"\"),(Grip, \"PTBPPink\"),(Sight_Optical, \"PTBPPink\"),(UnexistedSlot, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PTBPPink\"),(Stock, \"PTBPPink\"),(ReceiverMain, \"PTBPPink\"))"
+      },
+      "PTBPPurple": {
+        "SlotAndWeaponSlotSkinPaintingIDMap": "((Muzzle, \"PTOriginal\"),(Barrel, \"PTBPPurple\"),(HandGuard, \"PTBPPurple\"),(Receiver_Upper, \"\"),(Grip, \"PTBPPurple\"),(Sight_Optical, \"PTBPPurple\"),(UnexistedSlot, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PTBPPurple\"),(Stock, \"PTBPPurple\"),(ReceiverMain, \"PTBPPurple\"))"
+      },
+      "PTBPRed": {
+        "SlotAndWeaponSlotSkinPaintingIDMap": "((Muzzle, \"PTOriginal\"),(Barrel, \"PTBPRed\"),(HandGuard, \"PTBPRed\"),(Receiver_Upper, \"\"),(Grip, \"PTBPRed\"),(Sight_Optical, \"PTBPRed\"),(UnexistedSlot, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PTBPRed\"),(Stock, \"PTBPRed\"),(ReceiverMain, \"PTBPRed\"))"
+      },
+      "PTBPYellow": {
+        "SlotAndWeaponSlotSkinPaintingIDMap": "((Muzzle, \"PTOriginal\"),(Barrel, \"PTBPYellow\"),(HandGuard, \"PTBPYellow\"),(Receiver_Upper, \"\"),(Grip, \"PTBPYellow\"),(Sight_Optical, \"PTBPYellow\"),(UnexistedSlot, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PTBPYellow\"),(Stock, \"PTBPYellow\"),(ReceiverMain, \"PTBPYellow\"))"
+      },
+      "PTCarbonFiber": {
+        "SlotAndWeaponSlotSkinPaintingIDMap": "((Muzzle, \"PTOriginal\"),(Barrel, \"PTCarbonFiber\"),(HandGuard, \"PTCarbonFiber\"),(Receiver_Upper, \"\"),(Grip, \"PTCarbonFiber\"),(Sight_Optical, \"PTCarbonFiber\"),(UnexistedSlot, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PTCarbonFiber\"),(Stock, \"PTCarbonFiber\"),(ReceiverMain, \"PTCarbonFiber\"))"
+      },
+      "PTDune": {
+        "SlotAndWeaponSlotSkinPaintingIDMap": "((Muzzle, \"PTOriginal\"),(Barrel, \"PTDune\"),(HandGuard, \"PTDune\"),(Receiver_Upper, \"\"),(Grip, \"PTDune\"),(Sight_Optical, \"PTDune\"),(UnexistedSlot, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PTDune\"),(Stock, \"PTDune\"),(ReceiverMain, \"PTDune\"))"
+      },
+      "PTCMB": {
+        "SlotAndWeaponSlotSkinPaintingIDMap": "((Muzzle, \"PTOriginal\"),(Barrel, \"PTCMB\"),(HandGuard, \"PTCMB\"),(Receiver_Upper, \"\"),(Grip, \"PTCMB\"),(Sight_Optical, \"PTCMB\"),(UnexistedSlot, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PTCMB\"),(Stock, \"PTCMB\"),(ReceiverMain, \"PTDune\"))"
+      },
+      "PTElectroGold": {
+        "SlotAndWeaponSlotSkinPaintingIDMap": "((Muzzle, \"PTOriginal\"),(Barrel, \"PTElectroGold\"),(HandGuard, \"PTElectroGold\"),(Receiver_Upper, \"\"),(Grip, \"PTElectroGold\"),(Sight_Optical, \"PTElectroGold\"),(UnexistedSlot, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PTElectroGold\"),(Stock, \"PTElectroGold\"),(ReceiverMain, \"PTElectroGold\"))"
+      },
+      "PTElectroSilver": {
+        "SlotAndWeaponSlotSkinPaintingIDMap": "((Muzzle, \"PTOriginal\"),(Barrel, \"PTElectroSilver\"),(HandGuard, \"PTElectroSilver\"),(Receiver_Upper, \"\"),(Grip, \"PTElectroSilver\"),(Sight_Optical, \"PTElectroSilver\"),(UnexistedSlot, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PTElectroSilver\"),(Stock, \"PTElectroSilver\"),(ReceiverMain, \"PTElectroSilver\"))"
+      },
+      "PTMarbleSnowGreen": {
+        "SlotAndWeaponSlotSkinPaintingIDMap": "((Muzzle, \"PTOriginal\"),(Barrel, \"PTMarbleSnowGreen\"),(HandGuard, \"PTMarbleSnowGreen\"),(Receiver_Upper, \"\"),(Grip, \"PTMarbleSnowGreen\"),(Sight_Optical, \"PTMarbleSnowGreen\"),(UnexistedSlot, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PTMarbleSnowGreen\"),(Stock, \"PTMarbleSnowGreen\"),(ReceiverMain, \"PTMarbleSnowGreen\"))"
+      },
+      "PTMarbleGoldenYellow": {
+        "SlotAndWeaponSlotSkinPaintingIDMap": "((Muzzle, \"PTOriginal\"),(Barrel, \"PTMarbleGoldenYellow\"),(HandGuard, \"PTMarbleGoldenYellow\"),(Receiver_Upper, \"\"),(Grip, \"PTMarbleGoldenYellow\"),(Sight_Optical, \"PTMarbleGoldenYellow\"),(UnexistedSlot, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PTMarbleGoldenYellow\"),(Stock, \"PTMarbleGoldenYellow\"),(ReceiverMain, \"PTMarbleGoldenYellow\"))"
+      },
+      "PTMarbleGreen": {
+        "SlotAndWeaponSlotSkinPaintingIDMap": "((Muzzle, \"PTOriginal\"),(Barrel, \"PTMarbleGreen\"),(HandGuard, \"PTMarbleGreen\"),(Receiver_Upper, \"\"),(Grip, \"PTMarbleGreen\"),(Sight_Optical, \"PTMarbleGreen\"),(UnexistedSlot, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PTMarbleGreen\"),(Stock, \"PTMarbleGreen\"),(ReceiverMain, \"PTMarbleGreen\"))"
+      },
+      "PTMarbleMoonGrey": {
+        "SlotAndWeaponSlotSkinPaintingIDMap": "((Muzzle, \"PTOriginal\"),(Barrel, \"PTMarbleMoonGrey\"),(HandGuard, \"PTMarbleMoonGrey\"),(Receiver_Upper, \"\"),(Grip, \"PTMarbleMoonGrey\"),(Sight_Optical, \"PTMarbleMoonGrey\"),(UnexistedSlot, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PTMarbleMoonGrey\"),(Stock, \"PTMarbleMoonGrey\"),(ReceiverMain, \"PTMarbleMoonGrey\"))"
+      },
+      "PTMarblePortoro": {
+        "SlotAndWeaponSlotSkinPaintingIDMap": "((Muzzle, \"PTOriginal\"),(Barrel, \"PTMarblePortoro\"),(HandGuard, \"PTMarblePortoro\"),(Receiver_Upper, \"\"),(Grip, \"PTMarblePortoro\"),(Sight_Optical, \"PTMarblePortoro\"),(UnexistedSlot, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PTMarblePortoro\"),(Stock, \"PTMarblePortoro\"),(ReceiverMain, \"PTMarblePortoro\"))"
+      },
+      "PTMarblePurpleRed": {
+        "SlotAndWeaponSlotSkinPaintingIDMap": "((Muzzle, \"PTOriginal\"),(Barrel, \"PTMarblePurpleRed\"),(HandGuard, \"PTMarblePurpleRed\"),(Receiver_Upper, \"\"),(Grip, \"PTMarblePurpleRed\"),(Sight_Optical, \"PTMarblePurpleRed\"),(UnexistedSlot, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PTMarblePurpleRed\"),(Stock, \"PTMarblePurpleRed\"),(ReceiverMain, \"PTMarblePurpleRed\"))"
+      },
+      "PTMarbleWhite": {
+        "SlotAndWeaponSlotSkinPaintingIDMap": "((Muzzle, \"PTOriginal\"),(Barrel, \"PTMarbleWhite\"),(HandGuard, \"PTMarbleWhite\"),(Receiver_Upper, \"\"),(Grip, \"PTMarbleWhite\"),(Sight_Optical, \"PTMarbleWhite\"),(UnexistedSlot, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PTMarbleWhite\"),(Stock, \"PTMarbleWhite\"),(ReceiverMain, \"PTMarbleWhite\"))"
+      },
+      "PTMetalCopper": {
+        "SlotAndWeaponSlotSkinPaintingIDMap": "((Muzzle, \"PTOriginal\"),(Barrel, \"PTMetalCopper\"),(HandGuard, \"PTMetalCopper\"),(Receiver_Upper, \"\"),(Grip, \"PTMetalCopper\"),(Sight_Optical, \"PTMetalCopper\"),(UnexistedSlot, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PTMetalCopper\"),(Stock, \"PTMetalCopper\"),(ReceiverMain, \"PTMetalCopper\"))"
+      },
+      "PTMetalTitanium": {
+        "SlotAndWeaponSlotSkinPaintingIDMap": "((Muzzle, \"PTOriginal\"),(Barrel, \"PTMetalTitanium\"),(HandGuard, \"PTMetalTitanium\"),(Receiver_Upper, \"\"),(Grip, \"PTMetalTitanium\"),(Sight_Optical, \"PTMetalTitanium\"),(UnexistedSlot, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PTMetalTitanium\"),(Stock, \"PTMetalTitanium\"),(ReceiverMain, \"PTMetalTitanium\"))"
+      },
+      "PTMetalAluminium": {
+        "SlotAndWeaponSlotSkinPaintingIDMap": "((Muzzle, \"PTOriginal\"),(Barrel, \"PTMetalAluminium\"),(HandGuard, \"PTMetalAluminium\"),(Receiver_Upper, \"\"),(Grip, \"PTMetalAluminium\"),(Sight_Optical, \"PTMetalAluminium\"),(UnexistedSlot, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PTMetalAluminium\"),(Stock, \"PTMetalAluminium\"),(ReceiverMain, \"PTMetalAluminium\"))"
+      },
+      "PTMetalGold": {
+        "SlotAndWeaponSlotSkinPaintingIDMap": "((Muzzle, \"PTOriginal\"),(Barrel, \"PTMetalGold\"),(HandGuard, \"PTMetalGold\"),(Receiver_Upper, \"\"),(Grip, \"PTMetalGold\"),(Sight_Optical, \"PTMetalGold\"),(UnexistedSlot, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PTMetalGold\"),(Stock, \"PTMetalGold\"),(ReceiverMain, \"PTMetalGold\"))"
+      },
+      "PTMetalSilver": {
+        "SlotAndWeaponSlotSkinPaintingIDMap": "((Muzzle, \"PTOriginal\"),(Barrel, \"PTMetalSilver\"),(HandGuard, \"PTMetalSilver\"),(Receiver_Upper, \"\"),(Grip, \"PTMetalSilver\"),(Sight_Optical, \"PTMetalSilver\"),(UnexistedSlot, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PTMetalSilver\"),(Stock, \"PTMetalSilver\"),(ReceiverMain, \"PTMetalSilver\"))"
+      },
+      "PTTwitch": {
+        "SlotAndWeaponSlotSkinPaintingIDMap": "((Muzzle, \"PTOriginal\"),(Barrel, \"PTTwitch\"),(HandGuard, \"PTTwitch\"),(Receiver_Upper, \"\"),(Grip, \"PTTwitch\"),(Sight_Optical, \"PTTwitch\"),(UnexistedSlot, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PTTwitch\"),(Stock, \"PTTwitch\"),(ReceiverMain, \"PTTwitch\"))"
+      },
+      "PTMicro": {
+        "SlotAndWeaponSlotSkinPaintingIDMap": "((Muzzle, \"PTOriginal\"),(Barrel, \"PTMicro\"),(HandGuard, \"PTMicro\"),(Receiver_Upper, \"\"),(Grip, \"PTMicro\"),(Sight_Optical, \"PTMicro\"),(UnexistedSlot, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PTMicro\"),(Stock, \"PTMicro\"),(ReceiverMain, \"PTMicro\"))"
+      },
+      "PTBotany": {
+        "SlotAndWeaponSlotSkinPaintingIDMap": "((Muzzle, \"PTOriginal\"),(Barrel, \"PTBotany\"),(HandGuard, \"PTBotany\"),(Receiver_Upper, \"\"),(Grip, \"PTBotany\"),(Sight_Optical, \"PTBotany\"),(UnexistedSlot, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PTBotany\"),(Stock, \"PTBotany\"),(ReceiverMain, \"PTBotany\"))"
+      }
+    }
+  }
+]

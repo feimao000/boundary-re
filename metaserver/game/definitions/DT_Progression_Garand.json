@@ -1,0 +1,1029 @@
+[
+  {
+    "Type": "PBDataTable",
+    "Name": "DT_Progression_Garand",
+    "Class": "UScriptClass'PBDataTable'",
+    "Properties": {
+      "RowStruct": {
+        "ObjectName": "ScriptStruct'PBProgressionNodeRow'",
+        "ObjectPath": "/Script/ProjectBoundary"
+      }
+    },
+    "Rows": {
+      "2001002100000": {
+        "PreNodeId": "None",
+        "PostNodeIdArray": "(\"2001002100001\",\"GarandDMRPart1\",\"GarandDMRSkin1\",\"GarandPCCPart1\",\"GarandPCCSkin1\",\"GarandCDPPart1\",\"GarandCDPSkin1\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Root"
+      },
+      "2001002100001": {
+        "PreNodeId": "2001002100000",
+        "PostNodeIdArray": "(\"2001002100002\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001002100002": {
+        "PreNodeId": "2001002100001",
+        "PostNodeIdArray": "(\"2001002100003\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001002100003": {
+        "PreNodeId": "2001002100002",
+        "PostNodeIdArray": "(\"2001002100004\",\"GarandFOPPart1\",\"GarandFOPSkin1\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001002100004": {
+        "PreNodeId": "2001002100003",
+        "PostNodeIdArray": "(\"2001002100005\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001002100005": {
+        "PreNodeId": "2001002100004",
+        "PostNodeIdArray": "(\"2001002100006\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001002100006": {
+        "PreNodeId": "2001002100005",
+        "PostNodeIdArray": "(\"2001002100007\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001002100007": {
+        "PreNodeId": "2001002100006",
+        "PostNodeIdArray": "(\"2001002100008\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001002100008": {
+        "PreNodeId": "2001002100007",
+        "PostNodeIdArray": "(\"2001002100009\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001002100009": {
+        "PreNodeId": "2001002100008",
+        "PostNodeIdArray": "(\"2001002100010\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001002100010": {
+        "PreNodeId": "2001002100009",
+        "PostNodeIdArray": "(\"2001002100011\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001002100011": {
+        "PreNodeId": "2001002100010",
+        "PostNodeIdArray": "(\"2001002100012\",\"GarandIDWPart1\",\"GarandIDWSkin1\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001002100012": {
+        "PreNodeId": "2001002100011",
+        "PostNodeIdArray": "(\"2001002100013\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001002100013": {
+        "PreNodeId": "2001002100012",
+        "PostNodeIdArray": "(\"2001002100014\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001002100014": {
+        "PreNodeId": "2001002100013",
+        "PostNodeIdArray": "(\"2001002100015\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001002100015": {
+        "PreNodeId": "2001002100014",
+        "PostNodeIdArray": "(\"2001002100016\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001002100016": {
+        "PreNodeId": "2001002100015",
+        "PostNodeIdArray": "(\"2001002100017\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001002100017": {
+        "PreNodeId": "2001002100016",
+        "PostNodeIdArray": "(\"2001002100018\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001002100018": {
+        "PreNodeId": "2001002100017",
+        "PostNodeIdArray": "(\"2001002100019\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001002100019": {
+        "PreNodeId": "2001002100018",
+        "PostNodeIdArray": "(\"2001002100020\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001002100020": {
+        "PreNodeId": "2001002100019",
+        "PostNodeIdArray": "(\"2001002100021\",\"GarandSMGPart1\",\"GarandSMGSkin1\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001002100021": {
+        "PreNodeId": "2001002100020",
+        "PostNodeIdArray": "(\"2001002100022\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001002100022": {
+        "PreNodeId": "2001002100021",
+        "PostNodeIdArray": "(\"2001002100023\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001002100023": {
+        "PreNodeId": "2001002100022",
+        "PostNodeIdArray": "(\"2001002100024\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001002100024": {
+        "PreNodeId": "2001002100023",
+        "PostNodeIdArray": "(\"2001002100025\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001002100025": {
+        "PreNodeId": "2001002100024",
+        "PostNodeIdArray": "(\"2001002100026\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001002100026": {
+        "PreNodeId": "2001002100025",
+        "PostNodeIdArray": "(\"2001002100027\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001002100027": {
+        "PreNodeId": "2001002100026",
+        "PostNodeIdArray": "(\"2001002100028\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001002100028": {
+        "PreNodeId": "2001002100027",
+        "PostNodeIdArray": "(\"2001002100029\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001002100029": {
+        "PreNodeId": "2001002100028",
+        "PostNodeIdArray": "(\"2001002100030\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001002100030": {
+        "PreNodeId": "2001002100029",
+        "PostNodeIdArray": "(\"2001002100031\",\"GarandSpaceSparrow\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "GarandSpaceSparrow": {
+        "PreNodeId": "2001002100030",
+        "PostNodeIdArray": "",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "2001002100031": {
+        "PreNodeId": "2001002100030",
+        "PostNodeIdArray": "(\"2001002100032\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001002100032": {
+        "PreNodeId": "2001002100031",
+        "PostNodeIdArray": "(\"2001002100033\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001002100033": {
+        "PreNodeId": "2001002100032",
+        "PostNodeIdArray": "(\"2001002100034\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001002100034": {
+        "PreNodeId": "2001002100033",
+        "PostNodeIdArray": "(\"2001002100035\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001002100035": {
+        "PreNodeId": "2001002100034",
+        "PostNodeIdArray": "(\"2001002100036\",\"GarandSVDPart1\",\"GarandSVDSkin1\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001002100036": {
+        "PreNodeId": "2001002100035",
+        "PostNodeIdArray": "(\"2001002100037\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001002100037": {
+        "PreNodeId": "2001002100036",
+        "PostNodeIdArray": "(\"2001002100038\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001002100038": {
+        "PreNodeId": "2001002100037",
+        "PostNodeIdArray": "(\"2001002100039\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001002100039": {
+        "PreNodeId": "2001002100038",
+        "PostNodeIdArray": "(\"2001002100040\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001002100040": {
+        "PreNodeId": "2001002100039",
+        "PostNodeIdArray": "(\"2001002100041\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001002100041": {
+        "PreNodeId": "2001002100040",
+        "PostNodeIdArray": "(\"2001002100042\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001002100042": {
+        "PreNodeId": "2001002100041",
+        "PostNodeIdArray": "(\"2001002100043\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001002100043": {
+        "PreNodeId": "2001002100042",
+        "PostNodeIdArray": "(\"2001002100044\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001002100044": {
+        "PreNodeId": "2001002100043",
+        "PostNodeIdArray": "(\"2001002100045\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001002100045": {
+        "PreNodeId": "2001002100044",
+        "PostNodeIdArray": "(\"2001002100046\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001002100046": {
+        "PreNodeId": "2001002100045",
+        "PostNodeIdArray": "(\"2001002100047\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001002100047": {
+        "PreNodeId": "2001002100046",
+        "PostNodeIdArray": "(\"2001002100048\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001002100048": {
+        "PreNodeId": "2001002100047",
+        "PostNodeIdArray": "(\"2001002100049\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001002100049": {
+        "PreNodeId": "2001002100048",
+        "PostNodeIdArray": "(\"2001002100050\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001002100050": {
+        "PreNodeId": "2001002100049",
+        "PostNodeIdArray": "(\"GarandPinkSkin\",\"GarandDMRPinkSkin\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "GarandPinkSkin": {
+        "PreNodeId": "2001002100050",
+        "PostNodeIdArray": "",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "GarandDMRPinkSkin": {
+        "PreNodeId": "2001002100050",
+        "PostNodeIdArray": "",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "GarandDMRPart1": {
+        "PreNodeId": "2001002100000",
+        "PostNodeIdArray": "(\"GarandDMRPart2\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "GarandDMRPart2": {
+        "PreNodeId": "GarandDMRPart1",
+        "PostNodeIdArray": "(\"GarandDMRPart3\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "GarandDMRPart3": {
+        "PreNodeId": "GarandDMRPart2",
+        "PostNodeIdArray": "(\"GarandDMRPart4\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "GarandDMRPart4": {
+        "PreNodeId": "GarandDMRPart3",
+        "PostNodeIdArray": "(\"GarandDMRPart5\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "GarandDMRPart5": {
+        "PreNodeId": "GarandDMRPart4",
+        "PostNodeIdArray": "(\"GarandDMRPart6\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "GarandDMRPart6": {
+        "PreNodeId": "GarandDMRPart5",
+        "PostNodeIdArray": "(\"GarandDMRPart7\",\"GarandDMRPart8\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "GarandDMRPart7": {
+        "PreNodeId": "GarandDMRPart6",
+        "PostNodeIdArray": "",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "GarandDMRPart8": {
+        "PreNodeId": "GarandDMRPart6",
+        "PostNodeIdArray": "(\"GarandDMRPart9\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "GarandDMRPart9": {
+        "PreNodeId": "GarandDMRPart8",
+        "PostNodeIdArray": "(\"GarandDMRPart10\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "GarandDMRPart10": {
+        "PreNodeId": "GarandDMRPart9",
+        "PostNodeIdArray": "(\"GarandDMRPart11\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "GarandDMRPart11": {
+        "PreNodeId": "GarandDMRPart10",
+        "PostNodeIdArray": "(\"GarandDMRPart12\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "GarandDMRPart12": {
+        "PreNodeId": "GarandDMRPart11",
+        "PostNodeIdArray": "(\"GarandDMRPart13\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "GarandDMRPart13": {
+        "PreNodeId": "GarandDMRPart12",
+        "PostNodeIdArray": "(\"GarandDMRPart14\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "GarandDMRPart14": {
+        "PreNodeId": "GarandDMRPart13",
+        "PostNodeIdArray": "(\"GarandDMRPart15\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "GarandDMRPart15": {
+        "PreNodeId": "GarandDMRPart14",
+        "PostNodeIdArray": "(\"GarandDMRPart16\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "GarandDMRPart16": {
+        "PreNodeId": "GarandDMRPart15",
+        "PostNodeIdArray": "(\"GarandDMRPart17\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "GarandDMRPart17": {
+        "PreNodeId": "GarandDMRPart16",
+        "PostNodeIdArray": "(\"GarandDMRPart18\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "GarandDMRPart18": {
+        "PreNodeId": "GarandDMRPart17",
+        "PostNodeIdArray": "(\"GarandDMRPart19\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "GarandDMRSkin1": {
+        "PreNodeId": "2001002100000",
+        "PostNodeIdArray": "(\"GarandDMRSkin2\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "GarandDMRSkin2": {
+        "PreNodeId": "GarandDMRSkin1",
+        "PostNodeIdArray": "(\"GarandDMRSkin3\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "GarandDMRSkin3": {
+        "PreNodeId": "GarandDMRSkin2",
+        "PostNodeIdArray": "(\"GarandDMRSkin4\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "GarandDMRSkin4": {
+        "PreNodeId": "GarandDMRSkin3",
+        "PostNodeIdArray": "(\"GarandDMRSkin5\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "GarandDMRSkin5": {
+        "PreNodeId": "GarandDMRSkin4",
+        "PostNodeIdArray": "(\"GarandDMRSkin6\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "GarandDMRSkin6": {
+        "PreNodeId": "GarandDMRSkin5",
+        "PostNodeIdArray": "",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "GarandPCCPart1": {
+        "PreNodeId": "2001002100000",
+        "PostNodeIdArray": "(\"GarandPCCPart2\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "GarandPCCPart2": {
+        "PreNodeId": "GarandPCCPart1",
+        "PostNodeIdArray": "(\"GarandPCCPart3\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "GarandPCCPart3": {
+        "PreNodeId": "GarandPCCPart2",
+        "PostNodeIdArray": "(\"GarandPCCPart4\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "GarandPCCPart4": {
+        "PreNodeId": "GarandPCCPart3",
+        "PostNodeIdArray": "(\"GarandPCCPart5\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "GarandPCCPart5": {
+        "PreNodeId": "GarandPCCPart4",
+        "PostNodeIdArray": "(\"GarandPCCPart6\",\"GarandPCCPart7\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "GarandPCCPart6": {
+        "PreNodeId": "GarandPCCPart5",
+        "PostNodeIdArray": "",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "GarandPCCPart7": {
+        "PreNodeId": "GarandPCCPart5",
+        "PostNodeIdArray": "(\"GarandPCCPart8\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "GarandPCCPart8": {
+        "PreNodeId": "GarandPCCPart7",
+        "PostNodeIdArray": "(\"GarandPCCPart9\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "GarandPCCPart9": {
+        "PreNodeId": "GarandPCCPart8",
+        "PostNodeIdArray": "(\"GarandPCCPart10\",\"GarandPCCPart11\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "GarandPCCPart10": {
+        "PreNodeId": "GarandPCCPart9",
+        "PostNodeIdArray": "",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "GarandPCCPart11": {
+        "PreNodeId": "GarandPCCPart9",
+        "PostNodeIdArray": "(\"GarandPCCPart12\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "GarandPCCPart12": {
+        "PreNodeId": "GarandPCCPart11",
+        "PostNodeIdArray": "(\"GarandPCCPart13\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "GarandPCCPart13": {
+        "PreNodeId": "GarandPCCPart12",
+        "PostNodeIdArray": "(\"GarandPCCPart14\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "GarandPCCPart14": {
+        "PreNodeId": "GarandPCCPart13",
+        "PostNodeIdArray": "(\"GarandPCCPart15\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "GarandPCCPart15": {
+        "PreNodeId": "GarandPCCPart14",
+        "PostNodeIdArray": "(\"GarandPCCPart16\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "GarandPCCPart16": {
+        "PreNodeId": "GarandPCCPart15",
+        "PostNodeIdArray": "(\"GarandPCCPart17\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "GarandPCCPart17": {
+        "PreNodeId": "GarandPCCPart16",
+        "PostNodeIdArray": "(\"GarandPCCPart18\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "GarandPCCSkin1": {
+        "PreNodeId": "2001002100000",
+        "PostNodeIdArray": "(\"GarandPCCSkin2\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "GarandPCCSkin2": {
+        "PreNodeId": "GarandPCCSkin1",
+        "PostNodeIdArray": "(\"GarandPCCSkin3\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "GarandPCCSkin3": {
+        "PreNodeId": "GarandPCCSkin2",
+        "PostNodeIdArray": "(\"GarandPCCSkin4\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "GarandPCCSkin4": {
+        "PreNodeId": "GarandPCCSkin3",
+        "PostNodeIdArray": "(\"GarandPCCSkin5\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "GarandPCCSkin5": {
+        "PreNodeId": "GarandPCCSkin4",
+        "PostNodeIdArray": "(\"GarandPCCSkin6\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "GarandPCCSkin6": {
+        "PreNodeId": "GarandPCCSkin5",
+        "PostNodeIdArray": "",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "GarandCDPPart1": {
+        "PreNodeId": "2001002100000",
+        "PostNodeIdArray": "(\"GarandCDPPart2\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "GarandCDPPart2": {
+        "PreNodeId": "GarandCDPPart1",
+        "PostNodeIdArray": "(\"GarandCDPPart3\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "GarandCDPPart3": {
+        "PreNodeId": "GarandCDPPart2",
+        "PostNodeIdArray": "(\"GarandCDPPart4\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "GarandCDPPart4": {
+        "PreNodeId": "GarandCDPPart3",
+        "PostNodeIdArray": "(\"GarandCDPPart5\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "GarandCDPPart5": {
+        "PreNodeId": "GarandCDPPart4",
+        "PostNodeIdArray": "(\"GarandCDPPart6\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "GarandCDPPart6": {
+        "PreNodeId": "GarandCDPPart5",
+        "PostNodeIdArray": "",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "GarandCDPSkin1": {
+        "PreNodeId": "2001002100000",
+        "PostNodeIdArray": "(\"GarandCDPSkin2\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "GarandCDPSkin2": {
+        "PreNodeId": "GarandCDPSkin1",
+        "PostNodeIdArray": "(\"GarandCDPSkin3\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "GarandCDPSkin3": {
+        "PreNodeId": "GarandCDPSkin2",
+        "PostNodeIdArray": "",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "GarandFOPPart1": {
+        "PreNodeId": "2001002100003",
+        "PostNodeIdArray": "(\"GarandFOPPart2\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "GarandFOPPart2": {
+        "PreNodeId": "GarandFOPPart1",
+        "PostNodeIdArray": "(\"GarandFOPPart3\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "GarandFOPPart3": {
+        "PreNodeId": "GarandFOPPart2",
+        "PostNodeIdArray": "(\"GarandFOPPart4\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "GarandFOPPart4": {
+        "PreNodeId": "GarandFOPPart3",
+        "PostNodeIdArray": "(\"GarandFOPPart5\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "GarandFOPPart5": {
+        "PreNodeId": "GarandFOPPart4",
+        "PostNodeIdArray": "(\"GarandFOPPart6\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "GarandFOPPart6": {
+        "PreNodeId": "GarandFOPPart5",
+        "PostNodeIdArray": "(\"GarandFOPPart7\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "GarandFOPPart7": {
+        "PreNodeId": "GarandFOPPart6",
+        "PostNodeIdArray": "",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "GarandFOPSkin1": {
+        "PreNodeId": "2001002100003",
+        "PostNodeIdArray": "(\"GarandFOPSkin2\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "GarandFOPSkin2": {
+        "PreNodeId": "GarandFOPSkin1",
+        "PostNodeIdArray": "(\"GarandFOPSkin3\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "GarandFOPSkin3": {
+        "PreNodeId": "GarandFOPSkin2",
+        "PostNodeIdArray": "",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "GarandIDWPart1": {
+        "PreNodeId": "2001002100011",
+        "PostNodeIdArray": "(\"GarandIDWPart2\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "GarandIDWPart2": {
+        "PreNodeId": "GarandIDWPart1",
+        "PostNodeIdArray": "(\"GarandIDWPart3\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "GarandIDWPart3": {
+        "PreNodeId": "GarandIDWPart2",
+        "PostNodeIdArray": "(\"GarandIDWPart4\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "GarandIDWPart4": {
+        "PreNodeId": "GarandIDWPart3",
+        "PostNodeIdArray": "(\"GarandIDWPart5\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "GarandIDWPart5": {
+        "PreNodeId": "GarandIDWPart4",
+        "PostNodeIdArray": "(\"GarandIDWPart6\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "GarandIDWPart6": {
+        "PreNodeId": "GarandIDWPart5",
+        "PostNodeIdArray": "(\"GarandIDWPart7\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "GarandIDWPart7": {
+        "PreNodeId": "GarandIDWPart6",
+        "PostNodeIdArray": "(\"GarandIDWPart8\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "GarandIDWPart8": {
+        "PreNodeId": "GarandIDWPart7",
+        "PostNodeIdArray": "",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "GarandIDWSkin1": {
+        "PreNodeId": "2001002100011",
+        "PostNodeIdArray": "(\"GarandIDWSkin2\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "GarandIDWSkin2": {
+        "PreNodeId": "GarandIDWSkin1",
+        "PostNodeIdArray": "(\"GarandIDWSkin3\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "GarandIDWSkin3": {
+        "PreNodeId": "GarandIDWSkin2",
+        "PostNodeIdArray": "",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "GarandSVDPart1": {
+        "PreNodeId": "2001002100035",
+        "PostNodeIdArray": "(\"GarandSVDPart2\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "GarandSVDPart2": {
+        "PreNodeId": "GarandSVDPart1",
+        "PostNodeIdArray": "(\"GarandSVDPart3\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "GarandSVDPart3": {
+        "PreNodeId": "GarandSVDPart2",
+        "PostNodeIdArray": "(\"GarandSVDPart4\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "GarandSVDPart4": {
+        "PreNodeId": "GarandSVDPart3",
+        "PostNodeIdArray": "(\"GarandSVDPart5\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "GarandSVDPart5": {
+        "PreNodeId": "GarandSVDPart4",
+        "PostNodeIdArray": "(\"GarandSVDPart6\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "GarandSVDPart6": {
+        "PreNodeId": "GarandSVDPart5",
+        "PostNodeIdArray": "(\"GarandSVDPart7\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "GarandSVDPart7": {
+        "PreNodeId": "GarandSVDPart6",
+        "PostNodeIdArray": "(\"GarandSVDPart8\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "GarandSVDPart8": {
+        "PreNodeId": "GarandSVDPart7",
+        "PostNodeIdArray": "(\"GarandSVDPart9\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "GarandSVDPart9": {
+        "PreNodeId": "GarandSVDPart8",
+        "PostNodeIdArray": "(\"GarandSVDPart10\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "GarandSVDPart10": {
+        "PreNodeId": "GarandSVDPart9",
+        "PostNodeIdArray": "(\"GarandSVDPart11\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "GarandSVDPart11": {
+        "PreNodeId": "GarandSVDPart10",
+        "PostNodeIdArray": "(\"GarandSVDPart12\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "GarandSVDPart12": {
+        "PreNodeId": "GarandSVDPart11",
+        "PostNodeIdArray": "(\"GarandSVDPart13\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "GarandSVDPart13": {
+        "PreNodeId": "GarandSVDPart12",
+        "PostNodeIdArray": "",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "GarandSVDSkin1": {
+        "PreNodeId": "2001002100035",
+        "PostNodeIdArray": "(\"GarandSVDSkin2\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "GarandSVDSkin2": {
+        "PreNodeId": "GarandSVDSkin1",
+        "PostNodeIdArray": "(\"GarandSVDSkin3\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "GarandSVDSkin3": {
+        "PreNodeId": "GarandSVDSkin2",
+        "PostNodeIdArray": "(\"GarandSVDSkin4\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "GarandSVDSkin4": {
+        "PreNodeId": "GarandSVDSkin3",
+        "PostNodeIdArray": "(\"GarandSVDSkin5\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "GarandSVDSkin5": {
+        "PreNodeId": "GarandSVDSkin4",
+        "PostNodeIdArray": "(\"GarandSVDSkin6\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "GarandSVDSkin6": {
+        "PreNodeId": "GarandSVDSkin5",
+        "PostNodeIdArray": "",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "GarandSMGPart1": {
+        "PreNodeId": "2001002100020",
+        "PostNodeIdArray": "(\"GarandSMGPart2\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "GarandSMGPart2": {
+        "PreNodeId": "GarandSMGPart1",
+        "PostNodeIdArray": "(\"GarandSMGPart3\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "GarandSMGPart3": {
+        "PreNodeId": "GarandSMGPart2",
+        "PostNodeIdArray": "(\"GarandSMGPart4\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "GarandSMGPart4": {
+        "PreNodeId": "GarandSMGPart3",
+        "PostNodeIdArray": "(\"GarandSMGPart5\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "GarandSMGPart5": {
+        "PreNodeId": "GarandSMGPart4",
+        "PostNodeIdArray": "(\"GarandSMGPart6\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "GarandSMGPart6": {
+        "PreNodeId": "GarandSMGPart5",
+        "PostNodeIdArray": "(\"GarandSMGPart7\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "GarandSMGPart7": {
+        "PreNodeId": "GarandSMGPart6",
+        "PostNodeIdArray": "(\"GarandSMGPart8\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "GarandSMGPart8": {
+        "PreNodeId": "GarandSMGPart7",
+        "PostNodeIdArray": "(\"GarandSMGPart9\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "GarandSMGPart9": {
+        "PreNodeId": "GarandSMGPart8",
+        "PostNodeIdArray": "(\"GarandSMGPart10\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "GarandSMGPart10": {
+        "PreNodeId": "GarandSMGPart9",
+        "PostNodeIdArray": "(\"GarandSMGPart11\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "GarandSMGPart11": {
+        "PreNodeId": "GarandSMGPart10",
+        "PostNodeIdArray": "(\"GarandSMGPart12\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "GarandSMGPart12": {
+        "PreNodeId": "GarandSMGPart11",
+        "PostNodeIdArray": "(\"GarandSMGPart13\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "GarandSMGPart13": {
+        "PreNodeId": "GarandSMGPart12",
+        "PostNodeIdArray": "",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "GarandSMGSkin1": {
+        "PreNodeId": "2001002100020",
+        "PostNodeIdArray": "(\"GarandSMGSkin2\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "GarandSMGSkin2": {
+        "PreNodeId": "GarandSMGSkin1",
+        "PostNodeIdArray": "(\"GarandSMGSkin3\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "GarandSMGSkin3": {
+        "PreNodeId": "GarandSMGSkin2",
+        "PostNodeIdArray": "(\"GarandSMGSkin4\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "GarandSMGSkin4": {
+        "PreNodeId": "GarandSMGSkin3",
+        "PostNodeIdArray": "(\"GarandSMGSkin5\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "GarandSMGSkin5": {
+        "PreNodeId": "GarandSMGSkin4",
+        "PostNodeIdArray": "(\"GarandSMGSkin6\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      },
+      "GarandSMGSkin6": {
+        "PreNodeId": "GarandSMGSkin5",
+        "PostNodeIdArray": "",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Others"
+      }
+    }
+  }
+]

@@ -1,0 +1,69 @@
+[
+  {
+    "Type": "DataTable",
+    "Name": "DT_ArmBadgeSkin_Release",
+    "Class": "UScriptClass'DataTable'",
+    "Properties": {
+      "RowStruct": {
+        "ObjectName": "ScriptStruct'PBArmBadgeSkinRow'",
+        "ObjectPath": "/Script/ProjectBoundary"
+      }
+    },
+    "Rows": {
+      "32001000": {
+        "Description": ""
+      },
+      "32001001": {
+        "Description": ""
+      },
+      "32001002": {
+        "Description": "NSLOCTEXT(\"\", \"0EB1ECC7485A682976D95EA25FA399C2\", \"Space Superior\")"
+      },
+      "32001003": {
+        "Description": ""
+      },
+      "32001004": {
+        "Description": ""
+      },
+      "32001005": {
+        "Description": ""
+      },
+      "32001006": {
+        "Description": ""
+      },
+      "32001007": {
+        "Description": ""
+      },
+      "32001008": {
+        "Description": ""
+      },
+      "32001009": {
+        "Description": ""
+      },
+      "32001010": {
+        "Description": ""
+      },
+      "32001011": {
+        "Description": ""
+      },
+      "32001012": {
+        "Description": ""
+      },
+      "32001013": {
+        "Description": ""
+      },
+      "32001014": {
+        "Description": ""
+      },
+      "32001015": {
+        "Description": ""
+      },
+      "32001016": {
+        "Description": ""
+      },
+      "32001099": {
+        "Description": ""
+      }
+    }
+  }
+]

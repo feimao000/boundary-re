@@ -1,0 +1,180 @@
+[
+  {
+    "Type": "DataTable",
+    "Name": "DT_SoundEffect_UI",
+    "Class": "UScriptClass'DataTable'",
+    "Properties": {
+      "RowStruct": {
+        "ObjectName": "ScriptStruct'PBSoundEffectConfig'",
+        "ObjectPath": "/Script/ProjectBoundary"
+      }
+    },
+    "Rows": {
+      "UI_Focus_General": {
+        "Sound": "/Game/Sounds/sfx/UI/Main/S_UI_Focus_General.S_UI_Focus_General"
+      },
+      "UI_Back_General": {
+        "Sound": "/Game/Sounds/sfx/UI/Main/S_UI_Back_Gen.S_UI_Back_Gen"
+      },
+      "UI_Click_General": {
+        "Sound": "/Game/Sounds/sfx/UI/Main/S_UI_Click_General.S_UI_Click_General"
+      },
+      "UI_Confirm_General": {
+        "Sound": "/Game/Sounds/sfx/UI/Main/S_UI_Comfirm_Gen.S_UI_Comfirm_Gen"
+      },
+      "UI_Switch_General": {
+        "Sound": "/Game/Sounds/sfx/UI/Main/S_UI_Switch_Gen.S_UI_Switch_Gen"
+      },
+      "UI_Setting_Modify": {
+        "Sound": "/Game/Sounds/sfx/UI/Main/S_UI_Setting_Modify.S_UI_Setting_Modify"
+      },
+      "UI_Setting_Toggle": {
+        "Sound": "/Game/Sounds/sfx/UI/Main/S_UI_Setting_Toggle.S_UI_Setting_Toggle"
+      },
+      "UI_Equip_Success": {
+        "Sound": "/Game/Sounds/sfx/UI/Main/S_UI_Equip_Success.S_UI_Equip_Success"
+      },
+      "UI_Equip_Failed": {
+        "Sound": "/Game/Sounds/sfx/UI/Main/S_UI_Failed.S_UI_Failed"
+      },
+      "UI_Unlock_Success": {
+        "Sound": "/Game/Sounds/sfx/UI/Main/S_UI_Unlock_Success.S_UI_Unlock_Success"
+      },
+      "UI_Unlock_Failed": {
+        "Sound": "/Game/Sounds/sfx/UI/Main/S_UI_Failed.S_UI_Failed"
+      },
+      "UI_WelcomeMenuOpen": {
+        "Sound": "/Game/Sounds/sfx/UI/Main/S_UI_WelcomeMenuOpen.S_UI_WelcomeMenuOpen"
+      },
+      "UI_MatchStart": {
+        "Sound": "/Game/Sounds/sfx/UI/Main/S_UI_MatchStart.S_UI_MatchStart"
+      },
+      "UI_MatchSuccess": {
+        "Sound": "/Game/Sounds/sfx/UI/Main/S_UI_MatchSuccess.S_UI_MatchSuccess"
+      },
+      "UI_MatchFailed": {
+        "Sound": "/Game/Sounds/sfx/UI/Main/S_UI_MatchFailed.S_UI_MatchFailed"
+      },
+      "UI_RingMenuSelect": {
+        "Sound": "/Game/Sounds/sfx/UI/Main/S_UI_RingMenuSelect.S_UI_RingMenuSelect"
+      },
+      "UI_RingMenuSelectConfirm": {
+        "Sound": "/Game/Sounds/sfx/UI/Main/S_UI_RingMenuSelect.S_UI_RingMenuSelect"
+      },
+      "HUD_EnemyNearBy": {
+        "Sound": "/Game/Sounds/sfx/weapon/HUD/S_HUD_EnemyNearBy.S_HUD_EnemyNearBy"
+      },
+      "HUD_EMUDamaged": {
+        "Sound": "/Game/Sounds/sfx/weapon/HUD/S_HUD_EMUDamaged.S_HUD_EMUDamaged"
+      },
+      "HUD_Skill_ActivateFailed": {
+        "Sound": "/Game/Sounds/sfx/weapon/HUD/S_HUD_OnFailed.S_HUD_OnFailed"
+      },
+      "HUD_Skill_ActivateSuccess": {
+        "Sound": "/Game/Sounds/sfx/weapon/HUD/S_HUD_OnPress.S_HUD_OnPress"
+      },
+      "HUD_Skill_EndCoolDown": {
+        "Sound": "/Game/Sounds/sfx/weapon/HUD/S_HUD_OnReady.S_HUD_OnReady"
+      },
+      "HUD_Skill_Deactivate": {
+        "Sound": "/Game/Sounds/sfx/weapon/HUD/S_HUD_OnPress.S_HUD_OnPress"
+      },
+      "HUD_Launcher_SingleReload": {
+        "Sound": "/Game/Sounds/sfx/weapon/HUD/S_HUD_SingleReload.S_HUD_SingleReload"
+      },
+      "HUD_Launcher_FullAmmo": {
+        "Sound": "/Game/Sounds/sfx/weapon/HUD/S_HUD_OnReady.S_HUD_OnReady"
+      },
+      "HUD_Mobility_ActivateSuccess": {
+        "Sound": "/Game/Sounds/sfx/weapon/HUD/S_HUD_OnPress.S_HUD_OnPress"
+      },
+      "HUD_Mobility_Deactivate": {
+        "Sound": "/Game/Sounds/sfx/weapon/HUD/S_HUD_OnPress.S_HUD_OnPress"
+      },
+      "HUD_Mobility_EndCoolDown": {
+        "Sound": "/Game/Sounds/sfx/weapon/HUD/S_HUD_OnReady.S_HUD_OnReady"
+      },
+      "HUD_Select_CountDown": {
+        "Sound": "/Game/Sounds/sfx/UI/Main/S_UI_Countdown.S_UI_Countdown"
+      },
+      "HUD_Select_CountDownFinal": {
+        "Sound": "/Game/Sounds/sfx/UI/Main/S_UI_CountdownEnd_01.S_UI_CountdownEnd_01"
+      },
+      "HUD_InGame_CountDown": {
+        "Sound": "/Game/Sounds/sfx/UI/Main/S_UI_Countdown.S_UI_Countdown"
+      },
+      "HUD_InGame_CountDownFinal": {
+        "Sound": "/Game/Sounds/sfx/UI/Main/S_UI_CountdownEnd_01.S_UI_CountdownEnd_01"
+      },
+      "HUD_StartCaptureZone": {
+        "Sound": "/Game/Sounds/sfx/UI/HUD/S_HUD_SK_StartCaptureZone.S_HUD_SK_StartCaptureZone"
+      },
+      "UI_ConnectSuccessfully": {
+        "Sound": "/Game/Sounds/sfx/UI/Main/S_UI_MatchStart.S_UI_MatchStart"
+      },
+      "UI_LostConnction": {
+        "Sound": "/Game/Sounds/sfx/UI/Main/S_UI_MatchFailed.S_UI_MatchFailed"
+      },
+      "UI_EditWord": {
+        "Sound": "/Game/Sounds/sfx/UI/Main/S_UI_DelWord.S_UI_DelWord"
+      },
+      "UI_ReturnMainMenu": {
+        "Sound": "/Game/Sounds/sfx/UI/Main/S_UI_ReturnMain.S_UI_ReturnMain"
+      },
+      "UI_Badge": {
+        "Sound": "/Game/Sounds/sfx/UI/Fight/S_UI_badge.S_UI_badge"
+      },
+      "UI_Switch_MainMenu": {
+        "Sound": "/Game/Sounds/sfx/UI/Main/S_UI_Switch_Gen.S_UI_Switch_Gen"
+      },
+      "UI_Click_SubInterface": {
+        "Sound": "/Game/Sounds/sfx/UI/Main/S_UI_Click_SubInterface.S_UI_Click_SubInterface"
+      },
+      "UI_PointTook": {
+        "Sound": "/Game/Sounds/sfx/UI/Fight/S_UI_PointTook.S_UI_PointTook"
+      },
+      "UI_PointLost": {
+        "Sound": "/Game/Sounds/sfx/UI/Fight/S_UI_PointLost.S_UI_PointLost"
+      },
+      "Tutorial_CrossDotLoad": {
+        "Sound": "/Game/Sounds/sfx/UI/Main/S_UI_Tur_CrossLoad.S_UI_Tur_CrossLoad"
+      },
+      "Tutorial_ElecMeshLoad": {
+        "Sound": "/Game/Sounds/sfx/UI/Main/S_UI_Tur_ElecLoad.S_UI_Tur_ElecLoad"
+      },
+      "Tutorial_RealMeshLoad": {
+        "Sound": "/Game/Sounds/sfx/UI/Main/S_UI_Tur_RealLoad.S_UI_Tur_RealLoad"
+      },
+      "Tutorial_EdgeWaring": {
+        "Sound": "/Game/Sounds/sfx/UI/Main/S_UI_Tur_EdgeWaring.S_UI_Tur_EdgeWaring"
+      },
+      "Tutorial_TargetHintTick": {
+        "Sound": "/Game/Sounds/sfx/UI/Main/S_UI_Tur_TargeTick.S_UI_Tur_TargeTick"
+      },
+      "Tutorial_TargetHintFinish": {
+        "Sound": "/Game/Sounds/sfx/UI/Main/S_UI_Tur_TargeFinish.S_UI_Tur_TargeFinish"
+      },
+      "UI_ExpAdd": {
+        "Sound": "/Game/Sounds/sfx/UI/Main/S_UI_ExpAdd.S_UI_ExpAdd"
+      },
+      "UI_LevelUp": {
+        "Sound": "/Game/Sounds/sfx/UI/Main/S_UI_LevelUp.S_UI_LevelUp"
+      },
+      "UI_PurchaseFailed": {
+        "Sound": "/Game/Sounds/sfx/UI/Main/S_UI_Store_BuyFailed_01.S_UI_Store_BuyFailed_01"
+      },
+      "UI_PurchaseTopLevelItem": {
+        "Sound": "/Game/Sounds/sfx/UI/Main/S_UI_Store_BuySuccess_Top_01.S_UI_Store_BuySuccess_Top_01"
+      },
+      "UI_PurchaseSecondLevelItem": {
+        "Sound": "/Game/Sounds/sfx/UI/Main/S_UI_Store_BuySuccess_Second_01.S_UI_Store_BuySuccess_Second_01"
+      },
+      "UI_PurchaseThirdLevelItem": {
+        "Sound": "/Game/Sounds/sfx/UI/Main/S_UI_Store_BuySuccess_Third_01.S_UI_Store_BuySuccess_Third_01"
+      },
+      "UI_PurchaseFourthLevelItem": {
+        "Sound": "/Game/Sounds/sfx/UI/Main/S_UI_Store_BuySuccess_Fourth_01.S_UI_Store_BuySuccess_Fourth_01"
+      }
+    }
+  }
+]

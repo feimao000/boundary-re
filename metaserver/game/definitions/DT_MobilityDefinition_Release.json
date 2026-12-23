@@ -1,0 +1,31 @@
+[
+  {
+    "Type": "DataTable",
+    "Name": "DT_MobilityDefinition_Release",
+    "Class": "UScriptClass'DataTable'",
+    "Properties": {
+      "RowStruct": {
+        "ObjectName": "ScriptStruct'PBMobilityDefinitionRow'",
+        "ObjectPath": "/Script/ProjectBoundary"
+      }
+    },
+    "Rows": {
+      "FCM-GRAPPLE": {
+        "Quota": "4",
+        "MobilityClass": "/Game/Blueprints/SkillModule/CatchingModule_BP.CatchingModule_BP_C"
+      },
+      "FCM-BRAKE": {
+        "Quota": "0",
+        "MobilityClass": "/Game/Blueprints/SkillModule/BrakingModule_BP.BrakingModule_BP_C"
+      },
+      "FCM-DASH": {
+        "Quota": "7",
+        "MobilityClass": "/Game/Blueprints/SkillModule/DashModule_BP.DashModule_BP_C"
+      },
+      "FCM-BOOST": {
+        "Quota": "4",
+        "MobilityClass": "/Game/Blueprints/SkillModule/PBOverBoostModule_BP.PBOverBoostModule_BP_C"
+      }
+    }
+  }
+]

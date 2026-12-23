@@ -1,0 +1,79 @@
+[
+  {
+    "Type": "DataTable",
+    "Name": "GameModeSetting",
+    "Class": "UScriptClass'DataTable'",
+    "Properties": {
+      "RowStruct": {
+        "ObjectName": "ScriptStruct'GameModeSettingDataTableRowBase'",
+        "ObjectPath": "/Script/ProjectBoundary"
+      }
+    },
+    "Rows": {
+      "TDM": {
+        "bTeamChange": "True",
+        "GameTime": "480",
+        "PlayerNum": "10",
+        "RoundNum": "0",
+        "ModeButton": "(None,None,None)",
+        "GameStartTip": "LOCTABLE(\"/Game/StringTable/InGame/InGame_ModeBanner.InGame_ModeBanner\", \"TDM\")"
+      },
+      "FFA": {
+        "bTeamChange": "True",
+        "GameTime": "600",
+        "PlayerNum": "8",
+        "RoundNum": "0",
+        "ModeButton": "(None,None)",
+        "GameStartTip": "LOCTABLE(\"/Game/StringTable/InGame/InGame_ModeBanner.InGame_ModeBanner\", \"FFA\")"
+      },
+      "EM": {
+        "bTeamChange": "True",
+        "GameTime": "240",
+        "PlayerNum": "10",
+        "RoundNum": "5",
+        "ModeButton": "(None,None,None,None,None)",
+        "GameStartTip": "LOCTABLE(\"/Game/StringTable/InGame/InGame_ModeBanner.InGame_ModeBanner\", \"EM\")"
+      },
+      "KOH": {
+        "bTeamChange": "True",
+        "GameTime": "600",
+        "PlayerNum": "10",
+        "RoundNum": "0",
+        "ModeButton": "(None,None)",
+        "GameStartTip": "NSLOCTEXT(\"\", \"F865A9234ACF181A8FD50FBB945C4E78\", \"GameStart\")"
+      },
+      "DMTN": {
+        "bTeamChange": "True",
+        "GameTime": "300",
+        "PlayerNum": "10",
+        "RoundNum": "2",
+        "ModeButton": "(None,None,None)",
+        "GameStartTip": "LOCTABLE(\"/Game/StringTable/InGame/InGame_ModeBanner.InGame_ModeBanner\", \"DMTN\")"
+      },
+      "SM": {
+        "bTeamChange": "True",
+        "GameTime": "150",
+        "PlayerNum": "10",
+        "RoundNum": "7",
+        "ModeButton": "(None,None,None,None,None)",
+        "GameStartTip": "LOCTABLE(\"/Game/StringTable/InGame/InGame_ModeBanner.InGame_ModeBanner\", \"EM\")"
+      },
+      "STDM": {
+        "bTeamChange": "True",
+        "GameTime": "480",
+        "PlayerNum": "6",
+        "RoundNum": "0",
+        "ModeButton": "",
+        "GameStartTip": "LOCTABLE(\"/Game/StringTable/InGame/InGame_ModeBanner.InGame_ModeBanner\", \"TDM\")"
+      },
+      "SDMTN": {
+        "bTeamChange": "True",
+        "GameTime": "600",
+        "PlayerNum": "6",
+        "RoundNum": "1",
+        "ModeButton": "",
+        "GameStartTip": "LOCTABLE(\"/Game/StringTable/InGame/InGame_ModeBanner.InGame_ModeBanner\", \"DMTN\")"
+      }
+    }
+  }
+]

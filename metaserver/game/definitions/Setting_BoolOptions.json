@@ -1,0 +1,159 @@
+[
+  {
+    "Type": "PBDataTable",
+    "Name": "Setting_BoolOptions",
+    "Class": "UScriptClass'PBDataTable'",
+    "Properties": {
+      "RowStruct": {
+        "ObjectName": "ScriptStruct'PBBoolOption'",
+        "ObjectPath": "/Script/ProjectBoundary"
+      }
+    },
+    "Rows": {
+      "InvertY": {
+        "Des": "",
+        "bEffectiveImmediately": "True",
+        "bAutoSave": "False",
+        "SettingOptionClass": "None"
+      },
+      "MotionInvertY": {
+        "Des": "",
+        "bEffectiveImmediately": "True",
+        "bAutoSave": "False",
+        "SettingOptionClass": "None"
+      },
+      "EnableMotion": {
+        "Des": "",
+        "bEffectiveImmediately": "True",
+        "bAutoSave": "False",
+        "SettingOptionClass": "None"
+      },
+      "EnableAutoAiming": {
+        "Des": "",
+        "bEffectiveImmediately": "True",
+        "bAutoSave": "False",
+        "SettingOptionClass": "None"
+      },
+      "Vibration": {
+        "Des": "",
+        "bEffectiveImmediately": "True",
+        "bAutoSave": "False",
+        "SettingOptionClass": "None"
+      },
+      "GamepadInvertY": {
+        "Des": "",
+        "bEffectiveImmediately": "True",
+        "bAutoSave": "False",
+        "SettingOptionClass": "None"
+      },
+      "MotionBlur": {
+        "Des": "NSLOCTEXT(\"\", \"B1D7183C4A4A9E58C6257F90F1419182\", \"blueblueblue\")",
+        "bEffectiveImmediately": "False",
+        "bAutoSave": "False",
+        "SettingOptionClass": "None"
+      },
+      "VSync": {
+        "Des": "",
+        "bEffectiveImmediately": "False",
+        "bAutoSave": "False",
+        "SettingOptionClass": "None"
+      },
+      "DepthOfField": {
+        "Des": "",
+        "bEffectiveImmediately": "False",
+        "bAutoSave": "False",
+        "SettingOptionClass": "None"
+      },
+      "Bloom": {
+        "Des": "",
+        "bEffectiveImmediately": "False",
+        "bAutoSave": "False",
+        "SettingOptionClass": "None"
+      },
+      "Mic": {
+        "Des": "",
+        "bEffectiveImmediately": "True",
+        "bAutoSave": "False",
+        "SettingOptionClass": "None"
+      },
+      "GunFunnel": {
+        "Des": "NSLOCTEXT(\"\", \"A06F30964087BBA78E89E8A78871BC34\", \"Whether Show GunFunnel\")",
+        "bEffectiveImmediately": "True",
+        "bAutoSave": "False",
+        "SettingOptionClass": "None"
+      },
+      "HotLine": {
+        "Des": "NSLOCTEXT(\"\", \"4BE8F3394116E2FD1915E8BD0848CFF6\", \"Whether Show Hotline\")",
+        "bEffectiveImmediately": "True",
+        "bAutoSave": "False",
+        "SettingOptionClass": "None"
+      },
+      "RayTracing": {
+        "Des": "NSLOCTEXT(\"\", \"E4AEB8E4475C89D8E675B4B2AAA94ACE\", \"Whether Turn on Ray tracing\")",
+        "bEffectiveImmediately": "False",
+        "bAutoSave": "False",
+        "SettingOptionClass": "None"
+      },
+      "DLSS": {
+        "Des": "NSLOCTEXT(\"\", \"CF7C75724495163D9CD501B3F1BF72E4\", \"Whether Turn on DLSS\")",
+        "bEffectiveImmediately": "False",
+        "bAutoSave": "False",
+        "SettingOptionClass": "None"
+      },
+      "FSR": {
+        "Des": "NSLOCTEXT(\"\", \"0A8178684D21A33AFEBDE5B94AF60BCE\", \"Whether Turn on FSR2.0\")",
+        "bEffectiveImmediately": "False",
+        "bAutoSave": "False",
+        "SettingOptionClass": "None"
+      },
+      "XESS": {
+        "Des": "NSLOCTEXT(\"\", \"4F1203CC4D20ED58374EF7AB4D27B9C3\", \"Whether Turn on XESS\")",
+        "bEffectiveImmediately": "False",
+        "bAutoSave": "False",
+        "SettingOptionClass": "None"
+      },
+      "TextChat": {
+        "Des": "",
+        "bEffectiveImmediately": "True",
+        "bAutoSave": "False",
+        "SettingOptionClass": "None"
+      },
+      "TextChatFilter": {
+        "Des": "",
+        "bEffectiveImmediately": "True",
+        "bAutoSave": "False",
+        "SettingOptionClass": "None"
+      },
+      "SuperResolution": {
+        "Des": "",
+        "bEffectiveImmediately": "True",
+        "bAutoSave": "False",
+        "SettingOptionClass": "None"
+      },
+      "StreamerMode": {
+        "Des": "",
+        "bEffectiveImmediately": "True",
+        "bAutoSave": "False",
+        "SettingOptionClass": "None"
+      },
+      "AimingScopeDepthofField": {
+        "Des": "",
+        "bEffectiveImmediately": "True",
+        "bAutoSave": "False",
+        "SettingOptionClass": "None"
+      },
+      "CustomPlayerName": {
+        "Des": "",
+        "bEffectiveImmediately": "True",
+        "bAutoSave": "False",
+        "SettingOptionClass": "None"
+      },
+      "DisableChatRoom": {
+        "Des": "",
+        "bEffectiveImmediately": "True",
+        "bAutoSave": "False",
+        "SettingOptionClass": "None"
+      }
+    }
+  }
+]

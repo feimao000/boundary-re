@@ -1,0 +1,27 @@
+[
+  {
+    "Type": "DataTable",
+    "Name": "DT_PodDefinition_Hardcore",
+    "Class": "UScriptClass'DataTable'",
+    "Properties": {
+      "RowStruct": {
+        "ObjectName": "ScriptStruct'PBPodDefinitionRow'",
+        "ObjectPath": "/Script/ProjectBoundary"
+      }
+    },
+    "Rows": {
+      "MISSILE-HIVE-DIRECT": {
+        "Quota": "4",
+        "PodClass": "/Game/Blueprints/PackModules/Missile/APBAutoMissileLauncher_Direct_BP.APBAutoMissileLauncher_Direct_BP_C"
+      },
+      "MISSILE-SHIELDHOVER": {
+        "Quota": "4",
+        "PodClass": "/Game/Blueprints/PackModules/ShieldHover/PBShiledHoverLauncher_BP.PBShiledHoverLauncher_BP_C"
+      },
+      "MINIGUN-SHIELD": {
+        "Quota": "4",
+        "PodClass": "/Game/Blueprints/PackModules/MiniGun/BP_PBMiniGunWithShieldLauncher.BP_PBMiniGunWithShieldLauncher_C"
+      }
+    }
+  }
+]

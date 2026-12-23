@@ -1,0 +1,715 @@
+[
+  {
+    "Type": "DataTable",
+    "Name": "DT_WeaponOrnamentDefinition_Release",
+    "Class": "UScriptClass'DataTable'",
+    "Properties": {
+      "RowStruct": {
+        "ObjectName": "ScriptStruct'PBWeaponOrnamentDefinitionRow'",
+        "ObjectPath": "/Script/ProjectBoundary"
+      }
+    },
+    "Rows": {
+      "WO-NONE": {
+        "OrnamentActor1P": "None",
+        "OrnamentActor3P": "None"
+      },
+      "WO-PEACEDOLL": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/AO/BP_WeaponOrnament_AO_NoLight_Assault.BP_WeaponOrnament_AO_NoLight_Assault_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/AO/BP_WeaponOrnament_AO_NoLight_Assault.BP_WeaponOrnament_AO_NoLight_Assault_C"
+      },
+      "WO-PROBEDOLL": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/AO/BP_WeaponOrnament_AO_NoLight_Reco.BP_WeaponOrnament_AO_NoLight_Reco_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/AO/BP_WeaponOrnament_AO_NoLight_Reco.BP_WeaponOrnament_AO_NoLight_Reco_C"
+      },
+      "WO-SPIKERDOLL": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/AO/BP_WeaponOrnament_AO_NoLight_Dark.BP_WeaponOrnament_AO_NoLight_Dark_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/AO/BP_WeaponOrnament_AO_NoLight_Dark.BP_WeaponOrnament_AO_NoLight_Dark_C"
+      },
+      "WO-FORTDOLL": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/AO/BP_WeaponOrnament_AO_NoLight_Tank.BP_WeaponOrnament_AO_NoLight_Tank_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/AO/BP_WeaponOrnament_AO_NoLight_Tank.BP_WeaponOrnament_AO_NoLight_Tank_C"
+      },
+      "WO-FIXERDOLL": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/AO/BP_WeaponOrnament_AO_NoLight_Light.BP_WeaponOrnament_AO_NoLight_Light_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/AO/BP_WeaponOrnament_AO_NoLight_Light.BP_WeaponOrnament_AO_NoLight_Light_C"
+      },
+      "WO-SNIPERDOLL": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/AO/BP_WeaponOrnament_AO_NoLight_Sniper.BP_WeaponOrnament_AO_NoLight_Sniper_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/AO/BP_WeaponOrnament_AO_NoLight_Sniper.BP_WeaponOrnament_AO_NoLight_Sniper_C"
+      },
+      "WO-DEUTERIUM": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Atom/BP_Inst_WO_Deuterium.BP_Inst_WO_Deuterium_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Atom/BP_Inst_WO_Deuterium.BP_Inst_WO_Deuterium_C"
+      },
+      "WO-HELIUM": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Atom/BP_Inst_WO_Helium.BP_Inst_WO_Helium_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Atom/BP_Inst_WO_Helium.BP_Inst_WO_Helium_C"
+      },
+      "WO-HELIUM3": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Atom/BP_Inst_WO_Helium3.BP_Inst_WO_Helium3_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Atom/BP_Inst_WO_Helium3.BP_Inst_WO_Helium3_C"
+      },
+      "WO-PROTIUM": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Atom/BP_Inst_WO_Protium.BP_Inst_WO_Protium_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Atom/BP_Inst_WO_Protium.BP_Inst_WO_Protium_C"
+      },
+      "WO-TRITIUM": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Atom/BP_Inst_WO_Tritium.BP_Inst_WO_Tritium_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Atom/BP_Inst_WO_Tritium.BP_Inst_WO_Tritium_C"
+      },
+      "WO-CAT-AOBAI": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Cat/BP_Inst_WO_Cat_AoBai.BP_Inst_WO_Cat_AoBai_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Cat/BP_Inst_WO_Cat_AoBai.BP_Inst_WO_Cat_AoBai_C"
+      },
+      "WO-CAT-Ash": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Cat/BP_Inst_WO_Cat_Ash.BP_Inst_WO_Cat_Ash_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Cat/BP_Inst_WO_Cat_Ash.BP_Inst_WO_Cat_Ash_C"
+      },
+      "WO-CAT-Daisy": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Cat/BP_Inst_WO_Cat_Daisy.BP_Inst_WO_Cat_Daisy_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Cat/BP_Inst_WO_Cat_Daisy.BP_Inst_WO_Cat_Daisy_C"
+      },
+      "WO-CAT-DiDi": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Cat/BP_Inst_WO_Cat_DiDi.BP_Inst_WO_Cat_DiDi_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Cat/BP_Inst_WO_Cat_DiDi.BP_Inst_WO_Cat_DiDi_C"
+      },
+      "WO-CAT-FeiNiao": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Cat/BP_Inst_WO_Cat_FeiNiao.BP_Inst_WO_Cat_FeiNiao_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Cat/BP_Inst_WO_Cat_FeiNiao.BP_Inst_WO_Cat_FeiNiao_C"
+      },
+      "WO-CAT-Gold": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Cat/BP_Inst_WO_Cat_Gold.BP_Inst_WO_Cat_Gold_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Cat/BP_Inst_WO_Cat_Gold.BP_Inst_WO_Cat_Gold_C"
+      },
+      "WO-CAT-HanHan": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Cat/BP_Inst_WO_Cat_HanHan.BP_Inst_WO_Cat_HanHan_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Cat/BP_Inst_WO_Cat_HanHan.BP_Inst_WO_Cat_HanHan_C"
+      },
+      "WO-CAT-JiuKuaiJiu": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Cat/BP_Inst_WO_Cat_JiuKuaiJiu.BP_Inst_WO_Cat_JiuKuaiJiu_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Cat/BP_Inst_WO_Cat_JiuKuaiJiu.BP_Inst_WO_Cat_JiuKuaiJiu_C"
+      },
+      "WO-CAT-Maya": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Cat/BP_Inst_WO_Cat_Maya.BP_Inst_WO_Cat_Maya_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Cat/BP_Inst_WO_Cat_Maya.BP_Inst_WO_Cat_Maya_C"
+      },
+      "WO-CAT-NiuNiu": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Cat/BP_Inst_WO_Cat_NiuNiu.BP_Inst_WO_Cat_NiuNiu_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Cat/BP_Inst_WO_Cat_NiuNiu.BP_Inst_WO_Cat_NiuNiu_C"
+      },
+      "WO-CAT-Silver": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Cat/BP_Inst_WO_Cat_Silver.BP_Inst_WO_Cat_Silver_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Cat/BP_Inst_WO_Cat_Silver.BP_Inst_WO_Cat_Silver_C"
+      },
+      "WO-CAT-XiaoHei": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Cat/BP_Inst_WO_Cat_XiaoHei.BP_Inst_WO_Cat_XiaoHei_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Cat/BP_Inst_WO_Cat_XiaoHei.BP_Inst_WO_Cat_XiaoHei_C"
+      },
+      "WO-CAT-XiaoHu": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Cat/BP_Inst_WO_Cat_XiaoHu.BP_Inst_WO_Cat_XiaoHu_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Cat/BP_Inst_WO_Cat_XiaoHu.BP_Inst_WO_Cat_XiaoHu_C"
+      },
+      "WO-BIGDIPPER": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Constellations/BP_WeaponOrnament_Constellations_Light_BigDipper.BP_WeaponOrnament_Constellations_Light_BigDipper_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Constellations/BP_WeaponOrnament_Constellations_Light_BigDipper.BP_WeaponOrnament_Constellations_Light_BigDipper_C"
+      },
+      "WO-CANISMAJOR": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Constellations/BP_WeaponOrnament_Constellations_Light_CanisMajor.BP_WeaponOrnament_Constellations_Light_CanisMajor_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Constellations/BP_WeaponOrnament_Constellations_Light_CanisMajor.BP_WeaponOrnament_Constellations_Light_CanisMajor_C"
+      },
+      "WO-CASSIOPEIA": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Constellations/BP_WeaponOrnament_Constellations_Light_Cassiopeia.BP_WeaponOrnament_Constellations_Light_Cassiopeia_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Constellations/BP_WeaponOrnament_Constellations_Light_Cassiopeia.BP_WeaponOrnament_Constellations_Light_Cassiopeia_C"
+      },
+      "WO-CENTAURUS": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Constellations/BP_WeaponOrnament_Constellations_Light_Centaurus.BP_WeaponOrnament_Constellations_Light_Centaurus_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Constellations/BP_WeaponOrnament_Constellations_Light_Centaurus.BP_WeaponOrnament_Constellations_Light_Centaurus_C"
+      },
+      "WO-ORION": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Constellations/BP_WeaponOrnament_Constellations_Light_ConstellaOrion.BP_WeaponOrnament_Constellations_Light_ConstellaOrion_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Constellations/BP_WeaponOrnament_Constellations_Light_ConstellaOrion.BP_WeaponOrnament_Constellations_Light_ConstellaOrion_C"
+      },
+      "WO-SOUTHCROSS": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Constellations/BP_WeaponOrnament_Constellations_Light_SouthCross.BP_WeaponOrnament_Constellations_Light_SouthCross_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Constellations/BP_WeaponOrnament_Constellations_Light_SouthCross.BP_WeaponOrnament_Constellations_Light_SouthCross_C"
+      },
+      "WO-BUTTERFLYNEBULA": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Cosmos/BP_WeaponOrnament_Cosmos_NoLight_ButterflyNebula.BP_WeaponOrnament_Cosmos_NoLight_ButterflyNebula_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Cosmos/BP_WeaponOrnament_Cosmos_NoLight_ButterflyNebula.BP_WeaponOrnament_Cosmos_NoLight_ButterflyNebula_C"
+      },
+      "WO-CARINANEBULA": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Cosmos/BP_WeaponOrnament_Cosmos_NoLight_CarinaNebula.BP_WeaponOrnament_Cosmos_NoLight_CarinaNebula_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Cosmos/BP_WeaponOrnament_Cosmos_NoLight_CarinaNebula.BP_WeaponOrnament_Cosmos_NoLight_CarinaNebula_C"
+      },
+      "WO-CATSEYENEBULA": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Cosmos/BP_WeaponOrnament_Cosmos_NoLight_CatsEyeNebula.BP_WeaponOrnament_Cosmos_NoLight_CatsEyeNebula_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Cosmos/BP_WeaponOrnament_Cosmos_NoLight_CatsEyeNebula.BP_WeaponOrnament_Cosmos_NoLight_CatsEyeNebula_C"
+      },
+      "WO-CRABNEBULA": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Cosmos/BP_WeaponOrnament_Cosmos_NoLight_CrabNebula.BP_WeaponOrnament_Cosmos_NoLight_CrabNebula_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Cosmos/BP_WeaponOrnament_Cosmos_NoLight_CrabNebula.BP_WeaponOrnament_Cosmos_NoLight_CrabNebula_C"
+      },
+      "WO-EAGLENEBULA": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Cosmos/BP_WeaponOrnament_Cosmos_NoLight_EagleNebula.BP_WeaponOrnament_Cosmos_NoLight_EagleNebula_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Cosmos/BP_WeaponOrnament_Cosmos_NoLight_EagleNebula.BP_WeaponOrnament_Cosmos_NoLight_EagleNebula_C"
+      },
+      "WO-GALAXY": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Cosmos/BP_WeaponOrnament_Cosmos_NoLight_Galaxy.BP_WeaponOrnament_Cosmos_NoLight_Galaxy_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Cosmos/BP_WeaponOrnament_Cosmos_NoLight_Galaxy.BP_WeaponOrnament_Cosmos_NoLight_Galaxy_C"
+      },
+      "WO-ORIONNEBULA": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Cosmos/BP_WeaponOrnament_Cosmos_NoLight_OrionNebula.BP_WeaponOrnament_Cosmos_NoLight_OrionNebula_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Cosmos/BP_WeaponOrnament_Cosmos_NoLight_OrionNebula.BP_WeaponOrnament_Cosmos_NoLight_OrionNebula_C"
+      },
+      "WO-ROSETTENEBULA": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Cosmos/BP_WeaponOrnament_Cosmos_NoLight_OrionNebula.BP_WeaponOrnament_Cosmos_NoLight_OrionNebula_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Cosmos/BP_WeaponOrnament_Cosmos_NoLight_OrionNebula.BP_WeaponOrnament_Cosmos_NoLight_OrionNebula_C"
+      },
+      "WO-SUPERNOVAREMNANT": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Cosmos/BP_WeaponOrnament_Cosmos_NoLight_OrionNebula.BP_WeaponOrnament_Cosmos_NoLight_OrionNebula_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Cosmos/BP_WeaponOrnament_Cosmos_NoLight_OrionNebula.BP_WeaponOrnament_Cosmos_NoLight_OrionNebula_C"
+      },
+      "WO-WHARFNEBULA": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Cosmos/BP_WeaponOrnament_Cosmos_NoLight_OrionNebula.BP_WeaponOrnament_Cosmos_NoLight_OrionNebula_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Cosmos/BP_WeaponOrnament_Cosmos_NoLight_OrionNebula.BP_WeaponOrnament_Cosmos_NoLight_OrionNebula_C"
+      },
+      "WO-AESTHETIC": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/David/BP_Inst_WO_David.BP_Inst_WO_David_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/David/BP_Inst_WO_David.BP_Inst_WO_David_C"
+      },
+      "WO-EIGHTSIDEDDICE": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Dice/BP_inst_WO_EightSidedDice.BP_inst_WO_EightSidedDice_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Dice/BP_inst_WO_EightSidedDice.BP_inst_WO_EightSidedDice_C"
+      },
+      "WO-EIGHTSIDEDDICE-GOLD": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Dice/BP_inst_WO_EightSidedDice_Gold.BP_inst_WO_EightSidedDice_Gold_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Dice/BP_inst_WO_EightSidedDice_Gold.BP_inst_WO_EightSidedDice_Gold_C"
+      },
+      "WO-EIGHTSIDEDDICE-SILVER": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Dice/BP_inst_WO_EightSidedDice_Silver.BP_inst_WO_EightSidedDice_Silver_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Dice/BP_inst_WO_EightSidedDice_Silver.BP_inst_WO_EightSidedDice_Silver_C"
+      },
+      "WO-FOURSIDEDDICE": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Dice/BP_inst_WO_FourSidedDiceA.BP_inst_WO_FourSidedDiceA_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Dice/BP_inst_WO_FourSidedDiceA.BP_inst_WO_FourSidedDiceA_C"
+      },
+      "WO-FOURSIDEDDICE-GOLD": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Dice/BP_inst_WO_FourSidedDiceA_Gold.BP_inst_WO_FourSidedDiceA_Gold_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Dice/BP_inst_WO_FourSidedDiceA_Gold.BP_inst_WO_FourSidedDiceA_Gold_C"
+      },
+      "WO-FOURSIDEDDICE-SILVER": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Dice/BP_inst_WO_FourSidedDiceA_Silver.BP_inst_WO_FourSidedDiceA_Silver_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Dice/BP_inst_WO_FourSidedDiceA_Silver.BP_inst_WO_FourSidedDiceA_Silver_C"
+      },
+      "WO-SIXSIDEDDICE": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Dice/BP_inst_WO_FourSidedDiceB.BP_inst_WO_FourSidedDiceB_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Dice/BP_inst_WO_FourSidedDiceB.BP_inst_WO_FourSidedDiceB_C"
+      },
+      "WO-SIXSIDEDDICE-GOLD": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Dice/BP_inst_WO_FourSidedDiceB_Gold.BP_inst_WO_FourSidedDiceB_Gold_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Dice/BP_inst_WO_FourSidedDiceB_Gold.BP_inst_WO_FourSidedDiceB_Gold_C"
+      },
+      "WO-SIXSIDEDDICE-SILVER": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Dice/BP_inst_WO_FourSidedDiceB_Silver.BP_inst_WO_FourSidedDiceB_Silver_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Dice/BP_inst_WO_FourSidedDiceB_Silver.BP_inst_WO_FourSidedDiceB_Silver_C"
+      },
+      "WO-ICOSAHEDRONDICE": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Dice/BP_inst_WO_LcosahedronDice.BP_inst_WO_LcosahedronDice_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Dice/BP_inst_WO_LcosahedronDice.BP_inst_WO_LcosahedronDice_C"
+      },
+      "WO-ICOSAHEDRONDICEGOLD": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Dice/BP_inst_WO_LcosahedronDice_Gold.BP_inst_WO_LcosahedronDice_Gold_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Dice/BP_inst_WO_LcosahedronDice_Gold.BP_inst_WO_LcosahedronDice_Gold_C"
+      },
+      "WO-ICOSAHEDRONDICESILVER": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Dice/BP_inst_WO_LcosahedronDice_Silver.BP_inst_WO_LcosahedronDice_Silver_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Dice/BP_inst_WO_LcosahedronDice_Silver.BP_inst_WO_LcosahedronDice_Silver_C"
+      },
+      "WO-DODECAHEDRONDICE": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Dice/BP_inst_WO_TwelveSidedDice.BP_inst_WO_TwelveSidedDice_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Dice/BP_inst_WO_TwelveSidedDice.BP_inst_WO_TwelveSidedDice_C"
+      },
+      "WO-DODECAHEDRONDICE-GOLD": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Dice/BP_inst_WO_TwelveSidedDice_Gold.BP_inst_WO_TwelveSidedDice_Gold_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Dice/BP_inst_WO_TwelveSidedDice_Gold.BP_inst_WO_TwelveSidedDice_Gold_C"
+      },
+      "WO-DODECAHEDRONDICE-SILVER": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Dice/BP_inst_WO_TwelveSidedDice_Silver.BP_inst_WO_TwelveSidedDice_Silver_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Dice/BP_inst_WO_TwelveSidedDice_Silver.BP_inst_WO_TwelveSidedDice_Silver_C"
+      },
+      "WO-HAMSTER-A": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Hamster/BP_Inst_WO_Hamster_A.BP_Inst_WO_Hamster_A_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Hamster/BP_Inst_WO_Hamster_A.BP_Inst_WO_Hamster_A_C"
+      },
+      "WO-HAMSTER-B": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Hamster/BP_Inst_WO_Hamster_B.BP_Inst_WO_Hamster_B_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Hamster/BP_Inst_WO_Hamster_B.BP_Inst_WO_Hamster_B_C"
+      },
+      "WO-HAMSTERGOLD": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Hamster/BP_Inst_WO_Hamster_Gold.BP_Inst_WO_Hamster_Gold_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Hamster/BP_Inst_WO_Hamster_Gold.BP_Inst_WO_Hamster_Gold_C"
+      },
+      "WO-HAMSTERSILVER": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Hamster/BP_Inst_WO_Hamster_Silver.BP_Inst_WO_Hamster_Silver_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Hamster/BP_Inst_WO_Hamster_Silver.BP_Inst_WO_Hamster_Silver_C"
+      },
+      "WO-CUBOCTAHEDRONCOPPER": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/HollowGeometry/BP_inst_WO_Cuboctahedron_Copper.BP_inst_WO_Cuboctahedron_Copper_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/HollowGeometry/BP_inst_WO_Cuboctahedron_Copper.BP_inst_WO_Cuboctahedron_Copper_C"
+      },
+      "WO-CUBOCTAHEDRONGOLD": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/HollowGeometry/BP_inst_WO_Cuboctahedron_Gold.BP_inst_WO_Cuboctahedron_Gold_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/HollowGeometry/BP_inst_WO_Cuboctahedron_Gold.BP_inst_WO_Cuboctahedron_Gold_C"
+      },
+      "WO-CUBOCTAHEDRONSILVER": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/HollowGeometry/BP_inst_WO_Cuboctahedron_Silver.BP_inst_WO_Cuboctahedron_Silver_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/HollowGeometry/BP_inst_WO_Cuboctahedron_Silver.BP_inst_WO_Cuboctahedron_Silver_C"
+      },
+      "WO-DODECAHEDRONCOPPER": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/HollowGeometry/BP_inst_WO_Dodecahedron_Copper.BP_inst_WO_Dodecahedron_Copper_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/HollowGeometry/BP_inst_WO_Dodecahedron_Copper.BP_inst_WO_Dodecahedron_Copper_C"
+      },
+      "WO-DODECAHEDRONGOLD": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/HollowGeometry/BP_inst_WO_Dodecahedron_Gold.BP_inst_WO_Dodecahedron_Gold_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/HollowGeometry/BP_inst_WO_Dodecahedron_Gold.BP_inst_WO_Dodecahedron_Gold_C"
+      },
+      "WO-DODECAHEDRONILVER": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/HollowGeometry/BP_inst_WO_Dodecahedron_Silver.BP_inst_WO_Dodecahedron_Silver_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/HollowGeometry/BP_inst_WO_Dodecahedron_Silver.BP_inst_WO_Dodecahedron_Silver_C"
+      },
+      "WO-OCTAHEDRONCOPPER": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/HollowGeometry/BP_inst_WO_Octahedron_Copper.BP_inst_WO_Octahedron_Copper_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/HollowGeometry/BP_inst_WO_Octahedron_Copper.BP_inst_WO_Octahedron_Copper_C"
+      },
+      "WO-OCTAHEDRONGOLD": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/HollowGeometry/BP_inst_WO_Octahedron_Gold.BP_inst_WO_Octahedron_Gold_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/HollowGeometry/BP_inst_WO_Octahedron_Gold.BP_inst_WO_Octahedron_Gold_C"
+      },
+      "WO-OCTAHEDRONSILVER": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/HollowGeometry/BP_inst_WO_Octahedron_Silver.BP_inst_WO_Octahedron_Silver_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/HollowGeometry/BP_inst_WO_Octahedron_Silver.BP_inst_WO_Octahedron_Silver_C"
+      },
+      "WO-TETRAHEDRONCOPPER": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/HollowGeometry/BP_inst_WO_Tetrahedron_Copper.BP_inst_WO_Tetrahedron_Copper_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/HollowGeometry/BP_inst_WO_Tetrahedron_Copper.BP_inst_WO_Tetrahedron_Copper_C"
+      },
+      "WO-TETRAHEDRONGOLD": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/HollowGeometry/BP_inst_WO_Tetrahedron_Gold.BP_inst_WO_Tetrahedron_Gold_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/HollowGeometry/BP_inst_WO_Tetrahedron_Gold.BP_inst_WO_Tetrahedron_Gold_C"
+      },
+      "WO-TETRAHEDRONSILVER": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/HollowGeometry/BP_inst_WO_Tetrahedron_Silver.BP_inst_WO_Tetrahedron_Silver_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/HollowGeometry/BP_inst_WO_Tetrahedron_Silver.BP_inst_WO_Tetrahedron_Silver_C"
+      },
+      "WO-TETRAKISHEDRONCOPPER": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/HollowGeometry/BP_inst_WO_TetrakisHexahedron_Copper.BP_inst_WO_TetrakisHexahedron_Copper_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/HollowGeometry/BP_inst_WO_TetrakisHexahedron_Copper.BP_inst_WO_TetrakisHexahedron_Copper_C"
+      },
+      "WO-TETRAKISHEDRONGOLD": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/HollowGeometry/BP_inst_WO_TetrakisHexahedron_Gold.BP_inst_WO_TetrakisHexahedron_Gold_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/HollowGeometry/BP_inst_WO_TetrakisHexahedron_Gold.BP_inst_WO_TetrakisHexahedron_Gold_C"
+      },
+      "WO-TETRAKISHEDRONSILVER": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/HollowGeometry/BP_inst_WO_TetrakisHexahedron_Silver.BP_inst_WO_TetrakisHexahedron_Silver_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/HollowGeometry/BP_inst_WO_TetrakisHexahedron_Silver.BP_inst_WO_TetrakisHexahedron_Silver_C"
+      },
+      "WO-TESTBOT": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/IDW/BP_Inst_WO_idw.BP_Inst_WO_IDW_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/IDW/BP_Inst_WO_idw.BP_Inst_WO_IDW_C"
+      },
+      "WO-DARKSUN-SAPPHIRE": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Jewelry/BP_Inst_WO_DarkSun_Blue.BP_Inst_WO_DarkSun_Blue_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Jewelry/BP_Inst_WO_DarkSun_Blue.BP_Inst_WO_DarkSun_Blue_C"
+      },
+      "WO-DARKSUN-EMERALDS": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Jewelry/BP_Inst_WO_DarkSun_Green.BP_Inst_WO_DarkSun_Green_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Jewelry/BP_Inst_WO_DarkSun_Green.BP_Inst_WO_DarkSun_Green_C"
+      },
+      "WO-DARKSUN-RUBY": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Jewelry/BP_Inst_WO_DarkSun_Red.BP_Inst_WO_DarkSun_Red_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Jewelry/BP_Inst_WO_DarkSun_Red.BP_Inst_WO_DarkSun_Red_C"
+      },
+      "WO-SOLARRECLIPSE-SAPPHIRE": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Jewelry/BP_Inst_WO_DayRing_Blue.BP_Inst_WO_DayRing_Blue_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Jewelry/BP_Inst_WO_DayRing_Blue.BP_Inst_WO_DayRing_Blue_C"
+      },
+      "WO-SOLARRECLIPSE-EMERALDS": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Jewelry/BP_Inst_WO_DayRing_Red.BP_Inst_WO_DayRing_Red_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Jewelry/BP_Inst_WO_DayRing_Red.BP_Inst_WO_DayRing_Red_C"
+      },
+      "WO-SOLARRECLIPSE-RUBY": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Jewelry/BP_Inst_WO_DarkSun_Red.BP_Inst_WO_DarkSun_Red_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Jewelry/BP_Inst_WO_DarkSun_Red.BP_Inst_WO_DarkSun_Red_C"
+      },
+      "WO-FOURPOINTEDSTAR-A-COPPER": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Jewelry/BP_Inst_WO_FourPointedStar_A_Copper.BP_Inst_WO_FourPointedStar_A_Copper_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Jewelry/BP_Inst_WO_FourPointedStar_A_Copper.BP_Inst_WO_FourPointedStar_A_Copper_C"
+      },
+      "WO-FOURPOINTEDSTAR-A-GOLD": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Jewelry/BP_Inst_WO_FourPointedStar_A_Gold.BP_Inst_WO_FourPointedStar_A_Gold_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Jewelry/BP_Inst_WO_FourPointedStar_A_Gold.BP_Inst_WO_FourPointedStar_A_Gold_C"
+      },
+      "WO-FOURPOINTEDSTAR-A-SILVER": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Jewelry/BP_Inst_WO_FourPointedStar_A_Silver.BP_Inst_WO_FourPointedStar_A_Silver_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Jewelry/BP_Inst_WO_FourPointedStar_A_Silver.BP_Inst_WO_FourPointedStar_A_Silver_C"
+      },
+      "WO-FOURPOINTEDSTAR-B-COPPER": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Jewelry/BP_Inst_WO_FourPointedStar_B_Copper.BP_Inst_WO_FourPointedStar_B_Copper_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Jewelry/BP_Inst_WO_FourPointedStar_B_Copper.BP_Inst_WO_FourPointedStar_B_Copper_C"
+      },
+      "WO-FOURPOINTEDSTAR-B-GOLD": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Jewelry/BP_Inst_WO_FourPointedStar_B_Gold.BP_Inst_WO_FourPointedStar_B_Gold_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Jewelry/BP_Inst_WO_FourPointedStar_B_Gold.BP_Inst_WO_FourPointedStar_B_Gold_C"
+      },
+      "WO-FOURPOINTEDSTAR-B-SILVER": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Jewelry/BP_Inst_WO_FourPointedStar_B_Sliver.BP_Inst_WO_FourPointedStar_B_Sliver_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Jewelry/BP_Inst_WO_FourPointedStar_B_Sliver.BP_Inst_WO_FourPointedStar_B_Sliver_C"
+      },
+      "WO-TEMARI-SAPPHIRE": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Jewelry/BP_Inst_WO_Hydrangea_A_Blue.BP_Inst_WO_Hydrangea_A_Blue_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Jewelry/BP_Inst_WO_Hydrangea_A_Blue.BP_Inst_WO_Hydrangea_A_Blue_C"
+      },
+      "WO-TEMARI-EMERALDS": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Jewelry/BP_Inst_WO_Hydrangea_A_Green.BP_Inst_WO_Hydrangea_A_Green_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Jewelry/BP_Inst_WO_Hydrangea_A_Green.BP_Inst_WO_Hydrangea_A_Green_C"
+      },
+      "WO-TEMARI-RUBY": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Jewelry/BP_Inst_WO_Hydrangea_A_Red.BP_Inst_WO_Hydrangea_A_Red_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Jewelry/BP_Inst_WO_Hydrangea_A_Red.BP_Inst_WO_Hydrangea_A_Red_C"
+      },
+      "WO-HYDRANGEA-SAPPHIRE": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Jewelry/BP_Inst_WO_Hydrangea_B_Blue.BP_Inst_WO_Hydrangea_B_Blue_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Jewelry/BP_Inst_WO_Hydrangea_B_Blue.BP_Inst_WO_Hydrangea_B_Blue_C"
+      },
+      "WO-HYDRANGEA-EMERALDS": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Jewelry/BP_Inst_WO_Hydrangea_B_Green.BP_Inst_WO_Hydrangea_B_Green_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Jewelry/BP_Inst_WO_Hydrangea_B_Green.BP_Inst_WO_Hydrangea_B_Green_C"
+      },
+      "WO-HYDRANGEA-RUBY": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Jewelry/BP_Inst_WO_Hydrangea_B_Red.BP_Inst_WO_Hydrangea_B_Red_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Jewelry/BP_Inst_WO_Hydrangea_B_Red.BP_Inst_WO_Hydrangea_B_Red_C"
+      },
+      "WO-NEWMOONCOPPER": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Jewelry/BP_Inst_WO_NewMoon_Copper.BP_Inst_WO_NewMoon_Copper_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Jewelry/BP_Inst_WO_NewMoon_Copper.BP_Inst_WO_NewMoon_Copper_C"
+      },
+      "WO-NEWMOONGOLD": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Jewelry/BP_Inst_WO_NewMoon_Gold.BP_Inst_WO_NewMoon_Gold_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Jewelry/BP_Inst_WO_NewMoon_Gold.BP_Inst_WO_NewMoon_Gold_C"
+      },
+      "WO-NEWMOONSILVER": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Jewelry/BP_Inst_WO_NewMoon_Silver.BP_Inst_WO_NewMoon_Silver_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Jewelry/BP_Inst_WO_NewMoon_Silver.BP_Inst_WO_NewMoon_Silver_C"
+      },
+      "WO-PENTAGRAM-A-COPPER": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Jewelry/BP_Inst_WO_Pentagram_A_Copper.BP_Inst_WO_Pentagram_A_Copper_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Jewelry/BP_Inst_WO_Pentagram_A_Copper.BP_Inst_WO_Pentagram_A_Copper_C"
+      },
+      "WO-PENTAGRAM-A-GOLD": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Jewelry/BP_Inst_WO_Pentagram_A_Gold.BP_Inst_WO_Pentagram_A_Gold_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Jewelry/BP_Inst_WO_Pentagram_A_Gold.BP_Inst_WO_Pentagram_A_Gold_C"
+      },
+      "WO-PENTAGRAM-A-SILVER": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Jewelry/BP_Inst_WO_Pentagram_A_Silver.BP_Inst_WO_Pentagram_A_Silver_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Jewelry/BP_Inst_WO_Pentagram_A_Silver.BP_Inst_WO_Pentagram_A_Silver_C"
+      },
+      "WO-PENTAGRAM-B-COPPER": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Jewelry/BP_Inst_WO_Pentagram_B_Copper.BP_Inst_WO_Pentagram_B_Copper_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Jewelry/BP_Inst_WO_Pentagram_B_Copper.BP_Inst_WO_Pentagram_B_Copper_C"
+      },
+      "WO-PENTAGRAM-B-GOLD": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Jewelry/BP_Inst_WO_Pentagram_B_Gold.BP_Inst_WO_Pentagram_B_Gold_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Jewelry/BP_Inst_WO_Pentagram_B_Gold.BP_Inst_WO_Pentagram_B_Gold_C"
+      },
+      "WO-PENTAGRAM-B-SILVER": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Jewelry/BP_Inst_WO_Pentagram_B_Silver.BP_Inst_WO_Pentagram_B_Silver_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Jewelry/BP_Inst_WO_Pentagram_B_Silver.BP_Inst_WO_Pentagram_B_Silver_C"
+      },
+      "WO-STARRING-SAPPHIRE": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Jewelry/BP_Inst_WO_StarRing_Blue.BP_Inst_WO_StarRing_Blue_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Jewelry/BP_Inst_WO_StarRing_Blue.BP_Inst_WO_StarRing_Blue_C"
+      },
+      "WO-STARRING-Emeralds": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Jewelry/BP_Inst_WO_StarRing_Green.BP_Inst_WO_StarRing_Green_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Jewelry/BP_Inst_WO_StarRing_Green.BP_Inst_WO_StarRing_Green_C"
+      },
+      "WO-STARRING-RUBY": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Jewelry/BP_Inst_WO_StarRing_Red.BP_Inst_WO_StarRing_Red_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Jewelry/BP_Inst_WO_StarRing_Red.BP_Inst_WO_StarRing_Red_C"
+      },
+      "WO-THUNDER-COPPER": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Jewelry/BP_Inst_WO_Thunder_Copper.BP_Inst_WO_Thunder_Copper_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Jewelry/BP_Inst_WO_Thunder_Copper.BP_Inst_WO_Thunder_Copper_C"
+      },
+      "WO-THUNDER-GOLD": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Jewelry/BP_Inst_WO_Thunder_Gold.BP_Inst_WO_Thunder_Gold_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Jewelry/BP_Inst_WO_Thunder_Gold.BP_Inst_WO_Thunder_Gold_C"
+      },
+      "WO-THUNDER-SILVER": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Jewelry/BP_Inst_WO_Thunder_Silver.BP_Inst_WO_Thunder_Silver_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Jewelry/BP_Inst_WO_Thunder_Silver.BP_Inst_WO_Thunder_Silver_C"
+      },
+      "WO-KOI": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Koi/BP_Inst_WO_Koi.BP_Inst_WO_Koi_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Koi/BP_Inst_WO_Koi.BP_Inst_WO_Koi_C"
+      },
+      "WO-KOI-Gold": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Koi/BP_Inst_WO_Koi_Gold.BP_Inst_WO_Koi_Gold_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Koi/BP_Inst_WO_Koi_Gold.BP_Inst_WO_Koi_Gold_C"
+      },
+      "WO-KOI-Silver": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Koi/BP_Inst_WO_Koi_Silver.BP_Inst_WO_Koi_Silver_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Koi/BP_Inst_WO_Koi_Silver.BP_Inst_WO_Koi_Silver_C"
+      },
+      "WO-RTES": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/LMG/BP_Inst_WO_LMG.BP_Inst_WO_LMG_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/LMG/BP_Inst_WO_LMG.BP_Inst_WO_LMG_C"
+      },
+      "WO-MINK": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Mink/BP_Inst_WO_Mink.BP_Inst_WO_Mink_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Mink/BP_Inst_WO_Mink.BP_Inst_WO_Mink_C"
+      },
+      "WO-MINK-GOLD": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Mink/BP_Inst_WO_Mink_Gold.BP_Inst_WO_Mink_Gold_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Mink/BP_Inst_WO_Mink_Gold.BP_Inst_WO_Mink_Gold_C"
+      },
+      "WO-MINK-SILVER": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Mink/BP_Inst_WO_Mink_Silver.BP_Inst_WO_Mink_Silver_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Mink/BP_Inst_WO_Mink_Silver.BP_Inst_WO_Mink_Silver_C"
+      },
+      "WO-PARROT": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Parrot/BP_Inst_WO_Parrot.BP_Inst_WO_Parrot_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Parrot/BP_Inst_WO_Parrot.BP_Inst_WO_Parrot_C"
+      },
+      "WO-PARROT-GOLD": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Parrot/BP_Inst_WO_Parrot_Gold.BP_Inst_WO_Parrot_Gold_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Parrot/BP_Inst_WO_Parrot_Gold.BP_Inst_WO_Parrot_Gold_C"
+      },
+      "WO-PARROT-SILVER": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Parrot/BP_Inst_WO_Parrot_Silver.BP_Inst_WO_Parrot_Silver_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Parrot/BP_Inst_WO_Parrot_Silver.BP_Inst_WO_Parrot_Silver_C"
+      },
+      "WO-CERES": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Planet/BP_WeaponOrnament_Planet_NoLight_Ceres.BP_WeaponOrnament_Planet_NoLight_Ceres_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Planet/BP_WeaponOrnament_Planet_NoLight_Ceres.BP_WeaponOrnament_Planet_NoLight_Ceres_C"
+      },
+      "WO-EARTH": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Planet/BP_WeaponOrnament_Planet_NoLight_Earth_Moon.BP_WeaponOrnament_Planet_NoLight_Earth_Moon_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Planet/BP_WeaponOrnament_Planet_NoLight_Earth_Moon.BP_WeaponOrnament_Planet_NoLight_Earth_Moon_C"
+      },
+      "WO-ERIS": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Planet/BP_WeaponOrnament_Planet_NoLight_Eris.BP_WeaponOrnament_Planet_NoLight_Eris_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Planet/BP_WeaponOrnament_Planet_NoLight_Eris.BP_WeaponOrnament_Planet_NoLight_Eris_C"
+      },
+      "WO-HAUMEA": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Planet/BP_WeaponOrnament_Planet_NoLight_Haumea.BP_WeaponOrnament_Planet_NoLight_Haumea_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Planet/BP_WeaponOrnament_Planet_NoLight_Eris.BP_WeaponOrnament_Planet_NoLight_Eris_C"
+      },
+      "WO-JUPITER": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Planet/BP_WeaponOrnament_Planet_NoLight_Jupiter.BP_WeaponOrnament_Planet_NoLight_Jupiter_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Planet/BP_WeaponOrnament_Planet_NoLight_Jupiter.BP_WeaponOrnament_Planet_NoLight_Jupiter_C"
+      },
+      "WO-MARS": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Planet/BP_WeaponOrnament_Planet_NoLight_Mars.BP_WeaponOrnament_Planet_NoLight_Mars_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Planet/BP_WeaponOrnament_Planet_NoLight_Mars.BP_WeaponOrnament_Planet_NoLight_Mars_C"
+      },
+      "WO-MERCURY": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Planet/BP_WeaponOrnament_Planet_NoLight_Mercury.BP_WeaponOrnament_Planet_NoLight_Mercury_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Planet/BP_WeaponOrnament_Planet_NoLight_Mercury.BP_WeaponOrnament_Planet_NoLight_Mercury_C"
+      },
+      "WO-NEPTUNE": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Planet/BP_WeaponOrnament_Planet_NoLight_Neptune.BP_WeaponOrnament_Planet_NoLight_Neptune_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Planet/BP_WeaponOrnament_Planet_NoLight_Neptune.BP_WeaponOrnament_Planet_NoLight_Neptune_C"
+      },
+      "WO-PLUTO": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Planet/BP_WeaponOrnament_Planet_NoLight_Pluto.BP_WeaponOrnament_Planet_NoLight_Pluto_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Planet/BP_WeaponOrnament_Planet_NoLight_Pluto.BP_WeaponOrnament_Planet_NoLight_Pluto_C"
+      },
+      "WO-SATURN": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Planet/BP_WeaponOrnament_Planet_NoLight_Saturn.BP_WeaponOrnament_Planet_NoLight_Saturn_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Planet/BP_WeaponOrnament_Planet_NoLight_Saturn.BP_WeaponOrnament_Planet_NoLight_Saturn_C"
+      },
+      "WO-SUN": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Planet/BP_WeaponOrnament_Planet_NoLight_Sun.BP_WeaponOrnament_Planet_NoLight_Sun_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Planet/BP_WeaponOrnament_Planet_NoLight_Sun.BP_WeaponOrnament_Planet_NoLight_Sun_C"
+      },
+      "WO-URANUS": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Planet/BP_WeaponOrnament_Planet_NoLight_Uranus.BP_WeaponOrnament_Planet_NoLight_Uranus_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Planet/BP_WeaponOrnament_Planet_NoLight_Uranus.BP_WeaponOrnament_Planet_NoLight_Uranus_C"
+      },
+      "WO-VENUS": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Planet/BP_WeaponOrnament_Planet_NoLight_Venus.BP_WeaponOrnament_Planet_NoLight_Venus_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Planet/BP_WeaponOrnament_Planet_NoLight_Venus.BP_WeaponOrnament_Planet_NoLight_Venus_C"
+      },
+      "WO-BROKENFRISBEE": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/PSR/BP_Inst_WO_PSR.BP_Inst_WO_PSR_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/PSR/BP_Inst_WO_PSR.BP_Inst_WO_PSR_C"
+      },
+      "WO-TRAININGDUMMY": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/SG/BP_Inst_WO_SG.BP_Inst_WO_SG_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/SG/BP_Inst_WO_SG.BP_Inst_WO_SG_C"
+      },
+      "WO-MEDICALROBOT": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/SMG/BP_Inst_WO_SMG.BP_Inst_WO_SMG_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/SMG/BP_Inst_WO_SMG.BP_Inst_WO_SMG_C"
+      },
+      "WO-SSS": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/SSSLogo/BP_Inst_WO_SSSLogo.BP_Inst_WO_SSSLogo_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/SSSLogo/BP_Inst_WO_SSSLogo.BP_Inst_WO_SSSLogo_C"
+      },
+      "WO-BOUNDARY": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/SSSLogo/BP_Inst_WO_BoundaryLogo.BP_Inst_WO_BoundaryLogo_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/SSSLogo/BP_Inst_WO_BoundaryLogo.BP_Inst_WO_BoundaryLogo_C"
+      },
+      "WO-AQUARIUS": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Zodiac/BP_WeaponOrnament_Zodiac_NoLight_Aquarius.BP_WeaponOrnament_Zodiac_NoLight_Aquarius_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Zodiac/BP_WeaponOrnament_Zodiac_NoLight_Aquarius.BP_WeaponOrnament_Zodiac_NoLight_Aquarius_C"
+      },
+      "WO-ARIES": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Zodiac/BP_WeaponOrnament_Zodiac_NoLight_Aries.BP_WeaponOrnament_Zodiac_NoLight_Aries_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Zodiac/BP_WeaponOrnament_Zodiac_NoLight_Aries.BP_WeaponOrnament_Zodiac_NoLight_Aries_C"
+      },
+      "WO-CANCER": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Zodiac/BP_WeaponOrnament_Zodiac_NoLight_Cancer.BP_WeaponOrnament_Zodiac_NoLight_Cancer_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Zodiac/BP_WeaponOrnament_Zodiac_NoLight_Cancer.BP_WeaponOrnament_Zodiac_NoLight_Cancer_C"
+      },
+      "WO-CAPRICORNUS": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Zodiac/BP_WeaponOrnament_Zodiac_NoLight_Capricornus.BP_WeaponOrnament_Zodiac_NoLight_Capricornus_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Zodiac/BP_WeaponOrnament_Zodiac_NoLight_Capricornus.BP_WeaponOrnament_Zodiac_NoLight_Capricornus_C"
+      },
+      "WO-GEMINI": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Zodiac/BP_WeaponOrnament_Zodiac_NoLight_Gemini.BP_WeaponOrnament_Zodiac_NoLight_Gemini_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Zodiac/BP_WeaponOrnament_Zodiac_NoLight_Gemini.BP_WeaponOrnament_Zodiac_NoLight_Gemini_C"
+      },
+      "WO-LEO": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Zodiac/BP_WeaponOrnament_Zodiac_NoLight_Leo.BP_WeaponOrnament_Zodiac_NoLight_Leo_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Zodiac/BP_WeaponOrnament_Zodiac_NoLight_Leo.BP_WeaponOrnament_Zodiac_NoLight_Leo_C"
+      },
+      "WO-LIBRA": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Zodiac/BP_WeaponOrnament_Zodiac_NoLight_Libra.BP_WeaponOrnament_Zodiac_NoLight_Libra_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Zodiac/BP_WeaponOrnament_Zodiac_NoLight_Libra.BP_WeaponOrnament_Zodiac_NoLight_Libra_C"
+      },
+      "WO-PISCES": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Zodiac/BP_WeaponOrnament_Zodiac_NoLight_Pisces.BP_WeaponOrnament_Zodiac_NoLight_Pisces_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Zodiac/BP_WeaponOrnament_Zodiac_NoLight_Pisces.BP_WeaponOrnament_Zodiac_NoLight_Pisces_C"
+      },
+      "WO-SAGITTARIUS": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Zodiac/BP_WeaponOrnament_Zodiac_NoLight_Sagittarius.BP_WeaponOrnament_Zodiac_NoLight_Sagittarius_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Zodiac/BP_WeaponOrnament_Zodiac_NoLight_Sagittarius.BP_WeaponOrnament_Zodiac_NoLight_Sagittarius_C"
+      },
+      "WO-SCORPIUS": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Zodiac/BP_WeaponOrnament_Zodiac_NoLight_Scorpius.BP_WeaponOrnament_Zodiac_NoLight_Scorpius_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Zodiac/BP_WeaponOrnament_Zodiac_NoLight_Scorpius.BP_WeaponOrnament_Zodiac_NoLight_Scorpius_C"
+      },
+      "WO-TAURU": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Zodiac/BP_WeaponOrnament_Zodiac_NoLight_Tauru.BP_WeaponOrnament_Zodiac_NoLight_Tauru_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Zodiac/BP_WeaponOrnament_Zodiac_NoLight_Tauru.BP_WeaponOrnament_Zodiac_NoLight_Tauru_C"
+      },
+      "WO-VIRGO": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Zodiac/BP_WeaponOrnament_Zodiac_NoLight_Virgo.BP_WeaponOrnament_Zodiac_NoLight_Virgo_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Zodiac/BP_WeaponOrnament_Zodiac_NoLight_Virgo.BP_WeaponOrnament_Zodiac_NoLight_Virgo_C"
+      },
+      "WO-TWITCH": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Collaboration/Twitch/BP_Inst_WO_Twitch.BP_Inst_WO_Twitch_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Collaboration/Twitch/BP_Inst_WO_Twitch.BP_Inst_WO_Twitch_C"
+      },
+      "WO-AMD": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Collaboration/BP_Inst_WO_AMD.BP_Inst_WO_AMD_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Collaboration/BP_Inst_WO_AMD.BP_Inst_WO_AMD_C"
+      },
+      "WO-ROG": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Collaboration/BP_Inst_WO_ASUS.BP_Inst_WO_ASUS_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Collaboration/BP_Inst_WO_ASUS.BP_Inst_WO_ASUS_C"
+      },
+      "WO-GuRenTongXin": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Collaboration/BP_Inst_WO_Gurentongxin.BP_Inst_WO_Gurentongxin_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Collaboration/BP_Inst_WO_Gurentongxin.BP_Inst_WO_Gurentongxin_C"
+      },
+      "WO-HeyBox": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Collaboration/BP_Inst_WO_Heybox.BP_Inst_WO_Heybox_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Collaboration/BP_Inst_WO_Heybox.BP_Inst_WO_Heybox_C"
+      },
+      "WO-HuJiaoWangGuan": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Collaboration/BP_Inst_WO_Hujiaowangguan.BP_Inst_WO_Hujiaowangguan_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Collaboration/BP_Inst_WO_Hujiaowangguan.BP_Inst_WO_Hujiaowangguan_C"
+      },
+      "WO-HuyaGZ": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Collaboration/BP_Inst_WO_HuyaZB.BP_Inst_WO_HuyaZB_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Collaboration/BP_Inst_WO_HuyaZB.BP_Inst_WO_HuyaZB_C"
+      },
+      "WO-HuyaZB": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Collaboration/BP_Inst_WO_HuyaGZ.BP_Inst_WO_HuyaGZ_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Collaboration/BP_Inst_WO_HuyaGZ.BP_Inst_WO_HuyaGZ_C"
+      },
+      "WO-LevelCap": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Collaboration/BP_Inst_WO_LevelCap.BP_Inst_WO_LevelCap_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Collaboration/BP_Inst_WO_LevelCap.BP_Inst_WO_LevelCap_C"
+      },
+      "WO-Miao": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Collaboration/BP_Inst_WO_Miao.BP_Inst_WO_Miao_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Collaboration/BP_Inst_WO_Miao.BP_Inst_WO_Miao_C"
+      },
+      "WO-ShenJingGe": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Collaboration/BP_Inst_WO_Shenjingge.BP_Inst_WO_Shenjingge_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Collaboration/BP_Inst_WO_Shenjingge.BP_Inst_WO_Shenjingge_C"
+      },
+      "WO-SteelSeries": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Collaboration/BP_Inst_WO_Steelseries.BP_Inst_WO_Steelseries_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Collaboration/BP_Inst_WO_Steelseries.BP_Inst_WO_Steelseries_C"
+      },
+      "WO-FoZhu": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Collaboration/BP_Inst_WO_FZZS.BP_Inst_WO_FZZS_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Collaboration/BP_Inst_WO_FZZS.BP_Inst_WO_FZZS_C"
+      },
+      "WO-HuoShan": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Collaboration/BP_Inst_WO_HSK.BP_Inst_WO_HSK_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Collaboration/BP_Inst_WO_HSK.BP_Inst_WO_HSK_C"
+      },
+      "WO-LangRen": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Collaboration/BP_Inst_WO_LRGSR.BP_Inst_WO_LRGSR_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Collaboration/BP_Inst_WO_LRGSR.BP_Inst_WO_LRGSR_C"
+      },
+      "WO-YingYou": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Collaboration/BP_Inst_WO_YINU.BP_Inst_WO_YINU_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Collaboration/BP_Inst_WO_YINU.BP_Inst_WO_YINU_C"
+      },
+      "WO-JiuCi": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Collaboration/BP_Inst_WO_JCOffcial.BP_Inst_WO_JCOffcial_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Collaboration/BP_Inst_WO_JCOffcial.BP_Inst_WO_JCOffcial_C"
+      },
+      "WO-XiaoSong": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Collaboration/BP_Inst_WO_XSMR.BP_Inst_WO_XSMR_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Collaboration/BP_Inst_WO_XSMR.BP_Inst_WO_XSMR_C"
+      },
+      "WO-FeiDie": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Collaboration/BP_Inst_WO_UFOGo2.BP_Inst_WO_UFOGo2_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Collaboration/BP_Inst_WO_UFOGo2.BP_Inst_WO_UFOGo2_C"
+      },
+      "WO-LeiLei": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Collaboration/BP_Inst_WO_LLXJS.BP_Inst_WO_LLXJS_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Collaboration/BP_Inst_WO_LLXJS.BP_Inst_WO_LLXJS_C"
+      },
+      "WO-XiaoSheng": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Collaboration/BP_Inst_WO_XSJS.BP_Inst_WO_XSJS_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Collaboration/BP_Inst_WO_XSJS.BP_Inst_WO_XSJS_C"
+      },
+      "WO-ChinaJoy": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Collaboration/BP_Inst_WO_ChinaJoy.BP_Inst_WO_ChinaJoy_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Collaboration/BP_Inst_WO_ChinaJoy.BP_Inst_WO_ChinaJoy_C"
+      },
+      "WO-Artbook": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Collaboration/BP_Inst_WO_Artbook.BP_Inst_WO_Artbook_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Collaboration/BP_Inst_WO_Artbook.BP_Inst_WO_Artbook_C"
+      },
+      "WO-OST": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Collaboration/BP_Inst_WO_OST.BP_Inst_WO_OST_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/Collaboration/BP_Inst_WO_OST.BP_Inst_WO_OST_C"
+      },
+      "WO-Loong": {
+        "OrnamentActor1P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/ChineseNewYear/BP_WeaponOrnament_LoongYear.BP_WeaponOrnament_LoongYear_C",
+        "OrnamentActor3P": "/Game/Blueprints/Ornaments/WeponOrnamentsChild/ChineseNewYear/BP_WeaponOrnament_LoongYear.BP_WeaponOrnament_LoongYear_C"
+      }
+    }
+  }
+]

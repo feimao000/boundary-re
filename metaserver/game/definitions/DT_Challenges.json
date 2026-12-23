@@ -1,0 +1,2255 @@
+[
+  {
+    "Type": "DataTable",
+    "Name": "DT_Challenges",
+    "Class": "UScriptClass'DataTable'",
+    "Properties": {
+      "RowStruct": {
+        "ObjectName": "ScriptStruct'PBChallengeRow'",
+        "ObjectPath": "/Script/ProjectBoundary"
+      }
+    },
+    "Rows": {
+      "4101001": {
+        "Description": "",
+        "EventIDArray": "(\"512001001001\")",
+        "EventLimitArray": "(1)",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4101002": {
+        "Description": "",
+        "EventIDArray": "(\"512001001002\")",
+        "EventLimitArray": "(1)",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4101003": {
+        "Description": "",
+        "EventIDArray": "(\"512001001003\")",
+        "EventLimitArray": "(1)",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4101004": {
+        "Description": "",
+        "EventIDArray": "(\"512001001004\")",
+        "EventLimitArray": "(1)",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4101005": {
+        "Description": "",
+        "EventIDArray": "(\"512001001005\")",
+        "EventLimitArray": "(1)",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4101006": {
+        "Description": "",
+        "EventIDArray": "(\"512001001006\")",
+        "EventLimitArray": "(1)",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4101007": {
+        "Description": "",
+        "EventIDArray": "(\"512001001007\")",
+        "EventLimitArray": "(1)",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4101008": {
+        "Description": "",
+        "EventIDArray": "(\"512001001008\")",
+        "EventLimitArray": "(1)",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4101009": {
+        "Description": "",
+        "EventIDArray": "(\"512001001009\")",
+        "EventLimitArray": "(1)",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4101010": {
+        "Description": "",
+        "EventIDArray": "(\"512001001010\")",
+        "EventLimitArray": "(1)",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4101011": {
+        "Description": "",
+        "EventIDArray": "(\"512001001011\")",
+        "EventLimitArray": "(1)",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4101012": {
+        "Description": "",
+        "EventIDArray": "(\"512001001012\")",
+        "EventLimitArray": "(1)",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4101013": {
+        "Description": "",
+        "EventIDArray": "(\"512001001013\")",
+        "EventLimitArray": "(1)",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4101014": {
+        "Description": "",
+        "EventIDArray": "(\"512001001014\")",
+        "EventLimitArray": "(1)",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4101015": {
+        "Description": "",
+        "EventIDArray": "(\"512001001015\")",
+        "EventLimitArray": "(1)",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4101016": {
+        "Description": "",
+        "EventIDArray": "(\"512001001016\")",
+        "EventLimitArray": "(1)",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4101017": {
+        "Description": "",
+        "EventIDArray": "(\"512001001017\")",
+        "EventLimitArray": "(1)",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4101018": {
+        "Description": "",
+        "EventIDArray": "(\"512001001018\")",
+        "EventLimitArray": "(1)",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4101019": {
+        "Description": "",
+        "EventIDArray": "(\"512001001019\")",
+        "EventLimitArray": "(1)",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4101020": {
+        "Description": "",
+        "EventIDArray": "(\"512001001020\")",
+        "EventLimitArray": "(1)",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4101021": {
+        "Description": "",
+        "EventIDArray": "(\"512001001021\")",
+        "EventLimitArray": "(1)",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4101022": {
+        "Description": "",
+        "EventIDArray": "(\"512001001022\")",
+        "EventLimitArray": "(1)",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4101023": {
+        "Description": "",
+        "EventIDArray": "(\"512001001023\")",
+        "EventLimitArray": "(1)",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4101024": {
+        "Description": "",
+        "EventIDArray": "(\"512001001024\")",
+        "EventLimitArray": "(1)",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4101025": {
+        "Description": "",
+        "EventIDArray": "(\"512001001025\")",
+        "EventLimitArray": "(1)",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4101026": {
+        "Description": "",
+        "EventIDArray": "(\"512001001026\")",
+        "EventLimitArray": "(1)",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4101027": {
+        "Description": "",
+        "EventIDArray": "(\"512001001027\")",
+        "EventLimitArray": "(1)",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4101028": {
+        "Description": "",
+        "EventIDArray": "(\"512001001028\")",
+        "EventLimitArray": "(1)",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4101029": {
+        "Description": "",
+        "EventIDArray": "(\"512001001029\")",
+        "EventLimitArray": "(1)",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4101030": {
+        "Description": "",
+        "EventIDArray": "(\"512001001030\")",
+        "EventLimitArray": "(1)",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4101031": {
+        "Description": "",
+        "EventIDArray": "(\"512001001031\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4101032": {
+        "Description": "",
+        "EventIDArray": "(\"512001001032\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4101033": {
+        "Description": "",
+        "EventIDArray": "(\"512001001033\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4101034": {
+        "Description": "",
+        "EventIDArray": "(\"512001001034\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4101035": {
+        "Description": "",
+        "EventIDArray": "(\"512001001035\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4101036": {
+        "Description": "",
+        "EventIDArray": "(\"512001001036\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4101037": {
+        "Description": "",
+        "EventIDArray": "(\"512001001037\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4101038": {
+        "Description": "",
+        "EventIDArray": "(\"512001001038\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4101039": {
+        "Description": "",
+        "EventIDArray": "(\"512001001039\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4101040": {
+        "Description": "",
+        "EventIDArray": "(\"512001001040\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4101041": {
+        "Description": "",
+        "EventIDArray": "(\"512001001041\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4101042": {
+        "Description": "",
+        "EventIDArray": "(\"512001001042\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4101043": {
+        "Description": "",
+        "EventIDArray": "(\"512001001043\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4101044": {
+        "Description": "",
+        "EventIDArray": "(\"512001001044\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4101045": {
+        "Description": "",
+        "EventIDArray": "(\"512001001045\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4101046": {
+        "Description": "",
+        "EventIDArray": "(\"512001001046\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4101047": {
+        "Description": "",
+        "EventIDArray": "(\"512001001047\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4101048": {
+        "Description": "",
+        "EventIDArray": "(\"512001001048\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4101049": {
+        "Description": "",
+        "EventIDArray": "(\"512001001049\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4101050": {
+        "Description": "",
+        "EventIDArray": "(\"512001001050\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4104001": {
+        "Description": "",
+        "EventIDArray": "(\"512001004001\")",
+        "EventLimitArray": "(1)",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4104002": {
+        "Description": "",
+        "EventIDArray": "(\"512001004002\")",
+        "EventLimitArray": "(1)",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4104003": {
+        "Description": "",
+        "EventIDArray": "(\"512001004003\")",
+        "EventLimitArray": "(1)",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4104004": {
+        "Description": "",
+        "EventIDArray": "(\"512001004004\")",
+        "EventLimitArray": "(1)",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4104005": {
+        "Description": "",
+        "EventIDArray": "(\"512001004005\")",
+        "EventLimitArray": "(1)",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4104006": {
+        "Description": "",
+        "EventIDArray": "(\"512001004006\")",
+        "EventLimitArray": "(1)",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4104007": {
+        "Description": "",
+        "EventIDArray": "(\"512001004007\")",
+        "EventLimitArray": "(1)",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4104008": {
+        "Description": "",
+        "EventIDArray": "(\"512001004008\")",
+        "EventLimitArray": "(1)",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4104009": {
+        "Description": "",
+        "EventIDArray": "(\"512001004009\")",
+        "EventLimitArray": "(1)",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4104010": {
+        "Description": "",
+        "EventIDArray": "(\"512001004010\")",
+        "EventLimitArray": "(1)",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4104011": {
+        "Description": "",
+        "EventIDArray": "(\"512001004011\")",
+        "EventLimitArray": "(1)",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4104012": {
+        "Description": "",
+        "EventIDArray": "(\"512001004012\")",
+        "EventLimitArray": "(1)",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4104013": {
+        "Description": "",
+        "EventIDArray": "(\"512001004013\")",
+        "EventLimitArray": "(1)",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4104014": {
+        "Description": "",
+        "EventIDArray": "(\"512001004014\")",
+        "EventLimitArray": "(1)",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4104015": {
+        "Description": "",
+        "EventIDArray": "(\"512001004015\")",
+        "EventLimitArray": "(1)",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4104016": {
+        "Description": "",
+        "EventIDArray": "(\"512001004016\")",
+        "EventLimitArray": "(1)",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4104017": {
+        "Description": "",
+        "EventIDArray": "(\"512001004017\")",
+        "EventLimitArray": "(1)",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4104018": {
+        "Description": "",
+        "EventIDArray": "(\"512001004018\")",
+        "EventLimitArray": "(1)",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4104019": {
+        "Description": "",
+        "EventIDArray": "(\"512001004019\")",
+        "EventLimitArray": "(1)",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4104020": {
+        "Description": "",
+        "EventIDArray": "(\"512001004020\")",
+        "EventLimitArray": "(1)",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4104021": {
+        "Description": "",
+        "EventIDArray": "(\"512001004021\")",
+        "EventLimitArray": "(1)",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4104022": {
+        "Description": "",
+        "EventIDArray": "(\"512001004022\")",
+        "EventLimitArray": "(1)",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4104023": {
+        "Description": "",
+        "EventIDArray": "(\"512001004023\")",
+        "EventLimitArray": "(1)",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4104024": {
+        "Description": "",
+        "EventIDArray": "(\"512001004024\")",
+        "EventLimitArray": "(1)",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4104025": {
+        "Description": "",
+        "EventIDArray": "(\"512001004025\")",
+        "EventLimitArray": "(1)",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4104026": {
+        "Description": "",
+        "EventIDArray": "(\"512001004026\")",
+        "EventLimitArray": "(1)",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4104027": {
+        "Description": "",
+        "EventIDArray": "(\"512001004027\")",
+        "EventLimitArray": "(1)",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4104028": {
+        "Description": "",
+        "EventIDArray": "(\"512001004028\")",
+        "EventLimitArray": "(1)",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4104029": {
+        "Description": "",
+        "EventIDArray": "(\"512001004029\")",
+        "EventLimitArray": "(1)",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4104030": {
+        "Description": "",
+        "EventIDArray": "(\"512001004030\")",
+        "EventLimitArray": "(1)",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4104031": {
+        "Description": "",
+        "EventIDArray": "(\"512001004031\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4104032": {
+        "Description": "",
+        "EventIDArray": "(\"512001004032\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4104033": {
+        "Description": "",
+        "EventIDArray": "(\"512001004033\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4104034": {
+        "Description": "",
+        "EventIDArray": "(\"512001004034\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4104035": {
+        "Description": "",
+        "EventIDArray": "(\"512001004035\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4104036": {
+        "Description": "",
+        "EventIDArray": "(\"512001004036\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4104037": {
+        "Description": "",
+        "EventIDArray": "(\"512001004037\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4104038": {
+        "Description": "",
+        "EventIDArray": "(\"512001004038\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4104039": {
+        "Description": "",
+        "EventIDArray": "(\"512001004039\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4104040": {
+        "Description": "",
+        "EventIDArray": "(\"512001004040\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4104041": {
+        "Description": "",
+        "EventIDArray": "(\"512001004041\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4104042": {
+        "Description": "",
+        "EventIDArray": "(\"512001004042\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4104043": {
+        "Description": "",
+        "EventIDArray": "(\"512001004043\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4104044": {
+        "Description": "",
+        "EventIDArray": "(\"512001004044\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4104045": {
+        "Description": "",
+        "EventIDArray": "(\"512001004045\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4104046": {
+        "Description": "",
+        "EventIDArray": "(\"512001004046\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4104047": {
+        "Description": "",
+        "EventIDArray": "(\"512001004047\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4104048": {
+        "Description": "",
+        "EventIDArray": "(\"512001004048\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4104049": {
+        "Description": "",
+        "EventIDArray": "(\"512001004049\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4104050": {
+        "Description": "",
+        "EventIDArray": "(\"512001004050\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4105001": {
+        "Description": "",
+        "EventIDArray": "(\"512001005001\")",
+        "EventLimitArray": "(1)",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4105002": {
+        "Description": "",
+        "EventIDArray": "(\"512001005002\")",
+        "EventLimitArray": "(1)",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4105003": {
+        "Description": "",
+        "EventIDArray": "(\"512001005003\")",
+        "EventLimitArray": "(1)",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4105004": {
+        "Description": "",
+        "EventIDArray": "(\"512001005004\")",
+        "EventLimitArray": "(1)",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4105005": {
+        "Description": "",
+        "EventIDArray": "(\"512001005005\")",
+        "EventLimitArray": "(1)",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4105006": {
+        "Description": "",
+        "EventIDArray": "(\"512001005006\")",
+        "EventLimitArray": "(1)",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4105007": {
+        "Description": "",
+        "EventIDArray": "(\"512001005007\")",
+        "EventLimitArray": "(1)",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4105008": {
+        "Description": "",
+        "EventIDArray": "(\"512001005008\")",
+        "EventLimitArray": "(1)",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4105009": {
+        "Description": "",
+        "EventIDArray": "(\"512001005009\")",
+        "EventLimitArray": "(1)",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4105010": {
+        "Description": "",
+        "EventIDArray": "(\"512001005010\")",
+        "EventLimitArray": "(1)",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4105011": {
+        "Description": "",
+        "EventIDArray": "(\"512001005011\")",
+        "EventLimitArray": "(1)",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4105012": {
+        "Description": "",
+        "EventIDArray": "(\"512001005012\")",
+        "EventLimitArray": "(1)",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4105013": {
+        "Description": "",
+        "EventIDArray": "(\"512001005013\")",
+        "EventLimitArray": "(1)",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4105014": {
+        "Description": "",
+        "EventIDArray": "(\"512001005014\")",
+        "EventLimitArray": "(1)",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4105015": {
+        "Description": "",
+        "EventIDArray": "(\"512001005015\")",
+        "EventLimitArray": "(1)",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4105016": {
+        "Description": "",
+        "EventIDArray": "(\"512001005016\")",
+        "EventLimitArray": "(1)",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4105017": {
+        "Description": "",
+        "EventIDArray": "(\"512001005017\")",
+        "EventLimitArray": "(1)",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4105018": {
+        "Description": "",
+        "EventIDArray": "(\"512001005018\")",
+        "EventLimitArray": "(1)",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4105019": {
+        "Description": "",
+        "EventIDArray": "(\"512001005019\")",
+        "EventLimitArray": "(1)",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4105020": {
+        "Description": "",
+        "EventIDArray": "(\"512001005020\")",
+        "EventLimitArray": "(1)",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4105021": {
+        "Description": "",
+        "EventIDArray": "(\"512001005021\")",
+        "EventLimitArray": "(1)",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4105022": {
+        "Description": "",
+        "EventIDArray": "(\"512001005022\")",
+        "EventLimitArray": "(1)",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4105023": {
+        "Description": "",
+        "EventIDArray": "(\"512001005023\")",
+        "EventLimitArray": "(1)",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4105024": {
+        "Description": "",
+        "EventIDArray": "(\"512001005024\")",
+        "EventLimitArray": "(1)",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4105025": {
+        "Description": "",
+        "EventIDArray": "(\"512001005025\")",
+        "EventLimitArray": "(1)",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4105026": {
+        "Description": "",
+        "EventIDArray": "(\"512001005026\")",
+        "EventLimitArray": "(1)",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4105027": {
+        "Description": "",
+        "EventIDArray": "(\"512001005027\")",
+        "EventLimitArray": "(1)",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4105028": {
+        "Description": "",
+        "EventIDArray": "(\"512001005028\")",
+        "EventLimitArray": "(1)",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4105029": {
+        "Description": "",
+        "EventIDArray": "(\"512001005029\")",
+        "EventLimitArray": "(1)",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4105030": {
+        "Description": "",
+        "EventIDArray": "(\"512001005030\")",
+        "EventLimitArray": "(1)",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4105031": {
+        "Description": "",
+        "EventIDArray": "(\"512001005031\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4105032": {
+        "Description": "",
+        "EventIDArray": "(\"512001005032\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4105033": {
+        "Description": "",
+        "EventIDArray": "(\"512001005033\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4105034": {
+        "Description": "",
+        "EventIDArray": "(\"512001005034\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4105035": {
+        "Description": "",
+        "EventIDArray": "(\"512001005035\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4105036": {
+        "Description": "",
+        "EventIDArray": "(\"512001005036\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4105037": {
+        "Description": "",
+        "EventIDArray": "(\"512001005037\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4105038": {
+        "Description": "",
+        "EventIDArray": "(\"512001005038\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4105039": {
+        "Description": "",
+        "EventIDArray": "(\"512001005039\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4105040": {
+        "Description": "",
+        "EventIDArray": "(\"512001005040\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4105041": {
+        "Description": "",
+        "EventIDArray": "(\"512001005041\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4105042": {
+        "Description": "",
+        "EventIDArray": "(\"512001005042\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4105043": {
+        "Description": "",
+        "EventIDArray": "(\"512001005043\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4105044": {
+        "Description": "",
+        "EventIDArray": "(\"512001005044\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4105045": {
+        "Description": "",
+        "EventIDArray": "(\"512001005045\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4105046": {
+        "Description": "",
+        "EventIDArray": "(\"512001005046\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4105047": {
+        "Description": "",
+        "EventIDArray": "(\"512001005047\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4105048": {
+        "Description": "",
+        "EventIDArray": "(\"512001005048\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4105049": {
+        "Description": "",
+        "EventIDArray": "(\"512001005049\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4105050": {
+        "Description": "",
+        "EventIDArray": "(\"512001005050\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4102001": {
+        "Description": "",
+        "EventIDArray": "(\"512001002001\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4102002": {
+        "Description": "",
+        "EventIDArray": "(\"512001002002\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4102003": {
+        "Description": "",
+        "EventIDArray": "(\"512001002003\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4102004": {
+        "Description": "",
+        "EventIDArray": "(\"512001002004\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4102005": {
+        "Description": "",
+        "EventIDArray": "(\"512001002005\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4102006": {
+        "Description": "",
+        "EventIDArray": "(\"512001002006\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4102007": {
+        "Description": "",
+        "EventIDArray": "(\"512001002007\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4102008": {
+        "Description": "",
+        "EventIDArray": "(\"512001002008\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4102009": {
+        "Description": "",
+        "EventIDArray": "(\"512001002009\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4102010": {
+        "Description": "",
+        "EventIDArray": "(\"512001002010\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4102011": {
+        "Description": "",
+        "EventIDArray": "(\"512001002011\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4102012": {
+        "Description": "",
+        "EventIDArray": "(\"512001002012\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4102013": {
+        "Description": "",
+        "EventIDArray": "(\"512001002013\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4102014": {
+        "Description": "",
+        "EventIDArray": "(\"512001002014\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4102015": {
+        "Description": "",
+        "EventIDArray": "(\"512001002015\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4102016": {
+        "Description": "",
+        "EventIDArray": "(\"512001002016\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4102017": {
+        "Description": "",
+        "EventIDArray": "(\"512001002017\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4102018": {
+        "Description": "",
+        "EventIDArray": "(\"512001002018\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4102019": {
+        "Description": "",
+        "EventIDArray": "(\"512001002019\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4102020": {
+        "Description": "",
+        "EventIDArray": "(\"512001002020\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4102021": {
+        "Description": "",
+        "EventIDArray": "(\"512001002021\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4102022": {
+        "Description": "",
+        "EventIDArray": "(\"512001002022\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4102023": {
+        "Description": "",
+        "EventIDArray": "(\"512001002023\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4102024": {
+        "Description": "",
+        "EventIDArray": "(\"512001002024\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4102025": {
+        "Description": "",
+        "EventIDArray": "(\"512001002025\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4102026": {
+        "Description": "",
+        "EventIDArray": "(\"512001002026\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4102027": {
+        "Description": "",
+        "EventIDArray": "(\"512001002027\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4102028": {
+        "Description": "",
+        "EventIDArray": "(\"512001002028\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4102029": {
+        "Description": "",
+        "EventIDArray": "(\"512001002029\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4102030": {
+        "Description": "",
+        "EventIDArray": "(\"512001002030\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4102031": {
+        "Description": "",
+        "EventIDArray": "(\"512001002031\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4102032": {
+        "Description": "",
+        "EventIDArray": "(\"512001002032\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4102033": {
+        "Description": "",
+        "EventIDArray": "(\"512001002033\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4102034": {
+        "Description": "",
+        "EventIDArray": "(\"512001002034\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4102035": {
+        "Description": "",
+        "EventIDArray": "(\"512001002035\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4102036": {
+        "Description": "",
+        "EventIDArray": "(\"512001002036\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4102037": {
+        "Description": "",
+        "EventIDArray": "(\"512001002037\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4102038": {
+        "Description": "",
+        "EventIDArray": "(\"512001002038\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4102039": {
+        "Description": "",
+        "EventIDArray": "(\"512001002039\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4102040": {
+        "Description": "",
+        "EventIDArray": "(\"512001002040\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4102041": {
+        "Description": "",
+        "EventIDArray": "(\"512001002041\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4102042": {
+        "Description": "",
+        "EventIDArray": "(\"512001002042\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4102043": {
+        "Description": "",
+        "EventIDArray": "(\"512001002043\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4102044": {
+        "Description": "",
+        "EventIDArray": "(\"512001002044\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4102045": {
+        "Description": "",
+        "EventIDArray": "(\"512001002045\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4102046": {
+        "Description": "",
+        "EventIDArray": "(\"512001002046\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4102047": {
+        "Description": "",
+        "EventIDArray": "(\"512001002047\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4102048": {
+        "Description": "",
+        "EventIDArray": "(\"512001002048\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4102049": {
+        "Description": "",
+        "EventIDArray": "(\"512001002049\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4102050": {
+        "Description": "",
+        "EventIDArray": "(\"512001002050\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4106001": {
+        "Description": "",
+        "EventIDArray": "(\"512001006001\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4106002": {
+        "Description": "",
+        "EventIDArray": "(\"512001006002\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4106003": {
+        "Description": "",
+        "EventIDArray": "(\"512001006003\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4106004": {
+        "Description": "",
+        "EventIDArray": "(\"512001006004\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4106005": {
+        "Description": "",
+        "EventIDArray": "(\"512001006005\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4106006": {
+        "Description": "",
+        "EventIDArray": "(\"512001006006\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4106007": {
+        "Description": "",
+        "EventIDArray": "(\"512001006007\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4106008": {
+        "Description": "",
+        "EventIDArray": "(\"512001006008\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4106009": {
+        "Description": "",
+        "EventIDArray": "(\"512001006009\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4106010": {
+        "Description": "",
+        "EventIDArray": "(\"512001006010\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4106011": {
+        "Description": "",
+        "EventIDArray": "(\"512001006011\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4106012": {
+        "Description": "",
+        "EventIDArray": "(\"512001006012\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4106013": {
+        "Description": "",
+        "EventIDArray": "(\"512001006013\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4106014": {
+        "Description": "",
+        "EventIDArray": "(\"512001006014\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4106015": {
+        "Description": "",
+        "EventIDArray": "(\"512001006015\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4106016": {
+        "Description": "",
+        "EventIDArray": "(\"512001006016\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4106017": {
+        "Description": "",
+        "EventIDArray": "(\"512001006017\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4106018": {
+        "Description": "",
+        "EventIDArray": "(\"512001006018\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4106019": {
+        "Description": "",
+        "EventIDArray": "(\"512001006019\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4106020": {
+        "Description": "",
+        "EventIDArray": "(\"512001006020\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4106021": {
+        "Description": "",
+        "EventIDArray": "(\"512001006021\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4106022": {
+        "Description": "",
+        "EventIDArray": "(\"512001006022\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4106023": {
+        "Description": "",
+        "EventIDArray": "(\"512001006023\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4106024": {
+        "Description": "",
+        "EventIDArray": "(\"512001006024\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4106025": {
+        "Description": "",
+        "EventIDArray": "(\"512001006025\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4106026": {
+        "Description": "",
+        "EventIDArray": "(\"512001006026\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4106027": {
+        "Description": "",
+        "EventIDArray": "(\"512001006027\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4106028": {
+        "Description": "",
+        "EventIDArray": "(\"512001006028\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4106029": {
+        "Description": "",
+        "EventIDArray": "(\"512001006029\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4106030": {
+        "Description": "",
+        "EventIDArray": "(\"512001006030\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4106031": {
+        "Description": "",
+        "EventIDArray": "(\"512001006031\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4106032": {
+        "Description": "",
+        "EventIDArray": "(\"512001006032\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4106033": {
+        "Description": "",
+        "EventIDArray": "(\"512001006033\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4106034": {
+        "Description": "",
+        "EventIDArray": "(\"512001006034\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4106035": {
+        "Description": "",
+        "EventIDArray": "(\"512001006035\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4106036": {
+        "Description": "",
+        "EventIDArray": "(\"512001006036\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4106037": {
+        "Description": "",
+        "EventIDArray": "(\"512001006037\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4106038": {
+        "Description": "",
+        "EventIDArray": "(\"512001006038\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4106039": {
+        "Description": "",
+        "EventIDArray": "(\"512001006039\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4106040": {
+        "Description": "",
+        "EventIDArray": "(\"512001006040\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4106041": {
+        "Description": "",
+        "EventIDArray": "(\"512001006041\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4106042": {
+        "Description": "",
+        "EventIDArray": "(\"512001006042\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4106043": {
+        "Description": "",
+        "EventIDArray": "(\"512001006043\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4106044": {
+        "Description": "",
+        "EventIDArray": "(\"512001006044\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4106045": {
+        "Description": "",
+        "EventIDArray": "(\"512001006045\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4106046": {
+        "Description": "",
+        "EventIDArray": "(\"512001006046\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4106047": {
+        "Description": "",
+        "EventIDArray": "(\"512001006047\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4106048": {
+        "Description": "",
+        "EventIDArray": "(\"512001006048\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4106049": {
+        "Description": "",
+        "EventIDArray": "(\"512001006049\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4106050": {
+        "Description": "",
+        "EventIDArray": "(\"512001006050\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4103001": {
+        "Description": "",
+        "EventIDArray": "(\"512001003001\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4103002": {
+        "Description": "",
+        "EventIDArray": "(\"512001003002\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4103003": {
+        "Description": "",
+        "EventIDArray": "(\"512001003003\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4103004": {
+        "Description": "",
+        "EventIDArray": "(\"512001003004\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4103005": {
+        "Description": "",
+        "EventIDArray": "(\"512001003005\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4103006": {
+        "Description": "",
+        "EventIDArray": "(\"512001003006\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4103007": {
+        "Description": "",
+        "EventIDArray": "(\"512001003007\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4103008": {
+        "Description": "",
+        "EventIDArray": "(\"512001003008\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4103009": {
+        "Description": "",
+        "EventIDArray": "(\"512001003009\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4103010": {
+        "Description": "",
+        "EventIDArray": "(\"512001003010\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4103011": {
+        "Description": "",
+        "EventIDArray": "(\"512001003011\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4103012": {
+        "Description": "",
+        "EventIDArray": "(\"512001003012\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4103013": {
+        "Description": "",
+        "EventIDArray": "(\"512001003013\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4103014": {
+        "Description": "",
+        "EventIDArray": "(\"512001003014\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4103015": {
+        "Description": "",
+        "EventIDArray": "(\"512001003015\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4103016": {
+        "Description": "",
+        "EventIDArray": "(\"512001003016\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4103017": {
+        "Description": "",
+        "EventIDArray": "(\"512001003017\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4103018": {
+        "Description": "",
+        "EventIDArray": "(\"512001003018\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4103019": {
+        "Description": "",
+        "EventIDArray": "(\"512001003019\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4103020": {
+        "Description": "",
+        "EventIDArray": "(\"512001003020\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4103021": {
+        "Description": "",
+        "EventIDArray": "(\"512001003021\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4103022": {
+        "Description": "",
+        "EventIDArray": "(\"512001003022\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4103023": {
+        "Description": "",
+        "EventIDArray": "(\"512001003023\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4103024": {
+        "Description": "",
+        "EventIDArray": "(\"512001003024\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4103025": {
+        "Description": "",
+        "EventIDArray": "(\"512001003025\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4103026": {
+        "Description": "",
+        "EventIDArray": "(\"512001003026\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4103027": {
+        "Description": "",
+        "EventIDArray": "(\"512001003027\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4103028": {
+        "Description": "",
+        "EventIDArray": "(\"512001003028\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4103029": {
+        "Description": "",
+        "EventIDArray": "(\"512001003029\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4103030": {
+        "Description": "",
+        "EventIDArray": "(\"512001003030\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4103031": {
+        "Description": "",
+        "EventIDArray": "(\"512001003031\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4103032": {
+        "Description": "",
+        "EventIDArray": "(\"512001003032\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4103033": {
+        "Description": "",
+        "EventIDArray": "(\"512001003033\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4103034": {
+        "Description": "",
+        "EventIDArray": "(\"512001003034\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4103035": {
+        "Description": "",
+        "EventIDArray": "(\"512001003035\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4103036": {
+        "Description": "",
+        "EventIDArray": "(\"512001003036\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4103037": {
+        "Description": "",
+        "EventIDArray": "(\"512001003037\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4103038": {
+        "Description": "",
+        "EventIDArray": "(\"512001003038\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4103039": {
+        "Description": "",
+        "EventIDArray": "(\"512001003039\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4103040": {
+        "Description": "",
+        "EventIDArray": "(\"512001003040\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4103041": {
+        "Description": "",
+        "EventIDArray": "(\"512001003041\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4103042": {
+        "Description": "",
+        "EventIDArray": "(\"512001003042\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4103043": {
+        "Description": "",
+        "EventIDArray": "(\"512001003043\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4103044": {
+        "Description": "",
+        "EventIDArray": "(\"512001003044\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4103045": {
+        "Description": "",
+        "EventIDArray": "(\"512001003045\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4103046": {
+        "Description": "",
+        "EventIDArray": "(\"512001003046\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4103047": {
+        "Description": "",
+        "EventIDArray": "(\"512001003047\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4103048": {
+        "Description": "",
+        "EventIDArray": "(\"512001003048\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4103049": {
+        "Description": "",
+        "EventIDArray": "(\"512001003049\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "4103050": {
+        "Description": "",
+        "EventIDArray": "(\"512001003050\")",
+        "EventLimitArray": "",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "TK47BRLRPK": {
+        "Description": "",
+        "EventIDArray": "(\"TK47BRLRPK\")",
+        "EventLimitArray": "(30)",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "TK47MAGDRUM": {
+        "Description": "",
+        "EventIDArray": "(\"TK47MAGDRUM\")",
+        "EventLimitArray": "(1)",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "SVDMAGEXTEND": {
+        "Description": "",
+        "EventIDArray": "(\"SVDMAGEXTEND\")",
+        "EventLimitArray": "(1)",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "SAIGAMAGSLUG": {
+        "Description": "",
+        "EventIDArray": "(\"SAIGAMAGSLUG\")",
+        "EventLimitArray": "(30)",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "KP9BRLS": {
+        "Description": "",
+        "EventIDArray": "(\"KP9BRLS\")",
+        "EventLimitArray": "(1)",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "PTRDSGT3X": {
+        "Description": "",
+        "EventIDArray": "(\"PTRDSGT3X\")",
+        "EventLimitArray": "(30)",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "APSMAGDRUM": {
+        "Description": "",
+        "EventIDArray": "(\"APSMAGDRUM\")",
+        "EventLimitArray": "(1)",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "TP82SGT4X": {
+        "Description": "",
+        "EventIDArray": "(\"TP82SGT4X\")",
+        "EventLimitArray": "(30)",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "TP82MAGAIR": {
+        "Description": "",
+        "EventIDArray": "(\"TP82MAGAIR\")",
+        "EventLimitArray": "(1)",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "CombatRMAGDRUM": {
+        "Description": "",
+        "EventIDArray": "(\"CombatRMAGDRUM\")",
+        "EventLimitArray": "(1)",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "DMRBRLS": {
+        "Description": "",
+        "EventIDArray": "(\"DMRBRLS\")",
+        "EventLimitArray": "(30)",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "MG35RDMAG": {
+        "Description": "",
+        "EventIDArray": "(\"MG35RDMAG\")",
+        "EventLimitArray": "(1)",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "SMGDRUM": {
+        "Description": "",
+        "EventIDArray": "(\"SMGDRUM\")",
+        "EventLimitArray": "(1)",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "CarK50RDS": {
+        "Description": "",
+        "EventIDArray": "(\"CarK50RDS\")",
+        "EventLimitArray": "(30)",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "SGSLUG": {
+        "Description": "",
+        "EventIDArray": "(\"SGSLUG\")",
+        "EventLimitArray": "(1)",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "PSRCBRLL": {
+        "Description": "",
+        "EventIDArray": "(\"PSRCBRLL\")",
+        "EventLimitArray": "(30)",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "TK47TIGER": {
+        "Description": "",
+        "EventIDArray": "(\"TK47TIGER\")",
+        "EventLimitArray": "(50)",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "MGTIGER": {
+        "Description": "",
+        "EventIDArray": "(\"MGTIGER\")",
+        "EventLimitArray": "(50)",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "SMGTIGER": {
+        "Description": "",
+        "EventIDArray": "(\"SMGTIGER\")",
+        "EventLimitArray": "(50)",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      },
+      "IDWAKIRA": {
+        "Description": "",
+        "EventIDArray": "(\"IDWAKIRA\")",
+        "EventLimitArray": "(100)",
+        "EventLogic": "NONE",
+        "OverwriteLimitNum": "0"
+      }
+    }
+  }
+]

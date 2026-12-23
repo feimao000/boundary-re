@@ -1,0 +1,54 @@
+[
+  {
+    "Type": "PBDataTable",
+    "Name": "DT_BackgroundPicture",
+    "Class": "UScriptClass'PBDataTable'",
+    "Properties": {
+      "RowStruct": {
+        "ObjectName": "ScriptStruct'PBBackgroundPictureRow'",
+        "ObjectPath": "/Script/ProjectBoundary"
+      }
+    },
+    "Rows": {
+      "TESTBG_ELEVATOR": {
+        "PictureTexture": "/Game/UI/BP_3D/AlbumPics/PBConcept_SpaceElevator.PBConcept_SpaceElevator"
+      },
+      "BG_BENCHMARK": {
+        "PictureTexture": "/Game/UI/Activity/ActivityBG/Tex_UI_Activity_PopupBG1.Tex_UI_Activity_PopupBG1"
+      },
+      "BG_FARM": {
+        "PictureTexture": "/Game/UI/Activity/ActivityBG/Tex_UI_Activity_PopupBG2.Tex_UI_Activity_PopupBG2"
+      },
+      "BG_ASTROPERATOR": {
+        "PictureTexture": "/Game/UI/Activity/ActivityBG/Tex_UI_Activity_PopupBG3.Tex_UI_Activity_PopupBG3"
+      },
+      "BG_FORT": {
+        "PictureTexture": "/Game/UI/Activity/ActivityBG/Tex_UI_Activity_PopupBG4.Tex_UI_Activity_PopupBG4"
+      },
+      "BG_69": {
+        "PictureTexture": "/Game/UI/Activity/ActivityBG/Tex_UI_Activity_PopupBG5.Tex_UI_Activity_PopupBG5"
+      },
+      "BG_LOGIN": {
+        "PictureTexture": "/Game/UI/Activity/ActivityBG/Tex_UI_Activity_ActivityLoginBG1.Tex_UI_Activity_ActivityLoginBG1"
+      },
+      "BG_ORLAN": {
+        "PictureTexture": "/Game/UI/Activity/ActivityBG/Tex_UI_Activity_ActivityLoginBG2.Tex_UI_Activity_ActivityLoginBG2"
+      },
+      "BG_MIDWAY": {
+        "PictureTexture": "/Game/UI/Activity/ActivityBG/Tex_UI_Activity_ActivityLoginBG3.Tex_UI_Activity_ActivityLoginBG3"
+      },
+      "BG_01": {
+        "PictureTexture": "/Game/UI/Activity/ActivityBG/Tex_UI_Activity_AnnouncementBG.Tex_UI_Activity_AnnouncementBG"
+      },
+      "BG_SOLARFARM": {
+        "PictureTexture": "/Game/UI/Activity/ActivityBG/Tex_UI_Activity_LimitedTimeBG.Tex_UI_Activity_LimitedTimeBG"
+      },
+      "BG_EARTH": {
+        "PictureTexture": "/Game/UI/Activity/ActivityBG/Tex_UI_Activity_LoginActivityBG.Tex_UI_Activity_LoginActivityBG"
+      },
+      "BG_PioneerX": {
+        "PictureTexture": "/Game/UI/Activity/ActivityBG/Tex_UI_Activity_PioneerX.Tex_UI_Activity_PioneerX"
+      }
+    }
+  }
+]

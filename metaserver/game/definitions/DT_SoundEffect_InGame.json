@@ -1,0 +1,420 @@
+[
+  {
+    "Type": "DataTable",
+    "Name": "DT_SoundEffect_InGame",
+    "Class": "UScriptClass'DataTable'",
+    "Properties": {
+      "RowStruct": {
+        "ObjectName": "ScriptStruct'PBSoundEffect_InGame'",
+        "ObjectPath": "/Script/ProjectBoundary"
+      }
+    },
+    "Rows": {
+      "Catching_HookLaunching": {
+        "Sound": "/Game/Sounds/sfx/weapon/Skill/S_Skill_HookLaunching_Loop.S_Skill_HookLaunching_Loop"
+      },
+      "Catching_HookCaught": {
+        "Sound": "/Game/Sounds/sfx/weapon/Skill/S_Skill_HookCaught.S_Skill_HookCaught"
+      },
+      "Catching_HookSnapping": {
+        "Sound": "/Game/Sounds/sfx/weapon/Skill/S_Skill_HookSnapping_Loop.S_Skill_HookSnapping_Loop"
+      },
+      "Catching_HookRecycling": {
+        "Sound": "/Game/Sounds/sfx/weapon/Skill/S_Skill_HookRecycling_Loop.S_Skill_HookRecycling_Loop"
+      },
+      "Catching_HookReset": {
+        "Sound": "/Game/Sounds/sfx/weapon/Skill/S_Skill_HookReset.S_Skill_HookReset"
+      },
+      "LeftArm_Deploying": {
+        "Sound": "/Game/Sounds/sfx/weapon/MechArm/S_MechArm_Deploying_Left.S_MechArm_Deploying_Left"
+      },
+      "LeftArm_Deployed": {
+        "Sound": "/Game/Sounds/sfx/weapon/MechArm/S_MechArm_Deployed_Left.S_MechArm_Deployed_Left"
+      },
+      "LeftArm_Undeploying": {
+        "Sound": "/Game/Sounds/sfx/weapon/MechArm/S_MechArm_Deploying_Left.S_MechArm_Deploying_Left"
+      },
+      "LeftArm_Undeployed": {
+        "Sound": "/Game/Sounds/sfx/weapon/MechArm/S_MechArm_Deployed_Left.S_MechArm_Deployed_Left"
+      },
+      "RightArm_Deploying": {
+        "Sound": "/Game/Sounds/sfx/weapon/MechArm/S_MechArm_Deploying_Right.S_MechArm_Deploying_Right"
+      },
+      "RightArm_Deployed": {
+        "Sound": "/Game/Sounds/sfx/weapon/MechArm/S_MechArm_Deployed_Right.S_MechArm_Deployed_Right"
+      },
+      "RightArm_Undeploying": {
+        "Sound": "/Game/Sounds/sfx/weapon/MechArm/S_MechArm_Deploying_Right.S_MechArm_Deploying_Right"
+      },
+      "RightArm_Undeployed": {
+        "Sound": "/Game/Sounds/sfx/weapon/MechArm/S_MechArm_Deployed_Right.S_MechArm_Deployed_Right"
+      },
+      "RayGrenadeFire_1P": {
+        "Sound": "/Game/Sounds/sfx/weapon/Launcher/S_Launcher_RayGrenade_Fire_1P.S_Launcher_RayGrenade_Fire_1P"
+      },
+      "RayGrenadeFire_3P": {
+        "Sound": "/Game/Sounds/sfx/weapon/Launcher/S_Launcher_RayGrenade_Fire_3P.S_Launcher_RayGrenade_Fire_3P"
+      },
+      "RayEMPFire_1P": {
+        "Sound": "/Game/Sounds/sfx/weapon/Launcher/S_Launcher_RayGrenade_Fire_1P.S_Launcher_RayGrenade_Fire_1P"
+      },
+      "RayEMPFire_3P": {
+        "Sound": "/Game/Sounds/sfx/weapon/Launcher/S_Launcher_RayGrenade_Fire_3P.S_Launcher_RayGrenade_Fire_3P"
+      },
+      "AutoCannonFire_1P": {
+        "Sound": "/Game/Sounds/sfx/weapon/Launcher/S_Launcher_AutoCannon_Fire_1P.S_Launcher_AutoCannon_Fire_1P"
+      },
+      "AutoCannonFire_3P": {
+        "Sound": "/Game/Sounds/sfx/weapon/Launcher/S_Launcher_AutoCannon_Fire_3P.S_Launcher_AutoCannon_Fire_3P"
+      },
+      "AutoMissileFire_1P": {
+        "Sound": "/Game/Sounds/sfx/weapon/Launcher/S_Launcher_AutoMissile_Fire_1P.S_Launcher_AutoMissile_Fire_1P"
+      },
+      "AutoMissileFire_3P": {
+        "Sound": "/Game/Sounds/sfx/weapon/Launcher/S_Launcher_AutoMissile_Fire_3P.S_Launcher_AutoMissile_Fire_3P"
+      },
+      "HomingMissileFire_1P": {
+        "Sound": "/Game/Sounds/sfx/weapon/Launcher/S_Launcher_HomingMissile_Fire_1P.S_Launcher_HomingMissile_Fire_1P"
+      },
+      "HomingMissileFire_3P": {
+        "Sound": "/Game/Sounds/sfx/weapon/Launcher/S_Launcher_HomingMissile_Fire_3P.S_Launcher_HomingMissile_Fire_3P"
+      },
+      "SmokeGrenadeFire_1P": {
+        "Sound": "/Game/Sounds/sfx/weapon/Launcher/S_Launcher_SmokeGrenade_Fire_1P.S_Launcher_SmokeGrenade_Fire_1P"
+      },
+      "SmokeGrenadeFire_3P": {
+        "Sound": "/Game/Sounds/sfx/weapon/Launcher/S_Launcher_SmokeGrenade_Fire_3P.S_Launcher_SmokeGrenade_Fire_3P"
+      },
+      "MiniGunStartFire_1P_Left": {
+        "Sound": "/Game/Sounds/sfx/weapon/Launcher/S_Launcher_MiniGun_StartFire_1P_Left.S_Launcher_MiniGun_StartFire_1P_Left"
+      },
+      "MiniGunStartFire_1P_Right": {
+        "Sound": "/Game/Sounds/sfx/weapon/Launcher/S_Launcher_MiniGun_StartFire_1P_Right.S_Launcher_MiniGun_StartFire_1P_Right"
+      },
+      "MiniGunStartFire_3P_Left": {
+        "Sound": "/Game/Sounds/sfx/weapon/Launcher/S_Launcher_MiniGun_StartFire_3P_Left.S_Launcher_MiniGun_StartFire_3P_Left"
+      },
+      "MiniGunStartFire_3P_Right": {
+        "Sound": "/Game/Sounds/sfx/weapon/Launcher/S_Launcher_MiniGun_StartFire_3P_Right.S_Launcher_MiniGun_StartFire_3P_Right"
+      },
+      "MiniGunEndFire_1P_Left": {
+        "Sound": "/Game/Sounds/sfx/weapon/Launcher/S_Launcher_MiniGun_EndFire_1P_Left.S_Launcher_MiniGun_EndFire_1P_Left"
+      },
+      "MiniGunEndFire_1P_Right": {
+        "Sound": "/Game/Sounds/sfx/weapon/Launcher/S_Launcher_MiniGun_EndFire_1P_Right.S_Launcher_MiniGun_EndFire_1P_Right"
+      },
+      "MiniGunEndFire_3P_Left": {
+        "Sound": "/Game/Sounds/sfx/weapon/Launcher/S_Launcher_MiniGun_EndFire_3P_Left.S_Launcher_MiniGun_EndFire_3P_Left"
+      },
+      "MiniGunEndFire_3P_Right": {
+        "Sound": "/Game/Sounds/sfx/weapon/Launcher/S_Launcher_MiniGun_EndFire_3P_Right.S_Launcher_MiniGun_EndFire_3P_Right"
+      },
+      "SensorFire1P": {
+        "Sound": "/Game/Sounds/sfx/weapon/Launcher/S_Launcher_Sensor_Fire_1P.S_Launcher_Sensor_Fire_1P"
+      },
+      "SensorFire3P": {
+        "Sound": "/Game/Sounds/sfx/weapon/Launcher/S_Launcher_Sensor_Fire_3P.S_Launcher_Sensor_Fire_3P"
+      },
+      "RadialDamage": {
+        "Sound": "/Game/Sounds/sfx/weapon/Launcher/S_Launcher_BeHit_Explosion.S_Launcher_BeHit_Explosion"
+      },
+      "KnifeHit_Pawn": {
+        "Sound": "/Game/Sounds/sfx/weapon/Melee/S_Melee_Knife_Hit_Flesh.S_Melee_Knife_Hit_Flesh"
+      },
+      "KnifeHit_Polymer": {
+        "Sound": "/Game/Sounds/sfx/weapon/Melee/S_Melee_Knife_Hit_Panel.S_Melee_Knife_Hit_Panel"
+      },
+      "KnifeHit_Metal": {
+        "Sound": "/Game/Sounds/sfx/weapon/Melee/S_Melee_Knife_Hit_Metal.S_Melee_Knife_Hit_Metal"
+      },
+      "KnifeHit_Concrete": {
+        "Sound": "/Game/Sounds/sfx/weapon/Melee/S_Melee_Knife_Hit_Metal.S_Melee_Knife_Hit_Metal"
+      },
+      "KnifeHit_Cloth": {
+        "Sound": "/Game/Sounds/sfx/weapon/Melee/S_Melee_Knife_Hit_Clothes.S_Melee_Knife_Hit_Clothes"
+      },
+      "KnifeHit_ClothAndMetal": {
+        "Sound": "/Game/Sounds/sfx/weapon/Melee/S_Melee_Knife_Hit_Clothes.S_Melee_Knife_Hit_Clothes"
+      },
+      "KnifeHit_Panel": {
+        "Sound": "/Game/Sounds/sfx/weapon/Melee/S_Melee_Knife_Hit_Panel.S_Melee_Knife_Hit_Panel"
+      },
+      "KnifeHit_Ammor": {
+        "Sound": "/Game/Sounds/sfx/weapon/Melee/S_Melee_Knife_Hit_Metal.S_Melee_Knife_Hit_Metal"
+      },
+      "KnifeHit_Default": {
+        "Sound": "/Game/Sounds/sfx/weapon/Melee/S_Melee_Knife_Hit_Metal.S_Melee_Knife_Hit_Metal"
+      },
+      "HammerHit_Pawn": {
+        "Sound": "/Game/Sounds/sfx/weapon/Melee/S_Melee_Hammer_Hit_Flesh.S_Melee_Hammer_Hit_Flesh"
+      },
+      "HammerHit_Polymer": {
+        "Sound": "/Game/Sounds/sfx/weapon/Melee/S_Melee_Hammer_Hit_Panel.S_Melee_Hammer_Hit_Panel"
+      },
+      "HammerHit_Metal": {
+        "Sound": "/Game/Sounds/sfx/weapon/Melee/S_Melee_Hammer_Hit_Metal.S_Melee_Hammer_Hit_Metal"
+      },
+      "HammerHit_Concrete": {
+        "Sound": "/Game/Sounds/sfx/weapon/Melee/S_Melee_Hammer_Hit_Metal.S_Melee_Hammer_Hit_Metal"
+      },
+      "HammerHit_Cloth": {
+        "Sound": "/Game/Sounds/sfx/weapon/Melee/S_Melee_Hammer_Hit_Clothes.S_Melee_Hammer_Hit_Clothes"
+      },
+      "HammerHit_ClothAndMetal": {
+        "Sound": "/Game/Sounds/sfx/weapon/Melee/S_Melee_Hammer_Hit_Clothes.S_Melee_Hammer_Hit_Clothes"
+      },
+      "HammerHit_Panel": {
+        "Sound": "/Game/Sounds/sfx/weapon/Melee/S_Melee_Hammer_Hit_Panel.S_Melee_Hammer_Hit_Panel"
+      },
+      "HammerHit_Ammor": {
+        "Sound": "/Game/Sounds/sfx/weapon/Melee/S_Melee_Hammer_Hit_Metal.S_Melee_Hammer_Hit_Metal"
+      },
+      "HammerHit_Default": {
+        "Sound": "/Game/Sounds/sfx/weapon/Melee/S_Melee_Hammer_Hit_Metal.S_Melee_Hammer_Hit_Metal"
+      },
+      "ShieldHit_Pawn": {
+        "Sound": "/Game/Sounds/sfx/weapon/Melee/S_Melee_Shield_Hit_Flesh.S_Melee_Shield_Hit_Flesh"
+      },
+      "ShieldHit_Polymer": {
+        "Sound": "/Game/Sounds/sfx/weapon/Melee/S_Melee_Shield_Hit_Panel.S_Melee_Shield_Hit_Panel"
+      },
+      "ShieldHit_Metal": {
+        "Sound": "/Game/Sounds/sfx/weapon/Melee/S_Melee_Shield_Hit_Metal.S_Melee_Shield_Hit_Metal"
+      },
+      "ShieldHit_Concrete": {
+        "Sound": "/Game/Sounds/sfx/weapon/Melee/S_Melee_Shield_Hit_Metal.S_Melee_Shield_Hit_Metal"
+      },
+      "ShieldHit_Cloth": {
+        "Sound": "/Game/Sounds/sfx/weapon/Melee/S_Melee_Shield_Hit_Clothes.S_Melee_Shield_Hit_Clothes"
+      },
+      "ShieldHit_ClothAndMetal": {
+        "Sound": "/Game/Sounds/sfx/weapon/Melee/S_Melee_Shield_Hit_Clothes.S_Melee_Shield_Hit_Clothes"
+      },
+      "ShieldHit_Panel": {
+        "Sound": "/Game/Sounds/sfx/weapon/Melee/S_Melee_Shield_Hit_Panel.S_Melee_Shield_Hit_Panel"
+      },
+      "ShieldHit_Armor": {
+        "Sound": "/Game/Sounds/sfx/weapon/Melee/S_Melee_Shield_Hit_Metal.S_Melee_Shield_Hit_Metal"
+      },
+      "ShieldHit_Default": {
+        "Sound": "/Game/Sounds/sfx/weapon/Melee/S_Melee_Shield_Hit_Metal.S_Melee_Shield_Hit_Metal"
+      },
+      "BulletHit_Backpack": {
+        "Sound": "/Game/Sounds/sfx/Item/BulletHit/a_S_Item_BulletHit_BackPack.a_S_Item_BulletHit_BackPack"
+      },
+      "SmokeObscureVolume": {
+        "Sound": "/Game/Sounds/sfx/weapon/Launcher/S_Launcher_SmokeObscure_Loop.S_Launcher_SmokeObscure_Loop"
+      },
+      "ProcPlaneBroken": {
+        "Sound": "/Game/Sounds/sfx/Item/Broken/S_Scene_PlaneBroken.S_Scene_PlaneBroken"
+      },
+      "MarkActorSpawn": {
+        "Sound": "/Game/Sounds/sfx/UI/Fight/S_UI_MarkEnemy.S_UI_MarkEnemy"
+      },
+      "BrakeActivate": {
+        "Sound": "/Game/Sounds/sfx/weapon/Skill/S_Skill_Brake_Activate.S_Skill_Brake_Activate"
+      },
+      "BrakeDeactivate": {
+        "Sound": "/Game/Sounds/sfx/weapon/Skill/S_Skill_Brake_Deactivate.S_Skill_Brake_Deactivate"
+      },
+      "RayGrenadelDeploy_Left": {
+        "Sound": "/Game/Sounds/sfx/weapon/Launcher/S_Launcher_RayGrenade_Deploy_Left.S_Launcher_RayGrenade_Deploy_Left"
+      },
+      "RayGrenadelDeploy_Right": {
+        "Sound": "/Game/Sounds/sfx/weapon/Launcher/S_Launcher_RayGrenade_Deploy_Right.S_Launcher_RayGrenade_Deploy_Right"
+      },
+      "RayGrenadelUndeploy_Left": {
+        "Sound": "/Game/Sounds/sfx/weapon/Launcher/S_Launcher_RayGrenade_Undeploy_Left.S_Launcher_RayGrenade_Undeploy_Left"
+      },
+      "RayGrenadelUndeploy_Right": {
+        "Sound": "/Game/Sounds/sfx/weapon/Launcher/S_Launcher_RayGrenade_Undeploy_Right.S_Launcher_RayGrenade_Undeploy_Right"
+      },
+      "RayEMPDeploy_Left": {
+        "Sound": "/Game/Sounds/sfx/weapon/Launcher/S_Launcher_RayGrenade_Deploy_Left.S_Launcher_RayGrenade_Deploy_Left"
+      },
+      "RayEMPDeploy_Right": {
+        "Sound": "/Game/Sounds/sfx/weapon/Launcher/S_Launcher_RayGrenade_Deploy_Right.S_Launcher_RayGrenade_Deploy_Right"
+      },
+      "RayEMPUndeploy_Left": {
+        "Sound": "/Game/Sounds/sfx/weapon/Launcher/S_Launcher_RayGrenade_Undeploy_Left.S_Launcher_RayGrenade_Undeploy_Left"
+      },
+      "RayEMPUndeploy_Right": {
+        "Sound": "/Game/Sounds/sfx/weapon/Launcher/S_Launcher_RayGrenade_Undeploy_Right.S_Launcher_RayGrenade_Undeploy_Right"
+      },
+      "AutoCannonDeploy_Left": {
+        "Sound": "/Game/Sounds/sfx/weapon/Launcher/S_Launcher_AutoCannon_Deploy_Left.S_Launcher_AutoCannon_Deploy_Left"
+      },
+      "AutoCannonDeploy_Right": {
+        "Sound": "/Game/Sounds/sfx/weapon/Launcher/S_Launcher_AutoCannon_Deploy_Right.S_Launcher_AutoCannon_Deploy_Right"
+      },
+      "AutoCannonUndeploy_Left": {
+        "Sound": "/Game/Sounds/sfx/weapon/Launcher/S_Launcher_AutoCannon_Undeploy_Left.S_Launcher_AutoCannon_Undeploy_Left"
+      },
+      "AutoCannonUndeploy_Right": {
+        "Sound": "/Game/Sounds/sfx/weapon/Launcher/S_Launcher_AutoCannon_Undeploy_Right.S_Launcher_AutoCannon_Undeploy_Right"
+      },
+      "AutoMissileDeploy_Left": {
+        "Sound": "/Game/Sounds/sfx/weapon/Launcher/S_Launcher_AutoMissile_Deploy_Left.S_Launcher_AutoMissile_Deploy_Left"
+      },
+      "AutoMissileDeploy_Right": {
+        "Sound": "/Game/Sounds/sfx/weapon/Launcher/S_Launcher_AutoMissile_Deploy_Right.S_Launcher_AutoMissile_Deploy_Right"
+      },
+      "AutoMissileUndeploy_Left": {
+        "Sound": "/Game/Sounds/sfx/weapon/Launcher/S_Launcher_AutoMissile_Undeploy_Left.S_Launcher_AutoMissile_Undeploy_Left"
+      },
+      "AutoMissileUndeploy_Right": {
+        "Sound": "/Game/Sounds/sfx/weapon/Launcher/S_Launcher_AutoMissile_Undeploy_Right.S_Launcher_AutoMissile_Undeploy_Right"
+      },
+      "HomingMissileDeploy_Left": {
+        "Sound": "/Game/Sounds/sfx/weapon/Launcher/S_Launcher_HomingMissile_Deploy_Left.S_Launcher_HomingMissile_Deploy_Left"
+      },
+      "HomingMissileDeploy_Right": {
+        "Sound": "/Game/Sounds/sfx/weapon/Launcher/S_Launcher_HomingMissile_Deploy_Right.S_Launcher_HomingMissile_Deploy_Right"
+      },
+      "HomingMissileUndeploy_Left": {
+        "Sound": "/Game/Sounds/sfx/weapon/Launcher/S_Launcher_HomingMissile_Undeploy_Left.S_Launcher_HomingMissile_Undeploy_Left"
+      },
+      "HomingMissileUndeploy_Right": {
+        "Sound": "/Game/Sounds/sfx/weapon/Launcher/S_Launcher_HomingMissile_Undeploy_Right.S_Launcher_HomingMissile_Undeploy_Right"
+      },
+      "SmokeGrenadelDeploy_Left": {
+        "Sound": "/Game/Sounds/sfx/weapon/Launcher/S_Launcher_SmokeGrenade_Deploy_Left.S_Launcher_SmokeGrenade_Deploy_Left"
+      },
+      "SmokeGrenadelDeploy_Right": {
+        "Sound": "/Game/Sounds/sfx/weapon/Launcher/S_Launcher_SmokeGrenade_Deploy_Right.S_Launcher_SmokeGrenade_Deploy_Right"
+      },
+      "SmokeGrenadelUndeploy_Left": {
+        "Sound": "/Game/Sounds/sfx/weapon/Launcher/S_Launcher_SmokeGrenade_Undeploy_Left.S_Launcher_SmokeGrenade_Undeploy_Left"
+      },
+      "SmokeGrenadelUndeploy_Right": {
+        "Sound": "/Game/Sounds/sfx/weapon/Launcher/S_Launcher_SmokeGrenade_Undeploy_Right.S_Launcher_SmokeGrenade_Undeploy_Right"
+      },
+      "MiniGunDeploy_Left": {
+        "Sound": "/Game/Sounds/sfx/weapon/Launcher/S_Launcher_MiniGun_Deploy_Left.S_Launcher_MiniGun_Deploy_Left"
+      },
+      "MiniGunDeploy_Right": {
+        "Sound": "/Game/Sounds/sfx/weapon/Launcher/S_Launcher_MiniGun_Deploy_Right.S_Launcher_MiniGun_Deploy_Right"
+      },
+      "MiniGunUndeploy_Left": {
+        "Sound": "/Game/Sounds/sfx/weapon/Launcher/S_Launcher_MiniGun_Undeploy_Left.S_Launcher_MiniGun_Undeploy_Left"
+      },
+      "MiniGunUndeploy_Right": {
+        "Sound": "/Game/Sounds/sfx/weapon/Launcher/S_Launcher_MiniGun_Undeploy_Right.S_Launcher_MiniGun_Undeploy_Right"
+      },
+      "SensorDeploy_Left": {
+        "Sound": "/Game/Sounds/sfx/weapon/Launcher/S_Launcher_Sensor_Deploy_Left.S_Launcher_Sensor_Deploy_Left"
+      },
+      "SensorDeploy_Right": {
+        "Sound": "/Game/Sounds/sfx/weapon/Launcher/S_Launcher_Sensor_Deploy_Right.S_Launcher_Sensor_Deploy_Right"
+      },
+      "SensorUndeploy_Left": {
+        "Sound": "/Game/Sounds/sfx/weapon/Launcher/S_Launcher_Sensor_Undeploy_Left.S_Launcher_Sensor_Undeploy_Left"
+      },
+      "SensorUndeploy_Right": {
+        "Sound": "/Game/Sounds/sfx/weapon/Launcher/S_Launcher_Sensor_Undeploy_Right.S_Launcher_Sensor_Undeploy_Right"
+      },
+      "Catching_HookShootOut": {
+        "Sound": "/Game/Sounds/sfx/weapon/Skill/S_Skill_HookShootOut.S_Skill_HookShootOut"
+      },
+      "GasLeak": {
+        "Sound": "/Game/Sounds/sfx/Item/JetBucket/S_Item_Jet_Hit_Gas.S_Item_Jet_Hit_Gas"
+      },
+      "BlowTankBeHit": {
+        "Sound": "/Game/Sounds/sfx/Item/JetBucket/S_Item_Jet_Hit_Close.S_Item_Jet_Hit_Close"
+      },
+      "BlowTankExplode": {
+        "Sound": "/Game/Sounds/sfx/Item/JetBucket/S_Item_Jet_Explosion.S_Item_Jet_Explosion"
+      },
+      "SmokeTankBeHit": {
+        "Sound": "/Game/Sounds/sfx/Item/SmokeBucket/S_Item_Smoke_Hit.S_Item_Smoke_Hit"
+      },
+      "SmokeTankExplode": {
+        "Sound": "/Game/Sounds/sfx/Item/SmokeBucket/S_Item_Smoke_Explosion.S_Item_Smoke_Explosion"
+      },
+      "EMPTankElectricity": {
+        "Sound": "/Game/Sounds/sfx/Item/EMPBucket/S_Item_EMP_Noise_Loop.S_Item_EMP_Noise_Loop"
+      },
+      "EMPTankBeHit": {
+        "Sound": "/Game/Sounds/sfx/Item/EMPBucket/S_Item_EMP_Behit.S_Item_EMP_Behit"
+      },
+      "EMPTankExplode": {
+        "Sound": "/Game/Sounds/sfx/Item/EMPBucket/S_Item_EMP_Explosion.S_Item_EMP_Explosion"
+      },
+      "FoemTankBeHit": {
+        "Sound": "/Game/Sounds/sfx/Item/FoamBucket/S_Item_Foaming_Hit.S_Item_Foaming_Hit"
+      },
+      "FoemTankExplode": {
+        "Sound": "/Game/Sounds/sfx/Item/FoamBucket/S_Item_Foaming_Explosion.S_Item_Foaming_Explosion"
+      },
+      "FoemBeHit": {
+        "Sound": "/Game/Sounds/sfx/Item/FoamBucket/S_Item_Foaming_Bullet_Hit.S_Item_Foaming_Bullet_Hit"
+      },
+      "ExpressTransitStart": {
+        "Sound": "/Game/Sounds/sfx/Item/Slideway/S_Item_Slideway_Start.S_Item_Slideway_Start"
+      },
+      "ExpressTransitLoop": {
+        "Sound": "/Game/Sounds/sfx/Item/Slideway/S_Item_Slideway_Loop.S_Item_Slideway_Loop"
+      },
+      "ExpressTransitEnd": {
+        "Sound": "/Game/Sounds/sfx/Item/Slideway/S_Item_Slideway_End.S_Item_Slideway_End"
+      },
+      "AirLock_Blow": {
+        "Sound": "/Game/Sounds/sfx/Item/AirLock/S_Item_AirLock_DoorOpen.S_Item_AirLock_DoorOpen"
+      },
+      "AirLock_Seal": {
+        "Sound": "/Game/Sounds/sfx/Item/AirLock/S_Item_AirLock_DoorSeal.S_Item_AirLock_DoorSeal"
+      },
+      "AirLock_HatchBeHit": {
+        "Sound": "/Game/Sounds/sfx/Item/AirLock/S_Item_Hatch_Hit.S_Item_Hatch_Hit"
+      },
+      "AirLock_Environmental": {
+        "Sound": "/Game/Sounds/sfx/Item/AirLock/S_Item_AirLock_DoorSeal_Amb.S_Item_AirLock_DoorSeal_Amb"
+      },
+      "MicroMeteoriteImpact": {
+        "Sound": "/Game/Sounds/sfx/Item/Meteorite/S_Item_Behit_Meteorite.S_Item_Behit_Meteorite"
+      },
+      "ArmorBreak": {
+        "Sound": "/Game/Sounds/sfx/Character/S_Player_BeHit_ArmorBreak.S_Player_BeHit_ArmorBreak"
+      },
+      "CharacterDestroyed": {
+        "Sound": "/Game/Sounds/sfx/player/DeadBlast/S_Player_Dead_Blast.S_Player_Dead_Blast"
+      },
+      "Open_DoubleDoor_01": {
+        "Sound": "/Game/Sounds/sfx/Item/Door/S_Item_DoubleDoor_Open.S_Item_DoubleDoor_Open"
+      },
+      "Close_DoubleDoor_01": {
+        "Sound": "/Game/Sounds/sfx/Item/Door/S_Item_DoubleDoor_Close.S_Item_DoubleDoor_Close"
+      },
+      "Open_SingleDoor_01": {
+        "Sound": "/Game/Sounds/sfx/Item/Door/S_Item_RectangleDoor_Open.S_Item_RectangleDoor_Open"
+      },
+      "Close_SingleDoor_01": {
+        "Sound": "/Game/Sounds/sfx/Item/Door/S_Item_RectangleDoor_Close.S_Item_RectangleDoor_Close"
+      },
+      "Open_SingleDoor_02": {
+        "Sound": "/Game/Sounds/sfx/Item/Door/S_Item_CircularDoor_Open.S_Item_CircularDoor_Open"
+      },
+      "Close_SingleDoor_02": {
+        "Sound": "/Game/Sounds/sfx/Item/Door/S_Item_CircularDoor_Close.S_Item_CircularDoor_Close"
+      },
+      "ObserveNoise": {
+        "Sound": "/Game/Sounds/sfx/AMB/S_Amb_Behitdown_Noise.S_Amb_Behitdown_Noise"
+      },
+      "BeHitDown_Purge": {
+        "Sound": "/Game/Sounds/sfx/UI/Fight/S_UI_CharDown.S_UI_CharDown"
+      },
+      "BeKilled_Purge": {
+        "Sound": "/Game/Sounds/sfx/UI/Fight/S_UI_CharDie.S_UI_CharDie"
+      },
+      "BeRescued_Purge": {
+        "Sound": "/Game/Sounds/sfx/UI/Fight/S_UI_CharRescued.S_UI_CharRescued"
+      },
+      "PodCoolDownWarning": {
+        "Sound": "/Game/Sounds/sfx/UI/HUD/S_UI_HUD_CoolingAlarm.S_UI_HUD_CoolingAlarm"
+      },
+      "PodDisable": {
+        "Sound": "/Game/Sounds/sfx/UI/HUD/S_UI_HUD_DisableAlarm.S_UI_HUD_DisableAlarm"
+      }
+    }
+  }
+]

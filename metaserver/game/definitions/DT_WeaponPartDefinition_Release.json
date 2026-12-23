@@ -1,0 +1,1300 @@
+[
+  {
+    "Type": "DataTable",
+    "Name": "DT_WeaponPartDefinition_Release",
+    "Class": "UScriptClass'DataTable'",
+    "Properties": {
+      "RowStruct": {
+        "ObjectName": "ScriptStruct'PBWeaponPartDefinitionRow'",
+        "ObjectPath": "/Script/ProjectBoundary"
+      }
+    },
+    "Rows": {
+      "MZL-NULL": {
+        "CustomScope": "(SkinScope=,OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/MZL/GSW_AR_MZL_STD.GSW_AR_MZL_STD_C"
+      },
+      "MZL-STD": {
+        "CustomScope": "(SkinScope=,OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/MZL/GSW_AR_MZL_STD.GSW_AR_MZL_STD_C"
+      },
+      "MZL-FLASHHIDER": {
+        "CustomScope": "(SkinScope=,OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/MZL/GSW_AR_MZL_STD.GSW_AR_MZL_STD_C"
+      },
+      "MZL-BRAKE": {
+        "CustomScope": "(SkinScope=,OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/MZL/GSW_AR_MZL_STD.GSW_AR_MZL_STD_C"
+      },
+      "MZL-COMPENSATOR": {
+        "CustomScope": "(SkinScope=,OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/MZL/GSW_AR_MZL_STD.GSW_AR_MZL_STD_C"
+      },
+      "MZL-CHOKE": {
+        "CustomScope": "(SkinScope=,OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/MZL/GSW_AR_MZL_STD.GSW_AR_MZL_STD_C"
+      },
+      "MZL-STD-H": {
+        "CustomScope": "(SkinScope=,OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/MZL/GSW_AR_MZL_STD.GSW_AR_MZL_STD_C"
+      },
+      "MZL-FLASHHIDER-H": {
+        "CustomScope": "(SkinScope=,OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/MZL/GSW_AR_MZL_STD.GSW_AR_MZL_STD_C"
+      },
+      "MZL-BRAKE-H": {
+        "CustomScope": "(SkinScope=,OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/MZL/GSW_AR_MZL_STD.GSW_AR_MZL_STD_C"
+      },
+      "MZL-COMPENSATOR-H": {
+        "CustomScope": "(SkinScope=,OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/MZL/GSW_AR_MZL_STD.GSW_AR_MZL_STD_C"
+      },
+      "MZL-SUPPRESSOR": {
+        "CustomScope": "(SkinScope=,OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/MZL/GSW_AR_MZL_STD.GSW_AR_MZL_STD_C"
+      },
+      "MZL-SUPPRESSOR-PSR": {
+        "CustomScope": "(SkinScope=,OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/MZL/GSW_AR_MZL_STD.GSW_AR_MZL_STD_C"
+      },
+      "MZL-SUPPRESSOR-H": {
+        "CustomScope": "(SkinScope=,OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/MZL/GSW_AR_MZL_STD.GSW_AR_MZL_STD_C"
+      },
+      "MZL-H-DUCKBILL": {
+        "CustomScope": "(SkinScope=,OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/MZL/GSW_AR_MZL_STD.GSW_AR_MZL_STD_C"
+      },
+      "MZL-V-DUCKBILL": {
+        "CustomScope": "(SkinScope=,OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/MZL/GSW_AR_MZL_STD.GSW_AR_MZL_STD_C"
+      },
+      "MZL-BRAKE-TP82": {
+        "CustomScope": "(SkinScope=,OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/MZL/GSW_AR_MZL_STD.GSW_AR_MZL_STD_C"
+      },
+      "MZL-V-DUCKBILL-TP82": {
+        "CustomScope": "(SkinScope=,OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/MZL/GSW_AR_MZL_STD.GSW_AR_MZL_STD_C"
+      },
+      "MZL-CHOKE-TP82": {
+        "CustomScope": "(SkinScope=,OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/MZL/GSW_AR_MZL_STD.GSW_AR_MZL_STD_C"
+      },
+      "MZL-FH-IAR": {
+        "CustomScope": "(SkinScope=,OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/MZL/GSW_AR_MZL_STD.GSW_AR_MZL_STD_C"
+      },
+      "MZL-BRAKE-IAR": {
+        "CustomScope": "(SkinScope=,OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/MZL/GSW_AR_MZL_STD.GSW_AR_MZL_STD_C"
+      },
+      "MZL-COMP-IAR": {
+        "CustomScope": "(SkinScope=,OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/MZL/GSW_AR_MZL_STD.GSW_AR_MZL_STD_C"
+      },
+      "BRL-AR-STD": {
+        "CustomScope": "(SkinScope=,OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/BRL/GSW_AR_BRL_STD.GSW_AR_BRL_STD_C"
+      },
+      "BRL-AR-SHORT": {
+        "CustomScope": "(SkinScope=,OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/BRL/GSW_AR_BRL_STD.GSW_AR_BRL_STD_C"
+      },
+      "BRL-AR-LONG": {
+        "CustomScope": "(SkinScope=,OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/BRL/GSW_AR_BRL_STD.GSW_AR_BRL_STD_C"
+      },
+      "BRL-AR-HEAVY": {
+        "CustomScope": "(SkinScope=,OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/BRL/GSW_AR_BRL_STD.GSW_AR_BRL_STD_C"
+      },
+      "BRL-DMR-STD": {
+        "CustomScope": "(SkinScope=,OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/BRL/GSW_AR_BRL_STD.GSW_AR_BRL_STD_C"
+      },
+      "BRL-DMR-SHORT": {
+        "CustomScope": "(SkinScope=,OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/BRL/GSW_AR_BRL_STD.GSW_AR_BRL_STD_C"
+      },
+      "BRL-DMR-LONG": {
+        "CustomScope": "(SkinScope=,OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/BRL/GSW_AR_BRL_STD.GSW_AR_BRL_STD_C"
+      },
+      "BRL-DMR-HEAVY": {
+        "CustomScope": "(SkinScope=,OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/BRL/GSW_AR_BRL_STD.GSW_AR_BRL_STD_C"
+      },
+      "BRL-SMG-STD": {
+        "CustomScope": "(SkinScope=,OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/BRL/GSW_AR_BRL_STD.GSW_AR_BRL_STD_C"
+      },
+      "BRL-SMG-SHORT": {
+        "CustomScope": "(SkinScope=,OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/BRL/GSW_AR_BRL_STD.GSW_AR_BRL_STD_C"
+      },
+      "BRL-SMG-LONG": {
+        "CustomScope": "(SkinScope=,OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/BRL/GSW_AR_BRL_STD.GSW_AR_BRL_STD_C"
+      },
+      "BRL-SG-LONG": {
+        "CustomScope": "(SkinScope=,OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/BRL/GSW_AR_BRL_STD.GSW_AR_BRL_STD_C"
+      },
+      "BRL-MG-STD": {
+        "CustomScope": "(SkinScope=,OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/BRL/GSW_AR_BRL_STD.GSW_AR_BRL_STD_C"
+      },
+      "BRL-PSR-STD": {
+        "CustomScope": "(SkinScope=,OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/BRL/GSW_AR_BRL_STD.GSW_AR_BRL_STD_C"
+      },
+      "BRL-PSR-SHORT": {
+        "CustomScope": "(SkinScope=,OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/BRL/GSW_AR_BRL_STD.GSW_AR_BRL_STD_C"
+      },
+      "BRL-PSR-LONG": {
+        "CustomScope": "(SkinScope=,OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/BRL/GSW_AR_BRL_STD.GSW_AR_BRL_STD_C"
+      },
+      "BRL-AMR-STD": {
+        "CustomScope": "(SkinScope=,OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/BRL/GSW_AR_BRL_STD.GSW_AR_BRL_STD_C"
+      },
+      "BRL-AMR-SHORT": {
+        "CustomScope": "(SkinScope=,OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/BRL/GSW_AR_BRL_STD.GSW_AR_BRL_STD_C"
+      },
+      "BRL-PCC-STD": {
+        "CustomScope": "(SkinScope=,OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/BRL/GSW_AR_BRL_STD.GSW_AR_BRL_STD_C"
+      },
+      "BRL-PCC-SHORT": {
+        "CustomScope": "(SkinScope=,OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/BRL/GSW_AR_BRL_STD.GSW_AR_BRL_STD_C"
+      },
+      "BRL-MG-SHORT": {
+        "CustomScope": "(SkinScope=,OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/BRL/GSW_AR_BRL_STD.GSW_AR_BRL_STD_C"
+      },
+      "BRL-AR-LL": {
+        "CustomScope": "(SkinScope=(\"435003022000\",\"435003022001\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/BRL/GSW_AR_BRL_STD.GSW_AR_BRL_STD_C"
+      },
+      "BRL-PCC-SH": {
+        "CustomScope": "(SkinScope=(\"435003022000\",\"435003022001\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/BRL/GSW_AR_BRL_STD.GSW_AR_BRL_STD_C"
+      },
+      "BRL-PCC-LIGHT": {
+        "CustomScope": "(SkinScope=(\"435003022000\",\"435003022001\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/BRL/GSW_AR_BRL_STD.GSW_AR_BRL_STD_C"
+      },
+      "BRL-DMR-SH": {
+        "CustomScope": "(SkinScope=(\"435003022000\",\"435003022001\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/BRL/GSW_AR_BRL_STD.GSW_AR_BRL_STD_C"
+      },
+      "BRL-DMR-LIGHT": {
+        "CustomScope": "(SkinScope=(\"435003022000\",\"435003022001\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/BRL/GSW_AR_BRL_STD.GSW_AR_BRL_STD_C"
+      },
+      "BRL-MG-HEAVY": {
+        "CustomScope": "(SkinScope=(\"435003022000\",\"435003022001\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/BRL/GSW_AR_BRL_STD.GSW_AR_BRL_STD_C"
+      },
+      "BRL-MG-SH": {
+        "CustomScope": "(SkinScope=(\"435003022000\",\"435003022001\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/BRL/GSW_AR_BRL_STD.GSW_AR_BRL_STD_C"
+      },
+      "BRL-SG-SHORT": {
+        "CustomScope": "(SkinScope=(\"435003022000\",\"435003022001\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/BRL/GSW_AR_BRL_STD.GSW_AR_BRL_STD_C"
+      },
+      "BRL-SG-MID": {
+        "CustomScope": "(SkinScope=(\"435003022000\",\"435003022001\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/BRL/GSW_AR_BRL_STD.GSW_AR_BRL_STD_C"
+      },
+      "BRL-AK-STD": {
+        "CustomScope": "(SkinScope=(\"PartOri\",\"435003022001\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/BRL/GSW_AR_BRL_STD.GSW_AR_BRL_STD_C"
+      },
+      "BRL-AK-SHORT": {
+        "CustomScope": "(SkinScope=(\"PartOri\",\"435003022001\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/BRL/GSW_AR_BRL_STD.GSW_AR_BRL_STD_C"
+      },
+      "BRL-AK-LONG": {
+        "CustomScope": "(SkinScope=(\"PartOri\",\"435003022001\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/BRL/GSW_AR_BRL_STD.GSW_AR_BRL_STD_C"
+      },
+      "BRL-RPK-STD": {
+        "CustomScope": "(SkinScope=(\"435003022000\",\"435003022001\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/BRL/GSW_AR_BRL_STD.GSW_AR_BRL_STD_C"
+      },
+      "BRL-RPK-SHORT": {
+        "CustomScope": "(SkinScope=(\"435003022000\",\"435003022001\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/BRL/GSW_AR_BRL_STD.GSW_AR_BRL_STD_C"
+      },
+      "BRL-RPK-LONG": {
+        "CustomScope": "(SkinScope=(\"435003022000\",\"435003022001\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/BRL/GSW_AR_BRL_STD.GSW_AR_BRL_STD_C"
+      },
+      "BRL-RPK-AKLONG": {
+        "CustomScope": "(SkinScope=(\"PartOri\",\"435003022001\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/BRL/GSW_AR_BRL_STD.GSW_AR_BRL_STD_C"
+      },
+      "BRL-KP9-LONG": {
+        "CustomScope": "(SkinScope=(\"435003022000\",\"435003022001\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/BRL/GSW_AR_BRL_STD.GSW_AR_BRL_STD_C"
+      },
+      "BRL-IAR-HEAVY": {
+        "CustomScope": "(SkinScope=(\"435003022000\",\"435003022001\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/BRL/GSW_AR_BRL_STD.GSW_AR_BRL_STD_C"
+      },
+      "BRL-IAR-SH": {
+        "CustomScope": "(SkinScope=(\"435003022000\",\"435003022001\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/BRL/GSW_AR_BRL_STD.GSW_AR_BRL_STD_C"
+      },
+      "BRL-MOSIN-LONG": {
+        "CustomScope": "(SkinScope=(\"435003022000\",\"435003022001\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/BRL/GSW_AR_BRL_STD.GSW_AR_BRL_STD_C"
+      },
+      "BRL-MOSIN-STD": {
+        "CustomScope": "(SkinScope=(\"435003022000\",\"435003022001\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/BRL/GSW_AR_BRL_STD.GSW_AR_BRL_STD_C"
+      },
+      "BRL-MOSIN-SHORT": {
+        "CustomScope": "(SkinScope=(\"435003022000\",\"435003022001\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/BRL/GSW_AR_BRL_STD.GSW_AR_BRL_STD_C"
+      },
+      "BRL-KP9-STD": {
+        "CustomScope": "(SkinScope=(\"435003022000\",\"435003022001\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/BRL/GSW_AR_BRL_STD.GSW_AR_BRL_STD_C"
+      },
+      "BRL-KP9-SHORT": {
+        "CustomScope": "(SkinScope=(\"435003022000\",\"435003022001\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/BRL/GSW_AR_BRL_STD.GSW_AR_BRL_STD_C"
+      },
+      "BRL-BR-STD": {
+        "CustomScope": "(SkinScope=(\"435003022000\",\"435003022001\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/BRL/GSW_AR_BRL_STD.GSW_AR_BRL_STD_C"
+      },
+      "BRL-SVD-STD": {
+        "CustomScope": "(SkinScope=(\"435003022000\",\"435003022001\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/BRL/GSW_AR_BRL_STD.GSW_AR_BRL_STD_C"
+      },
+      "BRL-SVD-SHORT": {
+        "CustomScope": "(SkinScope=(\"435003022000\",\"435003022001\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/BRL/GSW_AR_BRL_STD.GSW_AR_BRL_STD_C"
+      },
+      "BRL-SAIGA-LONG": {
+        "CustomScope": "(SkinScope=(\"435003022000\",\"435003022001\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/BRL/GSW_AR_BRL_STD.GSW_AR_BRL_STD_C"
+      },
+      "BRL-SAIGA-MID": {
+        "CustomScope": "(SkinScope=(\"435003022000\",\"435003022001\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/BRL/GSW_AR_BRL_STD.GSW_AR_BRL_STD_C"
+      },
+      "BRL-SAIGA-SHORT": {
+        "CustomScope": "(SkinScope=(\"435003022000\",\"435003022001\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/BRL/GSW_AR_BRL_STD.GSW_AR_BRL_STD_C"
+      },
+      "BRL-TP82-SHORT": {
+        "CustomScope": "(SkinScope=(\"435003022000\",\"435003022001\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/BRL/GSW_AR_BRL_STD.GSW_AR_BRL_STD_C"
+      },
+      "BRL-TP82-STD": {
+        "CustomScope": "(SkinScope=(\"435003022000\",\"435003022001\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/BRL/GSW_AR_BRL_STD.GSW_AR_BRL_STD_C"
+      },
+      "BRL-TP82-HL": {
+        "CustomScope": "(SkinScope=(\"435003022000\",\"435003022001\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/BRL/GSW_AR_BRL_STD.GSW_AR_BRL_STD_C"
+      },
+      "BRL-PTRD-LONG": {
+        "CustomScope": "(SkinScope=(\"435003022000\",\"435003022001\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/BRL/GSW_AR_BRL_STD.GSW_AR_BRL_STD_C"
+      },
+      "BRL-PTRD-STD": {
+        "CustomScope": "(SkinScope=(\"435003022000\",\"435003022001\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/BRL/GSW_AR_BRL_STD.GSW_AR_BRL_STD_C"
+      },
+      "BRL-PTRD-SHORT": {
+        "CustomScope": "(SkinScope=(\"435003022000\",\"435003022001\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/BRL/GSW_AR_BRL_STD.GSW_AR_BRL_STD_C"
+      },
+      "HGD-STD": {
+        "CustomScope": "(SkinScope=(\"435004001000\",\"445004001001\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/HGD/GSW_AR_HGD_STD.GSW_AR_HGD_STD_C"
+      },
+      "HGD-LIGHT": {
+        "CustomScope": "(SkinScope=(\"435004001000\",\"445004001001\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/HGD/GSW_AR_HGD_STD.GSW_AR_HGD_STD_C"
+      },
+      "HGD-HEAVY": {
+        "CustomScope": "(SkinScope=(\"435004001000\",\"445004001001\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/HGD/GSW_AR_HGD_STD.GSW_AR_HGD_STD_C"
+      },
+      "HGD-HEAVY-W": {
+        "CustomScope": "(SkinScope=(\"435004001000\",\"445004001001\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/HGD/GSW_AR_HGD_STD.GSW_AR_HGD_STD_C"
+      },
+      "GRP-GSW-STD": {
+        "CustomScope": "(SkinScope=(\"435004001000\",\"445004001001\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/GRP/GSW_AR_GRP_AUTO.GSW_AR_GRP_AUTO_C"
+      },
+      "GRP-GSW-TAC": {
+        "CustomScope": "(SkinScope=(\"435004001000\",\"445004001001\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/GRP/GSW_AR_GRP_AUTO.GSW_AR_GRP_AUTO_C"
+      },
+      "GRP-AK-STD": {
+        "CustomScope": "(SkinScope=(\"PartOri\",\"445004001001\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/GRP/GSW_AR_GRP_AUTO.GSW_AR_GRP_AUTO_C"
+      },
+      "GRP-AK-TAC": {
+        "CustomScope": "(SkinScope=(\"PartOri\",\"445004001001\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/GRP/GSW_AR_GRP_AUTO.GSW_AR_GRP_AUTO_C"
+      },
+      "GRP-RPK-H": {
+        "CustomScope": "(SkinScope=(\"PartOri\",\"445004001001\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/GRP/GSW_AR_GRP_AUTO.GSW_AR_GRP_AUTO_C"
+      },
+      "GRP-RPK-TAC": {
+        "CustomScope": "(SkinScope=(\"PartOri\",\"445004001001\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/GRP/GSW_AR_GRP_AUTO.GSW_AR_GRP_AUTO_C"
+      },
+      "GRP-KP9-STD": {
+        "CustomScope": "(SkinScope=(\"PartOri\",\"445004001001\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/GRP/GSW_AR_GRP_AUTO.GSW_AR_GRP_AUTO_C"
+      },
+      "GRP-KP9-L": {
+        "CustomScope": "(SkinScope=(\"435004001000\",\"445004001001\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/GRP/GSW_AR_GRP_AUTO.GSW_AR_GRP_AUTO_C"
+      },
+      "GRP-MOSIN-STD": {
+        "CustomScope": "(SkinScope=(\"435004001000\",\"445004001001\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/GRP/GSW_AR_GRP_AUTO.GSW_AR_GRP_AUTO_C"
+      },
+      "GRP-MOSIN-HDM": {
+        "CustomScope": "(SkinScope=(\"435004001000\",\"445004001001\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/GRP/GSW_AR_GRP_AUTO.GSW_AR_GRP_AUTO_C"
+      },
+      "GRP-MOSIN-L": {
+        "CustomScope": "(SkinScope=(\"435004001000\",\"445004001001\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/GRP/GSW_AR_GRP_AUTO.GSW_AR_GRP_AUTO_C"
+      },
+      "GRP-APS-STD": {
+        "CustomScope": "(SkinScope=(\"435004001000\",\"445004001001\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/GRP/GSW_AR_GRP_AUTO.GSW_AR_GRP_AUTO_C"
+      },
+      "GRP-APS-TAC": {
+        "CustomScope": "(SkinScope=(\"435004001000\",\"445004001001\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/GRP/GSW_AR_GRP_AUTO.GSW_AR_GRP_AUTO_C"
+      },
+      "GRP-SVD-STD": {
+        "CustomScope": "(SkinScope=(\"435004001000\",\"445004001001\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/GRP/GSW_AR_GRP_AUTO.GSW_AR_GRP_AUTO_C"
+      },
+      "GRP-SVD-TAC": {
+        "CustomScope": "(SkinScope=(\"435004001000\",\"445004001001\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/GRP/GSW_AR_GRP_AUTO.GSW_AR_GRP_AUTO_C"
+      },
+      "GRP-SAIGA-STD": {
+        "CustomScope": "(SkinScope=(\"435004001000\",\"445004001001\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/GRP/GSW_AR_GRP_AUTO.GSW_AR_GRP_AUTO_C"
+      },
+      "GRP-SAIGA-TAC": {
+        "CustomScope": "(SkinScope=(\"435004001000\",\"445004001001\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/GRP/GSW_AR_GRP_AUTO.GSW_AR_GRP_AUTO_C"
+      },
+      "FRM-FULLAUTO": {
+        "CustomScope": "(SkinScope=(\"435004001000\",\"445004001001\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/URCVR/GSW_AR_URCVR_STD.GSW_AR_URCVR_STD_C"
+      },
+      "FRM-SEMI": {
+        "CustomScope": "(SkinScope=(\"435004001000\",\"445004001001\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/URCVR/GSW_AR_URCVR_STD.GSW_AR_URCVR_STD_C"
+      },
+      "FRM-BURST": {
+        "CustomScope": "(SkinScope=(\"435004001000\",\"445004001001\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/URCVR/GSW_AR_URCVR_STD.GSW_AR_URCVR_STD_C"
+      },
+      "FRM-AUTOBURST": {
+        "CustomScope": "(SkinScope=(\"435004001000\",\"445004001001\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/URCVR/GSW_AR_URCVR_STD.GSW_AR_URCVR_STD_C"
+      },
+      "FRM-METALSTORM": {
+        "CustomScope": "(SkinScope=(\"435004001000\",\"445004001001\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/URCVR/GSW_AR_URCVR_STD.GSW_AR_URCVR_STD_C"
+      },
+      "FRM-APS-SEMI": {
+        "CustomScope": "(SkinScope=(\"435004001000\",\"445004001001\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/URCVR/GSW_AR_URCVR_STD.GSW_AR_URCVR_STD_C"
+      },
+      "FRM-HG-FULLAUTO": {
+        "CustomScope": "(SkinScope=(\"435004001000\",\"445004001001\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/URCVR/GSW_AR_URCVR_STD.GSW_AR_URCVR_STD_C"
+      },
+      "FRM-HG-BURST": {
+        "CustomScope": "(SkinScope=(\"435004001000\",\"445004001001\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/URCVR/GSW_AR_URCVR_STD.GSW_AR_URCVR_STD_C"
+      },
+      "FRM-HG-AUTOBURST": {
+        "CustomScope": "(SkinScope=(\"435004001000\",\"445004001001\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/URCVR/GSW_AR_URCVR_STD.GSW_AR_URCVR_STD_C"
+      },
+      "FRM-CDP-AUTO": {
+        "CustomScope": "(SkinScope=(\"435004001000\",\"445004001001\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/URCVR/GSW_AR_URCVR_STD.GSW_AR_URCVR_STD_C"
+      },
+      "SGT-IRON-FI-MID": {
+        "CustomScope": "(SkinScope=,OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/SGTO/GSW_AR_SGTO_IS.GSW_AR_SGTO_IS_C"
+      },
+      "SGT-NITE-H": {
+        "CustomScope": "(SkinScope=,OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/SGTO/GSW_AR_SGTO_IS.GSW_AR_SGTO_IS_C"
+      },
+      "SGT-NITE": {
+        "CustomScope": "(SkinScope=,OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/SGTO/GSW_AR_SGTO_IS.GSW_AR_SGTO_IS_C"
+      },
+      "SGT-REDDOT-L": {
+        "CustomScope": "(SkinScope=,OrnamentsScope=,SpecialScope=(\"CRHREDDDOTGREEN\",\"CRHREDDDOTCGREEN\",\"CRHREDDMAGREEN\"))",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/SGTO/GSW_AR_SGTO_IS.GSW_AR_SGTO_IS_C"
+      },
+      "SGT-REFLEX-3X": {
+        "CustomScope": "(SkinScope=,OrnamentsScope=,SpecialScope=(\"CRH3XREGDOT\",\"CRH3XDOTCROSS\",\"CRH3X1+1\"))",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AMLR/SGTO/GSW_AMLR_STOG_ACOG_2.GSW_AMLR_STOG_ACOG_2_C"
+      },
+      "SGT-ACOG-4X": {
+        "CustomScope": "(SkinScope=,OrnamentsScope=,SpecialScope=(\"CRH4X1REGD\",\"CRH4XUPA\",\"CRH4XTURNV\"))",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/SGTO/GSW_AR_SGTO_ACOG_4X.GSW_AR_SGTO_ACOG_4X_C"
+      },
+      "SGT-SNIPE-8X": {
+        "CustomScope": "(SkinScope=,OrnamentsScope=,SpecialScope=(\"CRH8X\"))",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AMLR/SGTO/GSW_AMLR_STOG_ACOG_8.GSW_AMLR_STOG_ACOG_8_C"
+      },
+      "SGT-EACOG": {
+        "CustomScope": "(SkinScope=,OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AMLR/SGTO/GSW_AMLR_STOG_EACOG_6X.GSW_AMLR_STOG_EACOG_6X_C"
+      },
+      "SGT-IRON-RING": {
+        "CustomScope": "(SkinScope=,OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/SGTO/GSW_AR_SGTO_IS.GSW_AR_SGTO_IS_C"
+      },
+      "SGT-HOLO-OPENWIDE": {
+        "CustomScope": "(SkinScope=,OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/SGTO/GSW_AR_SGTO_IS.GSW_AR_SGTO_IS_C"
+      },
+      "SGT-IRON-SMG": {
+        "CustomScope": "(SkinScope=,OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/SGTO/GSW_AR_SGTO_IS.GSW_AR_SGTO_IS_C"
+      },
+      "SGT-IRON-FOP": {
+        "CustomScope": "(SkinScope=,OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/SGTO/GSW_AR_SGTO_IS.GSW_AR_SGTO_IS_C"
+      },
+      "SGT-IRON-PCC": {
+        "CustomScope": "(SkinScope=,OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/SGTO/GSW_AR_SGTO_IS.GSW_AR_SGTO_IS_C"
+      },
+      "SGT-IRON-MED": {
+        "CustomScope": "(SkinScope=,OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/SGTO/GSW_AR_SGTO_IS.GSW_AR_SGTO_IS_C"
+      },
+      "SGT-IRON-FI": {
+        "CustomScope": "(SkinScope=,OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/SGTO/GSW_AR_SGTO_IS.GSW_AR_SGTO_IS_C"
+      },
+      "SGT-IRON-FLIP-M": {
+        "CustomScope": "(SkinScope=,OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/SGTO/GSW_AR_SGTO_IS.GSW_AR_SGTO_IS_C"
+      },
+      "SGT-IRON-FLIP-S": {
+        "CustomScope": "(SkinScope=,OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/SGTO/GSW_AR_SGTO_IS.GSW_AR_SGTO_IS_C"
+      },
+      "SGT-IRON-FLIP-L": {
+        "CustomScope": "(SkinScope=,OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/SGTO/GSW_AR_SGTO_IS.GSW_AR_SGTO_IS_C"
+      },
+      "SGT-IRON-SOLID-M": {
+        "CustomScope": "(SkinScope=,OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/SGTO/GSW_AR_SGTO_IS.GSW_AR_SGTO_IS_C"
+      },
+      "SGT-IRON-SOLID-S": {
+        "CustomScope": "(SkinScope=,OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/SGTO/GSW_AR_SGTO_IS.GSW_AR_SGTO_IS_C"
+      },
+      "SGT-IRON-SOLID-L": {
+        "CustomScope": "(SkinScope=,OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/SGTO/GSW_AR_SGTO_IS.GSW_AR_SGTO_IS_C"
+      },
+      "SGT-IRON-FLIP-15": {
+        "CustomScope": "(SkinScope=,OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/SGTO/GSW_AR_SGTO_IS.GSW_AR_SGTO_IS_C"
+      },
+      "SGT-IRON-SOLID-15": {
+        "CustomScope": "(SkinScope=,OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/SGTO/GSW_AR_SGTO_IS.GSW_AR_SGTO_IS_C"
+      },
+      "SGT-IRON-AK": {
+        "CustomScope": "(SkinScope=,OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/SGTO/GSW_AR_SGTO_IS.GSW_AR_SGTO_IS_C"
+      },
+      "SGT-REDDOT-LITE": {
+        "CustomScope": "(SkinScope=,OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/SGTO/GSW_AR_SGTO_IS.GSW_AR_SGTO_IS_C"
+      },
+      "SGT-REDDOT-LITE-H": {
+        "CustomScope": "(SkinScope=,OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/SGTO/GSW_AR_SGTO_IS.GSW_AR_SGTO_IS_C"
+      },
+      "SGT-REDDOT-MICRO": {
+        "CustomScope": "(SkinScope=,OrnamentsScope=,SpecialScope=(\"CRHREDDDOTGREEN\",\"CRHREDDDOTCGREEN\",\"CRHREDDMAGREEN\"))",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/SGTO/GSW_AR_SGTO_IS.GSW_AR_SGTO_IS_C"
+      },
+      "SGT-REDDOT-MICRO-H": {
+        "CustomScope": "(SkinScope=,OrnamentsScope=,SpecialScope=(\"CRHREDDDOTGREEN\",\"CRHREDDDOTCGREEN\",\"CRHREDDMAGREEN\"))",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/SGTO/GSW_AR_SGTO_IS.GSW_AR_SGTO_IS_C"
+      },
+      "SGT-REFLEX-2X": {
+        "CustomScope": "(SkinScope=,OrnamentsScope=,SpecialScope=(\"CRH2XREGDOT\",\"CRH2XSQUAREX\",\"CRH2XCIRCLEDOT\"))",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AMLR/SGTO/GSW_AMLR_STOG_ACOG_2_0.GSW_AMLR_STOG_ACOG_2_0_C"
+      },
+      "SGT-REFLEX-2X-H": {
+        "CustomScope": "(SkinScope=,OrnamentsScope=,SpecialScope=(\"CRH2XREGDOT\",\"CRH2XSQUAREX\",\"CRH2XCIRCLEDOT\"))",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AMLR/SGTO/GSW_AMLR_STOG_ACOG_2_0_H.GSW_AMLR_STOG_ACOG_2_0_H_C"
+      },
+      "SGT-REFLEX-2.5X": {
+        "CustomScope": "(SkinScope=,OrnamentsScope=,SpecialScope=(\"CRH25XREGDOT\",\"CRH25XCIRCLEDOT\",\"CRH25XSQUAREX\"))",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AMLR/SGTO/GSW_AMLR_STOG_ACOG_2_5.GSW_AMLR_STOG_ACOG_2_5_C"
+      },
+      "SGT-REFLEX-2.5X-H": {
+        "CustomScope": "(SkinScope=,OrnamentsScope=,SpecialScope=(\"CRH25XREGDOT\",\"CRH25XCIRCLEDOT\",\"CRH25XSQUAREX\"))",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AMLR/SGTO/GSW_AMLR_STOG_ACOG_2_5_H.GSW_AMLR_STOG_ACOG_2_5_H_C"
+      },
+      "SGT-IRON-CDP": {
+        "CustomScope": "(SkinScope=,OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/SGTO/GSW_AR_SGTO_IS.GSW_AR_SGTO_IS_C"
+      },
+      "SGT-HOLO-OPEN": {
+        "CustomScope": "(SkinScope=,OrnamentsScope=,SpecialScope=(\"CRHHOLOCIRCLEDOTA\"))",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/SGTO/GSW_AR_SGTO_IS.GSW_AR_SGTO_IS_C"
+      },
+      "SGT-HOLO-CLOSE": {
+        "CustomScope": "(SkinScope=,OrnamentsScope=,SpecialScope=(\"CRHHOLOCIRCLEDOTA\"))",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/SGTO/GSW_AR_SGTO_IS.GSW_AR_SGTO_IS_C"
+      },
+      "SGT-IRON-RPK": {
+        "CustomScope": "(SkinScope=,OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/SGTO/GSW_AR_SGTO_IS.GSW_AR_SGTO_IS_C"
+      },
+      "SGT-ACOG-6X": {
+        "CustomScope": "(SkinScope=,OrnamentsScope=,SpecialScope=(\"CRH6X\"))",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AMLR/SGTO/GSW_AMLR_STOG_ACOG_6.GSW_AMLR_STOG_ACOG_6_C"
+      },
+      "SGT-IRON-KP9": {
+        "CustomScope": "(SkinScope=,OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/SGTO/GSW_AR_SGTO_IS.GSW_AR_SGTO_IS_C"
+      },
+      "SGT-IRON-MOSIN": {
+        "CustomScope": "(SkinScope=,OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/SGTO/GSW_AR_SGTO_IS.GSW_AR_SGTO_IS_C"
+      },
+      "SGT-IRON-APS": {
+        "CustomScope": "(SkinScope=,OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/SGTO/GSW_AR_SGTO_IS.GSW_AR_SGTO_IS_C"
+      },
+      "SGT-IRON-SVD": {
+        "CustomScope": "(SkinScope=,OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/SGTO/GSW_AR_SGTO_IS.GSW_AR_SGTO_IS_C"
+      },
+      "MAG-AR-STD": {
+        "CustomScope": "(SkinScope=(\"445007037000\",\"445007037001\",\"445007037002\",\"445007037003\",\"445007037004\",\"445007037005\",\"445007037006\",\"445007037007\",\"445007037008\",\"445007037009\",\"445007037010\",\"445007037011\",\"445007037012\",\"445007037013\",\"445007037014\",\"445007037015\",\"445007037016\",\"445007037017\",\"445007037018\",\"445007037019\",\"445007037020\",\"445007037021\",\"445007037022\",\"445007037023\",\"445007037024\",\"445007037025\",\"445007037026\",\"445007037027\",\"445007037028\",\"445007037029\",\"445007037030\",\"445007037031\",\"445007037032\",\"445007037033\",\"455007037001\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/MAG/GSW_AR_MAG_STD.GSW_AR_MAG_STD_C"
+      },
+      "MAG-AR-EXT": {
+        "CustomScope": "(SkinScope=(\"445007037000\",\"445007037001\",\"445007037002\",\"445007037003\",\"445007037004\",\"445007037005\",\"445007037006\",\"445007037007\",\"445007037008\",\"445007037009\",\"445007037010\",\"445007037011\",\"445007037012\",\"445007037013\",\"445007037014\",\"445007037015\",\"445007037016\",\"445007037017\",\"445007037018\",\"445007037019\",\"445007037020\",\"445007037021\",\"445007037022\",\"445007037023\",\"445007037024\",\"445007037025\",\"445007037026\",\"445007037027\",\"445007037028\",\"445007037029\",\"445007037030\",\"445007037031\",\"445007037032\",\"445007037033\",\"455007037001\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/MAG/GSW_AR_MAG_STD.GSW_AR_MAG_STD_C"
+      },
+      "MAG-AR-DRUM": {
+        "CustomScope": "(SkinScope=(\"445007037000\",\"445007037001\",\"445007037002\",\"445007037003\",\"445007037004\",\"445007037005\",\"445007037006\",\"445007037007\",\"445007037008\",\"445007037009\",\"445007037010\",\"445007037011\",\"445007037012\",\"445007037013\",\"445007037014\",\"445007037015\",\"445007037016\",\"445007037017\",\"445007037018\",\"445007037019\",\"445007037020\",\"445007037021\",\"445007037022\",\"445007037023\",\"445007037024\",\"445007037025\",\"445007037026\",\"445007037027\",\"445007037028\",\"445007037029\",\"445007037030\",\"445007037031\",\"445007037032\",\"445007037033\",\"455007037001\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/MAG/GSW_AR_MAG_STD.GSW_AR_MAG_STD_C"
+      },
+      "MAG-DMR-STD": {
+        "CustomScope": "(SkinScope=(\"445007037000\",\"445007037001\",\"445007037002\",\"445007037003\",\"445007037004\",\"445007037005\",\"445007037006\",\"445007037007\",\"445007037008\",\"445007037009\",\"445007037010\",\"445007037011\",\"445007037012\",\"445007037013\",\"445007037014\",\"445007037015\",\"445007037016\",\"445007037017\",\"445007037018\",\"445007037019\",\"445007037020\",\"445007037021\",\"445007037022\",\"445007037023\",\"445007037024\",\"445007037025\",\"445007037026\",\"445007037027\",\"445007037028\",\"445007037029\",\"445007037030\",\"445007037031\",\"445007037032\",\"445007037033\",\"455007037001\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/MAG/GSW_AR_MAG_STD.GSW_AR_MAG_STD_C"
+      },
+      "MAG-DMR-EXT": {
+        "CustomScope": "(SkinScope=(\"445007037000\",\"445007037001\",\"445007037002\",\"445007037003\",\"445007037004\",\"445007037005\",\"445007037006\",\"445007037007\",\"445007037008\",\"445007037009\",\"445007037010\",\"445007037011\",\"445007037012\",\"445007037013\",\"445007037014\",\"445007037015\",\"445007037016\",\"445007037017\",\"445007037018\",\"445007037019\",\"445007037020\",\"445007037021\",\"445007037022\",\"445007037023\",\"445007037024\",\"445007037025\",\"445007037026\",\"445007037027\",\"445007037028\",\"445007037029\",\"445007037030\",\"445007037031\",\"445007037032\",\"445007037033\",\"455007037001\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/MAG/GSW_AR_MAG_STD.GSW_AR_MAG_STD_C"
+      },
+      "MAG-SMG-STD": {
+        "CustomScope": "(SkinScope=(\"445007037000\",\"445007037001\",\"445007037002\",\"445007037003\",\"445007037004\",\"445007037005\",\"445007037006\",\"445007037007\",\"445007037008\",\"445007037009\",\"445007037010\",\"445007037011\",\"445007037012\",\"445007037013\",\"445007037014\",\"445007037015\",\"445007037016\",\"445007037017\",\"445007037018\",\"445007037019\",\"445007037020\",\"445007037021\",\"445007037022\",\"445007037023\",\"445007037024\",\"445007037025\",\"445007037026\",\"445007037027\",\"445007037028\",\"445007037029\",\"445007037030\",\"445007037031\",\"445007037032\",\"445007037033\",\"455007037001\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/MAG/GSW_AR_MAG_STD.GSW_AR_MAG_STD_C"
+      },
+      "MAG-SMG-DRUM": {
+        "CustomScope": "(SkinScope=(\"445007037000\",\"445007037001\",\"445007037002\",\"445007037003\",\"445007037004\",\"445007037005\",\"445007037006\",\"445007037007\",\"445007037008\",\"445007037009\",\"445007037010\",\"445007037011\",\"445007037012\",\"445007037013\",\"445007037014\",\"445007037015\",\"445007037016\",\"445007037017\",\"445007037018\",\"445007037019\",\"445007037020\",\"445007037021\",\"445007037022\",\"445007037023\",\"445007037024\",\"445007037025\",\"445007037026\",\"445007037027\",\"445007037028\",\"445007037029\",\"445007037030\",\"445007037031\",\"445007037032\",\"445007037033\",\"455007037001\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/MAG/GSW_AR_MAG_STD.GSW_AR_MAG_STD_C"
+      },
+      "MAG-SG-STD": {
+        "CustomScope": "(SkinScope=(\"445010008000\",\"445010008001\",\"445010008002\",\"445010008003\",\"445010008004\",\"445010008005\",\"445010008006\",\"445010008007\",\"445010008008\",\"445010008009\",\"445010008010\",\"445010008011\",\"445010008012\",\"445010008013\",\"445010008014\",\"445010008015\",\"445010008016\",\"445010008017\",\"445010008018\",\"445010008019\",\"445010008020\",\"445010008021\",\"445010008022\",\"445010008023\",\"445010008024\",\"445010008025\",\"445010008026\",\"445010008027\",\"445010008028\",\"445010008029\",\"445010008030\",\"445010008031\",\"445010008032\",\"445010008033\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/MAG/GSW_AR_MAG_STD.GSW_AR_MAG_STD_C"
+      },
+      "MAG-MG-STD": {
+        "CustomScope": "(SkinScope=(\"445010008000\",\"445010008001\",\"445010008002\",\"445010008003\",\"445010008004\",\"445010008005\",\"445010008006\",\"445010008007\",\"445010008008\",\"445010008009\",\"445010008010\",\"445010008011\",\"445010008012\",\"445010008013\",\"445010008014\",\"445010008015\",\"445010008016\",\"445010008017\",\"445010008018\",\"445010008019\",\"445010008020\",\"445010008021\",\"445010008022\",\"445010008023\",\"445010008024\",\"445010008025\",\"445010008026\",\"445010008027\",\"445010008028\",\"445010008029\",\"445010008030\",\"445010008031\",\"445010008032\",\"445010008033\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_MG/MAG/GSW_MG_MAG_DRUM.GSW_MG_MAG_DRUM_C"
+      },
+      "MAG-PSR-STD": {
+        "CustomScope": "(SkinScope=(\"445010008000\",\"445010008001\",\"445010008002\",\"445010008003\",\"445010008004\",\"445010008005\",\"445010008006\",\"445010008007\",\"445010008008\",\"445010008009\",\"445010008010\",\"445010008011\",\"445010008012\",\"445010008013\",\"445010008014\",\"445010008015\",\"445010008016\",\"445010008017\",\"445010008018\",\"445010008019\",\"445010008020\",\"445010008021\",\"445010008022\",\"445010008023\",\"445010008024\",\"445010008025\",\"445010008026\",\"445010008027\",\"445010008028\",\"445010008029\",\"445010008030\",\"445010008031\",\"445010008032\",\"445010008033\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/MAG/GSW_AR_MAG_STD.GSW_AR_MAG_STD_C"
+      },
+      "MAG-PSR-EXT": {
+        "CustomScope": "(SkinScope=(\"445010008000\",\"445010008001\",\"445010008002\",\"445010008003\",\"445010008004\",\"445010008005\",\"445010008006\",\"445010008007\",\"445010008008\",\"445010008009\",\"445010008010\",\"445010008011\",\"445010008012\",\"445010008013\",\"445010008014\",\"445010008015\",\"445010008016\",\"445010008017\",\"445010008018\",\"445010008019\",\"445010008020\",\"445010008021\",\"445010008022\",\"445010008023\",\"445010008024\",\"445010008025\",\"445010008026\",\"445010008027\",\"445010008028\",\"445010008029\",\"445010008030\",\"445010008031\",\"445010008032\",\"445010008033\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/MAG/GSW_AR_MAG_STD.GSW_AR_MAG_STD_C"
+      },
+      "MAG-AMR-STD": {
+        "CustomScope": "(SkinScope=(\"445010008000\",\"445010008001\",\"445010008002\",\"445010008003\",\"445010008004\",\"445010008005\",\"445010008006\",\"445010008007\",\"445010008008\",\"445010008009\",\"445010008010\",\"445010008011\",\"445010008012\",\"445010008013\",\"445010008014\",\"445010008015\",\"445010008016\",\"445010008017\",\"445010008018\",\"445010008019\",\"445010008020\",\"445010008021\",\"445010008022\",\"445010008023\",\"445010008024\",\"445010008025\",\"445010008026\",\"445010008027\",\"445010008028\",\"445010008029\",\"445010008030\",\"445010008031\",\"445010008032\",\"445010008033\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/MAG/GSW_AR_MAG_STD.GSW_AR_MAG_STD_C"
+      },
+      "MAG-AMR-EXT": {
+        "CustomScope": "(SkinScope=(\"445010008000\",\"445010008001\",\"445010008002\",\"445010008003\",\"445010008004\",\"445010008005\",\"445010008006\",\"445010008007\",\"445010008008\",\"445010008009\",\"445010008010\",\"445010008011\",\"445010008012\",\"445010008013\",\"445010008014\",\"445010008015\",\"445010008016\",\"445010008017\",\"445010008018\",\"445010008019\",\"445010008020\",\"445010008021\",\"445010008022\",\"445010008023\",\"445010008024\",\"445010008025\",\"445010008026\",\"445010008027\",\"445010008028\",\"445010008029\",\"445010008030\",\"445010008031\",\"445010008032\",\"445010008033\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/MAG/GSW_AR_MAG_STD.GSW_AR_MAG_STD_C"
+      },
+      "MAG-FOP-STD": {
+        "CustomScope": "(SkinScope=(\"445010014000\",\"445010014001\",\"445010014002\",\"445010014003\",\"445010014004\",\"445010014005\",\"445010014006\",\"445010014007\",\"445010014008\",\"445010014009\",\"445010014010\",\"445010014011\",\"445010014012\",\"445010014013\",\"445010014014\",\"445010014015\",\"445010014016\",\"445010014017\",\"445010014018\",\"445010014019\",\"445010014020\",\"445010014021\",\"445010014022\",\"445010014023\",\"445010014024\",\"445010014025\",\"445010014026\",\"445010014027\",\"445010014028\",\"445010014029\",\"445010014030\",\"445010014031\",\"445010014032\",\"445010014033\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/MAG/GSW_AR_MAG_STD.GSW_AR_MAG_STD_C"
+      },
+      "MAG-IDW-25RDS": {
+        "CustomScope": "(SkinScope=(\"445010015000\",\"445010015001\",\"445010015002\",\"445010015003\",\"445010015004\",\"445010015005\",\"445010015006\",\"445010015007\",\"445010015008\",\"445010015009\",\"445010015010\",\"445010015011\",\"445010015012\",\"445010015013\",\"445010015014\",\"445010015015\",\"445010015016\",\"445010015017\",\"445010015018\",\"445010015019\",\"445010015020\",\"445010015021\",\"445010015022\",\"445010015023\",\"445010015024\",\"445010015025\",\"445010015026\",\"445010015027\",\"445010015028\",\"445010015029\",\"445010015030\",\"445010015031\",\"445010015032\",\"445010015033\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/MAG/GSW_AR_MAG_STD.GSW_AR_MAG_STD_C"
+      },
+      "MAG-PCC-STD": {
+        "CustomScope": "(SkinScope=(\"445010015000\",\"445010015001\",\"445010015002\",\"445010015003\",\"445010015004\",\"445010015005\",\"445010015006\",\"445010015007\",\"445010015008\",\"445010015009\",\"445010015010\",\"445010015011\",\"445010015012\",\"445010015013\",\"445010015014\",\"445010015015\",\"445010015016\",\"445010015017\",\"445010015018\",\"445010015019\",\"445010015020\",\"445010015021\",\"445010015022\",\"445010015023\",\"445010015024\",\"445010015025\",\"445010015026\",\"445010015027\",\"445010015028\",\"445010015029\",\"445010015030\",\"445010015031\",\"445010015032\",\"445010015033\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/MAG/GSW_AR_MAG_STD.GSW_AR_MAG_STD_C"
+      },
+      "MAG-MED-STD": {
+        "CustomScope": "(SkinScope=(\"445010015000\",\"445010015001\",\"445010015002\",\"445010015003\",\"445010015004\",\"445010015005\",\"445010015006\",\"445010015007\",\"445010015008\",\"445010015009\",\"445010015010\",\"445010015011\",\"445010015012\",\"445010015013\",\"445010015014\",\"445010015015\",\"445010015016\",\"445010015017\",\"445010015018\",\"445010015019\",\"445010015020\",\"445010015021\",\"445010015022\",\"445010015023\",\"445010015024\",\"445010015025\",\"445010015026\",\"445010015027\",\"445010015028\",\"445010015029\",\"445010015030\",\"445010015031\",\"445010015032\",\"445010015033\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/MAG/GSW_AR_MAG_STD.GSW_AR_MAG_STD_C"
+      },
+      "MAG-SG-BIRD-7RDS": {
+        "CustomScope": "(SkinScope=(\"445010015000\",\"445010015001\",\"445010015002\",\"445010015003\",\"445010015004\",\"445010015005\",\"445010015006\",\"445010015007\",\"445010015008\",\"445010015009\",\"445010015010\",\"445010015011\",\"445010015012\",\"445010015013\",\"445010015014\",\"445010015015\",\"445010015016\",\"445010015017\",\"445010015018\",\"445010015019\",\"445010015020\",\"445010015021\",\"445010015022\",\"445010015023\",\"445010015024\",\"445010015025\",\"445010015026\",\"445010015027\",\"445010015028\",\"445010015029\",\"445010015030\",\"445010015031\",\"445010015032\",\"445010015033\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/MAG/GSW_AR_MAG_STD.GSW_AR_MAG_STD_C"
+      },
+      "MAG-SG-BUCK": {
+        "CustomScope": "(SkinScope=(\"445010015000\",\"445010015001\",\"445010015002\",\"445010015003\",\"445010015004\",\"445010015005\",\"445010015006\",\"445010015007\",\"445010015008\",\"445010015009\",\"445010015010\",\"445010015011\",\"445010015012\",\"445010015013\",\"445010015014\",\"445010015015\",\"445010015016\",\"445010015017\",\"445010015018\",\"445010015019\",\"445010015020\",\"445010015021\",\"445010015022\",\"445010015023\",\"445010015024\",\"445010015025\",\"445010015026\",\"445010015027\",\"445010015028\",\"445010015029\",\"445010015030\",\"445010015031\",\"445010015032\",\"445010015033\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/MAG/GSW_AR_MAG_STD.GSW_AR_MAG_STD_C"
+      },
+      "MAG-SG-SLUG-7RDS": {
+        "CustomScope": "(SkinScope=(\"445010015000\",\"445010015001\",\"445010015002\",\"445010015003\",\"445010015004\",\"445010015005\",\"445010015006\",\"445010015007\",\"445010015008\",\"445010015009\",\"445010015010\",\"445010015011\",\"445010015012\",\"445010015013\",\"445010015014\",\"445010015015\",\"445010015016\",\"445010015017\",\"445010015018\",\"445010015019\",\"445010015020\",\"445010015021\",\"445010015022\",\"445010015023\",\"445010015024\",\"445010015025\",\"445010015026\",\"445010015027\",\"445010015028\",\"445010015029\",\"445010015030\",\"445010015031\",\"445010015032\",\"445010015033\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/MAG/GSW_AR_MAG_STD.GSW_AR_MAG_STD_C"
+      },
+      "MAG-CDP-STD": {
+        "CustomScope": "(SkinScope=(\"445010021000\",\"445010021001\",\"445010021002\",\"445010021003\",\"445010021004\",\"445010021005\",\"445010021006\",\"445010021007\",\"445010021008\",\"445010021009\",\"445010021010\",\"445010021011\",\"445010021012\",\"445010021013\",\"445010021014\",\"445010021015\",\"445010021016\",\"445010021017\",\"445010021018\",\"445010021019\",\"445010021020\",\"445010021021\",\"445010021022\",\"445010021023\",\"445010021024\",\"445010021025\",\"445010021026\",\"445010021027\",\"445010021028\",\"445010021029\",\"445010021030\",\"445010021031\",\"445010021032\",\"445010021033\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/MAG/GSW_AR_MAG_STD.GSW_AR_MAG_STD_C"
+      },
+      "MAG-AK-STD": {
+        "CustomScope": "(SkinScope=(\"PartOri\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/MAG/GSW_AR_MAG_STD.GSW_AR_MAG_STD_C"
+      },
+      "MAG-SG-3RDS": {
+        "CustomScope": "(SkinScope=(\"445010022000\",\"445010022001\",\"445010022002\",\"445010022003\",\"445010022004\",\"445010022005\",\"445010022006\",\"445010022007\",\"445010022008\",\"445010022009\",\"445010022010\",\"445010022011\",\"445010022012\",\"445010022013\",\"445010022014\",\"445010022015\",\"445010022016\",\"445010022017\",\"445010022018\",\"445010022019\",\"445010022020\",\"445010022021\",\"445010022022\",\"445010022023\",\"445010022024\",\"445010022025\",\"445010022026\",\"445010022027\",\"445010022028\",\"445010022029\",\"445010022030\",\"445010022031\",\"445010022032\",\"445010022033\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/MAG/GSW_AR_MAG_STD.GSW_AR_MAG_STD_C"
+      },
+      "MAG-SG-5RDS": {
+        "CustomScope": "(SkinScope=(\"445010022000\",\"445010022001\",\"445010022002\",\"445010022003\",\"445010022004\",\"445010022005\",\"445010022006\",\"445010022007\",\"445010022008\",\"445010022009\",\"445010022010\",\"445010022011\",\"445010022012\",\"445010022013\",\"445010022014\",\"445010022015\",\"445010022016\",\"445010022017\",\"445010022018\",\"445010022019\",\"445010022020\",\"445010022021\",\"445010022022\",\"445010022023\",\"445010022024\",\"445010022025\",\"445010022026\",\"445010022027\",\"445010022028\",\"445010022029\",\"445010022030\",\"445010022031\",\"445010022032\",\"445010022033\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/MAG/GSW_AR_MAG_STD.GSW_AR_MAG_STD_C"
+      },
+      "MAG-AK-EXT": {
+        "CustomScope": "(SkinScope=(\"PartOri\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/MAG/GSW_AR_MAG_STD.GSW_AR_MAG_STD_C"
+      },
+      "MAG-MG-60RDS": {
+        "CustomScope": "(SkinScope=(\"445010026000\",\"445010026001\",\"445010026002\",\"445010026003\",\"445010026004\",\"445010026005\",\"445010026006\",\"445010026007\",\"445010026008\",\"445010026009\",\"445010026010\",\"445010026011\",\"445010026012\",\"445010026013\",\"445010026014\",\"445010026015\",\"445010026016\",\"445010026017\",\"445010026018\",\"445010026019\",\"445010026020\",\"445010026021\",\"445010026022\",\"445010026023\",\"445010026024\",\"445010026025\",\"445010026026\",\"445010026027\",\"445010026028\",\"445010026029\",\"445010026030\",\"445010026031\",\"445010026032\",\"445010026033\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_MG/MAG/GSW_MG_MAG_DRUM_60RD.GSW_MG_MAG_DRUM_60RD_C"
+      },
+      "MAG-IDW-ULTRA": {
+        "CustomScope": "(SkinScope=(\"445010027000\",\"445010027001\",\"445010027002\",\"445010027003\",\"445010027004\",\"445010027005\",\"445010027006\",\"445010027007\",\"445010027008\",\"445010027009\",\"445010027010\",\"445010027011\",\"445010027012\",\"445010027013\",\"445010027014\",\"445010027015\",\"445010027016\",\"445010027017\",\"445010027018\",\"445010027019\",\"445010027020\",\"445010027021\",\"445010027022\",\"445010027023\",\"445010027024\",\"445010027025\",\"445010027026\",\"445010027027\",\"445010027028\",\"445010027029\",\"445010027030\",\"445010027031\",\"445010027032\",\"445010027033\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/MAG/GSW_AR_MAG_STD.GSW_AR_MAG_STD_C"
+      },
+      "MAG-IDW-30RDS": {
+        "CustomScope": "(SkinScope=(\"445010028000\",\"445010028001\",\"445010028002\",\"445010028003\",\"445010028004\",\"445010028005\",\"445010028006\",\"445010028007\",\"445010028008\",\"445010028009\",\"445010028010\",\"445010028011\",\"445010028012\",\"445010028013\",\"445010028014\",\"445010028015\",\"445010028016\",\"445010028017\",\"445010028018\",\"445010028019\",\"445010028020\",\"445010028021\",\"445010028022\",\"445010028023\",\"445010028024\",\"445010028025\",\"445010028026\",\"445010028027\",\"445010028028\",\"445010028029\",\"445010028030\",\"445010028031\",\"445010028032\",\"445010028033\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/MAG/GSW_AR_MAG_STD.GSW_AR_MAG_STD_C"
+      },
+      "MAG-AR-FAST": {
+        "CustomScope": "(SkinScope=(\"445010028000\",\"445010028001\",\"445010028002\",\"445010028003\",\"445010028004\",\"445010028005\",\"445010028006\",\"445010028007\",\"445010028008\",\"445010028009\",\"445010028010\",\"445010028011\",\"445010028012\",\"445010028013\",\"445010028014\",\"445010028015\",\"445010028016\",\"445010028017\",\"445010028018\",\"445010028019\",\"445010028020\",\"445010028021\",\"445010028022\",\"445010028023\",\"445010028024\",\"445010028025\",\"445010028026\",\"445010028027\",\"445010028028\",\"445010028029\",\"445010028030\",\"445010028031\",\"445010028032\",\"445010028033\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/MAG/GSW_AR_MAG_STD.GSW_AR_MAG_STD_C"
+      },
+      "MAG-DMR-FAST": {
+        "CustomScope": "(SkinScope=(\"445010028000\",\"445010028001\",\"445010028002\",\"445010028003\",\"445010028004\",\"445010028005\",\"445010028006\",\"445010028007\",\"445010028008\",\"445010028009\",\"445010028010\",\"445010028011\",\"445010028012\",\"445010028013\",\"445010028014\",\"445010028015\",\"445010028016\",\"445010028017\",\"445010028018\",\"445010028019\",\"445010028020\",\"445010028021\",\"445010028022\",\"445010028023\",\"445010028024\",\"445010028025\",\"445010028026\",\"445010028027\",\"445010028028\",\"445010028029\",\"445010028030\",\"445010028031\",\"445010028032\",\"445010028033\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/MAG/GSW_AR_MAG_STD.GSW_AR_MAG_STD_C"
+      },
+      "MAG-SMG-LONG": {
+        "CustomScope": "(SkinScope=(\"445010028000\",\"445010028001\",\"445010028002\",\"445010028003\",\"445010028004\",\"445010028005\",\"445010028006\",\"445010028007\",\"445010028008\",\"445010028009\",\"445010028010\",\"445010028011\",\"445010028012\",\"445010028013\",\"445010028014\",\"445010028015\",\"445010028016\",\"445010028017\",\"445010028018\",\"445010028019\",\"445010028020\",\"445010028021\",\"445010028022\",\"445010028023\",\"445010028024\",\"445010028025\",\"445010028026\",\"445010028027\",\"445010028028\",\"445010028029\",\"445010028030\",\"445010028031\",\"445010028032\",\"445010028033\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/MAG/GSW_AR_MAG_STD.GSW_AR_MAG_STD_C"
+      },
+      "MAG-SMG-FAST": {
+        "CustomScope": "(SkinScope=(\"445010028000\",\"445010028001\",\"445010028002\",\"445010028003\",\"445010028004\",\"445010028005\",\"445010028006\",\"445010028007\",\"445010028008\",\"445010028009\",\"445010028010\",\"445010028011\",\"445010028012\",\"445010028013\",\"445010028014\",\"445010028015\",\"445010028016\",\"445010028017\",\"445010028018\",\"445010028019\",\"445010028020\",\"445010028021\",\"445010028022\",\"445010028023\",\"445010028024\",\"445010028025\",\"445010028026\",\"445010028027\",\"445010028028\",\"445010028029\",\"445010028030\",\"445010028031\",\"445010028032\",\"445010028033\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/MAG/GSW_AR_MAG_STD.GSW_AR_MAG_STD_C"
+      },
+      "MAG-PCC-FAST": {
+        "CustomScope": "(SkinScope=(\"445010028000\",\"445010028001\",\"445010028002\",\"445010028003\",\"445010028004\",\"445010028005\",\"445010028006\",\"445010028007\",\"445010028008\",\"445010028009\",\"445010028010\",\"445010028011\",\"445010028012\",\"445010028013\",\"445010028014\",\"445010028015\",\"445010028016\",\"445010028017\",\"445010028018\",\"445010028019\",\"445010028020\",\"445010028021\",\"445010028022\",\"445010028023\",\"445010028024\",\"445010028025\",\"445010028026\",\"445010028027\",\"445010028028\",\"445010028029\",\"445010028030\",\"445010028031\",\"445010028032\",\"445010028033\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/MAG/GSW_AR_MAG_STD.GSW_AR_MAG_STD_C"
+      },
+      "MAG-PCC-LONG": {
+        "CustomScope": "(SkinScope=(\"445010028000\",\"445010028001\",\"445010028002\",\"445010028003\",\"445010028004\",\"445010028005\",\"445010028006\",\"445010028007\",\"445010028008\",\"445010028009\",\"445010028010\",\"445010028011\",\"445010028012\",\"445010028013\",\"445010028014\",\"445010028015\",\"445010028016\",\"445010028017\",\"445010028018\",\"445010028019\",\"445010028020\",\"445010028021\",\"445010028022\",\"445010028023\",\"445010028024\",\"445010028025\",\"445010028026\",\"445010028027\",\"445010028028\",\"445010028029\",\"445010028030\",\"445010028031\",\"445010028032\",\"445010028033\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/MAG/GSW_AR_MAG_STD.GSW_AR_MAG_STD_C"
+      },
+      "MAG-PCC-DRUM": {
+        "CustomScope": "(SkinScope=(\"445010028000\",\"445010028001\",\"445010028002\",\"445010028003\",\"445010028004\",\"445010028005\",\"445010028006\",\"445010028007\",\"445010028008\",\"445010028009\",\"445010028010\",\"445010028011\",\"445010028012\",\"445010028013\",\"445010028014\",\"445010028015\",\"445010028016\",\"445010028017\",\"445010028018\",\"445010028019\",\"445010028020\",\"445010028021\",\"445010028022\",\"445010028023\",\"445010028024\",\"445010028025\",\"445010028026\",\"445010028027\",\"445010028028\",\"445010028029\",\"445010028030\",\"445010028031\",\"445010028032\",\"445010028033\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/MAG/GSW_AR_MAG_STD.GSW_AR_MAG_STD_C"
+      },
+      "MAG-RPK-DRUM": {
+        "CustomScope": "(SkinScope=(\"445010028000\",\"445010028001\",\"445010028002\",\"445010028003\",\"445010028004\",\"445010028005\",\"445010028006\",\"445010028007\",\"445010028008\",\"445010028009\",\"445010028010\",\"445010028011\",\"445010028012\",\"445010028013\",\"445010028014\",\"445010028015\",\"445010028016\",\"445010028017\",\"445010028018\",\"445010028019\",\"445010028020\",\"445010028021\",\"445010028022\",\"445010028023\",\"445010028024\",\"445010028025\",\"445010028026\",\"445010028027\",\"445010028028\",\"445010028029\",\"445010028030\",\"445010028031\",\"445010028032\",\"445010028033\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/MAG/GSW_AR_MAG_STD.GSW_AR_MAG_STD_C"
+      },
+      "MAG-KP9-STD": {
+        "CustomScope": "(SkinScope=(\"PartOri\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/AKM/MAG/AKM_MAG_STD.AKM_MAG_STD_C"
+      },
+      "MAG-IAR-EXT": {
+        "CustomScope": "(SkinScope=(\"445010037000\",\"445010037001\",\"445010037002\",\"445010037003\",\"445010037004\",\"445010037005\",\"445010037006\",\"445010037007\",\"445010037008\",\"445010037009\",\"445010037010\",\"445010037011\",\"445010037012\",\"445010037013\",\"445010037014\",\"445010037015\",\"445010037016\",\"445010037017\",\"445010037018\",\"445010037019\",\"445010037020\",\"445010037021\",\"445010037022\",\"445010037023\",\"445010037024\",\"445010037025\",\"445010037026\",\"445010037027\",\"445010037028\",\"445010037029\",\"445010037030\",\"445010037031\",\"445010037032\",\"445010037033\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/MAG/GSW_AR_MAG_STD.GSW_AR_MAG_STD_C"
+      },
+      "MAG-MOSIN-STD": {
+        "CustomScope": "(SkinScope=(\"445010039000\",\"445010039001\",\"445010039002\",\"445010039003\",\"445010039004\",\"445010039005\",\"445010039006\",\"445010039007\",\"445010039008\",\"445010039009\",\"445010039010\",\"445010039011\",\"445010039012\",\"445010039013\",\"445010039014\",\"445010039015\",\"445010039016\",\"445010039017\",\"445010039018\",\"445010039019\",\"445010039020\",\"445010039021\",\"445010039022\",\"445010039023\",\"445010039024\",\"445010039025\",\"445010039026\",\"445010039027\",\"445010039028\",\"445010039029\",\"445010039030\",\"445010039031\",\"445010039032\",\"445010039033\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/MAG/GSW_AR_MAG_STD.GSW_AR_MAG_STD_C"
+      },
+      "MAG-FOP-HIVEL": {
+        "CustomScope": "(SkinScope=(\"445010039000\",\"445010039001\",\"445010039002\",\"445010039003\",\"445010039004\",\"445010039005\",\"445010039006\",\"445010039007\",\"445010039008\",\"445010039009\",\"445010039010\",\"445010039011\",\"445010039012\",\"445010039013\",\"445010039014\",\"445010039015\",\"445010039016\",\"445010039017\",\"445010039018\",\"445010039019\",\"445010039020\",\"445010039021\",\"445010039022\",\"445010039023\",\"445010039024\",\"445010039025\",\"445010039026\",\"445010039027\",\"445010039028\",\"445010039029\",\"445010039030\",\"445010039031\",\"445010039032\",\"445010039033\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/MAG/GSW_AR_MAG_STD.GSW_AR_MAG_STD_C"
+      },
+      "MAG-IAR-STD": {
+        "CustomScope": "(SkinScope=(\"445010039000\",\"445010039001\",\"445010039002\",\"445010039003\",\"445010039004\",\"445010039005\",\"445010039006\",\"445010039007\",\"445010039008\",\"445010039009\",\"445010039010\",\"445010039011\",\"445010039012\",\"445010039013\",\"445010039014\",\"445010039015\",\"445010039016\",\"445010039017\",\"445010039018\",\"445010039019\",\"445010039020\",\"445010039021\",\"445010039022\",\"445010039023\",\"445010039024\",\"445010039025\",\"445010039026\",\"445010039027\",\"445010039028\",\"445010039029\",\"445010039030\",\"445010039031\",\"445010039032\",\"445010039033\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/MAG/GSW_AR_MAG_STD.GSW_AR_MAG_STD_C"
+      },
+      "MAG-APS-STD": {
+        "CustomScope": "(SkinScope=(\"PartOri\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/AKM/MAG/AKM_MAG_STD.AKM_MAG_STD_C"
+      },
+      "STK-NULL": {
+        "CustomScope": "(SkinScope=(\"445011000000\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/STK/GSW_AR_STK_STD.GSW_AR_STK_STD_C"
+      },
+      "STK-AR-STD": {
+        "CustomScope": "(SkinScope=(\"PartOri\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/STK/GSW_AR_STK_STD.GSW_AR_STK_STD_C"
+      },
+      "STK-AR-LOCK": {
+        "CustomScope": "(SkinScope=(\"445010039000\",\"445010039001\",\"445010039002\",\"445010039003\",\"445010039004\",\"445010039005\",\"445010039006\",\"445010039007\",\"445010039008\",\"445010039009\",\"445010039010\",\"445010039011\",\"445010039012\",\"445010039013\",\"445010039014\",\"445010039015\",\"445010039016\",\"445010039017\",\"445010039018\",\"445010039019\",\"445010039020\",\"445010039021\",\"445010039022\",\"445010039023\",\"445010039024\",\"445010039025\",\"445010039026\",\"445010039027\",\"445010039028\",\"445010039029\",\"445010039030\",\"445010039031\",\"445010039032\",\"445010039033\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/STK/GSW_AR_STK_STD.GSW_AR_STK_STD_C"
+      },
+      "STK-IDW-LIGHT": {
+        "CustomScope": "(SkinScope=(\"445010039000\",\"445010039001\",\"445010039002\",\"445010039003\",\"445010039004\",\"445010039005\",\"445010039006\",\"445010039007\",\"445010039008\",\"445010039009\",\"445010039010\",\"445010039011\",\"445010039012\",\"445010039013\",\"445010039014\",\"445010039015\",\"445010039016\",\"445010039017\",\"445010039018\",\"445010039019\",\"445010039020\",\"445010039021\",\"445010039022\",\"445010039023\",\"445010039024\",\"445010039025\",\"445010039026\",\"445010039027\",\"445010039028\",\"445010039029\",\"445010039030\",\"445010039031\",\"445010039032\",\"445010039033\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/STK/GSW_AR_STK_STD.GSW_AR_STK_STD_C"
+      },
+      "STK-CDP-HEAVY": {
+        "CustomScope": "(SkinScope=(\"445010039000\",\"445010039001\",\"445010039002\",\"445010039003\",\"445010039004\",\"445010039005\",\"445010039006\",\"445010039007\",\"445010039008\",\"445010039009\",\"445010039010\",\"445010039011\",\"445010039012\",\"445010039013\",\"445010039014\",\"445010039015\",\"445010039016\",\"445010039017\",\"445010039018\",\"445010039019\",\"445010039020\",\"445010039021\",\"445010039022\",\"445010039023\",\"445010039024\",\"445010039025\",\"445010039026\",\"445010039027\",\"445010039028\",\"445010039029\",\"445010039030\",\"445010039031\",\"445010039032\",\"445010039033\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/STK/GSW_AR_STK_STD.GSW_AR_STK_STD_C"
+      },
+      "STK-SMG-HEAVY": {
+        "CustomScope": "(SkinScope=(\"445010039000\",\"445010039001\",\"445010039002\",\"445010039003\",\"445010039004\",\"445010039005\",\"445010039006\",\"445010039007\",\"445010039008\",\"445010039009\",\"445010039010\",\"445010039011\",\"445010039012\",\"445010039013\",\"445010039014\",\"445010039015\",\"445010039016\",\"445010039017\",\"445010039018\",\"445010039019\",\"445010039020\",\"445010039021\",\"445010039022\",\"445010039023\",\"445010039024\",\"445010039025\",\"445010039026\",\"445010039027\",\"445010039028\",\"445010039029\",\"445010039030\",\"445010039031\",\"445010039032\",\"445010039033\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/STK/GSW_AR_STK_STD.GSW_AR_STK_STD_C"
+      },
+      "STK-MSP-HEAVY": {
+        "CustomScope": "(SkinScope=(\"445010039000\",\"445010039001\",\"445010039002\",\"445010039003\",\"445010039004\",\"445010039005\",\"445010039006\",\"445010039007\",\"445010039008\",\"445010039009\",\"445010039010\",\"445010039011\",\"445010039012\",\"445010039013\",\"445010039014\",\"445010039015\",\"445010039016\",\"445010039017\",\"445010039018\",\"445010039019\",\"445010039020\",\"445010039021\",\"445010039022\",\"445010039023\",\"445010039024\",\"445010039025\",\"445010039026\",\"445010039027\",\"445010039028\",\"445010039029\",\"445010039030\",\"445010039031\",\"445010039032\",\"445010039033\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/STK/GSW_AR_STK_STD.GSW_AR_STK_STD_C"
+      },
+      "STK-IDW-HEAVY": {
+        "CustomScope": "(SkinScope=(\"445010039000\",\"445010039001\",\"445010039002\",\"445010039003\",\"445010039004\",\"445010039005\",\"445010039006\",\"445010039007\",\"445010039008\",\"445010039009\",\"445010039010\",\"445010039011\",\"445010039012\",\"445010039013\",\"445010039014\",\"445010039015\",\"445010039016\",\"445010039017\",\"445010039018\",\"445010039019\",\"445010039020\",\"445010039021\",\"445010039022\",\"445010039023\",\"445010039024\",\"445010039025\",\"445010039026\",\"445010039027\",\"445010039028\",\"445010039029\",\"445010039030\",\"445010039031\",\"445010039032\",\"445010039033\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/STK/GSW_AR_STK_STD.GSW_AR_STK_STD_C"
+      },
+      "STK-AK-LIGHT": {
+        "CustomScope": "(SkinScope=(\"PartOri\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/STK/GSW_AR_STK_STD.GSW_AR_STK_STD_C"
+      },
+      "STK-AK-HEAVY": {
+        "CustomScope": "(SkinScope=(\"PartOri\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/STK/GSW_AR_STK_STD.GSW_AR_STK_STD_C"
+      },
+      "STK-RPK-LIGHT": {
+        "CustomScope": "(SkinScope=(\"PartOri\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/STK/GSW_AR_STK_STD.GSW_AR_STK_STD_C"
+      },
+      "STK-RPK-HEAVY": {
+        "CustomScope": "(SkinScope=(\"PartOri\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/STK/GSW_AR_STK_STD.GSW_AR_STK_STD_C"
+      },
+      "STK-MOSIN-STD": {
+        "CustomScope": "(SkinScope=(\"445011012000\",\"445011012001\",\"445011012002\",\"445011012003\",\"445011012004\",\"445011012005\",\"445011012006\",\"445011012007\",\"445011012008\",\"445011012009\",\"445011012010\",\"445011012011\",\"445011012012\",\"445011012013\",\"445011012014\",\"445011012015\",\"445011012016\",\"445011012017\",\"445011012018\",\"445011012019\",\"445011012020\",\"445011012021\",\"445011012022\",\"445011012023\",\"445011012024\",\"445011012025\",\"445011012026\",\"445011012027\",\"445011012028\",\"445011012029\",\"445011012030\",\"445011012031\",\"445011012032\",\"445011012033\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/STK/GSW_AR_STK_STD.GSW_AR_STK_STD_C"
+      },
+      "STK-MOSIN-NULL": {
+        "CustomScope": "(SkinScope=(\"445011012000\",\"445011012001\",\"445011012002\",\"445011012003\",\"445011012004\",\"445011012005\",\"445011012006\",\"445011012007\",\"445011012008\",\"445011012009\",\"445011012010\",\"445011012011\",\"445011012012\",\"445011012013\",\"445011012014\",\"445011012015\",\"445011012016\",\"445011012017\",\"445011012018\",\"445011012019\",\"445011012020\",\"445011012021\",\"445011012022\",\"445011012023\",\"445011012024\",\"445011012025\",\"445011012026\",\"445011012027\",\"445011012028\",\"445011012029\",\"445011012030\",\"445011012031\",\"445011012032\",\"445011012033\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/STK/GSW_AR_STK_STD.GSW_AR_STK_STD_C"
+      },
+      "STK-APS-NULL": {
+        "CustomScope": "(SkinScope=(\"445011012000\",\"445011012001\",\"445011012002\",\"445011012003\",\"445011012004\",\"445011012005\",\"445011012006\",\"445011012007\",\"445011012008\",\"445011012009\",\"445011012010\",\"445011012011\",\"445011012012\",\"445011012013\",\"445011012014\",\"445011012015\",\"445011012016\",\"445011012017\",\"445011012018\",\"445011012019\",\"445011012020\",\"445011012021\",\"445011012022\",\"445011012023\",\"445011012024\",\"445011012025\",\"445011012026\",\"445011012027\",\"445011012028\",\"445011012029\",\"445011012030\",\"445011012031\",\"445011012032\",\"445011012033\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/STK/GSW_AR_STK_STD.GSW_AR_STK_STD_C"
+      },
+      "STK-APS-STD": {
+        "CustomScope": "(SkinScope=(\"445011012000\",\"445011012001\",\"445011012002\",\"445011012003\",\"445011012004\",\"445011012005\",\"445011012006\",\"445011012007\",\"445011012008\",\"445011012009\",\"445011012010\",\"445011012011\",\"445011012012\",\"445011012013\",\"445011012014\",\"445011012015\",\"445011012016\",\"445011012017\",\"445011012018\",\"445011012019\",\"445011012020\",\"445011012021\",\"445011012022\",\"445011012023\",\"445011012024\",\"445011012025\",\"445011012026\",\"445011012027\",\"445011012028\",\"445011012029\",\"445011012030\",\"445011012031\",\"445011012032\",\"445011012033\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/STK/GSW_AR_STK_STD.GSW_AR_STK_STD_C"
+      },
+      "STK-APS-HEAVY": {
+        "CustomScope": "(SkinScope=(\"445011012000\",\"445011012001\",\"445011012002\",\"445011012003\",\"445011012004\",\"445011012005\",\"445011012006\",\"445011012007\",\"445011012008\",\"445011012009\",\"445011012010\",\"445011012011\",\"445011012012\",\"445011012013\",\"445011012014\",\"445011012015\",\"445011012016\",\"445011012017\",\"445011012018\",\"445011012019\",\"445011012020\",\"445011012021\",\"445011012022\",\"445011012023\",\"445011012024\",\"445011012025\",\"445011012026\",\"445011012027\",\"445011012028\",\"445011012029\",\"445011012030\",\"445011012031\",\"445011012032\",\"445011012033\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/STK/GSW_AR_STK_STD.GSW_AR_STK_STD_C"
+      },
+      "STK-SVD-STD": {
+        "CustomScope": "(SkinScope=(\"445011012000\",\"445011012001\",\"445011012002\",\"445011012003\",\"445011012004\",\"445011012005\",\"445011012006\",\"445011012007\",\"445011012008\",\"445011012009\",\"445011012010\",\"445011012011\",\"445011012012\",\"445011012013\",\"445011012014\",\"445011012015\",\"445011012016\",\"445011012017\",\"445011012018\",\"445011012019\",\"445011012020\",\"445011012021\",\"445011012022\",\"445011012023\",\"445011012024\",\"445011012025\",\"445011012026\",\"445011012027\",\"445011012028\",\"445011012029\",\"445011012030\",\"445011012031\",\"445011012032\",\"445011012033\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/STK/GSW_AR_STK_STD.GSW_AR_STK_STD_C"
+      },
+      "MAG-APS-EXT": {
+        "CustomScope": "(SkinScope=(\"PartOri\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/AKM/MAG/AKM_MAG_STD.AKM_MAG_STD_C"
+      },
+      "MAG-APS-FAST": {
+        "CustomScope": "(SkinScope=(\"PartOri\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/AKM/MAG/AKM_MAG_STD.AKM_MAG_STD_C"
+      },
+      "MAG-APS-DRUM": {
+        "CustomScope": "(SkinScope=(\"\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/AKM/MAG/AKM_MAG_STD.AKM_MAG_STD_C"
+      },
+      "MAG-SVD-STD": {
+        "CustomScope": "(SkinScope=(\"445010039000\",\"445010039001\",\"445010039002\",\"445010039003\",\"445010039004\",\"445010039005\",\"445010039006\",\"445010039007\",\"445010039008\",\"445010039009\",\"445010039010\",\"445010039011\",\"445010039012\",\"445010039013\",\"445010039014\",\"445010039015\",\"445010039016\",\"445010039017\",\"445010039018\",\"445010039019\",\"445010039020\",\"445010039021\",\"445010039022\",\"445010039023\",\"445010039024\",\"445010039025\",\"445010039026\",\"445010039027\",\"445010039028\",\"445010039029\",\"445010039030\",\"445010039031\",\"445010039032\",\"445010039033\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/MAG/GSW_AR_MAG_STD.GSW_AR_MAG_STD_C"
+      },
+      "STK-SVD-NULL": {
+        "CustomScope": "(SkinScope=(\"445011012000\",\"445011012001\",\"445011012002\",\"445011012003\",\"445011012004\",\"445011012005\",\"445011012006\",\"445011012007\",\"445011012008\",\"445011012009\",\"445011012010\",\"445011012011\",\"445011012012\",\"445011012013\",\"445011012014\",\"445011012015\",\"445011012016\",\"445011012017\",\"445011012018\",\"445011012019\",\"445011012020\",\"445011012021\",\"445011012022\",\"445011012023\",\"445011012024\",\"445011012025\",\"445011012026\",\"445011012027\",\"445011012028\",\"445011012029\",\"445011012030\",\"445011012031\",\"445011012032\",\"445011012033\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/STK/GSW_AR_STK_STD.GSW_AR_STK_STD_C"
+      },
+      "MAG-SAIGA-STD": {
+        "CustomScope": "(SkinScope=(\"445010039000\",\"445010039001\",\"445010039002\",\"445010039003\",\"445010039004\",\"445010039005\",\"445010039006\",\"445010039007\",\"445010039008\",\"445010039009\",\"445010039010\",\"445010039011\",\"445010039012\",\"445010039013\",\"445010039014\",\"445010039015\",\"445010039016\",\"445010039017\",\"445010039018\",\"445010039019\",\"445010039020\",\"445010039021\",\"445010039022\",\"445010039023\",\"445010039024\",\"445010039025\",\"445010039026\",\"445010039027\",\"445010039028\",\"445010039029\",\"445010039030\",\"445010039031\",\"445010039032\",\"445010039033\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/MAG/GSW_AR_MAG_STD.GSW_AR_MAG_STD_C"
+      },
+      "MAG-CARKIT-20RDS": {
+        "CustomScope": "(SkinScope=(\"445010039000\",\"445010039001\",\"445010039002\",\"445010039003\",\"445010039004\",\"445010039005\",\"445010039006\",\"445010039007\",\"445010039008\",\"445010039009\",\"445010039010\",\"445010039011\",\"445010039012\",\"445010039013\",\"445010039014\",\"445010039015\",\"445010039016\",\"445010039017\",\"445010039018\",\"445010039019\",\"445010039020\",\"445010039021\",\"445010039022\",\"445010039023\",\"445010039024\",\"445010039025\",\"445010039026\",\"445010039027\",\"445010039028\",\"445010039029\",\"445010039030\",\"445010039031\",\"445010039032\",\"445010039033\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/MAG/GSW_AR_MAG_STD.GSW_AR_MAG_STD_C"
+      },
+      "STK-SAIGA-STD": {
+        "CustomScope": "(SkinScope=(\"445011012000\",\"445011012001\",\"445011012002\",\"445011012003\",\"445011012004\",\"445011012005\",\"445011012006\",\"445011012007\",\"445011012008\",\"445011012009\",\"445011012010\",\"445011012011\",\"445011012012\",\"445011012013\",\"445011012014\",\"445011012015\",\"445011012016\",\"445011012017\",\"445011012018\",\"445011012019\",\"445011012020\",\"445011012021\",\"445011012022\",\"445011012023\",\"445011012024\",\"445011012025\",\"445011012026\",\"445011012027\",\"445011012028\",\"445011012029\",\"445011012030\",\"445011012031\",\"445011012032\",\"445011012033\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/STK/GSW_AR_STK_STD.GSW_AR_STK_STD_C"
+      },
+      "STK-CARKIT-STD": {
+        "CustomScope": "(SkinScope=(\"445011012000\",\"445011012001\",\"445011012002\",\"445011012003\",\"445011012004\",\"445011012005\",\"445011012006\",\"445011012007\",\"445011012008\",\"445011012009\",\"445011012010\",\"445011012011\",\"445011012012\",\"445011012013\",\"445011012014\",\"445011012015\",\"445011012016\",\"445011012017\",\"445011012018\",\"445011012019\",\"445011012020\",\"445011012021\",\"445011012022\",\"445011012023\",\"445011012024\",\"445011012025\",\"445011012026\",\"445011012027\",\"445011012028\",\"445011012029\",\"445011012030\",\"445011012031\",\"445011012032\",\"445011012033\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/STK/GSW_AR_STK_STD.GSW_AR_STK_STD_C"
+      },
+      "STK-CARKIT-NULL": {
+        "CustomScope": "(SkinScope=(\"445011012000\",\"445011012001\",\"445011012002\",\"445011012003\",\"445011012004\",\"445011012005\",\"445011012006\",\"445011012007\",\"445011012008\",\"445011012009\",\"445011012010\",\"445011012011\",\"445011012012\",\"445011012013\",\"445011012014\",\"445011012015\",\"445011012016\",\"445011012017\",\"445011012018\",\"445011012019\",\"445011012020\",\"445011012021\",\"445011012022\",\"445011012023\",\"445011012024\",\"445011012025\",\"445011012026\",\"445011012027\",\"445011012028\",\"445011012029\",\"445011012030\",\"445011012031\",\"445011012032\",\"445011012033\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/STK/GSW_AR_STK_STD.GSW_AR_STK_STD_C"
+      },
+      "MAG-CARKIT-30RDS": {
+        "CustomScope": "(SkinScope=(\"445010039000\",\"445010039001\",\"445010039002\",\"445010039003\",\"445010039004\",\"445010039005\",\"445010039006\",\"445010039007\",\"445010039008\",\"445010039009\",\"445010039010\",\"445010039011\",\"445010039012\",\"445010039013\",\"445010039014\",\"445010039015\",\"445010039016\",\"445010039017\",\"445010039018\",\"445010039019\",\"445010039020\",\"445010039021\",\"445010039022\",\"445010039023\",\"445010039024\",\"445010039025\",\"445010039026\",\"445010039027\",\"445010039028\",\"445010039029\",\"445010039030\",\"445010039031\",\"445010039032\",\"445010039033\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/MAG/GSW_AR_MAG_STD.GSW_AR_MAG_STD_C"
+      },
+      "MAG-CARKIT-50RDS": {
+        "CustomScope": "(SkinScope=(\"445010039000\",\"445010039001\",\"445010039002\",\"445010039003\",\"445010039004\",\"445010039005\",\"445010039006\",\"445010039007\",\"445010039008\",\"445010039009\",\"445010039010\",\"445010039011\",\"445010039012\",\"445010039013\",\"445010039014\",\"445010039015\",\"445010039016\",\"445010039017\",\"445010039018\",\"445010039019\",\"445010039020\",\"445010039021\",\"445010039022\",\"445010039023\",\"445010039024\",\"445010039025\",\"445010039026\",\"445010039027\",\"445010039028\",\"445010039029\",\"445010039030\",\"445010039031\",\"445010039032\",\"445010039033\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/MAG/GSW_AR_MAG_STD.GSW_AR_MAG_STD_C"
+      },
+      "MAG-CARKIT-FAST30": {
+        "CustomScope": "(SkinScope=(\"445010039000\",\"445010039001\",\"445010039002\",\"445010039003\",\"445010039004\",\"445010039005\",\"445010039006\",\"445010039007\",\"445010039008\",\"445010039009\",\"445010039010\",\"445010039011\",\"445010039012\",\"445010039013\",\"445010039014\",\"445010039015\",\"445010039016\",\"445010039017\",\"445010039018\",\"445010039019\",\"445010039020\",\"445010039021\",\"445010039022\",\"445010039023\",\"445010039024\",\"445010039025\",\"445010039026\",\"445010039027\",\"445010039028\",\"445010039029\",\"445010039030\",\"445010039031\",\"445010039032\",\"445010039033\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/MAG/GSW_AR_MAG_STD.GSW_AR_MAG_STD_C"
+      },
+      "MAG-TP82-BUCK": {
+        "CustomScope": "(SkinScope=(\"445010039000\",\"445010039001\",\"445010039002\",\"445010039003\",\"445010039004\",\"445010039005\",\"445010039006\",\"445010039007\",\"445010039008\",\"445010039009\",\"445010039010\",\"445010039011\",\"445010039012\",\"445010039013\",\"445010039014\",\"445010039015\",\"445010039016\",\"445010039017\",\"445010039018\",\"445010039019\",\"445010039020\",\"445010039021\",\"445010039022\",\"445010039023\",\"445010039024\",\"445010039025\",\"445010039026\",\"445010039027\",\"445010039028\",\"445010039029\",\"445010039030\",\"445010039031\",\"445010039032\",\"445010039033\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/MAG/GSW_AR_MAG_STD.GSW_AR_MAG_STD_C"
+      },
+      "STK-TP82-NULL": {
+        "CustomScope": "(SkinScope=(\"445011012000\",\"445011012001\",\"445011012002\",\"445011012003\",\"445011012004\",\"445011012005\",\"445011012006\",\"445011012007\",\"445011012008\",\"445011012009\",\"445011012010\",\"445011012011\",\"445011012012\",\"445011012013\",\"445011012014\",\"445011012015\",\"445011012016\",\"445011012017\",\"445011012018\",\"445011012019\",\"445011012020\",\"445011012021\",\"445011012022\",\"445011012023\",\"445011012024\",\"445011012025\",\"445011012026\",\"445011012027\",\"445011012028\",\"445011012029\",\"445011012030\",\"445011012031\",\"445011012032\",\"445011012033\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/STK/GSW_AR_STK_STD.GSW_AR_STK_STD_C"
+      },
+      "STK-TP82-BLADE": {
+        "CustomScope": "(SkinScope=(\"445011012000\",\"445011012001\",\"445011012002\",\"445011012003\",\"445011012004\",\"445011012005\",\"445011012006\",\"445011012007\",\"445011012008\",\"445011012009\",\"445011012010\",\"445011012011\",\"445011012012\",\"445011012013\",\"445011012014\",\"445011012015\",\"445011012016\",\"445011012017\",\"445011012018\",\"445011012019\",\"445011012020\",\"445011012021\",\"445011012022\",\"445011012023\",\"445011012024\",\"445011012025\",\"445011012026\",\"445011012027\",\"445011012028\",\"445011012029\",\"445011012030\",\"445011012031\",\"445011012032\",\"445011012033\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/STK/GSW_AR_STK_STD.GSW_AR_STK_STD_C"
+      },
+      "STK-TP82-STD": {
+        "CustomScope": "(SkinScope=(\"445011012000\",\"445011012001\",\"445011012002\",\"445011012003\",\"445011012004\",\"445011012005\",\"445011012006\",\"445011012007\",\"445011012008\",\"445011012009\",\"445011012010\",\"445011012011\",\"445011012012\",\"445011012013\",\"445011012014\",\"445011012015\",\"445011012016\",\"445011012017\",\"445011012018\",\"445011012019\",\"445011012020\",\"445011012021\",\"445011012022\",\"445011012023\",\"445011012024\",\"445011012025\",\"445011012026\",\"445011012027\",\"445011012028\",\"445011012029\",\"445011012030\",\"445011012031\",\"445011012032\",\"445011012033\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/STK/GSW_AR_STK_STD.GSW_AR_STK_STD_C"
+      },
+      "SGT-IRON-SAIGA": {
+        "CustomScope": "(SkinScope=,OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/SGTO/GSW_AR_SGTO_IS.GSW_AR_SGTO_IS_C"
+      },
+      "GRP-PTRD-STD": {
+        "CustomScope": "(SkinScope=(\"435004001000\",\"445004001001\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/GRP/GSW_AR_GRP_AUTO.GSW_AR_GRP_AUTO_C"
+      },
+      "SGT-IRON-PTRD": {
+        "CustomScope": "(SkinScope=,OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/SGTO/GSW_AR_SGTO_IS.GSW_AR_SGTO_IS_C"
+      },
+      "SGT-IRON-TP82": {
+        "CustomScope": "(SkinScope=,OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/SGTO/GSW_AR_SGTO_IS.GSW_AR_SGTO_IS_C"
+      },
+      "BRL-PSR-LS": {
+        "CustomScope": "(SkinScope=(\"435003022000\",\"435003022001\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/BRL/GSW_AR_BRL_STD.GSW_AR_BRL_STD_C"
+      },
+      "BRL-PSR-LM": {
+        "CustomScope": "(SkinScope=(\"435003022000\",\"435003022001\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/BRL/GSW_AR_BRL_STD.GSW_AR_BRL_STD_C"
+      },
+      "BRL-PSR-LL": {
+        "CustomScope": "(SkinScope=(\"435003022000\",\"435003022001\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/BRL/GSW_AR_BRL_STD.GSW_AR_BRL_STD_C"
+      },
+      "BRL-PSR-HEAVY": {
+        "CustomScope": "(SkinScope=(\"435003022000\",\"435003022001\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/BRL/GSW_AR_BRL_STD.GSW_AR_BRL_STD_C"
+      },
+      "BRL-AK-RPKL": {
+        "CustomScope": "(SkinScope=,OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/BRL/GSW_AR_BRL_STD.GSW_AR_BRL_STD_C"
+      },
+      "GRP-PTRD-TAC-A": {
+        "CustomScope": "(SkinScope=(\"435004001000\",\"445004001001\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/GRP/GSW_AR_GRP_AUTO.GSW_AR_GRP_AUTO_C"
+      },
+      "GRP-PTRD-TAC-B": {
+        "CustomScope": "(SkinScope=(\"435004001000\",\"445004001001\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/GRP/GSW_AR_GRP_AUTO.GSW_AR_GRP_AUTO_C"
+      },
+      "SGT-IRON-CARKIT": {
+        "CustomScope": "(SkinScope=,OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/SGTO/GSW_AR_SGTO_IS.GSW_AR_SGTO_IS_C"
+      },
+      "MAG-SAIGA-BUCK": {
+        "CustomScope": "(SkinScope=(\"445010039000\",\"445010039001\",\"445010039002\",\"445010039003\",\"445010039004\",\"445010039005\",\"445010039006\",\"445010039007\",\"445010039008\",\"445010039009\",\"445010039010\",\"445010039011\",\"445010039012\",\"445010039013\",\"445010039014\",\"445010039015\",\"445010039016\",\"445010039017\",\"445010039018\",\"445010039019\",\"445010039020\",\"445010039021\",\"445010039022\",\"445010039023\",\"445010039024\",\"445010039025\",\"445010039026\",\"445010039027\",\"445010039028\",\"445010039029\",\"445010039030\",\"445010039031\",\"445010039032\",\"445010039033\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/MAG/GSW_AR_MAG_STD.GSW_AR_MAG_STD_C"
+      },
+      "MAG-SAIGA-BUCKEXT": {
+        "CustomScope": "(SkinScope=(\"445010039000\",\"445010039001\",\"445010039002\",\"445010039003\",\"445010039004\",\"445010039005\",\"445010039006\",\"445010039007\",\"445010039008\",\"445010039009\",\"445010039010\",\"445010039011\",\"445010039012\",\"445010039013\",\"445010039014\",\"445010039015\",\"445010039016\",\"445010039017\",\"445010039018\",\"445010039019\",\"445010039020\",\"445010039021\",\"445010039022\",\"445010039023\",\"445010039024\",\"445010039025\",\"445010039026\",\"445010039027\",\"445010039028\",\"445010039029\",\"445010039030\",\"445010039031\",\"445010039032\",\"445010039033\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/MAG/GSW_AR_MAG_STD.GSW_AR_MAG_STD_C"
+      },
+      "MAG-SAIGA-SLUG": {
+        "CustomScope": "(SkinScope=(\"445010039000\",\"445010039001\",\"445010039002\",\"445010039003\",\"445010039004\",\"445010039005\",\"445010039006\",\"445010039007\",\"445010039008\",\"445010039009\",\"445010039010\",\"445010039011\",\"445010039012\",\"445010039013\",\"445010039014\",\"445010039015\",\"445010039016\",\"445010039017\",\"445010039018\",\"445010039019\",\"445010039020\",\"445010039021\",\"445010039022\",\"445010039023\",\"445010039024\",\"445010039025\",\"445010039026\",\"445010039027\",\"445010039028\",\"445010039029\",\"445010039030\",\"445010039031\",\"445010039032\",\"445010039033\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/MAG/GSW_AR_MAG_STD.GSW_AR_MAG_STD_C"
+      },
+      "MAG-TP82-SLUG": {
+        "CustomScope": "(SkinScope=(\"445010039000\",\"445010039001\",\"445010039002\",\"445010039003\",\"445010039004\",\"445010039005\",\"445010039006\",\"445010039007\",\"445010039008\",\"445010039009\",\"445010039010\",\"445010039011\",\"445010039012\",\"445010039013\",\"445010039014\",\"445010039015\",\"445010039016\",\"445010039017\",\"445010039018\",\"445010039019\",\"445010039020\",\"445010039021\",\"445010039022\",\"445010039023\",\"445010039024\",\"445010039025\",\"445010039026\",\"445010039027\",\"445010039028\",\"445010039029\",\"445010039030\",\"445010039031\",\"445010039032\",\"445010039033\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/MAG/GSW_AR_MAG_STD.GSW_AR_MAG_STD_C"
+      },
+      "MAG-TP82-AIR": {
+        "CustomScope": "(SkinScope=(\"445010039000\",\"445010039001\",\"445010039002\",\"445010039003\",\"445010039004\",\"445010039005\",\"445010039006\",\"445010039007\",\"445010039008\",\"445010039009\",\"445010039010\",\"445010039011\",\"445010039012\",\"445010039013\",\"445010039014\",\"445010039015\",\"445010039016\",\"445010039017\",\"445010039018\",\"445010039019\",\"445010039020\",\"445010039021\",\"445010039022\",\"445010039023\",\"445010039024\",\"445010039025\",\"445010039026\",\"445010039027\",\"445010039028\",\"445010039029\",\"445010039030\",\"445010039031\",\"445010039032\",\"445010039033\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/MAG/GSW_AR_MAG_STD.GSW_AR_MAG_STD_C"
+      },
+      "MAG-MG-35RDS": {
+        "CustomScope": "(SkinScope=(\"445010039000\",\"445010039001\",\"445010039002\",\"445010039003\",\"445010039004\",\"445010039005\",\"445010039006\",\"445010039007\",\"445010039008\",\"445010039009\",\"445010039010\",\"445010039011\",\"445010039012\",\"445010039013\",\"445010039014\",\"445010039015\",\"445010039016\",\"445010039017\",\"445010039018\",\"445010039019\",\"445010039020\",\"445010039021\",\"445010039022\",\"445010039023\",\"445010039024\",\"445010039025\",\"445010039026\",\"445010039027\",\"445010039028\",\"445010039029\",\"445010039030\",\"445010039031\",\"445010039032\",\"445010039033\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/MAG/GSW_AR_MAG_STD.GSW_AR_MAG_STD_C"
+      },
+      "MAG-SG-SLUG": {
+        "CustomScope": "(SkinScope=(\"445010039000\",\"445010039001\",\"445010039002\",\"445010039003\",\"445010039004\",\"445010039005\",\"445010039006\",\"445010039007\",\"445010039008\",\"445010039009\",\"445010039010\",\"445010039011\",\"445010039012\",\"445010039013\",\"445010039014\",\"445010039015\",\"445010039016\",\"445010039017\",\"445010039018\",\"445010039019\",\"445010039020\",\"445010039021\",\"445010039022\",\"445010039023\",\"445010039024\",\"445010039025\",\"445010039026\",\"445010039027\",\"445010039028\",\"445010039029\",\"445010039030\",\"445010039031\",\"445010039032\",\"445010039033\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/MAG/GSW_AR_MAG_STD.GSW_AR_MAG_STD_C"
+      },
+      "MAG-SVD-EXT": {
+        "CustomScope": "(SkinScope=(\"445010039000\",\"445010039001\",\"445010039002\",\"445010039003\",\"445010039004\",\"445010039005\",\"445010039006\",\"445010039007\",\"445010039008\",\"445010039009\",\"445010039010\",\"445010039011\",\"445010039012\",\"445010039013\",\"445010039014\",\"445010039015\",\"445010039016\",\"445010039017\",\"445010039018\",\"445010039019\",\"445010039020\",\"445010039021\",\"445010039022\",\"445010039023\",\"445010039024\",\"445010039025\",\"445010039026\",\"445010039027\",\"445010039028\",\"445010039029\",\"445010039030\",\"445010039031\",\"445010039032\",\"445010039033\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/MAG/GSW_AR_MAG_STD.GSW_AR_MAG_STD_C"
+      },
+      "STK-KP9-NULL": {
+        "CustomScope": "(SkinScope=(\"445011012000\",\"445011012001\",\"445011012002\",\"445011012003\",\"445011012004\",\"445011012005\",\"445011012006\",\"445011012007\",\"445011012008\",\"445011012009\",\"445011012010\",\"445011012011\",\"445011012012\",\"445011012013\",\"445011012014\",\"445011012015\",\"445011012016\",\"445011012017\",\"445011012018\",\"445011012019\",\"445011012020\",\"445011012021\",\"445011012022\",\"445011012023\",\"445011012024\",\"445011012025\",\"445011012026\",\"445011012027\",\"445011012028\",\"445011012029\",\"445011012030\",\"445011012031\",\"445011012032\",\"445011012033\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/STK/GSW_AR_STK_STD.GSW_AR_STK_STD_C"
+      },
+      "STK-PTRD-A": {
+        "CustomScope": "(SkinScope=(\"445011012000\",\"445011012001\",\"445011012002\",\"445011012003\",\"445011012004\",\"445011012005\",\"445011012006\",\"445011012007\",\"445011012008\",\"445011012009\",\"445011012010\",\"445011012011\",\"445011012012\",\"445011012013\",\"445011012014\",\"445011012015\",\"445011012016\",\"445011012017\",\"445011012018\",\"445011012019\",\"445011012020\",\"445011012021\",\"445011012022\",\"445011012023\",\"445011012024\",\"445011012025\",\"445011012026\",\"445011012027\",\"445011012028\",\"445011012029\",\"445011012030\",\"445011012031\",\"445011012032\",\"445011012033\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/STK/GSW_AR_STK_STD.GSW_AR_STK_STD_C"
+      },
+      "STK-PTRD-B": {
+        "CustomScope": "(SkinScope=(\"445011012000\",\"445011012001\",\"445011012002\",\"445011012003\",\"445011012004\",\"445011012005\",\"445011012006\",\"445011012007\",\"445011012008\",\"445011012009\",\"445011012010\",\"445011012011\",\"445011012012\",\"445011012013\",\"445011012014\",\"445011012015\",\"445011012016\",\"445011012017\",\"445011012018\",\"445011012019\",\"445011012020\",\"445011012021\",\"445011012022\",\"445011012023\",\"445011012024\",\"445011012025\",\"445011012026\",\"445011012027\",\"445011012028\",\"445011012029\",\"445011012030\",\"445011012031\",\"445011012032\",\"445011012033\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/STK/GSW_AR_STK_STD.GSW_AR_STK_STD_C"
+      },
+      "STK-PTRD-C": {
+        "CustomScope": "(SkinScope=(\"445011012000\",\"445011012001\",\"445011012002\",\"445011012003\",\"445011012004\",\"445011012005\",\"445011012006\",\"445011012007\",\"445011012008\",\"445011012009\",\"445011012010\",\"445011012011\",\"445011012012\",\"445011012013\",\"445011012014\",\"445011012015\",\"445011012016\",\"445011012017\",\"445011012018\",\"445011012019\",\"445011012020\",\"445011012021\",\"445011012022\",\"445011012023\",\"445011012024\",\"445011012025\",\"445011012026\",\"445011012027\",\"445011012028\",\"445011012029\",\"445011012030\",\"445011012031\",\"445011012032\",\"445011012033\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/STK/GSW_AR_STK_STD.GSW_AR_STK_STD_C"
+      },
+      "SEMI-LIMIT-AMMO": {
+        "CustomScope": "(SkinScope=(\"435004001000\",\"445004001001\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/URCVR/GSW_AR_URCVR_STD.GSW_AR_URCVR_STD_C"
+      },
+      "MAG-SG-EXPSLUG": {
+        "CustomScope": "(SkinScope=(\"445010039000\",\"445010039001\",\"445010039002\",\"445010039003\",\"445010039004\",\"445010039005\",\"445010039006\",\"445010039007\",\"445010039008\",\"445010039009\",\"445010039010\",\"445010039011\",\"445010039012\",\"445010039013\",\"445010039014\",\"445010039015\",\"445010039016\",\"445010039017\",\"445010039018\",\"445010039019\",\"445010039020\",\"445010039021\",\"445010039022\",\"445010039023\",\"445010039024\",\"445010039025\",\"445010039026\",\"445010039027\",\"445010039028\",\"445010039029\",\"445010039030\",\"445010039031\",\"445010039032\",\"445010039033\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/MAG/GSW_AR_MAG_STD.GSW_AR_MAG_STD_C"
+      },
+      "MAG-AK-DRUM": {
+        "CustomScope": "(SkinScope=(\"445010028000\",\"445010028001\",\"445010028002\",\"445010028003\",\"445010028004\",\"445010028005\",\"445010028006\",\"445010028007\",\"445010028008\",\"445010028009\",\"445010028010\",\"445010028011\",\"445010028012\",\"445010028013\",\"445010028014\",\"445010028015\",\"445010028016\",\"445010028017\",\"445010028018\",\"445010028019\",\"445010028020\",\"445010028021\",\"445010028022\",\"445010028023\",\"445010028024\",\"445010028025\",\"445010028026\",\"445010028027\",\"445010028028\",\"445010028029\",\"445010028030\",\"445010028031\",\"445010028032\",\"445010028033\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/MAG/GSW_AR_MAG_STD.GSW_AR_MAG_STD_C"
+      },
+      "FRM-MANUAL": {
+        "CustomScope": "(SkinScope=(\"435004001000\",\"445004001001\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/URCVR/GSW_AR_URCVR_STD.GSW_AR_URCVR_STD_C"
+      },
+      "MAG-RPK-EXT": {
+        "CustomScope": "(SkinScope=(\"PartOri\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/MAG/GSW_AR_MAG_STD.GSW_AR_MAG_STD_C"
+      },
+      "MAG-FOP-GOLD-HIVEL": {
+        "CustomScope": "(SkinScope=(\"445010039000\",\"445010039001\",\"445010039002\",\"445010039003\",\"445010039004\",\"445010039005\",\"445010039006\",\"445010039007\",\"445010039008\",\"445010039009\",\"445010039010\",\"445010039011\",\"445010039012\",\"445010039013\",\"445010039014\",\"445010039015\",\"445010039016\",\"445010039017\",\"445010039018\",\"445010039019\",\"445010039020\",\"445010039021\",\"445010039022\",\"445010039023\",\"445010039024\",\"445010039025\",\"445010039026\",\"445010039027\",\"445010039028\",\"445010039029\",\"445010039030\",\"445010039031\",\"445010039032\",\"445010039033\"),OrnamentsScope=,SpecialScope=)",
+        "PropertyConfigID": "None",
+        "WeaponPartClass": "/Game/Blueprints/WEAP/GSW_AR/MAG/GSW_AR_MAG_STD.GSW_AR_MAG_STD_C"
+      }
+    }
+  }
+]

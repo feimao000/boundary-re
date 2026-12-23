@@ -1,0 +1,288 @@
+[
+  {
+    "Type": "DataTable",
+    "Name": "DT_TrophyEvents",
+    "Class": "UScriptClass'DataTable'",
+    "Properties": {
+      "RowStruct": {
+        "ObjectName": "ScriptStruct'PBTrophyEventRow'",
+        "ObjectPath": "/Script/ProjectBoundary"
+      }
+    },
+    "Rows": {
+      "FirstVictory": {
+        "Description": "NSLOCTEXT(\"\", \"674A676E4324E0F769726992F20D45F2\", \"Get first match victory\")",
+        "bIsProcess": "False",
+        "Goal": "0",
+        "Context": "Client",
+        "ProgressUpdateWay": "None"
+      },
+      "FirstMatch": {
+        "Description": "NSLOCTEXT(\"\", \"E0EF5E6349E225975333CFB4183F4807\", \"finish your first match\")",
+        "bIsProcess": "False",
+        "Goal": "0",
+        "Context": "Client",
+        "ProgressUpdateWay": "None"
+      },
+      "FirstPurgeVictory": {
+        "Description": "NSLOCTEXT(\"\", \"3EC6D004477C0C2E89F3128BEE7BE704\", \"Get a Victory in Purge gamemode\")",
+        "bIsProcess": "False",
+        "Goal": "0",
+        "Context": "Client",
+        "ProgressUpdateWay": "None"
+      },
+      "500Kill": {
+        "Description": "NSLOCTEXT(\"\", \"AE2C169A44827200AE7C1ABDDDE5BF86\", \"Kill a total of 500 enemy\")",
+        "bIsProcess": "True",
+        "Goal": "500",
+        "Context": "Client",
+        "ProgressUpdateWay": "Override"
+      },
+      "20KillInRushMatch": {
+        "Description": "NSLOCTEXT(\"\", \"73C8609C42D1E259F08E39A7C9B55606\", \"Perform 20 kills in Rush Gamemode\")",
+        "bIsProcess": "False",
+        "Goal": "0",
+        "Context": "Client",
+        "ProgressUpdateWay": "None"
+      },
+      "MVP": {
+        "Description": "NSLOCTEXT(\"\", \"C076813C4EF6803C53036B9F598C5F44\", \"Finish a match as MVP\")",
+        "bIsProcess": "False",
+        "Goal": "0",
+        "Context": "Client",
+        "ProgressUpdateWay": "None"
+      },
+      "Gotcha": {
+        "Description": "NSLOCTEXT(\"\", \"28E835A94F5E0AE5F7C35FA1CFD14619\", \"Earn \\\"Gotcha!\\\" Medal\")",
+        "bIsProcess": "False",
+        "Goal": "0",
+        "Context": "Client",
+        "ProgressUpdateWay": "None"
+      },
+      "FullLevelCharacter": {
+        "Description": "NSLOCTEXT(\"\", \"FCBB871146EFF914BC6367966301EF84\", \"Any operator reach max level\")",
+        "bIsProcess": "True",
+        "Goal": "6",
+        "Context": "Client",
+        "ProgressUpdateWay": "Override"
+      },
+      "100Matches": {
+        "Description": "NSLOCTEXT(\"\", \"2EBCC1464EE6F415773CBBB93B9CE45B\", \"Finish 100 matches\")",
+        "bIsProcess": "True",
+        "Goal": "100",
+        "Context": "Client",
+        "ProgressUpdateWay": "Override"
+      },
+      "KillEnemyAttackedByEMP": {
+        "Description": "NSLOCTEXT(\"\", \"019658284E4955A685E922B46ED92B45\", \"kill a enemy that is paralyzed by EMP.\")",
+        "bIsProcess": "False",
+        "Goal": "0",
+        "Context": "Server",
+        "ProgressUpdateWay": "None"
+      },
+      "KillEnemyImplused": {
+        "Description": "NSLOCTEXT(\"\", \"5C3FE2E5484A521A0A1A9E827987346C\", \"Kill a enemy affected by impluse.\")",
+        "bIsProcess": "False",
+        "Goal": "0",
+        "Context": "Server",
+        "ProgressUpdateWay": "None"
+      },
+      "KillByAttackingHeadWithMelee": {
+        "Description": "NSLOCTEXT(\"\", \"B36B3172451A133F010EB9A106C776D6\", \"Defeat an enemy with a melee attack in his face.\")",
+        "bIsProcess": "False",
+        "Goal": "0",
+        "Context": "Server",
+        "ProgressUpdateWay": "None"
+      },
+      "KillByMeleeInMovement": {
+        "Description": "NSLOCTEXT(\"\", \"7183BDF3448BB5912ED51781C546C4A9\", \"Defeat an enemy with a melee attack while using a grapple hook.\")",
+        "bIsProcess": "False",
+        "Goal": "0",
+        "Context": "Server",
+        "ProgressUpdateWay": "None"
+      },
+      "KillByMeleeInDash": {
+        "Description": "NSLOCTEXT(\"\", \"0E133F314AE2052FB69BDFBD50D24050\", \"Defeat an enemy with dash melee attack， repeat 10 times.\")",
+        "bIsProcess": "True",
+        "Goal": "10",
+        "Context": "Server",
+        "ProgressUpdateWay": "Overlying"
+      },
+      "KillByLastBullet": {
+        "Description": "NSLOCTEXT(\"\", \"F3201E034D38A313ECC178925ACCE04D\", \"Defeat an enemy with the last round in chamber.\")",
+        "bIsProcess": "False",
+        "Goal": "0",
+        "Context": "Server",
+        "ProgressUpdateWay": "None"
+      },
+      "KillByMissile": {
+        "Description": "NSLOCTEXT(\"\", \"AE4035534AC4D2992E201E8BDF0C6707\", \"Deafeat an enemy with Space Sparrow Missiles or STINGER Missiles.\")",
+        "bIsProcess": "False",
+        "Goal": "0",
+        "Context": "Server",
+        "ProgressUpdateWay": "None"
+      },
+      "KillBySecondHand": {
+        "Description": "NSLOCTEXT(\"\", \"45B594654826AFC8C9B13FBE6A815114\", \"Deafeat an enemy with picked up weapons\")",
+        "bIsProcess": "False",
+        "Goal": "0",
+        "Context": "Server",
+        "ProgressUpdateWay": "None"
+      },
+      "EMPInOneLife": {
+        "Description": "NSLOCTEXT(\"\", \"EA3F877247B337CB1637ADA6375143EE\", \"Paralyze multiple enemy with EMP Grenades without dying.\")",
+        "bIsProcess": "False",
+        "Goal": "0",
+        "Context": "Server",
+        "ProgressUpdateWay": "None"
+      },
+      "OutOfWorld": {
+        "Description": "NSLOCTEXT(\"\", \"3EA9ADC14EEFE32DFE4C9AA10D0BD7B3\", \"Killed by micrometeorites because player leaves map area.\")",
+        "bIsProcess": "False",
+        "Goal": "0",
+        "Context": "Server",
+        "ProgressUpdateWay": "None"
+      },
+      "Mobility": {
+        "Description": "NSLOCTEXT(\"\", \"F0D66F274BA75BB577E6D28C85E6BF4B\", \"use Mobility Module for 50 times\")",
+        "bIsProcess": "True",
+        "Goal": "50",
+        "Context": "Server",
+        "ProgressUpdateWay": "Overlying"
+      },
+      "KillByMeleeUsingSpiker": {
+        "Description": "NSLOCTEXT(\"\", \"A34416A94A3A8023A7C179B04B3440A8\", \"Kill a total of 20 enemy with melee attack while using Spiker\")",
+        "bIsProcess": "True",
+        "Goal": "20",
+        "Context": "Server",
+        "ProgressUpdateWay": "Overlying"
+      },
+      "KillByWeaponTypesInOneLife": {
+        "Description": "NSLOCTEXT(\"\", \"8F14074C4C7A7F0918648CB25D3BF6D8\", \"Defeat enemies with both your weapon arms without dying.\")",
+        "bIsProcess": "False",
+        "Goal": "0",
+        "Context": "Server",
+        "ProgressUpdateWay": "None"
+      },
+      "FiveKillInOneRoundOnPurge": {
+        "Description": "NSLOCTEXT(\"\", \"19C137EE489A65F2E0364B99EC666D12\", \"Defeat enemies at least 5 times in 1 round in Purge gamemode.\")",
+        "bIsProcess": "False",
+        "Goal": "0",
+        "Context": "Server",
+        "ProgressUpdateWay": "None"
+      },
+      "KillInCapturing": {
+        "Description": "NSLOCTEXT(\"\", \"3C0359344925A3B989FC5588D419BB1D\", \"Defeat a total of 50 enemies while defending your objective.\")",
+        "bIsProcess": "True",
+        "Goal": "50",
+        "Context": "Server",
+        "ProgressUpdateWay": "Overlying"
+      },
+      "FixSpaceSuit": {
+        "Description": "NSLOCTEXT(\"\", \"183979FB4A2B7E01A4E5079BEAFE5D92\", \"Fix Spacesuit for 3 times without dying.\")",
+        "bIsProcess": "False",
+        "Goal": "0",
+        "Context": "Server",
+        "ProgressUpdateWay": "None"
+      },
+      "Hawkeye": {
+        "Description": "NSLOCTEXT(\"\", \"9875E9884E18D019B489CB8A5080F199\", \"Kill an enemy beyond 100 meters while using M53 with Iron sight \")",
+        "bIsProcess": "False",
+        "Goal": "0",
+        "Context": "Server",
+        "ProgressUpdateWay": "None"
+      },
+      "Level10": {
+        "Description": "NSLOCTEXT(\"\", \"4E23B7DA4E27C9BA31E2939C425AD084\", \"Reach Level 10.\")",
+        "bIsProcess": "False",
+        "Goal": "0",
+        "Context": "Client",
+        "ProgressUpdateWay": "None"
+      },
+      "Level42": {
+        "Description": "NSLOCTEXT(\"\", \"C36564A9491723A025E0DE932B60EE46\", \"Reach Level 42.\")",
+        "bIsProcess": "False",
+        "Goal": "0",
+        "Context": "Client",
+        "ProgressUpdateWay": "None"
+      },
+      "Level50": {
+        "Description": "NSLOCTEXT(\"\", \"E0780AAA4486144879226599C9FB2257\", \"Player reach 50 level.\")",
+        "bIsProcess": "False",
+        "Goal": "0",
+        "Context": "Client",
+        "ProgressUpdateWay": "None"
+      },
+      "FortFullLevel": {
+        "Description": "NSLOCTEXT(\"\", \"2F7287A745240FA903831B9A2E88DB9B\", \"Operator “Fort” reach max level.\")",
+        "bIsProcess": "False",
+        "Goal": "0",
+        "Context": "Client",
+        "ProgressUpdateWay": "None"
+      },
+      "KillByHGWithin50MAndHitOnHead": {
+        "Description": "NSLOCTEXT(\"\", \"97464D0848CFC71AA74839B7C9B446F4\", \"Defeat an enemy 50 meters away from you with a pistol headshot.\")",
+        "bIsProcess": "False",
+        "Goal": "0",
+        "Context": "Server",
+        "ProgressUpdateWay": "None"
+      },
+      "AllGun": {
+        "Description": "NSLOCTEXT(\"\", \"16456FFB4C88227234E7B0A6A8A7E2ED\", \"unlock 22 weapons.\")",
+        "bIsProcess": "True",
+        "Goal": "22",
+        "Context": "Client",
+        "ProgressUpdateWay": "Override"
+      },
+      "KillWithFlag": {
+        "Description": "NSLOCTEXT(\"\", \"F07C6DB44DA8C7DBB1EDAAB8B7A28CC5\", \"Perform a total of 30 kills while carring a flag.\")",
+        "bIsProcess": "True",
+        "Goal": "30",
+        "Context": "Server",
+        "ProgressUpdateWay": "Overlying"
+      },
+      "WeaponMaster": {
+        "Description": "NSLOCTEXT(\"\", \"91C4C2D94744C4A4ED2579B912543C19\", \"Complete a master challenge for any weapon.\")",
+        "bIsProcess": "False",
+        "Goal": "0",
+        "Context": "Client",
+        "ProgressUpdateWay": "None"
+      },
+      "OrlanFullLevel": {
+        "Description": "NSLOCTEXT(\"\", \"41F4BCF1453AFDA07007E89E10754803\", \"Operator “Orlan” reach max level.\")",
+        "bIsProcess": "False",
+        "Goal": "0",
+        "Context": "Client",
+        "ProgressUpdateWay": "None"
+      },
+      "ProbeFullLevel": {
+        "Description": "NSLOCTEXT(\"\", \"94BE46C549B618D75F42E4A689D64FA1\", \"Operator “Probe” reach max level.\")",
+        "bIsProcess": "False",
+        "Goal": "0",
+        "Context": "Client",
+        "ProgressUpdateWay": "None"
+      },
+      "YangFullLevel": {
+        "Description": "NSLOCTEXT(\"\", \"BC2246854C15419A01823CAD9DA8D07D\", \"Operator “Yang” reach max level.\")",
+        "bIsProcess": "False",
+        "Goal": "0",
+        "Context": "Client",
+        "ProgressUpdateWay": "None"
+      },
+      "DocFullLevel": {
+        "Description": "NSLOCTEXT(\"\", \"D237769E4BFEF7DC1F51E4A34A14600C\", \"Operator “Doc” reach max level.\")",
+        "bIsProcess": "False",
+        "Goal": "0",
+        "Context": "Client",
+        "ProgressUpdateWay": "None"
+      },
+      "SpikeFullLevel": {
+        "Description": "NSLOCTEXT(\"\", \"C2BC17724560BD66D5F8DAAD2AA226E8\", \"Operator “Spike” reach max level.\")",
+        "bIsProcess": "False",
+        "Goal": "0",
+        "Context": "Client",
+        "ProgressUpdateWay": "None"
+      }
+    }
+  }
+]

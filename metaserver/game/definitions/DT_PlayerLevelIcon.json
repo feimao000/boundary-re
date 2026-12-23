@@ -1,0 +1,225 @@
+[
+  {
+    "Type": "DataTable",
+    "Name": "DT_PlayerLevelIcon",
+    "Class": "UScriptClass'DataTable'",
+    "Properties": {
+      "RowStruct": {
+        "ObjectName": "ScriptStruct'PBPlayerLevelIconRow'",
+        "ObjectPath": "/Script/ProjectBoundary"
+      }
+    },
+    "Rows": {
+      "1": {
+        "LevelIcon": "/Game/UI/Menu/Images/Level/Tex_Icon_LV_A001.Tex_Icon_LV_A001"
+      },
+      "2": {
+        "LevelIcon": "/Game/UI/Menu/Images/Level/Tex_Icon_LV_A002.Tex_Icon_LV_A002"
+      },
+      "3": {
+        "LevelIcon": "/Game/UI/Menu/Images/Level/Tex_Icon_LV_A003.Tex_Icon_LV_A003"
+      },
+      "4": {
+        "LevelIcon": "/Game/UI/Menu/Images/Level/Tex_Icon_LV_A004.Tex_Icon_LV_A004"
+      },
+      "5": {
+        "LevelIcon": "/Game/UI/Menu/Images/Level/Tex_Icon_LV_A005.Tex_Icon_LV_A005"
+      },
+      "6": {
+        "LevelIcon": "/Game/UI/Menu/Images/Level/Tex_Icon_LV_A006.Tex_Icon_LV_A006"
+      },
+      "7": {
+        "LevelIcon": "/Game/UI/Menu/Images/Level/Tex_Icon_LV_A007.Tex_Icon_LV_A007"
+      },
+      "8": {
+        "LevelIcon": "/Game/UI/Menu/Images/Level/Tex_Icon_LV_A008.Tex_Icon_LV_A008"
+      },
+      "9": {
+        "LevelIcon": "/Game/UI/Menu/Images/Level/Tex_Icon_LV_A009.Tex_Icon_LV_A009"
+      },
+      "10": {
+        "LevelIcon": "/Game/UI/Menu/Images/Level/Tex_Icon_LV_A010.Tex_Icon_LV_A010"
+      },
+      "11": {
+        "LevelIcon": "/Game/UI/Menu/Images/Level/Tex_Icon_LV_A011.Tex_Icon_LV_A011"
+      },
+      "12": {
+        "LevelIcon": "/Game/UI/Menu/Images/Level/Tex_Icon_LV_A012.Tex_Icon_LV_A012"
+      },
+      "13": {
+        "LevelIcon": "/Game/UI/Menu/Images/Level/Tex_Icon_LV_A013.Tex_Icon_LV_A013"
+      },
+      "14": {
+        "LevelIcon": "/Game/UI/Menu/Images/Level/Tex_Icon_LV_A014.Tex_Icon_LV_A014"
+      },
+      "15": {
+        "LevelIcon": "/Game/UI/Menu/Images/Level/Tex_Icon_LV_A015.Tex_Icon_LV_A015"
+      },
+      "16": {
+        "LevelIcon": "/Game/UI/Menu/Images/Level/Tex_Icon_LV_A016.Tex_Icon_LV_A016"
+      },
+      "17": {
+        "LevelIcon": "/Game/UI/Menu/Images/Level/Tex_Icon_LV_A017.Tex_Icon_LV_A017"
+      },
+      "18": {
+        "LevelIcon": "/Game/UI/Menu/Images/Level/Tex_Icon_LV_A018.Tex_Icon_LV_A018"
+      },
+      "19": {
+        "LevelIcon": "/Game/UI/Menu/Images/Level/Tex_Icon_LV_A019.Tex_Icon_LV_A019"
+      },
+      "20": {
+        "LevelIcon": "/Game/UI/Menu/Images/Level/Tex_Icon_LV_A020.Tex_Icon_LV_A020"
+      },
+      "21": {
+        "LevelIcon": "/Game/UI/Menu/Images/Level/Tex_Icon_LV_A021.Tex_Icon_LV_A021"
+      },
+      "22": {
+        "LevelIcon": "/Game/UI/Menu/Images/Level/Tex_Icon_LV_A022.Tex_Icon_LV_A022"
+      },
+      "23": {
+        "LevelIcon": "/Game/UI/Menu/Images/Level/Tex_Icon_LV_A023.Tex_Icon_LV_A023"
+      },
+      "24": {
+        "LevelIcon": "/Game/UI/Menu/Images/Level/Tex_Icon_LV_A024.Tex_Icon_LV_A024"
+      },
+      "25": {
+        "LevelIcon": "/Game/UI/Menu/Images/Level/Tex_Icon_LV_A025.Tex_Icon_LV_A025"
+      },
+      "26": {
+        "LevelIcon": "/Game/UI/Menu/Images/Level/Tex_Icon_LV_A026.Tex_Icon_LV_A026"
+      },
+      "27": {
+        "LevelIcon": "/Game/UI/Menu/Images/Level/Tex_Icon_LV_A027.Tex_Icon_LV_A027"
+      },
+      "28": {
+        "LevelIcon": "/Game/UI/Menu/Images/Level/Tex_Icon_LV_A028.Tex_Icon_LV_A028"
+      },
+      "29": {
+        "LevelIcon": "/Game/UI/Menu/Images/Level/Tex_Icon_LV_A029.Tex_Icon_LV_A029"
+      },
+      "30": {
+        "LevelIcon": "/Game/UI/Menu/Images/Level/Tex_Icon_LV_A030.Tex_Icon_LV_A030"
+      },
+      "31": {
+        "LevelIcon": "/Game/UI/Menu/Images/Level/Tex_Icon_LV_A031.Tex_Icon_LV_A031"
+      },
+      "32": {
+        "LevelIcon": "/Game/UI/Menu/Images/Level/Tex_Icon_LV_A032.Tex_Icon_LV_A032"
+      },
+      "33": {
+        "LevelIcon": "/Game/UI/Menu/Images/Level/Tex_Icon_LV_A033.Tex_Icon_LV_A033"
+      },
+      "34": {
+        "LevelIcon": "/Game/UI/Menu/Images/Level/Tex_Icon_LV_A034.Tex_Icon_LV_A034"
+      },
+      "35": {
+        "LevelIcon": "/Game/UI/Menu/Images/Level/Tex_Icon_LV_A035.Tex_Icon_LV_A035"
+      },
+      "36": {
+        "LevelIcon": "/Game/UI/Menu/Images/Level/Tex_Icon_LV_A036.Tex_Icon_LV_A036"
+      },
+      "37": {
+        "LevelIcon": "/Game/UI/Menu/Images/Level/Tex_Icon_LV_A037.Tex_Icon_LV_A037"
+      },
+      "38": {
+        "LevelIcon": "/Game/UI/Menu/Images/Level/Tex_Icon_LV_A038.Tex_Icon_LV_A038"
+      },
+      "39": {
+        "LevelIcon": "/Game/UI/Menu/Images/Level/Tex_Icon_LV_A039.Tex_Icon_LV_A039"
+      },
+      "40": {
+        "LevelIcon": "/Game/UI/Menu/Images/Level/Tex_Icon_LV_A040.Tex_Icon_LV_A040"
+      },
+      "41": {
+        "LevelIcon": "/Game/UI/Menu/Images/Level/Tex_Icon_LV_A041.Tex_Icon_LV_A041"
+      },
+      "42": {
+        "LevelIcon": "/Game/UI/Menu/Images/Level/Tex_Icon_LV_A042.Tex_Icon_LV_A042"
+      },
+      "43": {
+        "LevelIcon": "/Game/UI/Menu/Images/Level/Tex_Icon_LV_A043.Tex_Icon_LV_A043"
+      },
+      "44": {
+        "LevelIcon": "/Game/UI/Menu/Images/Level/Tex_Icon_LV_A044.Tex_Icon_LV_A044"
+      },
+      "45": {
+        "LevelIcon": "/Game/UI/Menu/Images/Level/Tex_Icon_LV_A045.Tex_Icon_LV_A045"
+      },
+      "46": {
+        "LevelIcon": "/Game/UI/Menu/Images/Level/Tex_Icon_LV_A046.Tex_Icon_LV_A046"
+      },
+      "47": {
+        "LevelIcon": "/Game/UI/Menu/Images/Level/Tex_Icon_LV_A047.Tex_Icon_LV_A047"
+      },
+      "48": {
+        "LevelIcon": "/Game/UI/Menu/Images/Level/Tex_Icon_LV_A048.Tex_Icon_LV_A048"
+      },
+      "49": {
+        "LevelIcon": "/Game/UI/Menu/Images/Level/Tex_Icon_LV_A049.Tex_Icon_LV_A049"
+      },
+      "50": {
+        "LevelIcon": "/Game/UI/Menu/Images/Level/Tex_Icon_LV_A050.Tex_Icon_LV_A050"
+      },
+      "51": {
+        "LevelIcon": "/Game/UI/Menu/Images/Level/Tex_Icon_LV_A051.Tex_Icon_LV_A051"
+      },
+      "52": {
+        "LevelIcon": "/Game/UI/Menu/Images/Level/Tex_Icon_LV_A052.Tex_Icon_LV_A052"
+      },
+      "53": {
+        "LevelIcon": "/Game/UI/Menu/Images/Level/Tex_Icon_LV_A053.Tex_Icon_LV_A053"
+      },
+      "54": {
+        "LevelIcon": "/Game/UI/Menu/Images/Level/Tex_Icon_LV_A054.Tex_Icon_LV_A054"
+      },
+      "55": {
+        "LevelIcon": "/Game/UI/Menu/Images/Level/Tex_Icon_LV_A055.Tex_Icon_LV_A055"
+      },
+      "56": {
+        "LevelIcon": "/Game/UI/Menu/Images/Level/Tex_Icon_LV_A056.Tex_Icon_LV_A056"
+      },
+      "57": {
+        "LevelIcon": "/Game/UI/Menu/Images/Level/Tex_Icon_LV_A057.Tex_Icon_LV_A057"
+      },
+      "58": {
+        "LevelIcon": "/Game/UI/Menu/Images/Level/Tex_Icon_LV_A058.Tex_Icon_LV_A058"
+      },
+      "59": {
+        "LevelIcon": "/Game/UI/Menu/Images/Level/Tex_Icon_LV_A059.Tex_Icon_LV_A059"
+      },
+      "60": {
+        "LevelIcon": "/Game/UI/Menu/Images/Level/Tex_Icon_LV_A060.Tex_Icon_LV_A060"
+      },
+      "61": {
+        "LevelIcon": "/Game/UI/Menu/Images/Level/Tex_Icon_LV_A061.Tex_Icon_LV_A061"
+      },
+      "62": {
+        "LevelIcon": "/Game/UI/Menu/Images/Level/Tex_Icon_LV_A062.Tex_Icon_LV_A062"
+      },
+      "63": {
+        "LevelIcon": "/Game/UI/Menu/Images/Level/Tex_Icon_LV_A063.Tex_Icon_LV_A063"
+      },
+      "64": {
+        "LevelIcon": "/Game/UI/Menu/Images/Level/Tex_Icon_LV_A064.Tex_Icon_LV_A064"
+      },
+      "65": {
+        "LevelIcon": "/Game/UI/Menu/Images/Level/Tex_Icon_LV_A065.Tex_Icon_LV_A065"
+      },
+      "66": {
+        "LevelIcon": "/Game/UI/Menu/Images/Level/Tex_Icon_LV_A066.Tex_Icon_LV_A066"
+      },
+      "67": {
+        "LevelIcon": "/Game/UI/Menu/Images/Level/Tex_Icon_LV_A067.Tex_Icon_LV_A067"
+      },
+      "68": {
+        "LevelIcon": "/Game/UI/Menu/Images/Level/Tex_Icon_LV_A068.Tex_Icon_LV_A068"
+      },
+      "69": {
+        "LevelIcon": "/Game/UI/Menu/Images/Level/Tex_Icon_LV_A069.Tex_Icon_LV_A069"
+      },
+      "70": {
+        "LevelIcon": "/Game/UI/Menu/Images/Level/Tex_Icon_LV_A070.Tex_Icon_LV_A070"
+      }
+    }
+  }
+]

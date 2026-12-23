@@ -1,0 +1,18 @@
+[
+  {
+    "Type": "DataTable",
+    "Name": "KeyDescriptions",
+    "Class": "UScriptClass'DataTable'",
+    "Properties": {
+      "RowStruct": {
+        "ObjectName": "ScriptStruct'PBKeyDes'",
+        "ObjectPath": "/Script/ProjectBoundary"
+      }
+    },
+    "Rows": {
+      "LeftMouseButton": {
+        "KeyName": "LOCTABLE(\"/Game/StringTable/Setting.Setting\", \"LMB\")"
+      }
+    }
+  }
+]

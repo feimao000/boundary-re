@@ -1,0 +1,271 @@
+[
+  {
+    "Type": "PBDataTable",
+    "Name": "Setting_EnumOptions",
+    "Class": "UScriptClass'PBDataTable'",
+    "Properties": {
+      "RowStruct": {
+        "ObjectName": "ScriptStruct'PBEnumOption'",
+        "ObjectPath": "/Script/ProjectBoundary"
+      }
+    },
+    "Rows": {
+      "AvaliableGamepad": {
+        "Des": "",
+        "bEffectiveImmediately": "True",
+        "bAutoSave": "False",
+        "OptionValues": "",
+        "DefaultValue": "0",
+        "SettingOptionClass": "None"
+      },
+      "AimMethod_Keyboard": {
+        "Des": "",
+        "bEffectiveImmediately": "True",
+        "bAutoSave": "False",
+        "OptionValues": "",
+        "DefaultValue": "0",
+        "SettingOptionClass": "None"
+      },
+      "AutoCatchSurface": {
+        "Des": "",
+        "bEffectiveImmediately": "True",
+        "bAutoSave": "False",
+        "OptionValues": "",
+        "DefaultValue": "1",
+        "SettingOptionClass": "None"
+      },
+      "ManuallyClimbInput": {
+        "Des": "",
+        "bEffectiveImmediately": "True",
+        "bAutoSave": "False",
+        "OptionValues": "",
+        "DefaultValue": "0",
+        "SettingOptionClass": "None"
+      },
+      "ManuallyDetachInput": {
+        "Des": "",
+        "bEffectiveImmediately": "True",
+        "bAutoSave": "False",
+        "OptionValues": "",
+        "DefaultValue": "0",
+        "SettingOptionClass": "None"
+      },
+      "BoostSprintMethod": {
+        "Des": "",
+        "bEffectiveImmediately": "True",
+        "bAutoSave": "False",
+        "OptionValues": "",
+        "DefaultValue": "0",
+        "SettingOptionClass": "None"
+      },
+      "BrakingMethod": {
+        "Des": "",
+        "bEffectiveImmediately": "True",
+        "bAutoSave": "False",
+        "OptionValues": "",
+        "DefaultValue": "0",
+        "SettingOptionClass": "None"
+      },
+      "ScoreboardMethod": {
+        "Des": "",
+        "bEffectiveImmediately": "True",
+        "bAutoSave": "False",
+        "OptionValues": "",
+        "DefaultValue": "1",
+        "SettingOptionClass": "None"
+      },
+      "MarkMethod": {
+        "Des": "",
+        "bEffectiveImmediately": "True",
+        "bAutoSave": "False",
+        "OptionValues": "",
+        "DefaultValue": "0",
+        "SettingOptionClass": "None"
+      },
+      "StickLayout": {
+        "Des": "",
+        "bEffectiveImmediately": "True",
+        "bAutoSave": "False",
+        "OptionValues": "",
+        "DefaultValue": "0",
+        "SettingOptionClass": "None"
+      },
+      "DisplayMode": {
+        "Des": "",
+        "bEffectiveImmediately": "False",
+        "bAutoSave": "False",
+        "OptionValues": "",
+        "DefaultValue": "0",
+        "SettingOptionClass": "None"
+      },
+      "AntiAliasing": {
+        "Des": "",
+        "bEffectiveImmediately": "False",
+        "bAutoSave": "False",
+        "OptionValues": "",
+        "DefaultValue": "2",
+        "SettingOptionClass": "None"
+      },
+      "ShadowQuality": {
+        "Des": "",
+        "bEffectiveImmediately": "False",
+        "bAutoSave": "False",
+        "OptionValues": "",
+        "DefaultValue": "2",
+        "SettingOptionClass": "None"
+      },
+      "TextureQuality": {
+        "Des": "",
+        "bEffectiveImmediately": "False",
+        "bAutoSave": "False",
+        "OptionValues": "",
+        "DefaultValue": "3",
+        "SettingOptionClass": "None"
+      },
+      "ColorDeficiency": {
+        "Des": "",
+        "bEffectiveImmediately": "False",
+        "bAutoSave": "False",
+        "OptionValues": "",
+        "DefaultValue": "0",
+        "SettingOptionClass": "None"
+      },
+      "Resolution": {
+        "Des": "",
+        "bEffectiveImmediately": "False",
+        "bAutoSave": "False",
+        "OptionValues": "",
+        "DefaultValue": "255",
+        "SettingOptionClass": "None"
+      },
+      "FrameRate": {
+        "Des": "",
+        "bEffectiveImmediately": "False",
+        "bAutoSave": "False",
+        "OptionValues": "",
+        "DefaultValue": "0",
+        "SettingOptionClass": "None"
+      },
+      "AimMethod_Gamepad": {
+        "Des": "",
+        "bEffectiveImmediately": "True",
+        "bAutoSave": "False",
+        "OptionValues": "",
+        "DefaultValue": "1",
+        "SettingOptionClass": "None"
+      },
+      "VoiceLanguage": {
+        "Des": "",
+        "bEffectiveImmediately": "False",
+        "bAutoSave": "False",
+        "OptionValues": "",
+        "DefaultValue": "0",
+        "SettingOptionClass": "None"
+      },
+      "Language": {
+        "Des": "",
+        "bEffectiveImmediately": "False",
+        "bAutoSave": "False",
+        "OptionValues": "",
+        "DefaultValue": "0",
+        "SettingOptionClass": "None"
+      },
+      "DLSSQuality": {
+        "Des": "",
+        "bEffectiveImmediately": "False",
+        "bAutoSave": "False",
+        "OptionValues": "",
+        "DefaultValue": "1",
+        "SettingOptionClass": "None"
+      },
+      "FSRQuality": {
+        "Des": "",
+        "bEffectiveImmediately": "False",
+        "bAutoSave": "False",
+        "OptionValues": "",
+        "DefaultValue": "0",
+        "SettingOptionClass": "None"
+      },
+      "XESSQuality": {
+        "Des": "",
+        "bEffectiveImmediately": "False",
+        "bAutoSave": "False",
+        "OptionValues": "",
+        "DefaultValue": "3",
+        "SettingOptionClass": "None"
+      },
+      "ManualClimbMethod": {
+        "Des": "",
+        "bEffectiveImmediately": "True",
+        "bAutoSave": "False",
+        "OptionValues": "",
+        "DefaultValue": "0",
+        "SettingOptionClass": "None"
+      },
+      "ManualDetachMethod": {
+        "Des": "",
+        "bEffectiveImmediately": "True",
+        "bAutoSave": "False",
+        "OptionValues": "",
+        "DefaultValue": "0",
+        "SettingOptionClass": "None"
+      },
+      "SuperResolution": {
+        "Des": "",
+        "bEffectiveImmediately": "False",
+        "bAutoSave": "False",
+        "OptionValues": "",
+        "DefaultValue": "1",
+        "SettingOptionClass": "None"
+      },
+      "SuperResolutionQuality": {
+        "Des": "",
+        "bEffectiveImmediately": "False",
+        "bAutoSave": "False",
+        "OptionValues": "",
+        "DefaultValue": "0",
+        "SettingOptionClass": "None"
+      },
+      "VoiceChatRecordMode": {
+        "Des": "",
+        "bEffectiveImmediately": "True",
+        "bAutoSave": "False",
+        "OptionValues": "",
+        "DefaultValue": "0",
+        "SettingOptionClass": "None"
+      },
+      "DisplayPerformanceMetrics": {
+        "Des": "",
+        "bEffectiveImmediately": "True",
+        "bAutoSave": "False",
+        "OptionValues": "",
+        "DefaultValue": "0",
+        "SettingOptionClass": "None"
+      },
+      "NetworkConnectionFeedback": {
+        "Des": "",
+        "bEffectiveImmediately": "True",
+        "bAutoSave": "False",
+        "OptionValues": "",
+        "DefaultValue": "0",
+        "SettingOptionClass": "None"
+      },
+      "PostprocessingQuality": {
+        "Des": "",
+        "bEffectiveImmediately": "False",
+        "bAutoSave": "False",
+        "OptionValues": "",
+        "DefaultValue": "2",
+        "SettingOptionClass": "None"
+      },
+      "GraphicsQuality": {
+        "Des": "",
+        "bEffectiveImmediately": "False",
+        "bAutoSave": "False",
+        "OptionValues": "",
+        "DefaultValue": "255",
+        "SettingOptionClass": "None"
+      }
+    }
+  }
+]

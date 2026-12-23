@@ -1,0 +1,120 @@
+[
+  {
+    "Type": "DataTable",
+    "Name": "DT_ItemTagDefinition",
+    "Class": "UScriptClass'DataTable'",
+    "Properties": {
+      "RowStruct": {
+        "ObjectName": "ScriptStruct'PBItemTagDefinitionRow'",
+        "ObjectPath": "/Script/ProjectBoundary"
+      }
+    },
+    "Rows": {
+      "PureColor": {
+        "TagLocalization": "NSLOCTEXT(\"\", \"C49CD1B64F1CE3097BF3FE918DBBDDF2\", \"Pure Color\")"
+      },
+      "Spray": {
+        "TagLocalization": "NSLOCTEXT(\"\", \"8D9B973C4A0896D67FB7528A26D394D0\", \"Spray\")"
+      },
+      "Camouflage": {
+        "TagLocalization": "NSLOCTEXT(\"\", \"C236091D40C5F88E2EEC5FB1540AB93E\", \"Camouflage\")"
+      },
+      "Digital": {
+        "TagLocalization": "NSLOCTEXT(\"\", \"58D2C60D417F6DD0790A888B1E0DF188\", \"Digital\")"
+      },
+      "Geo": {
+        "TagLocalization": "NSLOCTEXT(\"\", \"157B399549FE3EE1231C2F999D86C521\", \"Geo\")"
+      },
+      "Markings": {
+        "TagLocalization": "NSLOCTEXT(\"\", \"AD98ADD2465B8E141E719BAD1F32DB12\", \"Markings\")"
+      },
+      "Pattern": {
+        "TagLocalization": "NSLOCTEXT(\"\", \"AAE90E99402F5484309E16813A825A48\", \"Pattern\")"
+      },
+      "Metal": {
+        "TagLocalization": "NSLOCTEXT(\"\", \"13A8327043AED5D879862CB0C3382632\", \"Metal\")"
+      },
+      "BakePainting": {
+        "TagLocalization": "NSLOCTEXT(\"\", \"E5DD860347E03EFF70FB05B8395155E9\", \"Bake Painting\")"
+      },
+      "Marble": {
+        "TagLocalization": "NSLOCTEXT(\"\", \"F6676EFC4B0D1177E939B7A1E81A20C7\", \"Marble\")"
+      },
+      "CarbonFiber": {
+        "TagLocalization": "NSLOCTEXT(\"\", \"7FD3CA03482C1218612EF18D0D7576E0\", \"Carbon Fiber\")"
+      },
+      "Electroplate": {
+        "TagLocalization": "NSLOCTEXT(\"\", \"951826F74DDF2625D59E69A12DFB2ABA\", \"Electroplate\")"
+      },
+      "Luminous": {
+        "TagLocalization": "NSLOCTEXT(\"\", \"5871F9064BD56C669B53788039054961\", \"Luminous\")"
+      },
+      "Themed": {
+        "TagLocalization": "NSLOCTEXT(\"\", \"97B410264D3071F8805B4C9FC91E0F0C\", \"Themed\")"
+      },
+      "MechaHorn": {
+        "TagLocalization": "NSLOCTEXT(\"\", \"E26AEF0643EEA345813008BE7083CBC2\", \"Mecha Horn\")"
+      },
+      "MechaEars": {
+        "TagLocalization": "NSLOCTEXT(\"\", \"6E45431F4D294A2228911BA3182DE52F\", \"Mecha Ears\")"
+      },
+      "Gadgets": {
+        "TagLocalization": "NSLOCTEXT(\"\", \"EFBF71744403F69F8865F6A1B0BEB399\", \"Gadgets\")"
+      },
+      "TouhouProject": {
+        "TagLocalization": "NSLOCTEXT(\"\", \"D333C88C4052567995A5C6BD6DA11809\", \"Touhou Project\")"
+      },
+      "SpringFestival": {
+        "TagLocalization": "NSLOCTEXT(\"\", \"DBC573D749254A78A23D799A3724DEDB\", \"Spring Festival\")"
+      },
+      "Medals": {
+        "TagLocalization": "NSLOCTEXT(\"\", \"C112BF8F4F1036A42B6182A35AC81E53\", \"Medals\")"
+      },
+      "Outlook": {
+        "TagLocalization": "NSLOCTEXT(\"\", \"D31D39774201CCA9A8C1729238613376\", \"Outlook\")"
+      },
+      "Funny": {
+        "TagLocalization": "NSLOCTEXT(\"\", \"F3CD478F4A89117DA055DC8B88C0254C\", \"Funny\")"
+      },
+      "Alphabet": {
+        "TagLocalization": "NSLOCTEXT(\"\", \"A40F7844497A36F4A245D2BE64E26198\", \"Alphabet\")"
+      },
+      "TestReward": {
+        "TagLocalization": "NSLOCTEXT(\"\", \"33A5EAF848D3E64176CE29B59E8C4E74\", \"Test Reward\")"
+      },
+      "Planets": {
+        "TagLocalization": "NSLOCTEXT(\"\", \"E735F006437572583E87C89066794353\", \"Planets\")"
+      },
+      "Zodiac": {
+        "TagLocalization": "NSLOCTEXT(\"\", \"A81AFFBD40424BD433A6ED99ECF27CC4\", \"Zodiac\")"
+      },
+      "Logo": {
+        "TagLocalization": "NSLOCTEXT(\"\", \"3738C4A844865472143C1CB750CE0BDD\", \"Logo\")"
+      },
+      "Dice": {
+        "TagLocalization": "NSLOCTEXT(\"\", \"390A811449949D71CF2A3ABF0851EED3\", \"Dice\")"
+      },
+      "Jewelry": {
+        "TagLocalization": "NSLOCTEXT(\"\", \"40C532074382281785D97EA38DCDE72D\", \"Jewelry\")"
+      },
+      "HellowGeometry": {
+        "TagLocalization": "NSLOCTEXT(\"\", \"5314242B4CADFA01E79FDEB00A1CFFB1\", \"Hellow Geometry\")"
+      },
+      "CharacterDoll": {
+        "TagLocalization": "NSLOCTEXT(\"\", \"B547544748CC052103CDAE8FE38C17B7\", \"Character Doll\")"
+      },
+      "Constellation": {
+        "TagLocalization": "NSLOCTEXT(\"\", \"B56A95504A78F19B99674F8EFE3A973F\", \"Constellation\")"
+      },
+      "Animal": {
+        "TagLocalization": "NSLOCTEXT(\"\", \"33C9887148A6BF4CBC40A7B5BBDAE53C\", \"Animal\")"
+      },
+      "Nebula": {
+        "TagLocalization": "NSLOCTEXT(\"\", \"7B48D5FB4D979D8E68FB39BEF6808D5C\", \"Nebula\")"
+      },
+      "Atom": {
+        "TagLocalization": "NSLOCTEXT(\"\", \"5F63FB3F4C5CF89BE9F3B1A4298E0A4E\", \"Atom\")"
+      }
+    }
+  }
+]

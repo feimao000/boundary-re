@@ -1,0 +1,78 @@
+[
+  {
+    "Type": "DataTable",
+    "Name": "DT_MobilityDefinitionRedirection",
+    "Class": "UScriptClass'DataTable'",
+    "Properties": {
+      "RowStruct": {
+        "ObjectName": "ScriptStruct'PBMobilityDefinitionRedirectionRow'",
+        "ObjectPath": "/Script/ProjectBoundary"
+      }
+    },
+    "Rows": {
+      "PEACE_FCM-BOOST": {
+        "MobilityDefinitionID": "FCM-BOOST"
+      },
+      "PEACE_FCM-GRAPPLE": {
+        "MobilityDefinitionID": "FCM-GRAPPLE"
+      },
+      "PEACE_FCM-BRAKE": {
+        "MobilityDefinitionID": "FCM-BRAKE"
+      },
+      "PROBE_FCM-GRAPPLE": {
+        "MobilityDefinitionID": "FCM-GRAPPLE"
+      },
+      "PROBE_FCM-BRAKE": {
+        "MobilityDefinitionID": "FCM-BRAKE"
+      },
+      "SNIPER_FCM-GRAPPLE": {
+        "MobilityDefinitionID": "FCM-GRAPPLE"
+      },
+      "SNIPER_FCM-BRAKE": {
+        "MobilityDefinitionID": "FCM-BRAKE"
+      },
+      "SNIPER_FCM-BOOST": {
+        "MobilityDefinitionID": "FCM-BOOST"
+      },
+      "FORT_FCM-GRAPPLE": {
+        "MobilityDefinitionID": "FCM-GRAPPLE"
+      },
+      "FORT_FCM-BRAKE": {
+        "MobilityDefinitionID": "FCM-BRAKE"
+      },
+      "SPIKE_FCM-GRAPPLE": {
+        "MobilityDefinitionID": "FCM-GRAPPLE"
+      },
+      "SPIKE_FCM-DASH": {
+        "MobilityDefinitionID": "FCM-DASH"
+      },
+      "FIXER_FCM-BOOST": {
+        "MobilityDefinitionID": "FCM-BOOST"
+      },
+      "FIXER_FCM-GRAPPLE": {
+        "MobilityDefinitionID": "FCM-GRAPPLE"
+      },
+      "FIXER_FCM-BRAKE": {
+        "MobilityDefinitionID": "FCM-BRAKE"
+      },
+      "BILL_FCM-DASH": {
+        "MobilityDefinitionID": "FCM-DASH"
+      },
+      "PEACE_FCM-DASH": {
+        "MobilityDefinitionID": "FCM-DASH"
+      },
+      "PROBE_FCM-DASH": {
+        "MobilityDefinitionID": "FCM-DASH"
+      },
+      "SNIPER_FCM-DASH": {
+        "MobilityDefinitionID": "FCM-DASH"
+      },
+      "FORT_FCM-DASH": {
+        "MobilityDefinitionID": "FCM-DASH"
+      },
+      "FIXER_FCM-DASH": {
+        "MobilityDefinitionID": "FCM-DASH"
+      }
+    }
+  }
+]

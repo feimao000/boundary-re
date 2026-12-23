@@ -1,0 +1,36 @@
+[
+  {
+    "Type": "DataTable",
+    "Name": "DT_MatchmakingRegionAddress",
+    "Class": "UScriptClass'DataTable'",
+    "Properties": {
+      "RowStruct": {
+        "ObjectName": "ScriptStruct'PBMatchmakingRegionAddressRow'",
+        "ObjectPath": "/Script/ProjectBoundary"
+      }
+    },
+    "Rows": {
+      "asia-east2": {
+        "RegionDisplayName": "LOCTABLE(\"/Game/StringTable/Localization/System/Match.Match\", \"System_Match_EA.Region\")"
+      },
+      "asia-northeast1": {
+        "RegionDisplayName": "LOCTABLE(\"/Game/StringTable/Localization/System/Match.Match\", \"System_Match_EA.Region\")"
+      },
+      "asia-southeast1": {
+        "RegionDisplayName": "LOCTABLE(\"/Game/StringTable/Localization/System/Match.Match\", \"System_Match_SEA.Region\")"
+      },
+      "europe-west3": {
+        "RegionDisplayName": "LOCTABLE(\"/Game/StringTable/Localization/System/Match.Match\", \"System_Match_EU.Region\")"
+      },
+      "us-east1": {
+        "RegionDisplayName": "LOCTABLE(\"/Game/StringTable/Localization/System/Match.Match\", \"System_Match_NA.Region\")"
+      },
+      "us-west1": {
+        "RegionDisplayName": "LOCTABLE(\"/Game/StringTable/Localization/System/Match.Match\", \"System_Match_NA.Region\")"
+      },
+      "us-west2": {
+        "RegionDisplayName": "LOCTABLE(\"/Game/StringTable/Localization/System/Match.Match\", \"System_Match_NA.Region\")"
+      }
+    }
+  }
+]

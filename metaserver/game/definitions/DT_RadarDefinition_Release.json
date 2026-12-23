@@ -1,0 +1,24 @@
+[
+  {
+    "Type": "DataTable",
+    "Name": "DT_RadarDefinition_Release",
+    "Class": "UScriptClass'DataTable'",
+    "Properties": {
+      "RowStruct": {
+        "ObjectName": "ScriptStruct'PBRadarDefinitionRow'",
+        "ObjectPath": "/Script/ProjectBoundary"
+      }
+    },
+    "Rows": {
+      "11001001": {
+        "RadarClass": "/Game/Blueprints/Radars/HeatDetector/PSXBaseHeatDetector_BP.PSXBaseHeatDetector_BP_C"
+      },
+      "11001002": {
+        "RadarClass": "/Game/Blueprints/Radars/HeatDetector/PSXHSHeatDetector_BP.PSXHSHeatDetector_BP_C"
+      },
+      "11001003": {
+        "RadarClass": "/Game/Blueprints/Radars/HeatDetector/PSXLPHeatDetector_BP.PSXLPHeatDetector_BP_C"
+      }
+    }
+  }
+]

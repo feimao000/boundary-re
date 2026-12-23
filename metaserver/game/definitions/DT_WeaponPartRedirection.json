@@ -1,0 +1,1638 @@
+[
+  {
+    "Type": "DataTable",
+    "Name": "DT_WeaponPartRedirection",
+    "Class": "UScriptClass'DataTable'",
+    "Properties": {
+      "RowStruct": {
+        "ObjectName": "ScriptStruct'PBWeaponPartDefinitionRedirectionRow'",
+        "ObjectPath": "/Script/ProjectBoundary"
+      }
+    },
+    "Rows": {
+      "GSW-AR_MZL-STD": {
+        "WeaponPartDefinitionID": "MZL-STD"
+      },
+      "GSW-AR_MZL-FLASHHIDER": {
+        "WeaponPartDefinitionID": "MZL-FLASHHIDER"
+      },
+      "GSW-AR_MZL-BRAKE": {
+        "WeaponPartDefinitionID": "MZL-BRAKE"
+      },
+      "GSW-AR_MZL-COMPENSATOR": {
+        "WeaponPartDefinitionID": "MZL-COMPENSATOR"
+      },
+      "GSW-AR_BRL-AR-STD": {
+        "WeaponPartDefinitionID": "BRL-AR-STD"
+      },
+      "GSW-AR_BRL-AR-SHORT": {
+        "WeaponPartDefinitionID": "BRL-AR-SHORT"
+      },
+      "GSW-AR_BRL-AR-LONG": {
+        "WeaponPartDefinitionID": "BRL-AR-LONG"
+      },
+      "GSW-AR_BRL-AR-HEAVY": {
+        "WeaponPartDefinitionID": "BRL-AR-HEAVY"
+      },
+      "GSW-AR_BRL-AR-LL": {
+        "WeaponPartDefinitionID": "BRL-AR-LL"
+      },
+      "GSW-AR_HGD-STD": {
+        "WeaponPartDefinitionID": "HGD-STD"
+      },
+      "GSW-AR_HGD-LIGHT": {
+        "WeaponPartDefinitionID": "HGD-LIGHT"
+      },
+      "GSW-AR_HGD-HEAVY": {
+        "WeaponPartDefinitionID": "HGD-HEAVY"
+      },
+      "GSW-AR_FRM-FULLAUTO": {
+        "WeaponPartDefinitionID": "FRM-FULLAUTO"
+      },
+      "GSW-AR_FRM-SEMI": {
+        "WeaponPartDefinitionID": "FRM-SEMI"
+      },
+      "GSW-AR_FRM-BURST": {
+        "WeaponPartDefinitionID": "FRM-BURST"
+      },
+      "GSW-AR_FRM-AUTOBURST": {
+        "WeaponPartDefinitionID": "FRM-AUTOBURST"
+      },
+      "GSW-AR_GRP-GSW-STD": {
+        "WeaponPartDefinitionID": "GRP-GSW-STD"
+      },
+      "GSW-AR_GRP-GSW-TAC": {
+        "WeaponPartDefinitionID": "GRP-GSW-TAC"
+      },
+      "GSW-AR_SGT-IRON-FI-MID": {
+        "WeaponPartDefinitionID": "SGT-IRON-FI-MID"
+      },
+      "GSW-AR_SGT-REDDOT-L": {
+        "WeaponPartDefinitionID": "SGT-REDDOT-L"
+      },
+      "GSW-AR_SGT-HOLO-OPEN": {
+        "WeaponPartDefinitionID": "SGT-HOLO-OPEN"
+      },
+      "GSW-AR_SGT-REFLEX-2X": {
+        "WeaponPartDefinitionID": "SGT-REFLEX-2X"
+      },
+      "GSW-AR_SGT-REFLEX-2.5X": {
+        "WeaponPartDefinitionID": "SGT-REFLEX-2.5X"
+      },
+      "GSW-AR_MAG-AR-STD": {
+        "WeaponPartDefinitionID": "MAG-AR-STD"
+      },
+      "GSW-AR_MAG-AR-EXT": {
+        "WeaponPartDefinitionID": "MAG-AR-EXT"
+      },
+      "GSW-AR_MAG-AR-DRUM": {
+        "WeaponPartDefinitionID": "MAG-AR-DRUM"
+      },
+      "GSW-AR_MAG-AR-FAST": {
+        "WeaponPartDefinitionID": "MAG-AR-FAST"
+      },
+      "GSW-AR_BRL-BR-STD": {
+        "WeaponPartDefinitionID": "BRL-BR-STD"
+      },
+      "GSW-DMR_MZL-STD": {
+        "WeaponPartDefinitionID": "MZL-STD"
+      },
+      "GSW-DMR_MZL-FLASHHIDER": {
+        "WeaponPartDefinitionID": "MZL-FLASHHIDER"
+      },
+      "GSW-DMR_MZL-BRAKE": {
+        "WeaponPartDefinitionID": "MZL-BRAKE"
+      },
+      "GSW-DMR_MZL-COMPENSATOR": {
+        "WeaponPartDefinitionID": "MZL-COMPENSATOR"
+      },
+      "GSW-DMR_BRL-DMR-STD": {
+        "WeaponPartDefinitionID": "BRL-DMR-STD"
+      },
+      "GSW-DMR_BRL-DMR-LONG": {
+        "WeaponPartDefinitionID": "BRL-DMR-LONG"
+      },
+      "GSW-DMR_BRL-DMR-SHORT": {
+        "WeaponPartDefinitionID": "BRL-DMR-SHORT"
+      },
+      "GSW-DMR_BRL-DMR-HEAVY": {
+        "WeaponPartDefinitionID": "BRL-DMR-HEAVY"
+      },
+      "GSW-DMR_HGD-STD": {
+        "WeaponPartDefinitionID": "HGD-STD"
+      },
+      "GSW-DMR_HGD-LIGHT": {
+        "WeaponPartDefinitionID": "HGD-LIGHT"
+      },
+      "GSW-DMR_HGD-HEAVY": {
+        "WeaponPartDefinitionID": "HGD-HEAVY"
+      },
+      "GSW-DMR_FRM-SEMI": {
+        "WeaponPartDefinitionID": "FRM-SEMI"
+      },
+      "GSW-DMR_GRP-GSW-STD": {
+        "WeaponPartDefinitionID": "GRP-GSW-STD"
+      },
+      "GSW-DMR_GRP-GSW-TAC": {
+        "WeaponPartDefinitionID": "GRP-GSW-TAC"
+      },
+      "GSW-DMR_SGT-ACOG-4X": {
+        "WeaponPartDefinitionID": "SGT-ACOG-4X"
+      },
+      "GSW-DMR_SGT-IRON-FLIP-L": {
+        "WeaponPartDefinitionID": "SGT-IRON-FLIP-L"
+      },
+      "GSW-DMR_SGT-IRON-RING": {
+        "WeaponPartDefinitionID": "SGT-IRON-RING"
+      },
+      "GSW-DMR_SGT-REDDOT-MICRO-H": {
+        "WeaponPartDefinitionID": "SGT-REDDOT-MICRO-H"
+      },
+      "GSW-DMR_SGT-REDDOT-L": {
+        "WeaponPartDefinitionID": "SGT-REDDOT-L"
+      },
+      "GSW-DMR_SGT-REFLEX-2X-H": {
+        "WeaponPartDefinitionID": "SGT-REFLEX-2X-H"
+      },
+      "GSW-DMR_SGT-REFLEX-2.5X-H": {
+        "WeaponPartDefinitionID": "SGT-REFLEX-2.5X-H"
+      },
+      "GSW-DMR_SGT-REFLEX-3X": {
+        "WeaponPartDefinitionID": "SGT-REFLEX-3X"
+      },
+      "GSW-DMR_SGT-HOLO-CLOSE": {
+        "WeaponPartDefinitionID": "SGT-HOLO-CLOSE"
+      },
+      "GSW-DMR_MAG-DMR-STD": {
+        "WeaponPartDefinitionID": "MAG-DMR-STD"
+      },
+      "GSW-DMR_MAG-DMR-EXT": {
+        "WeaponPartDefinitionID": "MAG-DMR-EXT"
+      },
+      "GSW-DMR_MAG-DMR-FAST": {
+        "WeaponPartDefinitionID": "MAG-DMR-FAST"
+      },
+      "GSW-IDW_MZL-STD": {
+        "WeaponPartDefinitionID": "MZL-STD"
+      },
+      "GSW-IDW_MZL-FLASHHIDER": {
+        "WeaponPartDefinitionID": "MZL-FLASHHIDER"
+      },
+      "GSW-IDW_MZL-BRAKE": {
+        "WeaponPartDefinitionID": "MZL-BRAKE"
+      },
+      "GSW-IDW_MZL-COMPENSATOR": {
+        "WeaponPartDefinitionID": "MZL-COMPENSATOR"
+      },
+      "GSW-IDW_MZL-SUPPRESSOR": {
+        "WeaponPartDefinitionID": "MZL-SUPPRESSOR"
+      },
+      "GSW-IDW_FRM-FULLAUTO": {
+        "WeaponPartDefinitionID": "FRM-FULLAUTO"
+      },
+      "GSW-IDW_FRM-BURST": {
+        "WeaponPartDefinitionID": "FRM-BURST"
+      },
+      "GSW-IDW_FRM-AUTOBURST": {
+        "WeaponPartDefinitionID": "FRM-AUTOBURST"
+      },
+      "GSW-IDW_GRP-GSW-STD": {
+        "WeaponPartDefinitionID": "GRP-GSW-STD"
+      },
+      "GSW-IDW_GRP-GSW-TAC": {
+        "WeaponPartDefinitionID": "GRP-GSW-TAC"
+      },
+      "GSW-IDW_SGT-IRON-FI": {
+        "WeaponPartDefinitionID": "SGT-IRON-FI"
+      },
+      "GSW-IDW_SGT-REDDOT-MICRO": {
+        "WeaponPartDefinitionID": "SGT-REDDOT-MICRO"
+      },
+      "GSW-IDW_MAG-IDW-25RDS": {
+        "WeaponPartDefinitionID": "MAG-IDW-25RDS"
+      },
+      "GSW-IDW_MAG-IDW-ULTRA": {
+        "WeaponPartDefinitionID": "MAG-IDW-ULTRA"
+      },
+      "GSW-SMG_MZL-STD": {
+        "WeaponPartDefinitionID": "MZL-STD"
+      },
+      "GSW-SMG_MZL-FLASHHIDER": {
+        "WeaponPartDefinitionID": "MZL-FLASHHIDER"
+      },
+      "GSW-SMG_MZL-BRAKE": {
+        "WeaponPartDefinitionID": "MZL-BRAKE"
+      },
+      "GSW-SMG_MZL-COMPENSATOR": {
+        "WeaponPartDefinitionID": "MZL-COMPENSATOR"
+      },
+      "GSW-SMG_BRL-SMG-STD": {
+        "WeaponPartDefinitionID": "BRL-SMG-STD"
+      },
+      "GSW-SMG_BRL-SMG-LONG": {
+        "WeaponPartDefinitionID": "BRL-SMG-LONG"
+      },
+      "GSW-SMG_FRM-FULLAUTO": {
+        "WeaponPartDefinitionID": "FRM-FULLAUTO"
+      },
+      "GSW-SMG_FRM-BURST": {
+        "WeaponPartDefinitionID": "FRM-BURST"
+      },
+      "GSW-SMG_FRM-AUTOBURST": {
+        "WeaponPartDefinitionID": "FRM-AUTOBURST"
+      },
+      "GSW-SMG_GRP-GSW-STD": {
+        "WeaponPartDefinitionID": "GRP-GSW-STD"
+      },
+      "GSW-SMG_GRP-GSW-TAC": {
+        "WeaponPartDefinitionID": "GRP-GSW-TAC"
+      },
+      "GSW-SMG_SGT-IRON-SMG": {
+        "WeaponPartDefinitionID": "SGT-IRON-SMG"
+      },
+      "GSW-SMG_SGT-REDDOT-L": {
+        "WeaponPartDefinitionID": "SGT-REDDOT-L"
+      },
+      "GSW-SMG_SGT-HOLO-OPEN": {
+        "WeaponPartDefinitionID": "SGT-HOLO-OPEN"
+      },
+      "GSW-SMG_MAG-SMG-STD": {
+        "WeaponPartDefinitionID": "MAG-SMG-STD"
+      },
+      "GSW-SMG_MAG-SMG-LONG": {
+        "WeaponPartDefinitionID": "MAG-SMG-LONG"
+      },
+      "GSW-SMG_MAG-SMG-FAST": {
+        "WeaponPartDefinitionID": "MAG-SMG-FAST"
+      },
+      "GSW-SMG_MAG-SMG-DRUM": {
+        "WeaponPartDefinitionID": "MAG-SMG-DRUM"
+      },
+      "GSW-SG_MZL-SUPPRESSOR-H": {
+        "WeaponPartDefinitionID": "MZL-SUPPRESSOR-H"
+      },
+      "GSW-SG_MZL-BRAKE-H": {
+        "WeaponPartDefinitionID": "MZL-BRAKE-H"
+      },
+      "GSW-SG_MZL-CHOKE": {
+        "WeaponPartDefinitionID": "MZL-CHOKE"
+      },
+      "GSW-SG_MZL-H-DUCKBILL": {
+        "WeaponPartDefinitionID": "MZL-H-DUCKBILL"
+      },
+      "GSW-SG_MZL-V-DUCKBILL": {
+        "WeaponPartDefinitionID": "MZL-V-DUCKBILL"
+      },
+      "GSW-SG_BRL-SG-LONG": {
+        "WeaponPartDefinitionID": "BRL-SG-LONG"
+      },
+      "GSW-SG_BRL-SG-MID": {
+        "WeaponPartDefinitionID": "BRL-SG-MID"
+      },
+      "GSW-SG_BRL-SG-SHORT": {
+        "WeaponPartDefinitionID": "BRL-SG-SHORT"
+      },
+      "GSW-SG_FRM-SEMI": {
+        "WeaponPartDefinitionID": "FRM-SEMI"
+      },
+      "GSW-SG_GRP-GSW-STD": {
+        "WeaponPartDefinitionID": "GRP-GSW-STD"
+      },
+      "GSW-SG_GRP-GSW-TAC": {
+        "WeaponPartDefinitionID": "GRP-GSW-TAC"
+      },
+      "GSW-SG_SGT-IRON-FI-MID": {
+        "WeaponPartDefinitionID": "SGT-IRON-FI-MID"
+      },
+      "GSW-SG_SGT-IRON-FLIP-S": {
+        "WeaponPartDefinitionID": "SGT-IRON-FLIP-S"
+      },
+      "GSW-SG_SGT-REDDOT-L": {
+        "WeaponPartDefinitionID": "SGT-REDDOT-L"
+      },
+      "GSW-SG_SGT-HOLO-OPEN": {
+        "WeaponPartDefinitionID": "SGT-HOLO-OPEN"
+      },
+      "GSW-SG_MAG-SG-STD": {
+        "WeaponPartDefinitionID": "MAG-SG-STD"
+      },
+      "GSW-SG_MAG-SG-SLUG": {
+        "WeaponPartDefinitionID": "MAG-SG-SLUG"
+      },
+      "GSW-MG_MZL-STD-H": {
+        "WeaponPartDefinitionID": "MZL-STD-H"
+      },
+      "GSW-MG_MZL-FLASHHIDER-H": {
+        "WeaponPartDefinitionID": "MZL-FLASHHIDER-H"
+      },
+      "GSW-MG_MZL-BRAKE-H": {
+        "WeaponPartDefinitionID": "MZL-BRAKE-H"
+      },
+      "GSW-MG_MZL-COMPENSATOR-H": {
+        "WeaponPartDefinitionID": "MZL-COMPENSATOR-H"
+      },
+      "GSW-MG_BRL-MG-STD": {
+        "WeaponPartDefinitionID": "BRL-MG-STD"
+      },
+      "GSW-MG_BRL-MG-SHORT": {
+        "WeaponPartDefinitionID": "BRL-MG-SHORT"
+      },
+      "GSW-MG_BRL-MG-HEAVY": {
+        "WeaponPartDefinitionID": "BRL-MG-HEAVY"
+      },
+      "GSW-MG_FRM-FULLAUTO": {
+        "WeaponPartDefinitionID": "FRM-FULLAUTO"
+      },
+      "GSW-MG_GRP-GSW-STD": {
+        "WeaponPartDefinitionID": "GRP-GSW-STD"
+      },
+      "GSW-MG_GRP-GSW-TAC": {
+        "WeaponPartDefinitionID": "GRP-GSW-TAC"
+      },
+      "GSW-MG_SGT-HOLO-OPENWIDE": {
+        "WeaponPartDefinitionID": "SGT-HOLO-OPENWIDE"
+      },
+      "GSW-MG_SGT-IRON-FLIP-S": {
+        "WeaponPartDefinitionID": "SGT-IRON-FLIP-S"
+      },
+      "GSW-MG_SGT-REDDOT-L": {
+        "WeaponPartDefinitionID": "SGT-REDDOT-L"
+      },
+      "GSW-MG_SGT-HOLO-OPEN": {
+        "WeaponPartDefinitionID": "SGT-HOLO-OPEN"
+      },
+      "GSW-MG_SGT-REFLEX-2.5X": {
+        "WeaponPartDefinitionID": "SGT-REFLEX-2.5X"
+      },
+      "GSW-MG_MAG-MG-60RDS": {
+        "WeaponPartDefinitionID": "MAG-MG-60RDS"
+      },
+      "GSW-MG_MAG-MG-STD": {
+        "WeaponPartDefinitionID": "MAG-MG-STD"
+      },
+      "GSW-MG_MAG-MG-35RDS": {
+        "WeaponPartDefinitionID": "MAG-MG-35RDS"
+      },
+      "GSW-PSR_MZL-STD": {
+        "WeaponPartDefinitionID": "MZL-STD"
+      },
+      "GSW-PSR_MZL-BRAKE": {
+        "WeaponPartDefinitionID": "MZL-BRAKE"
+      },
+      "GSW-PSR_MZL-COMPENSATOR": {
+        "WeaponPartDefinitionID": "MZL-COMPENSATOR"
+      },
+      "GSW-PSR_BRL-PSR-STD": {
+        "WeaponPartDefinitionID": "BRL-PSR-STD"
+      },
+      "GSW-PSR_BRL-PSR-SHORT": {
+        "WeaponPartDefinitionID": "BRL-PSR-SHORT"
+      },
+      "GSW-PSR_BRL-PSR-LONG": {
+        "WeaponPartDefinitionID": "BRL-PSR-LONG"
+      },
+      "GSW-PSR_HGD-STD": {
+        "WeaponPartDefinitionID": "HGD-STD"
+      },
+      "GSW-PSR_HGD-LIGHT": {
+        "WeaponPartDefinitionID": "HGD-LIGHT"
+      },
+      "GSW-PSR_HGD-HEAVY": {
+        "WeaponPartDefinitionID": "HGD-HEAVY"
+      },
+      "GSW-PSR_FRM-SEMI": {
+        "WeaponPartDefinitionID": "FRM-SEMI"
+      },
+      "GSW-PSR_GRP-GSW-STD": {
+        "WeaponPartDefinitionID": "GRP-GSW-STD"
+      },
+      "GSW-PSR_GRP-GSW-TAC": {
+        "WeaponPartDefinitionID": "GRP-GSW-TAC"
+      },
+      "GSW-PSR_SGT-ACOG-6X": {
+        "WeaponPartDefinitionID": "SGT-ACOG-6X"
+      },
+      "GSW-PSR_SGT-IRON-FLIP-S": {
+        "WeaponPartDefinitionID": "SGT-IRON-FLIP-S"
+      },
+      "GSW-PSR_SGT-IRON-FI-MID": {
+        "WeaponPartDefinitionID": "SGT-IRON-FI-MID"
+      },
+      "GSW-PSR_SGT-REDDOT-L": {
+        "WeaponPartDefinitionID": "SGT-REDDOT-L"
+      },
+      "GSW-PSR_SGT-REFLEX-2.5X": {
+        "WeaponPartDefinitionID": "SGT-REFLEX-2.5X"
+      },
+      "GSW-PSR_SGT-ACOG-4X": {
+        "WeaponPartDefinitionID": "SGT-ACOG-4X"
+      },
+      "GSW-PSR_MAG-PSR-STD": {
+        "WeaponPartDefinitionID": "MAG-PSR-STD"
+      },
+      "GSW-PSR_MAG-PSR-EXT": {
+        "WeaponPartDefinitionID": "MAG-PSR-EXT"
+      },
+      "GSW-PSR-C_MZL-SUPPRESSOR-PSR": {
+        "WeaponPartDefinitionID": "MZL-SUPPRESSOR-PSR"
+      },
+      "GSW-PSR-C_MZL-STD": {
+        "WeaponPartDefinitionID": "MZL-STD"
+      },
+      "GSW-PSR-C_MZL-BRAKE": {
+        "WeaponPartDefinitionID": "MZL-BRAKE"
+      },
+      "GSW-PSR-C_MZL-COMPENSATOR": {
+        "WeaponPartDefinitionID": "MZL-COMPENSATOR"
+      },
+      "GSW-PSR-C_BRL-PSR-SHORT": {
+        "WeaponPartDefinitionID": "BRL-PSR-SHORT"
+      },
+      "GSW-PSR-C_BRL-PSR-LONG": {
+        "WeaponPartDefinitionID": "BRL-PSR-LONG"
+      },
+      "GSW-PSR-C_HGD-STD": {
+        "WeaponPartDefinitionID": "HGD-STD"
+      },
+      "GSW-PSR-C_HGD-LIGHT": {
+        "WeaponPartDefinitionID": "HGD-LIGHT"
+      },
+      "GSW-PSR-C_HGD-HEAVY": {
+        "WeaponPartDefinitionID": "HGD-HEAVY"
+      },
+      "GSW-PSR-C_FRM-SEMI": {
+        "WeaponPartDefinitionID": "FRM-SEMI"
+      },
+      "GSW-PSR-C_GRP-GSW-STD": {
+        "WeaponPartDefinitionID": "GRP-GSW-STD"
+      },
+      "GSW-PSR-C_GRP-GSW-TAC": {
+        "WeaponPartDefinitionID": "GRP-GSW-TAC"
+      },
+      "GSW-PSR-C_SGT-REFLEX-2X-H": {
+        "WeaponPartDefinitionID": "SGT-REFLEX-2X-H"
+      },
+      "GSW-PSR-C_SGT-IRON-FLIP-M": {
+        "WeaponPartDefinitionID": "SGT-IRON-FLIP-M"
+      },
+      "GSW-PSR-C_SGT-IRON-SOLID-M": {
+        "WeaponPartDefinitionID": "SGT-IRON-SOLID-M"
+      },
+      "GSW-PSR-C_SGT-REDDOT-L": {
+        "WeaponPartDefinitionID": "SGT-REDDOT-L"
+      },
+      "GSW-PSR-C_SGT-IRON-RING": {
+        "WeaponPartDefinitionID": "SGT-IRON-RING"
+      },
+      "GSW-PSR-C_SGT-REFLEX-2.5X-H": {
+        "WeaponPartDefinitionID": "SGT-REFLEX-2.5X-H"
+      },
+      "GSW-PSR-C_SGT-HOLO-OPEN": {
+        "WeaponPartDefinitionID": "SGT-HOLO-OPEN"
+      },
+      "GSW-PSR-C_SGT-HOLO-CLOSE": {
+        "WeaponPartDefinitionID": "SGT-HOLO-CLOSE"
+      },
+      "GSW-PSR-C_MAG-PSR-STD": {
+        "WeaponPartDefinitionID": "MAG-PSR-STD"
+      },
+      "GSW-AMR_MZL-STD-H": {
+        "WeaponPartDefinitionID": "MZL-STD-H"
+      },
+      "GSW-AMR_MZL-BRAKE-H": {
+        "WeaponPartDefinitionID": "MZL-BRAKE-H"
+      },
+      "GSW-AMR_MZL-COMPENSATOR-H": {
+        "WeaponPartDefinitionID": "MZL-COMPENSATOR-H"
+      },
+      "GSW-AMR_BRL-AMR-STD": {
+        "WeaponPartDefinitionID": "BRL-AMR-STD"
+      },
+      "GSW-AMR_BRL-AMR-SHORT": {
+        "WeaponPartDefinitionID": "BRL-AMR-SHORT"
+      },
+      "GSW-AMR_FRM-SEMI": {
+        "WeaponPartDefinitionID": "FRM-SEMI"
+      },
+      "GSW-AMR_FRM-BURST": {
+        "WeaponPartDefinitionID": "FRM-BURST"
+      },
+      "GSW-AMR_GRP-GSW-STD": {
+        "WeaponPartDefinitionID": "GRP-GSW-STD"
+      },
+      "GSW-AMR_GRP-GSW-TAC": {
+        "WeaponPartDefinitionID": "GRP-GSW-TAC"
+      },
+      "GSW-AMR_SGT-ACOG-4X": {
+        "WeaponPartDefinitionID": "SGT-ACOG-4X"
+      },
+      "GSW-AMR_SGT-IRON-FLIP-M": {
+        "WeaponPartDefinitionID": "SGT-IRON-FLIP-M"
+      },
+      "GSW-AMR_SGT-HOLO-OPEN": {
+        "WeaponPartDefinitionID": "SGT-HOLO-OPEN"
+      },
+      "GSW-AMR_SGT-REFLEX-2X": {
+        "WeaponPartDefinitionID": "SGT-REFLEX-2X"
+      },
+      "GSW-AMR_MAG-AMR-STD": {
+        "WeaponPartDefinitionID": "MAG-AMR-STD"
+      },
+      "GSW-AMR_MAG-AMR-EXT": {
+        "WeaponPartDefinitionID": "MAG-AMR-EXT"
+      },
+      "GSW-FOP_MZL-STD": {
+        "WeaponPartDefinitionID": "MZL-STD"
+      },
+      "GSW-FOP_MZL-FLASHHIDER": {
+        "WeaponPartDefinitionID": "MZL-FLASHHIDER"
+      },
+      "GSW-FOP_MZL-BRAKE": {
+        "WeaponPartDefinitionID": "MZL-BRAKE"
+      },
+      "GSW-FOP_MZL-COMPENSATOR": {
+        "WeaponPartDefinitionID": "MZL-COMPENSATOR"
+      },
+      "GSW-FOP_FRM-SEMI": {
+        "WeaponPartDefinitionID": "FRM-SEMI"
+      },
+      "GSW-FOP_GRP-GSW-STD": {
+        "WeaponPartDefinitionID": "GRP-GSW-STD"
+      },
+      "GSW-FOP_GRP-GSW-TAC": {
+        "WeaponPartDefinitionID": "GRP-GSW-TAC"
+      },
+      "GSW-FOP_SGT-IRON-FOP": {
+        "WeaponPartDefinitionID": "SGT-IRON-FOP"
+      },
+      "GSW-FOP_SGT-REDDOT-MICRO": {
+        "WeaponPartDefinitionID": "SGT-REDDOT-MICRO"
+      },
+      "GSW-FOP_MAG-FOP-STD": {
+        "WeaponPartDefinitionID": "MAG-FOP-STD"
+      },
+      "GSW-PCC_MZL-STD": {
+        "WeaponPartDefinitionID": "MZL-STD"
+      },
+      "GSW-PCC_MZL-FLASHHIDER": {
+        "WeaponPartDefinitionID": "MZL-FLASHHIDER"
+      },
+      "GSW-PCC_MZL-BRAKE": {
+        "WeaponPartDefinitionID": "MZL-BRAKE"
+      },
+      "GSW-PCC_MZL-COMPENSATOR": {
+        "WeaponPartDefinitionID": "MZL-COMPENSATOR"
+      },
+      "GSW-PCC_BRL-PCC-STD": {
+        "WeaponPartDefinitionID": "BRL-PCC-STD"
+      },
+      "GSW-PCC_BRL-PCC-LIGHT": {
+        "WeaponPartDefinitionID": "BRL-PCC-LIGHT"
+      },
+      "GSW-PCC_BRL-PCC-SH": {
+        "WeaponPartDefinitionID": "BRL-PCC-SH"
+      },
+      "GSW-PCC_HGD-STD": {
+        "WeaponPartDefinitionID": "HGD-STD"
+      },
+      "GSW-PCC_FRM-FULLAUTO": {
+        "WeaponPartDefinitionID": "FRM-FULLAUTO"
+      },
+      "GSW-PCC_FRM-BURST": {
+        "WeaponPartDefinitionID": "FRM-BURST"
+      },
+      "GSW-PCC_FRM-AUTOBURST": {
+        "WeaponPartDefinitionID": "FRM-AUTOBURST"
+      },
+      "GSW-PCC_GRP-GSW-STD": {
+        "WeaponPartDefinitionID": "GRP-GSW-STD"
+      },
+      "GSW-PCC_GRP-GSW-TAC": {
+        "WeaponPartDefinitionID": "GRP-GSW-TAC"
+      },
+      "GSW-PCC_SGT-IRON-PCC": {
+        "WeaponPartDefinitionID": "SGT-IRON-PCC"
+      },
+      "GSW-PCC_SGT-REDDOT-L": {
+        "WeaponPartDefinitionID": "SGT-REDDOT-L"
+      },
+      "GSW-PCC_SGT-HOLO-OPEN": {
+        "WeaponPartDefinitionID": "SGT-HOLO-OPEN"
+      },
+      "GSW-PCC_SGT-REFLEX-2X": {
+        "WeaponPartDefinitionID": "SGT-REFLEX-2X"
+      },
+      "GSW-PCC_SGT-REFLEX-2.5X": {
+        "WeaponPartDefinitionID": "SGT-REFLEX-2.5X"
+      },
+      "GSW-PCC_MAG-PCC-STD": {
+        "WeaponPartDefinitionID": "MAG-PCC-STD"
+      },
+      "GSW-PCC_MAG-PCC-FAST": {
+        "WeaponPartDefinitionID": "MAG-PCC-FAST"
+      },
+      "GSW-PCC_MAG-PCC-DRUM": {
+        "WeaponPartDefinitionID": "MAG-PCC-DRUM"
+      },
+      "GSW-CDP_MZL-NULL": {
+        "WeaponPartDefinitionID": "MZL-NULL"
+      },
+      "GSW-CDP_MZL-FLASHHIDER": {
+        "WeaponPartDefinitionID": "MZL-FLASHHIDER"
+      },
+      "GSW-CDP_MZL-BRAKE": {
+        "WeaponPartDefinitionID": "MZL-BRAKE"
+      },
+      "GSW-CDP_MZL-COMPENSATOR": {
+        "WeaponPartDefinitionID": "MZL-COMPENSATOR"
+      },
+      "GSW-CDP_FRM-SEMI": {
+        "WeaponPartDefinitionID": "FRM-SEMI"
+      },
+      "GSW-CDP_GRP-GSW-STD": {
+        "WeaponPartDefinitionID": "GRP-GSW-STD"
+      },
+      "GSW-CDP_GRP-GSW-TAC": {
+        "WeaponPartDefinitionID": "GRP-GSW-TAC"
+      },
+      "GSW-CDP_SGT-IRON-CDP": {
+        "WeaponPartDefinitionID": "SGT-IRON-CDP"
+      },
+      "GSW-CDP_SGT-REDDOT-MICRO": {
+        "WeaponPartDefinitionID": "SGT-REDDOT-MICRO"
+      },
+      "GSW-CDP_MAG-CDP-STD": {
+        "WeaponPartDefinitionID": "MAG-CDP-STD"
+      },
+      "GSW-IAR_MZL-STD-H": {
+        "WeaponPartDefinitionID": "MZL-STD-H"
+      },
+      "GSW-IAR_MZL-FH-IAR": {
+        "WeaponPartDefinitionID": "MZL-FH-IAR"
+      },
+      "GSW-IAR_MZL-BRAKE-IAR": {
+        "WeaponPartDefinitionID": "MZL-BRAKE-IAR"
+      },
+      "GSW-IAR_MZL-COMP-IAR": {
+        "WeaponPartDefinitionID": "MZL-COMP-IAR"
+      },
+      "GSW-IAR_BRL-IAR-HEAVY": {
+        "WeaponPartDefinitionID": "BRL-IAR-HEAVY"
+      },
+      "GSW-IAR_BRL-IAR-SH": {
+        "WeaponPartDefinitionID": "BRL-IAR-SH"
+      },
+      "GSW-IAR_HGD-STD": {
+        "WeaponPartDefinitionID": "HGD-STD"
+      },
+      "GSW-IAR_HGD-HEAVY-W": {
+        "WeaponPartDefinitionID": "HGD-HEAVY-W"
+      },
+      "GSW-IAR_FRM-FULLAUTO": {
+        "WeaponPartDefinitionID": "FRM-FULLAUTO"
+      },
+      "GSW-IAR_FRM-BURST": {
+        "WeaponPartDefinitionID": "FRM-BURST"
+      },
+      "GSW-IAR_GRP-GSW-STD": {
+        "WeaponPartDefinitionID": "GRP-GSW-STD"
+      },
+      "GSW-IAR_GRP-GSW-TAC": {
+        "WeaponPartDefinitionID": "GRP-GSW-TAC"
+      },
+      "GSW-IAR_SGT-IRON-FLIP-L": {
+        "WeaponPartDefinitionID": "SGT-IRON-FLIP-L"
+      },
+      "GSW-IAR_SGT-REDDOT-L": {
+        "WeaponPartDefinitionID": "SGT-REDDOT-L"
+      },
+      "GSW-IAR_SGT-HOLO-OPEN": {
+        "WeaponPartDefinitionID": "SGT-HOLO-OPEN"
+      },
+      "GSW-IAR_SGT-REFLEX-2.5X": {
+        "WeaponPartDefinitionID": "SGT-REFLEX-2.5X"
+      },
+      "GSW-IAR_SGT-ACOG-4X": {
+        "WeaponPartDefinitionID": "SGT-ACOG-4X"
+      },
+      "GSW-IAR_MAG-IAR-STD": {
+        "WeaponPartDefinitionID": "MAG-IAR-STD"
+      },
+      "GSW-IAR_MAG-IAR-EXT": {
+        "WeaponPartDefinitionID": "MAG-IAR-EXT"
+      },
+      "GSW-BR_MZL-STD": {
+        "WeaponPartDefinitionID": "MZL-STD"
+      },
+      "GSW-BR_MZL-FLASHHIDER": {
+        "WeaponPartDefinitionID": "MZL-FLASHHIDER"
+      },
+      "GSW-BR_MZL-BRAKE": {
+        "WeaponPartDefinitionID": "MZL-BRAKE"
+      },
+      "GSW-BR_MZL-COMPENSATOR": {
+        "WeaponPartDefinitionID": "MZL-COMPENSATOR"
+      },
+      "GSW-BR_BRL-BR-STD": {
+        "WeaponPartDefinitionID": "BRL-BR-STD"
+      },
+      "GSW-BR_BRL-AR-STD": {
+        "WeaponPartDefinitionID": "BRL-AR-STD"
+      },
+      "GSW-BR_BRL-AR-SHORT": {
+        "WeaponPartDefinitionID": "BRL-AR-SHORT"
+      },
+      "GSW-BR_BRL-AR-LL": {
+        "WeaponPartDefinitionID": "BRL-AR-LL"
+      },
+      "GSW-BR_HGD-STD": {
+        "WeaponPartDefinitionID": "HGD-STD"
+      },
+      "GSW-BR_HGD-LIGHT": {
+        "WeaponPartDefinitionID": "HGD-LIGHT"
+      },
+      "GSW-BR_HGD-HEAVY": {
+        "WeaponPartDefinitionID": "HGD-HEAVY"
+      },
+      "GSW-BR_FRM-FULLAUTO": {
+        "WeaponPartDefinitionID": "FRM-FULLAUTO"
+      },
+      "GSW-BR_FRM-SEMI": {
+        "WeaponPartDefinitionID": "FRM-SEMI"
+      },
+      "GSW-BR_FRM-BURST": {
+        "WeaponPartDefinitionID": "FRM-BURST"
+      },
+      "GSW-BR_FRM-AUTOBURST": {
+        "WeaponPartDefinitionID": "FRM-AUTOBURST"
+      },
+      "GSW-BR_GRP-GSW-STD": {
+        "WeaponPartDefinitionID": "GRP-GSW-STD"
+      },
+      "GSW-BR_GRP-GSW-TAC": {
+        "WeaponPartDefinitionID": "GRP-GSW-TAC"
+      },
+      "GSW-BR_SGT-IRON-FI-MID": {
+        "WeaponPartDefinitionID": "SGT-IRON-FI-MID"
+      },
+      "GSW-BR_SGT-REDDOT-L": {
+        "WeaponPartDefinitionID": "SGT-REDDOT-L"
+      },
+      "GSW-BR_SGT-HOLO-OPEN": {
+        "WeaponPartDefinitionID": "SGT-HOLO-OPEN"
+      },
+      "GSW-BR_SGT-REFLEX-2X": {
+        "WeaponPartDefinitionID": "SGT-REFLEX-2X"
+      },
+      "GSW-BR_SGT-REFLEX-2.5X": {
+        "WeaponPartDefinitionID": "SGT-REFLEX-2.5X"
+      },
+      "GSW-BR_MAG-AR-STD": {
+        "WeaponPartDefinitionID": "MAG-AR-STD"
+      },
+      "GSW-BR_MAG-AR-EXT": {
+        "WeaponPartDefinitionID": "MAG-AR-EXT"
+      },
+      "GSW-BR_MAG-AR-DRUM": {
+        "WeaponPartDefinitionID": "MAG-AR-DRUM"
+      },
+      "GSW-BR_MAG-AR-FAST": {
+        "WeaponPartDefinitionID": "MAG-AR-FAST"
+      },
+      "GSW-CARKIT_FRM-FULLAUTO": {
+        "WeaponPartDefinitionID": "FRM-FULLAUTO"
+      },
+      "GSW-CARKIT_FRM-BURST": {
+        "WeaponPartDefinitionID": "FRM-BURST"
+      },
+      "GSW-CARKIT_FRM-AUTOBURST": {
+        "WeaponPartDefinitionID": "FRM-AUTOBURST"
+      },
+      "GSW-CARKIT_GRP-GSW-STD": {
+        "WeaponPartDefinitionID": "GRP-GSW-STD"
+      },
+      "GSW-CARKIT_GRP-GSW-TAC": {
+        "WeaponPartDefinitionID": "GRP-GSW-TAC"
+      },
+      "GSW-CARKIT_SGT-IRON-CARKIT": {
+        "WeaponPartDefinitionID": "SGT-IRON-CARKIT"
+      },
+      "GSW-CARKIT_SGT-REDDOT-L": {
+        "WeaponPartDefinitionID": "SGT-REDDOT-L"
+      },
+      "GSW-CARKIT_SGT-HOLO-OPEN": {
+        "WeaponPartDefinitionID": "SGT-HOLO-OPEN"
+      },
+      "GSW-CARKIT_MAG-CARKIT-20RDS": {
+        "WeaponPartDefinitionID": "MAG-CARKIT-20RDS"
+      },
+      "GSW-CARKIT_MAG-CARKIT-30RDS": {
+        "WeaponPartDefinitionID": "MAG-CARKIT-30RDS"
+      },
+      "GSW-CARKIT_MAG-CARKIT-50RDS": {
+        "WeaponPartDefinitionID": "MAG-CARKIT-50RDS"
+      },
+      "GSW-CARKIT_MAG-CARKIT-FAST30": {
+        "WeaponPartDefinitionID": "MAG-CARKIT-FAST30"
+      },
+      "GSW-CARKIT_STK-CARKIT-NULL": {
+        "WeaponPartDefinitionID": "STK-CARKIT-NULL"
+      },
+      "GSW-CARKIT_STK-CARKIT-STD": {
+        "WeaponPartDefinitionID": "STK-CARKIT-STD"
+      },
+      "RU-AKM_MZL-STD": {
+        "WeaponPartDefinitionID": "MZL-STD"
+      },
+      "RU-AKM_MZL-FLASHHIDER": {
+        "WeaponPartDefinitionID": "MZL-FLASHHIDER"
+      },
+      "RU-AKM_MZL-BRAKE": {
+        "WeaponPartDefinitionID": "MZL-BRAKE"
+      },
+      "RU-AKM_MZL-COMPENSATOR": {
+        "WeaponPartDefinitionID": "MZL-COMPENSATOR"
+      },
+      "RU-AKM_BRL-AK-STD": {
+        "WeaponPartDefinitionID": "BRL-AK-STD"
+      },
+      "RU-AKM_BRL-AK-LONG": {
+        "WeaponPartDefinitionID": "BRL-AK-LONG"
+      },
+      "RU-AKM_BRL-AK-SHORT": {
+        "WeaponPartDefinitionID": "BRL-AK-SHORT"
+      },
+      "RU-AKM_BRL-AK-RPKL": {
+        "WeaponPartDefinitionID": "BRL-AK-RPKL"
+      },
+      "RU-AKM_FRM-FULLAUTO": {
+        "WeaponPartDefinitionID": "FRM-FULLAUTO"
+      },
+      "RU-AKM_FRM-SEMI": {
+        "WeaponPartDefinitionID": "FRM-SEMI"
+      },
+      "RU-AKM_GRP-AK-STD": {
+        "WeaponPartDefinitionID": "GRP-AK-STD"
+      },
+      "RU-AKM_GRP-AK-TAC": {
+        "WeaponPartDefinitionID": "GRP-AK-TAC"
+      },
+      "RU-AKM_SGT-IRON-AK": {
+        "WeaponPartDefinitionID": "SGT-IRON-AK"
+      },
+      "RU-AKM_SGT-REDDOT-L": {
+        "WeaponPartDefinitionID": "SGT-REDDOT-L"
+      },
+      "RU-AKM_SGT-HOLO-OPEN": {
+        "WeaponPartDefinitionID": "SGT-HOLO-OPEN"
+      },
+      "RU-AKM_SGT-REFLEX-2X": {
+        "WeaponPartDefinitionID": "SGT-REFLEX-2X"
+      },
+      "RU-AKM_SGT-REFLEX-2.5X": {
+        "WeaponPartDefinitionID": "SGT-REFLEX-2.5X"
+      },
+      "RU-AKM_SGT-ACOG-4X": {
+        "WeaponPartDefinitionID": "SGT-ACOG-4X"
+      },
+      "RU-AKM_MAG-AK-STD": {
+        "WeaponPartDefinitionID": "MAG-AK-STD"
+      },
+      "RU-AKM_MAG-AK-EXT": {
+        "WeaponPartDefinitionID": "MAG-AK-EXT"
+      },
+      "RU-AKM_MAG-RPK-DRUM": {
+        "WeaponPartDefinitionID": "MAG-RPK-DRUM"
+      },
+      "RU-AKM_STK-AK-LIGHT": {
+        "WeaponPartDefinitionID": "STK-AK-LIGHT"
+      },
+      "RU-AKM_STK-AK-HEAVY": {
+        "WeaponPartDefinitionID": "STK-AK-HEAVY"
+      },
+      "RU-AKM_STK-NULL": {
+        "WeaponPartDefinitionID": "STK-NULL"
+      },
+      "RU-RPK_BRL-RPK-STD": {
+        "WeaponPartDefinitionID": "BRL-RPK-STD"
+      },
+      "RU-RPK_BRL-RPK-SHORT": {
+        "WeaponPartDefinitionID": "BRL-RPK-SHORT"
+      },
+      "RU-RPK_BRL-RPK-LONG": {
+        "WeaponPartDefinitionID": "BRL-RPK-LONG"
+      },
+      "RU-RPK_FRM-FULLAUTO": {
+        "WeaponPartDefinitionID": "FRM-FULLAUTO"
+      },
+      "RU-RPK_FRM-SEMI": {
+        "WeaponPartDefinitionID": "FRM-SEMI"
+      },
+      "RU-RPK_GRP-RPK-H": {
+        "WeaponPartDefinitionID": "GRP-RPK-H"
+      },
+      "RU-RPK_SGT-IRON-RPK": {
+        "WeaponPartDefinitionID": "SGT-IRON-RPK"
+      },
+      "RU-RPK_SGT-NITE-H": {
+        "WeaponPartDefinitionID": "SGT-NITE-H"
+      },
+      "RU-RPK_SGT-REDDOT-MICRO-H": {
+        "WeaponPartDefinitionID": "SGT-REDDOT-MICRO-H"
+      },
+      "RU-RPK_SGT-REDDOT-LITE-H": {
+        "WeaponPartDefinitionID": "SGT-REDDOT-LITE-H"
+      },
+      "RU-RPK_SGT-REDDOT-L": {
+        "WeaponPartDefinitionID": "SGT-REDDOT-L"
+      },
+      "RU-RPK_SGT-HOLO-OPEN": {
+        "WeaponPartDefinitionID": "SGT-HOLO-OPEN"
+      },
+      "RU-RPK_SGT-HOLO-CLOSE": {
+        "WeaponPartDefinitionID": "SGT-HOLO-CLOSE"
+      },
+      "RU-RPK_SGT-REFLEX-2X-H": {
+        "WeaponPartDefinitionID": "SGT-REFLEX-2X-H"
+      },
+      "RU-RPK_SGT-REFLEX-2.5X-H": {
+        "WeaponPartDefinitionID": "SGT-REFLEX-2.5X-H"
+      },
+      "RU-RPK_SGT-REFLEX-3X": {
+        "WeaponPartDefinitionID": "SGT-REFLEX-3X"
+      },
+      "RU-RPK_SGT-ACOG-4X": {
+        "WeaponPartDefinitionID": "SGT-ACOG-4X"
+      },
+      "RU-RPK_SGT-ACOG-6X": {
+        "WeaponPartDefinitionID": "SGT-ACOG-6X"
+      },
+      "RU-RPK_SGT-SNIPE-8X": {
+        "WeaponPartDefinitionID": "SGT-SNIPE-8X"
+      },
+      "RU-RPK_MAG-RPK-DRUM": {
+        "WeaponPartDefinitionID": "MAG-RPK-DRUM"
+      },
+      "RU-RPK_MAG-AK-STD": {
+        "WeaponPartDefinitionID": "MAG-AK-STD"
+      },
+      "RU-RPK_MAG-AK-EXT": {
+        "WeaponPartDefinitionID": "MAG-AK-EXT"
+      },
+      "RU-RPK_STK-RPK-LIGHT": {
+        "WeaponPartDefinitionID": "STK-RPK-LIGHT"
+      },
+      "RU-RPK_STK-RPK-HEAVY": {
+        "WeaponPartDefinitionID": "STK-RPK-HEAVY"
+      },
+      "RU-KP9_MZL-NULL": {
+        "WeaponPartDefinitionID": "MZL-NULL"
+      },
+      "RU-KP9_MZL-FLASHHIDER": {
+        "WeaponPartDefinitionID": "MZL-FLASHHIDER"
+      },
+      "RU-KP9_MZL-BRAKE": {
+        "WeaponPartDefinitionID": "MZL-BRAKE"
+      },
+      "RU-KP9_MZL-COMPENSATOR": {
+        "WeaponPartDefinitionID": "MZL-COMPENSATOR"
+      },
+      "RU-KP9_BRL-KP9-LONG": {
+        "WeaponPartDefinitionID": "BRL-KP9-LONG"
+      },
+      "RU-KP9_BRL-KP9-SHORT": {
+        "WeaponPartDefinitionID": "BRL-KP9-SHORT"
+      },
+      "RU-KP9_FRM-FULLAUTO": {
+        "WeaponPartDefinitionID": "FRM-FULLAUTO"
+      },
+      "RU-KP9_GRP-KP9-L": {
+        "WeaponPartDefinitionID": "GRP-KP9-L"
+      },
+      "RU-KP9_SGT-IRON-KP9": {
+        "WeaponPartDefinitionID": "SGT-IRON-KP9"
+      },
+      "RU-KP9_SGT-REDDOT-L": {
+        "WeaponPartDefinitionID": "SGT-REDDOT-L"
+      },
+      "RU-KP9_SGT-HOLO-OPEN": {
+        "WeaponPartDefinitionID": "SGT-HOLO-OPEN"
+      },
+      "RU-KP9_SGT-REFLEX-2X": {
+        "WeaponPartDefinitionID": "SGT-REFLEX-2X"
+      },
+      "RU-KP9_MAG-KP9-STD": {
+        "WeaponPartDefinitionID": "MAG-KP9-STD"
+      },
+      "RU-KP9_STK-AK-LIGHT": {
+        "WeaponPartDefinitionID": "STK-AK-LIGHT"
+      },
+      "RU-KP9_STK-KP9-NULL": {
+        "WeaponPartDefinitionID": "STK-KP9-NULL"
+      },
+      "RU-MOSIN_MZL-STD": {
+        "WeaponPartDefinitionID": "MZL-STD"
+      },
+      "RU-MOSIN_MZL-BRAKE": {
+        "WeaponPartDefinitionID": "MZL-BRAKE"
+      },
+      "RU-MOSIN_MZL-COMPENSATOR": {
+        "WeaponPartDefinitionID": "MZL-COMPENSATOR"
+      },
+      "RU-MOSIN_BRL-MOSIN-LONG": {
+        "WeaponPartDefinitionID": "BRL-MOSIN-LONG"
+      },
+      "RU-MOSIN_BRL-MOSIN-SHORT": {
+        "WeaponPartDefinitionID": "BRL-MOSIN-SHORT"
+      },
+      "RU-MOSIN_FRM-SEMI": {
+        "WeaponPartDefinitionID": "FRM-SEMI"
+      },
+      "RU-MOSIN_GRP-MOSIN-L": {
+        "WeaponPartDefinitionID": "GRP-MOSIN-L"
+      },
+      "RU-MOSIN_SGT-ACOG-6X": {
+        "WeaponPartDefinitionID": "SGT-ACOG-6X"
+      },
+      "RU-MOSIN_SGT-IRON-MOSIN": {
+        "WeaponPartDefinitionID": "SGT-IRON-MOSIN"
+      },
+      "RU-MOSIN_SGT-SNIPE-8X": {
+        "WeaponPartDefinitionID": "SGT-SNIPE-8X"
+      },
+      "RU-MOSIN_SGT-ACOG-4X": {
+        "WeaponPartDefinitionID": "SGT-ACOG-4X"
+      },
+      "RU-MOSIN_SGT-REDDOT-L": {
+        "WeaponPartDefinitionID": "SGT-REDDOT-L"
+      },
+      "RU-MOSIN_SGT-REFLEX-2.5X": {
+        "WeaponPartDefinitionID": "SGT-REFLEX-2.5X"
+      },
+      "RU-MOSIN_MAG-MOSIN-STD": {
+        "WeaponPartDefinitionID": "MAG-MOSIN-STD"
+      },
+      "RU-MOSIN_STK-MOSIN-STD": {
+        "WeaponPartDefinitionID": "STK-MOSIN-STD"
+      },
+      "RU-MOSIN_STK-MOSIN-NULL": {
+        "WeaponPartDefinitionID": "STK-MOSIN-NULL"
+      },
+      "RU-APS_MZL-NULL": {
+        "WeaponPartDefinitionID": "MZL-NULL"
+      },
+      "RU-APS_MZL-FLASHHIDER": {
+        "WeaponPartDefinitionID": "MZL-FLASHHIDER"
+      },
+      "RU-APS_MZL-BRAKE": {
+        "WeaponPartDefinitionID": "MZL-BRAKE"
+      },
+      "RU-APS_MZL-COMPENSATOR": {
+        "WeaponPartDefinitionID": "MZL-COMPENSATOR"
+      },
+      "RU-APS_FRM-FULLAUTO": {
+        "WeaponPartDefinitionID": "FRM-FULLAUTO"
+      },
+      "RU-APS_FRM-SEMI": {
+        "WeaponPartDefinitionID": "FRM-SEMI"
+      },
+      "RU-APS_GRP-APS-STD": {
+        "WeaponPartDefinitionID": "GRP-APS-STD"
+      },
+      "RU-APS_GRP-APS-TAC": {
+        "WeaponPartDefinitionID": "GRP-APS-TAC"
+      },
+      "RU-APS_SGT-IRON-APS": {
+        "WeaponPartDefinitionID": "SGT-IRON-APS"
+      },
+      "RU-APS_SGT-REDDOT-L": {
+        "WeaponPartDefinitionID": "SGT-REDDOT-L"
+      },
+      "RU-APS_MAG-APS-STD": {
+        "WeaponPartDefinitionID": "MAG-APS-STD"
+      },
+      "RU-APS_MAG-APS-EXT": {
+        "WeaponPartDefinitionID": "MAG-APS-EXT"
+      },
+      "RU-APS_MAG-APS-FAST": {
+        "WeaponPartDefinitionID": "MAG-APS-FAST"
+      },
+      "RU-APS_MAG-APS-DRUM": {
+        "WeaponPartDefinitionID": "MAG-APS-DRUM"
+      },
+      "RU-APS_STK-APS-NULL": {
+        "WeaponPartDefinitionID": "STK-APS-NULL"
+      },
+      "RU-APS_STK-APS-STD": {
+        "WeaponPartDefinitionID": "STK-APS-STD"
+      },
+      "RU-TP82_BRL-TP82-STD": {
+        "WeaponPartDefinitionID": "BRL-TP82-STD"
+      },
+      "RU-TP82_BRL-TP82-SHORT": {
+        "WeaponPartDefinitionID": "BRL-TP82-SHORT"
+      },
+      "RU-TP82_BRL-TP82-HL": {
+        "WeaponPartDefinitionID": "BRL-TP82-HL"
+      },
+      "RU-TP82_FRM-SEMI": {
+        "WeaponPartDefinitionID": "FRM-SEMI"
+      },
+      "RU-TP82_SGT-IRON-TP82": {
+        "WeaponPartDefinitionID": "SGT-IRON-TP82"
+      },
+      "RU-TP82_SGT-IRON-FI-MID": {
+        "WeaponPartDefinitionID": "SGT-IRON-FI-MID"
+      },
+      "RU-TP82_SGT-REDDOT-L": {
+        "WeaponPartDefinitionID": "SGT-REDDOT-L"
+      },
+      "RU-TP82_SGT-REFLEX-2.5X": {
+        "WeaponPartDefinitionID": "SGT-REFLEX-2.5X"
+      },
+      "RU-TP82_SGT-ACOG-4X": {
+        "WeaponPartDefinitionID": "SGT-ACOG-4X"
+      },
+      "RU-TP82_MAG-TP82-BUCK": {
+        "WeaponPartDefinitionID": "MAG-TP82-BUCK"
+      },
+      "RU-TP82_MAG-TP82-SLUG": {
+        "WeaponPartDefinitionID": "MAG-TP82-SLUG"
+      },
+      "RU-TP82_MAG-TP82-AIR": {
+        "WeaponPartDefinitionID": "MAG-TP82-AIR"
+      },
+      "RU-TP82_STK-TP82-NULL": {
+        "WeaponPartDefinitionID": "STK-TP82-NULL"
+      },
+      "RU-TP82_STK-TP82-STD": {
+        "WeaponPartDefinitionID": "STK-TP82-STD"
+      },
+      "RU-SVD_MZL-STD": {
+        "WeaponPartDefinitionID": "MZL-STD"
+      },
+      "RU-SVD_MZL-FLASHHIDER": {
+        "WeaponPartDefinitionID": "MZL-FLASHHIDER"
+      },
+      "RU-SVD_MZL-BRAKE": {
+        "WeaponPartDefinitionID": "MZL-BRAKE"
+      },
+      "RU-SVD_BRL-SVD-SHORT": {
+        "WeaponPartDefinitionID": "BRL-SVD-SHORT"
+      },
+      "RU-SVD_BRL-SVD-STD": {
+        "WeaponPartDefinitionID": "BRL-SVD-STD"
+      },
+      "RU-SVD_FRM-SEMI": {
+        "WeaponPartDefinitionID": "FRM-SEMI"
+      },
+      "RU-SVD_GRP-SVD-STD": {
+        "WeaponPartDefinitionID": "GRP-SVD-STD"
+      },
+      "RU-SVD_GRP-SVD-TAC": {
+        "WeaponPartDefinitionID": "GRP-SVD-TAC"
+      },
+      "RU-SVD_SGT-ACOG-4X": {
+        "WeaponPartDefinitionID": "SGT-ACOG-4X"
+      },
+      "RU-SVD_SGT-IRON-SVD": {
+        "WeaponPartDefinitionID": "SGT-IRON-SVD"
+      },
+      "RU-SVD_SGT-IRON-RING": {
+        "WeaponPartDefinitionID": "SGT-IRON-RING"
+      },
+      "RU-SVD_SGT-REDDOT-MICRO-H": {
+        "WeaponPartDefinitionID": "SGT-REDDOT-MICRO-H"
+      },
+      "RU-SVD_SGT-REDDOT-L": {
+        "WeaponPartDefinitionID": "SGT-REDDOT-L"
+      },
+      "RU-SVD_SGT-REFLEX-2X-H": {
+        "WeaponPartDefinitionID": "SGT-REFLEX-2X-H"
+      },
+      "RU-SVD_SGT-REFLEX-3X": {
+        "WeaponPartDefinitionID": "SGT-REFLEX-3X"
+      },
+      "RU-SVD_SGT-ACOG-6X": {
+        "WeaponPartDefinitionID": "SGT-ACOG-6X"
+      },
+      "RU-SVD_SGT-SNIPE-8X": {
+        "WeaponPartDefinitionID": "SGT-SNIPE-8X"
+      },
+      "RU-SVD_SGT-HOLO-OPEN": {
+        "WeaponPartDefinitionID": "SGT-HOLO-OPEN"
+      },
+      "RU-SVD_SGT-HOLO-CLOSE": {
+        "WeaponPartDefinitionID": "SGT-HOLO-CLOSE"
+      },
+      "RU-SVD_MAG-SVD-STD": {
+        "WeaponPartDefinitionID": "MAG-SVD-STD"
+      },
+      "RU-SVD_MAG-SVD-EXT": {
+        "WeaponPartDefinitionID": "MAG-SVD-EXT"
+      },
+      "RU-SVD_STK-SVD-STD": {
+        "WeaponPartDefinitionID": "STK-SVD-STD"
+      },
+      "RU-SVD_STK-SVD-NULL": {
+        "WeaponPartDefinitionID": "STK-SVD-NULL"
+      },
+      "RU-SAIGA12_MZL-STD": {
+        "WeaponPartDefinitionID": "MZL-STD"
+      },
+      "RU-SAIGA12_MZL-BRAKE": {
+        "WeaponPartDefinitionID": "MZL-BRAKE"
+      },
+      "RU-SAIGA12_MZL-CHOKE": {
+        "WeaponPartDefinitionID": "MZL-CHOKE"
+      },
+      "RU-SAIGA12_MZL-H-DUCKBILL": {
+        "WeaponPartDefinitionID": "MZL-H-DUCKBILL"
+      },
+      "RU-SAIGA12_MZL-V-DUCKBILL": {
+        "WeaponPartDefinitionID": "MZL-V-DUCKBILL"
+      },
+      "RU-SAIGA12_BRL-SAIGA-MID": {
+        "WeaponPartDefinitionID": "BRL-SAIGA-MID"
+      },
+      "RU-SAIGA12_BRL-SAIGA-LONG": {
+        "WeaponPartDefinitionID": "BRL-SAIGA-LONG"
+      },
+      "RU-SAIGA12_BRL-SAIGA-SHORT": {
+        "WeaponPartDefinitionID": "BRL-SAIGA-SHORT"
+      },
+      "RU-SAIGA12_FRM-SEMI": {
+        "WeaponPartDefinitionID": "FRM-SEMI"
+      },
+      "RU-SAIGA12_FRM-FULLAUTO": {
+        "WeaponPartDefinitionID": "FRM-FULLAUTO"
+      },
+      "RU-SAIGA12_GRP-SAIGA-STD": {
+        "WeaponPartDefinitionID": "GRP-SAIGA-STD"
+      },
+      "RU-SAIGA12_SGT-IRON-SAIGA": {
+        "WeaponPartDefinitionID": "SGT-IRON-SAIGA"
+      },
+      "RU-SAIGA12_SGT-REDDOT-L": {
+        "WeaponPartDefinitionID": "SGT-REDDOT-L"
+      },
+      "RU-SAIGA12_SGT-REFLEX-2X": {
+        "WeaponPartDefinitionID": "SGT-REFLEX-2X"
+      },
+      "RU-SAIGA12_MAG-SAIGA-STD": {
+        "WeaponPartDefinitionID": "MAG-SAIGA-STD"
+      },
+      "RU-SAIGA12_MAG-SAIGA-BUCK": {
+        "WeaponPartDefinitionID": "MAG-SAIGA-BUCK"
+      },
+      "RU-SAIGA12_MAG-SAIGA-SLUG": {
+        "WeaponPartDefinitionID": "MAG-SAIGA-SLUG"
+      },
+      "RU-SAIGA12_STK-SAIGA-STD": {
+        "WeaponPartDefinitionID": "STK-SAIGA-STD"
+      },
+      "RU-PTRD_BRL-PTRD-LONG": {
+        "WeaponPartDefinitionID": "BRL-PTRD-LONG"
+      },
+      "RU-PTRD_BRL-PTRD-STD": {
+        "WeaponPartDefinitionID": "BRL-PTRD-STD"
+      },
+      "RU-PTRD_BRL-PTRD-SHORT": {
+        "WeaponPartDefinitionID": "BRL-PTRD-SHORT"
+      },
+      "RU-PTRD_FRM-SEMI": {
+        "WeaponPartDefinitionID": "FRM-SEMI"
+      },
+      "RU-PTRD_GRP-PTRD-STD": {
+        "WeaponPartDefinitionID": "GRP-PTRD-STD"
+      },
+      "RU-PTRD_GRP-PTRD-TAC-A": {
+        "WeaponPartDefinitionID": "GRP-PTRD-TAC-A"
+      },
+      "RU-PTRD_SGT-IRON-PTRD": {
+        "WeaponPartDefinitionID": "SGT-IRON-PTRD"
+      },
+      "RU-PTRD_SGT-ACOG-6X": {
+        "WeaponPartDefinitionID": "SGT-ACOG-6X"
+      },
+      "RU-PTRD_SGT-REDDOT-L": {
+        "WeaponPartDefinitionID": "SGT-REDDOT-L"
+      },
+      "RU-PTRD_SGT-REFLEX-2.5X": {
+        "WeaponPartDefinitionID": "SGT-REFLEX-2.5X"
+      },
+      "RU-PTRD_SGT-ACOG-4X": {
+        "WeaponPartDefinitionID": "SGT-ACOG-4X"
+      },
+      "RU-PTRD_STK-PTRD-A": {
+        "WeaponPartDefinitionID": "STK-PTRD-A"
+      },
+      "RU-PTRD_STK-PTRD-B": {
+        "WeaponPartDefinitionID": "STK-PTRD-B"
+      },
+      "RU-PTRD_STK-PTRD-C": {
+        "WeaponPartDefinitionID": "STK-PTRD-C"
+      },
+      "GSW-AR_SGT-REFLEX-2X-H": {
+        "WeaponPartDefinitionID": "SGT-REFLEX-2X-H"
+      },
+      "GSW-AR_SGT-REFLEX-2.5X-H": {
+        "WeaponPartDefinitionID": "SGT-REFLEX-2.5X-H"
+      },
+      "GSW-AR_SGT-REFLEX-3X": {
+        "WeaponPartDefinitionID": "SGT-REFLEX-3X"
+      },
+      "GSW-AR_SGT-REDDOT-LITE-H": {
+        "WeaponPartDefinitionID": "SGT-REDDOT-LITE-H"
+      },
+      "GSW-AR_SGT-HOLO-OPENWIDE": {
+        "WeaponPartDefinitionID": "SGT-HOLO-OPENWIDE"
+      },
+      "GSW-DMR_SGT-ACOG-6X": {
+        "WeaponPartDefinitionID": "SGT-ACOG-6X"
+      },
+      "GSW-DMR_SGT-EACOG": {
+        "WeaponPartDefinitionID": "SGT-EACOG"
+      },
+      "GSW-IDW_MAG-IDW-30RDS": {
+        "WeaponPartDefinitionID": "MAG-IDW-30RDS"
+      },
+      "GSW-IDW_STK-NULL": {
+        "WeaponPartDefinitionID": "STK-NULL"
+      },
+      "GSW-IDW_STK-IDW-LIGHT": {
+        "WeaponPartDefinitionID": "STK-IDW-LIGHT"
+      },
+      "GSW-SMG_BRL-SMG-SHORT": {
+        "WeaponPartDefinitionID": "BRL-SMG-SHORT"
+      },
+      "GSW-SMG_SGT-HOLO-OPENWIDE": {
+        "WeaponPartDefinitionID": "SGT-HOLO-OPENWIDE"
+      },
+      "GSW-SMG_SGT-REDDOT-LITE": {
+        "WeaponPartDefinitionID": "SGT-REDDOT-LITE"
+      },
+      "GSW-SMG_SGT-REFLEX-2X": {
+        "WeaponPartDefinitionID": "SGT-REFLEX-2X"
+      },
+      "GSW-SMG_SGT-NITE": {
+        "WeaponPartDefinitionID": "SGT-NITE"
+      },
+      "GSW-SG_MZL-STD-H": {
+        "WeaponPartDefinitionID": "MZL-STD-H"
+      },
+      "GSW-SG_SGT-REFLEX-2X": {
+        "WeaponPartDefinitionID": "SGT-REFLEX-2X"
+      },
+      "GSW-SG_SGT-REFLEX-3X": {
+        "WeaponPartDefinitionID": "SGT-REFLEX-3X"
+      },
+      "GSW-SG_SGT-ACOG-4X": {
+        "WeaponPartDefinitionID": "SGT-ACOG-4X"
+      },
+      "GSW-SG_MAG-SG-BUCK": {
+        "WeaponPartDefinitionID": "MAG-SG-BUCK"
+      },
+      "GSW-SG_MAG-SG-EXPSLUG": {
+        "WeaponPartDefinitionID": "MAG-SG-EXPSLUG"
+      },
+      "GSW-MG_SGT-NITE": {
+        "WeaponPartDefinitionID": "SGT-NITE"
+      },
+      "GSW-MG_SGT-REDDOT-LITE": {
+        "WeaponPartDefinitionID": "SGT-REDDOT-LITE"
+      },
+      "GSW-MG_SGT-REFLEX-2X": {
+        "WeaponPartDefinitionID": "SGT-REFLEX-2X"
+      },
+      "GSW-MG_SGT-REFLEX-3X": {
+        "WeaponPartDefinitionID": "SGT-REFLEX-3X"
+      },
+      "GSW-PSR_MZL-FLASHHIDER": {
+        "WeaponPartDefinitionID": "MZL-FLASHHIDER"
+      },
+      "GSW-PSR_BRL-PSR-LS": {
+        "WeaponPartDefinitionID": "BRL-PSR-LS"
+      },
+      "GSW-PSR_BRL-PSR-HEAVY": {
+        "WeaponPartDefinitionID": "BRL-PSR-HEAVY"
+      },
+      "GSW-PSR_SGT-IRON-RING": {
+        "WeaponPartDefinitionID": "SGT-IRON-RING"
+      },
+      "GSW-PSR_SGT-REFLEX-2X-H": {
+        "WeaponPartDefinitionID": "SGT-REFLEX-2X-H"
+      },
+      "GSW-PSR_SGT-REFLEX-2.5X-H": {
+        "WeaponPartDefinitionID": "SGT-REFLEX-2.5X-H"
+      },
+      "GSW-PSR_SGT-REFLEX-3X": {
+        "WeaponPartDefinitionID": "SGT-REFLEX-3X"
+      },
+      "GSW-PSR_SGT-SNIPE-8X": {
+        "WeaponPartDefinitionID": "SGT-SNIPE-8X"
+      },
+      "GSW-PSR_SGT-EACOG": {
+        "WeaponPartDefinitionID": "SGT-EACOG"
+      },
+      "GSW-PSR-C_BRL-PSR-LL": {
+        "WeaponPartDefinitionID": "BRL-PSR-LL"
+      },
+      "GSW-PSR-C_SGT-REDDOT-LITE-H": {
+        "WeaponPartDefinitionID": "SGT-REDDOT-LITE-H"
+      },
+      "GSW-PSR-C_SGT-NITE-H": {
+        "WeaponPartDefinitionID": "SGT-NITE-H"
+      },
+      "GSW-PSR-C_MAG-PSR-EXT": {
+        "WeaponPartDefinitionID": "MAG-PSR-EXT"
+      },
+      "GSW-AMR_MZL-FLASHHIDER-H": {
+        "WeaponPartDefinitionID": "MZL-FLASHHIDER-H"
+      },
+      "GSW-AMR_SGT-REFLEX-3X": {
+        "WeaponPartDefinitionID": "SGT-REFLEX-3X"
+      },
+      "GSW-AMR_SGT-REDDOT-L": {
+        "WeaponPartDefinitionID": "SGT-REDDOT-L"
+      },
+      "GSW-AMR_SGT-ACOG-6X": {
+        "WeaponPartDefinitionID": "SGT-ACOG-6X"
+      },
+      "GSW-FOP_FRM-METALSTORM": {
+        "WeaponPartDefinitionID": "FRM-METALSTORM"
+      },
+      "GSW-FOP_MAG-FOP-HIVEL": {
+        "WeaponPartDefinitionID": "MAG-FOP-HIVEL"
+      },
+      "GSW-PCC_BRL-PCC-SHORT": {
+        "WeaponPartDefinitionID": "BRL-PCC-SHORT"
+      },
+      "GSW-PCC_HGD-LIGHT": {
+        "WeaponPartDefinitionID": "HGD-LIGHT"
+      },
+      "GSW-PCC_SGT-NITE": {
+        "WeaponPartDefinitionID": "SGT-NITE"
+      },
+      "GSW-PCC_SGT-REDDOT-LITE": {
+        "WeaponPartDefinitionID": "SGT-REDDOT-LITE"
+      },
+      "GSW-PCC_SGT-HOLO-OPENWIDE": {
+        "WeaponPartDefinitionID": "SGT-HOLO-OPENWIDE"
+      },
+      "GSW-PCC_MAG-PCC-LONG": {
+        "WeaponPartDefinitionID": "MAG-PCC-LONG"
+      },
+      "GSW-CDP_MZL-SUPPRESSOR": {
+        "WeaponPartDefinitionID": "MZL-SUPPRESSOR"
+      },
+      "GSW-CDP_FRM-METALSTORM": {
+        "WeaponPartDefinitionID": "FRM-METALSTORM"
+      },
+      "GSW-CARKIT_SGT-REDDOT-MICRO": {
+        "WeaponPartDefinitionID": "SGT-REDDOT-MICRO"
+      },
+      "RU-AKM_SGT-REFLEX-3X": {
+        "WeaponPartDefinitionID": "SGT-REFLEX-3X"
+      },
+      "RU-AKM_SGT-HOLO-OPENWIDE": {
+        "WeaponPartDefinitionID": "SGT-HOLO-OPENWIDE"
+      },
+      "RU-AKM_SGT-NITE": {
+        "WeaponPartDefinitionID": "SGT-NITE"
+      },
+      "RU-RPK_SGT-HOLO-OPENWIDE": {
+        "WeaponPartDefinitionID": "SGT-HOLO-OPENWIDE"
+      },
+      "RU-RPK_GRP-RPK-TAC": {
+        "WeaponPartDefinitionID": "GRP-RPK-TAC"
+      },
+      "RU-RPK_BRL-RPK-AKLONG": {
+        "WeaponPartDefinitionID": "BRL-RPK-AKLONG"
+      },
+      "RU-RPK_MZL-NULL": {
+        "WeaponPartDefinitionID": "MZL-NULL"
+      },
+      "RU-RPK_MZL-FLASHHIDER": {
+        "WeaponPartDefinitionID": "MZL-FLASHHIDER"
+      },
+      "RU-RPK_MZL-COMPENSATOR": {
+        "WeaponPartDefinitionID": "MZL-COMPENSATOR"
+      },
+      "RU-RPK_MZL-BRAKE": {
+        "WeaponPartDefinitionID": "MZL-BRAKE"
+      },
+      "RU-AKM_SGT-HOLO-CLOSE": {
+        "WeaponPartDefinitionID": "SGT-HOLO-CLOSE"
+      },
+      "RU-KP9_BRL-KP9-STD": {
+        "WeaponPartDefinitionID": "BRL-KP9-STD"
+      },
+      "RU-KP9_GRP-KP9-STD": {
+        "WeaponPartDefinitionID": "GRP-KP9-STD"
+      },
+      "RU-KP9_SGT-HOLO-CLOSE": {
+        "WeaponPartDefinitionID": "SGT-HOLO-CLOSE"
+      },
+      "RU-KP9_SGT-HOLO-OPENWIDE": {
+        "WeaponPartDefinitionID": "SGT-HOLO-OPENWIDE"
+      },
+      "RU-MOSIN_BRL-MOSIN-STD": {
+        "WeaponPartDefinitionID": "BRL-MOSIN-STD"
+      },
+      "RU-MOSIN_GRP-MOSIN-STD": {
+        "WeaponPartDefinitionID": "GRP-MOSIN-STD"
+      },
+      "RU-MOSIN_GRP-MOSIN-HDM": {
+        "WeaponPartDefinitionID": "GRP-MOSIN-HDM"
+      },
+      "RU-MOSIN_SGT-EACOG": {
+        "WeaponPartDefinitionID": "SGT-EACOG"
+      },
+      "RU-MOSIN_SGT-REFLEX-2X": {
+        "WeaponPartDefinitionID": "SGT-REFLEX-2X"
+      },
+      "RU-MOSIN_SGT-REFLEX-3X": {
+        "WeaponPartDefinitionID": "SGT-REFLEX-3X"
+      },
+      "RU-APS_SGT-REDDOT-MICRO": {
+        "WeaponPartDefinitionID": "SGT-REDDOT-MICRO"
+      },
+      "RU-TP82_MZL-NULL": {
+        "WeaponPartDefinitionID": "MZL-NULL"
+      },
+      "RU-TP82_MZL-BRAKE-TP82": {
+        "WeaponPartDefinitionID": "MZL-BRAKE-TP82"
+      },
+      "RU-TP82_MZL-V-DUCKBILL-TP82": {
+        "WeaponPartDefinitionID": "MZL-V-DUCKBILL-TP82"
+      },
+      "RU-TP82_MZL-CHOKE-TP82": {
+        "WeaponPartDefinitionID": "MZL-CHOKE-TP82"
+      },
+      "RU-TP82_SGT-REDDOT-MICRO": {
+        "WeaponPartDefinitionID": "SGT-REDDOT-MICRO"
+      },
+      "RU-TP82_SGT-REFLEX-2X": {
+        "WeaponPartDefinitionID": "SGT-REFLEX-2X"
+      },
+      "RU-SVD_SGT-EACOG": {
+        "WeaponPartDefinitionID": "SGT-EACOG"
+      },
+      "RU-SAIGA12_GRP-SAIGA-TAC": {
+        "WeaponPartDefinitionID": "GRP-SAIGA-TAC"
+      },
+      "RU-SAIGA12_SGT-REFLEX-3X": {
+        "WeaponPartDefinitionID": "SGT-REFLEX-3X"
+      },
+      "RU-SAIGA12_SGT-ACOG-4X": {
+        "WeaponPartDefinitionID": "SGT-ACOG-4X"
+      },
+      "RU-SAIGA12_MAG-SAIGA-BUCKEXT": {
+        "WeaponPartDefinitionID": "MAG-SAIGA-BUCKEXT"
+      },
+      "RU-PTRD_GRP-PTRD-TAC-B": {
+        "WeaponPartDefinitionID": "GRP-PTRD-TAC-B"
+      },
+      "RU-PTRD_SGT-REFLEX-2X": {
+        "WeaponPartDefinitionID": "SGT-REFLEX-2X"
+      },
+      "RU-PTRD_SGT-REFLEX-3X": {
+        "WeaponPartDefinitionID": "SGT-REFLEX-3X"
+      },
+      "GSW-SG_FRM-MANUAL": {
+        "WeaponPartDefinitionID": "FRM-MANUAL"
+      },
+      "GSW-PSR_FRM-MANUAL": {
+        "WeaponPartDefinitionID": "FRM-MANUAL"
+      },
+      "GSW-PSR-C_FRM-MANUAL": {
+        "WeaponPartDefinitionID": "FRM-MANUAL"
+      },
+      "RU-MOSIN_FRM-MANUAL": {
+        "WeaponPartDefinitionID": "FRM-MANUAL"
+      },
+      "RU-PTRD_FRM-MANUAL": {
+        "WeaponPartDefinitionID": "FRM-MANUAL"
+      },
+      "RU-AKM_MAG-AK-DRUM": {
+        "WeaponPartDefinitionID": "MAG-AK-DRUM"
+      },
+      "GSW-AR_SGT-NITE": {
+        "WeaponPartDefinitionID": "SGT-NITE"
+      },
+      "RU-MOSIN_MZL-FLASHHIDER": {
+        "WeaponPartDefinitionID": "MZL-FLASHHIDER"
+      },
+      "RU-RPK_MAG-RPK-EXT": {
+        "WeaponPartDefinitionID": "MAG-RPK-EXT"
+      },
+      "RU-APS_FRM-APS-SEMI": {
+        "WeaponPartDefinitionID": "FRM-APS-SEMI"
+      },
+      "EVENT-FOP_MAG-FOP-GOLD-HIVEL": {
+        "WeaponPartDefinitionID": "MAG-FOP-GOLD-HIVEL"
+      }
+    }
+  }
+]

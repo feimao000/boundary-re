@@ -1,0 +1,23 @@
+[
+  {
+    "Type": "DataTable",
+    "Name": "DT_MeleeWeaponDefinition_Release",
+    "Class": "UScriptClass'DataTable'",
+    "Properties": {
+      "RowStruct": {
+        "ObjectName": "ScriptStruct'PBMeleeWeaponDefinitionRow'",
+        "ObjectPath": "/Script/ProjectBoundary"
+      }
+    },
+    "Rows": {
+      "MELEE-KNIFE": {
+        "Quota": "0",
+        "MeleeWeaponClass": "/Game/Blueprints/WEAP/MeleeWeapon/BasicKnife.BasicKnife_C"
+      },
+      "MELEE-HAMMER": {
+        "Quota": "2",
+        "MeleeWeaponClass": "/Game/Blueprints/WEAP/MeleeWeapon/PileHammer.PileHammer_C"
+      }
+    }
+  }
+]

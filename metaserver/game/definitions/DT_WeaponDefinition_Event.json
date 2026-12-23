@@ -1,0 +1,29 @@
+[
+  {
+    "Type": "DataTable",
+    "Name": "DT_WeaponDefinition_Event",
+    "Class": "UScriptClass'DataTable'",
+    "Properties": {
+      "RowStruct": {
+        "ObjectName": "ScriptStruct'PBWeaponDefinitionRow'",
+        "ObjectPath": "/Script/ProjectBoundary"
+      }
+    },
+    "Rows": {
+      "EVENT-TP82": {
+        "CustomScope": "(ReceiverMain=\"5001021\",MuzzleScope=(\"RU-TP82_MZL-NULL\",\"RU-TP82_MZL-BRAKE-TP82\",\"RU-TP82_MZL-V-DUCKBILL-TP82\",\"RU-TP82_MZL-CHOKE-TP82\"),BarrelScope=(\"RU-TP82_BRL-TP82-STD\",\"RU-TP82_BRL-TP82-SHORT\",\"RU-TP82_BRL-TP82-HL\"),HandGuardScope=,ReceiverUpperScope=(\"RU-TP82_FRM-SEMI\"),GripScope=,SightOpticalScope=(\"RU-TP82_SGT-IRON-TP82\",\"RU-TP82_SGT-REDDOT-MICRO\",\"RU-TP82_SGT-REFLEX-2X\",\"RU-TP82_SGT-ACOG-4X\"),PointerScope=,SightIronScope=,AmmoStorageDeviceScope=(\"RU-TP82_MAG-TP82-BUCK\",\"RU-TP82_MAG-TP82-SLUG\",\"RU-TP82_MAG-TP82-AIR\"),StockScope=(\"RU-TP82_STK-TP82-NULL\",\"RU-TP82_STK-TP82-STD\"),SuitScope=(\"Event-TP82_Original\"),OrnamentScope=,ProjectileScope=(\"5012021\"),CustomizedProjectileSequence=(0))",
+        "PropertyConfigID": "5001021",
+        "Quota": "3",
+        "WeaponClass": "/Game/Blueprints/WEAP/TP82/WP_TP82.WP_TP82_C",
+        "DefaultConfig": "/Game/GameData/DefalutData/Weapons/MemeGun/DA_WeaponDefault_EVENT-TP82.DA_WeaponDefault_EVENT-TP82"
+      },
+      "EVENT-FOP": {
+        "CustomScope": "(ReceiverMain=\"5001009\",MuzzleScope=(\"GSW-FOP_MZL-STD\",\"GSW-FOP_MZL-FLASHHIDER\",\"GSW-FOP_MZL-BRAKE\"),BarrelScope=,HandGuardScope=,ReceiverUpperScope=(\"GSW-FOP_FRM-SEMI\",\"GSW-FOP_FRM-METALSTORM\"),GripScope=(\"GSW-FOP_GRP-GSW-STD\",\"GSW-FOP_GRP-GSW-TAC\"),SightOpticalScope=(\"GSW-FOP_SGT-IRON-FOP\",\"GSW-FOP_SGT-REDDOT-MICRO\"),PointerScope=,SightIronScope=,AmmoStorageDeviceScope=(\"EVENT-FOP_MAG-FOP-GOLD-HIVEL\"),StockScope=,SuitScope=(\"SkinFOPOriginal\"),OrnamentScope=(\"WO-NONE\",\"WO-SUN\",\"WO-EARTH\",\"WO-ARIES\",\"WO-TAURU\",\"WO-GEMINI\",\"WO-CANCER\",\"WO-LEO\",\"WO-VIRGO\",\"WO-LIBRA\",\"WO-SCORPIUS\",\"WO-SAGITTARIUS\",\"WO-CAPRICORNUS\",\"WO-AQUARIUS\",\"WO-PISCES\",\"WO-KOI\",\"WO-GuRenTongXin\",\"WO-HuJiaoWangGuan\",\"WO-Miao\",\"WO-ShenJingGe\",\"WO-LevelCap\",\"WO-HeyBox\",\"WO-HuyaGZ\",\"WO-HuyaZB\",\"WO-AMD\",\"WO-ROG\",\"WO-SteelSeries\",\"WO-TWITCH\",\"WO-FoZhu\",\"WO-HuoShan\",\"WO-LangRen\",\"WO-YingYou\",\"WO-JiuCi\",\"WO-XiaoSong\",\"WO-FeiDie\",\"WO-LeiLei\",\"WO-XiaoSheng\"),ProjectileScope=(\"Event-FOP_Original\"),CustomizedProjectileSequence=(0))",
+        "PropertyConfigID": "5001009",
+        "Quota": "2",
+        "WeaponClass": "/Game/Blueprints/WEAP/GSW_MSP/WP_GSW_MSP.WP_GSW_MSP_C",
+        "DefaultConfig": "/Game/GameData/DefalutData/Weapons/MemeGun/DA_WeaponDefault_GOLDEN-FOP.DA_WeaponDefault_GOLDEN-FOP"
+      }
+    }
+  }
+]

@@ -1,0 +1,429 @@
+[
+  {
+    "Type": "DataTable",
+    "Name": "InputSecondMappingPS4",
+    "Class": "UScriptClass'DataTable'",
+    "Properties": {
+      "RowStruct": {
+        "ObjectName": "ScriptStruct'PBInputSecondMappingDataTableRowBase'",
+        "ObjectPath": "/Script/ProjectBoundary"
+      }
+    },
+    "Rows": {
+      "MoveForward": {
+        "MappingInputActionName": "",
+        "MappingInputAxisName": "(\"Gamepad_MoveForward\")",
+        "AxisScale": "1.000000",
+        "NonConflictGroup": "0"
+      },
+      "MoveRight": {
+        "MappingInputActionName": "",
+        "MappingInputAxisName": "(\"Gamepad_MoveRight\")",
+        "AxisScale": "1.000000",
+        "NonConflictGroup": "0"
+      },
+      "MoveUp": {
+        "MappingInputActionName": "",
+        "MappingInputAxisName": "(\"Gamepad_MoveUp\")",
+        "AxisScale": "1.000000",
+        "NonConflictGroup": "0"
+      },
+      "MoveDown": {
+        "MappingInputActionName": "",
+        "MappingInputAxisName": "(\"Gamepad_MoveUp\")",
+        "AxisScale": "-1.000000",
+        "NonConflictGroup": "2"
+      },
+      "RollLeft": {
+        "MappingInputActionName": "",
+        "MappingInputAxisName": "(\"Roll\")",
+        "AxisScale": "-2.000000",
+        "NonConflictGroup": "0"
+      },
+      "RollRight": {
+        "MappingInputActionName": "",
+        "MappingInputAxisName": "(\"Roll\")",
+        "AxisScale": "2.000000",
+        "NonConflictGroup": "0"
+      },
+      "Yaw": {
+        "MappingInputActionName": "",
+        "MappingInputAxisName": "(\"Gamepad_Yaw\")",
+        "AxisScale": "1.000000",
+        "NonConflictGroup": "0"
+      },
+      "Pitch": {
+        "MappingInputActionName": "",
+        "MappingInputAxisName": "(\"Gamepad_Pitch\")",
+        "AxisScale": "1.000000",
+        "NonConflictGroup": "0"
+      },
+      "Run": {
+        "MappingInputActionName": "(\"Run\",\"RunToggle\")",
+        "MappingInputAxisName": "",
+        "AxisScale": "0.000000",
+        "NonConflictGroup": "1"
+      },
+      "Fire": {
+        "MappingInputActionName": "(\"CraftFire\",\"TrigerSkill\",\"SkillPowering\",\"FireAction\")",
+        "MappingInputAxisName": "(\"Fire\",\"FireOnTheRight\")",
+        "AxisScale": "0.000000",
+        "NonConflictGroup": "3"
+      },
+      "Aim": {
+        "MappingInputActionName": "(\"SkillTargeting\",\"ADS\")",
+        "MappingInputAxisName": "(\"FireOnTheLeft\")",
+        "AxisScale": "0.000000",
+        "NonConflictGroup": "4"
+      },
+      "Reload": {
+        "MappingInputActionName": "(\"Reload\",\"SkillLoadSwitch\")",
+        "MappingInputAxisName": "",
+        "AxisScale": "0.000000",
+        "NonConflictGroup": "0"
+      },
+      "Scoreboard": {
+        "MappingInputActionName": "(\"Scoreboard\")",
+        "MappingInputAxisName": "",
+        "AxisScale": "0.000000",
+        "NonConflictGroup": "0"
+      },
+      "Mark": {
+        "MappingInputActionName": "(\"Mark\")",
+        "MappingInputAxisName": "",
+        "AxisScale": "0.000000",
+        "NonConflictGroup": "0"
+      },
+      "NextWeapon": {
+        "MappingInputActionName": "(\"NextWeapon\")",
+        "MappingInputAxisName": "",
+        "AxisScale": "0.000000",
+        "NonConflictGroup": "0"
+      },
+      "ActivateRightSlotItem": {
+        "MappingInputActionName": "(\"ActivateRightSlotItem\")",
+        "MappingInputAxisName": "",
+        "AxisScale": "0.000000",
+        "NonConflictGroup": "0"
+      },
+      "ActivateLeftSlotItem": {
+        "MappingInputActionName": "(\"ActivateLeftSlotItem\")",
+        "MappingInputAxisName": "",
+        "AxisScale": "0.000000",
+        "NonConflictGroup": "0"
+      },
+      "Melee": {
+        "MappingInputActionName": "(\"Melee\")",
+        "MappingInputAxisName": "",
+        "AxisScale": "0.000000",
+        "NonConflictGroup": "0"
+      },
+      "UseSkill": {
+        "MappingInputActionName": "(\"UseSkill\")",
+        "MappingInputAxisName": "",
+        "AxisScale": "0.000000",
+        "NonConflictGroup": "0"
+      },
+      "Use": {
+        "MappingInputActionName": "(\"FixAirTightnessForKeyboard\",\"ReplenishForKeyboard\",\"RescueOther\",\"QuickRespawn\",\"PrepareCrabWeaponForKeyboard\",\"InteractAirLockHatch\",\"InteractExpressTransit\",\"InteractAirLockController\",\"Reload\")",
+        "MappingInputAxisName": "",
+        "AxisScale": "0.000000",
+        "NonConflictGroup": "10"
+      },
+      "FixAirTightness": {
+        "MappingInputActionName": "(\"FixAirTightnessForGamepad\")",
+        "MappingInputAxisName": "",
+        "AxisScale": "0.000000",
+        "NonConflictGroup": "10"
+      },
+      "Replenish": {
+        "MappingInputActionName": "(\"ReplenishForGamepad\")",
+        "MappingInputAxisName": "",
+        "AxisScale": "0.000000",
+        "NonConflictGroup": "10"
+      },
+      "RescueOther": {
+        "MappingInputActionName": "(\"RescueOther\")",
+        "MappingInputAxisName": "",
+        "AxisScale": "0.000000",
+        "NonConflictGroup": "10"
+      },
+      "QuickRespawn": {
+        "MappingInputActionName": "(\"QuickRespawn\")",
+        "MappingInputAxisName": "",
+        "AxisScale": "0.000000",
+        "NonConflictGroup": "10"
+      },
+      "SwitchAllyCamera": {
+        "MappingInputActionName": "(\"SwitchAllyCamera\")",
+        "MappingInputAxisName": "",
+        "AxisScale": "0.000000",
+        "NonConflictGroup": "10"
+      },
+      "PrepareCrabWeapon": {
+        "MappingInputActionName": "(\"PrepareCrabWeaponForGamepad\")",
+        "MappingInputAxisName": "",
+        "AxisScale": "0.000000",
+        "NonConflictGroup": "10"
+      },
+      "CancelSearching": {
+        "MappingInputActionName": "",
+        "MappingInputAxisName": "",
+        "AxisScale": "0.000000",
+        "NonConflictGroup": "-1"
+      },
+      "Accept": {
+        "MappingInputActionName": "",
+        "MappingInputAxisName": "",
+        "AxisScale": "0.000000",
+        "NonConflictGroup": "-1"
+      },
+      "Back": {
+        "MappingInputActionName": "(\"Back\")",
+        "MappingInputAxisName": "",
+        "AxisScale": "0.000000",
+        "NonConflictGroup": "-1"
+      },
+      "SwitchTabLeft": {
+        "MappingInputActionName": "(\"SwitchTabLeft\")",
+        "MappingInputAxisName": "",
+        "AxisScale": "0.000000",
+        "NonConflictGroup": "-1"
+      },
+      "SwitchTabRight": {
+        "MappingInputActionName": "(\"SwitchTabRight\")",
+        "MappingInputAxisName": "",
+        "AxisScale": "0.000000",
+        "NonConflictGroup": "-1"
+      },
+      "EditWeapon": {
+        "MappingInputActionName": "",
+        "MappingInputAxisName": "",
+        "AxisScale": "0.000000",
+        "NonConflictGroup": "-1"
+      },
+      "TestWeapon": {
+        "MappingInputActionName": "",
+        "MappingInputAxisName": "",
+        "AxisScale": "0.000000",
+        "NonConflictGroup": "-1"
+      },
+      "Refresh": {
+        "MappingInputActionName": "",
+        "MappingInputAxisName": "",
+        "AxisScale": "0.000000",
+        "NonConflictGroup": "-1"
+      },
+      "Preview": {
+        "MappingInputActionName": "",
+        "MappingInputAxisName": "",
+        "AxisScale": "0.000000",
+        "NonConflictGroup": "-1"
+      },
+      "ZoomOut": {
+        "MappingInputActionName": "",
+        "MappingInputAxisName": "",
+        "AxisScale": "0.000000",
+        "NonConflictGroup": "-1"
+      },
+      "ZoomIn": {
+        "MappingInputActionName": "",
+        "MappingInputAxisName": "",
+        "AxisScale": "0.000000",
+        "NonConflictGroup": "-1"
+      },
+      "Friends": {
+        "MappingInputActionName": "",
+        "MappingInputAxisName": "",
+        "AxisScale": "0.000000",
+        "NonConflictGroup": "-1"
+      },
+      "Setting": {
+        "MappingInputActionName": "(\"Setting\")",
+        "MappingInputAxisName": "",
+        "AxisScale": "0.000000",
+        "NonConflictGroup": "-1"
+      },
+      "Camera": {
+        "MappingInputActionName": "",
+        "MappingInputAxisName": "",
+        "AxisScale": "0.000000",
+        "NonConflictGroup": "-1"
+      },
+      "EditSkin": {
+        "MappingInputActionName": "",
+        "MappingInputAxisName": "",
+        "AxisScale": "0.000000",
+        "NonConflictGroup": "-1"
+      },
+      "HideInfo": {
+        "MappingInputActionName": "",
+        "MappingInputAxisName": "",
+        "AxisScale": "0.000000",
+        "NonConflictGroup": "-1"
+      },
+      "RefuseInvitation": {
+        "MappingInputActionName": "(\"RefuseInvitation\")",
+        "MappingInputAxisName": "",
+        "AxisScale": "0.000000",
+        "NonConflictGroup": "-1"
+      },
+      "AcceptInvitation": {
+        "MappingInputActionName": "(\"AcceptInvitation\")",
+        "MappingInputAxisName": "",
+        "AxisScale": "0.000000",
+        "NonConflictGroup": "-1"
+      },
+      "ShowFriendPage": {
+        "MappingInputActionName": "(\"ShowFriendPage\")",
+        "MappingInputAxisName": "",
+        "AxisScale": "0.000000",
+        "NonConflictGroup": "-1"
+      },
+      "MuteAll": {
+        "MappingInputActionName": "",
+        "MappingInputAxisName": "",
+        "AxisScale": "0.000000",
+        "NonConflictGroup": "-1"
+      },
+      "Mute": {
+        "MappingInputActionName": "",
+        "MappingInputAxisName": "",
+        "AxisScale": "0.000000",
+        "NonConflictGroup": "-1"
+      },
+      "LeaveKeyBinding": {
+        "MappingInputActionName": "(\"LeaveKeyBinding\")",
+        "MappingInputAxisName": "",
+        "AxisScale": "0.000000",
+        "NonConflictGroup": "-1"
+      },
+      "ActivateMobilityStepOne": {
+        "MappingInputActionName": "(\"ActivateMobilityStepOne\")",
+        "MappingInputAxisName": "",
+        "AxisScale": "0.000000",
+        "NonConflictGroup": "-1"
+      },
+      "ActivateMobilityStepTwo": {
+        "MappingInputActionName": "(\"ActivateMobilityStepTwo\")",
+        "MappingInputAxisName": "",
+        "AxisScale": "0.000000",
+        "NonConflictGroup": "-1"
+      },
+      "Reset": {
+        "MappingInputActionName": "(\"Reset\")",
+        "MappingInputAxisName": "",
+        "AxisScale": "0.000000",
+        "NonConflictGroup": "-1"
+      },
+      "CSTMBackToMenu": {
+        "MappingInputActionName": "(\"CSTMBackToMenu\")",
+        "MappingInputAxisName": "",
+        "AxisScale": "0.000000",
+        "NonConflictGroup": "-1"
+      },
+      "Save": {
+        "MappingInputActionName": "(\"Save\")",
+        "MappingInputAxisName": "",
+        "AxisScale": "0.000000",
+        "NonConflictGroup": "-1"
+      },
+      "ConnectOther": {
+        "MappingInputActionName": "(\"ConnectOtherForGamepad\")",
+        "MappingInputAxisName": "",
+        "AxisScale": "0.000000",
+        "NonConflictGroup": "0"
+      },
+      "DisconnectOther": {
+        "MappingInputActionName": "(\"DisconnectOtherForGamepad\")",
+        "MappingInputAxisName": "",
+        "AxisScale": "0.000000",
+        "NonConflictGroup": "0"
+      },
+      "ExtraOption": {
+        "MappingInputActionName": "(\"ExtraOption\")",
+        "MappingInputAxisName": "",
+        "AxisScale": "0.000000",
+        "NonConflictGroup": "-1"
+      },
+      "MenuFilter": {
+        "MappingInputActionName": "(\"MenuFilter\")",
+        "MappingInputAxisName": "",
+        "AxisScale": "0.000000",
+        "NonConflictGroup": "-1"
+      },
+      "SubMenuTabRight": {
+        "MappingInputActionName": "(\"SubMenuTabRight\")",
+        "MappingInputAxisName": "",
+        "AxisScale": "0.000000",
+        "NonConflictGroup": "0"
+      },
+      "SubMenuTabLeft": {
+        "MappingInputActionName": "(\"SubMenuTabLeft\")",
+        "MappingInputAxisName": "",
+        "AxisScale": "0.000000",
+        "NonConflictGroup": "0"
+      },
+      "InteractWithScene": {
+        "MappingInputActionName": "(\"InteractAirLockHatch\",\"InteractExpressTransit\",\"InteractAirLockController\")",
+        "MappingInputAxisName": "",
+        "AxisScale": "0.000000",
+        "NonConflictGroup": "10"
+      },
+      "Reconnect": {
+        "MappingInputActionName": "(\"Reconnect\")",
+        "MappingInputAxisName": "",
+        "AxisScale": "0.000000",
+        "NonConflictGroup": "0"
+      },
+      "ActivateLeftWeaponPod": {
+        "MappingInputActionName": "(\"ActivateLeftWeaponPod\")",
+        "MappingInputAxisName": "",
+        "AxisScale": "0.000000",
+        "NonConflictGroup": "0"
+      },
+      "ActivateRightWeaponPod": {
+        "MappingInputActionName": "(\"ActivateRightWeaponPod\")",
+        "MappingInputAxisName": "",
+        "AxisScale": "0.000000",
+        "NonConflictGroup": "0"
+      },
+      "SwitcherPageUp": {
+        "MappingInputActionName": "(\"SwitcherPageUp\")",
+        "MappingInputAxisName": "",
+        "AxisScale": "0.000000",
+        "NonConflictGroup": "0"
+      },
+      "SwitcherPageDown": {
+        "MappingInputActionName": "(\"SwitcherPageDown\")",
+        "MappingInputAxisName": "",
+        "AxisScale": "0.000000",
+        "NonConflictGroup": "0"
+      },
+      "InviteToParty": {
+        "MappingInputActionName": "(\"InviteToParty\")",
+        "MappingInputAxisName": "",
+        "AxisScale": "0.000000",
+        "NonConflictGroup": "0"
+      },
+      "Promote": {
+        "MappingInputActionName": "(\"Promote\")",
+        "MappingInputAxisName": "",
+        "AxisScale": "0.000000",
+        "NonConflictGroup": "0"
+      },
+      "KickOut": {
+        "MappingInputActionName": "(\"KickOut\")",
+        "MappingInputAxisName": "",
+        "AxisScale": "0.000000",
+        "NonConflictGroup": "0"
+      },
+      "PickUpOrDrop": {
+        "MappingInputActionName": "(\"PickUpOrDrop\")",
+        "MappingInputAxisName": "",
+        "AxisScale": "0.000000",
+        "NonConflictGroup": "-1"
+      }
+    }
+  }
+]

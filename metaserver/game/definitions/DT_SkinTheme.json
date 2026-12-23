@@ -1,0 +1,27 @@
+[
+  {
+    "Type": "DataTable",
+    "Name": "DT_SkinTheme",
+    "Class": "UScriptClass'DataTable'",
+    "Properties": {
+      "RowStruct": {
+        "ObjectName": "ScriptStruct'PBSkinThemeRow'",
+        "ObjectPath": "/Script/ProjectBoundary"
+      }
+    },
+    "Rows": {
+      "TestBlue": {
+        "SkinThemeLevel": "/Game/Maps/ShowRoom/SkinThemeSubLevel/Test_Gray.Test_Gray"
+      },
+      "TestPurple": {
+        "SkinThemeLevel": "/Game/Maps/ShowRoom/SkinThemeSubLevel/Test_Purple.Test_Purple"
+      },
+      "TestRed": {
+        "SkinThemeLevel": "/Game/Maps/ShowRoom/SkinThemeSubLevel/Test_Gray.Test_Gray"
+      },
+      "Default": {
+        "SkinThemeLevel": "/Game/Maps/ShowRoom/SkinThemeSubLevel/Test_Gray.Test_Gray"
+      }
+    }
+  }
+]

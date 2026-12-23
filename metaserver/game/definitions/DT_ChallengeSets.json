@@ -1,0 +1,1929 @@
+[
+  {
+    "Type": "DataTable",
+    "Name": "DT_ChallengeSets",
+    "Class": "UScriptClass'DataTable'",
+    "Properties": {
+      "RowStruct": {
+        "ObjectName": "ScriptStruct'PBChallengeSetRow'",
+        "ObjectPath": "/Script/ProjectBoundary"
+      }
+    },
+    "Rows": {
+      "3101001": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4101001\")",
+        "InSetLogic": "NONE"
+      },
+      "3101002": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4101002\")",
+        "InSetLogic": "NONE"
+      },
+      "3101003": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4101003\")",
+        "InSetLogic": "NONE"
+      },
+      "3101004": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4101004\")",
+        "InSetLogic": "NONE"
+      },
+      "3101005": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4101005\")",
+        "InSetLogic": "NONE"
+      },
+      "3101006": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4101006\")",
+        "InSetLogic": "NONE"
+      },
+      "3101007": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4101007\")",
+        "InSetLogic": "NONE"
+      },
+      "3101008": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4101008\")",
+        "InSetLogic": "NONE"
+      },
+      "3101009": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4101009\")",
+        "InSetLogic": "NONE"
+      },
+      "3101010": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4101010\")",
+        "InSetLogic": "NONE"
+      },
+      "3101011": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4101011\")",
+        "InSetLogic": "NONE"
+      },
+      "3101012": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4101012\")",
+        "InSetLogic": "NONE"
+      },
+      "3101013": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4101013\")",
+        "InSetLogic": "NONE"
+      },
+      "3101014": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4101014\")",
+        "InSetLogic": "NONE"
+      },
+      "3101015": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4101015\")",
+        "InSetLogic": "NONE"
+      },
+      "3101016": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4101016\")",
+        "InSetLogic": "NONE"
+      },
+      "3101017": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4101017\")",
+        "InSetLogic": "NONE"
+      },
+      "3101018": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4101018\")",
+        "InSetLogic": "NONE"
+      },
+      "3101019": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4101019\")",
+        "InSetLogic": "NONE"
+      },
+      "3101020": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4101020\")",
+        "InSetLogic": "NONE"
+      },
+      "3101021": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4101021\")",
+        "InSetLogic": "NONE"
+      },
+      "3101022": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4101022\")",
+        "InSetLogic": "NONE"
+      },
+      "3101023": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4101023\")",
+        "InSetLogic": "NONE"
+      },
+      "3101024": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4101024\")",
+        "InSetLogic": "NONE"
+      },
+      "3101025": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4101025\")",
+        "InSetLogic": "NONE"
+      },
+      "3101026": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4101026\")",
+        "InSetLogic": "NONE"
+      },
+      "3101027": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4101027\")",
+        "InSetLogic": "NONE"
+      },
+      "3101028": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4101028\")",
+        "InSetLogic": "NONE"
+      },
+      "3101029": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4101029\")",
+        "InSetLogic": "NONE"
+      },
+      "3101030": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4101030\")",
+        "InSetLogic": "NONE"
+      },
+      "3101032": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4101032\")",
+        "InSetLogic": "NONE"
+      },
+      "3101033": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4101033\")",
+        "InSetLogic": "NONE"
+      },
+      "3101034": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4101034\")",
+        "InSetLogic": "NONE"
+      },
+      "3101035": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4101035\")",
+        "InSetLogic": "NONE"
+      },
+      "3101036": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4101036\")",
+        "InSetLogic": "NONE"
+      },
+      "3101037": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4101037\")",
+        "InSetLogic": "NONE"
+      },
+      "3101038": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4101038\")",
+        "InSetLogic": "NONE"
+      },
+      "3101039": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4101039\")",
+        "InSetLogic": "NONE"
+      },
+      "3101040": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4101040\")",
+        "InSetLogic": "NONE"
+      },
+      "3101041": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4101041\")",
+        "InSetLogic": "NONE"
+      },
+      "3101042": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4101042\")",
+        "InSetLogic": "NONE"
+      },
+      "3101043": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4101043\")",
+        "InSetLogic": "NONE"
+      },
+      "3101044": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4101044\")",
+        "InSetLogic": "NONE"
+      },
+      "3101045": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4101045\")",
+        "InSetLogic": "NONE"
+      },
+      "3101046": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4101046\")",
+        "InSetLogic": "NONE"
+      },
+      "3101047": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4101047\")",
+        "InSetLogic": "NONE"
+      },
+      "3101048": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4101048\")",
+        "InSetLogic": "NONE"
+      },
+      "3101049": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4101049\")",
+        "InSetLogic": "NONE"
+      },
+      "3101050": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4101050\")",
+        "InSetLogic": "NONE"
+      },
+      "3104001": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4104001\")",
+        "InSetLogic": "NONE"
+      },
+      "3104002": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4104002\")",
+        "InSetLogic": "NONE"
+      },
+      "3104003": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4104003\")",
+        "InSetLogic": "NONE"
+      },
+      "3104004": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4104004\")",
+        "InSetLogic": "NONE"
+      },
+      "3104005": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4104005\")",
+        "InSetLogic": "NONE"
+      },
+      "3104006": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4104006\")",
+        "InSetLogic": "NONE"
+      },
+      "3104007": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4104007\")",
+        "InSetLogic": "NONE"
+      },
+      "3104008": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4104008\")",
+        "InSetLogic": "NONE"
+      },
+      "3104009": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4104009\")",
+        "InSetLogic": "NONE"
+      },
+      "3104010": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4104010\")",
+        "InSetLogic": "NONE"
+      },
+      "3104011": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4104011\")",
+        "InSetLogic": "NONE"
+      },
+      "3104012": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4104012\")",
+        "InSetLogic": "NONE"
+      },
+      "3104013": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4104013\")",
+        "InSetLogic": "NONE"
+      },
+      "3104014": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4104014\")",
+        "InSetLogic": "NONE"
+      },
+      "3104015": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4104015\")",
+        "InSetLogic": "NONE"
+      },
+      "3104016": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4104016\")",
+        "InSetLogic": "NONE"
+      },
+      "3104017": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4104017\")",
+        "InSetLogic": "NONE"
+      },
+      "3104018": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4104018\")",
+        "InSetLogic": "NONE"
+      },
+      "3104019": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4104019\")",
+        "InSetLogic": "NONE"
+      },
+      "3104020": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4104020\")",
+        "InSetLogic": "NONE"
+      },
+      "3104021": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4104021\")",
+        "InSetLogic": "NONE"
+      },
+      "3104022": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4104022\")",
+        "InSetLogic": "NONE"
+      },
+      "3104023": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4104023\")",
+        "InSetLogic": "NONE"
+      },
+      "3104024": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4104024\")",
+        "InSetLogic": "NONE"
+      },
+      "3104025": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4104025\")",
+        "InSetLogic": "NONE"
+      },
+      "3104026": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4104026\")",
+        "InSetLogic": "NONE"
+      },
+      "3104027": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4104027\")",
+        "InSetLogic": "NONE"
+      },
+      "3104028": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4104028\")",
+        "InSetLogic": "NONE"
+      },
+      "3104029": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4104029\")",
+        "InSetLogic": "NONE"
+      },
+      "3104030": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4104030\")",
+        "InSetLogic": "NONE"
+      },
+      "3104031": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4104031\")",
+        "InSetLogic": "NONE"
+      },
+      "3104032": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4104032\")",
+        "InSetLogic": "NONE"
+      },
+      "3104033": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4104033\")",
+        "InSetLogic": "NONE"
+      },
+      "3104034": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4104034\")",
+        "InSetLogic": "NONE"
+      },
+      "3104035": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4104035\")",
+        "InSetLogic": "NONE"
+      },
+      "3104036": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4104036\")",
+        "InSetLogic": "NONE"
+      },
+      "3104037": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4104037\")",
+        "InSetLogic": "NONE"
+      },
+      "3104038": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4104038\")",
+        "InSetLogic": "NONE"
+      },
+      "3104039": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4104039\")",
+        "InSetLogic": "NONE"
+      },
+      "3104040": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4104040\")",
+        "InSetLogic": "NONE"
+      },
+      "3104041": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4104041\")",
+        "InSetLogic": "NONE"
+      },
+      "3104042": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4104042\")",
+        "InSetLogic": "NONE"
+      },
+      "3104043": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4104043\")",
+        "InSetLogic": "NONE"
+      },
+      "3104044": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4104044\")",
+        "InSetLogic": "NONE"
+      },
+      "3104045": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4104045\")",
+        "InSetLogic": "NONE"
+      },
+      "3104046": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4104046\")",
+        "InSetLogic": "NONE"
+      },
+      "3104047": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4104047\")",
+        "InSetLogic": "NONE"
+      },
+      "3104048": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4104048\")",
+        "InSetLogic": "NONE"
+      },
+      "3104049": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4104049\")",
+        "InSetLogic": "NONE"
+      },
+      "3104050": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4104050\")",
+        "InSetLogic": "NONE"
+      },
+      "3105001": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4105001\")",
+        "InSetLogic": "NONE"
+      },
+      "3105002": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4105002\")",
+        "InSetLogic": "NONE"
+      },
+      "3105003": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4105003\")",
+        "InSetLogic": "NONE"
+      },
+      "3105004": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4105004\")",
+        "InSetLogic": "NONE"
+      },
+      "3105005": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4105005\")",
+        "InSetLogic": "NONE"
+      },
+      "3105006": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4105006\")",
+        "InSetLogic": "NONE"
+      },
+      "3105007": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4105007\")",
+        "InSetLogic": "NONE"
+      },
+      "3105008": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4105008\")",
+        "InSetLogic": "NONE"
+      },
+      "3105009": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4105009\")",
+        "InSetLogic": "NONE"
+      },
+      "3105010": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4105010\")",
+        "InSetLogic": "NONE"
+      },
+      "3105011": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4105011\")",
+        "InSetLogic": "NONE"
+      },
+      "3105012": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4105012\")",
+        "InSetLogic": "NONE"
+      },
+      "3105013": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4105013\")",
+        "InSetLogic": "NONE"
+      },
+      "3105014": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4105014\")",
+        "InSetLogic": "NONE"
+      },
+      "3105015": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4105015\")",
+        "InSetLogic": "NONE"
+      },
+      "3105016": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4105016\")",
+        "InSetLogic": "NONE"
+      },
+      "3105017": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4105017\")",
+        "InSetLogic": "NONE"
+      },
+      "3105018": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4105018\")",
+        "InSetLogic": "NONE"
+      },
+      "3105019": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4105019\")",
+        "InSetLogic": "NONE"
+      },
+      "3105020": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4105020\")",
+        "InSetLogic": "NONE"
+      },
+      "3105021": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4105021\")",
+        "InSetLogic": "NONE"
+      },
+      "3105022": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4105022\")",
+        "InSetLogic": "NONE"
+      },
+      "3105023": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4105023\")",
+        "InSetLogic": "NONE"
+      },
+      "3105024": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4105024\")",
+        "InSetLogic": "NONE"
+      },
+      "3105025": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4105025\")",
+        "InSetLogic": "NONE"
+      },
+      "3105026": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4105026\")",
+        "InSetLogic": "NONE"
+      },
+      "3105027": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4105027\")",
+        "InSetLogic": "NONE"
+      },
+      "3105028": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4105028\")",
+        "InSetLogic": "NONE"
+      },
+      "3105029": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4105029\")",
+        "InSetLogic": "NONE"
+      },
+      "3105030": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4105030\")",
+        "InSetLogic": "NONE"
+      },
+      "3105031": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4105031\")",
+        "InSetLogic": "NONE"
+      },
+      "3105032": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4105032\")",
+        "InSetLogic": "NONE"
+      },
+      "3105033": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4105033\")",
+        "InSetLogic": "NONE"
+      },
+      "3105034": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4105034\")",
+        "InSetLogic": "NONE"
+      },
+      "3105035": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4105035\")",
+        "InSetLogic": "NONE"
+      },
+      "3105036": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4105036\")",
+        "InSetLogic": "NONE"
+      },
+      "3105037": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4105037\")",
+        "InSetLogic": "NONE"
+      },
+      "3105038": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4105038\")",
+        "InSetLogic": "NONE"
+      },
+      "3105039": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4105039\")",
+        "InSetLogic": "NONE"
+      },
+      "3105040": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4105040\")",
+        "InSetLogic": "NONE"
+      },
+      "3105041": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4105041\")",
+        "InSetLogic": "NONE"
+      },
+      "3105042": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4105042\")",
+        "InSetLogic": "NONE"
+      },
+      "3105043": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4105043\")",
+        "InSetLogic": "NONE"
+      },
+      "3105044": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4105044\")",
+        "InSetLogic": "NONE"
+      },
+      "3105045": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4105045\")",
+        "InSetLogic": "NONE"
+      },
+      "3105046": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4105046\")",
+        "InSetLogic": "NONE"
+      },
+      "3105047": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4105047\")",
+        "InSetLogic": "NONE"
+      },
+      "3105048": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4105048\")",
+        "InSetLogic": "NONE"
+      },
+      "3105049": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4105049\")",
+        "InSetLogic": "NONE"
+      },
+      "3105050": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4105050\")",
+        "InSetLogic": "NONE"
+      },
+      "3102001": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4102001\")",
+        "InSetLogic": "NONE"
+      },
+      "3102002": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4102002\")",
+        "InSetLogic": "NONE"
+      },
+      "3102003": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4102003\")",
+        "InSetLogic": "NONE"
+      },
+      "3102004": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4102004\")",
+        "InSetLogic": "NONE"
+      },
+      "3102005": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4102005\")",
+        "InSetLogic": "NONE"
+      },
+      "3102006": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4102006\")",
+        "InSetLogic": "NONE"
+      },
+      "3102007": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4102007\")",
+        "InSetLogic": "NONE"
+      },
+      "3102008": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4102008\")",
+        "InSetLogic": "NONE"
+      },
+      "3102009": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4102009\")",
+        "InSetLogic": "NONE"
+      },
+      "3102010": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4102010\")",
+        "InSetLogic": "NONE"
+      },
+      "3102011": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4102011\")",
+        "InSetLogic": "NONE"
+      },
+      "3102012": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4102012\")",
+        "InSetLogic": "NONE"
+      },
+      "3102013": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4102013\")",
+        "InSetLogic": "NONE"
+      },
+      "3102014": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4102014\")",
+        "InSetLogic": "NONE"
+      },
+      "3102015": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4102015\")",
+        "InSetLogic": "NONE"
+      },
+      "3102016": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4102016\")",
+        "InSetLogic": "NONE"
+      },
+      "3102017": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4102017\")",
+        "InSetLogic": "NONE"
+      },
+      "3102018": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4102018\")",
+        "InSetLogic": "NONE"
+      },
+      "3102019": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4102019\")",
+        "InSetLogic": "NONE"
+      },
+      "3102020": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4102020\")",
+        "InSetLogic": "NONE"
+      },
+      "3102021": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4102021\")",
+        "InSetLogic": "NONE"
+      },
+      "3102022": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4102022\")",
+        "InSetLogic": "NONE"
+      },
+      "3102023": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4102023\")",
+        "InSetLogic": "NONE"
+      },
+      "3102024": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4102024\")",
+        "InSetLogic": "NONE"
+      },
+      "3102025": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4102025\")",
+        "InSetLogic": "NONE"
+      },
+      "3102026": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4102026\")",
+        "InSetLogic": "NONE"
+      },
+      "3102027": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4102027\")",
+        "InSetLogic": "NONE"
+      },
+      "3102028": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4102028\")",
+        "InSetLogic": "NONE"
+      },
+      "3102029": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4102029\")",
+        "InSetLogic": "NONE"
+      },
+      "3102030": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4102030\")",
+        "InSetLogic": "NONE"
+      },
+      "3102031": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4102031\")",
+        "InSetLogic": "NONE"
+      },
+      "3102032": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4102032\")",
+        "InSetLogic": "NONE"
+      },
+      "3102033": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4102033\")",
+        "InSetLogic": "NONE"
+      },
+      "3102034": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4102034\")",
+        "InSetLogic": "NONE"
+      },
+      "3102035": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4102035\")",
+        "InSetLogic": "NONE"
+      },
+      "3102036": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4102036\")",
+        "InSetLogic": "NONE"
+      },
+      "3102037": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4102037\")",
+        "InSetLogic": "NONE"
+      },
+      "3102038": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4102038\")",
+        "InSetLogic": "NONE"
+      },
+      "3102039": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4102039\")",
+        "InSetLogic": "NONE"
+      },
+      "3102040": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4102040\")",
+        "InSetLogic": "NONE"
+      },
+      "3102041": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4102041\")",
+        "InSetLogic": "NONE"
+      },
+      "3102042": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4102042\")",
+        "InSetLogic": "NONE"
+      },
+      "3102043": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4102043\")",
+        "InSetLogic": "NONE"
+      },
+      "3102044": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4102044\")",
+        "InSetLogic": "NONE"
+      },
+      "3102045": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4102045\")",
+        "InSetLogic": "NONE"
+      },
+      "3102046": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4102046\")",
+        "InSetLogic": "NONE"
+      },
+      "3102047": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4102047\")",
+        "InSetLogic": "NONE"
+      },
+      "3102048": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4102048\")",
+        "InSetLogic": "NONE"
+      },
+      "3102049": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4102049\")",
+        "InSetLogic": "NONE"
+      },
+      "3102050": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4102050\")",
+        "InSetLogic": "NONE"
+      },
+      "3106001": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4106001\")",
+        "InSetLogic": "NONE"
+      },
+      "3106002": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4106002\")",
+        "InSetLogic": "NONE"
+      },
+      "3106003": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4106003\")",
+        "InSetLogic": "NONE"
+      },
+      "3106004": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4106004\")",
+        "InSetLogic": "NONE"
+      },
+      "3106005": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4106005\")",
+        "InSetLogic": "NONE"
+      },
+      "3106006": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4106006\")",
+        "InSetLogic": "NONE"
+      },
+      "3106007": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4106007\")",
+        "InSetLogic": "NONE"
+      },
+      "3106008": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4106008\")",
+        "InSetLogic": "NONE"
+      },
+      "3106009": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4106009\")",
+        "InSetLogic": "NONE"
+      },
+      "3106010": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4106010\")",
+        "InSetLogic": "NONE"
+      },
+      "3106011": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4106011\")",
+        "InSetLogic": "NONE"
+      },
+      "3106012": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4106012\")",
+        "InSetLogic": "NONE"
+      },
+      "3106013": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4106013\")",
+        "InSetLogic": "NONE"
+      },
+      "3106014": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4106014\")",
+        "InSetLogic": "NONE"
+      },
+      "3106015": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4106015\")",
+        "InSetLogic": "NONE"
+      },
+      "3106016": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4106016\")",
+        "InSetLogic": "NONE"
+      },
+      "3106017": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4106017\")",
+        "InSetLogic": "NONE"
+      },
+      "3106018": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4106018\")",
+        "InSetLogic": "NONE"
+      },
+      "3106019": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4106019\")",
+        "InSetLogic": "NONE"
+      },
+      "3106020": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4106020\")",
+        "InSetLogic": "NONE"
+      },
+      "3106021": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4106021\")",
+        "InSetLogic": "NONE"
+      },
+      "3106022": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4106022\")",
+        "InSetLogic": "NONE"
+      },
+      "3106023": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4106023\")",
+        "InSetLogic": "NONE"
+      },
+      "3106024": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4106024\")",
+        "InSetLogic": "NONE"
+      },
+      "3106025": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4106025\")",
+        "InSetLogic": "NONE"
+      },
+      "3106026": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4106026\")",
+        "InSetLogic": "NONE"
+      },
+      "3106027": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4106027\")",
+        "InSetLogic": "NONE"
+      },
+      "3106028": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4106028\")",
+        "InSetLogic": "NONE"
+      },
+      "3106029": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4106029\")",
+        "InSetLogic": "NONE"
+      },
+      "3106030": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4106030\")",
+        "InSetLogic": "NONE"
+      },
+      "3106031": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4106031\")",
+        "InSetLogic": "NONE"
+      },
+      "3106032": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4106032\")",
+        "InSetLogic": "NONE"
+      },
+      "3106033": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4106033\")",
+        "InSetLogic": "NONE"
+      },
+      "3106034": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4106034\")",
+        "InSetLogic": "NONE"
+      },
+      "3106035": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4106035\")",
+        "InSetLogic": "NONE"
+      },
+      "3106036": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4106036\")",
+        "InSetLogic": "NONE"
+      },
+      "3106037": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4106037\")",
+        "InSetLogic": "NONE"
+      },
+      "3106038": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4106038\")",
+        "InSetLogic": "NONE"
+      },
+      "3106039": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4106039\")",
+        "InSetLogic": "NONE"
+      },
+      "3106040": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4106040\")",
+        "InSetLogic": "NONE"
+      },
+      "3106041": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4106041\")",
+        "InSetLogic": "NONE"
+      },
+      "3106042": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4106042\")",
+        "InSetLogic": "NONE"
+      },
+      "3106043": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4106043\")",
+        "InSetLogic": "NONE"
+      },
+      "3106044": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4106044\")",
+        "InSetLogic": "NONE"
+      },
+      "3106045": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4106045\")",
+        "InSetLogic": "NONE"
+      },
+      "3106046": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4106046\")",
+        "InSetLogic": "NONE"
+      },
+      "3106047": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4106047\")",
+        "InSetLogic": "NONE"
+      },
+      "3106048": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4106048\")",
+        "InSetLogic": "NONE"
+      },
+      "3106049": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4106049\")",
+        "InSetLogic": "NONE"
+      },
+      "3106050": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4106050\")",
+        "InSetLogic": "NONE"
+      },
+      "3103001": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4103001\")",
+        "InSetLogic": "NONE"
+      },
+      "3103002": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4103002\")",
+        "InSetLogic": "NONE"
+      },
+      "3103003": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4103003\")",
+        "InSetLogic": "NONE"
+      },
+      "3103004": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4103004\")",
+        "InSetLogic": "NONE"
+      },
+      "3103005": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4103005\")",
+        "InSetLogic": "NONE"
+      },
+      "3103006": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4103006\")",
+        "InSetLogic": "NONE"
+      },
+      "3103007": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4103007\")",
+        "InSetLogic": "NONE"
+      },
+      "3103008": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4103008\")",
+        "InSetLogic": "NONE"
+      },
+      "3103009": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4103009\")",
+        "InSetLogic": "NONE"
+      },
+      "3103010": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4103010\")",
+        "InSetLogic": "NONE"
+      },
+      "3103011": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4103011\")",
+        "InSetLogic": "NONE"
+      },
+      "3103012": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4103012\")",
+        "InSetLogic": "NONE"
+      },
+      "3103013": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4103013\")",
+        "InSetLogic": "NONE"
+      },
+      "3103014": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4103014\")",
+        "InSetLogic": "NONE"
+      },
+      "3103015": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4103015\")",
+        "InSetLogic": "NONE"
+      },
+      "3103016": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4103016\")",
+        "InSetLogic": "NONE"
+      },
+      "3103017": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4103017\")",
+        "InSetLogic": "NONE"
+      },
+      "3103018": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4103018\")",
+        "InSetLogic": "NONE"
+      },
+      "3103019": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4103019\")",
+        "InSetLogic": "NONE"
+      },
+      "3103020": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4103020\")",
+        "InSetLogic": "NONE"
+      },
+      "3103021": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4103021\")",
+        "InSetLogic": "NONE"
+      },
+      "3103022": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4103022\")",
+        "InSetLogic": "NONE"
+      },
+      "3103023": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4103023\")",
+        "InSetLogic": "NONE"
+      },
+      "3103024": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4103024\")",
+        "InSetLogic": "NONE"
+      },
+      "3103025": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4103025\")",
+        "InSetLogic": "NONE"
+      },
+      "3103026": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4103026\")",
+        "InSetLogic": "NONE"
+      },
+      "3103027": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4103027\")",
+        "InSetLogic": "NONE"
+      },
+      "3103028": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4103028\")",
+        "InSetLogic": "NONE"
+      },
+      "3103029": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4103029\")",
+        "InSetLogic": "NONE"
+      },
+      "3103030": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4103030\")",
+        "InSetLogic": "NONE"
+      },
+      "3103031": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4103031\")",
+        "InSetLogic": "NONE"
+      },
+      "3103032": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4103032\")",
+        "InSetLogic": "NONE"
+      },
+      "3103033": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4103033\")",
+        "InSetLogic": "NONE"
+      },
+      "3103034": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4103034\")",
+        "InSetLogic": "NONE"
+      },
+      "3103035": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4103035\")",
+        "InSetLogic": "NONE"
+      },
+      "3103036": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4103036\")",
+        "InSetLogic": "NONE"
+      },
+      "3103037": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4103037\")",
+        "InSetLogic": "NONE"
+      },
+      "3103038": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4103038\")",
+        "InSetLogic": "NONE"
+      },
+      "3103039": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4103039\")",
+        "InSetLogic": "NONE"
+      },
+      "3103040": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4103040\")",
+        "InSetLogic": "NONE"
+      },
+      "3103041": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4103041\")",
+        "InSetLogic": "NONE"
+      },
+      "3103042": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4103042\")",
+        "InSetLogic": "NONE"
+      },
+      "3103043": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4103043\")",
+        "InSetLogic": "NONE"
+      },
+      "3103044": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4103044\")",
+        "InSetLogic": "NONE"
+      },
+      "3103045": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4103045\")",
+        "InSetLogic": "NONE"
+      },
+      "3103046": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4103046\")",
+        "InSetLogic": "NONE"
+      },
+      "3103047": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4103047\")",
+        "InSetLogic": "NONE"
+      },
+      "3103048": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4103048\")",
+        "InSetLogic": "NONE"
+      },
+      "3103049": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4103049\")",
+        "InSetLogic": "NONE"
+      },
+      "3103050": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"4103050\")",
+        "InSetLogic": "NONE"
+      },
+      "TK47BRLRPK": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"TK47BRLRPK\")",
+        "InSetLogic": "NONE"
+      },
+      "SVDMAGEXTEND": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"SVDMAGEXTEND\")",
+        "InSetLogic": "NONE"
+      },
+      "TK47MAGDRUM": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"TK47MAGDRUM\")",
+        "InSetLogic": "NONE"
+      },
+      "SAIGAMAGSLUG": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"SAIGAMAGSLUG\")",
+        "InSetLogic": "NONE"
+      },
+      "KP9BRLS": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"KP9BRLS\")",
+        "InSetLogic": "NONE"
+      },
+      "PTRDSGT3X": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"PTRDSGT3X\")",
+        "InSetLogic": "NONE"
+      },
+      "APSMAGDRUM": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"APSMAGDRUM\")",
+        "InSetLogic": "NONE"
+      },
+      "TP82SGT4X": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"TP82SGT4X\")",
+        "InSetLogic": "NONE"
+      },
+      "TP82MAGAIR": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"TP82MAGAIR\")",
+        "InSetLogic": "NONE"
+      },
+      "CombatRMAGDRUM": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"CombatRMAGDRUM\")",
+        "InSetLogic": "NONE"
+      },
+      "DMRBRLS": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"DMRBRLS\")",
+        "InSetLogic": "NONE"
+      },
+      "MG35RDMAG": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"MG35RDMAG\")",
+        "InSetLogic": "NONE"
+      },
+      "SMGDRUM": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"SMGDRUM\")",
+        "InSetLogic": "NONE"
+      },
+      "CarK50RDS": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"CarK50RDS\")",
+        "InSetLogic": "NONE"
+      },
+      "SGSLUG": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"SGSLUG\")",
+        "InSetLogic": "NONE"
+      },
+      "PSRCBRLL": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"PSRCBRLL\")",
+        "InSetLogic": "NONE"
+      },
+      "TK47TIGER": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"TK47TIGER\")",
+        "InSetLogic": "NONE"
+      },
+      "MGTIGER": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"MGTIGER\")",
+        "InSetLogic": "NONE"
+      },
+      "SMGTIGER": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"SMGTIGER\")",
+        "InSetLogic": "NONE"
+      },
+      "IDWAKIRA": {
+        "Description": "",
+        "ChallengeSetIDArray": "",
+        "ChallengeIDArray": "(\"IDWAKIRA\")",
+        "InSetLogic": "NONE"
+      }
+    }
+  }
+]

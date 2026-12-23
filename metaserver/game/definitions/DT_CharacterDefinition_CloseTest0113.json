@@ -1,0 +1,48 @@
+[
+  {
+    "Type": "DataTable",
+    "Name": "DT_CharacterDefinition_CloseTest0113",
+    "Class": "UScriptClass'DataTable'",
+    "Properties": {
+      "RowStruct": {
+        "ObjectName": "ScriptStruct'PBCharacterDefinitionRow'",
+        "ObjectPath": "/Script/ProjectBoundary"
+      }
+    },
+    "Rows": {
+      "PEACE": {
+        "CustomScope": "(WeaponScope=(\"PEACE_RU-AKM\",\"PEACE_GSW-AR\",\"PEACE_GSW-DMR\",\"PEACE_RU-SVD\",\"PEACE_GSW-SMG\",\"PEACE_GSW-PCC\",\"PEACE_GSW-CARKIT\",\"PEACE_RU-APS\",\"PEACE_GSW-IDW\",\"PEACE_GSW-FOP\",\"PEACE_GSW-CDP\"),PodScope=(\"PEACE_ATK-HE\",\"PEACE_TAC-EMP\"),MeleeWeaponScope=(\"MELEE-KNIFE\"),MobilityScope=(\"PEACE_FCM-BOOST\",\"PEACE_FCM-GRAPPLE\",\"PEACE_FCM-BRAKE\"),SpaceSuitSkinScope=(\"PEACE_ORIGINAL\",\"PEACE_ORLAN\"),ArmBadgeScope=(\"ABGOriginal\",\"ABGNSFW01\",\"ABGNoEntry\",\"ABGNoShow\",\"ABGOldMemory\",\"ABGNoSignal\",\"ABGNSFW02\",\"ABGAnnihilator\",\"ABGHighLander\",\"ABGMeteorites\",\"ABGElectricShock\",\"ABGSenpai\",\"ABGNightWatch\",\"ABGTiger\",\"ABGSpaceKitty\"),HeadAccessoryScope=(\"HONONE\",\"HOGoatHorn\",\"HOBullHorn\",\"HORhinoHorn\",\"HOUFO\",\"HONoteBoard\",\"HOUnicorn\",\"HORocket\",\"HOSatellite\",\"HOLightBulb\",\"HOSteelTarget\"),VehicleScope=)",
+        "OwnedQuota": "20",
+        "bIsBot": "False",
+        "RadarID": "11001001",
+        "VehicleID": "6001002",
+        "RadarClass": "/Game/Blueprints/Radars/HeatDetector/PSXBaseHeatDetector_BP.PSXBaseHeatDetector_BP_C",
+        "VehicleClass": "/Game/Blueprints/EMU/PB_AssaulterVehicle_BP.PB_AssaulterVehicle_BP_C",
+        "CharacterClass": "/Game/Gameplay/Character/PBCharacter_BP_Assault.PBCharacter_BP_Assault_C",
+        "DefaultConfig": "/Game/GameData/DefalutData/Characters/EarlyAccess/DA_CharacterDefault_ORLAN_EA.DA_CharacterDefault_ORLAN_EA"
+      },
+      "SNIPER": {
+        "CustomScope": "(WeaponScope=(\"SNIPER_GSW-PSR\",\"SNIPER_GSW-AMR\",\"SNIPER_RU-MOSIN\",\"SNIPER_RU-SVD\",\"SNIPER_GSW-DMR\",\"SNIPER_GSW-CDP\",\"SNIPER_GSW-FOP\",\"SNIPER_GSW-IDW\",\"SNIPER_RU-APS\"),PodScope=(\"SNIPER_TAC-EMP\",\"SNIPER_SMK-TRI\",\"SNIPER_INFO-SNAPSHOT\",\"SNIPER_INFO-MOTION\",\"SNIPER_ATK-HE\"),MeleeWeaponScope=(\"MELEE-KNIFE\"),MobilityScope=(\"SNIPER_FCM-GRAPPLE\",\"SNIPER_FCM-BRAKE\"),SpaceSuitSkinScope=(\"SNIPER_ORIGINAL\"),ArmBadgeScope=(\"ABGOriginal\",\"ABGNSFW01\",\"ABGNoEntry\",\"ABGNoShow\",\"ABGOldMemory\",\"ABGNoSignal\",\"ABGNSFW02\",\"ABGAnnihilator\",\"ABGHighLander\",\"ABGMeteorites\",\"ABGElectricShock\",\"ABGSenpai\",\"ABGNightWatch\",\"ABGTiger\",\"ABGSpaceKitty\"),HeadAccessoryScope=(\"HONONE\",\"HOGoatHorn\",\"HOBullHorn\",\"HORhinoHorn\",\"HOUFO\",\"HONoteBoard\",\"HOUnicorn\",\"HORocket\",\"HOSatellite\",\"HOLightBulb\",\"HOSteelTarget\"),VehicleScope=)",
+        "OwnedQuota": "20",
+        "bIsBot": "False",
+        "RadarID": "11001001",
+        "VehicleID": "6001003",
+        "RadarClass": "/Game/Blueprints/Radars/HeatDetector/PSXBaseHeatDetector_BP.PSXBaseHeatDetector_BP_C",
+        "VehicleClass": "/Game/Blueprints/EMU/PB_SniperVehicle_BP.PB_SniperVehicle_BP_C",
+        "CharacterClass": "/Game/Gameplay/Character/PBCharacter_BP_Sniper.PBCharacter_BP_Sniper_C",
+        "DefaultConfig": "/Game/GameData/DefalutData/Characters/EarlyAccess/DA_CharacterDefault_LEEWAY_EA.DA_CharacterDefault_LEEWAY_EA"
+      },
+      "SPIKE": {
+        "CustomScope": "(WeaponScope=(\"SPIKE_GSW-SG\",\"SPIKE_GSW-CARKIT\",\"SPIKE_GSW-PCC\",\"SPIKE_GSW-SMG\",\"SPIKE_GSW-PSR-C\",\"SPIKE_GSW-FOP\",\"SPIKE_GSW-IDW\",\"SPIKE_GSW-CDP\",\"SPIKE_RU-APS\"),PodScope=(\"SPIKE_TAC-IMPLUSE\",\"SPIKE_TAC-EMP\",\"SPIKE_SMK-SQUID\"),MeleeWeaponScope=(\"MELEE-HAMMER\",\"MELEE-KNIFE\"),MobilityScope=(\"SPIKE_FCM-GRAPPLE\",\"SPIKE_FCM-DASH\"),SpaceSuitSkinScope=(\"SPIKE_ORIGINAL\",\"SPIKE_SPIDER\"),ArmBadgeScope=(\"ABGOriginal\",\"ABGNSFW01\",\"ABGNoEntry\",\"ABGNoShow\",\"ABGOldMemory\",\"ABGNoSignal\",\"ABGNSFW02\",\"ABGAnnihilator\",\"ABGHighLander\",\"ABGMeteorites\",\"ABGElectricShock\",\"ABGSenpai\",\"ABGNightWatch\",\"ABGTiger\",\"ABGSpaceKitty\"),HeadAccessoryScope=(\"HONONE\",\"HOGoatHorn\",\"HOBullHorn\",\"HORhinoHorn\",\"HOUFO\",\"HONoteBoard\",\"HOUnicorn\",\"HORocket\",\"HOSatellite\",\"HOLightBulb\",\"HOSteelTarget\"),VehicleScope=)",
+        "OwnedQuota": "20",
+        "bIsBot": "False",
+        "RadarID": "11001001",
+        "VehicleID": "6002001",
+        "RadarClass": "/Game/Blueprints/Radars/HeatDetector/PSXBaseHeatDetector_BP.PSXBaseHeatDetector_BP_C",
+        "VehicleClass": "/Game/Blueprints/EMU/PB_BurstVehicle_BP.PB_BurstVehicle_BP_C",
+        "CharacterClass": "/Game/Gameplay/Character/PBCharacter_BP_Assassin.PBCharacter_BP_Assassin_C",
+        "DefaultConfig": "/Game/GameData/DefalutData/Characters/EarlyAccess/DA_CharacterDefault_SPIKE_EA.DA_CharacterDefault_SPIKE_EA"
+      }
+    }
+  }
+]

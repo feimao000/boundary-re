@@ -1,0 +1,775 @@
+[
+  {
+    "Type": "DataTable",
+    "Name": "DT_WeaponPartSkinDefinition_Release",
+    "Class": "UScriptClass'DataTable'",
+    "Properties": {
+      "RowStruct": {
+        "ObjectName": "ScriptStruct'PBWeaponPartSkinDefinitionRow'",
+        "ObjectPath": "/Script/ProjectBoundary"
+      }
+    },
+    "Rows": {
+      "PartOri": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/DA_Skin_PartOriginal.DA_Skin_PartOriginal",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/DA_Skin_PartOriginal.DA_Skin_PartOriginal",
+        "SkinPaintingIDArray": "(\"PTOriginal\",\"PTUrbanGrey\",\"PTODGreen\",\"PTDigitalTriangle\",\"PTPrism\",\"PTDartFrogBlue\",\"PTDartFrogRed\",\"PTForgedCarbonBlue\",\"PTForgedCarbonPink\",\"PTElectroRed\",\"PTBPOrange\",\"PTMetalCopper\",\"PTMetalSilver\",\"PTMetalGold\",\"PTGalaxyWP\")"
+      },
+      "AKMTigerBRL": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/RU_AKM/TigerNewYear/Skin_DA_RU_AKM_TigerNewYear_BRL.Skin_DA_RU_AKM_TigerNewYear_BRL",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/RU_AKM/TigerNewYear/Skin_DA_RU_AKM_TigerNewYear_BRL.Skin_DA_RU_AKM_TigerNewYear_BRL",
+        "SkinPaintingIDArray": "(\"PTTiger\")"
+      },
+      "AKMTigerGRP": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/RU_AKM/TigerNewYear/Skin_DA_RU_AKM_TigerNewYear_GRP.Skin_DA_RU_AKM_TigerNewYear_GRP",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/RU_AKM/TigerNewYear/Skin_DA_RU_AKM_TigerNewYear_GRP.Skin_DA_RU_AKM_TigerNewYear_GRP",
+        "SkinPaintingIDArray": "(\"PTTiger\")"
+      },
+      "AKMTigerMZL": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/RU_AKM/TigerNewYear/Skin_DA_RU_AKM_TigerNewYear_MZL.Skin_DA_RU_AKM_TigerNewYear_MZL",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/RU_AKM/TigerNewYear/Skin_DA_RU_AKM_TigerNewYear_MZL.Skin_DA_RU_AKM_TigerNewYear_MZL",
+        "SkinPaintingIDArray": "(\"PTTiger\")"
+      },
+      "AKMTigerRCVR": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/RU_AKM/TigerNewYear/Skin_DA_RU_AKM_TigerNewYear_RCVR.Skin_DA_RU_AKM_TigerNewYear_RCVR",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/RU_AKM/TigerNewYear/Skin_DA_RU_AKM_TigerNewYear_RCVR.Skin_DA_RU_AKM_TigerNewYear_RCVR",
+        "SkinPaintingIDArray": "(\"PTTiger\")"
+      },
+      "AKMTigerSTK": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/RU_AKM/TigerNewYear/Skin_DA_RU_AKM_TigerNewYear_STK.Skin_DA_RU_AKM_TigerNewYear_STK",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/RU_AKM/TigerNewYear/Skin_DA_RU_AKM_TigerNewYear_STK.Skin_DA_RU_AKM_TigerNewYear_STK",
+        "SkinPaintingIDArray": "(\"PTTiger\")"
+      },
+      "AKMTigerMAG": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/RU_AKM/TigerNewYear/Skin_DA_AKM_MAG_TIGER.Skin_DA_AKM_MAG_TIGER",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/RU_AKM/TigerNewYear/Skin_DA_AKM_MAG_TIGER.Skin_DA_AKM_MAG_TIGER",
+        "SkinPaintingIDArray": "(\"PTTiger\")"
+      },
+      "AKMBGBRL": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/RU_AKM/BlackGolden/Skin_DA_RU_AKM_BlackGolden_BRL.Skin_DA_RU_AKM_BlackGolden_BRL",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/RU_AKM/BlackGolden/Skin_DA_RU_AKM_BlackGolden_BRL.Skin_DA_RU_AKM_BlackGolden_BRL",
+        "SkinPaintingIDArray": "(\"RU-AKM_PTBG\")"
+      },
+      "AKMBGGRP": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/RU_AKM/BlackGolden/Skin_DA_RU_AKM_BlackGolden_GRP.Skin_DA_RU_AKM_BlackGolden_GRP",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/RU_AKM/BlackGolden/Skin_DA_RU_AKM_BlackGolden_GRP.Skin_DA_RU_AKM_BlackGolden_GRP",
+        "SkinPaintingIDArray": "(\"RU-AKM_PTBG\")"
+      },
+      "AKMBGMZL": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/RU_AKM/BlackGolden/Skin_DA_RU_AKM_BlackGolden_MZL.Skin_DA_RU_AKM_BlackGolden_MZL",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/RU_AKM/BlackGolden/Skin_DA_RU_AKM_BlackGolden_MZL.Skin_DA_RU_AKM_BlackGolden_MZL",
+        "SkinPaintingIDArray": "(\"RU-AKM_PTBG\")"
+      },
+      "AKMBGRCVR": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/RU_AKM/BlackGolden/Skin_DA_RU_AKM_BlackGolden_RCVR.Skin_DA_RU_AKM_BlackGolden_RCVR",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/RU_AKM/BlackGolden/Skin_DA_RU_AKM_BlackGolden_RCVR.Skin_DA_RU_AKM_BlackGolden_RCVR",
+        "SkinPaintingIDArray": "(\"RU-AKM_PTBG\")"
+      },
+      "AKMBGSTK": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/RU_AKM/BlackGolden/Skin_DA_RU_AKM_BlackGolden_STK.Skin_DA_RU_AKM_BlackGolden_STK",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/RU_AKM/BlackGolden/Skin_DA_RU_AKM_BlackGolden_STK.Skin_DA_RU_AKM_BlackGolden_STK",
+        "SkinPaintingIDArray": "(\"RU-AKM_PTBG\")"
+      },
+      "AKMBGMAG": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/RU_AKM/BlackGolden/Skin_DA_RU_AKM_BlackGolden_MAG.Skin_DA_RU_AKM_BlackGolden_MAG",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/RU_AKM/BlackGolden/Skin_DA_RU_AKM_BlackGolden_MAG.Skin_DA_RU_AKM_BlackGolden_MAG",
+        "SkinPaintingIDArray": "(\"RU-AKM_PTBG\")"
+      },
+      "SVDBGBRL": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/RU_SVD/BlackGolden/Skin_DA_RU_SVD_BlackGolden_BRL.Skin_DA_RU_SVD_BlackGolden_BRL",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/RU_SVD/BlackGolden/Skin_DA_RU_SVD_BlackGolden_BRL.Skin_DA_RU_SVD_BlackGolden_BRL",
+        "SkinPaintingIDArray": "(\"PTBG\")"
+      },
+      "SVDBGGRP": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/RU_SVD/BlackGolden/Skin_DA_RU_SVD_BlackGolden_GRP.Skin_DA_RU_SVD_BlackGolden_GRP",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/RU_SVD/BlackGolden/Skin_DA_RU_SVD_BlackGolden_GRP.Skin_DA_RU_SVD_BlackGolden_GRP",
+        "SkinPaintingIDArray": "(\"PTBG\")"
+      },
+      "SVDBGRCVR": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/RU_SVD/BlackGolden/Skin_DA_RU_SVD_BlackGolden_RCVR.Skin_DA_RU_SVD_BlackGolden_RCVR",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/RU_SVD/BlackGolden/Skin_DA_RU_SVD_BlackGolden_RCVR.Skin_DA_RU_SVD_BlackGolden_RCVR",
+        "SkinPaintingIDArray": "(\"PTBG\")"
+      },
+      "SVDBGSTK": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/RU_SVD/BlackGolden/Skin_DA_RU_SVD_BlackGolden_STK.Skin_DA_RU_SVD_BlackGolden_STK",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/RU_SVD/BlackGolden/Skin_DA_RU_SVD_BlackGolden_STK.Skin_DA_RU_SVD_BlackGolden_STK",
+        "SkinPaintingIDArray": "(\"PTBG\")"
+      },
+      "SVDBGMAG": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/RU_SVD/BlackGolden/Skin_DA_RU_SVD_BlackGolden_MAG.Skin_DA_RU_SVD_BlackGolden_MAG",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/RU_SVD/BlackGolden/Skin_DA_RU_SVD_BlackGolden_MAG.Skin_DA_RU_SVD_BlackGolden_MAG",
+        "SkinPaintingIDArray": "(\"PTBG\")"
+      },
+      "SaigaBGBRL": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/RU_Saiga/BlackGolden/Skin_DA_RU_Saiga_BlackGolden_BRL.Skin_DA_RU_Saiga_BlackGolden_BRL",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/RU_Saiga/BlackGolden/Skin_DA_RU_Saiga_BlackGolden_BRL.Skin_DA_RU_Saiga_BlackGolden_BRL",
+        "SkinPaintingIDArray": "(\"PTBG\")"
+      },
+      "SaigaBGGRP": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/RU_Saiga/BlackGolden/Skin_DA_RU_Saiga_BlackGolden_GRP.Skin_DA_RU_Saiga_BlackGolden_GRP",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/RU_Saiga/BlackGolden/Skin_DA_RU_Saiga_BlackGolden_GRP.Skin_DA_RU_Saiga_BlackGolden_GRP",
+        "SkinPaintingIDArray": "(\"PTBG\")"
+      },
+      "SaigaBGRCVR": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/RU_Saiga/BlackGolden/Skin_DA_RU_Saiga_BlackGolden_RCVR.Skin_DA_RU_Saiga_BlackGolden_RCVR",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/RU_Saiga/BlackGolden/Skin_DA_RU_Saiga_BlackGolden_RCVR.Skin_DA_RU_Saiga_BlackGolden_RCVR",
+        "SkinPaintingIDArray": "(\"PTBG\")"
+      },
+      "SaigaBGSTK": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/RU_Saiga/BlackGolden/Skin_DA_RU_Saiga_BlackGolden_STK.Skin_DA_RU_Saiga_BlackGolden_STK",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/RU_Saiga/BlackGolden/Skin_DA_RU_Saiga_BlackGolden_STK.Skin_DA_RU_Saiga_BlackGolden_STK",
+        "SkinPaintingIDArray": "(\"PTBG\")"
+      },
+      "SaigaBGMAG": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/RU_Saiga/BlackGolden/Skin_DA_RU_Saiga_BlackGolden_MAG.Skin_DA_RU_Saiga_BlackGolden_MAG",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/RU_Saiga/BlackGolden/Skin_DA_RU_Saiga_BlackGolden_MAG.Skin_DA_RU_Saiga_BlackGolden_MAG",
+        "SkinPaintingIDArray": "(\"PTBG\")"
+      },
+      "KP9BGBRL": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/RU_KP9/BlackGolden/Skin_DA_RU_KP9_BlackGolden_BRL.Skin_DA_RU_KP9_BlackGolden_BRL",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/RU_KP9/BlackGolden/Skin_DA_RU_KP9_BlackGolden_BRL.Skin_DA_RU_KP9_BlackGolden_BRL",
+        "SkinPaintingIDArray": "(\"PTBG\")"
+      },
+      "KP9BGGRP": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/RU_KP9/BlackGolden/Skin_DA_RU_KP9_BlackGolden_GRP.Skin_DA_RU_KP9_BlackGolden_GRP",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/RU_KP9/BlackGolden/Skin_DA_RU_KP9_BlackGolden_GRP.Skin_DA_RU_KP9_BlackGolden_GRP",
+        "SkinPaintingIDArray": "(\"PTBG\")"
+      },
+      "KP9BGMAG": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/RU_KP9/BlackGolden/Skin_DA_RU_KP9_BlackGolden_MAG.Skin_DA_RU_KP9_BlackGolden_MAG",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/RU_KP9/BlackGolden/Skin_DA_RU_KP9_BlackGolden_MAG.Skin_DA_RU_KP9_BlackGolden_MAG",
+        "SkinPaintingIDArray": "(\"PTBG\")"
+      },
+      "KP9BGMZL": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/RU_KP9/BlackGolden/Skin_DA_RU_KP9_BlackGolden_MZL.Skin_DA_RU_KP9_BlackGolden_MZL",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/RU_KP9/BlackGolden/Skin_DA_RU_KP9_BlackGolden_MZL.Skin_DA_RU_KP9_BlackGolden_MZL",
+        "SkinPaintingIDArray": "(\"PTBG\")"
+      },
+      "KP9BGRCVR": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/RU_KP9/BlackGolden/Skin_DA_RU_KP9_BlackGolden_RCVR.Skin_DA_RU_KP9_BlackGolden_RCVR",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/RU_KP9/BlackGolden/Skin_DA_RU_KP9_BlackGolden_RCVR.Skin_DA_RU_KP9_BlackGolden_RCVR",
+        "SkinPaintingIDArray": "(\"PTBG\")"
+      },
+      "KP9BGSGT": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/RU_KP9/BlackGolden/Skin_DA_RU_KP9_BlackGolden_SGT.Skin_DA_RU_KP9_BlackGolden_SGT",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/RU_KP9/BlackGolden/Skin_DA_RU_KP9_BlackGolden_SGT.Skin_DA_RU_KP9_BlackGolden_SGT",
+        "SkinPaintingIDArray": "(\"PTBG\")"
+      },
+      "KP9BGSTK": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/RU_KP9/BlackGolden/Skin_DA_RU_KP9_BlackGolden_STK.Skin_DA_RU_KP9_BlackGolden_STK",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/RU_KP9/BlackGolden/Skin_DA_RU_KP9_BlackGolden_STK.Skin_DA_RU_KP9_BlackGolden_STK",
+        "SkinPaintingIDArray": "(\"PTBG\")"
+      },
+      "ARDAMASBRL": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_AR/Damascus/Skin_DA_GSW_AR_Damascus_BRL.Skin_DA_GSW_AR_Damascus_BRL",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_AR/Damascus/Skin_DA_GSW_AR_Damascus_BRL.Skin_DA_GSW_AR_Damascus_BRL",
+        "SkinPaintingIDArray": ""
+      },
+      "ARDAMASMAG": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_AR/Damascus/Skin_DA_GSW_AR_Damascus_MAG.Skin_DA_GSW_AR_Damascus_MAG",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_AR/Damascus/Skin_DA_GSW_AR_Damascus_MAG.Skin_DA_GSW_AR_Damascus_MAG",
+        "SkinPaintingIDArray": ""
+      },
+      "ARDAMASRCVR": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_AR/Damascus/Skin_DA_GSW_AR_Damascus_RCVR.Skin_DA_GSW_AR_Damascus_RCVR",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_AR/Damascus/Skin_DA_GSW_AR_Damascus_RCVR.Skin_DA_GSW_AR_Damascus_RCVR",
+        "SkinPaintingIDArray": ""
+      },
+      "ARDAMASSTK": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_AR/Damascus/Skin_DA_GSW_AR_Damascus_STK.Skin_DA_GSW_AR_Damascus_STK",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_AR/Damascus/Skin_DA_GSW_AR_Damascus_STK.Skin_DA_GSW_AR_Damascus_STK",
+        "SkinPaintingIDArray": ""
+      },
+      "ARDAMASGRP": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GRP/Damascus/Skin_DA_GRP_Damascus_GRP.Skin_DA_GRP_Damascus_GRP",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GRP/Damascus/Skin_DA_GRP_Damascus_GRP.Skin_DA_GRP_Damascus_GRP",
+        "SkinPaintingIDArray": ""
+      },
+      "DMRMACARBRL": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_DMR/Macaron/Skin_DA_GSW_DMR_Macaron_BRL.Skin_DA_GSW_DMR_Macaron_BRL",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_DMR/Macaron/Skin_DA_GSW_DMR_Macaron_BRL.Skin_DA_GSW_DMR_Macaron_BRL",
+        "SkinPaintingIDArray": "(\"GSW-DMR_PTMacaron\")"
+      },
+      "DMRMACARMAG": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_DMR/Macaron/Skin_DA_GSW_DMR_Macaron_MAG.Skin_DA_GSW_DMR_Macaron_MAG",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_DMR/Macaron/Skin_DA_GSW_DMR_Macaron_MAG.Skin_DA_GSW_DMR_Macaron_MAG",
+        "SkinPaintingIDArray": "(\"GSW-DMR_PTMacaron\")"
+      },
+      "DMRMACARRCVR": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_DMR/Macaron/Skin_DA_GSW_DMR_Macaron_RCVR.Skin_DA_GSW_DMR_Macaron_RCVR",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_DMR/Macaron/Skin_DA_GSW_DMR_Macaron_RCVR.Skin_DA_GSW_DMR_Macaron_RCVR",
+        "SkinPaintingIDArray": "(\"GSW-DMR_PTMacaron\")"
+      },
+      "DMRMACARGRP": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GRP/Macaron/Skin_DA_GRP_Macaron_GRP.Skin_DA_GRP_Macaron_GRP",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GRP/Macaron/Skin_DA_GRP_Macaron_GRP.Skin_DA_GRP_Macaron_GRP",
+        "SkinPaintingIDArray": "(\"GSW-DMR_PTMacaron\")"
+      },
+      "MGBGBRL": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_LMG/BlackGold/Skin_DA_GSW_LMG_BlackGold_BRL.Skin_DA_GSW_LMG_BlackGold_BRL",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_LMG/BlackGold/Skin_DA_GSW_LMG_BlackGold_BRL.Skin_DA_GSW_LMG_BlackGold_BRL",
+        "SkinPaintingIDArray": "(\"PTBG\")"
+      },
+      "MGBGMAG": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_LMG/BlackGold/Skin_DA_GSW_LMG_BlackGold_MAG.Skin_DA_GSW_LMG_BlackGold_MAG",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_LMG/BlackGold/Skin_DA_GSW_LMG_BlackGold_MAG.Skin_DA_GSW_LMG_BlackGold_MAG",
+        "SkinPaintingIDArray": "(\"PTBG\")"
+      },
+      "MGBGRCVR": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_LMG/BlackGold/Skin_DA_GSW_LMG_BlackGold_RCVR.Skin_DA_GSW_LMG_BlackGold_RCVR",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_LMG/BlackGold/Skin_DA_GSW_LMG_BlackGold_RCVR.Skin_DA_GSW_LMG_BlackGold_RCVR",
+        "SkinPaintingIDArray": "(\"PTBG\")"
+      },
+      "MGBGGRP": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GRP/BlackGold/Skin_DA_GRP_BlackGold_GRP.Skin_DA_GRP_BlackGold_GRP",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GRP/BlackGold/Skin_DA_GRP_BlackGold_GRP.Skin_DA_GRP_BlackGold_GRP",
+        "SkinPaintingIDArray": "(\"PTBG\")"
+      },
+      "SMGMACARBRL": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_MP43/Macaron/Skin_DA_GSW_MP43_Macaron_BRL.Skin_DA_GSW_MP43_Macaron_BRL",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_MP43/Macaron/Skin_DA_GSW_MP43_Macaron_BRL.Skin_DA_GSW_MP43_Macaron_BRL",
+        "SkinPaintingIDArray": "(\"PTMacaron\")"
+      },
+      "SMGMACARMAG": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_MP43/Macaron/Skin_DA_GSW_MP43_Macaron_MAG.Skin_DA_GSW_MP43_Macaron_MAG",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_MP43/Macaron/Skin_DA_GSW_MP43_Macaron_MAG.Skin_DA_GSW_MP43_Macaron_MAG",
+        "SkinPaintingIDArray": "(\"PTMacaron\")"
+      },
+      "SMGMACARRCVR": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_MP43/Macaron/Skin_DA_GSW_MP43_Macaron_RCVR.Skin_DA_GSW_MP43_Macaron_RCVR",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_MP43/Macaron/Skin_DA_GSW_MP43_Macaron_RCVR.Skin_DA_GSW_MP43_Macaron_RCVR",
+        "SkinPaintingIDArray": "(\"PTMacaron\")"
+      },
+      "SMGMACARGRP": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GRP/Macaron/Skin_DA_GRP_Macaron_GRP.Skin_DA_GRP_Macaron_GRP",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GRP/Macaron/Skin_DA_GRP_Macaron_GRP.Skin_DA_GRP_Macaron_GRP",
+        "SkinPaintingIDArray": "(\"PTMacaron\")"
+      },
+      "SGMACARBRL": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_Shotgun/Macaron/Skin_DA_GSW_Shotgun_Macaron_BRL.Skin_DA_GSW_Shotgun_Macaron_BRL",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_Shotgun/Macaron/Skin_DA_GSW_Shotgun_Macaron_BRL.Skin_DA_GSW_Shotgun_Macaron_BRL",
+        "SkinPaintingIDArray": "(\"PTMacaron\")"
+      },
+      "SGMACARMAG": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_Shotgun/Macaron/Skin_DA_GSW_Shotgun_Macaron_MAG.Skin_DA_GSW_Shotgun_Macaron_MAG",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_Shotgun/Macaron/Skin_DA_GSW_Shotgun_Macaron_MAG.Skin_DA_GSW_Shotgun_Macaron_MAG",
+        "SkinPaintingIDArray": "(\"PTMacaron\")"
+      },
+      "SGMACARRCVR": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_Shotgun/Macaron/Skin_DA_GSW_Shotgun_Macaron_RCVR.Skin_DA_GSW_Shotgun_Macaron_RCVR",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_Shotgun/Macaron/Skin_DA_GSW_Shotgun_Macaron_RCVR.Skin_DA_GSW_Shotgun_Macaron_RCVR",
+        "SkinPaintingIDArray": "(\"PTMacaron\")"
+      },
+      "SGMACARGRP": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GRP/Macaron/Skin_DA_GRP_Macaron_GRP.Skin_DA_GRP_Macaron_GRP",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GRP/Macaron/Skin_DA_GRP_Macaron_GRP.Skin_DA_GRP_Macaron_GRP",
+        "SkinPaintingIDArray": "(\"PTMacaron\")"
+      },
+      "MGTigerBRL": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_LMG/TigerNewYear/Skin_DA_GSW_LMG_TigerNewYear_BRL.Skin_DA_GSW_LMG_TigerNewYear_BRL",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_LMG/TigerNewYear/Skin_DA_GSW_LMG_TigerNewYear_BRL.Skin_DA_GSW_LMG_TigerNewYear_BRL",
+        "SkinPaintingIDArray": "(\"PTTiger\")"
+      },
+      "MGTigerGRP": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_LMG/TigerNewYear/Skin_DA_GSW_LMG_TigerNewYear_GRP.Skin_DA_GSW_LMG_TigerNewYear_GRP",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_LMG/TigerNewYear/Skin_DA_GSW_LMG_TigerNewYear_GRP.Skin_DA_GSW_LMG_TigerNewYear_GRP",
+        "SkinPaintingIDArray": "(\"PTTiger\")"
+      },
+      "MGTigerMZL": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_LMG/TigerNewYear/Skin_DA_GSW_LMG_TigerNewYear_MZL.Skin_DA_GSW_LMG_TigerNewYear_MZL",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_LMG/TigerNewYear/Skin_DA_GSW_LMG_TigerNewYear_MZL.Skin_DA_GSW_LMG_TigerNewYear_MZL",
+        "SkinPaintingIDArray": "(\"PTTiger\")"
+      },
+      "MGTigerMAG": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_LMG/TigerNewYear/Skin_DA_GSW_LMG_TigerNewYear_MAG.Skin_DA_GSW_LMG_TigerNewYear_MAG",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_LMG/TigerNewYear/Skin_DA_GSW_LMG_TigerNewYear_MAG.Skin_DA_GSW_LMG_TigerNewYear_MAG",
+        "SkinPaintingIDArray": "(\"PTTiger\")"
+      },
+      "MGTigerRCVR": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_LMG/TigerNewYear/Skin_DA_GSW_LMG_TigerNewYear_RCVR.Skin_DA_GSW_LMG_TigerNewYear_RCVR",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_LMG/TigerNewYear/Skin_DA_GSW_LMG_TigerNewYear_RCVR.Skin_DA_GSW_LMG_TigerNewYear_RCVR",
+        "SkinPaintingIDArray": "(\"PTTiger\")"
+      },
+      "MGTigerSGT": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_LMG/TigerNewYear/Skin_DA_GSW_LMG_TigerNewYear_SGT.Skin_DA_GSW_LMG_TigerNewYear_SGT",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_LMG/TigerNewYear/Skin_DA_GSW_LMG_TigerNewYear_SGT.Skin_DA_GSW_LMG_TigerNewYear_SGT",
+        "SkinPaintingIDArray": "(\"PTTiger\")"
+      },
+      "SMGTigerBRL": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_MP43/TigerNewYear/Skin_DA_GSW_MP43_TigerNewYear_BRL.Skin_DA_GSW_MP43_TigerNewYear_BRL",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_MP43/TigerNewYear/Skin_DA_GSW_MP43_TigerNewYear_BRL.Skin_DA_GSW_MP43_TigerNewYear_BRL",
+        "SkinPaintingIDArray": "(\"PTTiger\")"
+      },
+      "SMGTigerGRP": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_MP43/TigerNewYear/Skin_DA_GSW_MP43_TigerNewYear_GRP.Skin_DA_GSW_MP43_TigerNewYear_GRP",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_MP43/TigerNewYear/Skin_DA_GSW_MP43_TigerNewYear_GRP.Skin_DA_GSW_MP43_TigerNewYear_GRP",
+        "SkinPaintingIDArray": "(\"PTTiger\")"
+      },
+      "SMGTigerMAG": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_MP43/TigerNewYear/Skin_DA_GSW_MP43_TigerNewYear_MAG.Skin_DA_GSW_MP43_TigerNewYear_MAG",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_MP43/TigerNewYear/Skin_DA_GSW_MP43_TigerNewYear_MAG.Skin_DA_GSW_MP43_TigerNewYear_MAG",
+        "SkinPaintingIDArray": "(\"PTTiger\")"
+      },
+      "SMGTigerMZL": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_MP43/TigerNewYear/Skin_DA_GSW_MP43_TigerNewYear_MZL.Skin_DA_GSW_MP43_TigerNewYear_MZL",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_MP43/TigerNewYear/Skin_DA_GSW_MP43_TigerNewYear_MZL.Skin_DA_GSW_MP43_TigerNewYear_MZL",
+        "SkinPaintingIDArray": "(\"PTTiger\")"
+      },
+      "SMGTigerRCVR": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_MP43/TigerNewYear/Skin_DA_GSW_MP43_TigerNewYear_RCVR.Skin_DA_GSW_MP43_TigerNewYear_RCVR",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_MP43/TigerNewYear/Skin_DA_GSW_MP43_TigerNewYear_RCVR.Skin_DA_GSW_MP43_TigerNewYear_RCVR",
+        "SkinPaintingIDArray": "(\"PTTiger\")"
+      },
+      "IDWAkiraMZL": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_PDW/Akira/Skin_DA_GSW_PDW_Akira_MZL.Skin_DA_GSW_PDW_Akira_MZL",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_PDW/Akira/Skin_DA_GSW_PDW_Akira_MZL.Skin_DA_GSW_PDW_Akira_MZL",
+        "SkinPaintingIDArray": "(\"PTAkira\")"
+      },
+      "IDWAkiraMAG": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_PDW/Akira/Skin_DA_GSW_PDW_Akira_MAG.Skin_DA_GSW_PDW_Akira_MAG",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_PDW/Akira/Skin_DA_GSW_PDW_Akira_MAG.Skin_DA_GSW_PDW_Akira_MAG",
+        "SkinPaintingIDArray": "(\"PTAkira\")"
+      },
+      "IDWAkiraGRP": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_PDW/Akira/Skin_DA_GSW_PDW_Akira_GRP.Skin_DA_GSW_PDW_Akira_GRP",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_PDW/Akira/Skin_DA_GSW_PDW_Akira_GRP.Skin_DA_GSW_PDW_Akira_GRP",
+        "SkinPaintingIDArray": "(\"PTAkira\")"
+      },
+      "IDWAkiraRCVR": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_PDW/Akira/Skin_DA_GSW_PDW_Akira_RCVR.Skin_DA_GSW_PDW_Akira_RCVR",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_PDW/Akira/Skin_DA_GSW_PDW_Akira_RCVR.Skin_DA_GSW_PDW_Akira_RCVR",
+        "SkinPaintingIDArray": "(\"PTAkira\")"
+      },
+      "MGEngineerYBRL": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_LMG/MasterSkin/Skin_DA_GSW_LMG_MasterSkin_BRL.Skin_DA_GSW_LMG_MasterSkin_BRL",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_LMG/MasterSkin/Skin_DA_GSW_LMG_MasterSkin_BRL.Skin_DA_GSW_LMG_MasterSkin_BRL",
+        "SkinPaintingIDArray": "(\"PTEngineerYellow\")"
+      },
+      "MGEngineerYMAG": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_LMG/MasterSkin/Skin_DA_GSW_LMG_MasterSkin_MAG.Skin_DA_GSW_LMG_MasterSkin_MAG",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_LMG/MasterSkin/Skin_DA_GSW_LMG_MasterSkin_MAG_3P.Skin_DA_GSW_LMG_MasterSkin_MAG_3P",
+        "SkinPaintingIDArray": "(\"PTEngineerYellow\")"
+      },
+      "MGEngineerYGRP": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_LMG/MasterSkin/Skin_DA_GSW_LMG_MasterSkin_GRP.Skin_DA_GSW_LMG_MasterSkin_GRP",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_LMG/MasterSkin/Skin_DA_GSW_LMG_MasterSkin_GRP.Skin_DA_GSW_LMG_MasterSkin_GRP",
+        "SkinPaintingIDArray": "(\"PTEngineerYellow\")"
+      },
+      "MGEngineerYMZL": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_LMG/MasterSkin/Skin_DA_GSW_LMG_MasterSkin_MZL.Skin_DA_GSW_LMG_MasterSkin_MZL",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_LMG/MasterSkin/Skin_DA_GSW_LMG_MasterSkin_MZL.Skin_DA_GSW_LMG_MasterSkin_MZL",
+        "SkinPaintingIDArray": "(\"PTEngineerYellow\")"
+      },
+      "MGEngineerYRCVR": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_LMG/MasterSkin/Skin_DA_GSW_LMG_MasterSkin_RCVR.Skin_DA_GSW_LMG_MasterSkin_RCVR",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_LMG/MasterSkin/Skin_DA_GSW_LMG_MasterSkin_RCVR.Skin_DA_GSW_LMG_MasterSkin_RCVR",
+        "SkinPaintingIDArray": "(\"PTEngineerYellow\")"
+      },
+      "PSRAMDMZL": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_AMLR/CollectorSkin_AMD/Skin_DA_GSW_AMLR_CollectorSkin_AMD_MZL.Skin_DA_GSW_AMLR_CollectorSkin_AMD_MZL",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_AMLR/CollectorSkin_AMD/Skin_DA_GSW_AMLR_CollectorSkin_AMD_MZL.Skin_DA_GSW_AMLR_CollectorSkin_AMD_MZL",
+        "SkinPaintingIDArray": "(\"PTAMD\")"
+      },
+      "PSRAMDBRL": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_AMLR/CollectorSkin_AMD/Skin_DA_GSW_AMLR_CollectorSkin_AMD_BRL.Skin_DA_GSW_AMLR_CollectorSkin_AMD_BRL",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_AMLR/CollectorSkin_AMD/Skin_DA_GSW_AMLR_CollectorSkin_AMD_BRL.Skin_DA_GSW_AMLR_CollectorSkin_AMD_BRL",
+        "SkinPaintingIDArray": "(\"PTAMD\")"
+      },
+      "PSRAMDHGD": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_AMLR/CollectorSkin_AMD/Skin_DA_GSW_AMLR_CollectorSkin_AMD_HGD.Skin_DA_GSW_AMLR_CollectorSkin_AMD_HGD",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_AMLR/CollectorSkin_AMD/Skin_DA_GSW_AMLR_CollectorSkin_AMD_HGD.Skin_DA_GSW_AMLR_CollectorSkin_AMD_HGD",
+        "SkinPaintingIDArray": "(\"PTAMD\")"
+      },
+      "PSRAMDSGT": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_AMLR/CollectorSkin_AMD/Skin_DA_GSW_AMLR_CollectorSkin_AMD_SGT.Skin_DA_GSW_AMLR_CollectorSkin_AMD_SGT",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_AMLR/CollectorSkin_AMD/Skin_DA_GSW_AMLR_CollectorSkin_AMD_SGT.Skin_DA_GSW_AMLR_CollectorSkin_AMD_SGT",
+        "SkinPaintingIDArray": "(\"PTAMD\")"
+      },
+      "PSRAMDGRP": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GRP/CollectorSkin_AMD/Skin_DA_GRP_CollectorSkin_AMD_GRP.Skin_DA_GRP_CollectorSkin_AMD_GRP",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GRP/CollectorSkin_AMD/Skin_DA_GRP_CollectorSkin_AMD_GRP.Skin_DA_GRP_CollectorSkin_AMD_GRP",
+        "SkinPaintingIDArray": "(\"PTAMD\")"
+      },
+      "PSRAMDMAG": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_AMLR/CollectorSkin_AMD/Skin_DA_GSW_AMLR_CollectorSkin_AMD_MAG.Skin_DA_GSW_AMLR_CollectorSkin_AMD_MAG",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_AMLR/CollectorSkin_AMD/Skin_DA_GSW_AMLR_CollectorSkin_AMD_MAG.Skin_DA_GSW_AMLR_CollectorSkin_AMD_MAG",
+        "SkinPaintingIDArray": "(\"PTAMD\")"
+      },
+      "PSRAMDRCVR": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_AMLR/CollectorSkin_AMD/Skin_DA_GSW_AMLR_CollectorSkin_AMD_RCVR.Skin_DA_GSW_AMLR_CollectorSkin_AMD_RCVR",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_AMLR/CollectorSkin_AMD/Skin_DA_GSW_AMLR_CollectorSkin_AMD_RCVR.Skin_DA_GSW_AMLR_CollectorSkin_AMD_RCVR",
+        "SkinPaintingIDArray": "(\"PTAMD\")"
+      },
+      "AMRYggBRL": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_AMHR/YGGDRASILL/Skin_DA_GSW_AMHR_YGGDRASILL_BRL.Skin_DA_GSW_AMHR_YGGDRASILL_BRL",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_AMHR/YGGDRASILL/Skin_DA_GSW_AMHR_YGGDRASILL_BRL.Skin_DA_GSW_AMHR_YGGDRASILL_BRL",
+        "SkinPaintingIDArray": "(\"PTYggdrasill\")"
+      },
+      "AMRYggGRP": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_AMHR/YGGDRASILL/Skin_DA_GSW_AMHR_YGGDRASILL_GRP.Skin_DA_GSW_AMHR_YGGDRASILL_GRP",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_AMHR/YGGDRASILL/Skin_DA_GSW_AMHR_YGGDRASILL_GRP.Skin_DA_GSW_AMHR_YGGDRASILL_GRP",
+        "SkinPaintingIDArray": "(\"PTYggdrasill\")"
+      },
+      "AMRYggMAG": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_AMHR/YGGDRASILL/Skin_DA_GSW_AMHR_YGGDRASILL_MAG.Skin_DA_GSW_AMHR_YGGDRASILL_MAG",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_AMHR/YGGDRASILL/Skin_DA_GSW_AMHR_YGGDRASILL_MAG.Skin_DA_GSW_AMHR_YGGDRASILL_MAG",
+        "SkinPaintingIDArray": "(\"PTYggdrasill\")"
+      },
+      "AMRYggMZL": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_AMHR/YGGDRASILL/Skin_DA_GSW_AMHR_YGGDRASILL_MZL.Skin_DA_GSW_AMHR_YGGDRASILL_MZL",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_AMHR/YGGDRASILL/Skin_DA_GSW_AMHR_YGGDRASILL_MZL.Skin_DA_GSW_AMHR_YGGDRASILL_MZL",
+        "SkinPaintingIDArray": "(\"PTYggdrasill\")"
+      },
+      "AMRYggRCVR": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_AMHR/YGGDRASILL/Skin_DA_GSW_AMHR_YGGDRASILL_RCVR.Skin_DA_GSW_AMHR_YGGDRASILL_RCVR",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_AMHR/YGGDRASILL/Skin_DA_GSW_AMHR_YGGDRASILL_RCVR.Skin_DA_GSW_AMHR_YGGDRASILL_RCVR",
+        "SkinPaintingIDArray": "(\"PTYggdrasill\")"
+      },
+      "AMRSeqBRL": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_AMHR/YGGDRASILL/Skin_DA_GSW_AMHR_YGGDRASILL_BRL.Skin_DA_GSW_AMHR_YGGDRASILL_BRL",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_AMHR/YGGDRASILL/Skin_DA_GSW_AMHR_YGGDRASILL_BRL.Skin_DA_GSW_AMHR_YGGDRASILL_BRL",
+        "SkinPaintingIDArray": "(\"PTSequoia\")"
+      },
+      "AMRSeqGRP": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_AMHR/SEQUOIA/Skin_DA_GSW_AMHR_SEQUOIA_GRP.Skin_DA_GSW_AMHR_SEQUOIA_GRP",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_AMHR/SEQUOIA/Skin_DA_GSW_AMHR_SEQUOIA_GRP.Skin_DA_GSW_AMHR_SEQUOIA_GRP",
+        "SkinPaintingIDArray": "(\"PTSequoia\")"
+      },
+      "AMRSeqMAG": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_AMHR/YGGDRASILL/Skin_DA_GSW_AMHR_YGGDRASILL_MAG.Skin_DA_GSW_AMHR_YGGDRASILL_MAG",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_AMHR/YGGDRASILL/Skin_DA_GSW_AMHR_YGGDRASILL_MAG.Skin_DA_GSW_AMHR_YGGDRASILL_MAG",
+        "SkinPaintingIDArray": "(\"PTSequoia\")"
+      },
+      "AMRSeqMZL": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_AMHR/YGGDRASILL/Skin_DA_GSW_AMHR_YGGDRASILL_MZL.Skin_DA_GSW_AMHR_YGGDRASILL_MZL",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_AMHR/YGGDRASILL/Skin_DA_GSW_AMHR_YGGDRASILL_MZL.Skin_DA_GSW_AMHR_YGGDRASILL_MZL",
+        "SkinPaintingIDArray": "(\"PTSequoia\")"
+      },
+      "AMRSeqRCVR": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_AMHR/SEQUOIA/Skin_DA_GSW_AMHR_SEQUOIA_RCVR.Skin_DA_GSW_AMHR_SEQUOIA_RCVR",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_AMHR/SEQUOIA/Skin_DA_GSW_AMHR_SEQUOIA_RCVR.Skin_DA_GSW_AMHR_SEQUOIA_RCVR",
+        "SkinPaintingIDArray": "(\"PTSequoia\")"
+      },
+      "AMRBGBRL": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_AMHR/BlackGold/Skin_DA_GSW_AMHR_BlackGold_BRL.Skin_DA_GSW_AMHR_BlackGold_BRL",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_AMHR/BlackGold/Skin_DA_GSW_AMHR_BlackGold_BRL.Skin_DA_GSW_AMHR_BlackGold_BRL",
+        "SkinPaintingIDArray": "(\"GSW-AMR_PTBG\")"
+      },
+      "AMRBGBRLSTD": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_AMHR/BlackGold/Skin_DA_GSW_AMHR_BlackGold_BRLSTD.Skin_DA_GSW_AMHR_BlackGold_BRLSTD",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_AMHR/BlackGold/Skin_DA_GSW_AMHR_BlackGold_BRLSTD.Skin_DA_GSW_AMHR_BlackGold_BRLSTD",
+        "SkinPaintingIDArray": "(\"GSW-AMR_PTBG\")"
+      },
+      "AMRBGMAG": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_AMHR/BlackGold/Skin_DA_GSW_AMHR_BlackGold_MAG.Skin_DA_GSW_AMHR_BlackGold_MAG",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_AMHR/BlackGold/Skin_DA_GSW_AMHR_BlackGold_MAG.Skin_DA_GSW_AMHR_BlackGold_MAG",
+        "SkinPaintingIDArray": "(\"GSW-AMR_PTBG\")"
+      },
+      "AMRBGMAGSTD": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_AMHR/BlackGold/Skin_DA_GSW_AMHR_BlackGold_MAGSTD.Skin_DA_GSW_AMHR_BlackGold_MAGSTD",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_AMHR/BlackGold/Skin_DA_GSW_AMHR_BlackGold_MAGSTD.Skin_DA_GSW_AMHR_BlackGold_MAGSTD",
+        "SkinPaintingIDArray": "(\"GSW-AMR_PTBG\")"
+      },
+      "AMRBGRCVR": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_AMHR/BlackGold/Skin_DA_GSW_AMHR_BlackGold_RCVR.Skin_DA_GSW_AMHR_BlackGold_RCVR",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_AMHR/BlackGold/Skin_DA_GSW_AMHR_BlackGold_RCVR.Skin_DA_GSW_AMHR_BlackGold_RCVR",
+        "SkinPaintingIDArray": "(\"GSW-AMR_PTBG\")"
+      },
+      "GSWBGGRP": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GRP/BlackGold/Skin_DA_GRP_BlackGold_GRP.Skin_DA_GRP_BlackGold_GRP",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GRP/BlackGold/Skin_DA_GRP_BlackGold_GRP.Skin_DA_GRP_BlackGold_GRP",
+        "SkinPaintingIDArray": "(\"GSW-AMR_PTBG\")"
+      },
+      "GSWBGMZL": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/MZL/BlackGolden/Skin_DA_MZL_BlackGolden_MZL.Skin_DA_MZL_BlackGolden_MZL",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/MZL/BlackGolden/Skin_DA_MZL_BlackGolden_MZL.Skin_DA_MZL_BlackGolden_MZL",
+        "SkinPaintingIDArray": "(\"GSW-AMR_PTBG\")"
+      },
+      "AMRDamaBRL": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_AMHR/Damascus/Skin_DA_GSW_AMHR_Damascus_BRL.Skin_DA_GSW_AMHR_Damascus_BRL",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_AMHR/Damascus/Skin_DA_GSW_AMHR_Damascus_BRL.Skin_DA_GSW_AMHR_Damascus_BRL",
+        "SkinPaintingIDArray": "(\"GSW-AMR_PTDamascus\")"
+      },
+      "AMRDamaBRLSTD": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_AMHR/Damascus/Skin_DA_GSW_AMHR_Damascus_BRLSTD.Skin_DA_GSW_AMHR_Damascus_BRLSTD",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_AMHR/Damascus/Skin_DA_GSW_AMHR_Damascus_BRLSTD.Skin_DA_GSW_AMHR_Damascus_BRLSTD",
+        "SkinPaintingIDArray": "(\"GSW-AMR_PTDamascus\")"
+      },
+      "AMRDamaMAG": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_AMHR/Damascus/Skin_DA_GSW_AMHR_Damascus_MAG.Skin_DA_GSW_AMHR_Damascus_MAG",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_AMHR/Damascus/Skin_DA_GSW_AMHR_Damascus_MAG.Skin_DA_GSW_AMHR_Damascus_MAG",
+        "SkinPaintingIDArray": "(\"GSW-AMR_PTDamascus\")"
+      },
+      "AMRDamaMAGSTD": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_AMHR/Damascus/Skin_DA_GSW_AMHR_Damascus_MAGSTD.Skin_DA_GSW_AMHR_Damascus_MAGSTD",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_AMHR/Damascus/Skin_DA_GSW_AMHR_Damascus_MAGSTD.Skin_DA_GSW_AMHR_Damascus_MAGSTD",
+        "SkinPaintingIDArray": "(\"GSW-AMR_PTDamascus\")"
+      },
+      "AMRDamaRCVR": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_AMHR/Damascus/Skin_DA_GSW_AMHR_Damascus_RCVR.Skin_DA_GSW_AMHR_Damascus_RCVR",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_AMHR/Damascus/Skin_DA_GSW_AMHR_Damascus_RCVR.Skin_DA_GSW_AMHR_Damascus_RCVR",
+        "SkinPaintingIDArray": "(\"GSW-AMR_PTDamascus\")"
+      },
+      "GSWDamaGRP": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GRP/Damascus/Skin_DA_GRP_WhiteDamascus_GRPA.Skin_DA_GRP_WhiteDamascus_GRPA",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GRP/Damascus/Skin_DA_GRP_WhiteDamascus_GRPA.Skin_DA_GRP_WhiteDamascus_GRPA",
+        "SkinPaintingIDArray": "(\"GSW-AMR_PTDamascus\")"
+      },
+      "AMRMacaBRL": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_AMHR/Macaron/Skin_DA_GSW_AMHR_Macaron_BRL.Skin_DA_GSW_AMHR_Macaron_BRL",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_AMHR/Macaron/Skin_DA_GSW_AMHR_Macaron_BRL.Skin_DA_GSW_AMHR_Macaron_BRL",
+        "SkinPaintingIDArray": "(\"GSW-AMR_PTMacaron\")"
+      },
+      "AMRMacaBRLSTD": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_AMHR/Macaron/Skin_DA_GSW_AMHR_Macaron_BRLSTD.Skin_DA_GSW_AMHR_Macaron_BRLSTD",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_AMHR/Macaron/Skin_DA_GSW_AMHR_Macaron_BRLSTD.Skin_DA_GSW_AMHR_Macaron_BRLSTD",
+        "SkinPaintingIDArray": "(\"GSW-AMR_PTMacaron\")"
+      },
+      "AMRMacaMag": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_AMHR/Macaron/Skin_DA_GSW_AMHR_Macaron_MAG.Skin_DA_GSW_AMHR_Macaron_MAG",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_AMHR/Macaron/Skin_DA_GSW_AMHR_Macaron_MAG.Skin_DA_GSW_AMHR_Macaron_MAG",
+        "SkinPaintingIDArray": "(\"GSW-AMR_PTMacaron\")"
+      },
+      "AMRMacaMagSTD": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_AMHR/Macaron/Skin_DA_GSW_AMHR_Macaron_MAGSTD.Skin_DA_GSW_AMHR_Macaron_MAGSTD",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_AMHR/Macaron/Skin_DA_GSW_AMHR_Macaron_MAGSTD.Skin_DA_GSW_AMHR_Macaron_MAGSTD",
+        "SkinPaintingIDArray": "(\"GSW-AMR_PTMacaron\")"
+      },
+      "AMRMacaRCVR": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_AMHR/Macaron/Skin_DA_GSW_AMHR_Macaron_RCVR.Skin_DA_GSW_AMHR_Macaron_RCVR",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_AMHR/Macaron/Skin_DA_GSW_AMHR_Macaron_RCVR.Skin_DA_GSW_AMHR_Macaron_RCVR",
+        "SkinPaintingIDArray": "(\"GSW-AMR_PTMacaron\")"
+      },
+      "GSWMacaGRP": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GRP/Macaron/Skin_DA_GRP_Macaron_GRP.Skin_DA_GRP_Macaron_GRP",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GRP/Macaron/Skin_DA_GRP_Macaron_GRP.Skin_DA_GRP_Macaron_GRP",
+        "SkinPaintingIDArray": "(\"GSW-AMR_PTMacaron\")"
+      },
+      "AMRMarbleBRL": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_AMHR/Marble/Skin_DA_GSW_AMHR_Marble_BRL.Skin_DA_GSW_AMHR_Marble_BRL",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_AMHR/Marble/Skin_DA_GSW_AMHR_Marble_BRL.Skin_DA_GSW_AMHR_Marble_BRL",
+        "SkinPaintingIDArray": "(\"GSW-AMR_PTMarble\")"
+      },
+      "AMRMarbleBRLSTD": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_AMHR/Marble/Skin_DA_GSW_AMHR_Marble_BRLSTD.Skin_DA_GSW_AMHR_Marble_BRLSTD",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_AMHR/Marble/Skin_DA_GSW_AMHR_Marble_BRLSTD.Skin_DA_GSW_AMHR_Marble_BRLSTD",
+        "SkinPaintingIDArray": "(\"GSW-AMR_PTMarble\")"
+      },
+      "AMRMarbleMAG": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_AMHR/Marble/Skin_DA_GSW_AMHR_Marble_MAG.Skin_DA_GSW_AMHR_Marble_MAG",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_AMHR/Marble/Skin_DA_GSW_AMHR_Marble_MAG.Skin_DA_GSW_AMHR_Marble_MAG",
+        "SkinPaintingIDArray": "(\"GSW-AMR_PTMarble\")"
+      },
+      "AMRMarbleMAGSTD": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_AMHR/Marble/Skin_DA_GSW_AMHR_Marble_MAGSTD.Skin_DA_GSW_AMHR_Marble_MAGSTD",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_AMHR/Marble/Skin_DA_GSW_AMHR_Marble_MAGSTD.Skin_DA_GSW_AMHR_Marble_MAGSTD",
+        "SkinPaintingIDArray": "(\"GSW-AMR_PTMarble\")"
+      },
+      "AMRMarbleRCVR": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_AMHR/Marble/Skin_DA_GSW_AMHR_Marble_RCVR.Skin_DA_GSW_AMHR_Marble_RCVR",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_AMHR/Marble/Skin_DA_GSW_AMHR_Marble_RCVR.Skin_DA_GSW_AMHR_Marble_RCVR",
+        "SkinPaintingIDArray": "(\"GSW-AMR_PTMarble\")"
+      },
+      "GSWMarbleGRP": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GRP/Marble_New/Skin_DA_GRP_Marble_New_GRP.Skin_DA_GRP_Marble_New_GRP",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GRP/Marble_New/Skin_DA_GRP_Marble_New_GRP.Skin_DA_GRP_Marble_New_GRP",
+        "SkinPaintingIDArray": "(\"GSW-AMR_PTMarble\")"
+      },
+      "PSRBGBRL": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_AMLR/BlackGold/Skin_DA_GSW_AMLR_BlackGold_BRL.Skin_DA_GSW_AMLR_BlackGold_BRL",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_AMLR/BlackGold/Skin_DA_GSW_AMLR_BlackGold_BRL.Skin_DA_GSW_AMLR_BlackGold_BRL",
+        "SkinPaintingIDArray": "(\"GSW-PSR_PTBG\")"
+      },
+      "PSRBGMAG": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_AMLR/BlackGold/Skin_DA_GSW_AMLR_BlackGold_MAG.Skin_DA_GSW_AMLR_BlackGold_MAG",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_AMLR/BlackGold/Skin_DA_GSW_AMLR_BlackGold_MAG.Skin_DA_GSW_AMLR_BlackGold_MAG",
+        "SkinPaintingIDArray": "(\"GSW-PSR_PTBG\")"
+      },
+      "PSRBGRCVR": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_AMLR/BlackGold/Skin_DA_GSW_AMLR_BlackGold_RCVR.Skin_DA_GSW_AMLR_BlackGold_RCVR",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_AMLR/BlackGold/Skin_DA_GSW_AMLR_BlackGold_RCVR.Skin_DA_GSW_AMLR_BlackGold_RCVR",
+        "SkinPaintingIDArray": "(\"GSW-PSR_PTBG\")"
+      },
+      "PSRBGSGT6X": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/SGT/BlackGold/Skin_DA_SGT_BlackGold_ACOG6X.Skin_DA_SGT_BlackGold_ACOG6X",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/SGT/BlackGold/Skin_DA_SGT_BlackGold_ACOG6X.Skin_DA_SGT_BlackGold_ACOG6X",
+        "SkinPaintingIDArray": "(\"GSW-PSR_PTBG\")"
+      },
+      "PSRDamaBRL": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_AMLR/Damascus/Skin_DA_GSW_AMLR_Damascus_BRL.Skin_DA_GSW_AMLR_Damascus_BRL",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_AMLR/Damascus/Skin_DA_GSW_AMLR_Damascus_BRL.Skin_DA_GSW_AMLR_Damascus_BRL",
+        "SkinPaintingIDArray": "(\"GSW-PSR_PTDamascus\")"
+      },
+      "PSRDamaMAG": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_AMLR/Damascus/Skin_DA_GSW_AMLR_Damascus_MAG.Skin_DA_GSW_AMLR_Damascus_MAG",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_AMLR/Damascus/Skin_DA_GSW_AMLR_Damascus_MAG.Skin_DA_GSW_AMLR_Damascus_MAG",
+        "SkinPaintingIDArray": "(\"GSW-PSR_PTDamascus\")"
+      },
+      "PSRDamaRCVR": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_AMLR/Damascus/Skin_DA_GSW_AMLR_Damascus_RCVR.Skin_DA_GSW_AMLR_Damascus_RCVR",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_AMLR/Damascus/Skin_DA_GSW_AMLR_Damascus_RCVR.Skin_DA_GSW_AMLR_Damascus_RCVR",
+        "SkinPaintingIDArray": "(\"GSW-PSR_PTDamascus\")"
+      },
+      "PSRDamaSGT6X": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/SGT/Damascus/Skin_DA_SGT_Damascus_ACOG6X.Skin_DA_SGT_Damascus_ACOG6X",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/SGT/Damascus/Skin_DA_SGT_Damascus_ACOG6X.Skin_DA_SGT_Damascus_ACOG6X",
+        "SkinPaintingIDArray": "(\"GSW-PSR_PTDamascus\")"
+      },
+      "PSRMacaBRL": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_AMLR/Macaron/Skin_DA_GSW_AMLR_Macaron_BRL.Skin_DA_GSW_AMLR_Macaron_BRL",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_AMLR/Macaron/Skin_DA_GSW_AMLR_Macaron_BRL.Skin_DA_GSW_AMLR_Macaron_BRL",
+        "SkinPaintingIDArray": "(\"GSW-PSR_PTMacaron\")"
+      },
+      "PSRMacaMAG": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_AMLR/Macaron/Skin_DA_GSW_AMLR_Macaron_MAG.Skin_DA_GSW_AMLR_Macaron_MAG",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_AMLR/Macaron/Skin_DA_GSW_AMLR_Macaron_MAG.Skin_DA_GSW_AMLR_Macaron_MAG",
+        "SkinPaintingIDArray": "(\"GSW-PSR_PTMacaron\")"
+      },
+      "PSRMacaRCVR": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_AMLR/Macaron/Skin_DA_GSW_AMLR_Macaron_RCVR.Skin_DA_GSW_AMLR_Macaron_RCVR",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_AMLR/Macaron/Skin_DA_GSW_AMLR_Macaron_RCVR.Skin_DA_GSW_AMLR_Macaron_RCVR",
+        "SkinPaintingIDArray": "(\"GSW-PSR_PTMacaron\")"
+      },
+      "PSRObsidianBRL": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_AMLR/Marble/Skin_DA_GSW_AMLR_Marble_BRL.Skin_DA_GSW_AMLR_Marble_BRL",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_AMLR/Marble/Skin_DA_GSW_AMLR_Marble_BRL.Skin_DA_GSW_AMLR_Marble_BRL",
+        "SkinPaintingIDArray": "(\"PTMarbleWhite\")"
+      },
+      "PSRObsidianMAG": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_AMLR/Marble/Skin_DA_GSW_AMLR_Marble_MAG.Skin_DA_GSW_AMLR_Marble_MAG",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_AMLR/Marble/Skin_DA_GSW_AMLR_Marble_MAG.Skin_DA_GSW_AMLR_Marble_MAG",
+        "SkinPaintingIDArray": "(\"PTMarbleWhite\")"
+      },
+      "PSRObsidianRCVR": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_AMLR/Marble/Skin_DA_GSW_AMLR_Marble_RCVR.Skin_DA_GSW_AMLR_Marble_RCVR",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_AMLR/Marble/Skin_DA_GSW_AMLR_Marble_RCVR.Skin_DA_GSW_AMLR_Marble_RCVR",
+        "SkinPaintingIDArray": "(\"PTMarbleWhite\")"
+      },
+      "ARObsidianBRL": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_AR/Marble/Skin_DA_GSW_AR_Marble_BRL.Skin_DA_GSW_AR_Marble_BRL",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_AR/Marble/Skin_DA_GSW_AR_Marble_BRL.Skin_DA_GSW_AR_Marble_BRL",
+        "SkinPaintingIDArray": "(\"PTMarbleWhite\")"
+      },
+      "ARObsidianMAG": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_AR/Marble/Skin_DA_GSW_AR_Marble_MAG.Skin_DA_GSW_AR_Marble_MAG",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_AR/Marble/Skin_DA_GSW_AR_Marble_MAG.Skin_DA_GSW_AR_Marble_MAG",
+        "SkinPaintingIDArray": "(\"PTMarbleWhite\")"
+      },
+      "ARObsidianRCVR": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_AR/Marble/Skin_DA_GSW_AR_Marble_RCVR.Skin_DA_GSW_AR_Marble_RCVR",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_AR/Marble/Skin_DA_GSW_AR_Marble_RCVR.Skin_DA_GSW_AR_Marble_RCVR",
+        "SkinPaintingIDArray": "(\"PTMarbleWhite\")"
+      },
+      "ARObsidianSTK": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_AR/Marble/Skin_DA_GSW_AR_Marble_STK.Skin_DA_GSW_AR_Marble_STK",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_AR/Marble/Skin_DA_GSW_AR_Marble_STK.Skin_DA_GSW_AR_Marble_STK",
+        "SkinPaintingIDArray": "(\"PTMarbleWhite\")"
+      },
+      "PCCObsidianBRL": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_Carbine/Marble/Skin_DA_GSW_Carbine_Marble_BRL.Skin_DA_GSW_Carbine_Marble_BRL",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_Carbine/Marble/Skin_DA_GSW_Carbine_Marble_BRL.Skin_DA_GSW_Carbine_Marble_BRL",
+        "SkinPaintingIDArray": "(\"PTMarbleWhite\")"
+      },
+      "PCCObsidianMAG": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_Carbine/Marble/Skin_DA_GSW_Carbine_Marble_MAG.Skin_DA_GSW_Carbine_Marble_MAG",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_Carbine/Marble/Skin_DA_GSW_Carbine_Marble_MAG.Skin_DA_GSW_Carbine_Marble_MAG",
+        "SkinPaintingIDArray": "(\"PTMarbleWhite\")"
+      },
+      "PCCObsidianRCVR": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_Carbine/Marble/Skin_DA_GSW_Carbine_Marble_RCVR.Skin_DA_GSW_Carbine_Marble_RCVR",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_Carbine/Marble/Skin_DA_GSW_Carbine_Marble_RCVR.Skin_DA_GSW_Carbine_Marble_RCVR",
+        "SkinPaintingIDArray": "(\"PTMarbleWhite\")"
+      },
+      "PCCObsidianSTK": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_Carbine/Marble/Skin_DA_GSW_Carbine_Marble_STK.Skin_DA_GSW_Carbine_Marble_STK",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_Carbine/Marble/Skin_DA_GSW_Carbine_Marble_STK.Skin_DA_GSW_Carbine_Marble_STK",
+        "SkinPaintingIDArray": "(\"PTMarbleWhite\")"
+      },
+      "DMRObsidianBRL": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_DMR/Marble/Skin_DA_GSW_DMR_Marble_BRL.Skin_DA_GSW_DMR_Marble_BRL",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_DMR/Marble/Skin_DA_GSW_DMR_Marble_BRL.Skin_DA_GSW_DMR_Marble_BRL",
+        "SkinPaintingIDArray": "(\"PTMarbleWhite\")"
+      },
+      "DMRObsidianMAG": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_DMR/Marble/Skin_DA_GSW_DMR_Marble_MAG.Skin_DA_GSW_DMR_Marble_MAG",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_DMR/Marble/Skin_DA_GSW_DMR_Marble_MAG.Skin_DA_GSW_DMR_Marble_MAG",
+        "SkinPaintingIDArray": "(\"PTMarbleWhite\")"
+      },
+      "DMRObsidianRCVR": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_DMR/Marble/Skin_DA_GSW_DMR_Marble_RCVR.Skin_DA_GSW_DMR_Marble_RCVR",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_DMR/Marble/Skin_DA_GSW_DMR_Marble_RCVR.Skin_DA_GSW_DMR_Marble_RCVR",
+        "SkinPaintingIDArray": "(\"PTMarbleWhite\")"
+      },
+      "MGObsidianBRL": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_LMG/Marble/Skin_DA_GSW_LMG_Marble_BRL.Skin_DA_GSW_LMG_Marble_BRL",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_LMG/Marble/Skin_DA_GSW_LMG_Marble_BRL.Skin_DA_GSW_LMG_Marble_BRL",
+        "SkinPaintingIDArray": "(\"PTMarbleWhite\")"
+      },
+      "MGObsidianMAG": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_LMG/Marble/Skin_DA_GSW_LMG_Marble_MAG.Skin_DA_GSW_LMG_Marble_MAG",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_LMG/Marble/Skin_DA_GSW_LMG_Marble_MAG.Skin_DA_GSW_LMG_Marble_MAG",
+        "SkinPaintingIDArray": "(\"PTMarbleWhite\")"
+      },
+      "MGObsidianRCVR": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_LMG/Marble/Skin_DA_GSW_LMG_Marble_RCVR.Skin_DA_GSW_LMG_Marble_RCVR",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_LMG/Marble/Skin_DA_GSW_LMG_Marble_RCVR.Skin_DA_GSW_LMG_Marble_RCVR",
+        "SkinPaintingIDArray": "(\"PTMarbleWhite\")"
+      },
+      "CDPObsidianMAG": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_LP/Marble/Skin_DA_GSW_LP_Marble_MAG.Skin_DA_GSW_LP_Marble_MAG",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_LP/Marble/Skin_DA_GSW_LP_Marble_MAG.Skin_DA_GSW_LP_Marble_MAG",
+        "SkinPaintingIDArray": "(\"PTMarbleWhite\")"
+      },
+      "CDPObsidianRCVR": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_LP/Marble/Skin_DA_GSW_LP_Marble_RCVR.Skin_DA_GSW_LP_Marble_RCVR",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_LP/Marble/Skin_DA_GSW_LP_Marble_RCVR.Skin_DA_GSW_LP_Marble_RCVR",
+        "SkinPaintingIDArray": "(\"PTMarbleWhite\")"
+      },
+      "SMGObsidianBRL": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_MP43/Marble/Skin_DA_GSW_MP43_Marble_BRL.Skin_DA_GSW_MP43_Marble_BRL",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_MP43/Marble/Skin_DA_GSW_MP43_Marble_BRL.Skin_DA_GSW_MP43_Marble_BRL",
+        "SkinPaintingIDArray": "(\"PTMarbleWhite\")"
+      },
+      "SMGObsidianMAG": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_MP43/Marble/Skin_DA_GSW_MP43_Marble_MAG.Skin_DA_GSW_MP43_Marble_MAG",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_MP43/Marble/Skin_DA_GSW_MP43_Marble_MAG.Skin_DA_GSW_MP43_Marble_MAG",
+        "SkinPaintingIDArray": "(\"PTMarbleWhite\")"
+      },
+      "SMGObsidianRCVR": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_MP43/Marble/Skin_DA_GSW_MP43_Marble_RCVR.Skin_DA_GSW_MP43_Marble_RCVR",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_MP43/Marble/Skin_DA_GSW_MP43_Marble_RCVR.Skin_DA_GSW_MP43_Marble_RCVR",
+        "SkinPaintingIDArray": "(\"PTMarbleWhite\")"
+      },
+      "FOPObsidianMAG": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_MSP/Marble/Skin_DA_GSW_MSP_Marble_MAG.Skin_DA_GSW_MSP_Marble_MAG",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_MSP/Marble/Skin_DA_GSW_MSP_Marble_MAG.Skin_DA_GSW_MSP_Marble_MAG",
+        "SkinPaintingIDArray": "(\"PTMarbleWhite\")"
+      },
+      "FOPObsidianRCVR": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_MSP/Marble/Skin_DA_GSW_MSP_Marble_RCVR.Skin_DA_GSW_MSP_Marble_RCVR",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_MSP/Marble/Skin_DA_GSW_MSP_Marble_RCVR.Skin_DA_GSW_MSP_Marble_RCVR",
+        "SkinPaintingIDArray": "(\"PTMarbleWhite\")"
+      },
+      "IDWObsidianRCVR": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_PDW/Marble/Skin_DA_GSW_PDW_Marble_RCVR.Skin_DA_GSW_PDW_Marble_RCVR",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_PDW/Marble/Skin_DA_GSW_PDW_Marble_RCVR.Skin_DA_GSW_PDW_Marble_RCVR",
+        "SkinPaintingIDArray": "(\"PTMarbleWhite\")"
+      },
+      "SGObsidianBRL": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_Shotgun/Marble/Skin_DA_GSW_Shotgun_Marble_BRL.Skin_DA_GSW_Shotgun_Marble_BRL",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_Shotgun/Marble/Skin_DA_GSW_Shotgun_Marble_BRL.Skin_DA_GSW_Shotgun_Marble_BRL",
+        "SkinPaintingIDArray": "(\"PTMarbleWhite\")"
+      },
+      "SGObsidianMAG": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_Shotgun/Marble/Skin_DA_GSW_Shotgun_Marble_MAG.Skin_DA_GSW_Shotgun_Marble_MAG",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_Shotgun/Marble/Skin_DA_GSW_Shotgun_Marble_MAG.Skin_DA_GSW_Shotgun_Marble_MAG",
+        "SkinPaintingIDArray": "(\"PTMarbleWhite\")"
+      },
+      "SGObsidianRCVR": {
+        "Mesh1PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_Shotgun/Marble/Skin_DA_GSW_Shotgun_Marble_RCVR.Skin_DA_GSW_Shotgun_Marble_RCVR",
+        "Mesh3PSkinInfo": "/Game/GameData/SkinDataAsset/Weapons/GSW_Shotgun/Marble/Skin_DA_GSW_Shotgun_Marble_RCVR.Skin_DA_GSW_Shotgun_Marble_RCVR",
+        "SkinPaintingIDArray": "(\"PTMarbleWhite\")"
+      }
+    }
+  }
+]

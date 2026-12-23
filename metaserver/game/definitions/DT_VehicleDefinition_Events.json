@@ -1,0 +1,18 @@
+[
+  {
+    "Type": "DataTable",
+    "Name": "DT_VehicleDefinition_Events",
+    "Class": "UScriptClass'DataTable'",
+    "Properties": {
+      "RowStruct": {
+        "ObjectName": "ScriptStruct'PBVehicleDefinitionRow'",
+        "ObjectPath": "/Script/ProjectBoundary"
+      }
+    },
+    "Rows": {
+      "SuperFast": {
+        "VehicleClass": "/Game/Blueprints/EMU/BP_SuperFastVehicle.BP_SuperFastVehicle_C"
+      }
+    }
+  }
+]

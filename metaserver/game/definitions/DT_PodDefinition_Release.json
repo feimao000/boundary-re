@@ -1,0 +1,95 @@
+[
+  {
+    "Type": "DataTable",
+    "Name": "DT_PodDefinition_Release",
+    "Class": "UScriptClass'DataTable'",
+    "Properties": {
+      "RowStruct": {
+        "ObjectName": "ScriptStruct'PBPodDefinitionRow'",
+        "ObjectPath": "/Script/ProjectBoundary"
+      }
+    },
+    "Rows": {
+      "ATK-HE": {
+        "Quota": "6",
+        "PodClass": "/Game/Blueprints/PackModules/Grenade/PBGrenadeLauncher_CQB_BP.PBGrenadeLauncher_CQB_BP_C"
+      },
+      "ATK-40CANNON": {
+        "Quota": "6",
+        "PodClass": "/Game/Blueprints/PackModules/AutoCanon/PBAutoCanonLauncher_BP.PBAutoCanonLauncher_BP_C"
+      },
+      "ATK-TRIDENT": {
+        "Quota": "6",
+        "PodClass": "/Game/Blueprints/PackModules/MiniGun/APBMiniGunLauncher_BP.APBMiniGunLauncher_BP_C"
+      },
+      "ATK-HE-DRUM": {
+        "Quota": "6",
+        "PodClass": "/Game/Blueprints/PackModules/Grenade/PBGrenadeLauncher_Auto_BP.PBGrenadeLauncher_Auto_BP_C"
+      },
+      "ATK-HE-HIVEL": {
+        "Quota": "6",
+        "PodClass": "/Game/Blueprints/PackModules/Grenade/PBGrenadeLauncher_Longrange_BP.PBGrenadeLauncher_Longrange_BP_C"
+      },
+      "ATK-BFG": {
+        "Quota": "6",
+        "PodClass": "/Game/Blueprints/PackModules/Grenade/BP_PBGrenadeLauncher_Expel.BP_PBGrenadeLauncher_Expel_C"
+      },
+      "MISSILE-SPARROW": {
+        "Quota": "4",
+        "PodClass": "/Game/Blueprints/PackModules/Missile/APBHomingMissileLauncher_BP.APBHomingMissileLauncher_BP_C"
+      },
+      "MISSILE-HIVE": {
+        "Quota": "4",
+        "PodClass": "/Game/Blueprints/PackModules/Missile/APBAutoMissileLauncher_BP.APBAutoMissileLauncher_BP_C"
+      },
+      "SMK-TRI": {
+        "Quota": "4",
+        "PodClass": "/Game/Blueprints/PackModules/SmokeGrenade/APBSmokeGrenadeLauncher_BP.APBSmokeGrenadeLauncher_BP_C"
+      },
+      "SMK-SQUID": {
+        "Quota": "3",
+        "PodClass": "/Game/Blueprints/PackModules/SmokeGrenade/APBSmokeGrenadeLauncher_BP_Squid.APBSmokeGrenadeLauncher_BP_Squid_C"
+      },
+      "TAC-EMP": {
+        "Quota": "3",
+        "PodClass": "/Game/Blueprints/PackModules/EMP/PBEMPGrenadeLauncher_BP.PBEMPGrenadeLauncher_BP_C"
+      },
+      "TAC-EMP-DELAY": {
+        "Quota": "3",
+        "PodClass": "/Game/Blueprints/PackModules/EMP/PBEMPGrenadeLauncher_BP_Delay.PBEMPGrenadeLauncher_BP_Delay_C"
+      },
+      "TAC-MINE": {
+        "Quota": "4",
+        "PodClass": "/Game/Blueprints/PackModules/Grenade/PBTrapGrenadeLauncher_BP.PBTrapGrenadeLauncher_BP_C"
+      },
+      "TAC-EMP-DRUM": {
+        "Quota": "3",
+        "PodClass": "/Game/Blueprints/PackModules/EMP/PBEMPGrenadeLauncher_Auto_BP.PBEMPGrenadeLauncher_Auto_BP_C"
+      },
+      "TAC-IMPLUSE": {
+        "Quota": "3",
+        "PodClass": "/Game/Blueprints/PackModules/ImpulseGrenade/BP_PBImpulseGrenadeLauncher.BP_PBImpulseGrenadeLauncher_C"
+      },
+      "TAC-ADS": {
+        "Quota": "4",
+        "PodClass": "/Game/Blueprints/PackModules/ADS/PBDeployableADSLauncher_BP.PBDeployableADSLauncher_BP_C"
+      },
+      "TAC-MED": {
+        "Quota": "4",
+        "PodClass": "/Game/Blueprints/PackModules/MED/PBMedStationLauncher_BP.PBMedStationLauncher_BP_C"
+      },
+      "INFO-PROBE": {
+        "Quota": "5",
+        "PodClass": "/Game/Blueprints/PackModules/Sensor/PBSensorLauncher_BP.PBSensorLauncher_BP_C"
+      },
+      "INFO-SNAPSHOT": {
+        "Quota": "3",
+        "PodClass": "/Game/Blueprints/PackModules/SnapshotGrenade/PBSnapshotGrenadeLauncher_BP.PBSnapshotGrenadeLauncher_BP_C"
+      },
+      "INFO-MOTION": {
+        "Quota": "3",
+        "PodClass": "/Game/Blueprints/PackModules/Sensor/PBMotionSensorLauncher_BP.PBMotionSensorLauncher_BP_C"
+      }
+    }
+  }
+]

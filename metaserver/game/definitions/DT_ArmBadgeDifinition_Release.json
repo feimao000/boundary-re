@@ -1,0 +1,288 @@
+[
+  {
+    "Type": "DataTable",
+    "Name": "DT_ArmBadgeDifinition_Release",
+    "Class": "UScriptClass'DataTable'",
+    "Properties": {
+      "RowStruct": {
+        "ObjectName": "ScriptStruct'PBArmBadgeDefinitionRow'",
+        "ObjectPath": "/Script/ProjectBoundary"
+      }
+    },
+    "Rows": {
+      "ABGOriginal": {
+        "ArmBadgeSkin": "None"
+      },
+      "ABGSenpai": {
+        "ArmBadgeSkin": "/Game/GameData/SkinDataAsset/ArmBadge/Funny/Skin_DA_ArmBadge_senpai.Skin_DA_ArmBadge_senpai"
+      },
+      "ABGNSFW01": {
+        "ArmBadgeSkin": "/Game/GameData/SkinDataAsset/ArmBadge/WorldOutlook/Skin_DA_ArmBadge_NSFWA.Skin_DA_ArmBadge_NSFWA"
+      },
+      "ABGNSFW02": {
+        "ArmBadgeSkin": "/Game/GameData/SkinDataAsset/ArmBadge/Funny/Skin_DA_ArmBadge_NSFWB.Skin_DA_ArmBadge_NSFWB"
+      },
+      "ABGNoEntry": {
+        "ArmBadgeSkin": "/Game/GameData/SkinDataAsset/ArmBadge/Funny/Skin_DA_ArmBadge_NSFWC.Skin_DA_ArmBadge_NSFWC"
+      },
+      "ABGSpaceKitty": {
+        "ArmBadgeSkin": "/Game/GameData/SkinDataAsset/ArmBadge/Funny/Skin_DA_ArmBadge_PixelCat.Skin_DA_ArmBadge_PixelCat"
+      },
+      "ABGNightWatch": {
+        "ArmBadgeSkin": "/Game/GameData/SkinDataAsset/ArmBadge/Funny/Skin_DA_ArmBadge_NightWatch.Skin_DA_ArmBadge_NightWatch"
+      },
+      "ABGOldMemory": {
+        "ArmBadgeSkin": "/Game/GameData/SkinDataAsset/ArmBadge/Funny/Skin_DA_ArmBadge_OldMemory.Skin_DA_ArmBadge_OldMemory"
+      },
+      "ABGNoShow": {
+        "ArmBadgeSkin": "/Game/GameData/SkinDataAsset/ArmBadge/Funny/Skin_DA_ArmBadge_Pigeon.Skin_DA_ArmBadge_Pigeon"
+      },
+      "ABGHighLander": {
+        "ArmBadgeSkin": "/Game/GameData/SkinDataAsset/ArmBadge/OldPoster/Skin_DA_ArmBadge_Highlander.Skin_DA_ArmBadge_Highlander"
+      },
+      "ABGAnnihilator": {
+        "ArmBadgeSkin": "/Game/GameData/SkinDataAsset/ArmBadge/Funny/Skin_DA_ArmBadge_annihilator.Skin_DA_ArmBadge_annihilator"
+      },
+      "ABGNoSignal": {
+        "ArmBadgeSkin": "/Game/GameData/SkinDataAsset/ArmBadge/Funny/Skin_DA_ArmBadge_NoSignal.Skin_DA_ArmBadge_NoSignal"
+      },
+      "ABGMeteorites": {
+        "ArmBadgeSkin": "/Game/GameData/SkinDataAsset/ArmBadge/OldPoster/Skin_DA_ArmBadge_Meteorites.Skin_DA_ArmBadge_Meteorites"
+      },
+      "ABGElectricShock": {
+        "ArmBadgeSkin": "/Game/GameData/SkinDataAsset/ArmBadge/OldPoster/Skin_DA_ArmBadge_Electirc.Skin_DA_ArmBadge_Electirc"
+      },
+      "ABGTiger": {
+        "ArmBadgeSkin": "/Game/GameData/SkinDataAsset/ArmBadge/ChineseNewYear/Skin_DA_ArmBadge_Tiger.Skin_DA_ArmBadge_Tiger"
+      },
+      "ABG2001": {
+        "ArmBadgeSkin": "/Game/GameData/SkinDataAsset/ArmBadge/Funny/Skin_DA_ArmBadge_2001.Skin_DA_ArmBadge_2001"
+      },
+      "ABGBandaid": {
+        "ArmBadgeSkin": "/Game/GameData/SkinDataAsset/ArmBadge/Funny/Skin_DA_ArmBadge_Bandaid.Skin_DA_ArmBadge_Bandaid"
+      },
+      "ABGLifeFunction": {
+        "ArmBadgeSkin": "/Game/GameData/SkinDataAsset/ArmBadge/Funny/Skin_DA_ArmBadge_LifeFunction.Skin_DA_ArmBadge_LifeFunction"
+      },
+      "ABGPride": {
+        "ArmBadgeSkin": "/Game/GameData/SkinDataAsset/ArmBadge/Funny/Skin_DA_ArmBadge_RainbowFlag.Skin_DA_ArmBadge_RainbowFlag"
+      },
+      "ABGVertigo": {
+        "ArmBadgeSkin": "/Game/GameData/SkinDataAsset/ArmBadge/Funny/Skin_DA_ArmBadge_RainbowFlag.Skin_DA_ArmBadge_RainbowFlag"
+      },
+      "ABGCloseIn": {
+        "ArmBadgeSkin": "/Game/GameData/SkinDataAsset/ArmBadge/Medal/Skin_DA_ArmBadge_CloseIn.Skin_DA_ArmBadge_CloseIn"
+      },
+      "ABGBackStab": {
+        "ArmBadgeSkin": "/Game/GameData/SkinDataAsset/ArmBadge/Medal/Skin_DA_ArmBadge_kill.Skin_DA_ArmBadge_kill"
+      },
+      "ABGOneShot": {
+        "ArmBadgeSkin": "/Game/GameData/SkinDataAsset/ArmBadge/Medal/Skin_DA_ArmBadge_Oneshot.Skin_DA_ArmBadge_Oneshot"
+      },
+      "ABGVitalSignMonitor": {
+        "ArmBadgeSkin": "/Game/GameData/SkinDataAsset/ArmBadge/Morale/Skin_DA_ArmBadge_BodyFunction.Skin_DA_ArmBadge_BodyFunction"
+      },
+      "ABGConstcutionArtist": {
+        "ArmBadgeSkin": "/Game/GameData/SkinDataAsset/ArmBadge/Morale/Skin_DA_ArmBadge_ConstructionArtist.Skin_DA_ArmBadge_ConstructionArtist"
+      },
+      "ABGMonitor": {
+        "ArmBadgeSkin": "/Game/GameData/SkinDataAsset/ArmBadge/Morale/Skin_DA_ArmBadge_Monitor01.Skin_DA_ArmBadge_Monitor01"
+      },
+      "ABGBoundary": {
+        "ArmBadgeSkin": "/Game/GameData/SkinDataAsset/ArmBadge/Morale/Skin_DA_ArmBadge_OldLogo.Skin_DA_ArmBadge_OldLogo"
+      },
+      "ABGTakingFrie": {
+        "ArmBadgeSkin": "/Game/GameData/SkinDataAsset/ArmBadge/Morale/Skin_DA_ArmBadge_TakingFire.Skin_DA_ArmBadge_TakingFire"
+      },
+      "ABGAlphaTest": {
+        "ArmBadgeSkin": "/Game/GameData/SkinDataAsset/ArmBadge/TestReward/Skin_DA_ArmBadge_alpha.Skin_DA_ArmBadge_alpha"
+      },
+      "ABGClosedTechnicalTest": {
+        "ArmBadgeSkin": "/Game/GameData/SkinDataAsset/ArmBadge/TestReward/Skin_DA_ArmBadge_PJRclosed.Skin_DA_ArmBadge_PJRclosed"
+      },
+      "ABGNanShanOrbitalDfense": {
+        "ArmBadgeSkin": "/Game/GameData/SkinDataAsset/ArmBadge/WorldOutlook/Skin_DA_ArmBadge_Cup.Skin_DA_ArmBadge_Cup"
+      },
+      "ABGEssenMetal": {
+        "ArmBadgeSkin": "/Game/GameData/SkinDataAsset/ArmBadge/WorldOutlook/Skin_DA_ArmBadge_EssenMetal.Skin_DA_ArmBadge_EssenMetal"
+      },
+      "ABGHoustonDynamic": {
+        "ArmBadgeSkin": "/Game/GameData/SkinDataAsset/ArmBadge/WorldOutlook/Skin_DA_ArmBadge_HustonDynamic.Skin_DA_ArmBadge_HustonDynamic"
+      },
+      "ABGKasparky": {
+        "ArmBadgeSkin": "/Game/GameData/SkinDataAsset/ArmBadge/WorldOutlook/Skin_DA_ArmBadge_kasparky.Skin_DA_ArmBadge_kasparky"
+      },
+      "ABGFortLegion": {
+        "ArmBadgeSkin": "/Game/GameData/SkinDataAsset/ArmBadge/WorldOutlook/Skin_DA_ArmBadge_LogoFort.Skin_DA_ArmBadge_LogoFort"
+      },
+      "ABGNelandEnergy": {
+        "ArmBadgeSkin": "/Game/GameData/SkinDataAsset/ArmBadge/WorldOutlook/Skin_DA_ArmBadge_NEWLAND1.Skin_DA_ArmBadge_NEWLAND1"
+      },
+      "ABGFarewell": {
+        "ArmBadgeSkin": "/Game/GameData/SkinDataAsset/ArmBadge/WorldOutlook/Skin_DA_ArmBadge_NEWLAND2.Skin_DA_ArmBadge_NEWLAND2"
+      },
+      "ABGTeam913": {
+        "ArmBadgeSkin": "/Game/GameData/SkinDataAsset/ArmBadge/WorldOutlook/Skin_DA_ArmBadge_NOS.Skin_DA_ArmBadge_NOS"
+      },
+      "ABGNOVA": {
+        "ArmBadgeSkin": "/Game/GameData/SkinDataAsset/ArmBadge/WorldOutlook/Skin_DA_ArmBadge_nova.Skin_DA_ArmBadge_nova"
+      },
+      "ABGNSIC": {
+        "ArmBadgeSkin": "/Game/GameData/SkinDataAsset/ArmBadge/WorldOutlook/Skin_DA_ArmBadge_NSIC3.Skin_DA_ArmBadge_NSIC3"
+      },
+      "ABGRECONGROUP": {
+        "ArmBadgeSkin": "/Game/GameData/SkinDataAsset/ArmBadge/WorldOutlook/Skin_DA_ArmBadge_ReconGroup.Skin_DA_ArmBadge_ReconGroup"
+      },
+      "ABGSpaceLiberationFront#01": {
+        "ArmBadgeSkin": "/Game/GameData/SkinDataAsset/ArmBadge/WorldOutlook/Skin_DA_ArmBadge_SLF1.Skin_DA_ArmBadge_SLF1"
+      },
+      "ABGSpaceLiberationFront#02": {
+        "ArmBadgeSkin": "/Game/GameData/SkinDataAsset/ArmBadge/WorldOutlook/Skin_DA_ArmBadge_SpaceLiberationFront1.Skin_DA_ArmBadge_SpaceLiberationFront1"
+      },
+      "ABGRainLily": {
+        "ArmBadgeSkin": "/Game/GameData/SkinDataAsset/ArmBadge/WorldOutlook/Skin_DA_ArmBadge_SpaceStation3.Skin_DA_ArmBadge_SpaceStation3"
+      },
+      "ABGSpaceSuperior": {
+        "ArmBadgeSkin": "/Game/GameData/SkinDataAsset/ArmBadge/WorldOutlook/Skin_DA_ArmBadge_white.Skin_DA_ArmBadge_white"
+      },
+      "ABGLostCity": {
+        "ArmBadgeSkin": "/Game/GameData/SkinDataAsset/ArmBadge/WorldOutlook/Skin_DA_ArmBadge_XSeed4000.Skin_DA_ArmBadge_XSeed4000"
+      },
+      "ABGAquarius": {
+        "ArmBadgeSkin": "/Game/GameData/SkinDataAsset/ArmBadge/Zodiac/Skin_DA_ArmBadge_Aquarius.Skin_DA_ArmBadge_Aquarius"
+      },
+      "ABGSagittarius": {
+        "ArmBadgeSkin": "/Game/GameData/SkinDataAsset/ArmBadge/Zodiac/Skin_DA_ArmBadge_Sagittarius.Skin_DA_ArmBadge_Sagittarius"
+      },
+      "ABGForerunner": {
+        "ArmBadgeSkin": "/Game/GameData/SkinDataAsset/ArmBadge/TestReward/Skin_DA_ArmBadge_Forerunner.Skin_DA_ArmBadge_Forerunner"
+      },
+      "ABGEngineer": {
+        "ArmBadgeSkin": "/Game/GameData/SkinDataAsset/ArmBadge/MasterGrade/Skin_DA_ArmBadge_Engineer.Skin_DA_ArmBadge_Engineer"
+      },
+      "ABGDocDefault": {
+        "ArmBadgeSkin": "/Game/GameData/SkinDataAsset/ArmBadge/Role/Skin_DA_ArmBadge_Doc.Skin_DA_ArmBadge_Doc"
+      },
+      "ABGFortDefault": {
+        "ArmBadgeSkin": "/Game/GameData/SkinDataAsset/ArmBadge/Role/Skin_DA_ArmBadge_Fort.Skin_DA_ArmBadge_Fort"
+      },
+      "ABGYangDefault": {
+        "ArmBadgeSkin": "/Game/GameData/SkinDataAsset/ArmBadge/Role/Skin_DA_ArmBadge_Leeway.Skin_DA_ArmBadge_Leeway"
+      },
+      "ABGOrlanDefault": {
+        "ArmBadgeSkin": "/Game/GameData/SkinDataAsset/ArmBadge/Role/Skin_DA_ArmBadge_Orlan.Skin_DA_ArmBadge_Orlan"
+      },
+      "ABGProbeDefault": {
+        "ArmBadgeSkin": "/Game/GameData/SkinDataAsset/ArmBadge/Role/Skin_DA_ArmBadge_Prob.Skin_DA_ArmBadge_Prob"
+      },
+      "ABGSpikeDefault": {
+        "ArmBadgeSkin": "/Game/GameData/SkinDataAsset/ArmBadge/Role/Skin_DA_ArmBadge_Spike.Skin_DA_ArmBadge_Spike"
+      },
+      "ABGAMD": {
+        "ArmBadgeSkin": "/Game/GameData/SkinDataAsset/ArmBadge/Collaboration/Skin_DA_ArmBadge_AMD.Skin_DA_ArmBadge_AMD"
+      },
+      "ABGVGN": {
+        "ArmBadgeSkin": "/Game/GameData/SkinDataAsset/ArmBadge/Collaboration/Skin_DA_ArmBadge_ArmBadge.Skin_DA_ArmBadge_ArmBadge"
+      },
+      "ABGATian": {
+        "ArmBadgeSkin": "/Game/GameData/SkinDataAsset/ArmBadge/Collaboration/Skin_DA_ArmBadge_ATian.Skin_DA_ArmBadge_ATian"
+      },
+      "ABGBanBenShu": {
+        "ArmBadgeSkin": "/Game/GameData/SkinDataAsset/ArmBadge/Collaboration/Skin_DA_ArmBadge_Banbanshu.Skin_DA_ArmBadge_Banbanshu"
+      },
+      "ABGHuyaZhubo": {
+        "ArmBadgeSkin": "/Game/GameData/SkinDataAsset/ArmBadge/Collaboration/Skin_DA_ArmBadge_Blue.Skin_DA_ArmBadge_Blue"
+      },
+      "ABGGamerSky": {
+        "ArmBadgeSkin": "/Game/GameData/SkinDataAsset/ArmBadge/Collaboration/Skin_DA_ArmBadge_Gamesky.Skin_DA_ArmBadge_Gamesky"
+      },
+      "ABGGuRenTongXin": {
+        "ArmBadgeSkin": "/Game/GameData/SkinDataAsset/ArmBadge/Collaboration/Skin_DA_ArmBadge_Gurentongxin.Skin_DA_ArmBadge_Gurentongxin"
+      },
+      "ABGHeyBox": {
+        "ArmBadgeSkin": "/Game/GameData/SkinDataAsset/ArmBadge/Collaboration/Skin_DA_ArmBadge_Heybox.Skin_DA_ArmBadge_Heybox"
+      },
+      "ABGHuJiaoWangGuan": {
+        "ArmBadgeSkin": "/Game/GameData/SkinDataAsset/ArmBadge/Collaboration/Skin_DA_ArmBadge_Hujiaowangguan.Skin_DA_ArmBadge_Hujiaowangguan"
+      },
+      "ABGLevelCap": {
+        "ArmBadgeSkin": "/Game/GameData/SkinDataAsset/ArmBadge/Collaboration/Skin_DA_ArmBadge_LevelCap.Skin_DA_ArmBadge_LevelCap"
+      },
+      "ABGMiao": {
+        "ArmBadgeSkin": "/Game/GameData/SkinDataAsset/ArmBadge/Collaboration/Skin_DA_ArmBadge_Miao.Skin_DA_ArmBadge_Miao"
+      },
+      "ABGMrBill": {
+        "ArmBadgeSkin": "/Game/GameData/SkinDataAsset/ArmBadge/Collaboration/Skin_DA_ArmBadge_Bierxiansheng.Skin_DA_ArmBadge_Bierxiansheng"
+      },
+      "ABGHuYaGuanZhong": {
+        "ArmBadgeSkin": "/Game/GameData/SkinDataAsset/ArmBadge/Collaboration/Skin_DA_ArmBadge_White.Skin_DA_ArmBadge_White"
+      },
+      "ABGQingBaoJu": {
+        "ArmBadgeSkin": "/Game/GameData/SkinDataAsset/ArmBadge/Collaboration/Skin_DA_ArmBadge_Qingbaoju.Skin_DA_ArmBadge_Qingbaoju"
+      },
+      "ABGQiYou": {
+        "ArmBadgeSkin": "/Game/GameData/SkinDataAsset/ArmBadge/Collaboration/Skin_DA_ArmBadge_Qiyou.Skin_DA_ArmBadge_Qiyou"
+      },
+      "ABGROG": {
+        "ArmBadgeSkin": "/Game/GameData/SkinDataAsset/ArmBadge/Collaboration/Skin_DA_ArmBadge_ROG.Skin_DA_ArmBadge_ROG"
+      },
+      "ABGShenJingGe": {
+        "ArmBadgeSkin": "/Game/GameData/SkinDataAsset/ArmBadge/Collaboration/Skin_DA_ArmBadge_Shenjingge.Skin_DA_ArmBadge_Shenjingge"
+      },
+      "ABGSteelSeries": {
+        "ArmBadgeSkin": "/Game/GameData/SkinDataAsset/ArmBadge/Collaboration/Skin_DA_ArmBadge_Steelseries.Skin_DA_ArmBadge_Steelseries"
+      },
+      "ABGUU": {
+        "ArmBadgeSkin": "/Game/GameData/SkinDataAsset/ArmBadge/Collaboration/Skin_DA_ArmBadge_UU.Skin_DA_ArmBadge_UU"
+      },
+      "ABGXunYou": {
+        "ArmBadgeSkin": "/Game/GameData/SkinDataAsset/ArmBadge/Collaboration/Skin_DA_ArmBadge_Xunyou.Skin_DA_ArmBadge_Xunyou"
+      },
+      "ABDDouYin": {
+        "ArmBadgeSkin": "/Game/GameData/SkinDataAsset/ArmBadge/Collaboration/Skin_DA_ArmBadge_Douyin.Skin_DA_ArmBadge_Douyin"
+      },
+      "ABGKOI": {
+        "ArmBadgeSkin": "/Game/GameData/SkinDataAsset/ArmBadge/Funny/Skin_DA_ArmBadge_Koi.Skin_DA_ArmBadge_Koi"
+      },
+      "ABGLeiGod": {
+        "ArmBadgeSkin": "/Game/GameData/SkinDataAsset/ArmBadge/Collaboration/Skin_DA_ArmBadge_LeiGod.Skin_DA_ArmBadge_LeiGod"
+      },
+      "ABGPioneerX": {
+        "ArmBadgeSkin": "/Game/GameData/SkinDataAsset/ArmBadge/Collaboration/Skin_DA_ArmBadge_PioneerX.Skin_DA_ArmBadge_PioneerX"
+      },
+      "ABGFoZhu": {
+        "ArmBadgeSkin": "/Game/GameData/SkinDataAsset/ArmBadge/Collaboration/Skin_DA_ArmBadge_fozhuzhanshen.Skin_DA_ArmBadge_fozhuzhanshen"
+      },
+      "ABGHuoShan": {
+        "ArmBadgeSkin": "/Game/GameData/SkinDataAsset/ArmBadge/Collaboration/Skin_DA_ArmBadge_Huoshankeng.Skin_DA_ArmBadge_Huoshankeng"
+      },
+      "ABGLangRen": {
+        "ArmBadgeSkin": "/Game/GameData/SkinDataAsset/ArmBadge/Collaboration/Skin_DA_ArmBadge_Langren.Skin_DA_ArmBadge_Langren"
+      },
+      "ABGYingYou": {
+        "ArmBadgeSkin": "/Game/GameData/SkinDataAsset/ArmBadge/Collaboration/Skin_DA_ArmBadge_yingyou.Skin_DA_ArmBadge_yingyou"
+      },
+      "ABGJiuCi": {
+        "ArmBadgeSkin": "/Game/GameData/SkinDataAsset/ArmBadge/Collaboration/Skin_DA_ArmBadge_Official.Skin_DA_ArmBadge_Official"
+      },
+      "ABGXiaoSong": {
+        "ArmBadgeSkin": "/Game/GameData/SkinDataAsset/ArmBadge/Collaboration/Skin_DA_ArmBadge_XiaoSongMaoRen.Skin_DA_ArmBadge_XiaoSongMaoRen"
+      },
+      "ABGFeiDie": {
+        "ArmBadgeSkin": "/Game/GameData/SkinDataAsset/ArmBadge/Collaboration/Skin_DA_ArmBadge_FeiDieGO2.Skin_DA_ArmBadge_FeiDieGO2"
+      },
+      "ABGLeiLei": {
+        "ArmBadgeSkin": "/Game/GameData/SkinDataAsset/ArmBadge/Collaboration/Skin_DA_ArmBadge_LeiLeixiajieshuo.Skin_DA_ArmBadge_LeiLeixiajieshuo"
+      },
+      "ABGXiaoSheng": {
+        "ArmBadgeSkin": "/Game/GameData/SkinDataAsset/ArmBadge/Collaboration/Skin_DA_ArmBadge_Xiaosheng.Skin_DA_ArmBadge_Xiaosheng"
+      },
+      "ABGChinaJoy": {
+        "ArmBadgeSkin": "/Game/GameData/SkinDataAsset/ArmBadge/Collaboration/Skin_DA_ArmBadge_Chinajoy.Skin_DA_ArmBadge_ChinaJoy"
+      },
+      "ABGDragonYear": {
+        "ArmBadgeSkin": "/Game/GameData/SkinDataAsset/ArmBadge/ChineseNewYear/Skin_DA_ArmBadge_DragonYear.Skin_DA_ArmBadge_DragonYear"
+      }
+    }
+  }
+]

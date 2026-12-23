@@ -1,0 +1,87 @@
+[
+  {
+    "Type": "DataTable",
+    "Name": "DT_GameMusic",
+    "Class": "UScriptClass'DataTable'",
+    "Properties": {
+      "RowStruct": {
+        "ObjectName": "ScriptStruct'PBGameMusicConfig'",
+        "ObjectPath": "/Script/ProjectBoundary"
+      }
+    },
+    "Rows": {
+      "MainMenuBGMusic_BeforeMatch": {
+        "Music": "/Game/Sounds/music/M_MainMenu.M_MainMenu",
+        "FadeOutDuration": "3.000000"
+      },
+      "MainMenuBGMusic_AfterMatch": {
+        "Music": "/Game/Sounds/music/M_MainMenu.M_MainMenu",
+        "FadeOutDuration": "3.000000"
+      },
+      "SelectRole_General": {
+        "Music": "/Game/Sounds/music/M_SelectCharacter.M_SelectCharacter",
+        "FadeOutDuration": "3.000000"
+      },
+      "WaitingRoomBG": {
+        "Music": "None",
+        "FadeOutDuration": "3.000000"
+      },
+      "FinalBattleBG": {
+        "Music": "None",
+        "FadeOutDuration": "3.000000"
+      },
+      "ReadyToFightBG": {
+        "Music": "/Game/Sounds/music/M_MatchStart.M_MatchStart",
+        "FadeOutDuration": "3.000000"
+      },
+      "ReadyToFightBG_Purge": {
+        "Music": "/Game/Sounds/music/M_Purge_MatchStart.M_Purge_MatchStart",
+        "FadeOutDuration": "3.000000"
+      },
+      "FightEnd30": {
+        "Music": "/Game/Sounds/music/M_FightEnd30.M_FightEnd30",
+        "FadeOutDuration": "3.000000"
+      },
+      "FightEnd60": {
+        "Music": "/Game/Sounds/music/M_FightEnd60.M_FightEnd60",
+        "FadeOutDuration": "3.000000"
+      },
+      "FightEnd90": {
+        "Music": "/Game/Sounds/music/M_FightEnd90.M_FightEnd90",
+        "FadeOutDuration": "3.000000"
+      },
+      "MatchWon": {
+        "Music": "/Game/Sounds/music/M_MatchWon.M_MatchWon",
+        "FadeOutDuration": "3.000000"
+      },
+      "MatchLost": {
+        "Music": "/Game/Sounds/music/M_MatchLost.M_MatchLost",
+        "FadeOutDuration": "3.000000"
+      },
+      "MatchDraw": {
+        "Music": "/Game/Sounds/music/M_MatchDraw.M_MatchDraw",
+        "FadeOutDuration": "3.000000"
+      },
+      "RoundWon": {
+        "Music": "/Game/Sounds/music/M_RoundWon.M_RoundWon",
+        "FadeOutDuration": "3.000000"
+      },
+      "RoundLost": {
+        "Music": "/Game/Sounds/music/M_RoundLost.M_RoundLost",
+        "FadeOutDuration": "3.000000"
+      },
+      "RoundDraw": {
+        "Music": "/Game/Sounds/music/M_RoundDraw.M_RoundDraw",
+        "FadeOutDuration": "3.000000"
+      },
+      "WelcomeBGMusic": {
+        "Music": "/Game/Sounds/music/M_Welcome.M_Welcome",
+        "FadeOutDuration": "3.000000"
+      },
+      "MatchIntroMusic": {
+        "Music": "/Game/Sounds/music/M_MatchInto.M_MatchInto",
+        "FadeOutDuration": "3.000000"
+      }
+    }
+  }
+]

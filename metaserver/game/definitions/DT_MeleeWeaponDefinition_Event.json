@@ -1,0 +1,19 @@
+[
+  {
+    "Type": "DataTable",
+    "Name": "DT_MeleeWeaponDefinition_Event",
+    "Class": "UScriptClass'DataTable'",
+    "Properties": {
+      "RowStruct": {
+        "ObjectName": "ScriptStruct'PBMeleeWeaponDefinitionRow'",
+        "ObjectPath": "/Script/ProjectBoundary"
+      }
+    },
+    "Rows": {
+      "EVENT-HAMMER": {
+        "Quota": "2",
+        "MeleeWeaponClass": "/Game/Blueprints/WEAP/MeleeWeapon/PileHammer.PileHammer_C"
+      }
+    }
+  }
+]

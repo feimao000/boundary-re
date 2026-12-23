@@ -1,0 +1,45 @@
+[
+  {
+    "Type": "DataTable",
+    "Name": "DT_CustomPlayerName",
+    "Class": "UScriptClass'DataTable'",
+    "Properties": {
+      "RowStruct": {
+        "ObjectName": "ScriptStruct'PBCustomPlayerNameRow'",
+        "ObjectPath": "/Script/ProjectBoundary"
+      }
+    },
+    "Rows": {
+      "1": {
+        "CustomizePlayerName": "LOCTABLE(\"/Game/StringTable/Localization/Other/GeneralContent.GeneralContent\", \"Other_GeneralContent_Player1.Name\")"
+      },
+      "2": {
+        "CustomizePlayerName": "LOCTABLE(\"/Game/StringTable/Localization/Other/GeneralContent.GeneralContent\", \"Other_GeneralContent_Player2.Name\")"
+      },
+      "3": {
+        "CustomizePlayerName": "LOCTABLE(\"/Game/StringTable/Localization/Other/GeneralContent.GeneralContent\", \"Other_GeneralContent_Player3.Name\")"
+      },
+      "4": {
+        "CustomizePlayerName": "LOCTABLE(\"/Game/StringTable/Localization/Other/GeneralContent.GeneralContent\", \"Other_GeneralContent_Player4.Name\")"
+      },
+      "5": {
+        "CustomizePlayerName": "LOCTABLE(\"/Game/StringTable/Localization/Other/GeneralContent.GeneralContent\", \"Other_GeneralContent_Player5.Name\")"
+      },
+      "6": {
+        "CustomizePlayerName": "LOCTABLE(\"/Game/StringTable/Localization/Other/GeneralContent.GeneralContent\", \"Other_GeneralContent_Player6.Name\")"
+      },
+      "7": {
+        "CustomizePlayerName": "LOCTABLE(\"/Game/StringTable/Localization/Other/GeneralContent.GeneralContent\", \"Other_GeneralContent_Player7.Name\")"
+      },
+      "8": {
+        "CustomizePlayerName": "LOCTABLE(\"/Game/StringTable/Localization/Other/GeneralContent.GeneralContent\", \"Other_GeneralContent_Player8.Name\")"
+      },
+      "9": {
+        "CustomizePlayerName": "LOCTABLE(\"/Game/StringTable/Localization/Other/GeneralContent.GeneralContent\", \"Other_GeneralContent_Player9.Name\")"
+      },
+      "10": {
+        "CustomizePlayerName": "LOCTABLE(\"/Game/StringTable/Localization/Other/GeneralContent.GeneralContent\", \"Other_GeneralContent_Player10.Name\")"
+      }
+    }
+  }
+]

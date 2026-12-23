@@ -1,0 +1,205 @@
+[
+  {
+    "Type": "CompositeDataTable",
+    "Name": "DT_SpaceSuitSkinDefinition",
+    "Class": "UScriptClass'CompositeDataTable'",
+    "Properties": {
+      "RowStruct": {
+        "ObjectName": "ScriptStruct'PBCharacterSuiteDefinitionRow'",
+        "ObjectPath": "/Script/ProjectBoundary"
+      }
+    },
+    "Rows": {
+      "PEACE_ORIGINAL": {
+        "SpaceSuitSkin1P": "/Game/GameData/SkinDataAsset/SpaceSuitSkin/Characters/Sergey/Original/DA_Skin_Mesh_Sergey_Original_1P.DA_Skin_Mesh_Sergey_Original_1P",
+        "SpaceSuitSkin3P": "/Game/GameData/SkinDataAsset/SpaceSuitSkin/Characters/Sergey/Original/DA_Skin_Mesh_Sergey_Original_3P.DA_Skin_Mesh_Sergey_Original_3P",
+        "SpaceSuitSkinPaintingIDArray": "(\"PEACE_ORIGINAL_PTOriginal\",\"PEACE_ORIGINAL_PTDune\",\"PEACE_ORIGINAL_PTFrozenForest\",\"PEACE_ORIGINAL_PTFloatingIce\",\"PEACE_ORIGINAL_PTFlecktarn\",\"PEACE_ORIGINAL_PTBPGreyBlue\",\"PEACE_ORIGINAL_PTPrism\",\"PEACE_ORIGINAL_PTDartFrogRed\",\"PEACE_ORIGINAL_PTMarbleMoonGrey\",\"PEACE_ORIGINAL_PTMarbleGreen\",\"PEACE_ORIGINAL_PTBPYellow\",\"PEACE_ORIGINAL_PTBPOrange\",\"PEACE_ORIGINAL_PTBPPink\",\"PEACE_ORIGINAL_PTElectroRed\",\"PEACE_ORIGINAL_PTBool\",\"PEACE_ORIGINAL_PTMarine\",\"PEACE_ORIGINAL_PTTerra\",\"PEACE_ORIGINAL_PTMetalCopper\",\"PEACE_ORIGINAL_PTMetalSilver\",\"PEACE_ORIGINAL_PTMetalGold\",\"PEACE_ORIGINAL_PTTwitch\")"
+      },
+      "PROBE_ORIGINAL": {
+        "SpaceSuitSkin1P": "/Game/GameData/SkinDataAsset/SpaceSuitSkin/Characters/Garand/Original/DA_Skin_Mesh_Garand_Original_1P.DA_Skin_Mesh_Garand_Original_1P",
+        "SpaceSuitSkin3P": "/Game/GameData/SkinDataAsset/SpaceSuitSkin/Characters/Garand/Original/DA_Skin_Mesh_Garand_Original_3P.DA_Skin_Mesh_Garand_Original_3P",
+        "SpaceSuitSkinPaintingIDArray": "(\"PROBE_ORIGINAL_PTOriginal\",\"PROBE_ORIGINAL_PTDune\",\"PROBE_ORIGINAL_PTFrozenForest\",\"PROBE_ORIGINAL_PTFloatingIce\",\"PROBE_ORIGINAL_PTFlecktarn\",\"PROBE_ORIGINAL_PTBPGreyBlue\",\"PROBE_ORIGINAL_PTPrism\",\"PROBE_ORIGINAL_PTDartFrogRed\",\"PROBE_ORIGINAL_PTMarbleMoonGrey\",\"PROBE_ORIGINAL_PTMarbleGreen\",\"PROBE_ORIGINAL_PTBPYellow\",\"PROBE_ORIGINAL_PTBPOrange\",\"PROBE_ORIGINAL_PTBPPink\",\"PROBE_ORIGINAL_PTElectroRed\",\"PROBE_ORIGINAL_PTBool\",\"PROBE_ORIGINAL_PTMarine\",\"PROBE_ORIGINAL_PTTerra\",\"PROBE_ORIGINAL_PTMetalCopper\",\"PROBE_ORIGINAL_PTMetalSilver\",\"PROBE_ORIGINAL_PTMetalGold\",\"PROBE_ORIGINAL_PTTwitch\")"
+      },
+      "SNIPER_ORIGINAL": {
+        "SpaceSuitSkin1P": "/Game/GameData/SkinDataAsset/SpaceSuitSkin/Characters/Yang/Original/DA_Skin_Mesh_Yang_Original_1P.DA_Skin_Mesh_Yang_Original_1P",
+        "SpaceSuitSkin3P": "/Game/GameData/SkinDataAsset/SpaceSuitSkin/Characters/Yang/Original/DA_Skin_Mesh_Yang_Original_3P.DA_Skin_Mesh_Yang_Original_3P",
+        "SpaceSuitSkinPaintingIDArray": "(\"SNIPER_ORIGINAL_PTOriginal\",\"SNIPER_ORIGINAL_PTDune\",\"SNIPER_ORIGINAL_PTFrozenForest\",\"SNIPER_ORIGINAL_PTFloatingIce\",\"SNIPER_ORIGINAL_PTFlecktarn\",\"SNIPER_ORIGINAL_PTBPGreyBlue\",\"SNIPER_ORIGINAL_PTPrism\",\"SNIPER_ORIGINAL_PTDartFrogRed\",\"SNIPER_ORIGINAL_PTMarbleMoonGrey\",\"SNIPER_ORIGINAL_PTMarbleGreen\",\"SNIPER_ORIGINAL_PTBPYellow\",\"SNIPER_ORIGINAL_PTBPOrange\",\"SNIPER_ORIGINAL_PTBPPink\",\"SNIPER_ORIGINAL_PTElectroRed\",\"SNIPER_ORIGINAL_PTBool\",\"SNIPER_ORIGINAL_PTMarine\",\"SNIPER_ORIGINAL_PTTerra\",\"SNIPER_ORIGINAL_PTMetalCopper\",\"SNIPER_ORIGINAL_PTMetalSilver\",\"SNIPER_ORIGINAL_PTMetalGold\",\"SNIPER_ORIGINAL_PTTwitch\")"
+      },
+      "FORT_ORIGINAL": {
+        "SpaceSuitSkin1P": "/Game/GameData/SkinDataAsset/SpaceSuitSkin/Characters/Alexandra/Original/DA_Skin_Mesh_Alexandra_Original_1P.DA_Skin_Mesh_Alexandra_Original_1P",
+        "SpaceSuitSkin3P": "/Game/GameData/SkinDataAsset/SpaceSuitSkin/Characters/Alexandra/Original/DA_Skin_Mesh_Alexandra_Original_3P.DA_Skin_Mesh_Alexandra_Original_3P",
+        "SpaceSuitSkinPaintingIDArray": "(\"FORT_ORIGINAL_PTOriginal\",\"FORT_ORIGINAL_PTDune\",\"FORT_ORIGINAL_PTFrozenForest\",\"FORT_ORIGINAL_PTFloatingIce\",\"FORT_ORIGINAL_PTFlecktarn\",\"FORT_ORIGINAL_PTBPGreyBlue\",\"FORT_ORIGINAL_PTPrism\",\"FORT_ORIGINAL_PTDartFrogRed\",\"FORT_ORIGINAL_PTMarbleMoonGrey\",\"FORT_ORIGINAL_PTMarbleGreen\",\"FORT_ORIGINAL_PTBPYellow\",\"FORT_ORIGINAL_PTBPOrange\",\"FORT_ORIGINAL_PTBPPink\",\"FORT_ORIGINAL_PTElectroRed\",\"FORT_ORIGINAL_PTBool\",\"FORT_ORIGINAL_PTMarine\",\"FORT_ORIGINAL_PTTerra\",\"FORT_ORIGINAL_PTMetalCopper\",\"FORT_ORIGINAL_PTMetalSilver\",\"FORT_ORIGINAL_PTMetalGold\",\"FORT_ORIGINAL_PTTwitch\")"
+      },
+      "SPIKE_ORIGINAL": {
+        "SpaceSuitSkin1P": "/Game/GameData/SkinDataAsset/SpaceSuitSkin/Characters/YaoEr/Original/DA_Skin_Mesh_YaoEr_Original_1P.DA_Skin_Mesh_YaoEr_Original_1P",
+        "SpaceSuitSkin3P": "/Game/GameData/SkinDataAsset/SpaceSuitSkin/Characters/YaoEr/Original/DA_Skin_Mesh_YaoEr_Original_3P.DA_Skin_Mesh_YaoEr_Original_3P",
+        "SpaceSuitSkinPaintingIDArray": "(\"SPIKE_ORIGINAL_PTOriginal\",\"SPIKE_ORIGINAL_PTDune\",\"SPIKE_ORIGINAL_PTFrozenForest\",\"SPIKE_ORIGINAL_PTFloatingIce\",\"SPIKE_ORIGINAL_PTFlecktarn\",\"SPIKE_ORIGINAL_PTBPGreyBlue\",\"SPIKE_ORIGINAL_PTPrism\",\"SPIKE_ORIGINAL_PTDartFrogRed\",\"SPIKE_ORIGINAL_PTMarbleMoonGrey\",\"SPIKE_ORIGINAL_PTMarbleGreen\",\"SPIKE_ORIGINAL_PTBPYellow\",\"SPIKE_ORIGINAL_PTBPOrange\",\"SPIKE_ORIGINAL_PTBPPink\",\"SPIKE_ORIGINAL_PTElectroRed\",\"SPIKE_ORIGINAL_PTBool\",\"SPIKE_ORIGINAL_PTMarine\",\"SPIKE_ORIGINAL_PTTerra\",\"SPIKE_ORIGINAL_PTMetalCopper\",\"SPIKE_ORIGINAL_PTMetalSilver\",\"SPIKE_ORIGINAL_PTMetalGold\",\"SPIKE_ORIGINAL_PTTwitch\")"
+      },
+      "FIXER_ORIGINAL": {
+        "SpaceSuitSkin1P": "/Game/GameData/SkinDataAsset/SpaceSuitSkin/Characters/YaoYi/Original/DA_Skin_Mesh_YaoYi_Original_1P.DA_Skin_Mesh_YaoYi_Original_1P",
+        "SpaceSuitSkin3P": "/Game/GameData/SkinDataAsset/SpaceSuitSkin/Characters/YaoYi/Original/DA_Skin_Mesh_YaoYi_Original_3P.DA_Skin_Mesh_YaoYi_Original_3P",
+        "SpaceSuitSkinPaintingIDArray": "(\"FIXER_ORIGINAL_PTOriginal\",\"FIXER_ORIGINAL_PTDune\",\"FIXER_ORIGINAL_PTFrozenForest\",\"FIXER_ORIGINAL_PTFloatingIce\",\"FIXER_ORIGINAL_PTFlecktarn\",\"FIXER_ORIGINAL_PTBPGreyBlue\",\"FIXER_ORIGINAL_PTPrism\",\"FIXER_ORIGINAL_PTDartFrogRed\",\"FIXER_ORIGINAL_PTMarbleMoonGrey\",\"FIXER_ORIGINAL_PTMarbleGreen\",\"FIXER_ORIGINAL_PTBPYellow\",\"FIXER_ORIGINAL_PTBPOrange\",\"FIXER_ORIGINAL_PTBPPink\",\"FIXER_ORIGINAL_PTElectroRed\",\"FIXER_ORIGINAL_PTBool\",\"FIXER_ORIGINAL_PTMarine\",\"FIXER_ORIGINAL_PTTerra\",\"FIXER_ORIGINAL_PTMetalCopper\",\"FIXER_ORIGINAL_PTMetalSilver\",\"FIXER_ORIGINAL_PTMetalGold\",\"FIXER_ORIGINAL_PTTwitch\")"
+      },
+      "PEACE_TIGER": {
+        "SpaceSuitSkin1P": "/Game/GameData/SkinDataAsset/SpaceSuitSkin/Characters/Sergey/CollectorSkinTiger/DA_Skin_Mat_Sergey_CollectorSkinTiger_1P.DA_Skin_Mat_Sergey_CollectorSkinTiger_1P",
+        "SpaceSuitSkin3P": "/Game/GameData/SkinDataAsset/SpaceSuitSkin/Characters/Sergey/CollectorSkinTiger/DA_Skin_Mat_Sergey_CollectorSkinTiger_3P.DA_Skin_Mat_Sergey_CollectorSkinTiger_3P",
+        "SpaceSuitSkinPaintingIDArray": "(\"PEACE_TIGER_PTTigerSergeyev\")"
+      },
+      "PEACE_ORLAN": {
+        "SpaceSuitSkin1P": "/Game/GameData/SkinDataAsset/SpaceSuitSkin/Characters/Sergey/CollectorSkinOrlan/DA_Skin_Mat_Sergey_CollectorSkinOrlan_1P.DA_Skin_Mat_Sergey_CollectorSkinOrlan_1P",
+        "SpaceSuitSkin3P": "/Game/GameData/SkinDataAsset/SpaceSuitSkin/Characters/Sergey/CollectorSkinOrlan/DA_Skin_Mat_Sergey_CollectorSkinOrlan_3P.DA_Skin_Mat_Sergey_CollectorSkinOrlan_3P",
+        "SpaceSuitSkinPaintingIDArray": "(\"PEACE_ORLAN_PTOrlan\")"
+      },
+      "FORT_TIGER": {
+        "SpaceSuitSkin1P": "/Game/GameData/SkinDataAsset/SpaceSuitSkin/Characters/Alexandra/CollectorSkinTiger/DA_Skin_Mat_Alexandra_CollectorSkinTiger_1P.DA_Skin_Mat_Alexandra_CollectorSkinTiger_1P",
+        "SpaceSuitSkin3P": "/Game/GameData/SkinDataAsset/SpaceSuitSkin/Characters/Alexandra/CollectorSkinTiger/DA_Skin_Mat_Alexandra_CollectorSkinTiger_3P.DA_Skin_Mat_Alexandra_CollectorSkinTiger_3P",
+        "SpaceSuitSkinPaintingIDArray": "(\"FORT_TIGER_PTTigerAlexandra\")"
+      },
+      "FORT_PINK": {
+        "SpaceSuitSkin1P": "/Game/GameData/SkinDataAsset/SpaceSuitSkin/Characters/Alexandra/CollectorSkinSweetPink/DA_Skin_Mat_Alexandra_CollectorSkinSweetPink_1P.DA_Skin_Mat_Alexandra_CollectorSkinSweetPink_1P",
+        "SpaceSuitSkin3P": "/Game/GameData/SkinDataAsset/SpaceSuitSkin/Characters/Alexandra/CollectorSkinSweetPink/DA_Skin_Mat_Alexandra_CollectorSkinSweetPink_3P.DA_Skin_Mat_Alexandra_CollectorSkinSweetPink_3P",
+        "SpaceSuitSkinPaintingIDArray": "(\"FORT_PINK_PTPinkSweet\")"
+      },
+      "SPIKE_TIGER": {
+        "SpaceSuitSkin1P": "/Game/GameData/SkinDataAsset/SpaceSuitSkin/Characters/YaoEr/CollectorSkinYearTiger_W/DA_Skin_Mat_YaoEr_CollectorSkinYearTiger_W_1P.DA_Skin_Mat_YaoEr_CollectorSkinYearTiger_W_1P",
+        "SpaceSuitSkin3P": "/Game/GameData/SkinDataAsset/SpaceSuitSkin/Characters/YaoEr/CollectorSkinYearTiger_W/DA_Skin_Mat_YaoEr_CollectorSkinYearTiger_W_3P.DA_Skin_Mat_YaoEr_CollectorSkinYearTiger_W_3P",
+        "SpaceSuitSkinPaintingIDArray": "(\"SPIKE_TIGER_PTTigerYaoEr\")"
+      },
+      "SPIKE_SPIDER": {
+        "SpaceSuitSkin1P": "/Game/GameData/SkinDataAsset/SpaceSuitSkin/Characters/YaoEr/CollectorSkinSpider/DA_Skin_Mat_YaoEr_CollectorSkinSpider_1P.DA_Skin_Mat_YaoEr_CollectorSkinSpider_1P",
+        "SpaceSuitSkin3P": "/Game/GameData/SkinDataAsset/SpaceSuitSkin/Characters/YaoEr/CollectorSkinSpider/DA_Skin_Mat_YaoEr_CollectorSkinSpider_3P.DA_Skin_Mat_YaoEr_CollectorSkinSpider_3P",
+        "SpaceSuitSkinPaintingIDArray": "(\"SPIKE_SPIDER_PTSpider\")"
+      },
+      "FORT_ENGINEERY": {
+        "SpaceSuitSkin1P": "/Game/GameData/SkinDataAsset/SpaceSuitSkin/Characters/Alexandra/MasterSkinEngineer_Y/DA_Skin_Mesh_Alexandra_MasterSkinEngineer_Y_1P.DA_Skin_Mesh_Alexandra_MasterSkinEngineer_Y_1P",
+        "SpaceSuitSkin3P": "/Game/GameData/SkinDataAsset/SpaceSuitSkin/Characters/Alexandra/MasterSkinEngineer_Y/DA_Skin_Mesh_Alexandra_MasterSkinEngineer_Y_3P.DA_Skin_Mesh_Alexandra_MasterSkinEngineer_Y_3P",
+        "SpaceSuitSkinPaintingIDArray": "(\"FORT_ENGINEER_PTEngineerYellow\")"
+      },
+      "FORT_ENGINEERB": {
+        "SpaceSuitSkin1P": "/Game/GameData/SkinDataAsset/SpaceSuitSkin/Characters/Alexandra/MasterSkinEngineer_B/DA_Skin_Mesh_Alexandra_MasterSkinEngineer_B_1P.DA_Skin_Mesh_Alexandra_MasterSkinEngineer_B_1P",
+        "SpaceSuitSkin3P": "/Game/GameData/SkinDataAsset/SpaceSuitSkin/Characters/Alexandra/MasterSkinEngineer_B/DA_Skin_Mesh_Alexandra_MasterSkinEngineer_B_3P.DA_Skin_Mesh_Alexandra_MasterSkinEngineer_B_3P",
+        "SpaceSuitSkinPaintingIDArray": "(\"FORT_ENGINEER_PTEngineerBlue\")"
+      },
+      "FORT_NOENTRY": {
+        "SpaceSuitSkin1P": "/Game/GameData/SkinDataAsset/SpaceSuitSkin/Characters/Alexandra/CollectorSkinNoEntry/DA_Skin_Mat_Alexandra_CollectorSkinNoEntry_1P.DA_Skin_Mat_Alexandra_CollectorSkinNoEntry_1P",
+        "SpaceSuitSkin3P": "/Game/GameData/SkinDataAsset/SpaceSuitSkin/Characters/Alexandra/CollectorSkinNoEntry/DA_Skin_Mat_Alexandra_CollectorSkinNoEntry_3P.DA_Skin_Mat_Alexandra_CollectorSkinNoEntry_3P",
+        "SpaceSuitSkinPaintingIDArray": "(\"FORT_NOENTRY_PTNoEntry\")"
+      },
+      "SNIPER_GHILLIEGREEN": {
+        "SpaceSuitSkin1P": "/Game/GameData/SkinDataAsset/SpaceSuitSkin/Characters/Yang/MasterSkinGhillie_G/DA_Skin_Mesh_Yang_MasterSkinGhillie_G_1P.DA_Skin_Mesh_Yang_MasterSkinGhillie_G_1P",
+        "SpaceSuitSkin3P": "/Game/GameData/SkinDataAsset/SpaceSuitSkin/Characters/Yang/MasterSkinGhillie_G/DA_Skin_Mesh_Yang_MasterSkinGhillie_G_3P.DA_Skin_Mesh_Yang_MasterSkinGhillie_G_3P",
+        "SpaceSuitSkinPaintingIDArray": "(\"SNIPER_GHILLIE_PTGhillieGreen\")"
+      },
+      "SNIPER_GHILLIESILVER": {
+        "SpaceSuitSkin1P": "/Game/GameData/SkinDataAsset/SpaceSuitSkin/Characters/Yang/MasterSkinGhillie_S/DA_Skin_Mesh_Yang_MasterSkinGhillie_S_1P.DA_Skin_Mesh_Yang_MasterSkinGhillie_S_1P",
+        "SpaceSuitSkin3P": "/Game/GameData/SkinDataAsset/SpaceSuitSkin/Characters/Yang/MasterSkinGhillie_S/DA_Skin_Mesh_Yang_MasterSkinGhillie_S_3P.DA_Skin_Mesh_Yang_MasterSkinGhillie_S_3P",
+        "SpaceSuitSkinPaintingIDArray": "(\"SNIPER_GHILLIE_PTGhillieSilver\")"
+      },
+      "SNIPER_AMD": {
+        "SpaceSuitSkin1P": "/Game/GameData/SkinDataAsset/SpaceSuitSkin/Characters/Yang/CollectorSkinClct_Leeway_AMD/DA_Skin_Mat_Yang_CollectorSkinClct_Leeway_AMD_1P.DA_Skin_Mat_Yang_CollectorSkinClct_Leeway_AMD_1P",
+        "SpaceSuitSkin3P": "/Game/GameData/SkinDataAsset/SpaceSuitSkin/Characters/Yang/CollectorSkinClct_Leeway_AMD/DA_Skin_Mat_Yang_CollectorSkinClct_Leeway_AMD_3P.DA_Skin_Mat_Yang_CollectorSkinClct_Leeway_AMD_3P",
+        "SpaceSuitSkinPaintingIDArray": "(\"SNIPER_AMD_PTAMD\")"
+      },
+      "FIXER_TIGER": {
+        "SpaceSuitSkin1P": "/Game/GameData/SkinDataAsset/SpaceSuitSkin/Characters/YaoYi/CollectorSkinYearTiger/DA_Skin_Mat_YaoYi_CollectorSkinYearTiger_1P.DA_Skin_Mat_YaoYi_CollectorSkinYearTiger_1P",
+        "SpaceSuitSkin3P": "/Game/GameData/SkinDataAsset/SpaceSuitSkin/Characters/YaoYi/CollectorSkinYearTiger/DA_Skin_Mat_YaoYi_CollectorSkinYearTiger_3P.DA_Skin_Mat_YaoYi_CollectorSkinYearTiger_3P",
+        "SpaceSuitSkinPaintingIDArray": "(\"FIXER_TIGER_PTTigerYaoYi\")"
+      },
+      "PROBE_CCTDESERT": {
+        "SpaceSuitSkin1P": "/Game/GameData/SkinDataAsset/SpaceSuitSkin/Characters/Garand/MasterSkinCCT_D/DA_Skin_Mesh_Garand_MasterSkinCCT_D_1P.DA_Skin_Mesh_Garand_MasterSkinCCT_D_1P",
+        "SpaceSuitSkin3P": "/Game/GameData/SkinDataAsset/SpaceSuitSkin/Characters/Garand/MasterSkinCCT_D/DA_Skin_Mesh_Garand_MasterSkinCCT_D_3P.DA_Skin_Mesh_Garand_MasterSkinCCT_D_3P",
+        "SpaceSuitSkinPaintingIDArray": "(\"PROBE_CCT_PTCCTDesert\")"
+      },
+      "PROBE_CCTGREEN": {
+        "SpaceSuitSkin1P": "/Game/GameData/SkinDataAsset/SpaceSuitSkin/Characters/Garand/MasterSkinCCT_G/DA_Skin_Mesh_Garand_MasterSkinCCT_G_1P.DA_Skin_Mesh_Garand_MasterSkinCCT_G_1P",
+        "SpaceSuitSkin3P": "/Game/GameData/SkinDataAsset/SpaceSuitSkin/Characters/Garand/MasterSkinCCT_G/DA_Skin_Mesh_Garand_MasterSkinCCT_G_3P.DA_Skin_Mesh_Garand_MasterSkinCCT_G_3P",
+        "SpaceSuitSkinPaintingIDArray": "(\"PROBE_CCT_PTCCTGreen\")"
+      },
+      "PEACE_EXILEBLUE": {
+        "SpaceSuitSkin1P": "/Game/GameData/SkinDataAsset/SpaceSuitSkin/Characters/Sergey/MasterSkinExile_B/DA_Skin_Mesh_Sergey_MasterSkinExile_B_1P.DA_Skin_Mesh_Sergey_MasterSkinExile_B_1P",
+        "SpaceSuitSkin3P": "/Game/GameData/SkinDataAsset/SpaceSuitSkin/Characters/Sergey/MasterSkinExile_B/DA_Skin_Mesh_Sergey_MasterSkinExile_B_3P.DA_Skin_Mesh_Sergey_MasterSkinExile_B_3P",
+        "SpaceSuitSkinPaintingIDArray": "(\"PEACE_EXILE_PTExileBlue\")"
+      },
+      "PEACE_EXILEPURPLE": {
+        "SpaceSuitSkin1P": "/Game/GameData/SkinDataAsset/SpaceSuitSkin/Characters/Sergey/MasterSkinExile_P/DA_Skin_Mesh_Sergey_MasterSkinExile_P_1P.DA_Skin_Mesh_Sergey_MasterSkinExile_P_1P",
+        "SpaceSuitSkin3P": "/Game/GameData/SkinDataAsset/SpaceSuitSkin/Characters/Sergey/MasterSkinExile_P/DA_Skin_Mesh_Sergey_MasterSkinExile_P_3P.DA_Skin_Mesh_Sergey_MasterSkinExile_P_3P",
+        "SpaceSuitSkinPaintingIDArray": "(\"PEACE_EXILE_PTExilePurple\")"
+      },
+      "SPIKE_STALKERBLUE": {
+        "SpaceSuitSkin1P": "/Game/GameData/SkinDataAsset/SpaceSuitSkin/Characters/YaoEr/MasterSkinStalker_B/DA_Skin_Mesh_YaoEr_MasterSkinStalker_B_1P.DA_Skin_Mesh_YaoEr_MasterSkinStalker_B_1P",
+        "SpaceSuitSkin3P": "/Game/GameData/SkinDataAsset/SpaceSuitSkin/Characters/YaoEr/MasterSkinStalker_B/DA_Skin_Mesh_YaoEr_MasterSkinStalker_B_3P.DA_Skin_Mesh_YaoEr_MasterSkinStalker_B_3P",
+        "SpaceSuitSkinPaintingIDArray": "(\"SPIKE_STALKER_PTStalkerBlue\")"
+      },
+      "SPIKE_STALKERGREEN": {
+        "SpaceSuitSkin1P": "/Game/GameData/SkinDataAsset/SpaceSuitSkin/Characters/YaoEr/MasterSkinStalker_G/DA_Skin_Mesh_YaoEr_MasterSkinStalker_G_1P.DA_Skin_Mesh_YaoEr_MasterSkinStalker_G_1P",
+        "SpaceSuitSkin3P": "/Game/GameData/SkinDataAsset/SpaceSuitSkin/Characters/YaoEr/MasterSkinStalker_G/DA_Skin_Mesh_YaoEr_MasterSkinStalker_G_3P.DA_Skin_Mesh_YaoEr_MasterSkinStalker_G_3P",
+        "SpaceSuitSkinPaintingIDArray": "(\"SPIKE_STALKER_PTStalkerGreen\")"
+      },
+      "FIXER_SCIENTISTGREEN": {
+        "SpaceSuitSkin1P": "/Game/GameData/SkinDataAsset/SpaceSuitSkin/Characters/YaoYi/MasterSkinScientist_G/DA_Skin_Mesh_YaoYi_MasterSkinScientist_G_1P.DA_Skin_Mesh_YaoYi_MasterSkinScientist_G_1P",
+        "SpaceSuitSkin3P": "/Game/GameData/SkinDataAsset/SpaceSuitSkin/Characters/YaoYi/MasterSkinScientist_G/DA_Skin_Mesh_YaoYi_MasterSkinScientist_G_3P.DA_Skin_Mesh_YaoYi_MasterSkinScientist_G_3P",
+        "SpaceSuitSkinPaintingIDArray": "(\"FIXER_SCIENTIST_PTScientistGreen\")"
+      },
+      "FIXER_SCIENTISTWHITE": {
+        "SpaceSuitSkin1P": "/Game/GameData/SkinDataAsset/SpaceSuitSkin/Characters/YaoYi/MasterSkinScientist_W/DA_Skin_Mesh_YaoYi_MasterSkinScientist_W_1P.DA_Skin_Mesh_YaoYi_MasterSkinScientist_W_1P",
+        "SpaceSuitSkin3P": "/Game/GameData/SkinDataAsset/SpaceSuitSkin/Characters/YaoYi/MasterSkinScientist_W/DA_Skin_Mesh_YaoYi_MasterSkinScientist_W_3P.DA_Skin_Mesh_YaoYi_MasterSkinScientist_W_3P",
+        "SpaceSuitSkinPaintingIDArray": "(\"FIXER_SCIENTIST_PTScientistWhite\")"
+      },
+      "PROBE_PATRIOT": {
+        "SpaceSuitSkin1P": "/Game/GameData/SkinDataAsset/SpaceSuitSkin/Characters/Garand/CollectorSkinPatriot/DA_Skin_Mat_Garand_CollectorSkinPatriot_1P.DA_Skin_Mat_Garand_CollectorSkinPatriot_1P",
+        "SpaceSuitSkin3P": "/Game/GameData/SkinDataAsset/SpaceSuitSkin/Characters/Garand/CollectorSkinPatriot/DA_Skin_Mat_Garand_CollectorSkinPatriot_3P.DA_Skin_Mat_Garand_CollectorSkinPatriot_3P",
+        "SpaceSuitSkinPaintingIDArray": "(\"PROBE_PATRIOT_PTPatriot\")"
+      },
+      "SNIPER_REDDRAGON": {
+        "SpaceSuitSkin1P": "/Game/GameData/SkinDataAsset/SpaceSuitSkin/Characters/Yang/CollectorSkinRedDragon/DA_Skin_Mat_Yang_CollectorSkinRedDragon_1P.DA_Skin_Mat_Yang_CollectorSkinRedDragon_1P",
+        "SpaceSuitSkin3P": "/Game/GameData/SkinDataAsset/SpaceSuitSkin/Characters/Yang/CollectorSkinRedDragon/DA_Skin_Mat_Yang_CollectorSkinRedDragon_3P.DA_Skin_Mat_Yang_CollectorSkinRedDragon_3P",
+        "SpaceSuitSkinPaintingIDArray": "(\"SNIPER_REDDRAGON_PTRedDragon\")"
+      },
+      "FIXER_RESCUE": {
+        "SpaceSuitSkin1P": "/Game/GameData/SkinDataAsset/SpaceSuitSkin/Characters/YaoYi/CollectorSkinRescueTeam/DA_Skin_Mat_YaoYi_CollectorSkinRescueTeam_1P.DA_Skin_Mat_YaoYi_CollectorSkinRescueTeam_1P",
+        "SpaceSuitSkin3P": "/Game/GameData/SkinDataAsset/SpaceSuitSkin/Characters/YaoYi/CollectorSkinRescueTeam/DA_Skin_Mat_YaoYi_CollectorSkinRescueTeam_3P.DA_Skin_Mat_YaoYi_CollectorSkinRescueTeam_3P",
+        "SpaceSuitSkinPaintingIDArray": "(\"FIXER_RESCUE_PTRescue\")"
+      },
+      "FORT_PAYLOAD": {
+        "SpaceSuitSkin1P": "/Game/GameData/SkinDataAsset/SpaceSuitSkin/Characters/Alexandra/CollectorSkinPayLoadTest/DA_Skin_Mat_Alexandra_CollectorSkinPayLoadTest_1P.DA_Skin_Mat_Alexandra_CollectorSkinPayLoadTest_1P",
+        "SpaceSuitSkin3P": "/Game/GameData/SkinDataAsset/SpaceSuitSkin/Characters/Alexandra/CollectorSkinPayLoadTest/DA_Skin_Mat_Alexandra_CollectorSkinPayLoadTest_3P.DA_Skin_Mat_Alexandra_CollectorSkinPayLoadTest_3P",
+        "SpaceSuitSkinPaintingIDArray": "(\"FORT_PAYLOAD_PTPayload\")"
+      },
+      "PROBE_GRAYBOX": {
+        "SpaceSuitSkin1P": "/Game/GameData/SkinDataAsset/SpaceSuitSkin/Characters/Garand/CollectorSkinGrayBoxTesting/DA_Skin_Mat_Garand_CollectorSkinGrayBoxTesting_1P.DA_Skin_Mat_Garand_CollectorSkinGrayBoxTesting_1P",
+        "SpaceSuitSkin3P": "/Game/GameData/SkinDataAsset/SpaceSuitSkin/Characters/Garand/CollectorSkinGrayBoxTesting/DA_Skin_Mat_Garand_CollectorSkinGrayBoxTesting_3P.DA_Skin_Mat_Garand_CollectorSkinGrayBoxTesting_3P",
+        "SpaceSuitSkinPaintingIDArray": "(\"PROBE_GRAYBOX_PTGrayBox\")"
+      },
+      "PEACE_SOUNDING": {
+        "SpaceSuitSkin1P": "/Game/GameData/SkinDataAsset/SpaceSuitSkin/Characters/Sergey/CollectorSkinSoundingTest/DA_Skin_Mat_Sergey_CollectorSkinSoundingTest_1P.DA_Skin_Mat_Sergey_CollectorSkinSoundingTest_1P",
+        "SpaceSuitSkin3P": "/Game/GameData/SkinDataAsset/SpaceSuitSkin/Characters/Sergey/CollectorSkinSoundingTest/DA_Skin_Mat_Sergey_CollectorSkinSoundingTest_3P.DA_Skin_Mat_Sergey_CollectorSkinSoundingTest_3P",
+        "SpaceSuitSkinPaintingIDArray": "(\"PEACE_SOUNDING_PTSounding\")"
+      },
+      "SNIPER_GRAYBOX": {
+        "SpaceSuitSkin1P": "/Game/GameData/SkinDataAsset/SpaceSuitSkin/Characters/Yang/Original/DA_Skin_Mesh_Yang_Original_1P.DA_Skin_Mesh_Yang_Original_1P",
+        "SpaceSuitSkin3P": "/Game/GameData/SkinDataAsset/SpaceSuitSkin/Characters/Yang/Original/DA_Skin_Mesh_Yang_Original_3P.DA_Skin_Mesh_Yang_Original_3P",
+        "SpaceSuitSkinPaintingIDArray": "(\"SNIPER_GRAYBOX_PTGrayBox\")"
+      },
+      "SPIKE_SOUNDING": {
+        "SpaceSuitSkin1P": "/Game/GameData/SkinDataAsset/SpaceSuitSkin/Characters/YaoEr/CollectorSkinSoundingTest/DA_Skin_Mat_YaoEr_CollectorSkinSoundingTest_1P.DA_Skin_Mat_YaoEr_CollectorSkinSoundingTest_1P",
+        "SpaceSuitSkin3P": "/Game/GameData/SkinDataAsset/SpaceSuitSkin/Characters/YaoEr/CollectorSkinSoundingTest/DA_Skin_Mat_YaoEr_CollectorSkinSoundingTest_3P.DA_Skin_Mat_YaoEr_CollectorSkinSoundingTest_3P",
+        "SpaceSuitSkinPaintingIDArray": "(\"SPIKE_SOUNDING_PTSounding\")"
+      },
+      "FIXER_PAYLOAD": {
+        "SpaceSuitSkin1P": "/Game/GameData/SkinDataAsset/SpaceSuitSkin/Characters/YaoEr/CollectorSkinSoundingTest/DA_Skin_Mat_YaoEr_CollectorSkinSoundingTest_1P.DA_Skin_Mat_YaoEr_CollectorSkinSoundingTest_1P",
+        "SpaceSuitSkin3P": "/Game/GameData/SkinDataAsset/SpaceSuitSkin/Characters/YaoEr/CollectorSkinSoundingTest/DA_Skin_Mat_YaoEr_CollectorSkinSoundingTest_3P.DA_Skin_Mat_YaoEr_CollectorSkinSoundingTest_3P",
+        "SpaceSuitSkinPaintingIDArray": "(\"FIXER_PAYLOAD_PTPayload\")"
+      },
+      "FIXER_DRAGONRED": {
+        "SpaceSuitSkin1P": "/Game/GameData/SkinDataAsset/SpaceSuitSkin/Characters/YaoYi/CollectorSkinYearDragon/DA_Skin_Mat_YaoYi_CollectorSkinYearDragon_1P.DA_Skin_Mat_YaoYi_CollectorSkinYearDragon_1P",
+        "SpaceSuitSkin3P": "/Game/GameData/SkinDataAsset/SpaceSuitSkin/Characters/YaoYi/CollectorSkinYearDragon/DA_Skin_Mat_YaoYi_CollectorSkinYearDragon_3P.DA_Skin_Mat_YaoYi_CollectorSkinYearDragon_3P",
+        "SpaceSuitSkinPaintingIDArray": "(\"FIXER_DRAGONRED_PTDragonFixer\")"
+      },
+      "SPIKE_DRAGONBLUE": {
+        "SpaceSuitSkin1P": "/Game/GameData/SkinDataAsset/SpaceSuitSkin/Characters/YaoEr/CollectorSkinYearDragon/DA_Skin_Mat_YaoEr_CollectorSkinYearDragon_1P.DA_Skin_Mat_YaoEr_CollectorSkinYearDragon_1P",
+        "SpaceSuitSkin3P": "/Game/GameData/SkinDataAsset/SpaceSuitSkin/Characters/YaoEr/CollectorSkinYearDragon/DA_Skin_Mat_YaoEr_CollectorSkinYearDragon_3P.DA_Skin_Mat_YaoEr_CollectorSkinYearDragon_3P",
+        "SpaceSuitSkinPaintingIDArray": "(\"Spike_DRAGONBLUE_PTDragonSpike\")"
+      }
+    }
+  }
+]

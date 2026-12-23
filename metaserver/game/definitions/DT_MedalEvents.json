@@ -1,0 +1,93 @@
+[
+  {
+    "Type": "PBDataTable",
+    "Name": "DT_MedalEvents",
+    "Class": "UScriptClass'PBDataTable'",
+    "Properties": {
+      "RowStruct": {
+        "ObjectName": "ScriptStruct'PBStateMachineEventRow'",
+        "ObjectPath": "/Script/ProjectBoundary"
+      }
+    },
+    "Rows": {
+      "OneShot": {
+        "Description": ""
+      },
+      "Headshot": {
+        "Description": ""
+      },
+      "HelmetHit": {
+        "Description": ""
+      },
+      "DoubleKill": {
+        "Description": ""
+      },
+      "TripleKill": {
+        "Description": ""
+      },
+      "QuadraKill": {
+        "Description": ""
+      },
+      "PantaKill": {
+        "Description": ""
+      },
+      "Sweeper": {
+        "Description": ""
+      },
+      "Dominating": {
+        "Description": ""
+      },
+      "Terminator": {
+        "Description": ""
+      },
+      "Vengeance": {
+        "Description": ""
+      },
+      "KillBack": {
+        "Description": ""
+      },
+      "Saviour": {
+        "Description": ""
+      },
+      "SurgeOn": {
+        "Description": ""
+      },
+      "BackStab": {
+        "Description": ""
+      },
+      "DoubleDown": {
+        "Description": ""
+      },
+      "LongShot": {
+        "Description": ""
+      },
+      "CloseIn": {
+        "Description": ""
+      },
+      "GotchaFinally": {
+        "Description": ""
+      },
+      "BuriedWithMe": {
+        "Description": ""
+      },
+      "CloseCall": {
+        "Description": ""
+      },
+      "EMPControll": {
+        "Description": ""
+      },
+      "ComeBack": {
+        "Description": ""
+      },
+      "BonVoyage": {
+        "Description": ""
+      },
+      "MarkAssist": {
+        "Description": ""
+      },
+      "KillAssist": {
+        "Description": ""
+      }
+    }
+  }
+]

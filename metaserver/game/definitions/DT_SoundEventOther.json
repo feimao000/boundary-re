@@ -1,0 +1,1319 @@
+[
+  {
+    "Type": "DataTable",
+    "Name": "DT_SoundEventOther",
+    "Class": "UScriptClass'DataTable'",
+    "Properties": {
+      "RowStruct": {
+        "ObjectName": "ScriptStruct'PBSoundEventOther'",
+        "ObjectPath": "/Script/ProjectBoundary"
+      }
+    },
+    "Rows": {
+      "Commander_ModeBeginElimination": {
+        "GameModePriority_Quick": "90",
+        "GameModePriority_Slow": "90",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Commander_ModeBeginTDM": {
+        "GameModePriority_Quick": "90",
+        "GameModePriority_Slow": "90",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Commander_ModeBeginDomination": {
+        "GameModePriority_Quick": "90",
+        "GameModePriority_Slow": "90",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Commander_ModeBeginSkirmish": {
+        "GameModePriority_Quick": "90",
+        "GameModePriority_Slow": "90",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Commander_LosingAPoint": {
+        "GameModePriority_Quick": "90",
+        "GameModePriority_Slow": "90",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Commander_LosingBPoint": {
+        "GameModePriority_Quick": "90",
+        "GameModePriority_Slow": "90",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Commander_LosingCPoint": {
+        "GameModePriority_Quick": "90",
+        "GameModePriority_Slow": "90",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Commander_TakingAPoint": {
+        "GameModePriority_Quick": "90",
+        "GameModePriority_Slow": "90",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Commander_TakingBPoint": {
+        "GameModePriority_Quick": "90",
+        "GameModePriority_Slow": "90",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Commander_TakingCPoint": {
+        "GameModePriority_Quick": "90",
+        "GameModePriority_Slow": "90",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Commander_LostAPoint": {
+        "GameModePriority_Quick": "90",
+        "GameModePriority_Slow": "90",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Commander_LostBPoint": {
+        "GameModePriority_Quick": "90",
+        "GameModePriority_Slow": "90",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Commander_LostCPoint": {
+        "GameModePriority_Quick": "90",
+        "GameModePriority_Slow": "90",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Commander_TookAPoint": {
+        "GameModePriority_Quick": "90",
+        "GameModePriority_Slow": "90",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Commander_TookBPoint": {
+        "GameModePriority_Quick": "90",
+        "GameModePriority_Slow": "90",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Commander_TookCPoint": {
+        "GameModePriority_Quick": "90",
+        "GameModePriority_Slow": "90",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Commander_AllPointTook": {
+        "GameModePriority_Quick": "90",
+        "GameModePriority_Slow": "90",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Commander_AllPointLost": {
+        "GameModePriority_Quick": "90",
+        "GameModePriority_Slow": "90",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Commander_PointIsStalemating": {
+        "GameModePriority_Quick": "90",
+        "GameModePriority_Slow": "90",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Commander_PointWillAvailableIn30s": {
+        "GameModePriority_Quick": "90",
+        "GameModePriority_Slow": "90",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "3.000000",
+        "SoundType": "Commander"
+      },
+      "Commander_PointIsAvailable": {
+        "GameModePriority_Quick": "90",
+        "GameModePriority_Slow": "90",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Commander_GameFinalDefeat": {
+        "GameModePriority_Quick": "90",
+        "GameModePriority_Slow": "90",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Commander_GameFinalDraw": {
+        "GameModePriority_Quick": "90",
+        "GameModePriority_Slow": "90",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Commander_GameFinalVictory": {
+        "GameModePriority_Quick": "90",
+        "GameModePriority_Slow": "90",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Commander_GameWillWin": {
+        "GameModePriority_Quick": "90",
+        "GameModePriority_Slow": "90",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Commander_GameWillLose": {
+        "GameModePriority_Quick": "90",
+        "GameModePriority_Slow": "90",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Commander_DominWillWin": {
+        "GameModePriority_Quick": "90",
+        "GameModePriority_Slow": "90",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Commander_DominWillLose": {
+        "GameModePriority_Quick": "90",
+        "GameModePriority_Slow": "90",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Commander_ElimOnlySelfAlive": {
+        "GameModePriority_Quick": "90",
+        "GameModePriority_Slow": "90",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Commander_ElimOnlyOneEnemyAlive": {
+        "GameModePriority_Quick": "90",
+        "GameModePriority_Slow": "90",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Commander_ElimOnlyOneEnemyAliveTeamIntact": {
+        "GameModePriority_Quick": "90",
+        "GameModePriority_Slow": "90",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Commander_ElimPlayerNumberWarning": {
+        "GameModePriority_Quick": "90",
+        "GameModePriority_Slow": "90",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Suit_TakingEMP": {
+        "GameModePriority_Quick": "90",
+        "GameModePriority_Slow": "90",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Suit"
+      },
+      "Suit_LockedByEnemy": {
+        "GameModePriority_Quick": "90",
+        "GameModePriority_Slow": "90",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Suit"
+      },
+      "Suit_IntoDeadZoneRemind": {
+        "GameModePriority_Quick": "90",
+        "GameModePriority_Slow": "90",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Suit"
+      },
+      "Suit_IntoDeadZoneWarning": {
+        "GameModePriority_Quick": "90",
+        "GameModePriority_Slow": "90",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Suit"
+      },
+      "Suit_DetectedByUnknownDevice": {
+        "GameModePriority_Quick": "90",
+        "GameModePriority_Slow": "90",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "1.000000",
+        "SoundType": "Suit"
+      },
+      "Suit_LockedByWeapon": {
+        "GameModePriority_Quick": "90",
+        "GameModePriority_Slow": "90",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "1.000000",
+        "SoundType": "Suit"
+      },
+      "Suit_AirPressureLow": {
+        "GameModePriority_Quick": "90",
+        "GameModePriority_Slow": "90",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "1.000000",
+        "SoundType": "Suit"
+      },
+      "Suit_BeHitDown": {
+        "GameModePriority_Quick": "75",
+        "GameModePriority_Slow": "75",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "1.000000",
+        "SoundType": "Commander"
+      },
+      "Tutorial_Movement_Welcome": {
+        "GameModePriority_Quick": "1",
+        "GameModePriority_Slow": "1",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Tutorial_Movement_Task01_Keyboard": {
+        "GameModePriority_Quick": "2",
+        "GameModePriority_Slow": "2",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Tutorial_Movement_Task01_Gamepad": {
+        "GameModePriority_Quick": "2",
+        "GameModePriority_Slow": "2",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Tutorial_Movement_01b": {
+        "GameModePriority_Quick": "3",
+        "GameModePriority_Slow": "3",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Tutorial_Movement_Task02_Keyboard": {
+        "GameModePriority_Quick": "4",
+        "GameModePriority_Slow": "4",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Tutorial_Movement_Task02_Gamepad": {
+        "GameModePriority_Quick": "4",
+        "GameModePriority_Slow": "4",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Tutorial_Movement_Task03_Keyboard": {
+        "GameModePriority_Quick": "5",
+        "GameModePriority_Slow": "5",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Tutorial_Movement_Task03_Sony": {
+        "GameModePriority_Quick": "5",
+        "GameModePriority_Slow": "5",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Tutorial_Movement_Task03_Xbox": {
+        "GameModePriority_Quick": "5",
+        "GameModePriority_Slow": "5",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Tutorial_Movement_Task03_NsPro": {
+        "GameModePriority_Quick": "5",
+        "GameModePriority_Slow": "5",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Tutorial_Movement_Task04_Keyboard": {
+        "GameModePriority_Quick": "6",
+        "GameModePriority_Slow": "6",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Tutorial_Movement_Task04_Gamepad": {
+        "GameModePriority_Quick": "6",
+        "GameModePriority_Slow": "6",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Tutorial_Movement_Task05_Keyboard": {
+        "GameModePriority_Quick": "7",
+        "GameModePriority_Slow": "7",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Tutorial_Movement_Task05_Sony": {
+        "GameModePriority_Quick": "7",
+        "GameModePriority_Slow": "7",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Tutorial_Movement_Task05_Xbox": {
+        "GameModePriority_Quick": "7",
+        "GameModePriority_Slow": "7",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Tutorial_Movement_Task05_NsPro": {
+        "GameModePriority_Quick": "7",
+        "GameModePriority_Slow": "7",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Tutorial_Movement_05b": {
+        "GameModePriority_Quick": "8",
+        "GameModePriority_Slow": "8",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Tutorial_Movement_Task06": {
+        "GameModePriority_Quick": "9",
+        "GameModePriority_Slow": "9",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Tutorial_Movement_Task07_Keyboard": {
+        "GameModePriority_Quick": "10",
+        "GameModePriority_Slow": "10",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Tutorial_Movement_Task07_Gamepad": {
+        "GameModePriority_Quick": "10",
+        "GameModePriority_Slow": "10",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Tutorial_Movement_End": {
+        "GameModePriority_Quick": "11",
+        "GameModePriority_Slow": "11",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Tutorial_Weapon_Welcome": {
+        "GameModePriority_Quick": "1",
+        "GameModePriority_Slow": "1",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Tutorial_Weapon_00b": {
+        "GameModePriority_Quick": "2",
+        "GameModePriority_Slow": "2",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Tutorial_Weapon_Task01_Keyboard": {
+        "GameModePriority_Quick": "3",
+        "GameModePriority_Slow": "3",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Tutorial_Weapon_Task01_Sony": {
+        "GameModePriority_Quick": "3",
+        "GameModePriority_Slow": "3",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Tutorial_Weapon_Task01_Xbox": {
+        "GameModePriority_Quick": "3",
+        "GameModePriority_Slow": "3",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Tutorial_Weapon_Task01_NsPro": {
+        "GameModePriority_Quick": "3",
+        "GameModePriority_Slow": "3",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Tutorial_Weapon_Task02": {
+        "GameModePriority_Quick": "4",
+        "GameModePriority_Slow": "4",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Tutorial_Weapon_Task03_Keyboard": {
+        "GameModePriority_Quick": "5",
+        "GameModePriority_Slow": "5",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Tutorial_Weapon_Task03_Sony": {
+        "GameModePriority_Quick": "5",
+        "GameModePriority_Slow": "5",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Tutorial_Weapon_Task03_Xbox": {
+        "GameModePriority_Quick": "5",
+        "GameModePriority_Slow": "5",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Tutorial_Weapon_Task03_NsPro": {
+        "GameModePriority_Quick": "5",
+        "GameModePriority_Slow": "5",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Tutorial_Weapon_Task04": {
+        "GameModePriority_Quick": "6",
+        "GameModePriority_Slow": "6",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Tutorial_Weapon_Task05": {
+        "GameModePriority_Quick": "7",
+        "GameModePriority_Slow": "7",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Tutorial_Weapon_Task06_Keyboard": {
+        "GameModePriority_Quick": "8",
+        "GameModePriority_Slow": "8",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Tutorial_Weapon_Task06_Sony": {
+        "GameModePriority_Quick": "8",
+        "GameModePriority_Slow": "8",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Tutorial_Weapon_Task06_Xbox": {
+        "GameModePriority_Quick": "8",
+        "GameModePriority_Slow": "8",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Tutorial_Weapon_Task06_NsPro": {
+        "GameModePriority_Quick": "8",
+        "GameModePriority_Slow": "8",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Tutorial_Weapon_Task07_Keyboard": {
+        "GameModePriority_Quick": "9",
+        "GameModePriority_Slow": "9",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Tutorial_Weapon_Task07_Sony": {
+        "GameModePriority_Quick": "9",
+        "GameModePriority_Slow": "9",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Tutorial_Weapon_Task07_Xbox": {
+        "GameModePriority_Quick": "9",
+        "GameModePriority_Slow": "9",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Tutorial_Weapon_Task07_NsPro": {
+        "GameModePriority_Quick": "9",
+        "GameModePriority_Slow": "9",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Tutorial_Weapon_Task08": {
+        "GameModePriority_Quick": "10",
+        "GameModePriority_Slow": "10",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Tutorial_Weapon_Task09_Keyboard": {
+        "GameModePriority_Quick": "11",
+        "GameModePriority_Slow": "11",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Tutorial_Weapon_Task09_Gamepad": {
+        "GameModePriority_Quick": "11",
+        "GameModePriority_Slow": "11",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Tutorial_Weapon_End": {
+        "GameModePriority_Quick": "12",
+        "GameModePriority_Slow": "12",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Tutorial_Combat_Welcome": {
+        "GameModePriority_Quick": "1",
+        "GameModePriority_Slow": "1",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Tutorial_Combat_Task01_Keyboard": {
+        "GameModePriority_Quick": "2",
+        "GameModePriority_Slow": "2",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Tutorial_Combat_Task01_Gamepad": {
+        "GameModePriority_Quick": "2",
+        "GameModePriority_Slow": "2",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Tutorial_Combat_Task02_Keyboard": {
+        "GameModePriority_Quick": "3",
+        "GameModePriority_Slow": "3",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Tutorial_Combat_Task02_Gamepad": {
+        "GameModePriority_Quick": "3",
+        "GameModePriority_Slow": "3",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Tutorial_Combat_Task03_Keyboard": {
+        "GameModePriority_Quick": "4",
+        "GameModePriority_Slow": "4",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Tutorial_Combat_Task03_Gamepad": {
+        "GameModePriority_Quick": "4",
+        "GameModePriority_Slow": "4",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Tutorial_Combat_03b": {
+        "GameModePriority_Quick": "5",
+        "GameModePriority_Slow": "5",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Tutorial_Combat_Task04_Keyboard": {
+        "GameModePriority_Quick": "6",
+        "GameModePriority_Slow": "6",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Tutorial_Combat_Task04_Sony": {
+        "GameModePriority_Quick": "6",
+        "GameModePriority_Slow": "6",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Tutorial_Combat_Task04_Xbox": {
+        "GameModePriority_Quick": "6",
+        "GameModePriority_Slow": "6",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Tutorial_Combat_Task04_NsPro": {
+        "GameModePriority_Quick": "6",
+        "GameModePriority_Slow": "6",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Tutorial_Combat_04b": {
+        "GameModePriority_Quick": "7",
+        "GameModePriority_Slow": "7",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Tutorial_Combat_Task05_Keyboard": {
+        "GameModePriority_Quick": "8",
+        "GameModePriority_Slow": "8",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Tutorial_Combat_Task05_Gamepad": {
+        "GameModePriority_Quick": "8",
+        "GameModePriority_Slow": "8",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Tutorial_Combat_Task06_Keyboard": {
+        "GameModePriority_Quick": "9",
+        "GameModePriority_Slow": "9",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Tutorial_Combat_Task06_Sony": {
+        "GameModePriority_Quick": "9",
+        "GameModePriority_Slow": "9",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Tutorial_Combat_Task06_Xbox": {
+        "GameModePriority_Quick": "9",
+        "GameModePriority_Slow": "9",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Tutorial_Combat_Task06_NsPro": {
+        "GameModePriority_Quick": "9",
+        "GameModePriority_Slow": "9",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Tutorial_Combat_Task07_Keyboard": {
+        "GameModePriority_Quick": "10",
+        "GameModePriority_Slow": "10",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Tutorial_Combat_Task07_Sony": {
+        "GameModePriority_Quick": "10",
+        "GameModePriority_Slow": "10",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Tutorial_Combat_Task07_Xbox": {
+        "GameModePriority_Quick": "10",
+        "GameModePriority_Slow": "10",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Tutorial_Combat_Task07_NsPro": {
+        "GameModePriority_Quick": "10",
+        "GameModePriority_Slow": "10",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Tutorial_Combat_End": {
+        "GameModePriority_Quick": "11",
+        "GameModePriority_Slow": "11",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Tutorial_Scouting_Welcome": {
+        "GameModePriority_Quick": "1",
+        "GameModePriority_Slow": "1",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Tutorial_Scouting_00b": {
+        "GameModePriority_Quick": "2",
+        "GameModePriority_Slow": "2",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Tutorial_Scouting_Task01": {
+        "GameModePriority_Quick": "3",
+        "GameModePriority_Slow": "3",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Tutorial_Scouting_01b": {
+        "GameModePriority_Quick": "4",
+        "GameModePriority_Slow": "4",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Tutorial_Scouting_01b2": {
+        "GameModePriority_Quick": "5",
+        "GameModePriority_Slow": "5",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Tutorial_Scouting_Task02": {
+        "GameModePriority_Quick": "6",
+        "GameModePriority_Slow": "6",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Tutorial_Scouting_02b": {
+        "GameModePriority_Quick": "7",
+        "GameModePriority_Slow": "7",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Tutorial_Scouting_02b2": {
+        "GameModePriority_Quick": "8",
+        "GameModePriority_Slow": "8",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Tutorial_Scouting_02b3": {
+        "GameModePriority_Quick": "9",
+        "GameModePriority_Slow": "9",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Tutorial_Scouting_Task03": {
+        "GameModePriority_Quick": "10",
+        "GameModePriority_Slow": "10",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Tutorial_Scouting_Task04": {
+        "GameModePriority_Quick": "11",
+        "GameModePriority_Slow": "11",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Tutorial_Scouting_End": {
+        "GameModePriority_Quick": "12",
+        "GameModePriority_Slow": "12",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Commander_BombDrop": {
+        "GameModePriority_Quick": "90",
+        "GameModePriority_Slow": "90",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Commander_FriendlyGotBomb": {
+        "GameModePriority_Quick": "90",
+        "GameModePriority_Slow": "90",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Commander_BombPlant": {
+        "GameModePriority_Quick": "90",
+        "GameModePriority_Slow": "90",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Commander_EnemyGotBomb": {
+        "GameModePriority_Quick": "90",
+        "GameModePriority_Slow": "90",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Commander_RoundStart": {
+        "GameModePriority_Quick": "90",
+        "GameModePriority_Slow": "90",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Commander_Regenerated": {
+        "GameModePriority_Quick": "90",
+        "GameModePriority_Slow": "90",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Commander_BombActivated": {
+        "GameModePriority_Quick": "90",
+        "GameModePriority_Slow": "90",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Commander_Invasion_LosingAPoint": {
+        "GameModePriority_Quick": "90",
+        "GameModePriority_Slow": "90",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Commander_Invasion_LosingBPoint": {
+        "GameModePriority_Quick": "90",
+        "GameModePriority_Slow": "90",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Commander_Invasion_LosingCPoint": {
+        "GameModePriority_Quick": "90",
+        "GameModePriority_Slow": "90",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Commander_Invasion_LostAPoint": {
+        "GameModePriority_Quick": "90",
+        "GameModePriority_Slow": "90",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Commander_Invasion_LostBPoint": {
+        "GameModePriority_Quick": "90",
+        "GameModePriority_Slow": "90",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Commander_Invasion_LostCPoint": {
+        "GameModePriority_Quick": "90",
+        "GameModePriority_Slow": "90",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Commander_Invasion_TakingAPoint": {
+        "GameModePriority_Quick": "90",
+        "GameModePriority_Slow": "90",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Commander_Invasion_TakingBPoint": {
+        "GameModePriority_Quick": "90",
+        "GameModePriority_Slow": "90",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Commander_Invasion_TakingCPoint": {
+        "GameModePriority_Quick": "90",
+        "GameModePriority_Slow": "90",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Commander_Invasion_TookAPoint": {
+        "GameModePriority_Quick": "90",
+        "GameModePriority_Slow": "90",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Commander_Invasion_TookBPoint": {
+        "GameModePriority_Quick": "90",
+        "GameModePriority_Slow": "90",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Commander_Invasion_TookCPoint": {
+        "GameModePriority_Quick": "90",
+        "GameModePriority_Slow": "90",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Commander_Invasion_Retreat": {
+        "GameModePriority_Quick": "90",
+        "GameModePriority_Slow": "90",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Commander_Invasion_RoundLost_Def": {
+        "GameModePriority_Quick": "90",
+        "GameModePriority_Slow": "90",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Commander_Invasion_RoundLost_ATK": {
+        "GameModePriority_Quick": "90",
+        "GameModePriority_Slow": "90",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Commander_RoundWin": {
+        "GameModePriority_Quick": "90",
+        "GameModePriority_Slow": "90",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Commander_RoundLost": {
+        "GameModePriority_Quick": "90",
+        "GameModePriority_Slow": "90",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Commander_AtkRoundStart": {
+        "GameModePriority_Quick": "90",
+        "GameModePriority_Slow": "90",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Commander_DefRoundStart": {
+        "GameModePriority_Quick": "90",
+        "GameModePriority_Slow": "90",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Commander"
+      },
+      "Tutorial_Continue_Keyboard": {
+        "GameModePriority_Quick": "1",
+        "GameModePriority_Slow": "1",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "1.000000",
+        "SoundType": "Commander"
+      },
+      "Tutorial_Continue_Sony": {
+        "GameModePriority_Quick": "1",
+        "GameModePriority_Slow": "1",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "1.000000",
+        "SoundType": "Commander"
+      },
+      "Tutorial_Continue_Xbox": {
+        "GameModePriority_Quick": "1",
+        "GameModePriority_Slow": "1",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "1.000000",
+        "SoundType": "Commander"
+      },
+      "Tutorial_Continue_NsPro": {
+        "GameModePriority_Quick": "1",
+        "GameModePriority_Slow": "1",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "1.000000",
+        "SoundType": "Commander"
+      },
+      "Tutorial_End_Keyboard": {
+        "GameModePriority_Quick": "1",
+        "GameModePriority_Slow": "1",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "1.000000",
+        "SoundType": "Commander"
+      },
+      "Tutorial_End_Sony": {
+        "GameModePriority_Quick": "1",
+        "GameModePriority_Slow": "1",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "1.000000",
+        "SoundType": "Commander"
+      },
+      "Tutorial_End_Xbox": {
+        "GameModePriority_Quick": "1",
+        "GameModePriority_Slow": "1",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "1.000000",
+        "SoundType": "Commander"
+      },
+      "Tutorial_End_NsPro": {
+        "GameModePriority_Quick": "1",
+        "GameModePriority_Slow": "1",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "1.000000",
+        "SoundType": "Commander"
+      },
+      "Suit_MultiEnemy": {
+        "GameModePriority_Quick": "100",
+        "GameModePriority_Slow": "100",
+        "EventInterval_Quick": "6.000000",
+        "EventInterval_Slow": "6.000000",
+        "RemainingTime": "20.000000",
+        "SoundType": "Suit"
+      },
+      "Suit_SingleEnemy_Behind": {
+        "GameModePriority_Quick": "100",
+        "GameModePriority_Slow": "100",
+        "EventInterval_Quick": "6.000000",
+        "EventInterval_Slow": "6.000000",
+        "RemainingTime": "20.000000",
+        "SoundType": "Suit"
+      },
+      "Suit_SingleEnemy_Ahead": {
+        "GameModePriority_Quick": "70",
+        "GameModePriority_Slow": "70",
+        "EventInterval_Quick": "6.000000",
+        "EventInterval_Slow": "6.000000",
+        "RemainingTime": "20.000000",
+        "SoundType": "Suit"
+      },
+      "Suit_SingleEnemy_Above": {
+        "GameModePriority_Quick": "90",
+        "GameModePriority_Slow": "90",
+        "EventInterval_Quick": "6.000000",
+        "EventInterval_Slow": "6.000000",
+        "RemainingTime": "20.000000",
+        "SoundType": "Suit"
+      },
+      "Suit_SingleEnemy_Under": {
+        "GameModePriority_Quick": "90",
+        "GameModePriority_Slow": "90",
+        "EventInterval_Quick": "6.000000",
+        "EventInterval_Slow": "6.000000",
+        "RemainingTime": "20.000000",
+        "SoundType": "Suit"
+      },
+      "Suit_SingleEnemy_Right": {
+        "GameModePriority_Quick": "80",
+        "GameModePriority_Slow": "80",
+        "EventInterval_Quick": "6.000000",
+        "EventInterval_Slow": "6.000000",
+        "RemainingTime": "20.000000",
+        "SoundType": "Suit"
+      },
+      "Suit_SingleEnemy_Left": {
+        "GameModePriority_Quick": "80",
+        "GameModePriority_Slow": "80",
+        "EventInterval_Quick": "6.000000",
+        "EventInterval_Slow": "6.000000",
+        "RemainingTime": "20.000000",
+        "SoundType": "Suit"
+      }
+    }
+  }
+]

@@ -1,0 +1,39 @@
+[
+  {
+    "Type": "DataTable",
+    "Name": "DT_CharacterLevelExp_SNF",
+    "Class": "UScriptClass'DataTable'",
+    "Properties": {
+      "RowStruct": {
+        "ObjectName": "ScriptStruct'PBCharacterLevelExpRow'",
+        "ObjectPath": "/Script/ProjectBoundary"
+      }
+    },
+    "Rows": {
+      "PEACE": {
+        "InitialLevel": "1",
+        "MaxLevel": "30"
+      },
+      "PROBE": {
+        "InitialLevel": "1",
+        "MaxLevel": "30"
+      },
+      "SNIPER": {
+        "InitialLevel": "1",
+        "MaxLevel": "30"
+      },
+      "FORT": {
+        "InitialLevel": "1",
+        "MaxLevel": "30"
+      },
+      "SPIKE": {
+        "InitialLevel": "1",
+        "MaxLevel": "30"
+      },
+      "FIXER": {
+        "InitialLevel": "1",
+        "MaxLevel": "30"
+      }
+    }
+  }
+]

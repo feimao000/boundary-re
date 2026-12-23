@@ -1,0 +1,2499 @@
+[
+  {
+    "Type": "DataTable",
+    "Name": "DT_WeaponDefinitionRedirection",
+    "Class": "UScriptClass'DataTable'",
+    "Properties": {
+      "RowStruct": {
+        "ObjectName": "ScriptStruct'PBWeaponDefinitionRedirectionRow'",
+        "ObjectPath": "/Script/ProjectBoundary"
+      }
+    },
+    "Rows": {
+      "PEACE_GSW-AR": {
+        "WeaponDefinitionID": "GSW-AR"
+      },
+      "PROBE_GSW-AR": {
+        "WeaponDefinitionID": "GSW-AR"
+      },
+      "SNIPER_GSW-AR": {
+        "WeaponDefinitionID": "GSW-AR"
+      },
+      "FORT_GSW-AR": {
+        "WeaponDefinitionID": "GSW-AR"
+      },
+      "SPIKE_GSW-AR": {
+        "WeaponDefinitionID": "GSW-AR"
+      },
+      "FIXER_GSW-AR": {
+        "WeaponDefinitionID": "GSW-AR"
+      },
+      "SPIDER_GSW-AR": {
+        "WeaponDefinitionID": "GSW-AR"
+      },
+      "BILL_GSW-AR": {
+        "WeaponDefinitionID": "GSW-AR"
+      },
+      "PEACE_HC_GSW-AR": {
+        "WeaponDefinitionID": "GSW-AR"
+      },
+      "PROBE_HC_GSW-AR": {
+        "WeaponDefinitionID": "GSW-AR"
+      },
+      "SNIPER_HC_GSW-AR": {
+        "WeaponDefinitionID": "GSW-AR"
+      },
+      "FORT_HC_GSW-AR": {
+        "WeaponDefinitionID": "GSW-AR"
+      },
+      "SPIKE_HC_GSW-AR": {
+        "WeaponDefinitionID": "GSW-AR"
+      },
+      "FIXER_HC_GSW-AR": {
+        "WeaponDefinitionID": "GSW-AR"
+      },
+      "SPIDER_HC_GSW-AR": {
+        "WeaponDefinitionID": "GSW-AR"
+      },
+      "RECON-HC_GSW-AR": {
+        "WeaponDefinitionID": "GSW-AR"
+      },
+      "ASSAULT-HC_GSW-AR": {
+        "WeaponDefinitionID": "GSW-AR"
+      },
+      "SUPPORT-HC_GSW-AR": {
+        "WeaponDefinitionID": "GSW-AR"
+      },
+      "PEACE_GSW-DMR": {
+        "WeaponDefinitionID": "GSW-DMR"
+      },
+      "PROBE_GSW-DMR": {
+        "WeaponDefinitionID": "GSW-DMR"
+      },
+      "SNIPER_GSW-DMR": {
+        "WeaponDefinitionID": "GSW-DMR"
+      },
+      "FORT_GSW-DMR": {
+        "WeaponDefinitionID": "GSW-DMR"
+      },
+      "SPIKE_GSW-DMR": {
+        "WeaponDefinitionID": "GSW-DMR"
+      },
+      "FIXER_GSW-DMR": {
+        "WeaponDefinitionID": "GSW-DMR"
+      },
+      "SPIDER_GSW-DMR": {
+        "WeaponDefinitionID": "GSW-DMR"
+      },
+      "BILL_GSW-DMR": {
+        "WeaponDefinitionID": "GSW-DMR"
+      },
+      "PEACE_HC_GSW-DMR": {
+        "WeaponDefinitionID": "GSW-DMR"
+      },
+      "PROBE_HC_GSW-DMR": {
+        "WeaponDefinitionID": "GSW-DMR"
+      },
+      "SNIPER_HC_GSW-DMR": {
+        "WeaponDefinitionID": "GSW-DMR"
+      },
+      "FORT_HC_GSW-DMR": {
+        "WeaponDefinitionID": "GSW-DMR"
+      },
+      "SPIKE_HC_GSW-DMR": {
+        "WeaponDefinitionID": "GSW-DMR"
+      },
+      "FIXER_HC_GSW-DMR": {
+        "WeaponDefinitionID": "GSW-DMR"
+      },
+      "SPIDER_HC_GSW-DMR": {
+        "WeaponDefinitionID": "GSW-DMR"
+      },
+      "RECON-HC_GSW-DMR": {
+        "WeaponDefinitionID": "GSW-DMR"
+      },
+      "ASSAULT-HC_GSW-DMR": {
+        "WeaponDefinitionID": "GSW-DMR"
+      },
+      "SUPPORT-HC_GSW-DMR": {
+        "WeaponDefinitionID": "GSW-DMR"
+      },
+      "PEACE_GSW-IDW": {
+        "WeaponDefinitionID": "GSW-IDW"
+      },
+      "PROBE_GSW-IDW": {
+        "WeaponDefinitionID": "GSW-IDW"
+      },
+      "SNIPER_GSW-IDW": {
+        "WeaponDefinitionID": "GSW-IDW"
+      },
+      "FORT_GSW-IDW": {
+        "WeaponDefinitionID": "GSW-IDW"
+      },
+      "SPIKE_GSW-IDW": {
+        "WeaponDefinitionID": "GSW-IDW"
+      },
+      "FIXER_GSW-IDW": {
+        "WeaponDefinitionID": "GSW-IDW"
+      },
+      "SPIDER_GSW-IDW": {
+        "WeaponDefinitionID": "GSW-IDW"
+      },
+      "BILL_GSW-IDW": {
+        "WeaponDefinitionID": "GSW-IDW"
+      },
+      "PEACE_HC_GSW-IDW": {
+        "WeaponDefinitionID": "GSW-IDW"
+      },
+      "PROBE_HC_GSW-IDW": {
+        "WeaponDefinitionID": "GSW-IDW"
+      },
+      "SNIPER_HC_GSW-IDW": {
+        "WeaponDefinitionID": "GSW-IDW"
+      },
+      "FORT_HC_GSW-IDW": {
+        "WeaponDefinitionID": "GSW-IDW"
+      },
+      "SPIKE_HC_GSW-IDW": {
+        "WeaponDefinitionID": "GSW-IDW"
+      },
+      "FIXER_HC_GSW-IDW": {
+        "WeaponDefinitionID": "GSW-IDW"
+      },
+      "SPIDER_HC_GSW-IDW": {
+        "WeaponDefinitionID": "GSW-IDW"
+      },
+      "RECON-HC_GSW-IDW": {
+        "WeaponDefinitionID": "GSW-IDW"
+      },
+      "ASSAULT-HC_GSW-IDW": {
+        "WeaponDefinitionID": "GSW-IDW"
+      },
+      "SUPPORT-HC_GSW-IDW": {
+        "WeaponDefinitionID": "GSW-IDW"
+      },
+      "PEACE_GSW-SMG": {
+        "WeaponDefinitionID": "GSW-SMG"
+      },
+      "PROBE_GSW-SMG": {
+        "WeaponDefinitionID": "GSW-SMG"
+      },
+      "SNIPER_GSW-SMG": {
+        "WeaponDefinitionID": "GSW-SMG"
+      },
+      "FORT_GSW-SMG": {
+        "WeaponDefinitionID": "GSW-SMG"
+      },
+      "SPIKE_GSW-SMG": {
+        "WeaponDefinitionID": "GSW-SMG"
+      },
+      "FIXER_GSW-SMG": {
+        "WeaponDefinitionID": "GSW-SMG"
+      },
+      "SPIDER_GSW-SMG": {
+        "WeaponDefinitionID": "GSW-SMG"
+      },
+      "BILL_GSW-SMG": {
+        "WeaponDefinitionID": "GSW-SMG"
+      },
+      "PEACE_HC_GSW-SMG": {
+        "WeaponDefinitionID": "GSW-SMG"
+      },
+      "PROBE_HC_GSW-SMG": {
+        "WeaponDefinitionID": "GSW-SMG"
+      },
+      "SNIPER_HC_GSW-SMG": {
+        "WeaponDefinitionID": "GSW-SMG"
+      },
+      "FORT_HC_GSW-SMG": {
+        "WeaponDefinitionID": "GSW-SMG"
+      },
+      "SPIKE_HC_GSW-SMG": {
+        "WeaponDefinitionID": "GSW-SMG"
+      },
+      "FIXER_HC_GSW-SMG": {
+        "WeaponDefinitionID": "GSW-SMG"
+      },
+      "SPIDER_HC_GSW-SMG": {
+        "WeaponDefinitionID": "GSW-SMG"
+      },
+      "RECON-HC_GSW-SMG": {
+        "WeaponDefinitionID": "GSW-SMG"
+      },
+      "ASSAULT-HC_GSW-SMG": {
+        "WeaponDefinitionID": "GSW-SMG"
+      },
+      "SUPPORT-HC_GSW-SMG": {
+        "WeaponDefinitionID": "GSW-SMG"
+      },
+      "PEACE_GSW-SG": {
+        "WeaponDefinitionID": "GSW-SG"
+      },
+      "PROBE_GSW-SG": {
+        "WeaponDefinitionID": "GSW-SG"
+      },
+      "SNIPER_GSW-SG": {
+        "WeaponDefinitionID": "GSW-SG"
+      },
+      "FORT_GSW-SG": {
+        "WeaponDefinitionID": "GSW-SG"
+      },
+      "SPIKE_GSW-SG": {
+        "WeaponDefinitionID": "GSW-SG"
+      },
+      "FIXER_GSW-SG": {
+        "WeaponDefinitionID": "GSW-SG"
+      },
+      "SPIDER_GSW-SG": {
+        "WeaponDefinitionID": "GSW-SG"
+      },
+      "BILL_GSW-SG": {
+        "WeaponDefinitionID": "GSW-SG"
+      },
+      "PEACE_HC_GSW-SG": {
+        "WeaponDefinitionID": "GSW-SG"
+      },
+      "PROBE_HC_GSW-SG": {
+        "WeaponDefinitionID": "GSW-SG"
+      },
+      "SNIPER_HC_GSW-SG": {
+        "WeaponDefinitionID": "GSW-SG"
+      },
+      "FORT_HC_GSW-SG": {
+        "WeaponDefinitionID": "GSW-SG"
+      },
+      "SPIKE_HC_GSW-SG": {
+        "WeaponDefinitionID": "GSW-SG"
+      },
+      "FIXER_HC_GSW-SG": {
+        "WeaponDefinitionID": "GSW-SG"
+      },
+      "SPIDER_HC_GSW-SG": {
+        "WeaponDefinitionID": "GSW-SG"
+      },
+      "RECON-HC_GSW-SG": {
+        "WeaponDefinitionID": "GSW-SG"
+      },
+      "ASSAULT-HC_GSW-SG": {
+        "WeaponDefinitionID": "GSW-SG"
+      },
+      "SUPPORT-HC_GSW-SG": {
+        "WeaponDefinitionID": "GSW-SG"
+      },
+      "PEACE_GSW-MG": {
+        "WeaponDefinitionID": "GSW-MG"
+      },
+      "PROBE_GSW-MG": {
+        "WeaponDefinitionID": "GSW-MG"
+      },
+      "SNIPER_GSW-MG": {
+        "WeaponDefinitionID": "GSW-MG"
+      },
+      "FORT_GSW-MG": {
+        "WeaponDefinitionID": "GSW-MG"
+      },
+      "SPIKE_GSW-MG": {
+        "WeaponDefinitionID": "GSW-MG"
+      },
+      "FIXER_GSW-MG": {
+        "WeaponDefinitionID": "GSW-MG"
+      },
+      "SPIDER_GSW-MG": {
+        "WeaponDefinitionID": "GSW-MG"
+      },
+      "BILL_GSW-MG": {
+        "WeaponDefinitionID": "GSW-MG"
+      },
+      "PEACE_HC_GSW-MG": {
+        "WeaponDefinitionID": "GSW-MG"
+      },
+      "PROBE_HC_GSW-MG": {
+        "WeaponDefinitionID": "GSW-MG"
+      },
+      "SNIPER_HC_GSW-MG": {
+        "WeaponDefinitionID": "GSW-MG"
+      },
+      "FORT_HC_GSW-MG": {
+        "WeaponDefinitionID": "GSW-MG"
+      },
+      "SPIKE_HC_GSW-MG": {
+        "WeaponDefinitionID": "GSW-MG"
+      },
+      "FIXER_HC_GSW-MG": {
+        "WeaponDefinitionID": "GSW-MG"
+      },
+      "SPIDER_HC_GSW-MG": {
+        "WeaponDefinitionID": "GSW-MG"
+      },
+      "RECON-HC_GSW-MG": {
+        "WeaponDefinitionID": "GSW-MG"
+      },
+      "ASSAULT-HC_GSW-MG": {
+        "WeaponDefinitionID": "GSW-MG"
+      },
+      "SUPPORT-HC_GSW-MG": {
+        "WeaponDefinitionID": "GSW-MG"
+      },
+      "PEACE_GSW-PSR": {
+        "WeaponDefinitionID": "GSW-PSR"
+      },
+      "PROBE_GSW-PSR": {
+        "WeaponDefinitionID": "GSW-PSR"
+      },
+      "SNIPER_GSW-PSR": {
+        "WeaponDefinitionID": "GSW-PSR"
+      },
+      "FORT_GSW-PSR": {
+        "WeaponDefinitionID": "GSW-PSR"
+      },
+      "SPIKE_GSW-PSR": {
+        "WeaponDefinitionID": "GSW-PSR"
+      },
+      "FIXER_GSW-PSR": {
+        "WeaponDefinitionID": "GSW-PSR"
+      },
+      "SPIDER_GSW-PSR": {
+        "WeaponDefinitionID": "GSW-PSR"
+      },
+      "BILL_GSW-PSR": {
+        "WeaponDefinitionID": "GSW-PSR"
+      },
+      "PEACE_HC_GSW-PSR": {
+        "WeaponDefinitionID": "GSW-PSR"
+      },
+      "PROBE_HC_GSW-PSR": {
+        "WeaponDefinitionID": "GSW-PSR"
+      },
+      "SNIPER_HC_GSW-PSR": {
+        "WeaponDefinitionID": "GSW-PSR"
+      },
+      "FORT_HC_GSW-PSR": {
+        "WeaponDefinitionID": "GSW-PSR"
+      },
+      "SPIKE_HC_GSW-PSR": {
+        "WeaponDefinitionID": "GSW-PSR"
+      },
+      "FIXER_HC_GSW-PSR": {
+        "WeaponDefinitionID": "GSW-PSR"
+      },
+      "SPIDER_HC_GSW-PSR": {
+        "WeaponDefinitionID": "GSW-PSR"
+      },
+      "RECON-HC_GSW-PSR": {
+        "WeaponDefinitionID": "GSW-PSR"
+      },
+      "ASSAULT-HC_GSW-PSR": {
+        "WeaponDefinitionID": "GSW-PSR"
+      },
+      "SUPPORT-HC_GSW-PSR": {
+        "WeaponDefinitionID": "GSW-PSR"
+      },
+      "PEACE_GSW-PSR-C": {
+        "WeaponDefinitionID": "GSW-PSR-C"
+      },
+      "PROBE_GSW-PSR-C": {
+        "WeaponDefinitionID": "GSW-PSR-C"
+      },
+      "SNIPER_GSW-PSR-C": {
+        "WeaponDefinitionID": "GSW-PSR-C"
+      },
+      "FORT_GSW-PSR-C": {
+        "WeaponDefinitionID": "GSW-PSR-C"
+      },
+      "SPIKE_GSW-PSR-C": {
+        "WeaponDefinitionID": "GSW-PSR-C"
+      },
+      "FIXER_GSW-PSR-C": {
+        "WeaponDefinitionID": "GSW-PSR-C"
+      },
+      "SPIDER_GSW-PSR-C": {
+        "WeaponDefinitionID": "GSW-PSR-C"
+      },
+      "BILL_GSW-PSR-C": {
+        "WeaponDefinitionID": "GSW-PSR-C"
+      },
+      "PEACE_HC_GSW-PSR-C": {
+        "WeaponDefinitionID": "GSW-PSR-C"
+      },
+      "PROBE_HC_GSW-PSR-C": {
+        "WeaponDefinitionID": "GSW-PSR-C"
+      },
+      "SNIPER_HC_GSW-PSR-C": {
+        "WeaponDefinitionID": "GSW-PSR-C"
+      },
+      "FORT_HC_GSW-PSR-C": {
+        "WeaponDefinitionID": "GSW-PSR-C"
+      },
+      "SPIKE_HC_GSW-PSR-C": {
+        "WeaponDefinitionID": "GSW-PSR-C"
+      },
+      "FIXER_HC_GSW-PSR-C": {
+        "WeaponDefinitionID": "GSW-PSR-C"
+      },
+      "SPIDER_HC_GSW-PSR-C": {
+        "WeaponDefinitionID": "GSW-PSR-C"
+      },
+      "RECON-HC_GSW-PSR-C": {
+        "WeaponDefinitionID": "GSW-PSR-C"
+      },
+      "ASSAULT-HC_GSW-PSR-C": {
+        "WeaponDefinitionID": "GSW-PSR-C"
+      },
+      "SUPPORT-HC_GSW-PSR-C": {
+        "WeaponDefinitionID": "GSW-PSR-C"
+      },
+      "PEACE_GSW-AMR": {
+        "WeaponDefinitionID": "GSW-AMR"
+      },
+      "PROBE_GSW-AMR": {
+        "WeaponDefinitionID": "GSW-AMR"
+      },
+      "SNIPER_GSW-AMR": {
+        "WeaponDefinitionID": "GSW-AMR"
+      },
+      "FORT_GSW-AMR": {
+        "WeaponDefinitionID": "GSW-AMR"
+      },
+      "SPIKE_GSW-AMR": {
+        "WeaponDefinitionID": "GSW-AMR"
+      },
+      "FIXER_GSW-AMR": {
+        "WeaponDefinitionID": "GSW-AMR"
+      },
+      "SPIDER_GSW-AMR": {
+        "WeaponDefinitionID": "GSW-AMR"
+      },
+      "BILL_GSW-AMR": {
+        "WeaponDefinitionID": "GSW-AMR"
+      },
+      "PEACE_HC_GSW-AMR": {
+        "WeaponDefinitionID": "GSW-AMR"
+      },
+      "PROBE_HC_GSW-AMR": {
+        "WeaponDefinitionID": "GSW-AMR"
+      },
+      "SNIPER_HC_GSW-AMR": {
+        "WeaponDefinitionID": "GSW-AMR"
+      },
+      "FORT_HC_GSW-AMR": {
+        "WeaponDefinitionID": "GSW-AMR"
+      },
+      "SPIKE_HC_GSW-AMR": {
+        "WeaponDefinitionID": "GSW-AMR"
+      },
+      "FIXER_HC_GSW-AMR": {
+        "WeaponDefinitionID": "GSW-AMR"
+      },
+      "SPIDER_HC_GSW-AMR": {
+        "WeaponDefinitionID": "GSW-AMR"
+      },
+      "RECON-HC_GSW-AMR": {
+        "WeaponDefinitionID": "GSW-AMR"
+      },
+      "ASSAULT-HC_GSW-AMR": {
+        "WeaponDefinitionID": "GSW-AMR"
+      },
+      "SUPPORT-HC_GSW-AMR": {
+        "WeaponDefinitionID": "GSW-AMR"
+      },
+      "PEACE_GSW-FOP": {
+        "WeaponDefinitionID": "GSW-FOP"
+      },
+      "PROBE_GSW-FOP": {
+        "WeaponDefinitionID": "GSW-FOP"
+      },
+      "SNIPER_GSW-FOP": {
+        "WeaponDefinitionID": "GSW-FOP"
+      },
+      "FORT_GSW-FOP": {
+        "WeaponDefinitionID": "GSW-FOP"
+      },
+      "SPIKE_GSW-FOP": {
+        "WeaponDefinitionID": "GSW-FOP"
+      },
+      "FIXER_GSW-FOP": {
+        "WeaponDefinitionID": "GSW-FOP"
+      },
+      "SPIDER_GSW-FOP": {
+        "WeaponDefinitionID": "GSW-FOP"
+      },
+      "BILL_GSW-FOP": {
+        "WeaponDefinitionID": "GSW-FOP"
+      },
+      "PEACE_HC_GSW-FOP": {
+        "WeaponDefinitionID": "GSW-FOP"
+      },
+      "PROBE_HC_GSW-FOP": {
+        "WeaponDefinitionID": "GSW-FOP"
+      },
+      "SNIPER_HC_GSW-FOP": {
+        "WeaponDefinitionID": "GSW-FOP"
+      },
+      "FORT_HC_GSW-FOP": {
+        "WeaponDefinitionID": "GSW-FOP"
+      },
+      "SPIKE_HC_GSW-FOP": {
+        "WeaponDefinitionID": "GSW-FOP"
+      },
+      "FIXER_HC_GSW-FOP": {
+        "WeaponDefinitionID": "GSW-FOP"
+      },
+      "SPIDER_HC_GSW-FOP": {
+        "WeaponDefinitionID": "GSW-FOP"
+      },
+      "RECON-HC_GSW-FOP": {
+        "WeaponDefinitionID": "GSW-FOP"
+      },
+      "ASSAULT-HC_GSW-FOP": {
+        "WeaponDefinitionID": "GSW-FOP"
+      },
+      "SUPPORT-HC_GSW-FOP": {
+        "WeaponDefinitionID": "GSW-FOP"
+      },
+      "PEACE_GSW-PCC": {
+        "WeaponDefinitionID": "GSW-PCC"
+      },
+      "PROBE_GSW-PCC": {
+        "WeaponDefinitionID": "GSW-PCC"
+      },
+      "SNIPER_GSW-PCC": {
+        "WeaponDefinitionID": "GSW-PCC"
+      },
+      "FORT_GSW-PCC": {
+        "WeaponDefinitionID": "GSW-PCC"
+      },
+      "SPIKE_GSW-PCC": {
+        "WeaponDefinitionID": "GSW-PCC"
+      },
+      "FIXER_GSW-PCC": {
+        "WeaponDefinitionID": "GSW-PCC"
+      },
+      "SPIDER_GSW-PCC": {
+        "WeaponDefinitionID": "GSW-PCC"
+      },
+      "BILL_GSW-PCC": {
+        "WeaponDefinitionID": "GSW-PCC"
+      },
+      "PEACE_HC_GSW-PCC": {
+        "WeaponDefinitionID": "GSW-PCC"
+      },
+      "PROBE_HC_GSW-PCC": {
+        "WeaponDefinitionID": "GSW-PCC"
+      },
+      "SNIPER_HC_GSW-PCC": {
+        "WeaponDefinitionID": "GSW-PCC"
+      },
+      "FORT_HC_GSW-PCC": {
+        "WeaponDefinitionID": "GSW-PCC"
+      },
+      "SPIKE_HC_GSW-PCC": {
+        "WeaponDefinitionID": "GSW-PCC"
+      },
+      "FIXER_HC_GSW-PCC": {
+        "WeaponDefinitionID": "GSW-PCC"
+      },
+      "SPIDER_HC_GSW-PCC": {
+        "WeaponDefinitionID": "GSW-PCC"
+      },
+      "RECON-HC_GSW-PCC": {
+        "WeaponDefinitionID": "GSW-PCC"
+      },
+      "ASSAULT-HC_GSW-PCC": {
+        "WeaponDefinitionID": "GSW-PCC"
+      },
+      "SUPPORT-HC_GSW-PCC": {
+        "WeaponDefinitionID": "GSW-PCC"
+      },
+      "PEACE_GSW-CDP": {
+        "WeaponDefinitionID": "GSW-CDP"
+      },
+      "PROBE_GSW-CDP": {
+        "WeaponDefinitionID": "GSW-CDP"
+      },
+      "SNIPER_GSW-CDP": {
+        "WeaponDefinitionID": "GSW-CDP"
+      },
+      "FORT_GSW-CDP": {
+        "WeaponDefinitionID": "GSW-CDP"
+      },
+      "SPIKE_GSW-CDP": {
+        "WeaponDefinitionID": "GSW-CDP"
+      },
+      "FIXER_GSW-CDP": {
+        "WeaponDefinitionID": "GSW-CDP"
+      },
+      "SPIDER_GSW-CDP": {
+        "WeaponDefinitionID": "GSW-CDP"
+      },
+      "BILL_GSW-CDP": {
+        "WeaponDefinitionID": "GSW-CDP"
+      },
+      "PEACE_HC_GSW-CDP": {
+        "WeaponDefinitionID": "GSW-CDP"
+      },
+      "PROBE_HC_GSW-CDP": {
+        "WeaponDefinitionID": "GSW-CDP"
+      },
+      "SNIPER_HC_GSW-CDP": {
+        "WeaponDefinitionID": "GSW-CDP"
+      },
+      "FORT_HC_GSW-CDP": {
+        "WeaponDefinitionID": "GSW-CDP"
+      },
+      "SPIKE_HC_GSW-CDP": {
+        "WeaponDefinitionID": "GSW-CDP"
+      },
+      "FIXER_HC_GSW-CDP": {
+        "WeaponDefinitionID": "GSW-CDP"
+      },
+      "SPIDER_HC_GSW-CDP": {
+        "WeaponDefinitionID": "GSW-CDP"
+      },
+      "RECON-HC_GSW-CDP": {
+        "WeaponDefinitionID": "GSW-CDP"
+      },
+      "ASSAULT-HC_GSW-CDP": {
+        "WeaponDefinitionID": "GSW-CDP"
+      },
+      "SUPPORT-HC_GSW-CDP": {
+        "WeaponDefinitionID": "GSW-CDP"
+      },
+      "PEACE_GSW-CARKIT": {
+        "WeaponDefinitionID": "GSW-CARKIT"
+      },
+      "PROBE_GSW-CARKIT": {
+        "WeaponDefinitionID": "GSW-CARKIT"
+      },
+      "SNIPER_GSW-CARKIT": {
+        "WeaponDefinitionID": "GSW-CARKIT"
+      },
+      "FORT_GSW-CARKIT": {
+        "WeaponDefinitionID": "GSW-CARKIT"
+      },
+      "SPIKE_GSW-CARKIT": {
+        "WeaponDefinitionID": "GSW-CARKIT"
+      },
+      "FIXER_GSW-CARKIT": {
+        "WeaponDefinitionID": "GSW-CARKIT"
+      },
+      "SPIDER_GSW-CARKIT": {
+        "WeaponDefinitionID": "GSW-CARKIT"
+      },
+      "BILL_GSW-CARKIT": {
+        "WeaponDefinitionID": "GSW-CARKIT"
+      },
+      "PEACE_HC_GSW-CARKIT": {
+        "WeaponDefinitionID": "GSW-CARKIT"
+      },
+      "PROBE_HC_GSW-CARKIT": {
+        "WeaponDefinitionID": "GSW-CARKIT"
+      },
+      "SNIPER_HC_GSW-CARKIT": {
+        "WeaponDefinitionID": "GSW-CARKIT"
+      },
+      "FORT_HC_GSW-CARKIT": {
+        "WeaponDefinitionID": "GSW-CARKIT"
+      },
+      "SPIKE_HC_GSW-CARKIT": {
+        "WeaponDefinitionID": "GSW-CARKIT"
+      },
+      "FIXER_HC_GSW-CARKIT": {
+        "WeaponDefinitionID": "GSW-CARKIT"
+      },
+      "SPIDER_HC_GSW-CARKIT": {
+        "WeaponDefinitionID": "GSW-CARKIT"
+      },
+      "RECON-HC_GSW-CARKIT": {
+        "WeaponDefinitionID": "GSW-CARKIT"
+      },
+      "ASSAULT-HC_GSW-CARKIT": {
+        "WeaponDefinitionID": "GSW-CARKIT"
+      },
+      "SUPPORT-HC_GSW-CARKIT": {
+        "WeaponDefinitionID": "GSW-CARKIT"
+      },
+      "PEACE_RU-AKM": {
+        "WeaponDefinitionID": "RU-AKM"
+      },
+      "PROBE_RU-AKM": {
+        "WeaponDefinitionID": "RU-AKM"
+      },
+      "SNIPER_RU-AKM": {
+        "WeaponDefinitionID": "RU-AKM"
+      },
+      "FORT_RU-AKM": {
+        "WeaponDefinitionID": "RU-AKM"
+      },
+      "SPIKE_RU-AKM": {
+        "WeaponDefinitionID": "RU-AKM"
+      },
+      "FIXER_RU-AKM": {
+        "WeaponDefinitionID": "RU-AKM"
+      },
+      "SPIDER_RU-AKM": {
+        "WeaponDefinitionID": "RU-AKM"
+      },
+      "BILL_RU-AKM": {
+        "WeaponDefinitionID": "RU-AKM"
+      },
+      "PEACE_HC_RU-AKM": {
+        "WeaponDefinitionID": "RU-AKM"
+      },
+      "PROBE_HC_RU-AKM": {
+        "WeaponDefinitionID": "RU-AKM"
+      },
+      "SNIPER_HC_RU-AKM": {
+        "WeaponDefinitionID": "RU-AKM"
+      },
+      "FORT_HC_RU-AKM": {
+        "WeaponDefinitionID": "RU-AKM"
+      },
+      "SPIKE_HC_RU-AKM": {
+        "WeaponDefinitionID": "RU-AKM"
+      },
+      "FIXER_HC_RU-AKM": {
+        "WeaponDefinitionID": "RU-AKM"
+      },
+      "SPIDER_HC_RU-AKM": {
+        "WeaponDefinitionID": "RU-AKM"
+      },
+      "RECON-HC_RU-AKM": {
+        "WeaponDefinitionID": "RU-AKM"
+      },
+      "ASSAULT-HC_RU-AKM": {
+        "WeaponDefinitionID": "RU-AKM"
+      },
+      "SUPPORT-HC_RU-AKM": {
+        "WeaponDefinitionID": "RU-AKM"
+      },
+      "PEACE_RU-RPK": {
+        "WeaponDefinitionID": "RU-RPK"
+      },
+      "PROBE_RU-RPK": {
+        "WeaponDefinitionID": "RU-RPK"
+      },
+      "SNIPER_RU-RPK": {
+        "WeaponDefinitionID": "RU-RPK"
+      },
+      "FORT_RU-RPK": {
+        "WeaponDefinitionID": "RU-RPK"
+      },
+      "SPIKE_RU-RPK": {
+        "WeaponDefinitionID": "RU-RPK"
+      },
+      "FIXER_RU-RPK": {
+        "WeaponDefinitionID": "RU-RPK"
+      },
+      "SPIDER_RU-RPK": {
+        "WeaponDefinitionID": "RU-RPK"
+      },
+      "BILL_RU-RPK": {
+        "WeaponDefinitionID": "RU-RPK"
+      },
+      "PEACE_HC_RU-RPK": {
+        "WeaponDefinitionID": "RU-RPK"
+      },
+      "PROBE_HC_RU-RPK": {
+        "WeaponDefinitionID": "RU-RPK"
+      },
+      "SNIPER_HC_RU-RPK": {
+        "WeaponDefinitionID": "RU-RPK"
+      },
+      "FORT_HC_RU-RPK": {
+        "WeaponDefinitionID": "RU-RPK"
+      },
+      "SPIKE_HC_RU-RPK": {
+        "WeaponDefinitionID": "RU-RPK"
+      },
+      "FIXER_HC_RU-RPK": {
+        "WeaponDefinitionID": "RU-RPK"
+      },
+      "SPIDER_HC_RU-RPK": {
+        "WeaponDefinitionID": "RU-RPK"
+      },
+      "RECON-HC_RU-RPK": {
+        "WeaponDefinitionID": "RU-RPK"
+      },
+      "ASSAULT-HC_RU-RPK": {
+        "WeaponDefinitionID": "RU-RPK"
+      },
+      "SUPPORT-HC_RU-RPK": {
+        "WeaponDefinitionID": "RU-RPK"
+      },
+      "PEACE_RU-KP9": {
+        "WeaponDefinitionID": "RU-KP9"
+      },
+      "PROBE_RU-KP9": {
+        "WeaponDefinitionID": "RU-KP9"
+      },
+      "SNIPER_RU-KP9": {
+        "WeaponDefinitionID": "RU-KP9"
+      },
+      "FORT_RU-KP9": {
+        "WeaponDefinitionID": "RU-KP9"
+      },
+      "SPIKE_RU-KP9": {
+        "WeaponDefinitionID": "RU-KP9"
+      },
+      "FIXER_RU-KP9": {
+        "WeaponDefinitionID": "RU-KP9"
+      },
+      "SPIDER_RU-KP9": {
+        "WeaponDefinitionID": "RU-KP9"
+      },
+      "BILL_RU-KP9": {
+        "WeaponDefinitionID": "RU-KP9"
+      },
+      "PEACE_HC_RU-KP9": {
+        "WeaponDefinitionID": "RU-KP9"
+      },
+      "PROBE_HC_RU-KP9": {
+        "WeaponDefinitionID": "RU-KP9"
+      },
+      "SNIPER_HC_RU-KP9": {
+        "WeaponDefinitionID": "RU-KP9"
+      },
+      "FORT_HC_RU-KP9": {
+        "WeaponDefinitionID": "RU-KP9"
+      },
+      "SPIKE_HC_RU-KP9": {
+        "WeaponDefinitionID": "RU-KP9"
+      },
+      "FIXER_HC_RU-KP9": {
+        "WeaponDefinitionID": "RU-KP9"
+      },
+      "SPIDER_HC_RU-KP9": {
+        "WeaponDefinitionID": "RU-KP9"
+      },
+      "RECON-HC_RU-KP9": {
+        "WeaponDefinitionID": "RU-KP9"
+      },
+      "ASSAULT-HC_RU-KP9": {
+        "WeaponDefinitionID": "RU-KP9"
+      },
+      "SUPPORT-HC_RU-KP9": {
+        "WeaponDefinitionID": "RU-KP9"
+      },
+      "PEACE_RU-MOSIN": {
+        "WeaponDefinitionID": "RU-MOSIN"
+      },
+      "PROBE_RU-MOSIN": {
+        "WeaponDefinitionID": "RU-MOSIN"
+      },
+      "SNIPER_RU-MOSIN": {
+        "WeaponDefinitionID": "RU-MOSIN"
+      },
+      "FORT_RU-MOSIN": {
+        "WeaponDefinitionID": "RU-MOSIN"
+      },
+      "SPIKE_RU-MOSIN": {
+        "WeaponDefinitionID": "RU-MOSIN"
+      },
+      "FIXER_RU-MOSIN": {
+        "WeaponDefinitionID": "RU-MOSIN"
+      },
+      "SPIDER_RU-MOSIN": {
+        "WeaponDefinitionID": "RU-MOSIN"
+      },
+      "BILL_RU-MOSIN": {
+        "WeaponDefinitionID": "RU-MOSIN"
+      },
+      "PEACE_HC_RU-MOSIN": {
+        "WeaponDefinitionID": "RU-MOSIN"
+      },
+      "PROBE_HC_RU-MOSIN": {
+        "WeaponDefinitionID": "RU-MOSIN"
+      },
+      "SNIPER_HC_RU-MOSIN": {
+        "WeaponDefinitionID": "RU-MOSIN"
+      },
+      "FORT_HC_RU-MOSIN": {
+        "WeaponDefinitionID": "RU-MOSIN"
+      },
+      "SPIKE_HC_RU-MOSIN": {
+        "WeaponDefinitionID": "RU-MOSIN"
+      },
+      "FIXER_HC_RU-MOSIN": {
+        "WeaponDefinitionID": "RU-MOSIN"
+      },
+      "SPIDER_HC_RU-MOSIN": {
+        "WeaponDefinitionID": "RU-MOSIN"
+      },
+      "RECON-HC_RU-MOSIN": {
+        "WeaponDefinitionID": "RU-MOSIN"
+      },
+      "ASSAULT-HC_RU-MOSIN": {
+        "WeaponDefinitionID": "RU-MOSIN"
+      },
+      "SUPPORT-HC_RU-MOSIN": {
+        "WeaponDefinitionID": "RU-MOSIN"
+      },
+      "PEACE_RU-APS": {
+        "WeaponDefinitionID": "RU-APS"
+      },
+      "PROBE_RU-APS": {
+        "WeaponDefinitionID": "RU-APS"
+      },
+      "SNIPER_RU-APS": {
+        "WeaponDefinitionID": "RU-APS"
+      },
+      "FORT_RU-APS": {
+        "WeaponDefinitionID": "RU-APS"
+      },
+      "SPIKE_RU-APS": {
+        "WeaponDefinitionID": "RU-APS"
+      },
+      "FIXER_RU-APS": {
+        "WeaponDefinitionID": "RU-APS"
+      },
+      "SPIDER_RU-APS": {
+        "WeaponDefinitionID": "RU-APS"
+      },
+      "BILL_RU-APS": {
+        "WeaponDefinitionID": "RU-APS"
+      },
+      "PEACE_HC_RU-APS": {
+        "WeaponDefinitionID": "RU-APS"
+      },
+      "PROBE_HC_RU-APS": {
+        "WeaponDefinitionID": "RU-APS"
+      },
+      "SNIPER_HC_RU-APS": {
+        "WeaponDefinitionID": "RU-APS"
+      },
+      "FORT_HC_RU-APS": {
+        "WeaponDefinitionID": "RU-APS"
+      },
+      "SPIKE_HC_RU-APS": {
+        "WeaponDefinitionID": "RU-APS"
+      },
+      "FIXER_HC_RU-APS": {
+        "WeaponDefinitionID": "RU-APS"
+      },
+      "SPIDER_HC_RU-APS": {
+        "WeaponDefinitionID": "RU-APS"
+      },
+      "RECON-HC_RU-APS": {
+        "WeaponDefinitionID": "RU-APS"
+      },
+      "ASSAULT-HC_RU-APS": {
+        "WeaponDefinitionID": "RU-APS"
+      },
+      "SUPPORT-HC_RU-APS": {
+        "WeaponDefinitionID": "RU-APS"
+      },
+      "PEACE_RU-TP82": {
+        "WeaponDefinitionID": "RU-TP82"
+      },
+      "PROBE_RU-TP82": {
+        "WeaponDefinitionID": "RU-TP82"
+      },
+      "SNIPER_RU-TP82": {
+        "WeaponDefinitionID": "RU-TP82"
+      },
+      "FORT_RU-TP82": {
+        "WeaponDefinitionID": "RU-TP82"
+      },
+      "SPIKE_RU-TP82": {
+        "WeaponDefinitionID": "RU-TP82"
+      },
+      "FIXER_RU-TP82": {
+        "WeaponDefinitionID": "RU-TP82"
+      },
+      "SPIDER_RU-TP82": {
+        "WeaponDefinitionID": "RU-TP82"
+      },
+      "BILL_RU-TP82": {
+        "WeaponDefinitionID": "RU-TP82"
+      },
+      "PEACE_HC_RU-TP82": {
+        "WeaponDefinitionID": "RU-TP82"
+      },
+      "PROBE_HC_RU-TP82": {
+        "WeaponDefinitionID": "RU-TP82"
+      },
+      "SNIPER_HC_RU-TP82": {
+        "WeaponDefinitionID": "RU-TP82"
+      },
+      "FORT_HC_RU-TP82": {
+        "WeaponDefinitionID": "RU-TP82"
+      },
+      "SPIKE_HC_RU-TP82": {
+        "WeaponDefinitionID": "RU-TP82"
+      },
+      "FIXER_HC_RU-TP82": {
+        "WeaponDefinitionID": "RU-TP82"
+      },
+      "SPIDER_HC_RU-TP82": {
+        "WeaponDefinitionID": "RU-TP82"
+      },
+      "RECON-HC_RU-TP82": {
+        "WeaponDefinitionID": "RU-TP82"
+      },
+      "ASSAULT-HC_RU-TP82": {
+        "WeaponDefinitionID": "RU-TP82"
+      },
+      "SUPPORT-HC_RU-TP82": {
+        "WeaponDefinitionID": "RU-TP82"
+      },
+      "PEACE_RU-SVD": {
+        "WeaponDefinitionID": "RU-SVD"
+      },
+      "PROBE_RU-SVD": {
+        "WeaponDefinitionID": "RU-SVD"
+      },
+      "SNIPER_RU-SVD": {
+        "WeaponDefinitionID": "RU-SVD"
+      },
+      "FORT_RU-SVD": {
+        "WeaponDefinitionID": "RU-SVD"
+      },
+      "SPIKE_RU-SVD": {
+        "WeaponDefinitionID": "RU-SVD"
+      },
+      "FIXER_RU-SVD": {
+        "WeaponDefinitionID": "RU-SVD"
+      },
+      "SPIDER_RU-SVD": {
+        "WeaponDefinitionID": "RU-SVD"
+      },
+      "BILL_RU-SVD": {
+        "WeaponDefinitionID": "RU-SVD"
+      },
+      "PEACE_HC_RU-SVD": {
+        "WeaponDefinitionID": "RU-SVD"
+      },
+      "PROBE_HC_RU-SVD": {
+        "WeaponDefinitionID": "RU-SVD"
+      },
+      "SNIPER_HC_RU-SVD": {
+        "WeaponDefinitionID": "RU-SVD"
+      },
+      "FORT_HC_RU-SVD": {
+        "WeaponDefinitionID": "RU-SVD"
+      },
+      "SPIKE_HC_RU-SVD": {
+        "WeaponDefinitionID": "RU-SVD"
+      },
+      "FIXER_HC_RU-SVD": {
+        "WeaponDefinitionID": "RU-SVD"
+      },
+      "SPIDER_HC_RU-SVD": {
+        "WeaponDefinitionID": "RU-SVD"
+      },
+      "RECON-HC_RU-SVD": {
+        "WeaponDefinitionID": "RU-SVD"
+      },
+      "ASSAULT-HC_RU-SVD": {
+        "WeaponDefinitionID": "RU-SVD"
+      },
+      "SUPPORT-HC_RU-SVD": {
+        "WeaponDefinitionID": "RU-SVD"
+      },
+      "PEACE_RU-SAIGA12": {
+        "WeaponDefinitionID": "RU-SAIGA12"
+      },
+      "PROBE_RU-SAIGA12": {
+        "WeaponDefinitionID": "RU-SAIGA12"
+      },
+      "SNIPER_RU-SAIGA12": {
+        "WeaponDefinitionID": "RU-SAIGA12"
+      },
+      "FORT_RU-SAIGA12": {
+        "WeaponDefinitionID": "RU-SAIGA12"
+      },
+      "SPIKE_RU-SAIGA12": {
+        "WeaponDefinitionID": "RU-SAIGA12"
+      },
+      "FIXER_RU-SAIGA12": {
+        "WeaponDefinitionID": "RU-SAIGA12"
+      },
+      "SPIDER_RU-SAIGA12": {
+        "WeaponDefinitionID": "RU-SAIGA12"
+      },
+      "BILL_RU-SAIGA12": {
+        "WeaponDefinitionID": "RU-SAIGA12"
+      },
+      "PEACE_HC_RU-SAIGA12": {
+        "WeaponDefinitionID": "RU-SAIGA12"
+      },
+      "PROBE_HC_RU-SAIGA12": {
+        "WeaponDefinitionID": "RU-SAIGA12"
+      },
+      "SNIPER_HC_RU-SAIGA12": {
+        "WeaponDefinitionID": "RU-SAIGA12"
+      },
+      "FORT_HC_RU-SAIGA12": {
+        "WeaponDefinitionID": "RU-SAIGA12"
+      },
+      "SPIKE_HC_RU-SAIGA12": {
+        "WeaponDefinitionID": "RU-SAIGA12"
+      },
+      "FIXER_HC_RU-SAIGA12": {
+        "WeaponDefinitionID": "RU-SAIGA12"
+      },
+      "SPIDER_HC_RU-SAIGA12": {
+        "WeaponDefinitionID": "RU-SAIGA12"
+      },
+      "RECON-HC_RU-SAIGA12": {
+        "WeaponDefinitionID": "RU-SAIGA12"
+      },
+      "ASSAULT-HC_RU-SAIGA12": {
+        "WeaponDefinitionID": "RU-SAIGA12"
+      },
+      "SUPPORT-HC_RU-SAIGA12": {
+        "WeaponDefinitionID": "RU-SAIGA12"
+      },
+      "PEACE_RU-PTRD": {
+        "WeaponDefinitionID": "RU-PTRD"
+      },
+      "PROBE_RU-PTRD": {
+        "WeaponDefinitionID": "RU-PTRD"
+      },
+      "SNIPER_RU-PTRD": {
+        "WeaponDefinitionID": "RU-PTRD"
+      },
+      "FORT_RU-PTRD": {
+        "WeaponDefinitionID": "RU-PTRD"
+      },
+      "SPIKE_RU-PTRD": {
+        "WeaponDefinitionID": "RU-PTRD"
+      },
+      "FIXER_RU-PTRD": {
+        "WeaponDefinitionID": "RU-PTRD"
+      },
+      "SPIDER_RU-PTRD": {
+        "WeaponDefinitionID": "RU-PTRD"
+      },
+      "BILL_RU-PTRD": {
+        "WeaponDefinitionID": "RU-PTRD"
+      },
+      "PEACE_HC_RU-PTRD": {
+        "WeaponDefinitionID": "RU-PTRD"
+      },
+      "PROBE_HC_RU-PTRD": {
+        "WeaponDefinitionID": "RU-PTRD"
+      },
+      "SNIPER_HC_RU-PTRD": {
+        "WeaponDefinitionID": "RU-PTRD"
+      },
+      "FORT_HC_RU-PTRD": {
+        "WeaponDefinitionID": "RU-PTRD"
+      },
+      "SPIKE_HC_RU-PTRD": {
+        "WeaponDefinitionID": "RU-PTRD"
+      },
+      "FIXER_HC_RU-PTRD": {
+        "WeaponDefinitionID": "RU-PTRD"
+      },
+      "SPIDER_HC_RU-PTRD": {
+        "WeaponDefinitionID": "RU-PTRD"
+      },
+      "RECON-HC_RU-PTRD": {
+        "WeaponDefinitionID": "RU-PTRD"
+      },
+      "ASSAULT-HC_RU-PTRD": {
+        "WeaponDefinitionID": "RU-PTRD"
+      },
+      "SUPPORT-HC_RU-PTRD": {
+        "WeaponDefinitionID": "RU-PTRD"
+      },
+      "PEACE_EVENT-TP82": {
+        "WeaponDefinitionID": "EVENT-TP82"
+      },
+      "PROBE_EVENT-TP82": {
+        "WeaponDefinitionID": "EVENT-TP82"
+      },
+      "SNIPER_EVENT-TP82": {
+        "WeaponDefinitionID": "EVENT-TP82"
+      },
+      "FORT_EVENT-TP82": {
+        "WeaponDefinitionID": "EVENT-TP82"
+      },
+      "SPIKE_EVENT-TP82": {
+        "WeaponDefinitionID": "EVENT-TP82"
+      },
+      "FIXER_EVENT-TP82": {
+        "WeaponDefinitionID": "EVENT-TP82"
+      },
+      "SPIDER_EVENT-TP82": {
+        "WeaponDefinitionID": "EVENT-TP82"
+      },
+      "BILL_EVENT-TP82": {
+        "WeaponDefinitionID": "EVENT-TP82"
+      },
+      "PEACE_HC_EVENT-TP82": {
+        "WeaponDefinitionID": "EVENT-TP82"
+      },
+      "PROBE_HC_EVENT-TP82": {
+        "WeaponDefinitionID": "EVENT-TP82"
+      },
+      "SNIPER_HC_EVENT-TP82": {
+        "WeaponDefinitionID": "EVENT-TP82"
+      },
+      "FORT_HC_EVENT-TP82": {
+        "WeaponDefinitionID": "EVENT-TP82"
+      },
+      "SPIKE_HC_EVENT-TP82": {
+        "WeaponDefinitionID": "EVENT-TP82"
+      },
+      "FIXER_HC_EVENT-TP82": {
+        "WeaponDefinitionID": "EVENT-TP82"
+      },
+      "SPIDER_HC_EVENT-TP82": {
+        "WeaponDefinitionID": "EVENT-TP82"
+      },
+      "RECON-HC_EVENT-TP82": {
+        "WeaponDefinitionID": "EVENT-TP82"
+      },
+      "ASSAULT-HC_EVENT-TP82": {
+        "WeaponDefinitionID": "EVENT-TP82"
+      },
+      "SUPPORT-HC_EVENT-TP82": {
+        "WeaponDefinitionID": "EVENT-TP82"
+      },
+      "PEACE_EVENT-FOP": {
+        "WeaponDefinitionID": "EVENT-FOP"
+      },
+      "PROBE_EVENT-FOP": {
+        "WeaponDefinitionID": "EVENT-FOP"
+      },
+      "SNIPER_EVENT-FOP": {
+        "WeaponDefinitionID": "EVENT-FOP"
+      },
+      "FORT_EVENT-FOP": {
+        "WeaponDefinitionID": "EVENT-FOP"
+      },
+      "SPIKE_EVENT-FOP": {
+        "WeaponDefinitionID": "EVENT-FOP"
+      },
+      "FIXER_EVENT-FOP": {
+        "WeaponDefinitionID": "EVENT-FOP"
+      },
+      "SPIDER_EVENT-FOP": {
+        "WeaponDefinitionID": "EVENT-FOP"
+      },
+      "BILL_EVENT-FOP": {
+        "WeaponDefinitionID": "EVENT-FOP"
+      },
+      "PEACE_HC_EVENT-FOP": {
+        "WeaponDefinitionID": "EVENT-FOP"
+      },
+      "PROBE_HC_EVENT-FOP": {
+        "WeaponDefinitionID": "EVENT-FOP"
+      },
+      "SNIPER_HC_EVENT-FOP": {
+        "WeaponDefinitionID": "EVENT-FOP"
+      },
+      "FORT_HC_EVENT-FOP": {
+        "WeaponDefinitionID": "EVENT-FOP"
+      },
+      "SPIKE_HC_EVENT-FOP": {
+        "WeaponDefinitionID": "EVENT-FOP"
+      },
+      "FIXER_HC_EVENT-FOP": {
+        "WeaponDefinitionID": "EVENT-FOP"
+      },
+      "SPIDER_HC_EVENT-FOP": {
+        "WeaponDefinitionID": "EVENT-FOP"
+      },
+      "RECON-HC_EVENT-FOP": {
+        "WeaponDefinitionID": "EVENT-FOP"
+      },
+      "ASSAULT-HC_EVENT-FOP": {
+        "WeaponDefinitionID": "EVENT-FOP"
+      },
+      "SUPPORT-HC_EVENT-FOP": {
+        "WeaponDefinitionID": "EVENT-FOP"
+      },
+      "PEACE_GSW-AR-HC": {
+        "WeaponDefinitionID": "GSW-AR-HC"
+      },
+      "PROBE_GSW-AR-HC": {
+        "WeaponDefinitionID": "GSW-AR-HC"
+      },
+      "SNIPER_GSW-AR-HC": {
+        "WeaponDefinitionID": "GSW-AR-HC"
+      },
+      "FORT_GSW-AR-HC": {
+        "WeaponDefinitionID": "GSW-AR-HC"
+      },
+      "SPIKE_GSW-AR-HC": {
+        "WeaponDefinitionID": "GSW-AR-HC"
+      },
+      "FIXER_GSW-AR-HC": {
+        "WeaponDefinitionID": "GSW-AR-HC"
+      },
+      "SPIDER_GSW-AR-HC": {
+        "WeaponDefinitionID": "GSW-AR-HC"
+      },
+      "BILL_GSW-AR-HC": {
+        "WeaponDefinitionID": "GSW-AR-HC"
+      },
+      "PEACE_HC_GSW-AR-HC": {
+        "WeaponDefinitionID": "GSW-AR-HC"
+      },
+      "PROBE_HC_GSW-AR-HC": {
+        "WeaponDefinitionID": "GSW-AR-HC"
+      },
+      "SNIPER_HC_GSW-AR-HC": {
+        "WeaponDefinitionID": "GSW-AR-HC"
+      },
+      "FORT_HC_GSW-AR-HC": {
+        "WeaponDefinitionID": "GSW-AR-HC"
+      },
+      "SPIKE_HC_GSW-AR-HC": {
+        "WeaponDefinitionID": "GSW-AR-HC"
+      },
+      "FIXER_HC_GSW-AR-HC": {
+        "WeaponDefinitionID": "GSW-AR-HC"
+      },
+      "SPIDER_HC_GSW-AR-HC": {
+        "WeaponDefinitionID": "GSW-AR-HC"
+      },
+      "RECON-HC_GSW-AR-HC": {
+        "WeaponDefinitionID": "GSW-AR-HC"
+      },
+      "ASSAULT-HC_GSW-AR-HC": {
+        "WeaponDefinitionID": "GSW-AR-HC"
+      },
+      "SUPPORT-HC_GSW-AR-HC": {
+        "WeaponDefinitionID": "GSW-AR-HC"
+      },
+      "PEACE_GSW-DMR-HC": {
+        "WeaponDefinitionID": "GSW-DMR-HC"
+      },
+      "PROBE_GSW-DMR-HC": {
+        "WeaponDefinitionID": "GSW-DMR-HC"
+      },
+      "SNIPER_GSW-DMR-HC": {
+        "WeaponDefinitionID": "GSW-DMR-HC"
+      },
+      "FORT_GSW-DMR-HC": {
+        "WeaponDefinitionID": "GSW-DMR-HC"
+      },
+      "SPIKE_GSW-DMR-HC": {
+        "WeaponDefinitionID": "GSW-DMR-HC"
+      },
+      "FIXER_GSW-DMR-HC": {
+        "WeaponDefinitionID": "GSW-DMR-HC"
+      },
+      "SPIDER_GSW-DMR-HC": {
+        "WeaponDefinitionID": "GSW-DMR-HC"
+      },
+      "BILL_GSW-DMR-HC": {
+        "WeaponDefinitionID": "GSW-DMR-HC"
+      },
+      "PEACE_HC_GSW-DMR-HC": {
+        "WeaponDefinitionID": "GSW-DMR-HC"
+      },
+      "PROBE_HC_GSW-DMR-HC": {
+        "WeaponDefinitionID": "GSW-DMR-HC"
+      },
+      "SNIPER_HC_GSW-DMR-HC": {
+        "WeaponDefinitionID": "GSW-DMR-HC"
+      },
+      "FORT_HC_GSW-DMR-HC": {
+        "WeaponDefinitionID": "GSW-DMR-HC"
+      },
+      "SPIKE_HC_GSW-DMR-HC": {
+        "WeaponDefinitionID": "GSW-DMR-HC"
+      },
+      "FIXER_HC_GSW-DMR-HC": {
+        "WeaponDefinitionID": "GSW-DMR-HC"
+      },
+      "SPIDER_HC_GSW-DMR-HC": {
+        "WeaponDefinitionID": "GSW-DMR-HC"
+      },
+      "RECON-HC_GSW-DMR-HC": {
+        "WeaponDefinitionID": "GSW-DMR-HC"
+      },
+      "ASSAULT-HC_GSW-DMR-HC": {
+        "WeaponDefinitionID": "GSW-DMR-HC"
+      },
+      "SUPPORT-HC_GSW-DMR-HC": {
+        "WeaponDefinitionID": "GSW-DMR-HC"
+      },
+      "PEACE_GSW-IDW-HC": {
+        "WeaponDefinitionID": "GSW-IDW-HC"
+      },
+      "PROBE_GSW-IDW-HC": {
+        "WeaponDefinitionID": "GSW-IDW-HC"
+      },
+      "SNIPER_GSW-IDW-HC": {
+        "WeaponDefinitionID": "GSW-IDW-HC"
+      },
+      "FORT_GSW-IDW-HC": {
+        "WeaponDefinitionID": "GSW-IDW-HC"
+      },
+      "SPIKE_GSW-IDW-HC": {
+        "WeaponDefinitionID": "GSW-IDW-HC"
+      },
+      "FIXER_GSW-IDW-HC": {
+        "WeaponDefinitionID": "GSW-IDW-HC"
+      },
+      "SPIDER_GSW-IDW-HC": {
+        "WeaponDefinitionID": "GSW-IDW-HC"
+      },
+      "BILL_GSW-IDW-HC": {
+        "WeaponDefinitionID": "GSW-IDW-HC"
+      },
+      "PEACE_HC_GSW-IDW-HC": {
+        "WeaponDefinitionID": "GSW-IDW-HC"
+      },
+      "PROBE_HC_GSW-IDW-HC": {
+        "WeaponDefinitionID": "GSW-IDW-HC"
+      },
+      "SNIPER_HC_GSW-IDW-HC": {
+        "WeaponDefinitionID": "GSW-IDW-HC"
+      },
+      "FORT_HC_GSW-IDW-HC": {
+        "WeaponDefinitionID": "GSW-IDW-HC"
+      },
+      "SPIKE_HC_GSW-IDW-HC": {
+        "WeaponDefinitionID": "GSW-IDW-HC"
+      },
+      "FIXER_HC_GSW-IDW-HC": {
+        "WeaponDefinitionID": "GSW-IDW-HC"
+      },
+      "SPIDER_HC_GSW-IDW-HC": {
+        "WeaponDefinitionID": "GSW-IDW-HC"
+      },
+      "RECON-HC_GSW-IDW-HC": {
+        "WeaponDefinitionID": "GSW-IDW-HC"
+      },
+      "ASSAULT-HC_GSW-IDW-HC": {
+        "WeaponDefinitionID": "GSW-IDW-HC"
+      },
+      "SUPPORT-HC_GSW-IDW-HC": {
+        "WeaponDefinitionID": "GSW-IDW-HC"
+      },
+      "PEACE_GSW-SMG-HC": {
+        "WeaponDefinitionID": "GSW-SMG-HC"
+      },
+      "PROBE_GSW-SMG-HC": {
+        "WeaponDefinitionID": "GSW-SMG-HC"
+      },
+      "SNIPER_GSW-SMG-HC": {
+        "WeaponDefinitionID": "GSW-SMG-HC"
+      },
+      "FORT_GSW-SMG-HC": {
+        "WeaponDefinitionID": "GSW-SMG-HC"
+      },
+      "SPIKE_GSW-SMG-HC": {
+        "WeaponDefinitionID": "GSW-SMG-HC"
+      },
+      "FIXER_GSW-SMG-HC": {
+        "WeaponDefinitionID": "GSW-SMG-HC"
+      },
+      "SPIDER_GSW-SMG-HC": {
+        "WeaponDefinitionID": "GSW-SMG-HC"
+      },
+      "BILL_GSW-SMG-HC": {
+        "WeaponDefinitionID": "GSW-SMG-HC"
+      },
+      "PEACE_HC_GSW-SMG-HC": {
+        "WeaponDefinitionID": "GSW-SMG-HC"
+      },
+      "PROBE_HC_GSW-SMG-HC": {
+        "WeaponDefinitionID": "GSW-SMG-HC"
+      },
+      "SNIPER_HC_GSW-SMG-HC": {
+        "WeaponDefinitionID": "GSW-SMG-HC"
+      },
+      "FORT_HC_GSW-SMG-HC": {
+        "WeaponDefinitionID": "GSW-SMG-HC"
+      },
+      "SPIKE_HC_GSW-SMG-HC": {
+        "WeaponDefinitionID": "GSW-SMG-HC"
+      },
+      "FIXER_HC_GSW-SMG-HC": {
+        "WeaponDefinitionID": "GSW-SMG-HC"
+      },
+      "SPIDER_HC_GSW-SMG-HC": {
+        "WeaponDefinitionID": "GSW-SMG-HC"
+      },
+      "RECON-HC_GSW-SMG-HC": {
+        "WeaponDefinitionID": "GSW-SMG-HC"
+      },
+      "ASSAULT-HC_GSW-SMG-HC": {
+        "WeaponDefinitionID": "GSW-SMG-HC"
+      },
+      "SUPPORT-HC_GSW-SMG-HC": {
+        "WeaponDefinitionID": "GSW-SMG-HC"
+      },
+      "PEACE_GSW-SG-HC": {
+        "WeaponDefinitionID": "GSW-SG-HC"
+      },
+      "PROBE_GSW-SG-HC": {
+        "WeaponDefinitionID": "GSW-SG-HC"
+      },
+      "SNIPER_GSW-SG-HC": {
+        "WeaponDefinitionID": "GSW-SG-HC"
+      },
+      "FORT_GSW-SG-HC": {
+        "WeaponDefinitionID": "GSW-SG-HC"
+      },
+      "SPIKE_GSW-SG-HC": {
+        "WeaponDefinitionID": "GSW-SG-HC"
+      },
+      "FIXER_GSW-SG-HC": {
+        "WeaponDefinitionID": "GSW-SG-HC"
+      },
+      "SPIDER_GSW-SG-HC": {
+        "WeaponDefinitionID": "GSW-SG-HC"
+      },
+      "BILL_GSW-SG-HC": {
+        "WeaponDefinitionID": "GSW-SG-HC"
+      },
+      "PEACE_HC_GSW-SG-HC": {
+        "WeaponDefinitionID": "GSW-SG-HC"
+      },
+      "PROBE_HC_GSW-SG-HC": {
+        "WeaponDefinitionID": "GSW-SG-HC"
+      },
+      "SNIPER_HC_GSW-SG-HC": {
+        "WeaponDefinitionID": "GSW-SG-HC"
+      },
+      "FORT_HC_GSW-SG-HC": {
+        "WeaponDefinitionID": "GSW-SG-HC"
+      },
+      "SPIKE_HC_GSW-SG-HC": {
+        "WeaponDefinitionID": "GSW-SG-HC"
+      },
+      "FIXER_HC_GSW-SG-HC": {
+        "WeaponDefinitionID": "GSW-SG-HC"
+      },
+      "SPIDER_HC_GSW-SG-HC": {
+        "WeaponDefinitionID": "GSW-SG-HC"
+      },
+      "RECON-HC_GSW-SG-HC": {
+        "WeaponDefinitionID": "GSW-SG-HC"
+      },
+      "ASSAULT-HC_GSW-SG-HC": {
+        "WeaponDefinitionID": "GSW-SG-HC"
+      },
+      "SUPPORT-HC_GSW-SG-HC": {
+        "WeaponDefinitionID": "GSW-SG-HC"
+      },
+      "PEACE_GSW-MG-HC": {
+        "WeaponDefinitionID": "GSW-MG-HC"
+      },
+      "PROBE_GSW-MG-HC": {
+        "WeaponDefinitionID": "GSW-MG-HC"
+      },
+      "SNIPER_GSW-MG-HC": {
+        "WeaponDefinitionID": "GSW-MG-HC"
+      },
+      "FORT_GSW-MG-HC": {
+        "WeaponDefinitionID": "GSW-MG-HC"
+      },
+      "SPIKE_GSW-MG-HC": {
+        "WeaponDefinitionID": "GSW-MG-HC"
+      },
+      "FIXER_GSW-MG-HC": {
+        "WeaponDefinitionID": "GSW-MG-HC"
+      },
+      "SPIDER_GSW-MG-HC": {
+        "WeaponDefinitionID": "GSW-MG-HC"
+      },
+      "BILL_GSW-MG-HC": {
+        "WeaponDefinitionID": "GSW-MG-HC"
+      },
+      "PEACE_HC_GSW-MG-HC": {
+        "WeaponDefinitionID": "GSW-MG-HC"
+      },
+      "PROBE_HC_GSW-MG-HC": {
+        "WeaponDefinitionID": "GSW-MG-HC"
+      },
+      "SNIPER_HC_GSW-MG-HC": {
+        "WeaponDefinitionID": "GSW-MG-HC"
+      },
+      "FORT_HC_GSW-MG-HC": {
+        "WeaponDefinitionID": "GSW-MG-HC"
+      },
+      "SPIKE_HC_GSW-MG-HC": {
+        "WeaponDefinitionID": "GSW-MG-HC"
+      },
+      "FIXER_HC_GSW-MG-HC": {
+        "WeaponDefinitionID": "GSW-MG-HC"
+      },
+      "SPIDER_HC_GSW-MG-HC": {
+        "WeaponDefinitionID": "GSW-MG-HC"
+      },
+      "RECON-HC_GSW-MG-HC": {
+        "WeaponDefinitionID": "GSW-MG-HC"
+      },
+      "ASSAULT-HC_GSW-MG-HC": {
+        "WeaponDefinitionID": "GSW-MG-HC"
+      },
+      "SUPPORT-HC_GSW-MG-HC": {
+        "WeaponDefinitionID": "GSW-MG-HC"
+      },
+      "PEACE_GSW-PSR-HC": {
+        "WeaponDefinitionID": "GSW-PSR-HC"
+      },
+      "PROBE_GSW-PSR-HC": {
+        "WeaponDefinitionID": "GSW-PSR-HC"
+      },
+      "SNIPER_GSW-PSR-HC": {
+        "WeaponDefinitionID": "GSW-PSR-HC"
+      },
+      "FORT_GSW-PSR-HC": {
+        "WeaponDefinitionID": "GSW-PSR-HC"
+      },
+      "SPIKE_GSW-PSR-HC": {
+        "WeaponDefinitionID": "GSW-PSR-HC"
+      },
+      "FIXER_GSW-PSR-HC": {
+        "WeaponDefinitionID": "GSW-PSR-HC"
+      },
+      "SPIDER_GSW-PSR-HC": {
+        "WeaponDefinitionID": "GSW-PSR-HC"
+      },
+      "BILL_GSW-PSR-HC": {
+        "WeaponDefinitionID": "GSW-PSR-HC"
+      },
+      "PEACE_HC_GSW-PSR-HC": {
+        "WeaponDefinitionID": "GSW-PSR-HC"
+      },
+      "PROBE_HC_GSW-PSR-HC": {
+        "WeaponDefinitionID": "GSW-PSR-HC"
+      },
+      "SNIPER_HC_GSW-PSR-HC": {
+        "WeaponDefinitionID": "GSW-PSR-HC"
+      },
+      "FORT_HC_GSW-PSR-HC": {
+        "WeaponDefinitionID": "GSW-PSR-HC"
+      },
+      "SPIKE_HC_GSW-PSR-HC": {
+        "WeaponDefinitionID": "GSW-PSR-HC"
+      },
+      "FIXER_HC_GSW-PSR-HC": {
+        "WeaponDefinitionID": "GSW-PSR-HC"
+      },
+      "SPIDER_HC_GSW-PSR-HC": {
+        "WeaponDefinitionID": "GSW-PSR-HC"
+      },
+      "RECON-HC_GSW-PSR-HC": {
+        "WeaponDefinitionID": "GSW-PSR-HC"
+      },
+      "ASSAULT-HC_GSW-PSR-HC": {
+        "WeaponDefinitionID": "GSW-PSR-HC"
+      },
+      "SUPPORT-HC_GSW-PSR-HC": {
+        "WeaponDefinitionID": "GSW-PSR-HC"
+      },
+      "PEACE_GSW-PSR-C-HC": {
+        "WeaponDefinitionID": "GSW-PSR-C-HC"
+      },
+      "PROBE_GSW-PSR-C-HC": {
+        "WeaponDefinitionID": "GSW-PSR-C-HC"
+      },
+      "SNIPER_GSW-PSR-C-HC": {
+        "WeaponDefinitionID": "GSW-PSR-C-HC"
+      },
+      "FORT_GSW-PSR-C-HC": {
+        "WeaponDefinitionID": "GSW-PSR-C-HC"
+      },
+      "SPIKE_GSW-PSR-C-HC": {
+        "WeaponDefinitionID": "GSW-PSR-C-HC"
+      },
+      "FIXER_GSW-PSR-C-HC": {
+        "WeaponDefinitionID": "GSW-PSR-C-HC"
+      },
+      "SPIDER_GSW-PSR-C-HC": {
+        "WeaponDefinitionID": "GSW-PSR-C-HC"
+      },
+      "BILL_GSW-PSR-C-HC": {
+        "WeaponDefinitionID": "GSW-PSR-C-HC"
+      },
+      "PEACE_HC_GSW-PSR-C-HC": {
+        "WeaponDefinitionID": "GSW-PSR-C-HC"
+      },
+      "PROBE_HC_GSW-PSR-C-HC": {
+        "WeaponDefinitionID": "GSW-PSR-C-HC"
+      },
+      "SNIPER_HC_GSW-PSR-C-HC": {
+        "WeaponDefinitionID": "GSW-PSR-C-HC"
+      },
+      "FORT_HC_GSW-PSR-C-HC": {
+        "WeaponDefinitionID": "GSW-PSR-C-HC"
+      },
+      "SPIKE_HC_GSW-PSR-C-HC": {
+        "WeaponDefinitionID": "GSW-PSR-C-HC"
+      },
+      "FIXER_HC_GSW-PSR-C-HC": {
+        "WeaponDefinitionID": "GSW-PSR-C-HC"
+      },
+      "SPIDER_HC_GSW-PSR-C-HC": {
+        "WeaponDefinitionID": "GSW-PSR-C-HC"
+      },
+      "RECON-HC_GSW-PSR-C-HC": {
+        "WeaponDefinitionID": "GSW-PSR-C-HC"
+      },
+      "ASSAULT-HC_GSW-PSR-C-HC": {
+        "WeaponDefinitionID": "GSW-PSR-C-HC"
+      },
+      "SUPPORT-HC_GSW-PSR-C-HC": {
+        "WeaponDefinitionID": "GSW-PSR-C-HC"
+      },
+      "PEACE_GSW-AMR-HC": {
+        "WeaponDefinitionID": "GSW-AMR-HC"
+      },
+      "PROBE_GSW-AMR-HC": {
+        "WeaponDefinitionID": "GSW-AMR-HC"
+      },
+      "SNIPER_GSW-AMR-HC": {
+        "WeaponDefinitionID": "GSW-AMR-HC"
+      },
+      "FORT_GSW-AMR-HC": {
+        "WeaponDefinitionID": "GSW-AMR-HC"
+      },
+      "SPIKE_GSW-AMR-HC": {
+        "WeaponDefinitionID": "GSW-AMR-HC"
+      },
+      "FIXER_GSW-AMR-HC": {
+        "WeaponDefinitionID": "GSW-AMR-HC"
+      },
+      "SPIDER_GSW-AMR-HC": {
+        "WeaponDefinitionID": "GSW-AMR-HC"
+      },
+      "BILL_GSW-AMR-HC": {
+        "WeaponDefinitionID": "GSW-AMR-HC"
+      },
+      "PEACE_HC_GSW-AMR-HC": {
+        "WeaponDefinitionID": "GSW-AMR-HC"
+      },
+      "PROBE_HC_GSW-AMR-HC": {
+        "WeaponDefinitionID": "GSW-AMR-HC"
+      },
+      "SNIPER_HC_GSW-AMR-HC": {
+        "WeaponDefinitionID": "GSW-AMR-HC"
+      },
+      "FORT_HC_GSW-AMR-HC": {
+        "WeaponDefinitionID": "GSW-AMR-HC"
+      },
+      "SPIKE_HC_GSW-AMR-HC": {
+        "WeaponDefinitionID": "GSW-AMR-HC"
+      },
+      "FIXER_HC_GSW-AMR-HC": {
+        "WeaponDefinitionID": "GSW-AMR-HC"
+      },
+      "SPIDER_HC_GSW-AMR-HC": {
+        "WeaponDefinitionID": "GSW-AMR-HC"
+      },
+      "RECON-HC_GSW-AMR-HC": {
+        "WeaponDefinitionID": "GSW-AMR-HC"
+      },
+      "ASSAULT-HC_GSW-AMR-HC": {
+        "WeaponDefinitionID": "GSW-AMR-HC"
+      },
+      "SUPPORT-HC_GSW-AMR-HC": {
+        "WeaponDefinitionID": "GSW-AMR-HC"
+      },
+      "PEACE_GSW-FOP-HC": {
+        "WeaponDefinitionID": "GSW-FOP-HC"
+      },
+      "PROBE_GSW-FOP-HC": {
+        "WeaponDefinitionID": "GSW-FOP-HC"
+      },
+      "SNIPER_GSW-FOP-HC": {
+        "WeaponDefinitionID": "GSW-FOP-HC"
+      },
+      "FORT_GSW-FOP-HC": {
+        "WeaponDefinitionID": "GSW-FOP-HC"
+      },
+      "SPIKE_GSW-FOP-HC": {
+        "WeaponDefinitionID": "GSW-FOP-HC"
+      },
+      "FIXER_GSW-FOP-HC": {
+        "WeaponDefinitionID": "GSW-FOP-HC"
+      },
+      "SPIDER_GSW-FOP-HC": {
+        "WeaponDefinitionID": "GSW-FOP-HC"
+      },
+      "BILL_GSW-FOP-HC": {
+        "WeaponDefinitionID": "GSW-FOP-HC"
+      },
+      "PEACE_HC_GSW-FOP-HC": {
+        "WeaponDefinitionID": "GSW-FOP-HC"
+      },
+      "PROBE_HC_GSW-FOP-HC": {
+        "WeaponDefinitionID": "GSW-FOP-HC"
+      },
+      "SNIPER_HC_GSW-FOP-HC": {
+        "WeaponDefinitionID": "GSW-FOP-HC"
+      },
+      "FORT_HC_GSW-FOP-HC": {
+        "WeaponDefinitionID": "GSW-FOP-HC"
+      },
+      "SPIKE_HC_GSW-FOP-HC": {
+        "WeaponDefinitionID": "GSW-FOP-HC"
+      },
+      "FIXER_HC_GSW-FOP-HC": {
+        "WeaponDefinitionID": "GSW-FOP-HC"
+      },
+      "SPIDER_HC_GSW-FOP-HC": {
+        "WeaponDefinitionID": "GSW-FOP-HC"
+      },
+      "RECON-HC_GSW-FOP-HC": {
+        "WeaponDefinitionID": "GSW-FOP-HC"
+      },
+      "ASSAULT-HC_GSW-FOP-HC": {
+        "WeaponDefinitionID": "GSW-FOP-HC"
+      },
+      "SUPPORT-HC_GSW-FOP-HC": {
+        "WeaponDefinitionID": "GSW-FOP-HC"
+      },
+      "PEACE_GSW-PCC-HC": {
+        "WeaponDefinitionID": "GSW-PCC-HC"
+      },
+      "PROBE_GSW-PCC-HC": {
+        "WeaponDefinitionID": "GSW-PCC-HC"
+      },
+      "SNIPER_GSW-PCC-HC": {
+        "WeaponDefinitionID": "GSW-PCC-HC"
+      },
+      "FORT_GSW-PCC-HC": {
+        "WeaponDefinitionID": "GSW-PCC-HC"
+      },
+      "SPIKE_GSW-PCC-HC": {
+        "WeaponDefinitionID": "GSW-PCC-HC"
+      },
+      "FIXER_GSW-PCC-HC": {
+        "WeaponDefinitionID": "GSW-PCC-HC"
+      },
+      "SPIDER_GSW-PCC-HC": {
+        "WeaponDefinitionID": "GSW-PCC-HC"
+      },
+      "BILL_GSW-PCC-HC": {
+        "WeaponDefinitionID": "GSW-PCC-HC"
+      },
+      "PEACE_HC_GSW-PCC-HC": {
+        "WeaponDefinitionID": "GSW-PCC-HC"
+      },
+      "PROBE_HC_GSW-PCC-HC": {
+        "WeaponDefinitionID": "GSW-PCC-HC"
+      },
+      "SNIPER_HC_GSW-PCC-HC": {
+        "WeaponDefinitionID": "GSW-PCC-HC"
+      },
+      "FORT_HC_GSW-PCC-HC": {
+        "WeaponDefinitionID": "GSW-PCC-HC"
+      },
+      "SPIKE_HC_GSW-PCC-HC": {
+        "WeaponDefinitionID": "GSW-PCC-HC"
+      },
+      "FIXER_HC_GSW-PCC-HC": {
+        "WeaponDefinitionID": "GSW-PCC-HC"
+      },
+      "SPIDER_HC_GSW-PCC-HC": {
+        "WeaponDefinitionID": "GSW-PCC-HC"
+      },
+      "RECON-HC_GSW-PCC-HC": {
+        "WeaponDefinitionID": "GSW-PCC-HC"
+      },
+      "ASSAULT-HC_GSW-PCC-HC": {
+        "WeaponDefinitionID": "GSW-PCC-HC"
+      },
+      "SUPPORT-HC_GSW-PCC-HC": {
+        "WeaponDefinitionID": "GSW-PCC-HC"
+      },
+      "PEACE_GSW-CDP-HC": {
+        "WeaponDefinitionID": "GSW-CDP-HC"
+      },
+      "PROBE_GSW-CDP-HC": {
+        "WeaponDefinitionID": "GSW-CDP-HC"
+      },
+      "SNIPER_GSW-CDP-HC": {
+        "WeaponDefinitionID": "GSW-CDP-HC"
+      },
+      "FORT_GSW-CDP-HC": {
+        "WeaponDefinitionID": "GSW-CDP-HC"
+      },
+      "SPIKE_GSW-CDP-HC": {
+        "WeaponDefinitionID": "GSW-CDP-HC"
+      },
+      "FIXER_GSW-CDP-HC": {
+        "WeaponDefinitionID": "GSW-CDP-HC"
+      },
+      "SPIDER_GSW-CDP-HC": {
+        "WeaponDefinitionID": "GSW-CDP-HC"
+      },
+      "BILL_GSW-CDP-HC": {
+        "WeaponDefinitionID": "GSW-CDP-HC"
+      },
+      "PEACE_HC_GSW-CDP-HC": {
+        "WeaponDefinitionID": "GSW-CDP-HC"
+      },
+      "PROBE_HC_GSW-CDP-HC": {
+        "WeaponDefinitionID": "GSW-CDP-HC"
+      },
+      "SNIPER_HC_GSW-CDP-HC": {
+        "WeaponDefinitionID": "GSW-CDP-HC"
+      },
+      "FORT_HC_GSW-CDP-HC": {
+        "WeaponDefinitionID": "GSW-CDP-HC"
+      },
+      "SPIKE_HC_GSW-CDP-HC": {
+        "WeaponDefinitionID": "GSW-CDP-HC"
+      },
+      "FIXER_HC_GSW-CDP-HC": {
+        "WeaponDefinitionID": "GSW-CDP-HC"
+      },
+      "SPIDER_HC_GSW-CDP-HC": {
+        "WeaponDefinitionID": "GSW-CDP-HC"
+      },
+      "RECON-HC_GSW-CDP-HC": {
+        "WeaponDefinitionID": "GSW-CDP-HC"
+      },
+      "ASSAULT-HC_GSW-CDP-HC": {
+        "WeaponDefinitionID": "GSW-CDP-HC"
+      },
+      "SUPPORT-HC_GSW-CDP-HC": {
+        "WeaponDefinitionID": "GSW-CDP-HC"
+      },
+      "PEACE_GSW-CARKIT-HC": {
+        "WeaponDefinitionID": "GSW-CARKIT-HC"
+      },
+      "PROBE_GSW-CARKIT-HC": {
+        "WeaponDefinitionID": "GSW-CARKIT-HC"
+      },
+      "SNIPER_GSW-CARKIT-HC": {
+        "WeaponDefinitionID": "GSW-CARKIT-HC"
+      },
+      "FORT_GSW-CARKIT-HC": {
+        "WeaponDefinitionID": "GSW-CARKIT-HC"
+      },
+      "SPIKE_GSW-CARKIT-HC": {
+        "WeaponDefinitionID": "GSW-CARKIT-HC"
+      },
+      "FIXER_GSW-CARKIT-HC": {
+        "WeaponDefinitionID": "GSW-CARKIT-HC"
+      },
+      "SPIDER_GSW-CARKIT-HC": {
+        "WeaponDefinitionID": "GSW-CARKIT-HC"
+      },
+      "BILL_GSW-CARKIT-HC": {
+        "WeaponDefinitionID": "GSW-CARKIT-HC"
+      },
+      "PEACE_HC_GSW-CARKIT-HC": {
+        "WeaponDefinitionID": "GSW-CARKIT-HC"
+      },
+      "PROBE_HC_GSW-CARKIT-HC": {
+        "WeaponDefinitionID": "GSW-CARKIT-HC"
+      },
+      "SNIPER_HC_GSW-CARKIT-HC": {
+        "WeaponDefinitionID": "GSW-CARKIT-HC"
+      },
+      "FORT_HC_GSW-CARKIT-HC": {
+        "WeaponDefinitionID": "GSW-CARKIT-HC"
+      },
+      "SPIKE_HC_GSW-CARKIT-HC": {
+        "WeaponDefinitionID": "GSW-CARKIT-HC"
+      },
+      "FIXER_HC_GSW-CARKIT-HC": {
+        "WeaponDefinitionID": "GSW-CARKIT-HC"
+      },
+      "SPIDER_HC_GSW-CARKIT-HC": {
+        "WeaponDefinitionID": "GSW-CARKIT-HC"
+      },
+      "RECON-HC_GSW-CARKIT-HC": {
+        "WeaponDefinitionID": "GSW-CARKIT-HC"
+      },
+      "ASSAULT-HC_GSW-CARKIT-HC": {
+        "WeaponDefinitionID": "GSW-CARKIT-HC"
+      },
+      "SUPPORT-HC_GSW-CARKIT-HC": {
+        "WeaponDefinitionID": "GSW-CARKIT-HC"
+      },
+      "PEACE_RU-AKM-HC": {
+        "WeaponDefinitionID": "RU-AKM-HC"
+      },
+      "PROBE_RU-AKM-HC": {
+        "WeaponDefinitionID": "RU-AKM-HC"
+      },
+      "SNIPER_RU-AKM-HC": {
+        "WeaponDefinitionID": "RU-AKM-HC"
+      },
+      "FORT_RU-AKM-HC": {
+        "WeaponDefinitionID": "RU-AKM-HC"
+      },
+      "SPIKE_RU-AKM-HC": {
+        "WeaponDefinitionID": "RU-AKM-HC"
+      },
+      "FIXER_RU-AKM-HC": {
+        "WeaponDefinitionID": "RU-AKM-HC"
+      },
+      "SPIDER_RU-AKM-HC": {
+        "WeaponDefinitionID": "RU-AKM-HC"
+      },
+      "BILL_RU-AKM-HC": {
+        "WeaponDefinitionID": "RU-AKM-HC"
+      },
+      "PEACE_HC_RU-AKM-HC": {
+        "WeaponDefinitionID": "RU-AKM-HC"
+      },
+      "PROBE_HC_RU-AKM-HC": {
+        "WeaponDefinitionID": "RU-AKM-HC"
+      },
+      "SNIPER_HC_RU-AKM-HC": {
+        "WeaponDefinitionID": "RU-AKM-HC"
+      },
+      "FORT_HC_RU-AKM-HC": {
+        "WeaponDefinitionID": "RU-AKM-HC"
+      },
+      "SPIKE_HC_RU-AKM-HC": {
+        "WeaponDefinitionID": "RU-AKM-HC"
+      },
+      "FIXER_HC_RU-AKM-HC": {
+        "WeaponDefinitionID": "RU-AKM-HC"
+      },
+      "SPIDER_HC_RU-AKM-HC": {
+        "WeaponDefinitionID": "RU-AKM-HC"
+      },
+      "RECON-HC_RU-AKM-HC": {
+        "WeaponDefinitionID": "RU-AKM-HC"
+      },
+      "ASSAULT-HC_RU-AKM-HC": {
+        "WeaponDefinitionID": "RU-AKM-HC"
+      },
+      "SUPPORT-HC_RU-AKM-HC": {
+        "WeaponDefinitionID": "RU-AKM-HC"
+      },
+      "PEACE_RU-RPK-HC": {
+        "WeaponDefinitionID": "RU-RPK-HC"
+      },
+      "PROBE_RU-RPK-HC": {
+        "WeaponDefinitionID": "RU-RPK-HC"
+      },
+      "SNIPER_RU-RPK-HC": {
+        "WeaponDefinitionID": "RU-RPK-HC"
+      },
+      "FORT_RU-RPK-HC": {
+        "WeaponDefinitionID": "RU-RPK-HC"
+      },
+      "SPIKE_RU-RPK-HC": {
+        "WeaponDefinitionID": "RU-RPK-HC"
+      },
+      "FIXER_RU-RPK-HC": {
+        "WeaponDefinitionID": "RU-RPK-HC"
+      },
+      "SPIDER_RU-RPK-HC": {
+        "WeaponDefinitionID": "RU-RPK-HC"
+      },
+      "BILL_RU-RPK-HC": {
+        "WeaponDefinitionID": "RU-RPK-HC"
+      },
+      "PEACE_HC_RU-RPK-HC": {
+        "WeaponDefinitionID": "RU-RPK-HC"
+      },
+      "PROBE_HC_RU-RPK-HC": {
+        "WeaponDefinitionID": "RU-RPK-HC"
+      },
+      "SNIPER_HC_RU-RPK-HC": {
+        "WeaponDefinitionID": "RU-RPK-HC"
+      },
+      "FORT_HC_RU-RPK-HC": {
+        "WeaponDefinitionID": "RU-RPK-HC"
+      },
+      "SPIKE_HC_RU-RPK-HC": {
+        "WeaponDefinitionID": "RU-RPK-HC"
+      },
+      "FIXER_HC_RU-RPK-HC": {
+        "WeaponDefinitionID": "RU-RPK-HC"
+      },
+      "SPIDER_HC_RU-RPK-HC": {
+        "WeaponDefinitionID": "RU-RPK-HC"
+      },
+      "RECON-HC_RU-RPK-HC": {
+        "WeaponDefinitionID": "RU-RPK-HC"
+      },
+      "ASSAULT-HC_RU-RPK-HC": {
+        "WeaponDefinitionID": "RU-RPK-HC"
+      },
+      "SUPPORT-HC_RU-RPK-HC": {
+        "WeaponDefinitionID": "RU-RPK-HC"
+      },
+      "PEACE_RU-KP9-HC": {
+        "WeaponDefinitionID": "RU-KP9-HC"
+      },
+      "PROBE_RU-KP9-HC": {
+        "WeaponDefinitionID": "RU-KP9-HC"
+      },
+      "SNIPER_RU-KP9-HC": {
+        "WeaponDefinitionID": "RU-KP9-HC"
+      },
+      "FORT_RU-KP9-HC": {
+        "WeaponDefinitionID": "RU-KP9-HC"
+      },
+      "SPIKE_RU-KP9-HC": {
+        "WeaponDefinitionID": "RU-KP9-HC"
+      },
+      "FIXER_RU-KP9-HC": {
+        "WeaponDefinitionID": "RU-KP9-HC"
+      },
+      "SPIDER_RU-KP9-HC": {
+        "WeaponDefinitionID": "RU-KP9-HC"
+      },
+      "BILL_RU-KP9-HC": {
+        "WeaponDefinitionID": "RU-KP9-HC"
+      },
+      "PEACE_HC_RU-KP9-HC": {
+        "WeaponDefinitionID": "RU-KP9-HC"
+      },
+      "PROBE_HC_RU-KP9-HC": {
+        "WeaponDefinitionID": "RU-KP9-HC"
+      },
+      "SNIPER_HC_RU-KP9-HC": {
+        "WeaponDefinitionID": "RU-KP9-HC"
+      },
+      "FORT_HC_RU-KP9-HC": {
+        "WeaponDefinitionID": "RU-KP9-HC"
+      },
+      "SPIKE_HC_RU-KP9-HC": {
+        "WeaponDefinitionID": "RU-KP9-HC"
+      },
+      "FIXER_HC_RU-KP9-HC": {
+        "WeaponDefinitionID": "RU-KP9-HC"
+      },
+      "SPIDER_HC_RU-KP9-HC": {
+        "WeaponDefinitionID": "RU-KP9-HC"
+      },
+      "RECON-HC_RU-KP9-HC": {
+        "WeaponDefinitionID": "RU-KP9-HC"
+      },
+      "ASSAULT-HC_RU-KP9-HC": {
+        "WeaponDefinitionID": "RU-KP9-HC"
+      },
+      "SUPPORT-HC_RU-KP9-HC": {
+        "WeaponDefinitionID": "RU-KP9-HC"
+      },
+      "PEACE_RU-MOSIN-HC": {
+        "WeaponDefinitionID": "RU-MOSIN-HC"
+      },
+      "PROBE_RU-MOSIN-HC": {
+        "WeaponDefinitionID": "RU-MOSIN-HC"
+      },
+      "SNIPER_RU-MOSIN-HC": {
+        "WeaponDefinitionID": "RU-MOSIN-HC"
+      },
+      "FORT_RU-MOSIN-HC": {
+        "WeaponDefinitionID": "RU-MOSIN-HC"
+      },
+      "SPIKE_RU-MOSIN-HC": {
+        "WeaponDefinitionID": "RU-MOSIN-HC"
+      },
+      "FIXER_RU-MOSIN-HC": {
+        "WeaponDefinitionID": "RU-MOSIN-HC"
+      },
+      "SPIDER_RU-MOSIN-HC": {
+        "WeaponDefinitionID": "RU-MOSIN-HC"
+      },
+      "BILL_RU-MOSIN-HC": {
+        "WeaponDefinitionID": "RU-MOSIN-HC"
+      },
+      "PEACE_HC_RU-MOSIN-HC": {
+        "WeaponDefinitionID": "RU-MOSIN-HC"
+      },
+      "PROBE_HC_RU-MOSIN-HC": {
+        "WeaponDefinitionID": "RU-MOSIN-HC"
+      },
+      "SNIPER_HC_RU-MOSIN-HC": {
+        "WeaponDefinitionID": "RU-MOSIN-HC"
+      },
+      "FORT_HC_RU-MOSIN-HC": {
+        "WeaponDefinitionID": "RU-MOSIN-HC"
+      },
+      "SPIKE_HC_RU-MOSIN-HC": {
+        "WeaponDefinitionID": "RU-MOSIN-HC"
+      },
+      "FIXER_HC_RU-MOSIN-HC": {
+        "WeaponDefinitionID": "RU-MOSIN-HC"
+      },
+      "SPIDER_HC_RU-MOSIN-HC": {
+        "WeaponDefinitionID": "RU-MOSIN-HC"
+      },
+      "RECON-HC_RU-MOSIN-HC": {
+        "WeaponDefinitionID": "RU-MOSIN-HC"
+      },
+      "ASSAULT-HC_RU-MOSIN-HC": {
+        "WeaponDefinitionID": "RU-MOSIN-HC"
+      },
+      "SUPPORT-HC_RU-MOSIN-HC": {
+        "WeaponDefinitionID": "RU-MOSIN-HC"
+      },
+      "PEACE_RU-APS-HC": {
+        "WeaponDefinitionID": "RU-APS-HC"
+      },
+      "PROBE_RU-APS-HC": {
+        "WeaponDefinitionID": "RU-APS-HC"
+      },
+      "SNIPER_RU-APS-HC": {
+        "WeaponDefinitionID": "RU-APS-HC"
+      },
+      "FORT_RU-APS-HC": {
+        "WeaponDefinitionID": "RU-APS-HC"
+      },
+      "SPIKE_RU-APS-HC": {
+        "WeaponDefinitionID": "RU-APS-HC"
+      },
+      "FIXER_RU-APS-HC": {
+        "WeaponDefinitionID": "RU-APS-HC"
+      },
+      "SPIDER_RU-APS-HC": {
+        "WeaponDefinitionID": "RU-APS-HC"
+      },
+      "BILL_RU-APS-HC": {
+        "WeaponDefinitionID": "RU-APS-HC"
+      },
+      "PEACE_HC_RU-APS-HC": {
+        "WeaponDefinitionID": "RU-APS-HC"
+      },
+      "PROBE_HC_RU-APS-HC": {
+        "WeaponDefinitionID": "RU-APS-HC"
+      },
+      "SNIPER_HC_RU-APS-HC": {
+        "WeaponDefinitionID": "RU-APS-HC"
+      },
+      "FORT_HC_RU-APS-HC": {
+        "WeaponDefinitionID": "RU-APS-HC"
+      },
+      "SPIKE_HC_RU-APS-HC": {
+        "WeaponDefinitionID": "RU-APS-HC"
+      },
+      "FIXER_HC_RU-APS-HC": {
+        "WeaponDefinitionID": "RU-APS-HC"
+      },
+      "SPIDER_HC_RU-APS-HC": {
+        "WeaponDefinitionID": "RU-APS-HC"
+      },
+      "RECON-HC_RU-APS-HC": {
+        "WeaponDefinitionID": "RU-APS-HC"
+      },
+      "ASSAULT-HC_RU-APS-HC": {
+        "WeaponDefinitionID": "RU-APS-HC"
+      },
+      "SUPPORT-HC_RU-APS-HC": {
+        "WeaponDefinitionID": "RU-APS-HC"
+      },
+      "PEACE_RU-TP82-HC": {
+        "WeaponDefinitionID": "RU-TP82-HC"
+      },
+      "PROBE_RU-TP82-HC": {
+        "WeaponDefinitionID": "RU-TP82-HC"
+      },
+      "SNIPER_RU-TP82-HC": {
+        "WeaponDefinitionID": "RU-TP82-HC"
+      },
+      "FORT_RU-TP82-HC": {
+        "WeaponDefinitionID": "RU-TP82-HC"
+      },
+      "SPIKE_RU-TP82-HC": {
+        "WeaponDefinitionID": "RU-TP82-HC"
+      },
+      "FIXER_RU-TP82-HC": {
+        "WeaponDefinitionID": "RU-TP82-HC"
+      },
+      "SPIDER_RU-TP82-HC": {
+        "WeaponDefinitionID": "RU-TP82-HC"
+      },
+      "BILL_RU-TP82-HC": {
+        "WeaponDefinitionID": "RU-TP82-HC"
+      },
+      "PEACE_HC_RU-TP82-HC": {
+        "WeaponDefinitionID": "RU-TP82-HC"
+      },
+      "PROBE_HC_RU-TP82-HC": {
+        "WeaponDefinitionID": "RU-TP82-HC"
+      },
+      "SNIPER_HC_RU-TP82-HC": {
+        "WeaponDefinitionID": "RU-TP82-HC"
+      },
+      "FORT_HC_RU-TP82-HC": {
+        "WeaponDefinitionID": "RU-TP82-HC"
+      },
+      "SPIKE_HC_RU-TP82-HC": {
+        "WeaponDefinitionID": "RU-TP82-HC"
+      },
+      "FIXER_HC_RU-TP82-HC": {
+        "WeaponDefinitionID": "RU-TP82-HC"
+      },
+      "SPIDER_HC_RU-TP82-HC": {
+        "WeaponDefinitionID": "RU-TP82-HC"
+      },
+      "RECON-HC_RU-TP82-HC": {
+        "WeaponDefinitionID": "RU-TP82-HC"
+      },
+      "ASSAULT-HC_RU-TP82-HC": {
+        "WeaponDefinitionID": "RU-TP82-HC"
+      },
+      "SUPPORT-HC_RU-TP82-HC": {
+        "WeaponDefinitionID": "RU-TP82-HC"
+      },
+      "PEACE_RU-SVD-HC": {
+        "WeaponDefinitionID": "RU-SVD-HC"
+      },
+      "PROBE_RU-SVD-HC": {
+        "WeaponDefinitionID": "RU-SVD-HC"
+      },
+      "SNIPER_RU-SVD-HC": {
+        "WeaponDefinitionID": "RU-SVD-HC"
+      },
+      "FORT_RU-SVD-HC": {
+        "WeaponDefinitionID": "RU-SVD-HC"
+      },
+      "SPIKE_RU-SVD-HC": {
+        "WeaponDefinitionID": "RU-SVD-HC"
+      },
+      "FIXER_RU-SVD-HC": {
+        "WeaponDefinitionID": "RU-SVD-HC"
+      },
+      "SPIDER_RU-SVD-HC": {
+        "WeaponDefinitionID": "RU-SVD-HC"
+      },
+      "BILL_RU-SVD-HC": {
+        "WeaponDefinitionID": "RU-SVD-HC"
+      },
+      "PEACE_HC_RU-SVD-HC": {
+        "WeaponDefinitionID": "RU-SVD-HC"
+      },
+      "PROBE_HC_RU-SVD-HC": {
+        "WeaponDefinitionID": "RU-SVD-HC"
+      },
+      "SNIPER_HC_RU-SVD-HC": {
+        "WeaponDefinitionID": "RU-SVD-HC"
+      },
+      "FORT_HC_RU-SVD-HC": {
+        "WeaponDefinitionID": "RU-SVD-HC"
+      },
+      "SPIKE_HC_RU-SVD-HC": {
+        "WeaponDefinitionID": "RU-SVD-HC"
+      },
+      "FIXER_HC_RU-SVD-HC": {
+        "WeaponDefinitionID": "RU-SVD-HC"
+      },
+      "SPIDER_HC_RU-SVD-HC": {
+        "WeaponDefinitionID": "RU-SVD-HC"
+      },
+      "RECON-HC_RU-SVD-HC": {
+        "WeaponDefinitionID": "RU-SVD-HC"
+      },
+      "ASSAULT-HC_RU-SVD-HC": {
+        "WeaponDefinitionID": "RU-SVD-HC"
+      },
+      "SUPPORT-HC_RU-SVD-HC": {
+        "WeaponDefinitionID": "RU-SVD-HC"
+      },
+      "PEACE_RU-SAIGA12-HC": {
+        "WeaponDefinitionID": "RU-SAIGA12-HC"
+      },
+      "PROBE_RU-SAIGA12-HC": {
+        "WeaponDefinitionID": "RU-SAIGA12-HC"
+      },
+      "SNIPER_RU-SAIGA12-HC": {
+        "WeaponDefinitionID": "RU-SAIGA12-HC"
+      },
+      "FORT_RU-SAIGA12-HC": {
+        "WeaponDefinitionID": "RU-SAIGA12-HC"
+      },
+      "SPIKE_RU-SAIGA12-HC": {
+        "WeaponDefinitionID": "RU-SAIGA12-HC"
+      },
+      "FIXER_RU-SAIGA12-HC": {
+        "WeaponDefinitionID": "RU-SAIGA12-HC"
+      },
+      "SPIDER_RU-SAIGA12-HC": {
+        "WeaponDefinitionID": "RU-SAIGA12-HC"
+      },
+      "BILL_RU-SAIGA12-HC": {
+        "WeaponDefinitionID": "RU-SAIGA12-HC"
+      },
+      "PEACE_HC_RU-SAIGA12-HC": {
+        "WeaponDefinitionID": "RU-SAIGA12-HC"
+      },
+      "PROBE_HC_RU-SAIGA12-HC": {
+        "WeaponDefinitionID": "RU-SAIGA12-HC"
+      },
+      "SNIPER_HC_RU-SAIGA12-HC": {
+        "WeaponDefinitionID": "RU-SAIGA12-HC"
+      },
+      "FORT_HC_RU-SAIGA12-HC": {
+        "WeaponDefinitionID": "RU-SAIGA12-HC"
+      },
+      "SPIKE_HC_RU-SAIGA12-HC": {
+        "WeaponDefinitionID": "RU-SAIGA12-HC"
+      },
+      "FIXER_HC_RU-SAIGA12-HC": {
+        "WeaponDefinitionID": "RU-SAIGA12-HC"
+      },
+      "SPIDER_HC_RU-SAIGA12-HC": {
+        "WeaponDefinitionID": "RU-SAIGA12-HC"
+      },
+      "RECON-HC_RU-SAIGA12-HC": {
+        "WeaponDefinitionID": "RU-SAIGA12-HC"
+      },
+      "ASSAULT-HC_RU-SAIGA12-HC": {
+        "WeaponDefinitionID": "RU-SAIGA12-HC"
+      },
+      "SUPPORT-HC_RU-SAIGA12-HC": {
+        "WeaponDefinitionID": "RU-SAIGA12-HC"
+      },
+      "PEACE_RU-PTRD-HC": {
+        "WeaponDefinitionID": "RU-PTRD-HC"
+      },
+      "PROBE_RU-PTRD-HC": {
+        "WeaponDefinitionID": "RU-PTRD-HC"
+      },
+      "SNIPER_RU-PTRD-HC": {
+        "WeaponDefinitionID": "RU-PTRD-HC"
+      },
+      "FORT_RU-PTRD-HC": {
+        "WeaponDefinitionID": "RU-PTRD-HC"
+      },
+      "SPIKE_RU-PTRD-HC": {
+        "WeaponDefinitionID": "RU-PTRD-HC"
+      },
+      "FIXER_RU-PTRD-HC": {
+        "WeaponDefinitionID": "RU-PTRD-HC"
+      },
+      "SPIDER_RU-PTRD-HC": {
+        "WeaponDefinitionID": "RU-PTRD-HC"
+      },
+      "BILL_RU-PTRD-HC": {
+        "WeaponDefinitionID": "RU-PTRD-HC"
+      },
+      "PEACE_HC_RU-PTRD-HC": {
+        "WeaponDefinitionID": "RU-PTRD-HC"
+      },
+      "PROBE_HC_RU-PTRD-HC": {
+        "WeaponDefinitionID": "RU-PTRD-HC"
+      },
+      "SNIPER_HC_RU-PTRD-HC": {
+        "WeaponDefinitionID": "RU-PTRD-HC"
+      },
+      "FORT_HC_RU-PTRD-HC": {
+        "WeaponDefinitionID": "RU-PTRD-HC"
+      },
+      "SPIKE_HC_RU-PTRD-HC": {
+        "WeaponDefinitionID": "RU-PTRD-HC"
+      },
+      "FIXER_HC_RU-PTRD-HC": {
+        "WeaponDefinitionID": "RU-PTRD-HC"
+      },
+      "SPIDER_HC_RU-PTRD-HC": {
+        "WeaponDefinitionID": "RU-PTRD-HC"
+      },
+      "RECON-HC_RU-PTRD-HC": {
+        "WeaponDefinitionID": "RU-PTRD-HC"
+      },
+      "ASSAULT-HC_RU-PTRD-HC": {
+        "WeaponDefinitionID": "RU-PTRD-HC"
+      },
+      "SUPPORT-HC_RU-PTRD-HC": {
+        "WeaponDefinitionID": "RU-PTRD-HC"
+      }
+    }
+  }
+]

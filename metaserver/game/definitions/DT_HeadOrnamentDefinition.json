@@ -1,0 +1,273 @@
+[
+  {
+    "Type": "CompositeDataTable",
+    "Name": "DT_HeadOrnamentDefinition",
+    "Class": "UScriptClass'CompositeDataTable'",
+    "Properties": {
+      "RowStruct": {
+        "ObjectName": "ScriptStruct'PBHeadOrnamentDefinitionRow'",
+        "ObjectPath": "/Script/ProjectBoundary"
+      }
+    },
+    "Rows": {
+      "HONONE": {
+        "SkinInfo": "/Game/GameData/SkinDataAsset/HeadOrnament/DA_HO_None.DA_HO_None"
+      },
+      "HOGoatHorn": {
+        "SkinInfo": "/Game/GameData/SkinDataAsset/HeadOrnament/MechaGoat/DA_HO_GoatHornSilver.DA_HO_GoatHornSilver"
+      },
+      "HOGoatHornGold": {
+        "SkinInfo": "/Game/GameData/SkinDataAsset/HeadOrnament/MechaGoat/DA_HO_GoatHornGold.DA_HO_GoatHornGold"
+      },
+      "HOGoatHornPink": {
+        "SkinInfo": "/Game/GameData/SkinDataAsset/HeadOrnament/MechaGoat/DA_HO_GoatHornPink.DA_HO_GoatHornPink"
+      },
+      "HOBullHorn": {
+        "SkinInfo": "/Game/GameData/SkinDataAsset/HeadOrnament/MechaBull/DA_HO_BullHornSilver.DA_HO_BullHornSilver"
+      },
+      "HOBullHornBlack": {
+        "SkinInfo": "/Game/GameData/SkinDataAsset/HeadOrnament/MechaBull/DA_HO_BullHornBlack.DA_HO_BullHornBlack"
+      },
+      "HOBullHornGold": {
+        "SkinInfo": "/Game/GameData/SkinDataAsset/HeadOrnament/MechaBull/DA_HO_BullHornGold.DA_HO_BullHornGold"
+      },
+      "HOBullHornPink": {
+        "SkinInfo": "/Game/GameData/SkinDataAsset/HeadOrnament/MechaBull/DA_HO_BullHornPink.DA_HO_BullHornPink"
+      },
+      "HORhinoHorn": {
+        "SkinInfo": "/Game/GameData/SkinDataAsset/HeadOrnament/MechaRhino/DA_HO_RhinoHornSilver.DA_HO_RhinoHornSilver"
+      },
+      "HORhinoHornGold": {
+        "SkinInfo": "/Game/GameData/SkinDataAsset/HeadOrnament/MechaRhino/DA_HO_RhinoHornGold.DA_HO_RhinoHornGold"
+      },
+      "HORhinoHornGreen": {
+        "SkinInfo": "/Game/GameData/SkinDataAsset/HeadOrnament/MechaRhino/DA_HO_RhinoHornGreen.DA_HO_RhinoHornGreen"
+      },
+      "HORhinoHornPink": {
+        "SkinInfo": "/Game/GameData/SkinDataAsset/HeadOrnament/MechaRhino/DA_HO_RhinoHornPink.DA_HO_RhinoHornPink"
+      },
+      "HODogEarABlue": {
+        "SkinInfo": "/Game/GameData/SkinDataAsset/HeadOrnament/MechaDog/DA_HO_DogEarABlue.DA_HO_DogEarABlue"
+      },
+      "HODogEarBBlue": {
+        "SkinInfo": "/Game/GameData/SkinDataAsset/HeadOrnament/MechaDog/DA_HO_DogEarBBlue.DA_HO_DogEarBBlue"
+      },
+      "HODogEarCBlue": {
+        "SkinInfo": "/Game/GameData/SkinDataAsset/HeadOrnament/MechaDog/DA_HO_DogEarCBlue.DA_HO_DogEarCBlue"
+      },
+      "HODogEarAGreen": {
+        "SkinInfo": "/Game/GameData/SkinDataAsset/HeadOrnament/MechaDog/DA_HO_DogEarAGreen.DA_HO_DogEarAGreen"
+      },
+      "HODogEarBGreen": {
+        "SkinInfo": "/Game/GameData/SkinDataAsset/HeadOrnament/MechaDog/DA_HO_DogEarBGreen.DA_HO_DogEarBGreen"
+      },
+      "HODogEarCGreen": {
+        "SkinInfo": "/Game/GameData/SkinDataAsset/HeadOrnament/MechaDog/DA_HO_DogEarCGreen.DA_HO_DogEarCGreen"
+      },
+      "HODogEarAPink": {
+        "SkinInfo": "/Game/GameData/SkinDataAsset/HeadOrnament/MechaDog/DA_HO_DogEarAPink.DA_HO_DogEarAPink"
+      },
+      "HODogEarBPink": {
+        "SkinInfo": "/Game/GameData/SkinDataAsset/HeadOrnament/MechaDog/DA_HO_DogEarBPink.DA_HO_DogEarBPink"
+      },
+      "HODogEarCPink": {
+        "SkinInfo": "/Game/GameData/SkinDataAsset/HeadOrnament/MechaDog/DA_HO_DogEarCPink.DA_HO_DogEarCPink"
+      },
+      "HODogEarARed": {
+        "SkinInfo": "/Game/GameData/SkinDataAsset/HeadOrnament/MechaDog/DA_HO_DogEarARed.DA_HO_DogEarARed"
+      },
+      "HODogEarBRed": {
+        "SkinInfo": "/Game/GameData/SkinDataAsset/HeadOrnament/MechaDog/DA_HO_DogEarBRed.DA_HO_DogEarBRed"
+      },
+      "HODogEarCRed": {
+        "SkinInfo": "/Game/GameData/SkinDataAsset/HeadOrnament/MechaDog/DA_HO_DogEarCRed.DA_HO_DogEarCRed"
+      },
+      "HODogEarAViolet": {
+        "SkinInfo": "/Game/GameData/SkinDataAsset/HeadOrnament/MechaDog/DA_HO_DogEarAViolet.DA_HO_DogEarAViolet"
+      },
+      "HODogEarBViolet": {
+        "SkinInfo": "/Game/GameData/SkinDataAsset/HeadOrnament/MechaDog/DA_HO_DogEarBViolet.DA_HO_DogEarBViolet"
+      },
+      "HODogEarCViolet": {
+        "SkinInfo": "/Game/GameData/SkinDataAsset/HeadOrnament/MechaDog/DA_HO_DogEarCViolet.DA_HO_DogEarCViolet"
+      },
+      "HODogEarAYellow": {
+        "SkinInfo": "/Game/GameData/SkinDataAsset/HeadOrnament/MechaDog/DA_HO_DogEarAYellow.DA_HO_DogEarAYellow"
+      },
+      "HODogEarBYellow": {
+        "SkinInfo": "/Game/GameData/SkinDataAsset/HeadOrnament/MechaDog/DA_HO_DogEarBYellow.DA_HO_DogEarBYellow"
+      },
+      "HODogEarCYellow": {
+        "SkinInfo": "/Game/GameData/SkinDataAsset/HeadOrnament/MechaDog/DA_HO_DogEarCYellow.DA_HO_DogEarCYellow"
+      },
+      "HOCatEarABlue": {
+        "SkinInfo": "/Game/GameData/SkinDataAsset/HeadOrnament/MechaCat/DA_HO_CatEarABlue.DA_HO_CatEarABlue"
+      },
+      "HOCatEarBBlue": {
+        "SkinInfo": "/Game/GameData/SkinDataAsset/HeadOrnament/MechaCat/DA_HO_CatEarBBlue.DA_HO_CatEarBBlue"
+      },
+      "HOCatEarAGreen": {
+        "SkinInfo": "/Game/GameData/SkinDataAsset/HeadOrnament/MechaCat/DA_HO_CatEarAGreen.DA_HO_CatEarAGreen"
+      },
+      "HOCatEarBGreen": {
+        "SkinInfo": "/Game/GameData/SkinDataAsset/HeadOrnament/MechaCat/DA_HO_CatEarBGreen.DA_HO_CatEarBGreen"
+      },
+      "HOCatEarAPink": {
+        "SkinInfo": "/Game/GameData/SkinDataAsset/HeadOrnament/MechaCat/DA_HO_CatEarAPink.DA_HO_CatEarAPink"
+      },
+      "HOCatEarBPink": {
+        "SkinInfo": "/Game/GameData/SkinDataAsset/HeadOrnament/MechaCat/DA_HO_CatEarBPink.DA_HO_CatEarBPink"
+      },
+      "HOCatEarARed": {
+        "SkinInfo": "/Game/GameData/SkinDataAsset/HeadOrnament/MechaCat/DA_HO_CatEarARed.DA_HO_CatEarARed"
+      },
+      "HOCatEarBRed": {
+        "SkinInfo": "/Game/GameData/SkinDataAsset/HeadOrnament/MechaCat/DA_HO_CatEarBRed.DA_HO_CatEarBRed"
+      },
+      "HOCatEarAViolet": {
+        "SkinInfo": "/Game/GameData/SkinDataAsset/HeadOrnament/MechaCat/DA_HO_CatEarAViolet.DA_HO_CatEarAViolet"
+      },
+      "HOCatEarBViolet": {
+        "SkinInfo": "/Game/GameData/SkinDataAsset/HeadOrnament/MechaCat/DA_HO_CatEarBViolet.DA_HO_CatEarBViolet"
+      },
+      "HOCatEarAYellow": {
+        "SkinInfo": "/Game/GameData/SkinDataAsset/HeadOrnament/MechaCat/DA_HO_CatEarAYellow.DA_HO_CatEarAYellow"
+      },
+      "HOCatEarBYellow": {
+        "SkinInfo": "/Game/GameData/SkinDataAsset/HeadOrnament/MechaCat/DA_HO_CatEarBYellow.DA_HO_CatEarBYellow"
+      },
+      "HOBearEarABlue": {
+        "SkinInfo": "/Game/GameData/SkinDataAsset/HeadOrnament/MechaBear/DA_HO_BearEarABlue.DA_HO_BearEarABlue"
+      },
+      "HOBearEarBBlue": {
+        "SkinInfo": "/Game/GameData/SkinDataAsset/HeadOrnament/MechaBear/DA_HO_BearEarBBlue.DA_HO_BearEarBBlue"
+      },
+      "HOBearEarCBlue": {
+        "SkinInfo": "/Game/GameData/SkinDataAsset/HeadOrnament/MechaBear/DA_HO_BearEarCBlue.DA_HO_BearEarCBlue"
+      },
+      "HOBearEarAGreen": {
+        "SkinInfo": "/Game/GameData/SkinDataAsset/HeadOrnament/MechaBear/DA_HO_BearEarAGreen.DA_HO_BearEarAGreen"
+      },
+      "HOBearEarBGreen": {
+        "SkinInfo": "/Game/GameData/SkinDataAsset/HeadOrnament/MechaBear/DA_HO_BearEarBGreen.DA_HO_BearEarBGreen"
+      },
+      "HOBearEarCGreen": {
+        "SkinInfo": "/Game/GameData/SkinDataAsset/HeadOrnament/MechaBear/DA_HO_BearEarCGreen.DA_HO_BearEarCGreen"
+      },
+      "HOBearEarAPink": {
+        "SkinInfo": "/Game/GameData/SkinDataAsset/HeadOrnament/MechaBear/DA_HO_BearEarAPink.DA_HO_BearEarAPink"
+      },
+      "HOBearEarBPink": {
+        "SkinInfo": "/Game/GameData/SkinDataAsset/HeadOrnament/MechaBear/DA_HO_BearEarBPink.DA_HO_BearEarBPink"
+      },
+      "HOBearEarCPink": {
+        "SkinInfo": "/Game/GameData/SkinDataAsset/HeadOrnament/MechaBear/DA_HO_BearEarCPink.DA_HO_BearEarCPink"
+      },
+      "HOBearEarARed": {
+        "SkinInfo": "/Game/GameData/SkinDataAsset/HeadOrnament/MechaBear/DA_HO_BearEarARed.DA_HO_BearEarARed"
+      },
+      "HOBearEarBRed": {
+        "SkinInfo": "/Game/GameData/SkinDataAsset/HeadOrnament/MechaBear/DA_HO_BearEarBRed.DA_HO_BearEarBRed"
+      },
+      "HOBearEarCRed": {
+        "SkinInfo": "/Game/GameData/SkinDataAsset/HeadOrnament/MechaBear/DA_HO_BearEarCRed.DA_HO_BearEarCRed"
+      },
+      "HOBearEarAViolet": {
+        "SkinInfo": "/Game/GameData/SkinDataAsset/HeadOrnament/MechaBear/DA_HO_BearEarAViolet.DA_HO_BearEarAViolet"
+      },
+      "HOBearEarBViolet": {
+        "SkinInfo": "/Game/GameData/SkinDataAsset/HeadOrnament/MechaBear/DA_HO_BearEarBViolet.DA_HO_BearEarBViolet"
+      },
+      "HOBearEarCViolet": {
+        "SkinInfo": "/Game/GameData/SkinDataAsset/HeadOrnament/MechaBear/DA_HO_BearEarCViolet.DA_HO_BearEarCViolet"
+      },
+      "HOBearEarAYellow": {
+        "SkinInfo": "/Game/GameData/SkinDataAsset/HeadOrnament/MechaBear/DA_HO_BearEarAYellow.DA_HO_BearEarAYellow"
+      },
+      "HOBearEarBYellow": {
+        "SkinInfo": "/Game/GameData/SkinDataAsset/HeadOrnament/MechaBear/DA_HO_BearEarBYellow.DA_HO_BearEarBYellow"
+      },
+      "HOBearEarCYellow": {
+        "SkinInfo": "/Game/GameData/SkinDataAsset/HeadOrnament/MechaBear/DA_HO_BearEarCYellow.DA_HO_BearEarCYellow"
+      },
+      "HOUFO": {
+        "SkinInfo": "/Game/SkinSystem/CharacterSkin/HeadOrnamentSkin/Purple/DA_HeadOrnament_UFO.DA_HeadOrnament_UFO"
+      },
+      "HORocket": {
+        "SkinInfo": "/Game/GameData/SkinDataAsset/HeadOrnament/Toys/DA_HO_Rocket.DA_HO_Rocket"
+      },
+      "HOLightBulb": {
+        "SkinInfo": "/Game/GameData/SkinDataAsset/HeadOrnament/Toys/DA_HO_LightBulb.DA_HO_LightBulb"
+      },
+      "HOSatellite": {
+        "SkinInfo": "/Game/GameData/SkinDataAsset/HeadOrnament/Toys/DA_HO_SolarSatellite.DA_HO_SolarSatellite"
+      },
+      "HONoteBoard": {
+        "SkinInfo": "/Game/SkinSystem/CharacterSkin/HeadOrnamentSkin/Purple/DA_HeadOrnament_NoticeBoard.DA_HeadOrnament_NoticeBoard"
+      },
+      "HOSteelTarget": {
+        "SkinInfo": "/Game/GameData/SkinDataAsset/HeadOrnament/Toys/DA_HO_SteelTarget.DA_HO_SteelTarget"
+      },
+      "HOHoofBuckle": {
+        "SkinInfo": "/Game/GameData/SkinDataAsset/HeadOrnament/Toys/DA_HO_HoofBuckle.DA_HO_HoofBuckle"
+      },
+      "HOScrrenLight": {
+        "SkinInfo": "/Game/GameData/SkinDataAsset/HeadOrnament/Toys/DA_HO_ScreenLight.DA_HO_ScreenLight"
+      },
+      "HOWireBreaker": {
+        "SkinInfo": "/Game/GameData/SkinDataAsset/HeadOrnament/Toys/DA_HO_WireBreaker.DA_HO_WireBreaker"
+      },
+      "HODeskLamp": {
+        "SkinInfo": "/Game/GameData/SkinDataAsset/HeadOrnament/Toys/DA_HO_DeskLamp.DA_HO_DeskLamp"
+      },
+      "HOUnicorn": {
+        "SkinInfo": "/Game/GameData/SkinDataAsset/HeadOrnament/Toys/DA_HO_Unicorn.DA_HO_Unicorn"
+      },
+      "HOTigerHatSergey": {
+        "SkinInfo": "/Game/GameData/SkinDataAsset/HeadOrnament/Tiger/DA_HO_Tiger_Sergeyev.DA_HO_Tiger_Sergeyev"
+      },
+      "HOTigerHatGarand": {
+        "SkinInfo": "/Game/GameData/SkinDataAsset/HeadOrnament/Tiger/DA_HO_Tiger_Garand.DA_HO_Tiger_Garand"
+      },
+      "HOTigerHatYang": {
+        "SkinInfo": "/Game/GameData/SkinDataAsset/HeadOrnament/Tiger/DA_HO_Tiger_Yang.DA_HO_Tiger_Yang"
+      },
+      "HOTigerHatAlexandra": {
+        "SkinInfo": "/Game/GameData/SkinDataAsset/HeadOrnament/Tiger/DA_HO_Tiger_Alexandra.DA_HO_Tiger_Alexandra"
+      },
+      "HOTigerHatYaoEr": {
+        "SkinInfo": "/Game/GameData/SkinDataAsset/HeadOrnament/Tiger/DA_HO_Tiger_YaoEr.DA_HO_Tiger_YaoEr"
+      },
+      "HOTigerHatYaoYi": {
+        "SkinInfo": "/Game/GameData/SkinDataAsset/HeadOrnament/Tiger/DA_HO_Tiger_YaoYi.DA_HO_Tiger_YaoYi"
+      },
+      "HOEngineer": {
+        "SkinInfo": "/Game/GameData/SkinDataAsset/HeadOrnament/MasterGrade/DA_HO_Engineer.DA_HO_Engineer"
+      },
+      "HOExiles": {
+        "SkinInfo": "/Game/GameData/SkinDataAsset/HeadOrnament/MasterGrade/DA_HO_Exiles.DA_HO_Exiles"
+      },
+      "HOCCT": {
+        "SkinInfo": "/Game/GameData/SkinDataAsset/HeadOrnament/MasterGrade/DA_HO_CCT.DA_HO_CCT"
+      },
+      "HOSniper": {
+        "SkinInfo": "/Game/GameData/SkinDataAsset/HeadOrnament/MasterGrade/DA_HO_Sniper.DA_HO_Sniper"
+      },
+      "HOScientist": {
+        "SkinInfo": "/Game/GameData/SkinDataAsset/HeadOrnament/MasterGrade/DA_HO_Scientist.DA_HO_Scientist"
+      },
+      "HOScientistWhite": {
+        "SkinInfo": "/Game/GameData/SkinDataAsset/HeadOrnament/MasterGrade/DA_HO_Scientist.DA_HO_Scientist"
+      },
+      "HOStalker": {
+        "SkinInfo": "/Game/GameData/SkinDataAsset/HeadOrnament/MasterGrade/DA_HO_Stalker.DA_HO_Stalker"
+      },
+      "HODragonFixer": {
+        "SkinInfo": "/Game/GameData/SkinDataAsset/HeadOrnament/Dragon/DA_HO_Dragon_Fixer.DA_HO_Dragon_Fixer"
+      },
+      "HODragonSpike": {
+        "SkinInfo": "/Game/GameData/SkinDataAsset/HeadOrnament/Dragon/DA_HO_Dragon_Spiker.DA_HO_Dragon_Spiker"
+      }
+    }
+  }
+]

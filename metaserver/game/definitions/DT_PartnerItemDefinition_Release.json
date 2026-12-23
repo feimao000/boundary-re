@@ -1,0 +1,285 @@
+[
+  {
+    "Type": "DataTable",
+    "Name": "DT_PartnerItemDefinition_Release",
+    "Class": "UScriptClass'DataTable'",
+    "Properties": {
+      "RowStruct": {
+        "ObjectName": "ScriptStruct'PBPartnerItemDefinitionRow'",
+        "ObjectPath": "/Script/ProjectBoundary"
+      }
+    },
+    "Rows": {
+      "SNIPER_AMD": {
+        "Description": ""
+      },
+      "SNIPER_AMD_PTAMD": {
+        "Description": ""
+      },
+      "SkinPSRAMD": {
+        "Description": ""
+      },
+      "GSW-PSR_AMD_PTAMD": {
+        "Description": ""
+      },
+      "WO-AMD": {
+        "Description": ""
+      },
+      "ABGAMD": {
+        "Description": ""
+      },
+      "WO-TWITCH": {
+        "Description": ""
+      },
+      "SPIDER_ORIGINAL_PTTwitch": {
+        "Description": ""
+      },
+      "FIXER_ORIGINAL_PTTwitch": {
+        "Description": ""
+      },
+      "SPIKE_ORIGINAL_PTTwitch": {
+        "Description": ""
+      },
+      "FORT_ORIGINAL_PTTwitch": {
+        "Description": ""
+      },
+      "SNIPER_ORIGINAL_PTTwitch": {
+        "Description": ""
+      },
+      "PROBE_ORIGINAL_PTTwitch": {
+        "Description": ""
+      },
+      "PEACE_ORIGINAL_PTTwitch": {
+        "Description": ""
+      },
+      "RU-PTRD_Original_PTTwitch": {
+        "Description": ""
+      },
+      "RU-SAIGA12_Original_PTTwitch": {
+        "Description": ""
+      },
+      "RU-SVD_Original_PTTwitch": {
+        "Description": ""
+      },
+      "RU-TP82_Original_PTTwitch": {
+        "Description": ""
+      },
+      "RU-APS_Original_PTTwitch": {
+        "Description": ""
+      },
+      "RU-MOSIN_Original_PTTwitch": {
+        "Description": ""
+      },
+      "RU-KP9_Original_PTTwitch": {
+        "Description": ""
+      },
+      "RU-RPK_Original_PTTwitch": {
+        "Description": ""
+      },
+      "RU-AKM_Original_PTTwitch": {
+        "Description": ""
+      },
+      "GSW-CARKIT_Original_PTTwitch": {
+        "Description": ""
+      },
+      "GSW-CDP_Original_PTTwitch": {
+        "Description": ""
+      },
+      "GSW-PCC_Original_PTTwitch": {
+        "Description": ""
+      },
+      "GSW-FOP_Original_PTTwitch": {
+        "Description": ""
+      },
+      "GSW-AMR_Original_PTTwitch": {
+        "Description": ""
+      },
+      "GSW-PSR-C_Original_PTTwitch": {
+        "Description": ""
+      },
+      "GSW-PSR_Original_PTTwitch": {
+        "Description": ""
+      },
+      "GSW-MG_Original_PTTwitch": {
+        "Description": ""
+      },
+      "GSW-SG_Original_PTTwitch": {
+        "Description": ""
+      },
+      "GSW-SMG_Original_PTTwitch": {
+        "Description": ""
+      },
+      "GSW-IDW_Original_PTTwitch": {
+        "Description": ""
+      },
+      "GSW-DMR_Original_PTTwitch": {
+        "Description": ""
+      },
+      "GSW-AR_Original_PTTwitch": {
+        "Description": ""
+      },
+      "ABGKOI": {
+        "Description": ""
+      },
+      "WO-KOI": {
+        "Description": ""
+      },
+      "WO-ROG": {
+        "Description": ""
+      },
+      "WO-GuRenTongXin": {
+        "Description": ""
+      },
+      "WO-HeyBox": {
+        "Description": ""
+      },
+      "WO-HuJiaoWangGuan": {
+        "Description": ""
+      },
+      "WO-HuyaGZ": {
+        "Description": ""
+      },
+      "WO-HuyaZB": {
+        "Description": ""
+      },
+      "WO-LevelCap": {
+        "Description": ""
+      },
+      "WO-Miao": {
+        "Description": ""
+      },
+      "WO-ShenJingGe": {
+        "Description": ""
+      },
+      "WO-SteelSeries": {
+        "Description": ""
+      },
+      "ABGVGN": {
+        "Description": ""
+      },
+      "ABGATian": {
+        "Description": ""
+      },
+      "ABGBanBenShu": {
+        "Description": ""
+      },
+      "ABGHuyaZhubo": {
+        "Description": ""
+      },
+      "ABGGamerSky": {
+        "Description": ""
+      },
+      "ABGGuRenTongXin": {
+        "Description": ""
+      },
+      "ABGHeyBox": {
+        "Description": ""
+      },
+      "ABGHuJiaoWangGuan": {
+        "Description": ""
+      },
+      "ABGLevelCap": {
+        "Description": ""
+      },
+      "ABGMiao": {
+        "Description": ""
+      },
+      "ABGMrBill": {
+        "Description": ""
+      },
+      "ABGHuYaGuanZhong": {
+        "Description": ""
+      },
+      "ABGQingBaoJu": {
+        "Description": ""
+      },
+      "ABGQiYou": {
+        "Description": ""
+      },
+      "ABGROG": {
+        "Description": ""
+      },
+      "ABGShenJingGe": {
+        "Description": ""
+      },
+      "ABGSteelSeries": {
+        "Description": ""
+      },
+      "ABGUU": {
+        "Description": ""
+      },
+      "ABGXunYou": {
+        "Description": ""
+      },
+      "ABDDouYin": {
+        "Description": ""
+      },
+      "PTTwitch": {
+        "Description": ""
+      },
+      "ABGLeiGod": {
+        "Description": ""
+      },
+      "ABGPioneerX": {
+        "Description": ""
+      },
+      "PTAMD": {
+        "Description": ""
+      },
+      "ABGFoZhu": {
+        "Description": ""
+      },
+      "ABGHuoShan": {
+        "Description": ""
+      },
+      "ABGLangRen": {
+        "Description": ""
+      },
+      "ABGYingYou": {
+        "Description": ""
+      },
+      "ABGJiuCi": {
+        "Description": ""
+      },
+      "ABGXiaoSong": {
+        "Description": ""
+      },
+      "ABGFeiDie": {
+        "Description": ""
+      },
+      "ABGLeiLei": {
+        "Description": ""
+      },
+      "ABGXiaoSheng": {
+        "Description": ""
+      },
+      "WO-FoZhu": {
+        "Description": ""
+      },
+      "WO-HuoShan": {
+        "Description": ""
+      },
+      "WO-LangRen": {
+        "Description": ""
+      },
+      "WO-YingYou": {
+        "Description": ""
+      },
+      "WO-JiuCi": {
+        "Description": ""
+      },
+      "WO-XiaoSong": {
+        "Description": ""
+      },
+      "WO-FeiDie": {
+        "Description": ""
+      },
+      "WO-LeiLei": {
+        "Description": ""
+      },
+      "WO-XiaoSheng": {
+        "Description": ""
+      }
+    }
+  }
+]

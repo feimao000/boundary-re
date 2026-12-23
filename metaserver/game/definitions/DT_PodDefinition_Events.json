@@ -1,0 +1,31 @@
+[
+  {
+    "Type": "DataTable",
+    "Name": "DT_PodDefinition_Events",
+    "Class": "UScriptClass'DataTable'",
+    "Properties": {
+      "RowStruct": {
+        "ObjectName": "ScriptStruct'PBPodDefinitionRow'",
+        "ObjectPath": "/Script/ProjectBoundary"
+      }
+    },
+    "Rows": {
+      "LotsNades": {
+        "Quota": "3",
+        "PodClass": "/Game/Blueprints/PackModules/Grenade/Meme/BP_PBGrenadeLauncher_MADNESS.BP_PBGrenadeLauncher_MADNESS_C"
+      },
+      "EMP-INF": {
+        "Quota": "3",
+        "PodClass": "/Game/Blueprints/PackModules/EMP/BP_PBEMPGrenadeLauncher_BP_Delay_INF.BP_PBEMPGrenadeLauncher_BP_Delay_INF_C"
+      },
+      "IMPULSE-INF": {
+        "Quota": "3",
+        "PodClass": "/Game/Blueprints/PackModules/ImpulseGrenade/BP_PBImpulseGrenadeLauncher_INF.BP_PBImpulseGrenadeLauncher_INF_C"
+      },
+      "EVENT-SQUID-INF": {
+        "Quota": "3",
+        "PodClass": "/Game/Blueprints/PackModules/SmokeGrenade/BP_APBSmokeGrenadeLauncher_BP_Squid_INF.BP_APBSmokeGrenadeLauncher_BP_Squid_INF_C"
+      }
+    }
+  }
+]

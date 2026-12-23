@@ -1,0 +1,295 @@
+[
+  {
+    "Type": "DataTable",
+    "Name": "DT_SoundEventRole",
+    "Class": "UScriptClass'DataTable'",
+    "Properties": {
+      "RowStruct": {
+        "ObjectName": "ScriptStruct'PBSoundEventRole'",
+        "ObjectPath": "/Script/ProjectBoundary"
+      }
+    },
+    "Rows": {
+      "Self_BeHitDown": {
+        "GameModePriority_Quick": "75",
+        "GameModePriority_Slow": "75",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "1.000000",
+        "SoundType": "Self"
+      },
+      "Self_Reloading": {
+        "GameModePriority_Quick": "70",
+        "GameModePriority_Slow": "70",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "1.000000",
+        "SoundType": "Self"
+      },
+      "Teammate_Reloading": {
+        "GameModePriority_Quick": "70",
+        "GameModePriority_Slow": "70",
+        "EventInterval_Quick": "4.000000",
+        "EventInterval_Slow": "4.000000",
+        "RemainingTime": "15.000000",
+        "SoundType": "Teammate"
+      },
+      "Self_MatchStart": {
+        "GameModePriority_Quick": "100",
+        "GameModePriority_Slow": "100",
+        "EventInterval_Quick": "3.000000",
+        "EventInterval_Slow": "3.000000",
+        "RemainingTime": "3.000000",
+        "SoundType": "Self"
+      },
+      "Self_BeHitLight": {
+        "GameModePriority_Quick": "90",
+        "GameModePriority_Slow": "90",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "1.000000",
+        "SoundType": "Self"
+      },
+      "Self_KillEnemy": {
+        "GameModePriority_Quick": "80",
+        "GameModePriority_Slow": "80",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "1.000000",
+        "SoundType": "Self"
+      },
+      "Self_EMUDamaged": {
+        "GameModePriority_Quick": "90",
+        "GameModePriority_Slow": "90",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Self"
+      },
+      "Self_FiringEMP": {
+        "GameModePriority_Quick": "78",
+        "GameModePriority_Slow": "78",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "1.000000",
+        "SoundType": "Self"
+      },
+      "Teammate_FiringEMP": {
+        "GameModePriority_Quick": "80",
+        "GameModePriority_Slow": "80",
+        "EventInterval_Quick": "5.000000",
+        "EventInterval_Slow": "5.000000",
+        "RemainingTime": "10.000000",
+        "SoundType": "Teammate"
+      },
+      "Self_FiringSmoke": {
+        "GameModePriority_Quick": "78",
+        "GameModePriority_Slow": "78",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "1.000000",
+        "SoundType": "Self"
+      },
+      "Teammate_FiringSmoke": {
+        "GameModePriority_Quick": "80",
+        "GameModePriority_Slow": "80",
+        "EventInterval_Quick": "5.000000",
+        "EventInterval_Slow": "5.000000",
+        "RemainingTime": "10.000000",
+        "SoundType": "Teammate"
+      },
+      "Self_FiringGrenade": {
+        "GameModePriority_Quick": "78",
+        "GameModePriority_Slow": "78",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "1.000000",
+        "SoundType": "Self"
+      },
+      "Teammate_FiringGrenade": {
+        "GameModePriority_Quick": "80",
+        "GameModePriority_Slow": "80",
+        "EventInterval_Quick": "5.000000",
+        "EventInterval_Slow": "5.000000",
+        "RemainingTime": "10.000000",
+        "SoundType": "Teammate"
+      },
+      "Self_FiringCannon": {
+        "GameModePriority_Quick": "78",
+        "GameModePriority_Slow": "78",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "1.000000",
+        "SoundType": "Self"
+      },
+      "Self_FiringMissile": {
+        "GameModePriority_Quick": "90",
+        "GameModePriority_Slow": "90",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Self"
+      },
+      "Teammate_FiringMissile": {
+        "GameModePriority_Quick": "80",
+        "GameModePriority_Slow": "80",
+        "EventInterval_Quick": "5.000000",
+        "EventInterval_Slow": "5.000000",
+        "RemainingTime": "10.000000",
+        "SoundType": "Teammate"
+      },
+      "Self_FiringSensor": {
+        "GameModePriority_Quick": "75",
+        "GameModePriority_Slow": "75",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "1.000000",
+        "SoundType": "Self"
+      },
+      "Teammate_FiringSensor": {
+        "GameModePriority_Quick": "80",
+        "GameModePriority_Slow": "80",
+        "EventInterval_Quick": "5.000000",
+        "EventInterval_Slow": "5.000000",
+        "RemainingTime": "10.000000",
+        "SoundType": "Teammate"
+      },
+      "Self_FiringSnapshotGrenade": {
+        "GameModePriority_Quick": "75",
+        "GameModePriority_Slow": "75",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "1.000000",
+        "SoundType": "Self"
+      },
+      "Teammate_FiringSnapshotGrenade": {
+        "GameModePriority_Quick": "80",
+        "GameModePriority_Slow": "80",
+        "EventInterval_Quick": "5.000000",
+        "EventInterval_Slow": "5.000000",
+        "RemainingTime": "10.000000",
+        "SoundType": "Teammate"
+      },
+      "Self_FiringImpulseGrenade": {
+        "GameModePriority_Quick": "75",
+        "GameModePriority_Slow": "75",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "1.000000",
+        "SoundType": "Self"
+      },
+      "Teammate_FiringImpulseGrenade": {
+        "GameModePriority_Quick": "80",
+        "GameModePriority_Slow": "80",
+        "EventInterval_Quick": "5.000000",
+        "EventInterval_Slow": "5.000000",
+        "RemainingTime": "10.000000",
+        "SoundType": "Teammate"
+      },
+      "Self_DeployingSmoke": {
+        "GameModePriority_Quick": "75",
+        "GameModePriority_Slow": "75",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "1.000000",
+        "SoundType": "Self"
+      },
+      "Teammate_DeployingSmoke": {
+        "GameModePriority_Quick": "75",
+        "GameModePriority_Slow": "75",
+        "EventInterval_Quick": "8.000000",
+        "EventInterval_Slow": "8.000000",
+        "RemainingTime": "10.000000",
+        "SoundType": "Teammate"
+      },
+      "Self_DeployingADS": {
+        "GameModePriority_Quick": "75",
+        "GameModePriority_Slow": "75",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "1.000000",
+        "SoundType": "Self"
+      },
+      "Teammate_DeployingADS": {
+        "GameModePriority_Quick": "75",
+        "GameModePriority_Slow": "75",
+        "EventInterval_Quick": "8.000000",
+        "EventInterval_Slow": "8.000000",
+        "RemainingTime": "10.000000",
+        "SoundType": "Teammate"
+      },
+      "Self_DeployingMedStation": {
+        "GameModePriority_Quick": "75",
+        "GameModePriority_Slow": "75",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "1.000000",
+        "SoundType": "Self"
+      },
+      "Teammate_DeployingMedStation": {
+        "GameModePriority_Quick": "75",
+        "GameModePriority_Slow": "75",
+        "EventInterval_Quick": "8.000000",
+        "EventInterval_Slow": "8.000000",
+        "RemainingTime": "10.000000",
+        "SoundType": "Teammate"
+      },
+      "Self_DeployingMine": {
+        "GameModePriority_Quick": "75",
+        "GameModePriority_Slow": "75",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "1.000000",
+        "SoundType": "Self"
+      },
+      "Teammate_DeployingMine": {
+        "GameModePriority_Quick": "75",
+        "GameModePriority_Slow": "75",
+        "EventInterval_Quick": "8.000000",
+        "EventInterval_Slow": "8.000000",
+        "RemainingTime": "10.000000",
+        "SoundType": "Teammate"
+      },
+      "Self_DeployingMotionSensor": {
+        "GameModePriority_Quick": "75",
+        "GameModePriority_Slow": "75",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "1.000000",
+        "SoundType": "Self"
+      },
+      "Teammate_DeployingMotionSensor": {
+        "GameModePriority_Quick": "75",
+        "GameModePriority_Slow": "75",
+        "EventInterval_Quick": "8.000000",
+        "EventInterval_Slow": "8.000000",
+        "RemainingTime": "10.000000",
+        "SoundType": "Teammate"
+      },
+      "Self_RescueOther": {
+        "GameModePriority_Quick": "90",
+        "GameModePriority_Slow": "90",
+        "EventInterval_Quick": "2.000000",
+        "EventInterval_Slow": "2.000000",
+        "RemainingTime": "2.000000",
+        "SoundType": "Self"
+      },
+      "Teammate_RescueOther": {
+        "GameModePriority_Quick": "85",
+        "GameModePriority_Slow": "85",
+        "EventInterval_Quick": "6.000000",
+        "EventInterval_Slow": "6.000000",
+        "RemainingTime": "6.000000",
+        "SoundType": "Teammate"
+      },
+      "Teammate_Praise": {
+        "GameModePriority_Quick": "90",
+        "GameModePriority_Slow": "90",
+        "EventInterval_Quick": "6.000000",
+        "EventInterval_Slow": "6.000000",
+        "RemainingTime": "0.000000",
+        "SoundType": "Teammate"
+      }
+    }
+  }
+]

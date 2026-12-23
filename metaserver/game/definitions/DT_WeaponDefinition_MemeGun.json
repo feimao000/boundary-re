@@ -1,0 +1,43 @@
+[
+  {
+    "Type": "DataTable",
+    "Name": "DT_WeaponDefinition_MemeGun",
+    "Class": "UScriptClass'DataTable'",
+    "Properties": {
+      "RowStruct": {
+        "ObjectName": "ScriptStruct'PBWeaponDefinitionRow'",
+        "ObjectPath": "/Script/ProjectBoundary"
+      }
+    },
+    "Rows": {
+      "PTRD-SPEAR": {
+        "CustomScope": "(ReceiverMain=\"5001024\",MuzzleScope=,BarrelScope=(\"5003060\"),HandGuardScope=,ReceiverUpperScope=(\"SEMI-LIMIT-AMMO\"),GripScope=(\"5005014\"),SightOpticalScope=(\"5007043\"),PointerScope=,SightIronScope=,AmmoStorageDeviceScope=,StockScope=(\"5011026\"),SuitScope=(\"SkinPTRDOriginal\"),OrnamentScope=,ProjectileScope=(\"5012024\"),CustomizedProjectileSequence=(0))",
+        "PropertyConfigID": "5001024",
+        "Quota": "5",
+        "WeaponClass": "/Game/Blueprints/WEAP/RU_PTRD/WP_RU_PTRD.WP_RU_PTRD_C",
+        "DefaultConfig": "/Game/GameData/DefalutData/Weapons/MemeGun/DA_Default_Jousting-Longspear.DA_Default_Jousting-Longspear"
+      },
+      "Voxel-Jug12": {
+        "CustomScope": "(ReceiverMain=\"5001023\",MuzzleScope=(\"5002001\",\"5002003\",\"5002005\",\"5002012\",\"5002013\"),BarrelScope=(\"5003055\",\"5003054\",\"5003056\"),HandGuardScope=,ReceiverUpperScope=(\"5006002\",\"5006001\"),GripScope=(\"5005005\",\"5005012\"),SightOpticalScope=(\"5007042\",\"5007004\",\"5007029\"),PointerScope=,SightIronScope=,AmmoStorageDeviceScope=(\"5010054\",\"5010047\",\"5010053\",\"5010055\"),StockScope=(\"5011019\"),SuitScope=,OrnamentScope=,ProjectileScope=(\"5012023\"),CustomizedProjectileSequence=(0))",
+        "PropertyConfigID": "5001023",
+        "Quota": "5",
+        "WeaponClass": "/Game/Blueprints/WEAP/RU_SAIGA/WP_RU_Saiga12.WP_RU_Saiga12_C",
+        "DefaultConfig": "/Game/GameData/DefalutData/Weapons/MemeGun/DA_WeaponDefault_Voxel-Saiga.DA_WeaponDefault_Voxel-Saiga"
+      },
+      "Voxel-APS": {
+        "CustomScope": "(ReceiverMain=\"5001018\",MuzzleScope=(\"5002000\",\"5002002\",\"5002003\",\"5002004\"),BarrelScope=,HandGuardScope=,ReceiverUpperScope=(\"5006001\",\"5006002\"),GripScope=(\"5005008\",\"5005009\"),SightOpticalScope=(\"5007040\",\"5007004\"),PointerScope=,SightIronScope=,AmmoStorageDeviceScope=(\"5010042\",\"5010043\",\"5010044\",\"5010045\"),StockScope=(\"5011014\",\"5011015\"),SuitScope=,OrnamentScope=,ProjectileScope=(\"5012018\"),CustomizedProjectileSequence=(0))",
+        "PropertyConfigID": "5001018",
+        "Quota": "0",
+        "WeaponClass": "/Game/Blueprints/WEAP/APS/WP_APS.WP_APS_C",
+        "DefaultConfig": "/Game/GameData/DefalutData/Weapons/MemeGun/DA_WeaponDefault_Voxel-APS.DA_WeaponDefault_Voxel-APS"
+      },
+      "Voxel-TP82": {
+        "CustomScope": "(ReceiverMain=\"5001021\",MuzzleScope=,BarrelScope=(\"5003058\",\"5003057\",\"5003059\"),HandGuardScope=,ReceiverUpperScope=(\"5006002\"),GripScope=,SightOpticalScope=(\"5007044\",\"5007001\",\"5007004\",\"5007031\",\"5007006\"),PointerScope=,SightIronScope=,AmmoStorageDeviceScope=(\"5010052\",\"5010056\",\"5010057\"),StockScope=(\"5011022\",\"5011024\"),SuitScope=,OrnamentScope=,ProjectileScope=(\"5012021\"),CustomizedProjectileSequence=(0))",
+        "PropertyConfigID": "5001021",
+        "Quota": "0",
+        "WeaponClass": "/Game/Blueprints/WEAP/TP82/WP_TP82.WP_TP82_C",
+        "DefaultConfig": "/Game/GameData/DefalutData/Weapons/MemeGun/DA_WeaponDefault_Voxel-TP82.DA_WeaponDefault_Voxel-TP82"
+      }
+    }
+  }
+]

@@ -1,0 +1,1233 @@
+[
+  {
+    "Type": "PBDataTable",
+    "Name": "DT_Progression_Character",
+    "Class": "UScriptClass'PBDataTable'",
+    "Properties": {
+      "RowStruct": {
+        "ObjectName": "ScriptStruct'PBProgressionRow'",
+        "ObjectPath": "/Script/ProjectBoundary"
+      }
+    },
+    "Rows": {
+      "PEACE_Level2": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_CharacterChallenge_PeaceLevel2.Title\")",
+        "PreProgressionIDArray": "",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"PEACE_ORIGINAL_PTDune\",ItemAmount=1))"
+      },
+      "PEACE_Level3": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_CharacterChallenge_PeaceLevel3.Title\")",
+        "PreProgressionIDArray": "(\"PEACE_Level2\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"PEACE_GSW-SMG\",ItemAmount=1))"
+      },
+      "PEACE_Level4": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_CharacterChallenge_PeaceLevel4.Title\")",
+        "PreProgressionIDArray": "(\"PEACE_Level3\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"PEACE_ORIGINAL_PTFrozenForest\",ItemAmount=1))"
+      },
+      "PEACE_Level5": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_CharacterChallenge_PeaceLevel5.Title\")",
+        "PreProgressionIDArray": "(\"PEACE_Level4\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"PEACE_GSW-DMR\",ItemAmount=1))"
+      },
+      "PEACE_Level6": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_CharacterChallenge_PeaceLevel6.Title\")",
+        "PreProgressionIDArray": "(\"PEACE_Level5\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"PEACE_ORIGINAL_PTFloatingIce\",ItemAmount=1))"
+      },
+      "PEACE_Level7": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_CharacterChallenge_PeaceLevel7.Title\")",
+        "PreProgressionIDArray": "(\"PEACE_Level6\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"PEACE_GSW-CDP\",ItemAmount=1))"
+      },
+      "PEACE_Level8": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_CharacterChallenge_PeaceLevel8.Title\")",
+        "PreProgressionIDArray": "(\"PEACE_Level7\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"PEACE_ORIGINAL_PTFlecktarn\",ItemAmount=1))"
+      },
+      "PEACE_Level9": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_CharacterChallenge_PeaceLevel9.Title\")",
+        "PreProgressionIDArray": "(\"PEACE_Level8\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"PEACE_GSW-CARKIT\",ItemAmount=1))"
+      },
+      "PEACE_Level10": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_CharacterChallenge_PeaceLevel10.Title\")",
+        "PreProgressionIDArray": "(\"PEACE_Level9\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"PEACE_ORIGINAL_PTMetalCopper\",ItemAmount=1))"
+      },
+      "PEACE_Level11": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_CharacterChallenge_PeaceLevel11.Title\")",
+        "PreProgressionIDArray": "(\"PEACE_Level10\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"PEACE_ATK-HE\",ItemAmount=1))"
+      },
+      "PEACE_Level12": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_CharacterChallenge_PeaceLevel12.Title\")",
+        "PreProgressionIDArray": "(\"PEACE_Level11\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"PEACE_ORIGINAL_PTBPYellow\",ItemAmount=1))"
+      },
+      "PEACE_Level13": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_CharacterChallenge_PeaceLevel13.Title\")",
+        "PreProgressionIDArray": "(\"PEACE_Level12\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"PEACE_GSW-AR\",ItemAmount=1))"
+      },
+      "PEACE_Level14": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_CharacterChallenge_PeaceLevel14.Title\")",
+        "PreProgressionIDArray": "(\"PEACE_Level13\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"PEACE_ORIGINAL_PTBPGreyBlue\",ItemAmount=1))"
+      },
+      "PEACE_Level15": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_CharacterChallenge_PeaceLevel15.Title\")",
+        "PreProgressionIDArray": "(\"PEACE_Level14\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"PEACE_FCM-BOOST\",ItemAmount=1))"
+      },
+      "PEACE_Level16": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_CharacterChallenge_PeaceLevel16.Title\")",
+        "PreProgressionIDArray": "(\"PEACE_Level15\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"PEACE_ORIGINAL_PTMarbleMoonGrey\",ItemAmount=1))"
+      },
+      "PEACE_Level17": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_CharacterChallenge_PeaceLevel17.Title\")",
+        "PreProgressionIDArray": "(\"PEACE_Level16\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"PEACE_ORIGINAL_PTDartFrogRed\",ItemAmount=1))"
+      },
+      "PEACE_Level18": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_CharacterChallenge_PeaceLevel18.Title\")",
+        "PreProgressionIDArray": "(\"PEACE_Level17\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"PEACE_GSW-IDW\",ItemAmount=1))"
+      },
+      "PEACE_Level19": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_CharacterChallenge_PeaceLevel19.Title\")",
+        "PreProgressionIDArray": "(\"PEACE_Level18\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"PEACE_ORIGINAL_PTPrism\",ItemAmount=1))"
+      },
+      "PEACE_Level20": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_CharacterChallenge_PeaceLevel20.Title\")",
+        "PreProgressionIDArray": "(\"PEACE_Level19\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"PEACE_ORIGINAL_PTMetalSilver\",ItemAmount=1))"
+      },
+      "PEACE_Level21": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_CharacterChallenge_PeaceLevel21.Title\")",
+        "PreProgressionIDArray": "(\"PEACE_Level20\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"PEACE_RU-SVD\",ItemAmount=1))"
+      },
+      "PEACE_Level22": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_CharacterChallenge_PeaceLevel22.Title\")",
+        "PreProgressionIDArray": "(\"PEACE_Level21\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"PEACE_ORIGINAL_PTBPOrange\",ItemAmount=1))"
+      },
+      "PEACE_Level23": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_CharacterChallenge_PeaceLevel23.Title\")",
+        "PreProgressionIDArray": "(\"PEACE_Level22\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"PEACE_ORIGINAL_PTBPPink\",ItemAmount=1))"
+      },
+      "PEACE_Level24": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_CharacterChallenge_PeaceLevel24.Title\")",
+        "PreProgressionIDArray": "(\"PEACE_Level23\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"PEACE_GSW-FOP\",ItemAmount=1))"
+      },
+      "PEACE_Level25": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_CharacterChallenge_PeaceLevel25.Title\")",
+        "PreProgressionIDArray": "(\"PEACE_Level24\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"PEACE_ORIGINAL_PTMarbleGreen\",ItemAmount=1))"
+      },
+      "PEACE_Level26": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_CharacterChallenge_PeaceLevel26.Title\")",
+        "PreProgressionIDArray": "(\"PEACE_Level25\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"PEACE_ORIGINAL_PTMarine\",ItemAmount=1))"
+      },
+      "PEACE_Level27": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_CharacterChallenge_PeaceLevel27.Title\")",
+        "PreProgressionIDArray": "(\"PEACE_Level26\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"PEACE_GSW-PCC\",ItemAmount=1))"
+      },
+      "PEACE_Level28": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_CharacterChallenge_PeaceLevel28.Title\")",
+        "PreProgressionIDArray": "(\"PEACE_Level27\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"PEACE_ORIGINAL_PTTerra\",ItemAmount=1))"
+      },
+      "PEACE_Level29": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_CharacterChallenge_PeaceLevel29.Title\")",
+        "PreProgressionIDArray": "(\"PEACE_Level28\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"PEACE_ORIGINAL_PTBool\",ItemAmount=1))"
+      },
+      "PEACE_Level30": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_CharacterChallenge_PeaceLevel30.Title\")",
+        "PreProgressionIDArray": "(\"PEACE_Level29\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"PEACE_ORIGINAL_PTMetalGold\",ItemAmount=1))"
+      },
+      "SNIPER_Level2": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_CharacterChallenge_SniperLevel2.Title\")",
+        "PreProgressionIDArray": "",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"SNIPER_ORIGINAL_PTDune\",ItemAmount=1))"
+      },
+      "SNIPER_Level3": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_CharacterChallenge_SniperLevel3.Title\")",
+        "PreProgressionIDArray": "(\"SNIPER_Level2\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"SNIPER_GSW-DMR\",ItemAmount=1))"
+      },
+      "SNIPER_Level4": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_CharacterChallenge_SniperLevel4.Title\")",
+        "PreProgressionIDArray": "(\"SNIPER_Level3\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"SNIPER_ORIGINAL_PTFrozenForest\",ItemAmount=1))"
+      },
+      "SNIPER_Level5": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_CharacterChallenge_SniperLevel5.Title\")",
+        "PreProgressionIDArray": "(\"SNIPER_Level4\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"SNIPER_SMK-TRI\",ItemAmount=1))"
+      },
+      "SNIPER_Level6": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_CharacterChallenge_SniperLevel6.Title\")",
+        "PreProgressionIDArray": "(\"SNIPER_Level5\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"SNIPER_ORIGINAL_PTFloatingIce\",ItemAmount=1))"
+      },
+      "SNIPER_Level7": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_CharacterChallenge_SniperLevel7.Title\")",
+        "PreProgressionIDArray": "(\"SNIPER_Level6\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"SNIPER_RU-APS\",ItemAmount=1))"
+      },
+      "SNIPER_Level8": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_CharacterChallenge_SniperLevel8.Title\")",
+        "PreProgressionIDArray": "(\"SNIPER_Level7\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"SNIPER_ORIGINAL_PTFlecktarn\",ItemAmount=1))"
+      },
+      "SNIPER_Level9": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_CharacterChallenge_SniperLevel9.Title\")",
+        "PreProgressionIDArray": "(\"SNIPER_Level8\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"SNIPER_RU-MOSIN\",ItemAmount=1))"
+      },
+      "SNIPER_Level10": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_CharacterChallenge_SniperLevel10.Title\")",
+        "PreProgressionIDArray": "(\"SNIPER_Level9\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"SNIPER_ORIGINAL_PTMetalCopper\",ItemAmount=1))"
+      },
+      "SNIPER_Level11": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_CharacterChallenge_SniperLevel11.Title\")",
+        "PreProgressionIDArray": "(\"SNIPER_Level10\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"SNIPER_ATK-HE\",ItemAmount=1))"
+      },
+      "SNIPER_Level12": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_CharacterChallenge_SniperLevel12.Title\")",
+        "PreProgressionIDArray": "(\"SNIPER_Level11\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"SNIPER_ORIGINAL_PTBPYellow\",ItemAmount=1))"
+      },
+      "SNIPER_Level13": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_CharacterChallenge_SniperLevel13.Title\")",
+        "PreProgressionIDArray": "(\"SNIPER_Level12\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"SNIPER_RU-SVD\",ItemAmount=1))"
+      },
+      "SNIPER_Level14": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_CharacterChallenge_SniperLevel14.Title\")",
+        "PreProgressionIDArray": "(\"SNIPER_Level13\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"SNIPER_ORIGINAL_PTBPGreyBlue\",ItemAmount=1))"
+      },
+      "SNIPER_Level15": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_CharacterChallenge_SniperLevel15.Title\")",
+        "PreProgressionIDArray": "(\"SNIPER_Level14\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"SNIPER_TAC-EMP\",ItemAmount=1))"
+      },
+      "SNIPER_Level16": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_CharacterChallenge_SniperLevel16.Title\")",
+        "PreProgressionIDArray": "(\"SNIPER_Level15\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"SNIPER_ORIGINAL_PTMarbleMoonGrey\",ItemAmount=1))"
+      },
+      "SNIPER_Level17": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_CharacterChallenge_SniperLevel17.Title\")",
+        "PreProgressionIDArray": "(\"SNIPER_Level16\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"SNIPER_ORIGINAL_PTDartFrogRed\",ItemAmount=1))"
+      },
+      "SNIPER_Level18": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_CharacterChallenge_SniperLevel18.Title\")",
+        "PreProgressionIDArray": "(\"SNIPER_Level17\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"SNIPER_GSW-IDW\",ItemAmount=1))"
+      },
+      "SNIPER_Level19": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_CharacterChallenge_SniperLevel19.Title\")",
+        "PreProgressionIDArray": "(\"SNIPER_Level18\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"SNIPER_ORIGINAL_PTPrism\",ItemAmount=1))"
+      },
+      "SNIPER_Level20": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_CharacterChallenge_SniperLevel20.Title\")",
+        "PreProgressionIDArray": "(\"SNIPER_Level19\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"SNIPER_ORIGINAL_PTMetalSilver\",ItemAmount=1))"
+      },
+      "SNIPER_Level21": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_CharacterChallenge_SniperLevel21.Title\")",
+        "PreProgressionIDArray": "(\"SNIPER_Level20\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"SNIPER_INFO-MOTION\",ItemAmount=1))"
+      },
+      "SNIPER_Level22": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_CharacterChallenge_SniperLevel22.Title\")",
+        "PreProgressionIDArray": "(\"SNIPER_Level21\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"SNIPER_ORIGINAL_PTBPOrange\",ItemAmount=1))"
+      },
+      "SNIPER_Level23": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_CharacterChallenge_SniperLevel23.Title\")",
+        "PreProgressionIDArray": "(\"SNIPER_Level22\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"SNIPER_ORIGINAL_PTBPPink\",ItemAmount=1))"
+      },
+      "SNIPER_Level24": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_CharacterChallenge_SniperLevel24.Title\")",
+        "PreProgressionIDArray": "(\"SNIPER_Level23\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"SNIPER_GSW-FOP\",ItemAmount=1))"
+      },
+      "SNIPER_Level25": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_CharacterChallenge_SniperLevel25.Title\")",
+        "PreProgressionIDArray": "(\"SNIPER_Level24\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"SNIPER_ORIGINAL_PTMarbleGreen\",ItemAmount=1))"
+      },
+      "SNIPER_Level26": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_CharacterChallenge_SniperLevel26.Title\")",
+        "PreProgressionIDArray": "(\"SNIPER_Level25\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"SNIPER_ORIGINAL_PTMarine\",ItemAmount=1))"
+      },
+      "SNIPER_Level27": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_CharacterChallenge_SniperLevel27.Title\")",
+        "PreProgressionIDArray": "(\"SNIPER_Level26\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"SNIPER_GSW-AMR\",ItemAmount=1))"
+      },
+      "SNIPER_Level28": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_CharacterChallenge_SniperLevel28.Title\")",
+        "PreProgressionIDArray": "(\"SNIPER_Level27\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"SNIPER_ORIGINAL_PTTerra\",ItemAmount=1))"
+      },
+      "SNIPER_Level29": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_CharacterChallenge_SniperLevel29.Title\")",
+        "PreProgressionIDArray": "(\"SNIPER_Level28\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"SNIPER_ORIGINAL_PTBool\",ItemAmount=1))"
+      },
+      "SNIPER_Level30": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_CharacterChallenge_SniperLevel30.Title\")",
+        "PreProgressionIDArray": "(\"SNIPER_Level29\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"SNIPER_ORIGINAL_PTMetalGold\",ItemAmount=1))"
+      },
+      "SPIKE_Level2": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_CharacterChallenge_SpikeLevel2.Title\")",
+        "PreProgressionIDArray": "",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"SPIKE_ORIGINAL_PTDune\",ItemAmount=1))"
+      },
+      "SPIKE_Level3": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_CharacterChallenge_SpikeLevel3.Title\")",
+        "PreProgressionIDArray": "(\"SPIKE_Level2\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"SPIKE_GSW-PCC\",ItemAmount=1))"
+      },
+      "SPIKE_Level4": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_CharacterChallenge_SpikeLevel4.Title\")",
+        "PreProgressionIDArray": "(\"SPIKE_Level3\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"SPIKE_ORIGINAL_PTFrozenForest\",ItemAmount=1))"
+      },
+      "SPIKE_Level5": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_CharacterChallenge_SpikeLevel5.Title\")",
+        "PreProgressionIDArray": "(\"SPIKE_Level4\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"SPIKE_TAC-EMP\",ItemAmount=1))"
+      },
+      "SPIKE_Level6": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_CharacterChallenge_SpikeLevel6.Title\")",
+        "PreProgressionIDArray": "(\"SPIKE_Level5\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"SPIKE_ORIGINAL_PTFloatingIce\",ItemAmount=1))"
+      },
+      "SPIKE_Level7": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_CharacterChallenge_SpikeLevel7.Title\")",
+        "PreProgressionIDArray": "(\"SPIKE_Level6\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"SPIKE_GSW-CDP\",ItemAmount=1))"
+      },
+      "SPIKE_Level8": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_CharacterChallenge_SpikeLevel8.Title\")",
+        "PreProgressionIDArray": "(\"SPIKE_Level7\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"SPIKE_ORIGINAL_PTFlecktarn\",ItemAmount=1))"
+      },
+      "SPIKE_Level9": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_CharacterChallenge_SpikeLevel9.Title\")",
+        "PreProgressionIDArray": "(\"SPIKE_Level8\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"SPIKE_GSW-SMG\",ItemAmount=1))"
+      },
+      "SPIKE_Level10": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_CharacterChallenge_SpikeLevel10.Title\")",
+        "PreProgressionIDArray": "(\"SPIKE_Level9\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"SPIKE_ORIGINAL_PTMetalCopper\",ItemAmount=1))"
+      },
+      "SPIKE_Level11": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_CharacterChallenge_SpikeLevel11.Title\")",
+        "PreProgressionIDArray": "(\"SPIKE_Level10\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"SPIKE_TAC-IMPLUSE\",ItemAmount=1))"
+      },
+      "SPIKE_Level12": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_CharacterChallenge_SpikeLevel12.Title\")",
+        "PreProgressionIDArray": "(\"SPIKE_Level11\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"SPIKE_ORIGINAL_PTBPYellow\",ItemAmount=1))"
+      },
+      "SPIKE_Level13": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_CharacterChallenge_SpikeLevel13.Title\")",
+        "PreProgressionIDArray": "(\"SPIKE_Level12\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"SPIKE_GSW-CARKIT\",ItemAmount=1))"
+      },
+      "SPIKE_Level14": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_CharacterChallenge_SpikeLevel14.Title\")",
+        "PreProgressionIDArray": "(\"SPIKE_Level13\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"SPIKE_ORIGINAL_PTBPGreyBlue\",ItemAmount=1))"
+      },
+      "SPIKE_Level15": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_CharacterChallenge_SpikeLevel15.Title\")",
+        "PreProgressionIDArray": "(\"SPIKE_Level14\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"SPIKE_FCM-DASH\",ItemAmount=1))"
+      },
+      "SPIKE_Level16": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_CharacterChallenge_SpikeLevel16.Title\")",
+        "PreProgressionIDArray": "(\"SPIKE_Level15\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"SPIKE_ORIGINAL_PTMarbleMoonGrey\",ItemAmount=1))"
+      },
+      "SPIKE_Level17": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_CharacterChallenge_SpikeLevel17.Title\")",
+        "PreProgressionIDArray": "(\"SPIKE_Level16\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"SPIKE_ORIGINAL_PTDartFrogRed\",ItemAmount=1))"
+      },
+      "SPIKE_Level18": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_CharacterChallenge_SpikeLevel18.Title\")",
+        "PreProgressionIDArray": "(\"SPIKE_Level17\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"SPIKE_RU-APS\",ItemAmount=1))"
+      },
+      "SPIKE_Level19": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_CharacterChallenge_SpikeLevel19.Title\")",
+        "PreProgressionIDArray": "(\"SPIKE_Level18\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"SPIKE_ORIGINAL_PTPrism\",ItemAmount=1))"
+      },
+      "SPIKE_Level20": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_CharacterChallenge_SpikeLevel20.Title\")",
+        "PreProgressionIDArray": "(\"SPIKE_Level19\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"SPIKE_ORIGINAL_PTMetalSilver\",ItemAmount=1))"
+      },
+      "SPIKE_Level21": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_CharacterChallenge_SpikeLevel21.Title\")",
+        "PreProgressionIDArray": "(\"SPIKE_Level20\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"SPIKE_GSW-PSR-C\",ItemAmount=1))"
+      },
+      "SPIKE_Level22": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_CharacterChallenge_SpikeLevel22.Title\")",
+        "PreProgressionIDArray": "(\"SPIKE_Level21\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"SPIKE_ORIGINAL_PTBPOrange\",ItemAmount=1))"
+      },
+      "SPIKE_Level23": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_CharacterChallenge_SpikeLevel23.Title\")",
+        "PreProgressionIDArray": "(\"SPIKE_Level22\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"SPIKE_ORIGINAL_PTBPPink\",ItemAmount=1))"
+      },
+      "SPIKE_Level24": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_CharacterChallenge_SpikeLevel24.Title\")",
+        "PreProgressionIDArray": "(\"SPIKE_Level23\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"SPIKE_GSW-FOP\",ItemAmount=1))"
+      },
+      "SPIKE_Level25": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_CharacterChallenge_SpikeLevel25.Title\")",
+        "PreProgressionIDArray": "(\"SPIKE_Level24\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"SPIKE_ORIGINAL_PTMarbleGreen\",ItemAmount=1))"
+      },
+      "SPIKE_Level26": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_CharacterChallenge_SpikeLevel26.Title\")",
+        "PreProgressionIDArray": "(\"SPIKE_Level25\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"SPIKE_ORIGINAL_PTMarine\",ItemAmount=1))"
+      },
+      "SPIKE_Level27": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_CharacterChallenge_SpikeLevel27.Title\")",
+        "PreProgressionIDArray": "(\"SPIKE_Level26\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"MELEE-HAMMER\",ItemAmount=1))"
+      },
+      "SPIKE_Level28": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_CharacterChallenge_SpikeLevel28.Title\")",
+        "PreProgressionIDArray": "(\"SPIKE_Level27\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"SPIKE_ORIGINAL_PTTerra\",ItemAmount=1))"
+      },
+      "SPIKE_Level29": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_CharacterChallenge_SpikeLevel29.Title\")",
+        "PreProgressionIDArray": "(\"SPIKE_Level28\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"SPIKE_ORIGINAL_PTBool\",ItemAmount=1))"
+      },
+      "SPIKE_Level30": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_CharacterChallenge_SpikeLevel30.Title\")",
+        "PreProgressionIDArray": "(\"SPIKE_Level29\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"SPIKE_ORIGINAL_PTMetalGold\",ItemAmount=1))"
+      },
+      "PROBE_Level2": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_Challenge_ProbeLevel2.Title\")",
+        "PreProgressionIDArray": "",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"PROBE_ORIGINAL_PTDune\",ItemAmount=1))"
+      },
+      "PROBE_Level3": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_Challenge_ProbeLevel3.Title\")",
+        "PreProgressionIDArray": "(\"PROBE_Level2\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"PROBE_GSW-AR\",ItemAmount=1))"
+      },
+      "PROBE_Level4": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_Challenge_ProbeLevel4.Title\")",
+        "PreProgressionIDArray": "(\"PROBE_Level3\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"PROBE_ORIGINAL_PTFrozenForest\",ItemAmount=1))"
+      },
+      "PROBE_Level5": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_Challenge_ProbeLevel5.Title\")",
+        "PreProgressionIDArray": "(\"PROBE_Level4\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"PROBE_INFO-MOTION\",ItemAmount=1))"
+      },
+      "PROBE_Level6": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_Challenge_ProbeLevel6.Title\")",
+        "PreProgressionIDArray": "(\"PROBE_Level5\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"PROBE_ORIGINAL_PTFloatingIce\",ItemAmount=1))"
+      },
+      "PROBE_Level7": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_Challenge_ProbeLevel7.Title\")",
+        "PreProgressionIDArray": "(\"PROBE_Level6\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"PROBE_RU-APS\",ItemAmount=1))"
+      },
+      "PROBE_Level8": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_Challenge_ProbeLevel8.Title\")",
+        "PreProgressionIDArray": "(\"PROBE_Level7\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"PROBE_ORIGINAL_PTFlecktarn\",ItemAmount=1))"
+      },
+      "PROBE_Level9": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_Challenge_ProbeLevel9.Title\")",
+        "PreProgressionIDArray": "(\"PROBE_Level8\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"PROBE_ATK-HE\",ItemAmount=1))"
+      },
+      "PROBE_Level10": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_Challenge_ProbeLevel10.Title\")",
+        "PreProgressionIDArray": "(\"PROBE_Level9\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"PROBE_ORIGINAL_PTMetalCopper\",ItemAmount=1))"
+      },
+      "PROBE_Level11": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_Challenge_ProbeLevel11.Title\")",
+        "PreProgressionIDArray": "(\"PROBE_Level10\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"PROBE_RU-AKM\",ItemAmount=1))"
+      },
+      "PROBE_Level12": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_Challenge_ProbeLevel12.Title\")",
+        "PreProgressionIDArray": "(\"PROBE_Level11\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"PROBE_ORIGINAL_PTBPYellow\",ItemAmount=1))"
+      },
+      "PROBE_Level13": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_Challenge_ProbeLevel13.Title\")",
+        "PreProgressionIDArray": "(\"PROBE_Level12\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"PROBE_TAC-EMP\",ItemAmount=1))"
+      },
+      "PROBE_Level14": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_Challenge_ProbeLevel14.Title\")",
+        "PreProgressionIDArray": "(\"PROBE_Level13\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"PROBE_ORIGINAL_PTBPGreyBlue\",ItemAmount=1))"
+      },
+      "PROBE_Level15": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_Challenge_ProbeLevel15.Title\")",
+        "PreProgressionIDArray": "(\"PROBE_Level14\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"PROBE_INFO-PROBE\",ItemAmount=1))"
+      },
+      "PROBE_Level16": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_Challenge_ProbeLevel16.Title\")",
+        "PreProgressionIDArray": "(\"PROBE_Level15\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"PROBE_ORIGINAL_PTMarbleMoonGrey\",ItemAmount=1))"
+      },
+      "PROBE_Level17": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_Challenge_ProbeLevel17.Title\")",
+        "PreProgressionIDArray": "(\"PROBE_Level16\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"PROBE_ORIGINAL_PTDartFrogRed\",ItemAmount=1))"
+      },
+      "PROBE_Level18": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_Challenge_ProbeLevel18.Title\")",
+        "PreProgressionIDArray": "(\"PROBE_Level17\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"PROBE_GSW-IDW\",ItemAmount=1))"
+      },
+      "PROBE_Level19": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_Challenge_ProbeLevel19.Title\")",
+        "PreProgressionIDArray": "(\"PROBE_Level18\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"PROBE_ORIGINAL_PTPrism\",ItemAmount=1))"
+      },
+      "PROBE_Level20": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_Challenge_ProbeLevel20.Title\")",
+        "PreProgressionIDArray": "(\"PROBE_Level19\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"PROBE_ORIGINAL_PTMetalSilver\",ItemAmount=1))"
+      },
+      "PROBE_Level21": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_Challenge_ProbeLevel21.Title\")",
+        "PreProgressionIDArray": "(\"PROBE_Level20\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"PROBE_MISSILE-SPARROW\",ItemAmount=1))"
+      },
+      "PROBE_Level22": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_Challenge_ProbeLevel22.Title\")",
+        "PreProgressionIDArray": "(\"PROBE_Level21\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"PROBE_ORIGINAL_PTBPOrange\",ItemAmount=1))"
+      },
+      "PROBE_Level23": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_Challenge_ProbeLevel23.Title\")",
+        "PreProgressionIDArray": "(\"PROBE_Level22\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"PROBE_ORIGINAL_PTBPPink\",ItemAmount=1))"
+      },
+      "PROBE_Level24": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_Challenge_ProbeLevel24.Title\")",
+        "PreProgressionIDArray": "(\"PROBE_Level23\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"PROBE_GSW-CDP\",ItemAmount=1))"
+      },
+      "PROBE_Level25": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_Challenge_ProbeLevel25.Title\")",
+        "PreProgressionIDArray": "(\"PROBE_Level24\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"PROBE_ORIGINAL_PTMarbleGreen\",ItemAmount=1))"
+      },
+      "PROBE_Level26": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_Challenge_ProbeLevel26.Title\")",
+        "PreProgressionIDArray": "(\"PROBE_Level25\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"PROBE_ORIGINAL_PTMarine\",ItemAmount=1))"
+      },
+      "PROBE_Level27": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_Challenge_ProbeLevel27.Title\")",
+        "PreProgressionIDArray": "(\"PROBE_Level26\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"PROBE_RU-SVD\",ItemAmount=1))"
+      },
+      "PROBE_Level28": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_Challenge_ProbeLevel28.Title\")",
+        "PreProgressionIDArray": "(\"PROBE_Level27\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"PROBE_ORIGINAL_PTTerra\",ItemAmount=1))"
+      },
+      "PROBE_Level29": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_Challenge_ProbeLevel29.Title\")",
+        "PreProgressionIDArray": "(\"PROBE_Level28\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"PROBE_ORIGINAL_PTBool\",ItemAmount=1))"
+      },
+      "PROBE_Level30": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_Challenge_ProbeLevel30.Title\")",
+        "PreProgressionIDArray": "(\"PROBE_Level29\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"PROBE_ORIGINAL_PTMetalGold\",ItemAmount=1))"
+      },
+      "FORT_Level2": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_Challenge_FortLevel2.Title\")",
+        "PreProgressionIDArray": "",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"FORT_ORIGINAL_PTDune\",ItemAmount=1))"
+      },
+      "FORT_Level3": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_Challenge_FortLevel3.Title\")",
+        "PreProgressionIDArray": "(\"FORT_Level2\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"FORT_GSW-AR\",ItemAmount=1))"
+      },
+      "FORT_Level4": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_Challenge_FortLevel4.Title\")",
+        "PreProgressionIDArray": "(\"FORT_Level3\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"FORT_ORIGINAL_PTFrozenForest\",ItemAmount=1))"
+      },
+      "FORT_Level5": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_Challenge_FortLevel5.Title\")",
+        "PreProgressionIDArray": "(\"FORT_Level4\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"FORT_ATK-HE\",ItemAmount=1))"
+      },
+      "FORT_Level6": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_Challenge_FortLevel6.Title\")",
+        "PreProgressionIDArray": "(\"FORT_Level5\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"FORT_ORIGINAL_PTFloatingIce\",ItemAmount=1))"
+      },
+      "FORT_Level7": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_Challenge_FortLevel7.Title\")",
+        "PreProgressionIDArray": "(\"FORT_Level6\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"FORT_GSW-CDP\",ItemAmount=1))"
+      },
+      "FORT_Level8": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_Challenge_FortLevel8.Title\")",
+        "PreProgressionIDArray": "(\"FORT_Level7\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"FORT_ORIGINAL_PTFlecktarn\",ItemAmount=1))"
+      },
+      "FORT_Level9": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_Challenge_FortLevel9.Title\")",
+        "PreProgressionIDArray": "(\"FORT_Level8\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"FORT_TAC-EMP\",ItemAmount=1))"
+      },
+      "FORT_Level10": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_Challenge_FortLevel10.Title\")",
+        "PreProgressionIDArray": "(\"FORT_Level9\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"FORT_ORIGINAL_PTMetalCopper\",ItemAmount=1))"
+      },
+      "FORT_Level11": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_Challenge_FortLevel11.Title\")",
+        "PreProgressionIDArray": "(\"FORT_Level10\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"FORT_SMK-TRI\",ItemAmount=1))"
+      },
+      "FORT_Level12": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_Challenge_FortLevel12.Title\")",
+        "PreProgressionIDArray": "(\"FORT_Level11\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"FORT_ORIGINAL_PTBPYellow\",ItemAmount=1))"
+      },
+      "FORT_Level13": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_Challenge_FortLevel13.Title\")",
+        "PreProgressionIDArray": "(\"FORT_Level12\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"FORT_RU-RPK\",ItemAmount=1))"
+      },
+      "FORT_Level14": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_Challenge_FortLevel14.Title\")",
+        "PreProgressionIDArray": "(\"FORT_Level13\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"FORT_ORIGINAL_PTBPGreyBlue\",ItemAmount=1))"
+      },
+      "FORT_Level15": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_Challenge_FortLevel15.Title\")",
+        "PreProgressionIDArray": "(\"FORT_Level14\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"FORT_TAC-MINE\",ItemAmount=1))"
+      },
+      "FORT_Level16": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_Challenge_FortLevel16.Title\")",
+        "PreProgressionIDArray": "(\"FORT_Level15\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"FORT_ORIGINAL_PTMarbleMoonGrey\",ItemAmount=1))"
+      },
+      "FORT_Level17": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_Challenge_FortLevel17.Title\")",
+        "PreProgressionIDArray": "(\"FORT_Level16\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"FORT_ORIGINAL_PTDartFrogRed\",ItemAmount=1))"
+      },
+      "FORT_Level18": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_Challenge_FortLevel18.Title\")",
+        "PreProgressionIDArray": "(\"FORT_Level17\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"FORT_GSW-FOP\",ItemAmount=1))"
+      },
+      "FORT_Level19": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_Challenge_FortLevel19.Title\")",
+        "PreProgressionIDArray": "(\"FORT_Level18\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"FORT_ORIGINAL_PTPrism\",ItemAmount=1))"
+      },
+      "FORT_Level20": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_Challenge_FortLevel20.Title\")",
+        "PreProgressionIDArray": "(\"FORT_Level19\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"FORT_ORIGINAL_PTMetalSilver\",ItemAmount=1))"
+      },
+      "FORT_Level21": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_Challenge_FortLevel21.Title\")",
+        "PreProgressionIDArray": "(\"FORT_Level20\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"FORT_RU-AKM\",ItemAmount=1))"
+      },
+      "FORT_Level22": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_Challenge_FortLevel22.Title\")",
+        "PreProgressionIDArray": "(\"FORT_Level21\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"FORT_ORIGINAL_PTBPOrange\",ItemAmount=1))"
+      },
+      "FORT_Level23": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_Challenge_FortLevel23.Title\")",
+        "PreProgressionIDArray": "(\"FORT_Level22\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"FORT_ORIGINAL_PTBPPink\",ItemAmount=1))"
+      },
+      "FORT_Level24": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_Challenge_FortLevel24.Title\")",
+        "PreProgressionIDArray": "(\"FORT_Level23\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"FORT_RU-APS\",ItemAmount=1))"
+      },
+      "FORT_Level25": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_Challenge_FortLevel25.Title\")",
+        "PreProgressionIDArray": "(\"FORT_Level24\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"FORT_ORIGINAL_PTMarbleGreen\",ItemAmount=1))"
+      },
+      "FORT_Level26": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_Challenge_FortLevel26.Title\")",
+        "PreProgressionIDArray": "(\"FORT_Level25\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"FORT_ORIGINAL_PTMarine\",ItemAmount=1))"
+      },
+      "FORT_Level27": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_Challenge_FortLevel27.Title\")",
+        "PreProgressionIDArray": "(\"FORT_Level26\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"FORT_ATK-40CANNON\",ItemAmount=1))"
+      },
+      "FORT_Level28": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_Challenge_FortLevel28.Title\")",
+        "PreProgressionIDArray": "(\"FORT_Level27\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"FORT_ORIGINAL_PTTerra\",ItemAmount=1))"
+      },
+      "FORT_Level29": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_Challenge_FortLevel29.Title\")",
+        "PreProgressionIDArray": "(\"FORT_Level28\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"FORT_ORIGINAL_PTBool\",ItemAmount=1))"
+      },
+      "FORT_Level30": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_Challenge_FortLevel30.Title\")",
+        "PreProgressionIDArray": "(\"FORT_Level29\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"FORT_ORIGINAL_PTMetalGold\",ItemAmount=1))"
+      },
+      "FIXER_Level2": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_Challenge_FixerLevel2.Title\")",
+        "PreProgressionIDArray": "",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"FIXER_ORIGINAL_PTDune\",ItemAmount=1))"
+      },
+      "FIXER_Level3": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_Challenge_FixerLevel3.Title\")",
+        "PreProgressionIDArray": "(\"FIXER_Level2\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"FIXER_GSW-CARKIT\",ItemAmount=1))"
+      },
+      "FIXER_Level4": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_Challenge_FixerLevel4.Title\")",
+        "PreProgressionIDArray": "(\"FIXER_Level3\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"FIXER_ORIGINAL_PTFrozenForest\",ItemAmount=1))"
+      },
+      "FIXER_Level5": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_Challenge_FixerLevel5.Title\")",
+        "PreProgressionIDArray": "(\"FIXER_Level4\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"FIXER_TAC-IMPLUSE\",ItemAmount=1))"
+      },
+      "FIXER_Level6": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_Challenge_FixerLevel6.Title\")",
+        "PreProgressionIDArray": "(\"FIXER_Level5\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"FIXER_ORIGINAL_PTFloatingIce\",ItemAmount=1))"
+      },
+      "FIXER_Level7": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_Challenge_FixerLevel7.Title\")",
+        "PreProgressionIDArray": "(\"FIXER_Level6\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"FIXER_RU-APS\",ItemAmount=1))"
+      },
+      "FIXER_Level8": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_Challenge_FixerLevel8.Title\")",
+        "PreProgressionIDArray": "(\"FIXER_Level7\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"FIXER_ORIGINAL_PTFlecktarn\",ItemAmount=1))"
+      },
+      "FIXER_Level9": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_Challenge_FixerLevel9.Title\")",
+        "PreProgressionIDArray": "(\"FIXER_Level8\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"FIXER_ATK-HE\",ItemAmount=1))"
+      },
+      "FIXER_Level10": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_Challenge_FixerLevel10.Title\")",
+        "PreProgressionIDArray": "(\"FIXER_Level9\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"FIXER_ORIGINAL_PTMetalCopper\",ItemAmount=1))"
+      },
+      "FIXER_Level11": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_Challenge_FixerLevel11.Title\")",
+        "PreProgressionIDArray": "(\"FIXER_Level10\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"FIXER_GSW-SG\",ItemAmount=1))"
+      },
+      "FIXER_Level12": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_Challenge_FixerLevel12.Title\")",
+        "PreProgressionIDArray": "(\"FIXER_Level11\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"FIXER_ORIGINAL_PTBPYellow\",ItemAmount=1))"
+      },
+      "FIXER_Level13": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_Challenge_FixerLevel13.Title\")",
+        "PreProgressionIDArray": "(\"FIXER_Level12\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"FIXER_TAC-EMP\",ItemAmount=1))"
+      },
+      "FIXER_Level14": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_Challenge_FixerLevel14.Title\")",
+        "PreProgressionIDArray": "(\"FIXER_Level13\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"FIXER_ORIGINAL_PTBPGreyBlue\",ItemAmount=1))"
+      },
+      "FIXER_Level15": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_Challenge_FixerLevel15.Title\")",
+        "PreProgressionIDArray": "(\"FIXER_Level14\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"FIXER_FCM-BOOST\",ItemAmount=1))"
+      },
+      "FIXER_Level16": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_Challenge_FixerLevel16.Title\")",
+        "PreProgressionIDArray": "(\"FIXER_Level15\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"FIXER_ORIGINAL_PTMarbleMoonGrey\",ItemAmount=1))"
+      },
+      "FIXER_Level17": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_Challenge_FixerLevel17.Title\")",
+        "PreProgressionIDArray": "(\"FIXER_Level16\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"FIXER_ORIGINAL_PTDartFrogRed\",ItemAmount=1))"
+      },
+      "FIXER_Level18": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_Challenge_FixerLevel18.Title\")",
+        "PreProgressionIDArray": "(\"FIXER_Level17\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"FIXER_GSW-CDP\",ItemAmount=1))"
+      },
+      "FIXER_Level19": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_Challenge_FixerLevel19.Title\")",
+        "PreProgressionIDArray": "(\"FIXER_Level18\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"FIXER_ORIGINAL_PTPrism\",ItemAmount=1))"
+      },
+      "FIXER_Level20": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_Challenge_FixerLevel20.Title\")",
+        "PreProgressionIDArray": "(\"FIXER_Level19\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"FIXER_ORIGINAL_PTMetalSilver\",ItemAmount=1))"
+      },
+      "FIXER_Level21": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_Challenge_FixerLevel21.Title\")",
+        "PreProgressionIDArray": "(\"FIXER_Level20\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"FIXER_GSW-SMG\",ItemAmount=1))"
+      },
+      "FIXER_Level22": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_Challenge_FixerLevel22.Title\")",
+        "PreProgressionIDArray": "(\"FIXER_Level21\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"FIXER_ORIGINAL_PTBPOrange\",ItemAmount=1))"
+      },
+      "FIXER_Level23": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_Challenge_FixerLevel23.Title\")",
+        "PreProgressionIDArray": "(\"FIXER_Level22\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"FIXER_ORIGINAL_PTBPPink\",ItemAmount=1))"
+      },
+      "FIXER_Level24": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_Challenge_FixerLevel24.Title\")",
+        "PreProgressionIDArray": "(\"FIXER_Level23\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"FIXER_GSW-IDW\",ItemAmount=1))"
+      },
+      "FIXER_Level25": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_Challenge_FixerLevel25.Title\")",
+        "PreProgressionIDArray": "(\"FIXER_Level24\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"FIXER_ORIGINAL_PTMarbleGreen\",ItemAmount=1))"
+      },
+      "FIXER_Level26": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_Challenge_FixerLevel26.Title\")",
+        "PreProgressionIDArray": "(\"FIXER_Level25\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"FIXER_ORIGINAL_PTMarine\",ItemAmount=1))"
+      },
+      "FIXER_Level27": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_Challenge_FixerLevel27.Title\")",
+        "PreProgressionIDArray": "(\"FIXER_Level26\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"FIXER_GSW-PSR-C\",ItemAmount=1))"
+      },
+      "FIXER_Level28": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_Challenge_FixerLevel28.Title\")",
+        "PreProgressionIDArray": "(\"FIXER_Level27\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"FIXER_ORIGINAL_PTTerra\",ItemAmount=1))"
+      },
+      "FIXER_Level29": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_Challenge_FixerLevel29.Title\")",
+        "PreProgressionIDArray": "(\"FIXER_Level28\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"FIXER_ORIGINAL_PTBool\",ItemAmount=1))"
+      },
+      "FIXER_Level30": {
+        "Type": "CharacterLevel",
+        "Description": "LOCTABLE(\"/Game/StringTable/Localization/Operations/CharacterChallenge.CharacterChallenge\", \"Operations_Challenge_FixerLevel30.Title\")",
+        "PreProgressionIDArray": "(\"FIXER_Level29\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"FIXER_ORIGINAL_PTMetalGold\",ItemAmount=1))"
+      }
+    }
+  }
+]

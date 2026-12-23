@@ -1,0 +1,30 @@
+[
+  {
+    "Type": "DataTable",
+    "Name": "DT_ProductPool",
+    "Class": "UScriptClass'DataTable'",
+    "Properties": {
+      "RowStruct": {
+        "ObjectName": "ScriptStruct'PBProductPoolRow'",
+        "ObjectPath": "/Script/ProjectBoundary"
+      }
+    },
+    "Rows": {
+      "CollectionGrade": {
+        "PoolItemList": "(\"CharacterSkin0001\",\"CharacterSkin0002\",\"CharacterSkin0003\",\"WeaponSkin0001\",\"WeaponSkin0002\",\"WeaponSkin0003\",\"WeaponSkin0004\",\"WeaponSkin0005\",\"WeaponSkin0006\",\"WeaponSkin0007\",\"WeaponSkin0008\",\"WeaponSkin0009\",\"WeaponSkin0010\",\"WeaponSkin0011\")"
+      },
+      "CustomCharacter": {
+        "PoolItemList": "(\"CharacterSkin0004\",\"CharacterSkin0005\",\"CharacterSkin0006\",\"CharacterSkin0007\",\"CharacterSkin0008\",\"CharacterSkin0009\",\"CharacterSkin0016\",\"CharacterSkin0017\",\"CharacterSkin0018\",\"CharacterSkin0019\",\"CharacterSkin0020\",\"CharacterSkin0021\",\"CharacterSkin0022\",\"CharacterSkin0023\",\"CharacterSkin0024\",\"CharacterSkin0025\",\"CharacterSkin0026\",\"CharacterSkin0027\",\"CharacterSkin0028\",\"CharacterSkin0029\",\"CharacterSkin0030\",\"CharacterSkin0031\",\"CharacterSkin0032\",\"CharacterSkin0033\",\"CharacterSkin0034\",\"CharacterSkin0035\",\"CharacterSkin0036\",\"CharacterSkin0037\",\"CharacterSkin0038\",\"CharacterSkin0039\")"
+      },
+      "CustomWeapon": {
+        "PoolItemList": "(\"WeaponSkin0012\",\"WeaponSkin0013\",\"WeaponSkin0014\",\"WeaponSkin0015\",\"WeaponSkin0016\",\"WeaponSkin0017\",\"WeaponSkin0018\",\"WeaponSkin0019\",\"WeaponSkin0020\",\"WeaponSkin0021\",\"WeaponSkin0022\",\"WeaponSkin0023\",\"WeaponSkin0024\",\"WeaponSkin0025\",\"WeaponSkin0026\",\"WeaponSkin0027\",\"WeaponSkin0028\",\"WeaponSkin0029\",\"WeaponSkin0030\",\"WeaponSkin0031\",\"WeaponSkin0032\",\"WeaponSkin0033\",\"WeaponSkin0034\",\"WeaponSkin0035\",\"WeaponSkin0036\",\"WeaponSkin0037\",\"WeaponSkin0038\",\"WeaponSkin0039\",\"WeaponSkin0040\",\"WeaponSkin0041\",\"WeaponSkin0042\",\"WeaponSkin0043\",\"WeaponSkin0044\",\"WeaponSkin0045\",\"WeaponSkin0046\",\"WeaponSkin0047\",\"WeaponSkin0048\",\"WeaponSkin0049\")"
+      },
+      "Pro": {
+        "PoolItemList": "(\"CharacterSkin0040\",\"CharacterSkin0041\",\"CharacterSkin0042\",\"CharacterSkin0043\",\"CharacterSkin0044\",\"CharacterSkin0045\",\"CharacterSkin0046\",\"CharacterSkin0047\",\"CharacterSkin0048\",\"CharacterSkin0049\",\"CharacterSkin0050\",\"CharacterSkin0051\",\"CharacterSkin0052\",\"CharacterSkin0053\",\"CharacterSkin0054\",\"CharacterSkin0055\",\"CharacterSkin0056\",\"CharacterSkin0057\",\"CharacterSkin0058\",\"CharacterSkin0059\",\"CharacterSkin0060\",\"CharacterSkin0061\",\"CharacterSkin0062\",\"CharacterSkin0063\",\"CharacterSkin0064\",\"CharacterSkin0065\",\"CharacterSkin0066\",\"CharacterSkin0067\",\"CharacterSkin0068\",\"CharacterSkin0069\",\"WeaponSkin0050\",\"WeaponSkin0051\",\"WeaponSkin0052\",\"WeaponSkin0053\",\"WeaponSkin0054\",\"WeaponSkin0055\",\"WeaponSkin0056\",\"WeaponSkin0057\",\"WeaponSkin0058\",\"WeaponSkin0059\",\"WeaponSkin0060\",\"WeaponSkin0061\",\"WeaponSkin0062\",\"WeaponSkin0063\",\"WeaponSkin0064\",\"WeaponSkin0065\",\"WeaponSkin0066\",\"WeaponSkin0067\",\"WeaponSkin0068\",\"WeaponSkin0069\",\"WeaponSkin0070\",\"WeaponSkin0071\",\"WeaponSkin0072\",\"WeaponSkin0073\",\"WeaponSkin0074\",\"WeaponSkin0075\",\"WeaponSkin0076\",\"WeaponSkin0077\",\"WeaponSkin0078\",\"WeaponSkin0079\",\"WeaponSkin0080\",\"WeaponSkin0081\",\"WeaponSkin0082\",\"WeaponSkin0083\",\"WeaponSkin0084\",\"WeaponSkin0085\",\"WeaponSkin0086\",\"Weaponskin0087\",\"Ornament0001\",\"Ornament0002\",\"Ornament0003\",\"Ornament0004\",\"Ornament0005\",\"Ornament0006\",\"Ornament0007\",\"Ornament0008\",\"Ornament0009\",\"Ornament0010\",\"Ornament0011\",\"Ornament0012\",\"WeaponOrnament0001\",\"WeaponOrnament0002\",\"WeaponOrnament0003\",\"WeaponOrnament0004\",\"WeaponOrnament0005\",\"WeaponOrnament0006\",\"WeaponOrnament0007\",\"WeaponOrnament0008\",\"WeaponOrnament0009\",\"WeaponOrnament0010\",\"WeaponOrnament0011\",\"WeaponOrnament0012\",\"WeaponOrnament0013\")"
+      },
+      "ArmoryPool": {
+        "PoolItemList": ""
+      }
+    }
+  }
+]

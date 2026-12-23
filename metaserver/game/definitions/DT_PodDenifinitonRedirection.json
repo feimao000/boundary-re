@@ -1,0 +1,147 @@
+[
+  {
+    "Type": "DataTable",
+    "Name": "DT_PodDenifinitonRedirection",
+    "Class": "UScriptClass'DataTable'",
+    "Properties": {
+      "RowStruct": {
+        "ObjectName": "ScriptStruct'PBPodDefinitionRedirectionRow'",
+        "ObjectPath": "/Script/ProjectBoundary"
+      }
+    },
+    "Rows": {
+      "PEACE_ATK-HE": {
+        "PodDefinitionID": "ATK-HE"
+      },
+      "PEACE_TAC-EMP": {
+        "PodDefinitionID": "TAC-EMP"
+      },
+      "PEACE_INFO-SNAPSHOT": {
+        "PodDefinitionID": "INFO-SNAPSHOT"
+      },
+      "PEACE_SMK-TRI": {
+        "PodDefinitionID": "SMK-TRI"
+      },
+      "PROBE_MISSILE-HIVE": {
+        "PodDefinitionID": "MISSILE-HIVE"
+      },
+      "PROBE_MISSILE-HIVE-DIRECT": {
+        "PodDefinitionID": "MISSILE-HIVE-DIRECT"
+      },
+      "PROBE_INFO-PROBE": {
+        "PodDefinitionID": "INFO-PROBE"
+      },
+      "PROBE_MISSILE-SPARROW": {
+        "PodDefinitionID": "MISSILE-SPARROW"
+      },
+      "PROBE_TAC-EMP": {
+        "PodDefinitionID": "TAC-EMP"
+      },
+      "PROBE_ATK-HE-HIVEL": {
+        "PodDefinitionID": "ATK-HE-HIVEL"
+      },
+      "PROBE_INFO-SNAPSHOT": {
+        "PodDefinitionID": "INFO-SNAPSHOT"
+      },
+      "SNIPER_TAC-EMP": {
+        "PodDefinitionID": "TAC-EMP"
+      },
+      "SNIPER_SMK-TRI": {
+        "PodDefinitionID": "SMK-TRI"
+      },
+      "SNIPER_INFO-SNAPSHOT": {
+        "PodDefinitionID": "INFO-SNAPSHOT"
+      },
+      "FORT_TAC-ADS": {
+        "PodDefinitionID": "TAC-ADS"
+      },
+      "FORT_TAC-EMP": {
+        "PodDefinitionID": "TAC-EMP"
+      },
+      "FORT_SMK-TRI": {
+        "PodDefinitionID": "SMK-TRI"
+      },
+      "FORT_TAC-MINE": {
+        "PodDefinitionID": "TAC-MINE"
+      },
+      "FORT_ATK-BFG": {
+        "PodDefinitionID": "ATK-BFG"
+      },
+      "SPIKE_TAC-IMPLUSE": {
+        "PodDefinitionID": "TAC-IMPLUSE"
+      },
+      "SPIKE_TAC-EMP": {
+        "PodDefinitionID": "TAC-EMP"
+      },
+      "SPIKE_SMK-SQUID": {
+        "PodDefinitionID": "SMK-SQUID"
+      },
+      "FIXER_TAC-ADS": {
+        "PodDefinitionID": "TAC-ADS"
+      },
+      "FIXER_TAC-EMP": {
+        "PodDefinitionID": "TAC-EMP"
+      },
+      "FIXER_TAC-MED": {
+        "PodDefinitionID": "TAC-MED"
+      },
+      "SPIKE_TAC-MED": {
+        "PodDefinitionID": "TAC-MED"
+      },
+      "PEACE_TAC-MED": {
+        "PodDefinitionID": "TAC-MED"
+      },
+      "PROBE_ATK-HE": {
+        "PodDefinitionID": "ATK-HE"
+      },
+      "PROBE_INFO-MOTION": {
+        "PodDefinitionID": "INFO-MOTION"
+      },
+      "SNIPER_INFO-MOTION": {
+        "PodDefinitionID": "INFO-MOTION"
+      },
+      "SNIPER_ATK-HE": {
+        "PodDefinitionID": "ATK-HE"
+      },
+      "FORT_ATK-HE": {
+        "PodDefinitionID": "ATK-HE"
+      },
+      "FORT_ATK-40CANNON": {
+        "PodDefinitionID": "ATK-40CANNON"
+      },
+      "FIXER_TAC-IMPLUSE": {
+        "PodDefinitionID": "TAC-IMPLUSE"
+      },
+      "FIXER_ATK-HE": {
+        "PodDefinitionID": "ATK-HE"
+      },
+      "SPIDER_EMP-INF": {
+        "PodDefinitionID": "EMP-INF"
+      },
+      "SPIDER_EVENT-SQUID-INF": {
+        "PodDefinitionID": "EVENT-SQUID-INF"
+      },
+      "FORT_MISSILE-SHIELDHOVER": {
+        "PodDefinitionID": "MISSILE-SHIELDHOVER"
+      },
+      "FORT_MINIGUN-SHIELD": {
+        "PodDefinitionID": "MINIGUN-SHIELD"
+      },
+      "PEACE_ATK-HE-HIVEL": {
+        "PodDefinitionID": "ATK-HE-HIVEL"
+      },
+      "SNIPER_ATK-HE-HIVEL": {
+        "PodDefinitionID": "ATK-HE-HIVEL"
+      },
+      "FORT_ATK-HE-HIVEL": {
+        "PodDefinitionID": "ATK-HE-HIVEL"
+      },
+      "SPIKE_ATK-HE-HIVEL": {
+        "PodDefinitionID": "ATK-HE-HIVEL"
+      },
+      "FIXER_ATK-HE-HIVEL": {
+        "PodDefinitionID": "ATK-HE-HIVEL"
+      }
+    }
+  }
+]

@@ -1,0 +1,36 @@
+[
+  {
+    "Type": "PBDataTable",
+    "Name": "DT_GeneralEvents_Release",
+    "Class": "UScriptClass'PBDataTable'",
+    "Properties": {
+      "RowStruct": {
+        "ObjectName": "ScriptStruct'PBStateMachineEventRow'",
+        "ObjectPath": "/Script/ProjectBoundary"
+      }
+    },
+    "Rows": {
+      "EnemyDown": {
+        "Description": ""
+      },
+      "Revive": {
+        "Description": ""
+      },
+      "OccupyingTarget": {
+        "Description": ""
+      },
+      "OccupyTarget": {
+        "Description": ""
+      },
+      "MarkEnemy": {
+        "Description": ""
+      },
+      "GameWinner": {
+        "Description": ""
+      },
+      "RecycleFlag": {
+        "Description": ""
+      }
+    }
+  }
+]

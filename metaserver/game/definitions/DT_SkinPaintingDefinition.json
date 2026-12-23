@@ -1,0 +1,426 @@
+[
+  {
+    "Type": "CompositeDataTable",
+    "Name": "DT_SkinPaintingDefinition",
+    "Class": "UScriptClass'CompositeDataTable'",
+    "Properties": {
+      "RowStruct": {
+        "ObjectName": "ScriptStruct'PBSkinPaintingDefinitionRow'",
+        "ObjectPath": "/Script/ProjectBoundary"
+      }
+    },
+    "Rows": {
+      "PTOriginal": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/OriginalSkinPainting.OriginalSkinPainting"
+      },
+      "PTFrozenForest": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/Skin/CharPaint/Skin_DA_SkinPainting_BlendFrozenForest.Skin_DA_SkinPainting_BlendFrozenForest"
+      },
+      "PTAutumnWoods": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/Skin/Paint/Skin_DA_SkinPainting_BlendAutumnWoods.Skin_DA_SkinPainting_BlendAutumnWoods"
+      },
+      "PTDeadLeaves": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/SkinTest/Green/Skin_DA_SkinPainting_SprayLeaf.Skin_DA_SkinPainting_SprayLeaf"
+      },
+      "PTDesert": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/Skin/Paint/Skin_DA_SkinPainting_DesertYellow.Skin_DA_SkinPainting_DesertYellow"
+      },
+      "PTSunnySea": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/Skin/CharPaint/Skin_DA_SkinPainting_MarkingsBlueWhite.Skin_DA_SkinPainting_MarkingsBlueWhite"
+      },
+      "PTJungle": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/Skin/CharPaint/Skin_DA_SkinPainting_MarkingsJungle.Skin_DA_SkinPainting_MarkingsJungle"
+      },
+      "PTMarble": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/Skin/MarbleTexture/Skin_DA_SkinPainting_TexMarbleA.Skin_DA_SkinPainting_TexMarbleA"
+      },
+      "PTLavender": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/Skin/CharPaint/Skin_DA_SkinPainting_MarkingsLavenderSea.Skin_DA_SkinPainting_MarkingsLavenderSea"
+      },
+      "PTSludge": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/Skin/CharPaint/Skin_DA_SkinPainting_BlendWoodland.Skin_DA_SkinPainting_BlendWoodland"
+      },
+      "PTMarine": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/Skin/Marine/Skin_DA_SkinPainting_MarineOrganism.Skin_DA_SkinPainting_MarineOrganism"
+      },
+      "PTTerra": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/Skin/Terra/Skin_DA_SkinPainting_TerrestrialLife.Skin_DA_SkinPainting_TerrestrialLife"
+      },
+      "PTMicro": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/Skin/Micro/Skin_DA_SkinPainting_Microorganism.Skin_DA_SkinPainting_Microorganism"
+      },
+      "PTElectroGreen": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/Skin/Electroplate/Skin_DA_SkinPainting_ElectroplatedGreen.Skin_DA_SkinPainting_ElectroplatedGreen"
+      },
+      "PTElectroPink": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/Skin/Electroplate/Skin_DA_SkinPainting_ElectroplatedPink.Skin_DA_SkinPainting_ElectroplatedPink"
+      },
+      "PTElectroPurple": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/Skin/Electroplate/Skin_DA_SkinPainting_ElectroplatedPurple.Skin_DA_SkinPainting_ElectroplatedPurple"
+      },
+      "PTGalaxy": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/Skin/GalaxyWeap/Skin_DA_SkinPainting_Galaxy.Skin_DA_SkinPainting_Galaxy"
+      },
+      "PTForgedCarbonBlue": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/Skin/ForgedCarbonFiber/Skin_DA_SkinPainting_CarbonFiberBlue.Skin_DA_SkinPainting_CarbonFiberBlue"
+      },
+      "PTForgedCarbonPink": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/Skin/ForgedCarbonFiber/Skin_DA_SkinPainting_CarbonFiberPink.Skin_DA_SkinPainting_CarbonFiberPink"
+      },
+      "PTForgedCarbonGold": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/Skin/ForgedCarbonFiber/Skin_DA_SkinPainting_CarbonFiberGold.Skin_DA_SkinPainting_CarbonFiberGold"
+      },
+      "PTElectroBlue": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/Skin/Electroplate/Skin_DA_SkinPainting_ElectroplatedBlue.Skin_DA_SkinPainting_ElectroplatedBlue"
+      },
+      "PTBPOrange": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/Skin/BakePainting/Skin_DA_SkinPainting_BakePaintingOrange.Skin_DA_SkinPainting_BakePaintingOrange"
+      },
+      "PTBPAppleGreen": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/Skin/BakePainting/Skin_DA_SkinPainting_BakePaintingAppleGreen.Skin_DA_SkinPainting_BakePaintingAppleGreen"
+      },
+      "PTDartFrogRed": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/Skin/Paint/Skin_DA_SkinPainting_RegularBiologyOrange.Skin_DA_SkinPainting_RegularBiologyOrange"
+      },
+      "PTDartFrogBlue": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/Skin/Paint/Skin_DA_SkinPainting_RegularBiologyBlue.Skin_DA_SkinPainting_RegularBiologyBlue"
+      },
+      "PTUrbanGrey": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/Skin/Paint/Skin_DA_SkinPainting_UrbanGrey.Skin_DA_SkinPainting_UrbanGrey"
+      },
+      "PTODGreen": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/Skin/Paint/Skin_DA_SkinPainting_ODGreen.Skin_DA_SkinPainting_ODGreen"
+      },
+      "PTMarsRed": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/Skin/Paint/Skin_DA_SkinPainting_MarsRed.Skin_DA_SkinPainting_MarsRed"
+      },
+      "PTGreyBlue": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/Skin/Paint/Skin_DA_SkinPainting_GrayBlue.Skin_DA_SkinPainting_GrayBlue"
+      },
+      "PTDigitalTriangle": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/Skin/Paint/Skin_DA_SkinPainting_DigitalTriangle.Skin_DA_SkinPainting_DigitalTriangle"
+      },
+      "PTPrism": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/Skin/Paint/Skin_DA_SkinPainting_RegularStereoscopic.Skin_DA_SkinPainting_RegularStereoscopic"
+      },
+      "PTGalaxyWP": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/Skin/GalaxyWeap/Skin_DA_SkinPainting_Galaxy.Skin_DA_SkinPainting_Galaxy"
+      },
+      "PTDuckWeed": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/Skin/CharPaint/Skin_DA_SkinPainting_RegularDiamond.Skin_DA_SkinPainting_RegularDiamond"
+      },
+      "PTTigerSergeyev": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/Skin/CharPaint/Skin_DA_SkinPainting_Tiger.Skin_DA_SkinPainting_Tiger"
+      },
+      "PTTigerAlexandra": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/Skin/CharPaint/Skin_DA_SkinPainting_Tiger.Skin_DA_SkinPainting_Tiger"
+      },
+      "PTTigerYaoEr": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/Skin/CharPaint/Skin_DA_SkinPainting_Tiger.Skin_DA_SkinPainting_Tiger"
+      },
+      "PTOrlan": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/OriginalSkinPainting.OriginalSkinPainting"
+      },
+      "PTPinkSweet": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/OriginalSkinPainting.OriginalSkinPainting"
+      },
+      "PTSpider": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/OriginalSkinPainting.OriginalSkinPainting"
+      },
+      "PTBool": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/Skin/Bool/Skin_DA_SkinPainting_Bool.Skin_DA_SkinPainting_Bool"
+      },
+      "PTTiger": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/OriginalSkinPainting.OriginalSkinPainting"
+      },
+      "PTBG": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/OriginalSkinPainting.OriginalSkinPainting"
+      },
+      "PTMacaron": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/OriginalSkinPainting.OriginalSkinPainting"
+      },
+      "PTAkira": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/OriginalSkinPainting.OriginalSkinPainting"
+      },
+      "PTElectroRed": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/Skin/Electroplate/Skin_DA_SkinPainting_ElectroplatedRed.Skin_DA_SkinPainting_ElectroplatedRed"
+      },
+      "PTSpaceBaby": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/Skin/Emissive/Skin_DA_SkinPainting_Child.Skin_DA_SkinPainting_Child"
+      },
+      "PTSnakeScale01": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/Skin/CharPaint/Skin_DA_SkinPainting_01.Skin_DA_SkinPainting_01"
+      },
+      "PTSnakeScale02": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/Skin/CharPaint/Skin_DA_SkinPainting_02.Skin_DA_SkinPainting_02"
+      },
+      "PTSnakeScale03": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/Skin/CharPaint/Skin_DA_SkinPainting_03.Skin_DA_SkinPainting_03"
+      },
+      "PTFlecktarn": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/Skin/CharPaint/Skin_DA_SkinPainting_BlendFlecktarn.Skin_DA_SkinPainting_BlendFlecktarn"
+      },
+      "PTGreenForest": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/Skin/CharPaint/Skin_DA_SkinPainting_BlendGreenA.Skin_DA_SkinPainting_BlendGreenA"
+      },
+      "PTNightSea": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/Skin/CharPaint/Skin_DA_SkinPainting_BlendNightSea.Skin_DA_SkinPainting_BlendNightSea"
+      },
+      "PTSmokyMountain": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/Skin/CharPaint/Skin_DA_SkinPainting_BlendTriangle.Skin_DA_SkinPainting_BlendTriangle"
+      },
+      "PTPapaya": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/Skin/CharPaint/Skin_DA_SkinPainting_Camouflage01.Skin_DA_SkinPainting_Camouflage01"
+      },
+      "PTChocolateMilk": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/Skin/CharPaint/Skin_DA_SkinPainting_Camouflage02.Skin_DA_SkinPainting_Camouflage02"
+      },
+      "PTPinkSalt": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/Skin/CharPaint/Skin_DA_SkinPainting_Camouflage03.Skin_DA_SkinPainting_Camouflage03"
+      },
+      "PTRedLavaRock": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/Skin/CharPaint/Skin_DA_SkinPainting_Camouflage04.Skin_DA_SkinPainting_Camouflage04"
+      },
+      "PTCreamyCandy": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/Skin/CharPaint/Skin_DA_SkinPainting_Camouflage05.Skin_DA_SkinPainting_Camouflage05"
+      },
+      "PTStrawberryMilk": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/Skin/CharPaint/Skin_DA_SkinPainting_Camouflage06.Skin_DA_SkinPainting_Camouflage06"
+      },
+      "PTWoodland": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/Skin/CharPaint/Skin_DA_SkinPainting_DigitalCement02.Skin_DA_SkinPainting_DigitalCement02"
+      },
+      "PTSeawave": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/Skin/CharPaint/Skin_DA_SkinPainting_DigitalCement03.Skin_DA_SkinPainting_DigitalCement03"
+      },
+      "PTNorthSnow": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/Skin/CharPaint/Skin_DA_SkinPainting_DigitalNorthSnow.Skin_DA_SkinPainting_DigitalNorthSnow"
+      },
+      "PTBlackSnow": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/Skin/CharPaint/Skin_DA_SkinPainting_DigitalCement.Skin_DA_SkinPainting_DigitalCement"
+      },
+      "PTDartFrogGreen": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/Skin/CharPaint/Skin_DA_SkinPainting_DigitalTriangle.Skin_DA_SkinPainting_DigitalTriangle"
+      },
+      "PTSeaWave02": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/Skin/CharPaint/Skin_DA_SkinPainting_DigitalUCP.Skin_DA_SkinPainting_DigitalUCP"
+      },
+      "PTSeaWave03": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/Skin/CharPaint/Skin_DA_SkinPainting_DigitalUCP02.Skin_DA_SkinPainting_DigitalUCP02"
+      },
+      "PTSeaWave04": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/Skin/CharPaint/Skin_DA_SkinPainting_DigitalUCP03.Skin_DA_SkinPainting_DigitalUCP03"
+      },
+      "PTScorpion": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/Skin/CharPaint/Skin_DA_SkinPainting_DigitalUCP04.Skin_DA_SkinPainting_DigitalUCP04"
+      },
+      "PTBeardedDragon": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/Skin/CharPaint/Skin_DA_SkinPainting_DigitalUCP05.Skin_DA_SkinPainting_DigitalUCP05"
+      },
+      "PTMoss": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/Skin/CharPaint/Skin_DA_SkinPainting_GeoFreshGreen.Skin_DA_SkinPainting_GeoFreshGreen"
+      },
+      "PTLimestone": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/Skin/CharPaint/Skin_DA_SkinPainting_GeoGrave.Skin_DA_SkinPainting_GeoGrave"
+      },
+      "PTOchre": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/Skin/CharPaint/Skin_DA_SkinPainting_GeoSandA.Skin_DA_SkinPainting_GeoSandA"
+      },
+      "PTFloatingIce": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/Skin/CharPaint/Skin_DA_SkinPainting_GeoSplinter.Skin_DA_SkinPainting_GeoSplinter"
+      },
+      "PTSwamp": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/Skin/CharPaint/Skin_DA_SkinPainting_GeoSwedishCamouflage.Skin_DA_SkinPainting_GeoSwedishCamouflage"
+      },
+      "PTWhiteShadow": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/Skin/CharPaint/Skin_DA_SkinPainting_MarkingsBlackWhite.Skin_DA_SkinPainting_MarkingsBlackWhite"
+      },
+      "PTOlivier": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/Skin/CharPaint/Skin_DA_SkinPainting_MarkingsOliveA.Skin_DA_SkinPainting_MarkingsOliveA"
+      },
+      "PTMeltingSnow": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/Skin/CharPaint/Skin_DA_SkinPainting_RegularHexagonA.Skin_DA_SkinPainting_RegularHexagonA"
+      },
+      "PTDuckweed01": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/Skin/CharPaint/Skin_DA_SkinPainting_RegularHexagonB.Skin_DA_SkinPainting_RegularHexagonB"
+      },
+      "PTGoldWave": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/Skin/CharPaint/Skin_DA_SkinPainting_SprayBlueWave.Skin_DA_SkinPainting_SprayBlueWave"
+      },
+      "PTLeafGap": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/Skin/CharPaint/Skin_DA_SkinPainting_SprayGreenCurve.Skin_DA_SkinPainting_SprayGreenCurve"
+      },
+      "PTSlime": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/Skin/CharPaint/Skin_DA_SkinPainting_SpraySlime.Skin_DA_SkinPainting_SpraySlime"
+      },
+      "PTSand": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/Skin/CharPaint/Skin_DA_SkinPainting_Chip.Skin_DA_SkinPainting_Chip"
+      },
+      "PTBPBlack": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/Skin/BakePainting/Skin_DA_SkinPainting_BakePaintingBlack.Skin_DA_SkinPainting_BakePaintingBlack"
+      },
+      "PTBPBlue": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/Skin/BakePainting/Skin_DA_SkinPainting_BakePaintingBlue.Skin_DA_SkinPainting_BakePaintingBlue"
+      },
+      "PTBPGreyBlue": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/Skin/BakePainting/Skin_DA_SkinPainting_BakePaintingGrayBlue.Skin_DA_SkinPainting_BakePaintingGrayBlue"
+      },
+      "PTBPGreen": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/Skin/BakePainting/Skin_DA_SkinPainting_BakePaintingGreen.Skin_DA_SkinPainting_BakePaintingGreen"
+      },
+      "PTBPPeackockBlue": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/Skin/BakePainting/Skin_DA_SkinPainting_BakePaintingPeacockBlue.Skin_DA_SkinPainting_BakePaintingPeacockBlue"
+      },
+      "PTBPPink": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/Skin/BakePainting/Skin_DA_SkinPainting_BakePaintingPink.Skin_DA_SkinPainting_BakePaintingPink"
+      },
+      "PTBPPurple": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/Skin/BakePainting/Skin_DA_SkinPainting_BakePaintingPurple.Skin_DA_SkinPainting_BakePaintingPurple"
+      },
+      "PTBPRed": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/Skin/BakePainting/Skin_DA_SkinPainting_BakePaintingRed.Skin_DA_SkinPainting_BakePaintingRed"
+      },
+      "PTBPYellow": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/Skin/BakePainting/Skin_DA_SkinPainting_BakePaintingYellow.Skin_DA_SkinPainting_BakePaintingYellow"
+      },
+      "PTCarbonFiber": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/Skin/CarbonFiber/Skin_DA_SkinPainting_CarbonFiber.Skin_DA_SkinPainting_CarbonFiber"
+      },
+      "PTDune": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/Skin/CharPaint/Skin_DA_SkinPainting_SpraySandA.Skin_DA_SkinPainting_SpraySandA"
+      },
+      "PTCMB": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/Skin/CMB/Skin_DA_SkinPainting_ChaoCMB.Skin_DA_SkinPainting_ChaoCMB"
+      },
+      "PTElectroGold": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/Skin/Electroplate/Skin_DA_SkinPainting_ElectroplatedGold.Skin_DA_SkinPainting_ElectroplatedGold"
+      },
+      "PTElectroSilver": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/Skin/Electroplate/Skin_DA_SkinPainting_ElectroplatedSilver.Skin_DA_SkinPainting_ElectroplatedSilver"
+      },
+      "PTMarbleSnowGreen": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/Skin/MarbleGreen/Skin_DA_SkinPainting_SnowGreen.Skin_DA_SkinPainting_SnowGreen"
+      },
+      "PTMarbleGoldenYellow": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/Skin/MarbleTexture/Skin_DA_SkinPainting_GoldenYello.Skin_DA_SkinPainting_GoldenYello"
+      },
+      "PTMarbleGreen": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/Skin/MarbleTexture/Skin_DA_SkinPainting_MarbleGreen.Skin_DA_SkinPainting_MarbleGreen"
+      },
+      "PTMarbleMoonGrey": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/Skin/MarbleTexture/Skin_DA_SkinPainting_MoonGrey.Skin_DA_SkinPainting_MoonGrey"
+      },
+      "PTMarblePortoro": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/Skin/MarbleTexture/Skin_DA_SkinPainting_Portoro.Skin_DA_SkinPainting_Portoro"
+      },
+      "PTMarblePurpleRed": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/Skin/MarbleTexture/Skin_DA_SkinPainting_PurpleRed.Skin_DA_SkinPainting_PurpleRed"
+      },
+      "PTMarbleA": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/Skin/MarbleTexture/Skin_DA_SkinPainting_TexMarbleA.Skin_DA_SkinPainting_TexMarbleA"
+      },
+      "PTMarbleWhite": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/Skin/MarbleTexture/Skin_DA_SkinPainting_White.Skin_DA_SkinPainting_White"
+      },
+      "PTMetalCopper": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/Skin/MatCooper/Skin_DA_SkinPainting_MatRedCopper.Skin_DA_SkinPainting_MatRedCopper"
+      },
+      "PTMetalTitanium": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/Skin/MatTi/Skin_DA_SkinPainting_MatTitanium.Skin_DA_SkinPainting_MatTitanium"
+      },
+      "PTMetalAluminium": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/Skin/MetalAl/Skin_DA_SkinPainting_Aluminium.Skin_DA_SkinPainting_Aluminium"
+      },
+      "PTMetalGold": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/Skin/MetalGold/Skin_DA_SkinPainting_Gold.Skin_DA_SkinPainting_Gold"
+      },
+      "PTMetalSilver": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/Skin/MetalSilver/Skin_DA_SkinPainting_Silver.Skin_DA_SkinPainting_Silver"
+      },
+      "PTEngineerYellow": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/OriginalSkinPainting.OriginalSkinPainting"
+      },
+      "PTEngineerBlue": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/OriginalSkinPainting.OriginalSkinPainting"
+      },
+      "PTNoEntry": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/OriginalSkinPainting.OriginalSkinPainting"
+      },
+      "PTGhillieSilver": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/OriginalSkinPainting.OriginalSkinPainting"
+      },
+      "PTGhillieGreen": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/OriginalSkinPainting.OriginalSkinPainting"
+      },
+      "PTTwitch": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/Skin/collaboration/Twitch/Skin_DA_SkinPainting_Twitch9.Skin_DA_SkinPainting_Twitch9"
+      },
+      "PTAMD": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/OriginalSkinPainting.OriginalSkinPainting"
+      },
+      "PTCCTDesert": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/OriginalSkinPainting.OriginalSkinPainting"
+      },
+      "PTCCTGreen": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/OriginalSkinPainting.OriginalSkinPainting"
+      },
+      "PTExileBlue": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/OriginalSkinPainting.OriginalSkinPainting"
+      },
+      "PTExilePurple": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/OriginalSkinPainting.OriginalSkinPainting"
+      },
+      "PTStalkerBlue": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/OriginalSkinPainting.OriginalSkinPainting"
+      },
+      "PTStalkerGreen": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/OriginalSkinPainting.OriginalSkinPainting"
+      },
+      "PTScientistGreen": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/OriginalSkinPainting.OriginalSkinPainting"
+      },
+      "PTScientistWhite": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/OriginalSkinPainting.OriginalSkinPainting"
+      },
+      "PTPatriot": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/OriginalSkinPainting.OriginalSkinPainting"
+      },
+      "PTRedDragon": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/OriginalSkinPainting.OriginalSkinPainting"
+      },
+      "PTSoundingTest": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/OriginalSkinPainting.OriginalSkinPainting"
+      },
+      "PTRescue": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/OriginalSkinPainting.OriginalSkinPainting"
+      },
+      "PTYggdrasill": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/OriginalSkinPainting.OriginalSkinPainting"
+      },
+      "PTPayLoad": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/OriginalSkinPainting.OriginalSkinPainting"
+      },
+      "PTGrayBox": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/OriginalSkinPainting.OriginalSkinPainting"
+      },
+      "PTSounding": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/OriginalSkinPainting.OriginalSkinPainting"
+      },
+      "PTSequoia": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/OriginalSkinPainting.OriginalSkinPainting"
+      },
+      "PTDamascus": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/OriginalSkinPainting.OriginalSkinPainting"
+      },
+      "PTBotany": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/Skin/Botany/Skin_DA_SkinPainting_Botany.Skin_DA_SkinPainting_Botany"
+      },
+      "PTDragonFixer": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/OriginalSkinPainting.OriginalSkinPainting"
+      },
+      "PTDragonSpike": {
+        "SkinPaintingInfo": "/Game/GameData/SkinDataAsset/SkinPainting/OriginalSkinPainting.OriginalSkinPainting"
+      }
+    }
+  }
+]

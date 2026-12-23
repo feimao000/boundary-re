@@ -1,0 +1,81 @@
+[
+  {
+    "Type": "DataTable",
+    "Name": "DT_CharacterDefinition_AI",
+    "Class": "UScriptClass'DataTable'",
+    "Properties": {
+      "RowStruct": {
+        "ObjectName": "ScriptStruct'PBCharacterDefinitionRow'",
+        "ObjectPath": "/Script/ProjectBoundary"
+      }
+    },
+    "Rows": {
+      "AI_PEACE": {
+        "CustomScope": "(WeaponScope=(\"PEACE_RU-AKM\",\"PEACE_GSW-AR\",\"PEACE_GSW-DMR\",\"PEACE_RU-SVD\",\"PEACE_GSW-SMG\",\"PEACE_GSW-PCC\",\"PEACE_GSW-CARKIT\",\"PEACE_RU-APS\",\"PEACE_GSW-IDW\",\"PEACE_GSW-FOP\",\"PEACE_GSW-CDP\"),PodScope=(\"PEACE_ATK-HE\",\"PEACE_TAC-EMP\"),MeleeWeaponScope=(\"MELEE-KNIFE\"),MobilityScope=(\"PEACE_FCM-BOOST\",\"PEACE_FCM-GRAPPLE\",\"PEACE_FCM-BRAKE\",\"PEACE_FCM-DASH\"),SpaceSuitSkinScope=(\"PEACE_ORIGINAL\",\"PEACE_TIGER\",\"PEACE_SOUNDING\"),ArmBadgeScope=(\"ABGOrlanDefault\",\"ABGNSFW01\",\"ABGNoEntry\",\"ABGNoShow\",\"ABGOldMemory\",\"ABGNoSignal\",\"ABGForerunner\",\"ABGNSFW02\",\"ABGAnnihilator\",\"ABGHighLander\",\"ABGMeteorites\",\"ABGElectricShock\",\"ABGSenpai\",\"ABGNanShanOrbitalDfense\",\"ABGKOI\",\"ABGNightWatch\",\"ABGPioneerX\",\"ABGTiger\",\"ABGSpaceKitty\",\"ABGBanBenShu\",\"ABGMrBill\",\"ABGGuRenTongXin\",\"ABGHuJiaoWangGuan\",\"ABGATian\",\"ABGHeyBox\",\"ABGShenJingGe\",\"ABGMiao\",\"ABGQiYou\",\"ABGUU\",\"ABGXunYou\",\"ABGLeiGod\",\"ABGLevelCap\",\"ABGGamerSky\",\"ABGQingBaoJu\",\"ABGVGN\",\"ABGHuYaZhuBo\",\"ABGHuYaGuanZhong\",\"ABDDouYin\",\"ABGAMD\",\"ABGROG\",\"ABGSteelSeries\",\"ABGFoZhu\",\"ABGHuoShan\",\"ABGLangRen\",\"ABGYingYou\",\"ABGJiuCi\",\"ABGXiaoSong\",\"ABGFeiDie\",\"ABGLeiLei\",\"ABGXiaoSheng\",\"ABGChinaJoy\"),HeadAccessoryScope=(\"HONONE\",\"HOGoatHorn\",\"HOBullHorn\",\"HORhinoHorn\",\"HOUFO\",\"HONoteBoard\",\"HORocket\",\"HOSatellite\",\"HOLightBulb\",\"HOSteelTarget\",\"HOUnicorn\",\"HOTigerHatSergey\",\"HOBearEarABlue\",\"HOBearEarAPink\"),VehicleScope=)",
+        "OwnedQuota": "20",
+        "bIsBot": "True",
+        "RadarID": "11001001",
+        "VehicleID": "6001002",
+        "RadarClass": "/Game/Blueprints/Radars/HeatDetector/PSXBaseHeatDetector_BP.PSXBaseHeatDetector_BP_C",
+        "VehicleClass": "/Game/Blueprints/EMU/PB_AssaulterVehicle_BP.PB_AssaulterVehicle_BP_C",
+        "CharacterClass": "/Game/Gameplay/Character/PBCharacter_BP_Assault.PBCharacter_BP_Assault_C",
+        "DefaultConfig": "/Game/GameData/DefalutData/Characters/EarlyAccess/DA_CharacterDefault_ORLAN_EA.DA_CharacterDefault_ORLAN_EA"
+      },
+      "AI_PROBE": {
+        "CustomScope": "(WeaponScope=(\"PROBE_GSW-DMR\",\"PROBE_GSW-AR\",\"PROBE_RU-AKM\",\"PROBE_RU-SVD\",\"PROBE_GSW-CDP\",\"PROBE_GSW-FOP\",\"PROBE_GSW-IDW\",\"PROBE_RU-APS\"),PodScope=(\"PROBE_MISSILE-HIVE\",\"PROBE_INFO-PROBE\",\"PROBE_MISSILE-SPARROW\",\"PROBE_TAC-EMP\",\"PROBE_ATK-HE\",\"PROBE_INFO-MOTION\"),MeleeWeaponScope=(\"MELEE-KNIFE\"),MobilityScope=(\"PROBE_FCM-GRAPPLE\",\"PROBE_FCM-BRAKE\",\"PROBE_FCM-DASH\"),SpaceSuitSkinScope=(\"PROBE_ORIGINAL\"),ArmBadgeScope=(\"ABGProbeDefault\",\"ABGNSFW01\",\"ABGNoEntry\",\"ABGNoShow\",\"ABGOldMemory\",\"ABGNoSignal\",\"ABGForerunner\",\"ABGNSFW02\",\"ABGAnnihilator\",\"ABGHighLander\",\"ABGMeteorites\",\"ABGElectricShock\",\"ABGSenpai\",\"ABGNanShanOrbitalDfense\",\"ABGKOI\",\"ABGNightWatch\",\"ABGPioneerX\",\"ABGTiger\",\"ABGSpaceKitty\",\"ABGBanBenShu\",\"ABGMrBill\",\"ABGGuRenTongXin\",\"ABGHuJiaoWangGuan\",\"ABGATian\",\"ABGHeyBox\",\"ABGShenJingGe\",\"ABGMiao\",\"ABGQiYou\",\"ABGUU\",\"ABGXunYou\",\"ABGLeiGod\",\"ABGLevelCap\",\"ABGGamerSky\",\"ABGQingBaoJu\",\"ABGVGN\",\"ABGHuYaZhuBo\",\"ABGHuYaGuanZhong\",\"ABDDouYin\",\"ABGAMD\",\"ABGROG\",\"ABGSteelSeries\",\"ABGFoZhu\",\"ABGHuoShan\",\"ABGLangRen\",\"ABGYingYou\",\"ABGJiuCi\",\"ABGXiaoSong\",\"ABGFeiDie\",\"ABGLeiLei\",\"ABGXiaoSheng\",\"ABGChinaJoy\"),HeadAccessoryScope=(\"HONONE\",\"HOGoatHorn\",\"HOBullHorn\",\"HORhinoHorn\",\"HOUFO\",\"HONoteBoard\",\"HORocket\",\"HOSatellite\",\"HOLightBulb\",\"HOSteelTarget\",\"HOUnicorn\",\"HOBearEarABlue\",\"HOBearEarAPink\"),VehicleScope=)",
+        "OwnedQuota": "20",
+        "bIsBot": "True",
+        "RadarID": "11001001",
+        "VehicleID": "6001001",
+        "RadarClass": "/Game/Blueprints/Radars/HeatDetector/PSXBaseHeatDetector_BP.PSXBaseHeatDetector_BP_C",
+        "VehicleClass": "/Game/Blueprints/EMU/PB_StandardVehicle_BP.PB_StandardVehicle_BP_C",
+        "CharacterClass": "/Game/Gameplay/Character/PBCharacter_BP_Recon.PBCharacter_BP_Recon_C",
+        "DefaultConfig": "/Game/GameData/DefalutData/Characters/EarlyAccess/DA_CharacterDefault_PROBE_EA_AI.DA_CharacterDefault_PROBE_EA_AI"
+      },
+      "AI_SNIPER": {
+        "CustomScope": "(WeaponScope=(\"SNIPER_GSW-PSR\",\"SNIPER_GSW-AMR\",\"SNIPER_RU-MOSIN\",\"SNIPER_RU-SVD\",\"SNIPER_GSW-DMR\",\"SNIPER_GSW-CDP\",\"SNIPER_GSW-FOP\",\"SNIPER_GSW-IDW\",\"SNIPER_RU-APS\"),PodScope=(\"SNIPER_TAC-EMP\",\"SNIPER_SMK-TRI\",\"SNIPER_INFO-SNAPSHOT\",\"SNIPER_INFO-MOTION\",\"SNIPER_ATK-HE\"),MeleeWeaponScope=(\"MELEE-KNIFE\"),MobilityScope=(\"SNIPER_FCM-GRAPPLE\",\"SNIPER_FCM-BRAKE\",\"SNIPER_FCM-DASH\"),SpaceSuitSkinScope=(\"SNIPER_ORIGINAL\",\"SNIPER_AMD\"),ArmBadgeScope=(\"ABGYangDefault\",\"ABGNSFW01\",\"ABGNoEntry\",\"ABGNoShow\",\"ABGOldMemory\",\"ABGNoSignal\",\"ABGForerunner\",\"ABGNSFW02\",\"ABGAnnihilator\",\"ABGHighLander\",\"ABGMeteorites\",\"ABGElectricShock\",\"ABGSenpai\",\"ABGNanShanOrbitalDfense\",\"ABGKOI\",\"ABGNightWatch\",\"ABGPioneerX\",\"ABGTiger\",\"ABGSpaceKitty\",\"ABGBanBenShu\",\"ABGMrBill\",\"ABGGuRenTongXin\",\"ABGHuJiaoWangGuan\",\"ABGATian\",\"ABGHeyBox\",\"ABGShenJingGe\",\"ABGMiao\",\"ABGQiYou\",\"ABGUU\",\"ABGXunYou\",\"ABGLeiGod\",\"ABGLevelCap\",\"ABGGamerSky\",\"ABGQingBaoJu\",\"ABGVGN\",\"ABGHuYaZhuBo\",\"ABGHuYaGuanZhong\",\"ABDDouYin\",\"ABGAMD\",\"ABGROG\",\"ABGSteelSeries\",\"ABGFoZhu\",\"ABGHuoShan\",\"ABGLangRen\",\"ABGYingYou\",\"ABGJiuCi\",\"ABGXiaoSong\",\"ABGFeiDie\",\"ABGLeiLei\",\"ABGXiaoSheng\",\"ABGChinaJoy\"),HeadAccessoryScope=(\"HONONE\",\"HOGoatHorn\",\"HOBullHorn\",\"HORhinoHorn\",\"HOUFO\",\"HONoteBoard\",\"HORocket\",\"HOSatellite\",\"HOLightBulb\",\"HOSteelTarget\",\"HOUnicorn\",\"HOBearEarABlue\",\"HOBearEarAPink\"),VehicleScope=)",
+        "OwnedQuota": "20",
+        "bIsBot": "True",
+        "RadarID": "11001001",
+        "VehicleID": "6001003",
+        "RadarClass": "/Game/Blueprints/Radars/HeatDetector/PSXBaseHeatDetector_BP.PSXBaseHeatDetector_BP_C",
+        "VehicleClass": "/Game/Blueprints/EMU/PB_SniperVehicle_BP.PB_SniperVehicle_BP_C",
+        "CharacterClass": "/Game/Gameplay/Character/PBCharacter_BP_Sniper.PBCharacter_BP_Sniper_C",
+        "DefaultConfig": "/Game/GameData/DefalutData/Characters/EarlyAccess/DA_CharacterDefault_LEEWAY_EA.DA_CharacterDefault_LEEWAY_EA"
+      },
+      "AI_FORT": {
+        "CustomScope": "(WeaponScope=(\"FORT_GSW-MG\",\"FORT_RU-RPK\",\"FORT_GSW-AR\",\"FORT_RU-AKM\",\"FORT_GSW-IDW\",\"FORT_GSW-FOP\",\"FORT_GSW-CDP\",\"FORT_RU-APS\"),PodScope=(\"FORT_TAC-ADS\",\"FORT_TAC-EMP\",\"FORT_SMK-TRI\",\"FORT_TAC-MINE\",\"FORT_ATK-HE\",\"FORT_ATK-40CANNON\"),MeleeWeaponScope=(\"MELEE-KNIFE\"),MobilityScope=(\"FORT_FCM-GRAPPLE\",\"FORT_FCM-BRAKE\",\"FORT_FCM-DASH\"),SpaceSuitSkinScope=(\"FORT_ORIGINAL\",\"FORT_TIGER\",\"FORT_ENGINEERY\",\"FORT_PINK\"),ArmBadgeScope=(\"ABGFortDefault\",\"ABGNSFW01\",\"ABGNoEntry\",\"ABGNoShow\",\"ABGOldMemory\",\"ABGNoSignal\",\"ABGForerunner\",\"ABGNSFW02\",\"ABGAnnihilator\",\"ABGHighLander\",\"ABGMeteorites\",\"ABGElectricShock\",\"ABGSenpai\",\"ABGNanShanOrbitalDfense\",\"ABGKOI\",\"ABGNightWatch\",\"ABGPioneerX\",\"ABGTiger\",\"ABGSpaceKitty\",\"ABGEngineer\",\"ABGBanBenShu\",\"ABGMrBill\",\"ABGGuRenTongXin\",\"ABGHuJiaoWangGuan\",\"ABGATian\",\"ABGHeyBox\",\"ABGShenJingGe\",\"ABGMiao\",\"ABGQiYou\",\"ABGUU\",\"ABGXunYou\",\"ABGLeiGod\",\"ABGLevelCap\",\"ABGGamerSky\",\"ABGQingBaoJu\",\"ABGVGN\",\"ABGHuYaZhuBo\",\"ABGHuYaGuanZhong\",\"ABDDouYin\",\"ABGAMD\",\"ABGROG\",\"ABGSteelSeries\",\"ABGFoZhu\",\"ABGHuoShan\",\"ABGLangRen\",\"ABGYingYou\",\"ABGJiuCi\",\"ABGXiaoSong\",\"ABGFeiDie\",\"ABGLeiLei\",\"ABGXiaoSheng\",\"ABGChinaJoy\"),HeadAccessoryScope=(\"HONONE\",\"HOGoatHorn\",\"HOBullHorn\",\"HORhinoHorn\",\"HOUFO\",\"HONoteBoard\",\"HORocket\",\"HOSatellite\",\"HOLightBulb\",\"HOSteelTarget\",\"HOUnicorn\",\"HOTigerHatAlexandra\",\"HOEngineer\",\"HOBearEarABlue\",\"HOBearEarAPink\"),VehicleScope=)",
+        "OwnedQuota": "20",
+        "bIsBot": "True",
+        "RadarID": "11001001",
+        "VehicleID": "6003001",
+        "RadarClass": "/Game/Blueprints/Radars/HeatDetector/PSXBaseHeatDetector_BP.PSXBaseHeatDetector_BP_C",
+        "VehicleClass": "/Game/Blueprints/EMU/PB_EnduranceVehicle_BP.PB_EnduranceVehicle_BP_C",
+        "CharacterClass": "/Game/Gameplay/Character/PBCharacter_BP_Tank.PBCharacter_BP_Tank_C",
+        "DefaultConfig": "/Game/GameData/DefalutData/Characters/EarlyAccess/DA_CharacterDefault_FORT_EA.DA_CharacterDefault_FORT_EA"
+      },
+      "AI_SPIKE": {
+        "CustomScope": "(WeaponScope=(\"SPIKE_GSW-SG\",\"SPIKE_GSW-CARKIT\",\"SPIKE_GSW-PCC\",\"SPIKE_GSW-SMG\",\"SPIKE_GSW-PSR-C\",\"SPIKE_GSW-FOP\",\"SPIKE_GSW-IDW\",\"SPIKE_GSW-CDP\",\"SPIKE_RU-APS\"),PodScope=(\"SPIKE_TAC-IMPLUSE\",\"SPIKE_TAC-EMP\",\"SPIKE_SMK-SQUID\"),MeleeWeaponScope=(\"MELEE-HAMMER\",\"MELEE-KNIFE\"),MobilityScope=(\"SPIKE_FCM-GRAPPLE\",\"SPIKE_FCM-DASH\"),SpaceSuitSkinScope=(\"SPIKE_ORIGINAL\",\"SPIKE_TIGER\"),ArmBadgeScope=(\"ABGSpikeDefault\",\"ABGNSFW01\",\"ABGNoEntry\",\"ABGNoShow\",\"ABGOldMemory\",\"ABGNoSignal\",\"ABGForerunner\",\"ABGNSFW02\",\"ABGAnnihilator\",\"ABGHighLander\",\"ABGMeteorites\",\"ABGElectricShock\",\"ABGSenpai\",\"ABGNanShanOrbitalDfense\",\"ABGKOI\",\"ABGNightWatch\",\"ABGPioneerX\",\"ABGTiger\",\"ABGSpaceKitty\",\"ABGBanBenShu\",\"ABGMrBill\",\"ABGGuRenTongXin\",\"ABGHuJiaoWangGuan\",\"ABGATian\",\"ABGHeyBox\",\"ABGShenJingGe\",\"ABGMiao\",\"ABGQiYou\",\"ABGUU\",\"ABGXunYou\",\"ABGLeiGod\",\"ABGLevelCap\",\"ABGGamerSky\",\"ABGQingBaoJu\",\"ABGVGN\",\"ABGHuYaZhuBo\",\"ABGHuYaGuanZhong\",\"ABDDouYin\",\"ABGAMD\",\"ABGROG\",\"ABGSteelSeries\",\"ABGFoZhu\",\"ABGHuoShan\",\"ABGLangRen\",\"ABGYingYou\",\"ABGJiuCi\",\"ABGXiaoSong\",\"ABGFeiDie\",\"ABGXiaoSheng\",\"ABGChinaJoy\"),HeadAccessoryScope=(\"HONONE\",\"HOGoatHorn\",\"HOBullHorn\",\"HORhinoHorn\",\"HOUFO\",\"HONoteBoard\",\"HORocket\",\"HOSatellite\",\"HOLightBulb\",\"HOSteelTarget\",\"HOUnicorn\",\"HOBearEarABlue\",\"HOBearEarAPink\"),VehicleScope=)",
+        "OwnedQuota": "20",
+        "bIsBot": "True",
+        "RadarID": "11001001",
+        "VehicleID": "6002001",
+        "RadarClass": "/Game/Blueprints/Radars/HeatDetector/PSXBaseHeatDetector_BP.PSXBaseHeatDetector_BP_C",
+        "VehicleClass": "/Game/Blueprints/EMU/PB_BurstVehicle_BP.PB_BurstVehicle_BP_C",
+        "CharacterClass": "/Game/Gameplay/Character/PBCharacter_BP_Assassin.PBCharacter_BP_Assassin_C",
+        "DefaultConfig": "/Game/GameData/DefalutData/Characters/EarlyAccess/DA_CharacterDefault_SPIKE_EA_AI.DA_CharacterDefault_SPIKE_EA_AI"
+      },
+      "AI_FIXER": {
+        "CustomScope": "(WeaponScope=(\"FIXER_GSW-SG\",\"FIXER_GSW-SMG\",\"FIXER_GSW-PCC\",\"FIXER_GSW-CARKIT\",\"FIXER_GSW-CDP\",\"FIXER_GSW-FOP\",\"FIXER_GSW-IDW\",\"FIXER_RU-APS\",\"FIXER_GSW-PSR-C\",\"FIXER_RU-SAIGA12\"),PodScope=(\"FIXER_TAC-IMPLUSE\",\"FIXER_TAC-EMP\",\"FIXER_TAC-MED\",\"FIXER_ATK-HE\"),MeleeWeaponScope=(\"MELEE-KNIFE\"),MobilityScope=(\"FIXER_FCM-BOOST\",\"FIXER_FCM-GRAPPLE\",\"FIXER_FCM-BRAKE\",\"FIXER_FCM-DASH\"),SpaceSuitSkinScope=(\"FIXER_ORIGINAL\",\"FIXER_TIGER\",\"FIXER_RESCUE\"),ArmBadgeScope=(\"ABGDocDefault\",\"ABGNSFW01\",\"ABGNoEntry\",\"ABGNoShow\",\"ABGOldMemory\",\"ABGNoSignal\",\"ABGForerunner\",\"ABGNSFW02\",\"ABGAnnihilator\",\"ABGHighLander\",\"ABGMeteorites\",\"ABGElectricShock\",\"ABGSenpai\",\"ABGNanShanOrbitalDfense\",\"ABGKOI\",\"ABGNightWatch\",\"ABGPioneerX\",\"ABGTiger\",\"ABGSpaceKitty\",\"ABGBanBenShu\",\"ABGMrBill\",\"ABGGuRenTongXin\",\"ABGHuJiaoWangGuan\",\"ABGATian\",\"ABGHeyBox\",\"ABGShenJingGe\",\"ABGMiao\",\"ABGQiYou\",\"ABGUU\",\"ABGXunYou\",\"ABGLeiGod\",\"ABGLevelCap\",\"ABGGamerSky\",\"ABGQingBaoJu\",\"ABGVGN\",\"ABGHuYaZhuBo\",\"ABGHuYaGuanZhong\",\"ABDDouYin\",\"ABGAMD\",\"ABGROG\",\"ABGSteelSeries\",\"ABGFoZhu\",\"ABGHuoShan\",\"ABGLangRen\",\"ABGYingYou\",\"ABGJiuCi\",\"ABGXiaoSong\",\"ABGFeiDie\",\"ABGLeiLei\",\"ABGXiaoSheng\",\"ABGChinaJoy\"),HeadAccessoryScope=(\"HONONE\",\"HOGoatHorn\",\"HOBullHorn\",\"HORhinoHorn\",\"HOUFO\",\"HONoteBoard\",\"HORocket\",\"HOSatellite\",\"HOLightBulb\",\"HOSteelTarget\",\"HOUnicorn\",\"HOTigerHatYaoYi\",\"HOBearEarABlue\",\"HOBearEarAPink\"),VehicleScope=)",
+        "OwnedQuota": "20",
+        "bIsBot": "True",
+        "RadarID": "11001001",
+        "VehicleID": "6002001",
+        "RadarClass": "/Game/Blueprints/Radars/HeatDetector/PSXBaseHeatDetector_BP.PSXBaseHeatDetector_BP_C",
+        "VehicleClass": "/Game/Blueprints/EMU/PB_BurstVehicle_BP.PB_BurstVehicle_BP_C",
+        "CharacterClass": "/Game/Gameplay/Character/PBCharacter_BP_Medic.PBCharacter_BP_Medic_C",
+        "DefaultConfig": "/Game/GameData/DefalutData/Characters/EarlyAccess/DA_CharacterDefault_DOC_EA.DA_CharacterDefault_DOC_EA"
+      }
+    }
+  }
+]

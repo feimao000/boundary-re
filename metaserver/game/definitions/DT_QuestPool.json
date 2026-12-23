@@ -1,0 +1,57 @@
+[
+  {
+    "Type": "DataTable",
+    "Name": "DT_QuestPool",
+    "Class": "UScriptClass'DataTable'",
+    "Properties": {
+      "RowStruct": {
+        "ObjectName": "ScriptStruct'PBQuestPoolRow'",
+        "ObjectPath": "/Script/ProjectBoundary"
+      }
+    },
+    "Rows": {
+      "PEACE-KILL5": {
+        "Condition": "PEACE"
+      },
+      "FORT-KILL5": {
+        "Condition": "FORT"
+      },
+      "PEACE-DAMAGE200": {
+        "Condition": "PEACE"
+      },
+      "FORT-DAMAGE200": {
+        "Condition": "FORT"
+      },
+      "AKM-KILL10": {
+        "Condition": "RU-AKM"
+      },
+      "TP82-KILL5": {
+        "Condition": "RU-TP82"
+      },
+      "AKM-DAMAGE750": {
+        "Condition": "RU-AKM"
+      },
+      "CDP-DAMAGE350": {
+        "Condition": "GSW-CDP"
+      },
+      "HE-KILL5": {
+        "Condition": "ATK-HE"
+      },
+      "BFG-KILL5": {
+        "Condition": "ATK-BFG"
+      },
+      "HE-DMG150": {
+        "Condition": "ATK-HE"
+      },
+      "BFG-DMG150": {
+        "Condition": "ATK-BFG"
+      },
+      "KNIFE-KILL5": {
+        "Condition": "MELEE-KNIFE"
+      },
+      "GAME_PLAY2": {
+        "Condition": "None"
+      }
+    }
+  }
+]

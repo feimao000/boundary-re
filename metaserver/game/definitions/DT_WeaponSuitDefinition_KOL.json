@@ -1,0 +1,267 @@
+[
+  {
+    "Type": "DataTable",
+    "Name": "DT_WeaponSuitDefinition_KOL",
+    "Class": "UScriptClass'DataTable'",
+    "Properties": {
+      "RowStruct": {
+        "ObjectName": "ScriptStruct'PBWeaponSuiteDefinitionRow'",
+        "ObjectPath": "/Script/ProjectBoundary"
+      }
+    },
+    "Rows": {
+      "SkinAROriginal": {
+        "PartSlotAndIDMap": "()",
+        "PartSlotAndSkinIDMap": "((Muzzle, \"PartOri\"),(Barrel, \"PartOri\"),(HandGuard, \"PartOri\"),(Receiver_Upper, \"PartOri\"),(Grip, \"PartOri\"),(Sight_Optical, \"PartOri\"),(Pointer, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PartOri\"),(Stock, \"PartOri\"),(ReceiverMain, \"PartOri\"))",
+        "WeaponOrnamentId": "None",
+        "CrossHairId": "None",
+        "WeaponSuitPaintingIDArray": "(\"GSW-AR_Original_PTOriginal\",\"GSW-AR_Original_PTUrbanGrey\",\"GSW-AR_Original_PTODGreen\",\"GSW-AR_Original_PTDigitalTriangle\",\"GSW-AR_Original_PTPrism\",\"GSW-AR_Original_PTDartFrogBlue\",\"GSW-AR_Original_PTDartFrogRed\",\"GSW-AR_Original_PTForgedCarbonBlue\",\"GSW-AR_Original_PTForgedCarbonPink\",\"GSW-AR_Original_PTElectroRed\",\"GSW-AR_Original_PTBPOrange\",\"GSW-AR_Original_PTMetalCopper\",\"GSW-AR_Original_PTMetalSilver\",\"GSW-AR_Original_PTMetalGold\",\"GSW-AR_Original_PTGalaxyWP\")"
+      },
+      "SkinDMROriginal": {
+        "PartSlotAndIDMap": "()",
+        "PartSlotAndSkinIDMap": "((Muzzle, \"PartOri\"),(Barrel, \"PartOri\"),(HandGuard, \"PartOri\"),(Receiver_Upper, \"PartOri\"),(Grip, \"PartOri\"),(Sight_Optical, \"PartOri\"),(Pointer, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PartOri\"),(Stock, \"PartOri\"),(ReceiverMain, \"PartOri\"))",
+        "WeaponOrnamentId": "None",
+        "CrossHairId": "None",
+        "WeaponSuitPaintingIDArray": "(\"GSW-DMR_Original_PTOriginal\",\"GSW-DMR_Original_PTUrbanGrey\",\"GSW-DMR_Original_PTODGreen\",\"GSW-DMR_Original_PTDigitalTriangle\",\"GSW-DMR_Original_PTPrism\",\"GSW-DMR_Original_PTDartFrogBlue\",\"GSW-DMR_Original_PTDartFrogRed\",\"GSW-DMR_Original_PTForgedCarbonBlue\",\"GSW-DMR_Original_PTForgedCarbonPink\",\"GSW-DMR_Original_PTElectroRed\",\"GSW-DMR_Original_PTBPOrange\",\"GSW-DMR_Original_PTMetalCopper\",\"GSW-DMR_Original_PTMetalSilver\",\"GSW-DMR_Original_PTMetalGold\",\"GSW-DMR_Original_PTGalaxyWP\")"
+      },
+      "SkinDMRMACAR": {
+        "PartSlotAndIDMap": "((Muzzle, \"GSW-DMR_MZL-STD\"),(Barrel, \"GSW-DMR_BRL-DMR-HEAVY\"),(HandGuard, \"GSW-DMR_HGD-STD\"),(Receiver_Upper, \"GSW-DMR_FRM-SEMI\"),(Grip, \"GSW-DMR_GRP-GSW-STD\"),(Sight_Optical, \"GSW-DMR_SGT-ACOG-4X\"),(Pointer, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"GSW-DMR_MAG-DMR-EXT\"),(Stock, \"\"),(ReceiverMain, \"5001002\"))",
+        "PartSlotAndSkinIDMap": "((Muzzle, \"\"),(Barrel, \"DMRMACARBRL\"),(HandGuard, \"\"),(Receiver_Upper, \"\"),(Grip, \"DMRMACARGRP\"),(Sight_Optical, \"\"),(Pointer, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"DMRMACARMAG\"),(Stock, \"\"),(ReceiverMain, \"DMRMACARRCVR\"))",
+        "WeaponOrnamentId": "None",
+        "CrossHairId": "None",
+        "WeaponSuitPaintingIDArray": "(\"SkinDMRMACAR_PTMacaron\")"
+      },
+      "SkinIDWOriginal": {
+        "PartSlotAndIDMap": "()",
+        "PartSlotAndSkinIDMap": "((Muzzle, \"PartOri\"),(Barrel, \"PartOri\"),(HandGuard, \"\"),(Receiver_Upper, \"PartOri\"),(Grip, \"PartOri\"),(Sight_Optical, \"PartOri\"),(Pointer, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PartOri\"),(Stock, \"PartOri\"),(ReceiverMain, \"PartOri\"))",
+        "WeaponOrnamentId": "None",
+        "CrossHairId": "None",
+        "WeaponSuitPaintingIDArray": "(\"GSW-IDW_Original_PTOriginal\",\"GSW-IDW_Original_PTUrbanGrey\",\"GSW-IDW_Original_PTODGreen\",\"GSW-IDW_Original_PTDigitalTriangle\",\"GSW-IDW_Original_PTPrism\",\"GSW-IDW_Original_PTDartFrogBlue\",\"GSW-IDW_Original_PTDartFrogRed\",\"GSW-IDW_Original_PTForgedCarbonBlue\",\"GSW-IDW_Original_PTForgedCarbonPink\",\"GSW-IDW_Original_PTElectroRed\",\"GSW-IDW_Original_PTBPOrange\",\"GSW-IDW_Original_PTMetalCopper\",\"GSW-IDW_Original_PTMetalSilver\",\"GSW-IDW_Original_PTMetalGold\",\"GSW-IDW_Original_PTGalaxyWP\")"
+      },
+      "SkinIDWAkira": {
+        "PartSlotAndIDMap": "((Muzzle, \"GSW-IDW_MZL-SUPPRESSOR\"),(Barrel, \"\"),(HandGuard, \"\"),(Receiver_Upper, \"GSW-IDW_FRM-FULLAUTO\"),(Grip, \"GSW-IDW_GRP-GSW-STD\"),(Sight_Optical, \"GSW-IDW_SGT-IRON-FI\"),(Pointer, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"GSW-IDW_MAG-IDW-25RDS\"),(Stock, \"\"),(ReceiverMain, \"5001003\"))",
+        "PartSlotAndSkinIDMap": "((Muzzle, \"IDWAkiraMZL\"),(Barrel, \"\"),(HandGuard, \"\"),(Receiver_Upper, \"\"),(Grip, \"IDWAkiraGRP\"),(Sight_Optical, \"\"),(Pointer, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"IDWAkiraMAG\"),(Stock, \"\"),(ReceiverMain, \"IDWAkiraRCVR\"))",
+        "WeaponOrnamentId": "None",
+        "CrossHairId": "None",
+        "WeaponSuitPaintingIDArray": "(\"SkinIDWAkira_PTAkira\")"
+      },
+      "SkinSMGOriginal": {
+        "PartSlotAndIDMap": "()",
+        "PartSlotAndSkinIDMap": "((Muzzle, \"PartOri\"),(Barrel, \"PartOri\"),(HandGuard, \"\"),(Receiver_Upper, \"PartOri\"),(Grip, \"PartOri\"),(Sight_Optical, \"PartOri\"),(Pointer, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PartOri\"),(Stock, \"PartOri\"),(ReceiverMain, \"PartOri\"))",
+        "WeaponOrnamentId": "None",
+        "CrossHairId": "None",
+        "WeaponSuitPaintingIDArray": "(\"GSW-SMG_Original_PTOriginal\",\"GSW-SMG_Original_PTUrbanGrey\",\"GSW-SMG_Original_PTODGreen\",\"GSW-SMG_Original_PTDigitalTriangle\",\"GSW-SMG_Original_PTPrism\",\"GSW-SMG_Original_PTDartFrogBlue\",\"GSW-SMG_Original_PTDartFrogRed\",\"GSW-SMG_Original_PTForgedCarbonBlue\",\"GSW-SMG_Original_PTForgedCarbonPink\",\"GSW-SMG_Original_PTElectroRed\",\"GSW-SMG_Original_PTBPOrange\",\"GSW-SMG_Original_PTMetalCopper\",\"GSW-SMG_Original_PTMetalSilver\",\"GSW-SMG_Original_PTMetalGold\",\"GSW-SMG_Original_PTGalaxyWP\")"
+      },
+      "SkinSMGMACAR": {
+        "PartSlotAndIDMap": "((Muzzle, \"GSW-SMG_MZL-STD\"),(Barrel, \"GSW-SMG_BRL-SMG-STD\"),(HandGuard, \"\"),(Receiver_Upper, \"GSW-SMG_FRM-FULLAUTO\"),(Grip, \"GSW-SMG_GRP-GSW-STD\"),(Sight_Optical, \"GSW-SMG_SGT-IRON-SMG\"),(Pointer, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"GSW-SMG_MAG-SMG-STD\"),(Stock, \"\"),(ReceiverMain, \"5001004\"))",
+        "PartSlotAndSkinIDMap": "((Muzzle, \"\"),(Barrel, \"SMGMACARBRL\"),(HandGuard, \"\"),(Receiver_Upper, \"\"),(Grip, \"SMGMACARGRP\"),(Sight_Optical, \"\"),(Pointer, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"SMGMACARMAG\"),(Stock, \"\"),(ReceiverMain, \"SMGMACARRCVR\"))",
+        "WeaponOrnamentId": "None",
+        "CrossHairId": "None",
+        "WeaponSuitPaintingIDArray": "(\"SkinSMGMACAR_PTMacaron\")"
+      },
+      "SkinSMGTiger": {
+        "PartSlotAndIDMap": "((Muzzle, \"GSW-SMG_MZL-BRAKE\"),(Barrel, \"GSW-SMG_BRL-SMG-STD\"),(HandGuard, \"\"),(Receiver_Upper, \"GSW-SMG_FRM-FULLAUTO\"),(Grip, \"GSW-SMG_GRP-GSW-STD\"),(Sight_Optical, \"GSW-SMG_SGT-IRON-SMG\"),(Pointer, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"GSW-SMG_MAG-SMG-STD\"),(Stock, \"\"),(ReceiverMain, \"5001004\"))",
+        "PartSlotAndSkinIDMap": "((Muzzle, \"SMGTigerMZL\"),(Barrel, \"SMGTigerBRL\"),(HandGuard, \"\"),(Receiver_Upper, \"\"),(Grip, \"SMGTigerGRP\"),(Sight_Optical, \"\"),(Pointer, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"SMGTigerMAG\"),(Stock, \"\"),(ReceiverMain, \"SMGTigerRCVR\"))",
+        "WeaponOrnamentId": "None",
+        "CrossHairId": "None",
+        "WeaponSuitPaintingIDArray": "(\"SkinSMGTiger_PTTiger\")"
+      },
+      "SkinSGOriginal": {
+        "PartSlotAndIDMap": "()",
+        "PartSlotAndSkinIDMap": "((Muzzle, \"PartOri\"),(Barrel, \"PartOri\"),(HandGuard, \"\"),(Receiver_Upper, \"PartOri\"),(Grip, \"PartOri\"),(Sight_Optical, \"PartOri\"),(Pointer, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PartOri\"),(Stock, \"PartOri\"),(ReceiverMain, \"PartOri\"))",
+        "WeaponOrnamentId": "None",
+        "CrossHairId": "None",
+        "WeaponSuitPaintingIDArray": "(\"GSW-SG_Original_PTOriginal\",\"GSW-SG_Original_PTUrbanGrey\",\"GSW-SG_Original_PTODGreen\",\"GSW-SG_Original_PTDigitalTriangle\",\"GSW-SG_Original_PTPrism\",\"GSW-SG_Original_PTDartFrogBlue\",\"GSW-SG_Original_PTDartFrogRed\",\"GSW-SG_Original_PTForgedCarbonBlue\",\"GSW-SG_Original_PTForgedCarbonPink\",\"GSW-SG_Original_PTElectroRed\",\"GSW-SG_Original_PTBPOrange\",\"GSW-SG_Original_PTMetalCopper\",\"GSW-SG_Original_PTMetalSilver\",\"GSW-SG_Original_PTMetalGold\",\"GSW-SG_Original_PTGalaxyWP\")"
+      },
+      "SkinSGMACAR": {
+        "PartSlotAndIDMap": "((Muzzle, \"GSW-SG_MZL-SUPPRESSOR-H\"),(Barrel, \"GSW-SG_BRL-SG-LONG\"),(HandGuard, \"\"),(Receiver_Upper, \"GSW-SG_FRM-SEMI\"),(Grip, \"GSW-SG_GRP-GSW-STD\"),(Sight_Optical, \"GSW-SG_SGT-IRON-FI-MID\"),(Pointer, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"GSW-SG_MAG-SG-STD\"),(Stock, \"\"),(ReceiverMain, \"5001005\"))",
+        "PartSlotAndSkinIDMap": "((Muzzle, \"\"),(Barrel, \"SGMACARBRL\"),(HandGuard, \"\"),(Receiver_Upper, \"\"),(Grip, \"SGMACARGRP\"),(Sight_Optical, \"PartOri\"),(Pointer, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"SGMACARMAG\"),(Stock, \"\"),(ReceiverMain, \"SGMACARRCVR\"))",
+        "WeaponOrnamentId": "None",
+        "CrossHairId": "None",
+        "WeaponSuitPaintingIDArray": "(\"SkinSGMACAR_PTMacaron\")"
+      },
+      "SkinMGOriginal": {
+        "PartSlotAndIDMap": "()",
+        "PartSlotAndSkinIDMap": "((Muzzle, \"PartOri\"),(Barrel, \"PartOri\"),(HandGuard, \"\"),(Receiver_Upper, \"PartOri\"),(Grip, \"PartOri\"),(Sight_Optical, \"PartOri\"),(Pointer, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PartOri\"),(Stock, \"PartOri\"),(ReceiverMain, \"PartOri\"))",
+        "WeaponOrnamentId": "None",
+        "CrossHairId": "None",
+        "WeaponSuitPaintingIDArray": "(\"GSW-MG_Original_PTOriginal\",\"GSW-MG_Original_PTUrbanGrey\",\"GSW-MG_Original_PTODGreen\",\"GSW-MG_Original_PTDigitalTriangle\",\"GSW-MG_Original_PTPrism\",\"GSW-MG_Original_PTDartFrogBlue\",\"GSW-MG_Original_PTDartFrogRed\",\"GSW-MG_Original_PTForgedCarbonBlue\",\"GSW-MG_Original_PTForgedCarbonPink\",\"GSW-MG_Original_PTElectroRed\",\"GSW-MG_Original_PTBPOrange\",\"GSW-MG_Original_PTMetalCopper\",\"GSW-MG_Original_PTMetalSilver\",\"GSW-MG_Original_PTMetalGold\",\"GSW-MG_Original_PTGalaxyWP\")"
+      },
+      "SkinMGBG": {
+        "PartSlotAndIDMap": "((Muzzle, \"GSW-MG_MZL-STD-H\"),(Barrel, \"GSW-MG_BRL-MG-HEAVY\"),(HandGuard, \"\"),(Receiver_Upper, \"GSW-MG_FRM-FULLAUTO\"),(Grip, \"GSW-MG_GRP-GSW-STD\"),(Sight_Optical, \"GSW-MG_SGT-HOLO-OPENWIDE\"),(Pointer, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"GSW-MG_MAG-MG-60RDS\"),(Stock, \"\"),(ReceiverMain, \"5001006\"))",
+        "PartSlotAndSkinIDMap": "((Muzzle, \"\"),(Barrel, \"MGBGBRL\"),(HandGuard, \"\"),(Receiver_Upper, \"\"),(Grip, \"MGBGGRP\"),(Sight_Optical, \"PartOri\"),(Pointer, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"MGBGMAG\"),(Stock, \"\"),(ReceiverMain, \"MGBGRCVR\"))",
+        "WeaponOrnamentId": "None",
+        "CrossHairId": "None",
+        "WeaponSuitPaintingIDArray": "(\"SkinMGBG_PTBG\")"
+      },
+      "SkinMGTiger": {
+        "PartSlotAndIDMap": "((Muzzle, \"GSW-MG_MZL-BRAKE-H\"),(Barrel, \"GSW-MG_BRL-MG-STD\"),(HandGuard, \"\"),(Receiver_Upper, \"GSW-MG_FRM-FULLAUTO\"),(Grip, \"GSW-MG_GRP-GSW-STD\"),(Sight_Optical, \"GSW-MG_SGT-HOLO-OPENWIDE\"),(Pointer, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"GSW-MG_MAG-MG-60RDS\"),(Stock, \"\"),(ReceiverMain, \"5001006\"))",
+        "PartSlotAndSkinIDMap": "((Muzzle, \"MGTigerMZL\"),(Barrel, \"MGTigerBRL\"),(HandGuard, \"\"),(Receiver_Upper, \"PartOri\"),(Grip, \"MGTigerGRP\"),(Sight_Optical, \"MGTigerSGT\"),(Pointer, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"MGTigerMAG\"),(Stock, \"\"),(ReceiverMain, \"MGTigerRCVR\"))",
+        "WeaponOrnamentId": "None",
+        "CrossHairId": "None",
+        "WeaponSuitPaintingIDArray": "(\"SkinMGTiger_PTTiger\")"
+      },
+      "SkinPSRCOriginal": {
+        "PartSlotAndIDMap": "()",
+        "PartSlotAndSkinIDMap": "((Muzzle, \"PartOri\"),(Barrel, \"PartOri\"),(HandGuard, \"PartOri\"),(Receiver_Upper, \"PartOri\"),(Grip, \"PartOri\"),(Sight_Optical, \"PartOri\"),(Pointer, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PartOri\"),(Stock, \"PartOri\"),(ReceiverMain, \"PartOri\"))",
+        "WeaponOrnamentId": "None",
+        "CrossHairId": "None",
+        "WeaponSuitPaintingIDArray": "(\"GSW-PSR-C_Original_PTOriginal\",\"GSW-PSR-C_Original_PTUrbanGrey\",\"GSW-PSR-C_Original_PTODGreen\",\"GSW-PSR-C_Original_PTDigitalTriangle\",\"GSW-PSR-C_Original_PTPrism\",\"GSW-PSR-C_Original_PTDartFrogBlue\",\"GSW-PSR-C_Original_PTDartFrogRed\",\"GSW-PSR-C_Original_PTForgedCarbonBlue\",\"GSW-PSR-C_Original_PTForgedCarbonPink\",\"GSW-PSR-C_Original_PTElectroRed\",\"GSW-PSR-C_Original_PTBPOrange\",\"GSW-PSR-C_Original_PTMetalCopper\",\"GSW-PSR-C_Original_PTMetalSilver\",\"GSW-PSR-C_Original_PTMetalGold\",\"GSW-PSR-C_Original_PTGalaxyWP\")"
+      },
+      "SkinFOPOriginal": {
+        "PartSlotAndIDMap": "()",
+        "PartSlotAndSkinIDMap": "((Muzzle, \"PartOri\"),(Barrel, \"PartOri\"),(HandGuard, \"\"),(Receiver_Upper, \"PartOri\"),(Grip, \"PartOri\"),(Sight_Optical, \"PartOri\"),(Pointer, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PartOri\"),(Stock, \"PartOri\"),(ReceiverMain, \"PartOri\"))",
+        "WeaponOrnamentId": "None",
+        "CrossHairId": "None",
+        "WeaponSuitPaintingIDArray": "(\"GSW-FOP_Original_PTOriginal\",\"GSW-FOP_Original_PTUrbanGrey\",\"GSW-FOP_Original_PTODGreen\",\"GSW-FOP_Original_PTDigitalTriangle\",\"GSW-FOP_Original_PTPrism\",\"GSW-FOP_Original_PTDartFrogBlue\",\"GSW-FOP_Original_PTDartFrogRed\",\"GSW-FOP_Original_PTForgedCarbonBlue\",\"GSW-FOP_Original_PTForgedCarbonPink\",\"GSW-FOP_Original_PTElectroRed\",\"GSW-FOP_Original_PTBPOrange\",\"GSW-FOP_Original_PTMetalCopper\",\"GSW-FOP_Original_PTMetalSilver\",\"GSW-FOP_Original_PTMetalGold\",\"GSW-FOP_Original_PTGalaxyWP\")"
+      },
+      "SkinCDPOriginal": {
+        "PartSlotAndIDMap": "()",
+        "PartSlotAndSkinIDMap": "((Muzzle, \"PartOri\"),(Barrel, \"PartOri\"),(HandGuard, \"\"),(Receiver_Upper, \"PartOri\"),(Grip, \"PartOri\"),(Sight_Optical, \"PartOri\"),(Pointer, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PartOri\"),(Stock, \"PartOri\"),(ReceiverMain, \"PartOri\"))",
+        "WeaponOrnamentId": "None",
+        "CrossHairId": "None",
+        "WeaponSuitPaintingIDArray": "(\"GSW-CDP_Original_PTOriginal\",\"GSW-CDP_Original_PTUrbanGrey\",\"GSW-CDP_Original_PTODGreen\",\"GSW-CDP_Original_PTDigitalTriangle\",\"GSW-CDP_Original_PTPrism\",\"GSW-CDP_Original_PTDartFrogBlue\",\"GSW-CDP_Original_PTDartFrogRed\",\"GSW-CDP_Original_PTForgedCarbonBlue\",\"GSW-CDP_Original_PTForgedCarbonPink\",\"GSW-CDP_Original_PTElectroRed\",\"GSW-CDP_Original_PTBPOrange\",\"GSW-CDP_Original_PTMetalCopper\",\"GSW-CDP_Original_PTMetalSilver\",\"GSW-CDP_Original_PTMetalGold\",\"GSW-CDP_Original_PTGalaxyWP\")"
+      },
+      "SkinCarkitOriginal": {
+        "PartSlotAndIDMap": "()",
+        "PartSlotAndSkinIDMap": "((Muzzle, \"PartOri\"),(Barrel, \"PartOri\"),(HandGuard, \"\"),(Receiver_Upper, \"PartOri\"),(Grip, \"PartOri\"),(Sight_Optical, \"PartOri\"),(Pointer, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PartOri\"),(Stock, \"PartOri\"),(ReceiverMain, \"PartOri\"))",
+        "WeaponOrnamentId": "None",
+        "CrossHairId": "None",
+        "WeaponSuitPaintingIDArray": "(\"GSW-CARKIT_Original_PTOriginal\",\"GSW-CARKIT_Original_PTUrbanGrey\",\"GSW-CARKIT_Original_PTODGreen\",\"GSW-CARKIT_Original_PTDigitalTriangle\",\"GSW-CARKIT_Original_PTPrism\",\"GSW-CARKIT_Original_PTDartFrogBlue\",\"GSW-CARKIT_Original_PTDartFrogRed\",\"GSW-CARKIT_Original_PTForgedCarbonBlue\",\"GSW-CARKIT_Original_PTForgedCarbonPink\",\"GSW-CARKIT_Original_PTElectroRed\",\"GSW-CARKIT_Original_PTBPOrange\",\"GSW-CARKIT_Original_PTMetalCopper\",\"GSW-CARKIT_Original_PTMetalSilver\",\"GSW-CARKIT_Original_PTMetalGold\",\"GSW-CARKIT_Original_PTGalaxyWP\")"
+      },
+      "SkinAKMOriginal": {
+        "PartSlotAndIDMap": "()",
+        "PartSlotAndSkinIDMap": "((Muzzle, \"PartOri\"),(Barrel, \"PartOri\"),(HandGuard, \"\"),(Receiver_Upper, \"PartOri\"),(Grip, \"PartOri\"),(Sight_Optical, \"PartOri\"),(Pointer, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PartOri\"),(Stock, \"PartOri\"),(ReceiverMain, \"PartOri\"))",
+        "WeaponOrnamentId": "None",
+        "CrossHairId": "None",
+        "WeaponSuitPaintingIDArray": "(\"RU-AKM_Original_PTOriginal\",\"RU-AKM_Original_PTUrbanGrey\",\"RU-AKM_Original_PTODGreen\",\"RU-AKM_Original_PTDigitalTriangle\",\"RU-AKM_Original_PTPrism\",\"RU-AKM_Original_PTDartFrogBlue\",\"RU-AKM_Original_PTDartFrogRed\",\"RU-AKM_Original_PTForgedCarbonBlue\",\"RU-AKM_Original_PTForgedCarbonPink\",\"RU-AKM_Original_PTElectroRed\",\"RU-AKM_Original_PTBPOrange\",\"RU-AKM_Original_PTMetalCopper\",\"RU-AKM_Original_PTMetalSilver\",\"RU-AKM_Original_PTMetalGold\",\"RU-AKM_Original_PTGalaxyWP\")"
+      },
+      "SkinAKMTiger": {
+        "PartSlotAndIDMap": "((Muzzle, \"RU-AKM_MZL-BRAKE\"),(Barrel, \"RU-AKM_BRL-AK-LONG\"),(HandGuard, \"\"),(Receiver_Upper, \"RU-AKM_FRM-FULLAUTO\"),(Grip, \"RU-AKM_GRP-AK-STD\"),(Sight_Optical, \"RU-AKM_SGT-IRON-AK\"),(Pointer, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"RU-AKM_MAG-AK-STD\"),(Stock, \"RU-AKM_STK-AK-LIGHT\"),(ReceiverMain, \"5001011\"))",
+        "PartSlotAndSkinIDMap": "((Muzzle, \"AKMTigerMZL\"),(Barrel, \"AKMTigerBRL\"),(HandGuard, \"\"),(Receiver_Upper, \"\"),(Grip, \"AKMTigerGRP\"),(Sight_Optical, \"\"),(Pointer, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"AKMTigerMAG\"),(Stock, \"AKMTigerSTK\"),(ReceiverMain, \"AKMTigerRCVR\"))",
+        "WeaponOrnamentId": "WO-PEACEDOLL",
+        "CrossHairId": "None",
+        "WeaponSuitPaintingIDArray": "(\"SkinAKMTiger_PTTiger\")"
+      },
+      "SkinAKMBG": {
+        "PartSlotAndIDMap": "((Muzzle, \"RU-AKM_MZL-STD\"),(Barrel, \"RU-AKM_BRL-AK-LONG\"),(HandGuard, \"\"),(Receiver_Upper, \"RU-AKM_FRM-FULLAUTO\"),(Grip, \"RU-AKM_GRP-AK-STD\"),(Sight_Optical, \"RU-AKM_SGT-IRON-AK\"),(Pointer, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"RU-AKM_MAG-AK-STD\"),(Stock, \"RU-AKM_STK-AK-LIGHT\"),(ReceiverMain, \"5001011\"))",
+        "PartSlotAndSkinIDMap": "((Muzzle, \"AKMBGMZL\"),(Barrel, \"AKMBGBRL\"),(HandGuard, \"\"),(Receiver_Upper, \"\"),(Grip, \"AKMBGGRP\"),(Sight_Optical, \"\"),(Pointer, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"AKMBGMAG\"),(Stock, \"AKMBGSTK\"),(ReceiverMain, \"AKMBGRCVR\"))",
+        "WeaponOrnamentId": "None",
+        "CrossHairId": "None",
+        "WeaponSuitPaintingIDArray": "(\"SkinAKMBG_PTBG\")"
+      },
+      "SkinKP9Original": {
+        "PartSlotAndIDMap": "()",
+        "PartSlotAndSkinIDMap": "((Muzzle, \"PartOri\"),(Barrel, \"PartOri\"),(HandGuard, \"\"),(Receiver_Upper, \"PartOri\"),(Grip, \"PartOri\"),(Sight_Optical, \"PartOri\"),(Pointer, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PartOri\"),(Stock, \"PartOri\"),(ReceiverMain, \"PartOri\"))",
+        "WeaponOrnamentId": "None",
+        "CrossHairId": "None",
+        "WeaponSuitPaintingIDArray": "(\"RU-KP9_Original_PTOriginal\",\"RU-KP9_Original_PTUrbanGrey\",\"RU-KP9_Original_PTODGreen\",\"RU-KP9_Original_PTDigitalTriangle\",\"RU-KP9_Original_PTPrism\",\"RU-KP9_Original_PTDartFrogBlue\",\"RU-KP9_Original_PTDartFrogRed\",\"RU-KP9_Original_PTForgedCarbonBlue\",\"RU-KP9_Original_PTForgedCarbonPink\",\"RU-KP9_Original_PTElectroRed\",\"RU-KP9_Original_PTBPOrange\",\"RU-KP9_Original_PTMetalCopper\",\"RU-KP9_Original_PTMetalSilver\",\"RU-KP9_Original_PTMetalGold\",\"RU-KP9_Original_PTGalaxyWP\")"
+      },
+      "SkinKP9BG": {
+        "PartSlotAndIDMap": "((Muzzle, \"RU-KP9_MZL-NULL\"),(Barrel, \"RU-KP9_BRL-KP9-LONG\"),(HandGuard, \"\"),(Receiver_Upper, \"RU-KP9_FRM-FULLAUTO\"),(Grip, \"RU-KP9_GRP-KP9-L\"),(Sight_Optical, \"RU-KP9_SGT-IRON-KP9\"),(Pointer, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"RU-KP9_MAG-KP9-STD\"),(Stock, \"RU-KP9_STK-AK-LIGHT\"),(ReceiverMain, \"5001015\"))",
+        "PartSlotAndSkinIDMap": "((Muzzle, \"KP9BGMZL\"),(Barrel, \"KP9BGBRL\"),(HandGuard, \"\"),(Receiver_Upper, \"PartOri\"),(Grip, \"KP9BGGRP\"),(Sight_Optical, \"KP9BGSGT\"),(Pointer, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"KP9BGMAG\"),(Stock, \"KP9BGSTK\"),(ReceiverMain, \"KP9BGRCVR\"))",
+        "WeaponOrnamentId": "None",
+        "CrossHairId": "None",
+        "WeaponSuitPaintingIDArray": "(\"SkinKP9BG_PTBG\")"
+      },
+      "SkinAPSOriginal": {
+        "PartSlotAndIDMap": "()",
+        "PartSlotAndSkinIDMap": "((Muzzle, \"PartOri\"),(Barrel, \"PartOri\"),(HandGuard, \"\"),(Receiver_Upper, \"PartOri\"),(Grip, \"PartOri\"),(Sight_Optical, \"PartOri\"),(Pointer, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PartOri\"),(Stock, \"PartOri\"),(ReceiverMain, \"PartOri\"))",
+        "WeaponOrnamentId": "None",
+        "CrossHairId": "None",
+        "WeaponSuitPaintingIDArray": "(\"RU-APS_Original_PTOriginal\",\"RU-APS_Original_PTUrbanGrey\",\"RU-APS_Original_PTODGreen\",\"RU-APS_Original_PTDigitalTriangle\",\"RU-APS_Original_PTPrism\",\"RU-APS_Original_PTDartFrogBlue\",\"RU-APS_Original_PTDartFrogRed\",\"RU-APS_Original_PTForgedCarbonBlue\",\"RU-APS_Original_PTForgedCarbonPink\",\"RU-APS_Original_PTElectroRed\",\"RU-APS_Original_PTBPOrange\",\"RU-APS_Original_PTMetalCopper\",\"RU-APS_Original_PTMetalSilver\",\"RU-APS_Original_PTMetalGold\",\"RU-APS_Original_PTGalaxyWP\")"
+      },
+      "SkinTP82Original": {
+        "PartSlotAndIDMap": "()",
+        "PartSlotAndSkinIDMap": "((Muzzle, \"PartOri\"),(Barrel, \"PartOri\"),(HandGuard, \"\"),(Receiver_Upper, \"PartOri\"),(Grip, \"PartOri\"),(Sight_Optical, \"PartOri\"),(Pointer, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PartOri\"),(Stock, \"PartOri\"),(ReceiverMain, \"PartOri\"))",
+        "WeaponOrnamentId": "None",
+        "CrossHairId": "None",
+        "WeaponSuitPaintingIDArray": "(\"RU-TP82_Original_PTOriginal\",\"RU-TP82_Original_PTUrbanGrey\",\"RU-TP82_Original_PTODGreen\",\"RU-TP82_Original_PTDigitalTriangle\",\"RU-TP82_Original_PTPrism\",\"RU-TP82_Original_PTDartFrogBlue\",\"RU-TP82_Original_PTDartFrogRed\",\"RU-TP82_Original_PTForgedCarbonBlue\",\"RU-TP82_Original_PTForgedCarbonPink\",\"RU-TP82_Original_PTElectroRed\",\"RU-TP82_Original_PTBPOrange\",\"RU-TP82_Original_PTMetalCopper\",\"RU-TP82_Original_PTMetalSilver\",\"RU-TP82_Original_PTMetalGold\",\"RU-TP82_Original_PTGalaxyWP\")"
+      },
+      "SkinSVDOriginal": {
+        "PartSlotAndIDMap": "()",
+        "PartSlotAndSkinIDMap": "((Muzzle, \"PartOri\"),(Barrel, \"PartOri\"),(HandGuard, \"\"),(Receiver_Upper, \"PartOri\"),(Grip, \"PartOri\"),(Sight_Optical, \"PartOri\"),(Pointer, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PartOri\"),(Stock, \"PartOri\"),(ReceiverMain, \"PartOri\"))",
+        "WeaponOrnamentId": "None",
+        "CrossHairId": "None",
+        "WeaponSuitPaintingIDArray": "(\"RU-SVD_Original_PTOriginal\",\"RU-SVD_Original_PTUrbanGrey\",\"RU-SVD_Original_PTODGreen\",\"RU-SVD_Original_PTDigitalTriangle\",\"RU-SVD_Original_PTPrism\",\"RU-SVD_Original_PTDartFrogBlue\",\"RU-SVD_Original_PTDartFrogRed\",\"RU-SVD_Original_PTForgedCarbonBlue\",\"RU-SVD_Original_PTForgedCarbonPink\",\"RU-SVD_Original_PTElectroRed\",\"RU-SVD_Original_PTBPOrange\",\"RU-SVD_Original_PTMetalCopper\",\"RU-SVD_Original_PTMetalSilver\",\"RU-SVD_Original_PTMetalGold\",\"RU-SVD_Original_PTGalaxyWP\")"
+      },
+      "SkinSVDBG": {
+        "PartSlotAndIDMap": "((Muzzle, \"RU-SVD_MZL-STD\"),(Barrel, \"RU-SVD_BRL-SVD-STD\"),(HandGuard, \"\"),(Receiver_Upper, \"RU-SVD_FRM-SEMI\"),(Grip, \"RU-SVD_GRP-SVD-STD\"),(Sight_Optical, \"RU-SVD_SGT-ACOG-4X\"),(Pointer, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"RU-SVD_MAG-SVD-STD\"),(Stock, \"RU-SVD_STK-SVD-STD\"),(ReceiverMain, \"5001022\"))",
+        "PartSlotAndSkinIDMap": "((Muzzle, \"\"),(Barrel, \"SVDBGBRL\"),(HandGuard, \"\"),(Receiver_Upper, \"\"),(Grip, \"SVDBGGRP\"),(Sight_Optical, \"\"),(Pointer, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"SVDBGMAG\"),(Stock, \"SVDBGSTK\"),(ReceiverMain, \"SVDBGRCVR\"))",
+        "WeaponOrnamentId": "None",
+        "CrossHairId": "None",
+        "WeaponSuitPaintingIDArray": "(\"SkinSVDBG_PTBG\")"
+      },
+      "SkinSaigaOriginal": {
+        "PartSlotAndIDMap": "()",
+        "PartSlotAndSkinIDMap": "((Muzzle, \"PartOri\"),(Barrel, \"PartOri\"),(HandGuard, \"\"),(Receiver_Upper, \"PartOri\"),(Grip, \"PartOri\"),(Sight_Optical, \"PartOri\"),(Pointer, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PartOri\"),(Stock, \"PartOri\"),(ReceiverMain, \"PartOri\"))",
+        "WeaponOrnamentId": "None",
+        "CrossHairId": "None",
+        "WeaponSuitPaintingIDArray": "(\"RU-SAIGA12_Original_PTOriginal\",\"RU-SAIGA12_Original_PTUrbanGrey\",\"RU-SAIGA12_Original_PTODGreen\",\"RU-SAIGA12_Original_PTDigitalTriangle\",\"RU-SAIGA12_Original_PTPrism\",\"RU-SAIGA12_Original_PTDartFrogBlue\",\"RU-SAIGA12_Original_PTDartFrogRed\",\"RU-SAIGA12_Original_PTForgedCarbonBlue\",\"RU-SAIGA12_Original_PTForgedCarbonPink\",\"RU-SAIGA12_Original_PTElectroRed\",\"RU-SAIGA12_Original_PTBPOrange\",\"RU-SAIGA12_Original_PTMetalCopper\",\"RU-SAIGA12_Original_PTMetalSilver\",\"RU-SAIGA12_Original_PTMetalGold\",\"RU-SAIGA12_Original_PTGalaxyWP\")"
+      },
+      "SkinSaigaBG": {
+        "PartSlotAndIDMap": "((Muzzle, \"RU-SAIGA12_MZL-STD\"),(Barrel, \"RU-SAIGA12_BRL-SAIGA-MID\"),(HandGuard, \"\"),(Receiver_Upper, \"RU-SAIGA12_FRM-SEMI\"),(Grip, \"RU-SAIGA12_GRP-SAIGA-STD\"),(Sight_Optical, \"RU-SAIGA12_SGT-IRON-SAIGA\"),(Pointer, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"RU-SAIGA12_MAG-SAIGA-STD\"),(Stock, \"RU-SAIGA12_STK-SAIGA-STD\"),(ReceiverMain, \"5001023\"))",
+        "PartSlotAndSkinIDMap": "((Muzzle, \"\"),(Barrel, \"SaigaBGBRL\"),(HandGuard, \"\"),(Receiver_Upper, \"PartOri\"),(Grip, \"SaigaBGGRP\"),(Sight_Optical, \"\"),(Pointer, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"SaigaBGMAG\"),(Stock, \"SaigaBGSTK\"),(ReceiverMain, \"SaigaBGRCVR\"))",
+        "WeaponOrnamentId": "None",
+        "CrossHairId": "None",
+        "WeaponSuitPaintingIDArray": "(\"SkinSaigaBG_PTBG\")"
+      },
+      "SkinPTRDOriginal": {
+        "PartSlotAndIDMap": "()",
+        "PartSlotAndSkinIDMap": "((Muzzle, \"PartOri\"),(Barrel, \"PartOri\"),(HandGuard, \"\"),(Receiver_Upper, \"PartOri\"),(Grip, \"PartOri\"),(Sight_Optical, \"PartOri\"),(Pointer, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PartOri\"),(Stock, \"PartOri\"),(ReceiverMain, \"PartOri\"))",
+        "WeaponOrnamentId": "None",
+        "CrossHairId": "None",
+        "WeaponSuitPaintingIDArray": "(\"RU-PTRD_Original_PTOriginal\",\"RU-PTRD_Original_PTUrbanGrey\",\"RU-PTRD_Original_PTODGreen\",\"RU-PTRD_Original_PTDigitalTriangle\",\"RU-PTRD_Original_PTPrism\",\"RU-PTRD_Original_PTDartFrogBlue\",\"RU-PTRD_Original_PTDartFrogRed\",\"RU-PTRD_Original_PTForgedCarbonBlue\",\"RU-PTRD_Original_PTForgedCarbonPink\",\"RU-PTRD_Original_PTElectroRed\",\"RU-PTRD_Original_PTBPOrange\",\"RU-PTRD_Original_PTMetalCopper\",\"RU-PTRD_Original_PTMetalSilver\",\"RU-PTRD_Original_PTMetalGold\",\"RU-PTRD_Original_PTGalaxyWP\")"
+      },
+      "SkinAMROriginal": {
+        "PartSlotAndIDMap": "()",
+        "PartSlotAndSkinIDMap": "((Muzzle, \"PartOri\"),(Barrel, \"PartOri\"),(HandGuard, \"\"),(Receiver_Upper, \"PartOri\"),(Grip, \"PartOri\"),(Sight_Optical, \"PartOri\"),(Pointer, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PartOri\"),(Stock, \"PartOri\"),(ReceiverMain, \"PartOri\"))",
+        "WeaponOrnamentId": "None",
+        "CrossHairId": "None",
+        "WeaponSuitPaintingIDArray": "(\"GSW-AMR_Original_PTOriginal\",\"GSW-AMR_Original_PTUrbanGrey\",\"GSW-AMR_Original_PTODGreen\",\"GSW-AMR_Original_PTDigitalTriangle\",\"GSW-AMR_Original_PTPrism\",\"GSW-AMR_Original_PTDartFrogBlue\",\"GSW-AMR_Original_PTDartFrogRed\",\"GSW-AMR_Original_PTForgedCarbonBlue\",\"GSW-AMR_Original_PTForgedCarbonPink\",\"GSW-AMR_Original_PTElectroRed\",\"GSW-AMR_Original_PTBPOrange\",\"GSW-AMR_Original_PTMetalCopper\",\"GSW-AMR_Original_PTMetalSilver\",\"GSW-AMR_Original_PTMetalGold\",\"GSW-AMR_Original_PTGalaxyWP\")"
+      },
+      "SkinPCCOriginal": {
+        "PartSlotAndIDMap": "()",
+        "PartSlotAndSkinIDMap": "((Muzzle, \"PartOri\"),(Barrel, \"PartOri\"),(HandGuard, \"\"),(Receiver_Upper, \"PartOri\"),(Grip, \"PartOri\"),(Sight_Optical, \"PartOri\"),(Pointer, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PartOri\"),(Stock, \"PartOri\"),(ReceiverMain, \"PartOri\"))",
+        "WeaponOrnamentId": "None",
+        "CrossHairId": "None",
+        "WeaponSuitPaintingIDArray": "(\"GSW-PCC_Original_PTOriginal\",\"GSW-PCC_Original_PTUrbanGrey\",\"GSW-PCC_Original_PTODGreen\",\"GSW-PCC_Original_PTDigitalTriangle\",\"GSW-PCC_Original_PTPrism\",\"GSW-PCC_Original_PTDartFrogBlue\",\"GSW-PCC_Original_PTDartFrogRed\",\"GSW-PCC_Original_PTForgedCarbonBlue\",\"GSW-PCC_Original_PTForgedCarbonPink\",\"GSW-PCC_Original_PTElectroRed\",\"GSW-PCC_Original_PTBPOrange\",\"GSW-PCC_Original_PTMetalCopper\",\"GSW-PCC_Original_PTMetalSilver\",\"GSW-PCC_Original_PTMetalGold\",\"GSW-PCC_Original_PTGalaxyWP\")"
+      },
+      "SkinPSROriginal": {
+        "PartSlotAndIDMap": "()",
+        "PartSlotAndSkinIDMap": "((Muzzle, \"PartOri\"),(Barrel, \"PartOri\"),(HandGuard, \"PartOri\"),(Receiver_Upper, \"PartOri\"),(Grip, \"PartOri\"),(Sight_Optical, \"PartOri\"),(Pointer, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PartOri\"),(Stock, \"PartOri\"),(ReceiverMain, \"PartOri\"))",
+        "WeaponOrnamentId": "None",
+        "CrossHairId": "None",
+        "WeaponSuitPaintingIDArray": "(\"GSW-PSR_Original_PTOriginal\",\"GSW-PSR_Original_PTUrbanGrey\",\"GSW-PSR_Original_PTODGreen\",\"GSW-PSR_Original_PTDigitalTriangle\",\"GSW-PSR_Original_PTPrism\",\"GSW-PSR_Original_PTDartFrogBlue\",\"GSW-PSR_Original_PTDartFrogRed\",\"GSW-PSR_Original_PTForgedCarbonBlue\",\"GSW-PSR_Original_PTForgedCarbonPink\",\"GSW-PSR_Original_PTElectroRed\",\"GSW-PSR_Original_PTBPOrange\",\"GSW-PSR_Original_PTMetalCopper\",\"GSW-PSR_Original_PTMetalSilver\",\"GSW-PSR_Original_PTMetalGold\",\"GSW-PSR_Original_PTGalaxyWP\")"
+      },
+      "SkinMOSINOriginal": {
+        "PartSlotAndIDMap": "()",
+        "PartSlotAndSkinIDMap": "((Muzzle, \"PartOri\"),(Barrel, \"PartOri\"),(HandGuard, \"\"),(Receiver_Upper, \"PartOri\"),(Grip, \"PartOri\"),(Sight_Optical, \"PartOri\"),(Pointer, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PartOri\"),(Stock, \"PartOri\"),(ReceiverMain, \"PartOri\"))",
+        "WeaponOrnamentId": "None",
+        "CrossHairId": "None",
+        "WeaponSuitPaintingIDArray": "(\"RU-MOSIN_Original_PTOriginal\",\"RU-MOSIN_Original_PTUrbanGrey\",\"RU-MOSIN_Original_PTODGreen\",\"RU-MOSIN_Original_PTDigitalTriangle\",\"RU-MOSIN_Original_PTPrism\",\"RU-MOSIN_Original_PTDartFrogBlue\",\"RU-MOSIN_Original_PTDartFrogRed\",\"RU-MOSIN_Original_PTForgedCarbonBlue\",\"RU-MOSIN_Original_PTForgedCarbonPink\",\"RU-MOSIN_Original_PTElectroRed\",\"RU-MOSIN_Original_PTBPOrange\",\"RU-MOSIN_Original_PTMetalCopper\",\"RU-MOSIN_Original_PTMetalSilver\",\"RU-MOSIN_Original_PTMetalGold\",\"RU-MOSIN_Original_PTGalaxyWP\")"
+      },
+      "SkinRPKOriginal": {
+        "PartSlotAndIDMap": "()",
+        "PartSlotAndSkinIDMap": "((Muzzle, \"PartOri\"),(Barrel, \"PartOri\"),(HandGuard, \"\"),(Receiver_Upper, \"PartOri\"),(Grip, \"PartOri\"),(Sight_Optical, \"PartOri\"),(Pointer, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PartOri\"),(Stock, \"PartOri\"),(ReceiverMain, \"PartOri\"))",
+        "WeaponOrnamentId": "None",
+        "CrossHairId": "None",
+        "WeaponSuitPaintingIDArray": "(\"RU-RPK_Original_PTOriginal\",\"RU-RPK_Original_PTUrbanGrey\",\"RU-RPK_Original_PTODGreen\",\"RU-RPK_Original_PTDigitalTriangle\",\"RU-RPK_Original_PTPrism\",\"RU-RPK_Original_PTDartFrogBlue\",\"RU-RPK_Original_PTDartFrogRed\",\"RU-RPK_Original_PTForgedCarbonBlue\",\"RU-RPK_Original_PTForgedCarbonPink\",\"RU-RPK_Original_PTElectroRed\",\"RU-RPK_Original_PTBPOrange\",\"RU-RPK_Original_PTMetalCopper\",\"RU-RPK_Original_PTMetalSilver\",\"RU-RPK_Original_PTMetalGold\",\"RU-RPK_Original_PTGalaxyWP\")"
+      },
+      "SkinMgEngineerYellow": {
+        "PartSlotAndIDMap": "((Muzzle, \"GSW-MG_MZL-BRAKE-H\"),(Barrel, \"GSW-MG_BRL-MG-SHORT\"),(HandGuard, \"\"),(Receiver_Upper, \"GSW-MG_FRM-FULLAUTO\"),(Grip, \"GSW-MG_GRP-GSW-STD\"),(Sight_Optical, \"GSW-MG_SGT-HOLO-OPENWIDE\"),(Pointer, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"GSW-MG_MAG-MG-STD\"),(Stock, \"\"),(ReceiverMain, \"5001006\"))",
+        "PartSlotAndSkinIDMap": "((Muzzle, \"MGEngineerYMZL\"),(Barrel, \"MGEngineerYBRL\"),(HandGuard, \"\"),(Receiver_Upper, \"\"),(Grip, \"MGEngineerYGRP\"),(Sight_Optical, \"\"),(Pointer, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"MGEngineerYMAG\"),(Stock, \"\"),(ReceiverMain, \"MGEngineerYRCVR\"))",
+        "WeaponOrnamentId": "None",
+        "CrossHairId": "None",
+        "WeaponSuitPaintingIDArray": "(\"GSW-MG_Engineer_PTEngineerYellow\")"
+      },
+      "SkinPSRAMD": {
+        "PartSlotAndIDMap": "((Muzzle, \"GSW-PSR_MZL-BRAKE\"),(Barrel, \"GSW-PSR_BRL-PSR-LONG\"),(HandGuard, \"GSW-PSR_HGD-STD\"),(Receiver_Upper, \"\"),(Grip, \"GSW-PSR_GRP-GSW-STD\"),(Sight_Optical, \"GSW-PSR_SGT-ACOG-6X\"),(Pointer, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"GSW-PSR_MAG-PSR-STD\"),(Stock, \"\"),(ReceiverMain, \"5001007\"))",
+        "PartSlotAndSkinIDMap": "((Muzzle, \"PSRAMDMZL\"),(Barrel, \"PSRAMDBRL\"),(HandGuard, \"\"),(Receiver_Upper, \"\"),(Grip, \"PSRAMDGRP\"),(Sight_Optical, \"PSRAMDSGT\"),(Pointer, \"\"),(Sight_Iron, \"\"),(AmmoStorageDevice, \"PSRAMDMAG\"),(Stock, \"\"),(ReceiverMain, \"PSRAMDRCVR\"))",
+        "WeaponOrnamentId": "None",
+        "CrossHairId": "None",
+        "WeaponSuitPaintingIDArray": "(\"GSW-PSR_AMD_PTAMD\")"
+      }
+    }
+  }
+]

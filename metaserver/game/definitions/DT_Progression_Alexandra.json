@@ -1,0 +1,201 @@
+[
+  {
+    "Type": "PBDataTable",
+    "Name": "DT_Progression_Alexandra",
+    "Class": "UScriptClass'PBDataTable'",
+    "Properties": {
+      "RowStruct": {
+        "ObjectName": "ScriptStruct'PBProgressionNodeRow'",
+        "ObjectPath": "/Script/ProjectBoundary"
+      }
+    },
+    "Rows": {
+      "2001004100000": {
+        "PreNodeId": "None",
+        "PostNodeIdArray": "(\"2001004100001\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Root"
+      },
+      "2001004100001": {
+        "PreNodeId": "2001004100000",
+        "PostNodeIdArray": "(\"2001004100002\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001004100002": {
+        "PreNodeId": "2001004100001",
+        "PostNodeIdArray": "(\"2001004100003\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001004100003": {
+        "PreNodeId": "2001004100002",
+        "PostNodeIdArray": "(\"2001004100004\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001004100004": {
+        "PreNodeId": "2001004100003",
+        "PostNodeIdArray": "(\"2001004100005\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001004100005": {
+        "PreNodeId": "2001004100004",
+        "PostNodeIdArray": "(\"2001004100006\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001004100006": {
+        "PreNodeId": "2001004100005",
+        "PostNodeIdArray": "(\"2001004100007\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001004100007": {
+        "PreNodeId": "2001004100006",
+        "PostNodeIdArray": "(\"2001004100008\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001004100008": {
+        "PreNodeId": "2001004100007",
+        "PostNodeIdArray": "(\"2001004100009\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001004100009": {
+        "PreNodeId": "2001004100008",
+        "PostNodeIdArray": "(\"2001004100010\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001004100010": {
+        "PreNodeId": "2001004100009",
+        "PostNodeIdArray": "(\"2001004100011\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001004100011": {
+        "PreNodeId": "2001004100010",
+        "PostNodeIdArray": "(\"2001004100012\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001004100012": {
+        "PreNodeId": "2001004100011",
+        "PostNodeIdArray": "(\"2001004100013\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001004100013": {
+        "PreNodeId": "2001004100012",
+        "PostNodeIdArray": "(\"2001004100014\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001004100014": {
+        "PreNodeId": "2001004100013",
+        "PostNodeIdArray": "(\"2001004100015\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001004100015": {
+        "PreNodeId": "2001004100014",
+        "PostNodeIdArray": "(\"2001004100016\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001004100016": {
+        "PreNodeId": "2001004100015",
+        "PostNodeIdArray": "(\"2001004100017\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001004100017": {
+        "PreNodeId": "2001004100016",
+        "PostNodeIdArray": "(\"2001004100018\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001004100018": {
+        "PreNodeId": "2001004100017",
+        "PostNodeIdArray": "(\"2001004100019\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001004100019": {
+        "PreNodeId": "2001004100018",
+        "PostNodeIdArray": "(\"2001004100020\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001004100020": {
+        "PreNodeId": "2001004100019",
+        "PostNodeIdArray": "(\"2001004100021\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001004100021": {
+        "PreNodeId": "2001004100020",
+        "PostNodeIdArray": "(\"2001004100022\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001004100022": {
+        "PreNodeId": "2001004100021",
+        "PostNodeIdArray": "(\"2001004100023\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001004100023": {
+        "PreNodeId": "2001004100022",
+        "PostNodeIdArray": "(\"2001004100024\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001004100024": {
+        "PreNodeId": "2001004100023",
+        "PostNodeIdArray": "(\"2001004100025\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001004100025": {
+        "PreNodeId": "2001004100024",
+        "PostNodeIdArray": "(\"2001004100026\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001004100026": {
+        "PreNodeId": "2001004100025",
+        "PostNodeIdArray": "(\"2001004100027\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001004100027": {
+        "PreNodeId": "2001004100026",
+        "PostNodeIdArray": "(\"2001004100028\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001004100028": {
+        "PreNodeId": "2001004100027",
+        "PostNodeIdArray": "(\"2001004100029\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001004100029": {
+        "PreNodeId": "2001004100028",
+        "PostNodeIdArray": "(\"2001004100030\")",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      },
+      "2001004100030": {
+        "PreNodeId": "2001004100029",
+        "PostNodeIdArray": "",
+        "PreDisplayNodeIdArray": "",
+        "NodeType": "Level"
+      }
+    }
+  }
+]

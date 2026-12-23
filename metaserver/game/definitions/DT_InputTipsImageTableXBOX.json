@@ -1,0 +1,222 @@
+[
+  {
+    "Type": "DataTable",
+    "Name": "DT_InputTipsImageTableXBOX",
+    "Class": "UScriptClass'DataTable'",
+    "Properties": {
+      "RowStruct": {
+        "ObjectName": "ScriptStruct'InputTipsImage'",
+        "ObjectPath": "/Script/ProjectBoundary"
+      }
+    },
+    "Rows": {
+      "0": {
+        "ButtonImage": "Texture2D'/Game/UI/HUD_V2/UI_V2_Item/NewKeytips/KeyBoard_Fill/kb_P.kb_P'"
+      },
+      "1": {
+        "ButtonImage": "Texture2D'/Game/UI/HUD_V2/UI_V2_Item/NewKeytips/KeyBoard_Fill/kb_1.kb_1'"
+      },
+      "2": {
+        "ButtonImage": "Texture2D'/Game/UI/HUD_V2/UI_V2_Item/NewKeytips/KeyBoard_Fill/kb_2.kb_2'"
+      },
+      "3": {
+        "ButtonImage": "Texture2D'/Game/UI/HUD_V2/UI_V2_Item/NewKeytips/KeyBoard_Fill/kb_3.kb_3'"
+      },
+      "4": {
+        "ButtonImage": "Texture2D'/Game/UI/HUD_V2/UI_V2_Item/NewKeytips/KeyBoard_Fill/kb_4.kb_4'"
+      },
+      "5": {
+        "ButtonImage": "Texture2D'/Game/UI/HUD_V2/UI_V2_Item/NewKeytips/KeyBoard_Fill/kb_5.kb_5'"
+      },
+      "6": {
+        "ButtonImage": "Texture2D'/Game/UI/HUD_V2/UI_V2_Item/NewKeytips/KeyBoard_Fill/kb_6.kb_6'"
+      },
+      "7": {
+        "ButtonImage": "Texture2D'/Game/UI/HUD_V2/UI_V2_Item/NewKeytips/KeyBoard_Fill/kb_7.kb_7'"
+      },
+      "8": {
+        "ButtonImage": "Texture2D'/Game/UI/HUD_V2/UI_V2_Item/NewKeytips/KeyBoard_Fill/kb_8.kb_8'"
+      },
+      "9": {
+        "ButtonImage": "Texture2D'/Game/UI/HUD_V2/UI_V2_Item/NewKeytips/KeyBoard_Fill/kb_9.kb_9'"
+      },
+      "A": {
+        "ButtonImage": "Texture2D'/Game/UI/HUD_V2/UI_V2_Item/NewKeytips/KeyBoard_Fill/kb_A.kb_A'"
+      },
+      "B": {
+        "ButtonImage": "Texture2D'/Game/UI/HUD_V2/UI_V2_Item/NewKeytips/KeyBoard_Fill/kb_B.kb_B'"
+      },
+      "C": {
+        "ButtonImage": "Texture2D'/Game/UI/HUD_V2/UI_V2_Item/NewKeytips/KeyBoard_Fill/kb_C.kb_C'"
+      },
+      "D": {
+        "ButtonImage": "Texture2D'/Game/UI/HUD_V2/UI_V2_Item/NewKeytips/KeyBoard_Fill/kb_D.kb_D'"
+      },
+      "E": {
+        "ButtonImage": "Texture2D'/Game/UI/HUD_V2/UI_V2_Item/NewKeytips/KeyBoard_Fill/kb_E.kb_E'"
+      },
+      "F": {
+        "ButtonImage": "Texture2D'/Game/UI/HUD_V2/UI_V2_Item/NewKeytips/KeyBoard_Fill/kb_F.kb_F'"
+      },
+      "G": {
+        "ButtonImage": "Texture2D'/Game/UI/HUD_V2/UI_V2_Item/NewKeytips/KeyBoard_Fill/kb_G.kb_G'"
+      },
+      "H": {
+        "ButtonImage": "Texture2D'/Game/UI/HUD_V2/UI_V2_Item/NewKeytips/KeyBoard_Fill/kb_H.kb_H'"
+      },
+      "I": {
+        "ButtonImage": "Texture2D'/Game/UI/HUD_V2/UI_V2_Item/NewKeytips/KeyBoard_Fill/kb_I.kb_I'"
+      },
+      "J": {
+        "ButtonImage": "Texture2D'/Game/UI/HUD_V2/UI_V2_Item/NewKeytips/KeyBoard_Fill/kb_J.kb_J'"
+      },
+      "K": {
+        "ButtonImage": "Texture2D'/Game/UI/HUD_V2/UI_V2_Item/NewKeytips/KeyBoard_Fill/kb_K.kb_K'"
+      },
+      "L": {
+        "ButtonImage": "Texture2D'/Game/UI/HUD_V2/UI_V2_Item/NewKeytips/KeyBoard_Fill/kb_L.kb_L'"
+      },
+      "M": {
+        "ButtonImage": "Texture2D'/Game/UI/HUD_V2/UI_V2_Item/NewKeytips/KeyBoard_Fill/kb_M.kb_M'"
+      },
+      "N": {
+        "ButtonImage": "Texture2D'/Game/UI/HUD_V2/UI_V2_Item/NewKeytips/KeyBoard_Fill/kb_N.kb_N'"
+      },
+      "O": {
+        "ButtonImage": "Texture2D'/Game/UI/HUD_V2/UI_V2_Item/NewKeytips/KeyBoard_Fill/kb_O.kb_O'"
+      },
+      "P": {
+        "ButtonImage": "Texture2D'/Game/UI/HUD_V2/UI_V2_Item/NewKeytips/KeyBoard_Fill/kb_P.kb_P'"
+      },
+      "Q": {
+        "ButtonImage": "Texture2D'/Game/UI/HUD_V2/UI_V2_Item/NewKeytips/KeyBoard_Fill/kb_Q.kb_Q'"
+      },
+      "R": {
+        "ButtonImage": "Texture2D'/Game/UI/HUD_V2/UI_V2_Item/NewKeytips/KeyBoard_Fill/kb_R.kb_R'"
+      },
+      "S": {
+        "ButtonImage": "Texture2D'/Game/UI/HUD_V2/UI_V2_Item/NewKeytips/KeyBoard_Fill/kb_S.kb_S'"
+      },
+      "T": {
+        "ButtonImage": "Texture2D'/Game/UI/HUD_V2/UI_V2_Item/NewKeytips/KeyBoard_Fill/kb_T.kb_T'"
+      },
+      "U": {
+        "ButtonImage": "Texture2D'/Game/UI/HUD_V2/UI_V2_Item/NewKeytips/KeyBoard_Fill/kb_U.kb_U'"
+      },
+      "V": {
+        "ButtonImage": "Texture2D'/Game/UI/HUD_V2/UI_V2_Item/NewKeytips/KeyBoard_Fill/kb_V.kb_V'"
+      },
+      "W": {
+        "ButtonImage": "Texture2D'/Game/UI/HUD_V2/UI_V2_Item/NewKeytips/KeyBoard_Fill/kb_W.kb_W'"
+      },
+      "X": {
+        "ButtonImage": "Texture2D'/Game/UI/HUD_V2/UI_V2_Item/NewKeytips/KeyBoard_Fill/kb_X.kb_X'"
+      },
+      "Y": {
+        "ButtonImage": "Texture2D'/Game/UI/HUD_V2/UI_V2_Item/NewKeytips/KeyBoard_Fill/kb_Y.kb_Y'"
+      },
+      "Z": {
+        "ButtonImage": "Texture2D'/Game/UI/HUD_V2/UI_V2_Item/NewKeytips/KeyBoard_Fill/kb_Z.kb_Z'"
+      },
+      "ALT": {
+        "ButtonImage": "Texture2D'/Game/UI/HUD_V2/UI_V2_Item/NewKeytips/KeyBoard_Fill/kb__Alt.kb__Alt'"
+      },
+      "CTRL": {
+        "ButtonImage": "Texture2D'/Game/UI/HUD_V2/UI_V2_Item/NewKeytips/KeyBoard_Fill/kb__Ctrl.kb__Ctrl'"
+      },
+      "ENTER": {
+        "ButtonImage": "Texture2D'/Game/UI/HUD_V2/UI_V2_Item/NewKeytips/KeyBoard_Fill/kb__Enter.kb__Enter'"
+      },
+      "ESC": {
+        "ButtonImage": "Texture2D'/Game/UI/HUD_V2/UI_V2_Item/NewKeytips/KeyBoard_Fill/kb__Esc.kb__Esc'"
+      },
+      "=": {
+        "ButtonImage": "Texture2D'/Game/UI/HUD_V2/UI_V2_Item/NewKeytips/KeyBoard_Fill/kb__Equal.kb__Equal'"
+      },
+      "-": {
+        "ButtonImage": "Texture2D'/Game/UI/HUD_V2/UI_V2_Item/NewKeytips/KeyBoard_Fill/kb__Hyphen.kb__Hyphen'"
+      },
+      "SHITF": {
+        "ButtonImage": "Texture2D'/Game/UI/HUD_V2/UI_V2_Item/NewKeytips/KeyBoard_Fill/kb__Shift.kb__Shift'"
+      },
+      "SPACE": {
+        "ButtonImage": "Texture2D'/Game/UI/HUD_V2/UI_V2_Item/NewKeytips/KeyBoard_Fill/kb__Space.kb__Space'"
+      },
+      "TAB": {
+        "ButtonImage": "Texture2D'/Game/UI/HUD_V2/UI_V2_Item/NewKeytips/KeyBoard_Fill/kb__Tab.kb__Tab'"
+      },
+      "L3": {
+        "ButtonImage": "Texture2D'/Game/UI/HUD_V2/UI_V2_Item/NewKeytips/XBox_HUD/Tex_UI_Xbox_HUD_PressL.Tex_UI_Xbox_HUD_PressL'"
+      },
+      "OPTION": {
+        "ButtonImage": "Texture2D'/Game/UI/HUD_V2/UI_V2_Item/NewKeytips/XBox_HUD/Tex_UI_Xbox_HUD_Menu.Tex_UI_Xbox_HUD_Menu'"
+      },
+      "R3": {
+        "ButtonImage": "Texture2D'/Game/UI/HUD_V2/UI_V2_Item/NewKeytips/XBox_HUD/Tex_UI_Xbox_HUD_PressR.Tex_UI_Xbox_HUD_PressR'"
+      },
+      "L1": {
+        "ButtonImage": "Texture2D'/Game/UI/HUD_V2/UI_V2_Item/NewKeytips/XBox_HUD/Tex_UI_Xbox_HUD_LB.Tex_UI_Xbox_HUD_LB'"
+      },
+      "L2": {
+        "ButtonImage": "Texture2D'/Game/UI/HUD_V2/UI_V2_Item/NewKeytips/Xbox/Tex_UI_Xbox_LT.Tex_UI_Xbox_LT'"
+      },
+      "R1": {
+        "ButtonImage": "Texture2D'/Game/UI/HUD_V2/UI_V2_Item/NewKeytips/XBox_HUD/Tex_UI_Xbox_HUD_RB.Tex_UI_Xbox_HUD_RB'"
+      },
+      "R2": {
+        "ButtonImage": "Texture2D'/Game/UI/HUD_V2/UI_V2_Item/NewKeytips/Xbox/Tex_UI_Xbox_RT.Tex_UI_Xbox_RT'"
+      },
+      "FR": {
+        "ButtonImage": "Texture2D'/Game/UI/HUD_V2/UI_V2_Item/NewKeytips/XBox_HUD/Tex_UI_Xbox_HUD_B.Tex_UI_Xbox_HUD_B'"
+      },
+      "FU": {
+        "ButtonImage": "Texture2D'/Game/UI/HUD_V2/UI_V2_Item/NewKeytips/XBox_HUD/Tex_UI_Xbox_HUD_Y.Tex_UI_Xbox_HUD_Y'"
+      },
+      "FL": {
+        "ButtonImage": "Texture2D'/Game/UI/HUD_V2/UI_V2_Item/NewKeytips/XBox_HUD/Tex_UI_Xbox_HUD_X.Tex_UI_Xbox_HUD_X'"
+      },
+      "FD": {
+        "ButtonImage": "Texture2D'/Game/UI/HUD_V2/UI_V2_Item/NewKeytips/XBox_HUD/Tex_UI_Xbox_HUD_A.Tex_UI_Xbox_HUD_A'"
+      },
+      "TOP": {
+        "ButtonImage": "Texture2D'/Game/UI/HUD_V2/UI_V2_Item/NewKeytips/XBox_HUD/Tex_UI_Xbox_HUD_Up.Tex_UI_Xbox_HUD_Up'"
+      },
+      "BOTTOM": {
+        "ButtonImage": "Texture2D'/Game/UI/HUD_V2/UI_V2_Item/NewKeytips/XBox_HUD/Tex_UI_Xbox_HUD_Down.Tex_UI_Xbox_HUD_Down'"
+      },
+      "LEFT": {
+        "ButtonImage": "Texture2D'/Game/UI/HUD_V2/UI_V2_Item/NewKeytips/XBox_HUD/Tex_UI_Xbox_HUD_Left.Tex_UI_Xbox_HUD_Left'"
+      },
+      "RIGHT": {
+        "ButtonImage": "Texture2D'/Game/UI/HUD_V2/UI_V2_Item/NewKeytips/XBox_HUD/Tex_UI_Xbox_HUD_Right.Tex_UI_Xbox_HUD_Right'"
+      },
+      "ML": {
+        "ButtonImage": "Texture2D'/Game/UI/HUD_V2/UI_V2_Item/NewKeytips/KeyBoard_Fill/Mouse_Left.Mouse_Left'"
+      },
+      "MM": {
+        "ButtonImage": "Texture2D'/Game/UI/HUD_V2/UI_V2_Item/NewKeytips/KeyBoard_Fill/Mouse_middle.Mouse_middle'"
+      },
+      "MR": {
+        "ButtonImage": "Texture2D'/Game/UI/HUD_V2/UI_V2_Item/NewKeytips/KeyBoard_Fill/Mouse_Right.Mouse_Right'"
+      },
+      "TP": {
+        "ButtonImage": "Texture2D'/Game/UI/HUD_V2/UI_V2_Item/NewKeytips/XBox_HUD/Tex_UI_Xbox_HUD_Backstart.Tex_UI_Xbox_HUD_Backstart'"
+      },
+      "LeftX": {
+        "ButtonImage": "Texture2D'/Game/UI/HUD_V2/UI_V2_Item/NewKeytips/XBox_HUD/Tex_UI_Xbox_HUD_LS.Tex_UI_Xbox_HUD_LS'"
+      },
+      "LeftY": {
+        "ButtonImage": "Texture2D'/Game/UI/HUD_V2/UI_V2_Item/NewKeytips/XBox_HUD/Tex_UI_Xbox_HUD_LS.Tex_UI_Xbox_HUD_LS'"
+      },
+      "RightX": {
+        "ButtonImage": "Texture2D'/Game/UI/HUD_V2/UI_V2_Item/NewKeytips/XBox_HUD/Tex_UI_Xbox_HUD_RS.Tex_UI_Xbox_HUD_RS'"
+      },
+      "RightY": {
+        "ButtonImage": "Texture2D'/Game/UI/HUD_V2/UI_V2_Item/NewKeytips/XBox_HUD/Tex_UI_Xbox_HUD_RS.Tex_UI_Xbox_HUD_RS'"
+      },
+      "NoKey": {
+        "ButtonImage": "Texture2D'/Game/UI/HUD_V2/UI_V2_Item/NewKeytips/KeyBoard_Fill/Tex_UI_Icon_kb_none.Tex_UI_Icon_kb_none'"
+      }
+    }
+  }
+]

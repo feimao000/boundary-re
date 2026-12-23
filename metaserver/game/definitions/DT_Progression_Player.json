@@ -1,0 +1,498 @@
+[
+  {
+    "Type": "PBDataTable",
+    "Name": "DT_Progression_Player",
+    "Class": "UScriptClass'PBDataTable'",
+    "Properties": {
+      "RowStruct": {
+        "ObjectName": "ScriptStruct'PBProgressionRow'",
+        "ObjectPath": "/Script/ProjectBoundary"
+      }
+    },
+    "Rows": {
+      "Player_Level2": {
+        "Type": "PlayerLevel",
+        "Description": "",
+        "PreProgressionIDArray": "",
+        "Inherit": "True",
+        "ItemArray": "((ItemId=\"ABGNSFW01\",ItemAmount=1))"
+      },
+      "Player_Level3": {
+        "Type": "PlayerLevel",
+        "Description": "",
+        "PreProgressionIDArray": "(\"Player_Level2\")",
+        "Inherit": "True",
+        "ItemArray": "((ItemId=\"SPACECOIN\",ItemAmount=600))"
+      },
+      "Player_Level4": {
+        "Type": "PlayerLevel",
+        "Description": "",
+        "PreProgressionIDArray": "(\"Player_Level3\")",
+        "Inherit": "True",
+        "ItemArray": "((ItemId=\"HOGoatHorn\",ItemAmount=1))"
+      },
+      "Player_Level5": {
+        "Type": "PlayerLevel",
+        "Description": "",
+        "PreProgressionIDArray": "(\"Player_Level4\")",
+        "Inherit": "True",
+        "ItemArray": "((ItemId=\"SPACECOIN\",ItemAmount=600))"
+      },
+      "Player_Level6": {
+        "Type": "PlayerLevel",
+        "Description": "",
+        "PreProgressionIDArray": "(\"Player_Level5\")",
+        "Inherit": "True",
+        "ItemArray": "((ItemId=\"WO-EARTH\",ItemAmount=1))"
+      },
+      "Player_Level7": {
+        "Type": "PlayerLevel",
+        "Description": "",
+        "PreProgressionIDArray": "(\"Player_Level6\")",
+        "Inherit": "True",
+        "ItemArray": "((ItemId=\"SPACECOIN\",ItemAmount=600))"
+      },
+      "Player_Level8": {
+        "Type": "PlayerLevel",
+        "Description": "",
+        "PreProgressionIDArray": "(\"Player_Level7\")",
+        "Inherit": "True",
+        "ItemArray": "((ItemId=\"ABGNoEntry\",ItemAmount=1))"
+      },
+      "Player_Level9": {
+        "Type": "PlayerLevel",
+        "Description": "",
+        "PreProgressionIDArray": "(\"Player_Level8\")",
+        "Inherit": "True",
+        "ItemArray": "((ItemId=\"SPACECOIN\",ItemAmount=600))"
+      },
+      "Player_Level10": {
+        "Type": "PlayerLevel",
+        "Description": "",
+        "PreProgressionIDArray": "(\"Player_Level9\")",
+        "Inherit": "True",
+        "ItemArray": "((ItemId=\"HOBullHorn\",ItemAmount=1))"
+      },
+      "Player_Level11": {
+        "Type": "PlayerLevel",
+        "Description": "",
+        "PreProgressionIDArray": "(\"Player_Level10\")",
+        "Inherit": "True",
+        "ItemArray": "((ItemId=\"SPACECOIN\",ItemAmount=600))"
+      },
+      "Player_Level12": {
+        "Type": "PlayerLevel",
+        "Description": "",
+        "PreProgressionIDArray": "(\"Player_Level11\")",
+        "Inherit": "True",
+        "ItemArray": "((ItemId=\"WO-PISCES\",ItemAmount=1))"
+      },
+      "Player_Level13": {
+        "Type": "PlayerLevel",
+        "Description": "",
+        "PreProgressionIDArray": "(\"Player_Level12\")",
+        "Inherit": "True",
+        "ItemArray": "((ItemId=\"SPACECOIN\",ItemAmount=600))"
+      },
+      "Player_Level14": {
+        "Type": "PlayerLevel",
+        "Description": "",
+        "PreProgressionIDArray": "(\"Player_Level13\")",
+        "Inherit": "True",
+        "ItemArray": "((ItemId=\"ABGNoShow\",ItemAmount=1))"
+      },
+      "Player_Level15": {
+        "Type": "PlayerLevel",
+        "Description": "",
+        "PreProgressionIDArray": "(\"Player_Level14\")",
+        "Inherit": "True",
+        "ItemArray": "((ItemId=\"SPACECOIN\",ItemAmount=600))"
+      },
+      "Player_Level16": {
+        "Type": "PlayerLevel",
+        "Description": "",
+        "PreProgressionIDArray": "(\"Player_Level15\")",
+        "Inherit": "True",
+        "ItemArray": "((ItemId=\"HORhinoHorn\",ItemAmount=1))"
+      },
+      "Player_Level17": {
+        "Type": "PlayerLevel",
+        "Description": "",
+        "PreProgressionIDArray": "(\"Player_Level16\")",
+        "Inherit": "True",
+        "ItemArray": "((ItemId=\"SPACECOIN\",ItemAmount=600))"
+      },
+      "Player_Level18": {
+        "Type": "PlayerLevel",
+        "Description": "",
+        "PreProgressionIDArray": "(\"Player_Level17\")",
+        "Inherit": "True",
+        "ItemArray": "((ItemId=\"WO-ARIES\",ItemAmount=1))"
+      },
+      "Player_Level19": {
+        "Type": "PlayerLevel",
+        "Description": "",
+        "PreProgressionIDArray": "(\"Player_Level18\")",
+        "Inherit": "True",
+        "ItemArray": "((ItemId=\"SPACECOIN\",ItemAmount=600))"
+      },
+      "Player_Level20": {
+        "Type": "PlayerLevel",
+        "Description": "",
+        "PreProgressionIDArray": "(\"Player_Level19\")",
+        "Inherit": "True",
+        "ItemArray": "((ItemId=\"ABGOldMemory\",ItemAmount=1))"
+      },
+      "Player_Level21": {
+        "Type": "PlayerLevel",
+        "Description": "",
+        "PreProgressionIDArray": "(\"Player_Level20\")",
+        "Inherit": "True",
+        "ItemArray": "((ItemId=\"SPACECOIN\",ItemAmount=600))"
+      },
+      "Player_Level22": {
+        "Type": "PlayerLevel",
+        "Description": "",
+        "PreProgressionIDArray": "(\"Player_Level21\")",
+        "Inherit": "True",
+        "ItemArray": "((ItemId=\"HONoteBoard\",ItemAmount=1))"
+      },
+      "Player_Level23": {
+        "Type": "PlayerLevel",
+        "Description": "",
+        "PreProgressionIDArray": "(\"Player_Level22\")",
+        "Inherit": "True",
+        "ItemArray": "((ItemId=\"SPACECOIN\",ItemAmount=600))"
+      },
+      "Player_Level24": {
+        "Type": "PlayerLevel",
+        "Description": "",
+        "PreProgressionIDArray": "(\"Player_Level23\")",
+        "Inherit": "True",
+        "ItemArray": "((ItemId=\"WO-TAURU\",ItemAmount=1))"
+      },
+      "Player_Level25": {
+        "Type": "PlayerLevel",
+        "Description": "",
+        "PreProgressionIDArray": "(\"Player_Level24\")",
+        "Inherit": "True",
+        "ItemArray": "((ItemId=\"SPACECOIN\",ItemAmount=600))"
+      },
+      "Player_Level26": {
+        "Type": "PlayerLevel",
+        "Description": "",
+        "PreProgressionIDArray": "(\"Player_Level25\")",
+        "Inherit": "True",
+        "ItemArray": "((ItemId=\"ABGNoSignal\",ItemAmount=1))"
+      },
+      "Player_Level27": {
+        "Type": "PlayerLevel",
+        "Description": "",
+        "PreProgressionIDArray": "(\"Player_Level26\")",
+        "Inherit": "True",
+        "ItemArray": "((ItemId=\"SPACECOIN\",ItemAmount=600))"
+      },
+      "Player_Level28": {
+        "Type": "PlayerLevel",
+        "Description": "",
+        "PreProgressionIDArray": "(\"Player_Level27\")",
+        "Inherit": "True",
+        "ItemArray": "((ItemId=\"HOLightBulb\",ItemAmount=1))"
+      },
+      "Player_Level29": {
+        "Type": "PlayerLevel",
+        "Description": "",
+        "PreProgressionIDArray": "(\"Player_Level28\")",
+        "Inherit": "True",
+        "ItemArray": "((ItemId=\"SPACECOIN\",ItemAmount=600))"
+      },
+      "Player_Level30": {
+        "Type": "PlayerLevel",
+        "Description": "",
+        "PreProgressionIDArray": "(\"Player_Level29\")",
+        "Inherit": "True",
+        "ItemArray": "((ItemId=\"WO-GEMINI\",ItemAmount=1))"
+      },
+      "Player_Level31": {
+        "Type": "PlayerLevel",
+        "Description": "",
+        "PreProgressionIDArray": "(\"Player_Level30\")",
+        "Inherit": "True",
+        "ItemArray": "((ItemId=\"SPACECOIN\",ItemAmount=600))"
+      },
+      "Player_Level32": {
+        "Type": "PlayerLevel",
+        "Description": "",
+        "PreProgressionIDArray": "(\"Player_Level31\")",
+        "Inherit": "True",
+        "ItemArray": "((ItemId=\"ABGNSFW02\",ItemAmount=1))"
+      },
+      "Player_Level33": {
+        "Type": "PlayerLevel",
+        "Description": "",
+        "PreProgressionIDArray": "(\"Player_Level32\")",
+        "Inherit": "True",
+        "ItemArray": "((ItemId=\"SPACECOIN\",ItemAmount=600))"
+      },
+      "Player_Level34": {
+        "Type": "PlayerLevel",
+        "Description": "",
+        "PreProgressionIDArray": "(\"Player_Level33\")",
+        "Inherit": "True",
+        "ItemArray": "((ItemId=\"HOSteelTarget\",ItemAmount=1))"
+      },
+      "Player_Level35": {
+        "Type": "PlayerLevel",
+        "Description": "",
+        "PreProgressionIDArray": "(\"Player_Level34\")",
+        "Inherit": "True",
+        "ItemArray": "((ItemId=\"SPACECOIN\",ItemAmount=600))"
+      },
+      "Player_Level36": {
+        "Type": "PlayerLevel",
+        "Description": "",
+        "PreProgressionIDArray": "(\"Player_Level35\")",
+        "Inherit": "True",
+        "ItemArray": "((ItemId=\"WO-CANCER\",ItemAmount=1))"
+      },
+      "Player_Level37": {
+        "Type": "PlayerLevel",
+        "Description": "",
+        "PreProgressionIDArray": "(\"Player_Level36\")",
+        "Inherit": "True",
+        "ItemArray": "((ItemId=\"SPACECOIN\",ItemAmount=600))"
+      },
+      "Player_Level38": {
+        "Type": "PlayerLevel",
+        "Description": "",
+        "PreProgressionIDArray": "(\"Player_Level37\")",
+        "Inherit": "True",
+        "ItemArray": "((ItemId=\"ABGAnnihilator\",ItemAmount=1))"
+      },
+      "Player_Level39": {
+        "Type": "PlayerLevel",
+        "Description": "",
+        "PreProgressionIDArray": "(\"Player_Level38\")",
+        "Inherit": "True",
+        "ItemArray": "((ItemId=\"SPACECOIN\",ItemAmount=600))"
+      },
+      "Player_Level40": {
+        "Type": "PlayerLevel",
+        "Description": "",
+        "PreProgressionIDArray": "(\"Player_Level39\")",
+        "Inherit": "True",
+        "ItemArray": "((ItemId=\"HOSatellite\",ItemAmount=1))"
+      },
+      "Player_Level41": {
+        "Type": "PlayerLevel",
+        "Description": "",
+        "PreProgressionIDArray": "(\"Player_Level40\")",
+        "Inherit": "True",
+        "ItemArray": "((ItemId=\"SPACECOIN\",ItemAmount=600))"
+      },
+      "Player_Level42": {
+        "Type": "PlayerLevel",
+        "Description": "",
+        "PreProgressionIDArray": "(\"Player_Level41\")",
+        "Inherit": "True",
+        "ItemArray": "((ItemId=\"WO-LEO\",ItemAmount=1))"
+      },
+      "Player_Level43": {
+        "Type": "PlayerLevel",
+        "Description": "",
+        "PreProgressionIDArray": "(\"Player_Level42\")",
+        "Inherit": "True",
+        "ItemArray": "((ItemId=\"SPACECOIN\",ItemAmount=600))"
+      },
+      "Player_Level44": {
+        "Type": "PlayerLevel",
+        "Description": "",
+        "PreProgressionIDArray": "(\"Player_Level43\")",
+        "Inherit": "True",
+        "ItemArray": "((ItemId=\"ABGHighLander\",ItemAmount=1))"
+      },
+      "Player_Level45": {
+        "Type": "PlayerLevel",
+        "Description": "",
+        "PreProgressionIDArray": "(\"Player_Level44\")",
+        "Inherit": "True",
+        "ItemArray": "((ItemId=\"SPACECOIN\",ItemAmount=600))"
+      },
+      "Player_Level46": {
+        "Type": "PlayerLevel",
+        "Description": "",
+        "PreProgressionIDArray": "(\"Player_Level45\")",
+        "Inherit": "True",
+        "ItemArray": "((ItemId=\"HORocket\",ItemAmount=1))"
+      },
+      "Player_Level47": {
+        "Type": "PlayerLevel",
+        "Description": "",
+        "PreProgressionIDArray": "(\"Player_Level46\")",
+        "Inherit": "True",
+        "ItemArray": "((ItemId=\"SPACECOIN\",ItemAmount=600))"
+      },
+      "Player_Level48": {
+        "Type": "PlayerLevel",
+        "Description": "",
+        "PreProgressionIDArray": "(\"Player_Level47\")",
+        "Inherit": "True",
+        "ItemArray": "((ItemId=\"WO-VIRGO\",ItemAmount=1))"
+      },
+      "Player_Level49": {
+        "Type": "PlayerLevel",
+        "Description": "",
+        "PreProgressionIDArray": "(\"Player_Level48\")",
+        "Inherit": "True",
+        "ItemArray": "((ItemId=\"SPACECOIN\",ItemAmount=600))"
+      },
+      "Player_Level50": {
+        "Type": "PlayerLevel",
+        "Description": "",
+        "PreProgressionIDArray": "(\"Player_Level49\")",
+        "Inherit": "True",
+        "ItemArray": "((ItemId=\"ABGMeteorites\",ItemAmount=1))"
+      },
+      "Player_Level51": {
+        "Type": "PlayerLevel",
+        "Description": "",
+        "PreProgressionIDArray": "(\"Player_Level50\")",
+        "Inherit": "True",
+        "ItemArray": "((ItemId=\"SPACECOIN\",ItemAmount=600))"
+      },
+      "Player_Level52": {
+        "Type": "PlayerLevel",
+        "Description": "",
+        "PreProgressionIDArray": "(\"Player_Level51\")",
+        "Inherit": "True",
+        "ItemArray": "((ItemId=\"WO-LIBRA\",ItemAmount=1))"
+      },
+      "Player_Level53": {
+        "Type": "PlayerLevel",
+        "Description": "",
+        "PreProgressionIDArray": "(\"Player_Level52\")",
+        "Inherit": "True",
+        "ItemArray": "((ItemId=\"SPACECOIN\",ItemAmount=600))"
+      },
+      "Player_Level54": {
+        "Type": "PlayerLevel",
+        "Description": "",
+        "PreProgressionIDArray": "(\"Player_Level53\")",
+        "Inherit": "True",
+        "ItemArray": "((ItemId=\"ABGElectricShock\",ItemAmount=1))"
+      },
+      "Player_Level55": {
+        "Type": "PlayerLevel",
+        "Description": "",
+        "PreProgressionIDArray": "(\"Player_Level54\")",
+        "Inherit": "True",
+        "ItemArray": "((ItemId=\"SPACECOIN\",ItemAmount=600))"
+      },
+      "Player_Level56": {
+        "Type": "PlayerLevel",
+        "Description": "",
+        "PreProgressionIDArray": "(\"Player_Level55\")",
+        "Inherit": "True",
+        "ItemArray": "((ItemId=\"WO-SCORPIUS\",ItemAmount=1))"
+      },
+      "Player_Level57": {
+        "Type": "PlayerLevel",
+        "Description": "",
+        "PreProgressionIDArray": "(\"Player_Level56\")",
+        "Inherit": "True",
+        "ItemArray": "((ItemId=\"SPACECOIN\",ItemAmount=600))"
+      },
+      "Player_Level58": {
+        "Type": "PlayerLevel",
+        "Description": "",
+        "PreProgressionIDArray": "(\"Player_Level57\")",
+        "Inherit": "True",
+        "ItemArray": "((ItemId=\"ABGSenpai\",ItemAmount=1))"
+      },
+      "Player_Level59": {
+        "Type": "PlayerLevel",
+        "Description": "",
+        "PreProgressionIDArray": "(\"Player_Level58\")",
+        "Inherit": "True",
+        "ItemArray": "((ItemId=\"SPACECOIN\",ItemAmount=600))"
+      },
+      "Player_Level60": {
+        "Type": "PlayerLevel",
+        "Description": "",
+        "PreProgressionIDArray": "(\"Player_Level59\")",
+        "Inherit": "True",
+        "ItemArray": "((ItemId=\"WO-SAGITTARIUS\",ItemAmount=1))"
+      },
+      "Player_Level61": {
+        "Type": "PlayerLevel",
+        "Description": "",
+        "PreProgressionIDArray": "(\"Player_Level60\")",
+        "Inherit": "True",
+        "ItemArray": "((ItemId=\"SPACECOIN\",ItemAmount=600))"
+      },
+      "Player_Level62": {
+        "Type": "PlayerLevel",
+        "Description": "",
+        "PreProgressionIDArray": "(\"Player_Level61\")",
+        "Inherit": "True",
+        "ItemArray": "((ItemId=\"WO-CAPRICORNUS\",ItemAmount=1))"
+      },
+      "Player_Level63": {
+        "Type": "PlayerLevel",
+        "Description": "",
+        "PreProgressionIDArray": "(\"Player_Level62\")",
+        "Inherit": "True",
+        "ItemArray": "((ItemId=\"SPACECOIN\",ItemAmount=600))"
+      },
+      "Player_Level64": {
+        "Type": "PlayerLevel",
+        "Description": "",
+        "PreProgressionIDArray": "(\"Player_Level63\")",
+        "Inherit": "True",
+        "ItemArray": "((ItemId=\"WO-AQUARIUS\",ItemAmount=1))"
+      },
+      "Player_Level65": {
+        "Type": "PlayerLevel",
+        "Description": "",
+        "PreProgressionIDArray": "(\"Player_Level64\")",
+        "Inherit": "True",
+        "ItemArray": "((ItemId=\"SPACECOIN\",ItemAmount=600))"
+      },
+      "Player_Level66": {
+        "Type": "PlayerLevel",
+        "Description": "",
+        "PreProgressionIDArray": "(\"Player_Level65\")",
+        "Inherit": "True",
+        "ItemArray": "((ItemId=\"SPACECOIN\",ItemAmount=600))"
+      },
+      "Player_Level67": {
+        "Type": "PlayerLevel",
+        "Description": "",
+        "PreProgressionIDArray": "(\"Player_Level66\")",
+        "Inherit": "True",
+        "ItemArray": "((ItemId=\"SPACECOIN\",ItemAmount=600))"
+      },
+      "Player_Level68": {
+        "Type": "PlayerLevel",
+        "Description": "",
+        "PreProgressionIDArray": "(\"Player_Level67\")",
+        "Inherit": "True",
+        "ItemArray": "((ItemId=\"SPACECOIN\",ItemAmount=600))"
+      },
+      "Player_Level69": {
+        "Type": "PlayerLevel",
+        "Description": "",
+        "PreProgressionIDArray": "(\"Player_Level68\")",
+        "Inherit": "True",
+        "ItemArray": "((ItemId=\"SPACECOIN\",ItemAmount=600))"
+      },
+      "Player_Level70": {
+        "Type": "PlayerLevel",
+        "Description": "",
+        "PreProgressionIDArray": "(\"Player_Level69\")",
+        "Inherit": "False",
+        "ItemArray": "((ItemId=\"ABGSpaceKitty\",ItemAmount=1))"
+      }
+    }
+  }
+]
