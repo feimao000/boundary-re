@@ -47,3 +47,6 @@ thirdparty/jdk*/
 thirdparty/repak/
 thirdparty/rizin/
 thirdparty/x64dbg/
+
+# mock mode run artifacts
+mock/.run/

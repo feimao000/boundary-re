@@ -26,6 +26,7 @@
 | `ue/` | UE 4.27 工程源码（`PBNewWeaponCommandlet`、`PBKismetDumpCommandlet`、`PBTypes.h`、Build/Target 文件）、`.uproject`、`DefaultEngine.ini` 示例 |
 | `patches/` | exe 补丁与 pak 签名工具（`apply_patch.py`、`sign_pak.py` 等）、我们的 RSA-4096 密钥（`ours-key.xml`） |
 | `modtools/` | **Boundary Mod Toolkit**：`core`（exe 补丁状态/打包签名/manifest/mod 部署/BRT 探测）、`bml`（Tkinter 加载器）、`bmm`（Tkinter 制作器：打包器 + 新增武器模板） |
+| [mock](mock/README.md) | 本地服务端联调（mock 模式）一键测试：起 metaserver + seed DS 池 -> 重编译客户端 online smoke -> 解析报告出 PASS/FAIL；客户端在线栈改动同步/编译自动化见 `mock/apply_client_mods.ps1`。 |
 | `metaserver/` | 本地 meta 服务器（Node.js，改写自上游 ProjectRebound，见其 `LICENSE.txt` 为 AGPL-3.0）、proto 定义、Web 控制页 |
 | `docs/` | **全部文档（入口 [`docs/README.md`](docs/README.md)）**：现状 `docs/STATUS.md`、方向 `docs/ROADMAP.md`、主线 `docs/k2/`、支线 `docs/side-lines/`、参考 `docs/reference/`、历史 `docs/archive/` |
 | `thirdparty/` | 第三方工具清单与获取方式（不放二进制） |

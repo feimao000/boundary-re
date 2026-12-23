@@ -1,0 +1,34 @@
+mock mode -- expected output samples
+=====================================
+
+1) smoke report  (<Project>\Saved\PBRecompSmoke-<uuid>.txt) -- key lines
+   (the online smoke run is -world -lp -online -LogicServerURL=http://127.0.0.1:8000)
+
+WORLD BeginPlay done
+WORLD GES event-chain OK broadcasts=5 deliveries=2 payload-checks=2
+WORLD LP slate-create-attempt=0 slate=0 lp-create=1 setplayer=1 widget=1 subsystem=1 ...
+ONLINE chain http-login=1 handshake=1 batch=1(count 21) heartbeats=2 matchmaking-trio=1 (want all 1)
+
+RESULT: 0 fail(s)
+
+   NOTE: editor exit code is still 1 because of the known Content malformed-tag baseline --
+         the report RESULT line is authoritative.
+
+2) metaserver stdout -- key lines (with DS pool seeded + heartbeat, ticket becomes "found")
+
+=== Client connected ===
+[RECV] Start Matchmaking!
+[MATCH] ticket=f71d4cf5-0c7d-4087-9e3f-d347d0444370 user=76561198222833676 mode=Rush_PVE_Normal status=found ds=127.0.0.1:7777
+[MATCH] pushed StartCreateTicketServerCall + CreateTicketServerCall to user=76561198222833676
+[MATCH] Query user=76561198222833676 ticket=f71d4cf5-0c7d-4087-9e3f-d347d0444370 -> found ds=127.0.0.1:7777
+[MATCH] pushed QueryTicketServerCall gameServerIP=127.0.0.1:7777
+[MATCH] Stop ticket=f71d4cf5-0c7d-4087-9e3f-d347d0444370 (released)
+
+   Without the DS pool seed/heartbeat the ticket stays "queued" and no ticketId is disclosed:
+[MATCH] ticket=... user=76561198222833676 mode=Rush_PVE_Normal status=queued ds=127.0.0.1:7777
+[MATCH] Query user= ticket= -> no-ticket ds=-
+[MATCH] Stop ticket= (unknown)
+
+3) run_mock_test.ps1 verdict line
+
+=== MOCK ONLINE CHAIN: PASS ===
