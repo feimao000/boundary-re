@@ -2177,3 +2177,34 @@ MaxAirTightnessPtr、AirTightnessPercentageFactor、WeaponPartMgr、CurrentBGMus
 - 下一步（用户发话后）：`node metaserver/index.js` + `python ue/run_smoke.py --mode online`
   （或带 -LogicServerURL 启编辑器）→ 看 `ONLINE chain ... want all 1` 与 metaserver 端
   `=== Client connected ===` / `[RECV] ...` 日志。
+
+### round42 fix2（2026-12-23 23:10，提交 `1baec94`）· 联调收口：采样时序 + ticket 链路
+- **首轮联调（lead 跑）主链全通**：`ONLINE chain http-login=1 handshake=1 batch=1(count 21)
+  heartbeats=2 matchmaking-trio=1`。lead 反馈两小修：
+  1. smoke 报告快照竞态（Saved\PBRecompSmoke.txt 是 22:29 直跑无 SmokeRunId 的旧失败快照；
+     成功报告在 Saved\PBRecompSmoke-<uuid>.txt）。**加固**：`-online` 块改为四阶段——
+     ready 等待（http-login+handshake+batch+≥2 心跳）→ 匹配三件套 → **RequestStop 并轮询
+     IsFinished()（10s 上限）** → 冻结后采样断言（报告与日志一致）；匹配改走
+     UPBMatchmakingManager 的端口 API（NewObject with PBRecompSmokeWithinOuter）。
+  2. Matchmaking Query/Stop 缺参：对 `matchmaking_ext.proto` + index.js 实证**字段语义对调**：
+     wire 上 field1=userId(steamid)、field2=ticketId(uuid)（proto 字段名 ticketId=1/userId=2 是反的；
+     服务端按本地实测解析）。新增 `EncodeQueryUnityMatchmaking`/`EncodeStopUnityMatchmaking`
+     （Query 带 userId+ticketId，Stop 带 ticketId）；`DecodeResponse` 增加 field4=JSONMessage 输出；
+     `NotePushFrame` 从 `CreateTicketServerCall` / `QueryTicketServerCall` JSON push 解析
+     ticketId/gameServerIP；manager 增 `PBOnlineGetTicketId/GetGameServerIP`。
+  - **丢帧 bug**：`ReadFrame` 用局部缓冲——一次 Recv 到达多帧（Start 应答后紧跟二进制 push +
+    JSON push）时只返回首帧、其余被丢 → CreateTicketServerCall（ticketId）丢失 → Stop 空参。
+    修：`ReadBuf` 提为成员持久化；`TryReadFrame(MaxWait)` + `DrainPushes(Idle)`；队列 RPC 应答后
+    drain 尾随 push 再置 bDone（下一路 RPC 才能用上 ticketId）。
+- **复跑证据（干净服务 + `/api/ds/pool/self` seed DS 池 + 8s 心跳保活，否则 60s TTL 让票据 queued）**：
+  - 报告 `PBRecompSmoke-57f05f3a…txt`：`ONLINE chain http-login=1 handshake=1 batch=1(count 21)
+    heartbeats=2 matchmaking-trio=1 (want all 1)` + **RESULT: 0 fail(s)**（exit=1=既有 Content 基线）。
+  - 客户端日志 15:07:14：connectServer OK → handshake OK → batch answered=19 fail=0 →
+    `push CreateTicketServerCall json={ticketId:f71d4cf5-…}` → 三路 queued RPC replied=1 →
+    `PBOnline smoke: matchmaking start=1 query=1 stop=1 ticket=f71d4cf5-… ds=127.0.0.1:7777`。
+  - metaserver 日志（`RE/out/metaserver_work/metaserver_bp-a-v3_joint3.log`）：ticket=f71d4cf5-…
+    status=found ds=127.0.0.1:7777 → **`Query user=76561198222833676 ticket=f71d4cf5-… -> found`** →
+    **`Stop ticket=f71d4cf5-… (released)`** ✓。
+  - 备注：queued 票据服务端不披露 ticketId（只有 found 的 Start push / Query push 带）→ 无 DS 池时
+    Stop 只能 unknown；联调需 `/api/ds/pool/self` seed（DS 池 TTL 60s，smoke 到 online 段约 90s →
+    需后台心跳保活）。跑完已停心跳与 metaserver（端口无 LISTENING）。
