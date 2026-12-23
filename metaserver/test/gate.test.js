@@ -82,9 +82,12 @@ async function fixture(t, outside = false) {
     assert.equal(path.dirname(fs.realpathSync(tmp)), fs.realpathSync(os.tmpdir()));
     fs.rmSync(tmp, { recursive: true, maxRetries: 4 });
   });
-  for (const file of ['index.js', 'boundary-progress.js', 'gate-stream.js', 'game/proto']) {
+  for (const file of ['index.js', 'boundary-progress.js', 'gate-stream.js', 'response-codec.js', 'schema_response_fields.json', 'game/proto']) {
     fs.cpSync(path.join(root, file), path.join(app, file), { recursive: true });
   }
+  // store 响应回填读 DT_StoreProduct（190 行）→ 测试副本也带这一张表
+  fs.mkdirSync(path.join(app, 'game', 'definitions'), { recursive: true });
+  fs.cpSync(path.join(root, 'game', 'definitions', 'DT_StoreProduct.json'), path.join(app, 'game', 'definitions', 'DT_StoreProduct.json'));
   const { http, rpc, mm } = await ports();
   const env = {
     BOUNDARY_BIND_HOST: host, BOUNDARY_PUBLIC_HOST: host,
@@ -349,92 +352,189 @@ test('长度错误只关闭对应连接，原有连接和新连接仍能收发',
 });
 
 // ── P3/P4 全量补齐：每批新增路径的逐条应答回归（schema 字段号未证实 → 空回执）──
-async function expectAckBatch(t, routes, firstId = 200) {
-  const server = await fixture(t);
-  const c = await server.connect();
-  for (const [i, route] of routes.entries()) {
-    c.send(frame(firstId + i, route));
-    const wrap = response.decode((await c.read()).subarray(4));
-    assert.deepEqual([wrap.MessageId, wrap.RPCPath, wrap.ErrorCode], [firstId + i, route, 0]);
-    assert.equal(wrap.Message.length, 0);
+// ── 独立 wire 回读（不经过 response-codec，避免「用同一份 schema 自证」）──
+// 返回 [[fieldNo, wireType, value], ...]；wire2 的 value 是 Buffer。
+function wireFields(buf) {
+  const out = [];
+  let i = 0;
+  const varint = () => {
+    let v = 0, s = 0;
+    for (;;) {
+      assert.ok(i < buf.length, 'wire: truncated varint');
+      const b = buf[i++];
+      v += (b & 0x7f) * (2 ** s);
+      if (!(b & 0x80)) return v;
+      s += 7;
+    }
+  };
+  while (i < buf.length) {
+    const tag = varint();
+    const no = Math.floor(tag / 8), w = tag & 7;
+    assert.ok(no > 0, 'wire: field 0');
+    if (w === 0) out.push([no, w, varint()]);
+    else if (w === 2) {
+      const len = varint();
+      assert.ok(i + len <= buf.length, 'wire: truncated length-delimited field');
+      out.push([no, w, buf.subarray(i, i + len)]);
+      i += len;
+    } else if (w === 5) { out.push([no, w, buf.readUInt32LE(i)]); i += 4; }
+    else if (w === 1) { out.push([no, w, buf.subarray(i, i + 8)]); i += 8; }
+    else assert.fail('wire: unsupported wire type ' + w);
   }
-  // 连接存活：紧跟一路既有 RPC 应有应答
-  c.send(frame(firstId + 90, queryPresence));
-  const alive = response.decode((await c.read()).subarray(4));
-  assert.deepEqual([alive.MessageId, alive.RPCPath, alive.ErrorCode], [firstId + 90, queryPresence, 0]);
+  return out;
 }
 
-test('P3/P4 Batch1：chat.chat 7 路 + collector.Collector 2 路逐条应答', async t => {
-  await expectAckBatch(t, [
-    '/chat.chat/Create',
-    '/chat.chat/Join',
-    '/chat.chat/Leave',
-    '/chat.chat/AddMember',
-    '/chat.chat/RemoveMember',
-    '/chat.chat/QueryJoined',
-    '/chat.chat/SendChatMessage',
-    '/collector.Collector/LogClientEvent',
-    '/collector.Collector/LogGameEvent',
+function pbStr(fieldNo, s) {
+  const b = Buffer.from(String(s), 'utf8');
+  assert.ok(b.length < 128);
+  return Buffer.concat([Buffer.from([(fieldNo << 3) | 2, b.length]), b]);
+}
+
+function pbMsg(fieldNo, buf) {
+  assert.ok(buf.length < 128);
+  return Buffer.concat([Buffer.from([(fieldNo << 3) | 2, buf.length]), buf]);
+}
+
+test('P3/P4 Batch1：chat.chat 7 路 + collector.Collector 2 路逐条应答（CreateResp.roomId=field1）', async t => {
+  const server = await fixture(t);
+  const c = await server.connect();
+  // chat.CreateResp（exe serializer 0x9de870）：field1 string roomId / field2 int32
+  c.send(frame(200, '/chat.chat/Create'));
+  const cw = response.decode((await c.read()).subarray(4));
+  assert.deepEqual([cw.MessageId, cw.RPCPath, cw.ErrorCode], [200, '/chat.chat/Create', 0]);
+  const cf = wireFields(cw.Message);
+  assert.deepEqual(cf.map(([no, w]) => [no, w]), [[1, 2]], 'CreateResp 成功路径只落 field1(roomId)');
+  const roomId = cf[0][2].toString('utf8');
+  assert.ok(roomId.length > 0);
+
+  // SendChatMessageResp：field2 = chat.ChatMessage{1 senderName,2 content,3 sendDate}
+  const chatReq = Buffer.concat([
+    pbStr(1, roomId),
+    pbMsg(2, Buffer.concat([pbStr(1, 'alice'), pbStr(2, 'hello'), pbStr(3, '2026-12-23T00:00:00Z')])),
   ]);
+  c.send(frame(201, '/chat.chat/SendChatMessage', chatReq));
+  const sw = response.decode((await c.read()).subarray(4));
+  assert.deepEqual([sw.MessageId, sw.RPCPath, sw.ErrorCode], [201, '/chat.chat/SendChatMessage', 0]);
+  const sf = wireFields(sw.Message);
+  assert.deepEqual(sf.map(([no, w]) => [no, w]), [[2, 2]], 'SendChatMessageResp 成功路径只落 field2(chatMessage)');
+  const chatMsg = Object.fromEntries(wireFields(sf[0][2]).map(([no, , v]) => [no, v.toString('utf8')]));
+  assert.deepEqual(chatMsg, { 1: 'alice', 2: 'hello', 3: '2026-12-23T00:00:00Z' });
+
+  // 其余 Success 字段均为 int32 默认 0 → 空正文（与 generated serializer 省略零值一致）
+  const rest = [
+    '/chat.chat/Join', '/chat.chat/Leave', '/chat.chat/AddMember', '/chat.chat/RemoveMember',
+    '/chat.chat/QueryJoined', '/collector.Collector/LogClientEvent', '/collector.Collector/LogGameEvent',
+  ];
+  for (const [i, route] of rest.entries()) {
+    c.send(frame(210 + i, route));
+    const w = response.decode((await c.read()).subarray(4));
+    assert.deepEqual([w.MessageId, w.RPCPath, w.ErrorCode], [210 + i, route, 0]);
+    assert.equal(w.Message.length, 0, route + ' 成功路径应为默认值空正文');
+  }
+  c.send(frame(290, queryPresence));
+  const alive = response.decode((await c.read()).subarray(4));
+  assert.deepEqual([alive.MessageId, alive.RPCPath, alive.ErrorCode], [290, queryPresence, 0]);
 });
 
-test('P3/P4 Batch2：party 生命周期 7 路 + mission 签到/刷新 2 路（真实 partyId 走链）', async t => {
+test('P3/P4 Batch2：party 生命周期 7 路 + mission 签到/刷新 2 路（Get/Join PartyInfo 回读）', async t => {
   const server = await fixture(t);
   const c = await server.connect();
   c.send(frame(400, '/party.party/Create'));
   const cw = response.decode((await c.read()).subarray(4));
   assert.deepEqual([cw.MessageId, cw.RPCPath, cw.ErrorCode], [400, '/party.party/Create', 0]);
+  // party.CreateResp（exe serializer 0xa0b790）：1 int32 / 2 string partyId / 3 PartyConfig
+  const cf = wireFields(cw.Message);
+  assert.deepEqual(cf.map(([no, w]) => [no, w]), [[2, 2]]);
+  const partyId = cf[0][2].toString('utf8');
+  assert.ok(partyId.length > 0);
   const party = type('Response', 'CreatePartyResponse').decode(cw.Message);
-  assert.ok(party.PartyId.length > 0);
-  // 请求字段号按 proto_schema_strings 的字段声明序推断（单字段=1，多字段=1,2…）
-  const pb = (fieldNo, s) => {
-    const b = Buffer.from(String(s), 'utf8');
-    return Buffer.concat([Buffer.from([(fieldNo << 3) | 2, b.length]), b]);
-  };
+  assert.equal(party.PartyId, partyId);
+
   const calls = [
-    ['/party.party/Join', pb(1, party.PartyId)],
-    ['/party.party/SendInvitation', Buffer.concat([pb(1, party.PartyId), pb(2, 'friend')])],
-    ['/party.party/AcceptInvitation', pb(1, party.PartyId)],
-    ['/party.party/Promote', Buffer.concat([pb(1, party.PartyId), pb(2, 'friend')])],
-    ['/party.party/Kick', Buffer.concat([pb(1, party.PartyId), pb(2, 'friend')])],
-    ['/party.party/RejectInvitation', pb(1, 'friend')],
-    ['/party.party/Leave', pb(1, party.PartyId)],
-    ['/mission.Mission/SignIn', Buffer.alloc(0)],
-    ['/mission.Mission/RefreshDailyActivity', pb(1, 'DAILY_001')],
+    ['/party.party/Join', pbStr(1, partyId), false],
+    ['/party.party/SendInvitation', Buffer.concat([pbStr(1, partyId), pbStr(2, 'friend')]), true],
+    ['/party.party/AcceptInvitation', pbStr(1, partyId), true],
+    ['/party.party/Promote', Buffer.concat([pbStr(1, partyId), pbStr(2, 'friend')]), true],
+    ['/party.party/Kick', Buffer.concat([pbStr(1, partyId), pbStr(2, 'friend')]), true],
+    ['/party.party/RejectInvitation', pbStr(1, 'friend'), true],
+    ['/party.party/Leave', pbStr(1, partyId), true],
+    ['/mission.Mission/SignIn', Buffer.alloc(0), true],
+    ['/mission.Mission/RefreshDailyActivity', pbStr(1, 'DAILY_001'), false],
   ];
-  for (const [i, [route, body]] of calls.entries()) {
+  for (const [i, [route, body, empty]] of calls.entries()) {
     c.send(frame(401 + i, route, body));
     const w = response.decode((await c.read()).subarray(4));
     assert.deepEqual([w.MessageId, w.RPCPath, w.ErrorCode], [401 + i, route, 0]);
-    assert.equal(w.Message.length, 0);
+    if (empty) { assert.equal(w.Message.length, 0, route + ' 成功路径应为空正文'); continue; }
+    if (route === '/party.party/Join') {
+      // party.JoinResp（exe serializer 0xa0c200）：1 int32 / 2 PartyInfo{1 partyId,3 leaderId,4 repeated PartyMember{1 userId}}
+      const f = wireFields(w.Message);
+      assert.deepEqual(f.map(([no, w2]) => [no, w2]), [[2, 2]]);
+      const info = wireFields(f[0][2]);
+      const top = Object.fromEntries(info.filter(([no]) => no !== 4).map(([no, , v]) => [no, v.toString('utf8')]));
+      assert.equal(top[1], partyId);
+      assert.ok(top[3].length > 0, 'PartyInfo.leaderId(field3) 非空');
+      const members = info.filter(([no]) => no === 4).map(([, , v]) => Object.fromEntries(wireFields(v).map(([n, , x]) => [n, x.toString('utf8')])));
+      assert.ok(members.length >= 1 && members.every(m => (m[1] || '').length > 0), 'PartyMember.userId(field1)');
+    } else {
+      // RefreshDailyActivityResp（exe serializer 0x9ff670）：2 newQuestID / 3 oldQuestID（field1/4 为 int32）
+      const f = wireFields(w.Message);
+      const kv = Object.fromEntries(f.map(([no, , v]) => [no, v.toString('utf8')]));
+      assert.equal(kv[2], 'DAILY_001');
+      assert.equal(kv[3], 'DAILY_001');
+    }
   }
+
+  // party.GetResp（exe serializer 0xa0be10）：2 PartyInfo；请求 GetReq.partyId=1
+  c.send(frame(440, '/party.party/Get', pbStr(1, partyId)));
+  const gw = response.decode((await c.read()).subarray(4));
+  assert.deepEqual([gw.MessageId, gw.RPCPath, gw.ErrorCode], [440, '/party.party/Get', 0]);
+  const gf = wireFields(gw.Message);
+  assert.deepEqual(gf.map(([no, w]) => [no, w]), [[2, 2]]);
+  const ginfo = wireFields(gf[0][2]);
+  assert.equal(ginfo.find(([no]) => no === 1)[2].toString('utf8'), partyId);
+  assert.ok(ginfo.find(([no]) => no === 3)[2].toString('utf8').length > 0);
+
   c.send(frame(450, queryPresence));
   const alive = response.decode((await c.read()).subarray(4));
   assert.deepEqual([alive.MessageId, alive.RPCPath, alive.ErrorCode], [450, queryPresence, 0]);
 });
 
-test('P3/P4 Batch3：gameplay 4 路 + store 4 路逐条应答（含 DT_StoreProduct 购买路径）', async t => {
+test('P3/P4 Batch3：gameplay 4 路 + store 4 路逐条应答（QueryArmory.products 回读）', async t => {
   const server = await fixture(t);
   const c = await server.connect();
-  const pb = (fieldNo, s) => {
-    const b = Buffer.from(String(s), 'utf8');
-    return Buffer.concat([Buffer.from([(fieldNo << 3) | 2, b.length]), b]);
-  };
-  const calls = [
-    ['/gameplay.Gameplay/PlayerJoinMatch', pb(1, '76561198222833676')],
+  const uid = '76561198222833676';
+
+  // QueryArmoryResponse（exe serializer 0xa170a0）：1 int32 / 2 repeated store.Product{1 id,2 PaymentMethod,3 bool}
+  c.send(frame(500, '/store.Store/QueryArmory'));
+  const qw = response.decode((await c.read()).subarray(4));
+  assert.deepEqual([qw.MessageId, qw.RPCPath, qw.ErrorCode], [500, '/store.Store/QueryArmory', 0]);
+  const qf = wireFields(qw.Message);
+  assert.ok(qf.length > 0 && qf.every(([no, w]) => no === 2 && w === 2), 'QueryArmory 只应出现 field2(repeated Product)');
+  const products = qf.map(([, , v]) => {
+    const p = wireFields(v);
+    const id = p.find(([no]) => no === 1);
+    const disp = p.find(([no]) => no === 3);
+    return { id: id && id[2].toString('utf8'), disp };
+  });
+  assert.equal(products.length, 190, 'DT_StoreProduct 190 行 → 190 个 Product');
+  assert.ok(products.some(p => p.id === 'WeaponTest'));
+  assert.ok(products.every(p => p.id && p.disp && p.disp[1] === 0 && p.disp[2] === 1), 'Product.id=1(string), Product.f3=3(bool=true)');
+
+  const empties = [
+    ['/gameplay.Gameplay/PlayerJoinMatch', pbStr(1, uid)],
     ['/gameplay.Gameplay/QueryLastMatchData', Buffer.alloc(0)],
     ['/gameplay.Gameplay/QueryRecentMatch', Buffer.alloc(0)],
     ['/gameplay.Gameplay/QueryRecentPlayer', Buffer.alloc(0)],
-    ['/store.Store/QueryArmory', Buffer.alloc(0)],
-    ['/store.Store/PurchaseInArmory', pb(1, 'WeaponTest')],
+    ['/store.Store/PurchaseInArmory', pbStr(1, 'WeaponTest')],
     ['/store.Store/QueryPersonalBlackMarket', Buffer.alloc(0)],
-    ['/store.Store/PurchaseInBlackMarket', pb(1, 'WeaponTest')],
+    ['/store.Store/PurchaseInBlackMarket', pbStr(1, 'WeaponTest')],
   ];
-  for (const [i, [route, body]] of calls.entries()) {
-    c.send(frame(500 + i, route, body));
+  for (const [i, [route, body]] of empties.entries()) {
+    c.send(frame(501 + i, route, body));
     const w = response.decode((await c.read()).subarray(4));
-    assert.deepEqual([w.MessageId, w.RPCPath, w.ErrorCode], [500 + i, route, 0]);
-    assert.equal(w.Message.length, 0);
+    assert.deepEqual([w.MessageId, w.RPCPath, w.ErrorCode], [501 + i, route, 0]);
+    assert.equal(w.Message.length, 0, route + ' 成功路径应为默认值空正文');
   }
   c.send(frame(550, queryPresence));
   const alive = response.decode((await c.read()).subarray(4));
@@ -455,49 +555,68 @@ test('降级模式 connectServer 也要记住 playerId（后续 RPC 不落 unkno
   assert.equal(me.steamId64, sid);
 });
 
-test('P3/P4 Batch4：challenge 2 + redeem 2 + account 2 + feedback 2 逐条应答', async t => {
+test('P3/P4 Batch4：challenge 2 + redeem 2 + account 2 + feedback 2 逐条应答（UseResp/GetAceId/GetUserId 回读）', async t => {
   const server = await fixture(t);
   const c = await server.connect();
-  const pb = (fieldNo, s) => {
-    const b = Buffer.from(String(s), 'utf8');
-    return Buffer.concat([Buffer.from([(fieldNo << 3) | 2, b.length]), b]);
-  };
   const uid = '76561198222833676';
-  const calls = [
+
+  // UpdateChallengeGroupsReq 真实字段号：1 repeated EventInfo, 2 userId（exe serializer 0x9dc9e0）→ 不能再按 field1 读 userId
+  const upd = Buffer.concat([pbMsg(1, pbStr(1, 'evt-1')), pbStr(2, uid)]);
+  const empties = [
     ['/challenge.Challenge/GetChallengeGroupsProgress', Buffer.alloc(0)],
-    ['/challenge.Challenge/UpdateChallengeGroups', pb(1, uid)],
+    ['/challenge.Challenge/UpdateChallengeGroups', upd],
     ['/redeem.Redeem/CheckVCFromPSN', Buffer.alloc(0)],
-    ['/redeem.Redeem/UseRedeemCode', pb(1, 'WeaponTest')],
-    ['/account.InternalAccount/GetAceId', pb(1, uid)],
-    ['/account.InternalAccount/GetUserId', pb(1, uid)],
-    ['/feedback.feedback/Create', Buffer.concat([pb(1, 'feedback title'), pb(2, 'feedback content'), pb(3, 'context')])],
-    ['/feedback.feedback/CreateReport', Buffer.concat([pb(1, uid), pb(2, 'report content')])],
+    ['/feedback.feedback/Create', Buffer.concat([pbStr(1, 'feedback title'), pbStr(2, 'feedback content'), pbStr(3, 'context')])],
+    ['/feedback.feedback/CreateReport', Buffer.concat([pbStr(1, uid), pbStr(2, 'report content')])],
   ];
-  for (const [i, [route, body]] of calls.entries()) {
+  for (const [i, [route, body]] of empties.entries()) {
     c.send(frame(600 + i, route, body));
     const w = response.decode((await c.read()).subarray(4));
     assert.deepEqual([w.MessageId, w.RPCPath, w.ErrorCode], [600 + i, route, 0]);
-    assert.equal(w.Message.length, 0);
+    assert.equal(w.Message.length, 0, route + ' 成功路径应为默认值空正文');
   }
+
+  // redeem.UseResp（exe serializer 0xa14b30）：1 int32 / 2 repeated redeem.Item{1 id}
+  c.send(frame(610, '/redeem.Redeem/UseRedeemCode', pbStr(1, 'WeaponTest')));
+  const uw = response.decode((await c.read()).subarray(4));
+  assert.deepEqual([uw.MessageId, uw.RPCPath, uw.ErrorCode], [610, '/redeem.Redeem/UseRedeemCode', 0]);
+  const uf = wireFields(uw.Message);
+  assert.ok(uf.length > 0 && uf.every(([no, w]) => no === 2 && w === 2), 'UseResp 只应出现 field2(repeated Item)');
+  const itemIds = uf.map(([, , v]) => wireFields(v).find(([no]) => no === 1)[2].toString('utf8'));
+  assert.ok(itemIds.length > 0, 'WeaponTest 的 RewardItemList → UseResp.items');
+  assert.ok(itemIds.every(x => x.length > 0));
+
+  // account.GetAceIdResp（exe serializer 0x9d0590）：field1 repeated string aceIds（field2 为 int32）
+  c.send(frame(611, '/account.InternalAccount/GetAceId', pbStr(1, uid)));
+  const aw = response.decode((await c.read()).subarray(4));
+  assert.deepEqual([aw.MessageId, aw.RPCPath, aw.ErrorCode], [611, '/account.InternalAccount/GetAceId', 0]);
+  const af = wireFields(aw.Message);
+  assert.ok(af.length > 0 && af.every(([no, w]) => no === 1 && w === 2), 'GetAceIdResp 只应出现 field1(aceIds)');
+  assert.deepEqual(af.map(([, , v]) => v.toString('utf8')), [uid]);
+
+  // account.GetUserIdResp（exe serializer 0x9d0e00）：field2 repeated AccountUserIdMapping{1 accountId,2 userId}
+  c.send(frame(612, '/account.InternalAccount/GetUserId', pbStr(1, uid)));
+  const gw = response.decode((await c.read()).subarray(4));
+  assert.deepEqual([gw.MessageId, gw.RPCPath, gw.ErrorCode], [612, '/account.InternalAccount/GetUserId', 0]);
+  const gf = wireFields(gw.Message);
+  assert.deepEqual(gf.map(([no, w]) => [no, w]), [[2, 2]]);
+  const maps = gf.map(([, , v]) => Object.fromEntries(wireFields(v).map(([no, , x]) => [no, x.toString('utf8')])));
+  assert.deepEqual(maps, [{ 1: uid, 2: uid }]);
+
   c.send(frame(650, queryPresence));
   const alive = response.decode((await c.read()).subarray(4));
   assert.deepEqual([alive.MessageId, alive.RPCPath, alive.ErrorCode], [650, queryPresence, 0]);
 });
 
-test('P3/P4 Batch5：assets legacy 5 + mission internal 2 + playerdata 4（DGS 复用统计 schema）', async t => {
+test('P3/P4 Batch5：assets legacy 5 + mission internal 2 + playerdata 4（QueryAssetsInMatchResp / DGS 回读）', async t => {
   const server = await fixture(t);
   const c = await server.connect();
-  const pb = (fieldNo, s) => {
-    const b = Buffer.from(String(s), 'utf8');
-    return Buffer.concat([Buffer.from([(fieldNo << 3) | 2, b.length]), b]);
-  };
   const uid = '76561198222833676';
   const ackPaths = [
     ['/assets.Assets/GetPlayerArchive', Buffer.alloc(0)],
     ['/assets.Assets/UpdateRoleArchive', Buffer.alloc(0)],
     ['/assets.Assets/UpdateWeaponArchive', Buffer.alloc(0)],
     ['/assets.Assets/InternalUnlockAll', Buffer.alloc(0)],
-    ['/assets.Assets/QueryAssetsInMatch', pb(1, uid)],
     ['/mission.Mission/InternalAddOrModifyMission', Buffer.alloc(0)],
     ['/mission.Mission/InternalModifyLoginActivity', Buffer.alloc(0)],
     ['/playerdata.PlayerDataClient/InternalAdd', Buffer.alloc(0)],
@@ -508,8 +627,17 @@ test('P3/P4 Batch5：assets legacy 5 + mission internal 2 + playerdata 4（DGS �
     c.send(frame(700 + i, route, body));
     const w = response.decode((await c.read()).subarray(4));
     assert.deepEqual([w.MessageId, w.RPCPath, w.ErrorCode], [700 + i, route, 0]);
-    assert.equal(w.Message.length, 0);
+    assert.equal(w.Message.length, 0, route + ' 成功路径应为默认值空正文');
   }
+
+  // QueryAssetsInMatchResp（exe serializer 0x9d4780）：1 string userId / 2 repeated AvailableCharacterEquipment / 3 int32
+  c.send(frame(735, '/assets.Assets/QueryAssetsInMatch', pbStr(1, uid)));
+  const aw = response.decode((await c.read()).subarray(4));
+  assert.deepEqual([aw.MessageId, aw.RPCPath, aw.ErrorCode], [735, '/assets.Assets/QueryAssetsInMatch', 0]);
+  const af = wireFields(aw.Message);
+  assert.deepEqual(af.map(([no, w]) => [no, w]), [[1, 2]]);
+  assert.equal(af[0][2].toString('utf8'), uid);
+
   // GetDataStatisticsInfoForDGS 复用 GetDataStatisticsInfoResponse（StatusCode=0 显式 presence → 2B）
   c.send(frame(740, '/playerdata.PlayerDataClient/GetDataStatisticsInfoForDGS'));
   const dw = response.decode((await c.read()).subarray(4));

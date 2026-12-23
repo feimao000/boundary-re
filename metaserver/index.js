@@ -1128,6 +1128,7 @@ app.post("/connectServer", (req, res) => {
 const net = require('net');
 
 const protobuf = require("protobufjs");
+const responseCodec = require("./response-codec.js");
 
 const crypto = require("crypto");
 
@@ -1437,7 +1438,8 @@ P34_RPC.set('/chat.chat/Create', (sid, bytes) => {
   const roomId = crypto.randomUUID();
   P34_ChatRooms.set(roomId, { id: roomId, owner: sid, members: new Set([sid]), messages: [] });
   console.log(`[CHAT] create room=${roomId} owner=${sid} req=${bytes.length}B`);
-  return P34_EMPTY; // CreateResp.roomId 字段号未证实，空回执为主
+  // chat.CreateResp（exe serializer 0x9de870）：1 string roomId（UTF-8 verify 名 chat.CreateResp.roomId）/ 2 int32
+  return P34_encode('chat.CreateResp', { roomId });
 });
 P34_RPC.set('/chat.chat/Join', (sid, bytes) => {
   console.log(`[CHAT] join sid=${sid} req=${bytes.length}B hex=${P34_hexSample(bytes)}`);
@@ -1462,8 +1464,25 @@ P34_RPC.set('/chat.chat/QueryJoined', (sid, bytes) => {
   return P34_EMPTY; // *Resp 字段号未证实
 });
 P34_RPC.set('/chat.chat/SendChatMessage', (sid, bytes) => {
-  console.log(`[CHAT] sendMessage sid=${sid} req=${bytes.length}B hex=${P34_hexSample(bytes)}`);
-  return P34_EMPTY;
+  // SendChatMessageReq（exe serializer 0x9df8c0）：1 roomId(string)，2 chatMessage(chat.ChatMessage)
+  const roomId = P34_strField(bytes, 1);
+  const rawMsg = P34_bytesField(bytes, 2);
+  let chatMessage = null;
+  if (rawMsg && rawMsg.length) {
+    try {
+      const m = responseCodec.decodeMessage('chat.ChatMessage', rawMsg);
+      chatMessage = {
+        senderName: m.senderName || sid,
+        content: m.content || '',
+        sendDate: m.sendDate || new Date().toISOString(),
+      };
+      const room = P34_ChatRooms.get(roomId);
+      if (room) room.messages.push(chatMessage);
+    } catch (e) { console.log(`[CHAT] sendMessage decode failed: ${e.message}`); }
+  }
+  console.log(`[CHAT] sendMessage sid=${sid} room=${roomId || "?"} req=${bytes.length}B chatMessage=${chatMessage ? "yes" : "no"}`);
+  // SendChatMessageResp（exe serializer 0x9dfd50）：1 int32 / 2 chat.ChatMessage{1 senderName,2 content,3 sendDate}
+  return P34_encode('chat.SendChatMessageResp', { chatMessage });
 });
 
 // ── collector.Collector（2）：遥测（只留档，不回传数据）──
@@ -1514,6 +1533,51 @@ function P34_strFieldAll(bytes, fieldNo) {
   } catch (e) { /* 解不出当空 */ }
   return out;
 }
+// 取某个 length-delimited 字段的原始字节（best-effort；仅用于读请求）。
+function P34_bytesField(bytes, fieldNo) {
+  try {
+    const reader = new protobuf.Reader(bytes);
+    while (reader.pos < reader.len) {
+      const tag = reader.uint32();
+      const field = tag >>> 3, wire = tag & 7;
+      if (wire === 2) {
+        const len = reader.uint32();
+        const start = reader.pos;
+        const end = start + len;
+        if (field === fieldNo) return Buffer.from(bytes.subarray(start, end));
+        reader.pos = end;
+      } else if (wire === 0) { reader.uint64(); }
+      else if (wire === 1) { reader.fixed64(); }
+      else if (wire === 5) { reader.fixed32(); }
+      else { break; }
+    }
+  } catch (e) { /* 解不出当空 */ }
+  return null;
+}
+
+// P34 响应体统一走 response-codec.js（字段号来自 exe 已确证 schema，见 schema_response_fields.json）。
+function P34_encode(messageName, obj) {
+  try { return responseCodec.encodeMessage(messageName, obj || {}); }
+  catch (e) { console.log(`[P34] encode failed ${messageName}: ${e.message}`); return P34_EMPTY; }
+}
+
+// party.PartyInfo（exe serializer 0xa0d1f0）：
+//   1 partyId / 2 PartyConfig{1 int32} / 3 leaderId / 4 repeated PartyMember / 5,6 int32
+function P34_partyInfo(p) {
+  return {
+    partyId: p.id,
+    leaderId: p.leader || '',
+    members: [...p.members].map(uid => ({ userId: uid })),
+  };
+}
+
+// DT_StoreProduct 行 -> store.Product（exe serializer 0xa16320）：1 id / 2 repeated PaymentMethod / 3 bool。
+// 字段号已确证；PaymentMethod 的 CurrencyType 枚举数值未从 exe 确证 → 只回 id 与 bIsDisplay(True/False)。
+function P34_armoryProducts() {
+  const rows = P34_defs('DT_StoreProduct');
+  return Object.keys(rows).map(id => ({ id, f3: String(rows[id].bIsDisplay).toLowerCase() === 'true' }));
+}
+
 function P34_ensureParty(partyId) {
   if (!P34_Parties.has(partyId)) {
     P34_Parties.set(partyId, { id: partyId, leader: "", members: new Set(), invites: new Set(), createdAt: Date.now() });
@@ -1530,8 +1594,10 @@ P34_RPC.set('/party.party/Join', (sid, bytes) => {
   const partyId = P34_strField(bytes, 1);
   const p = P34_ensureParty(partyId || '(missing)');
   p.members.add(sid);
+  if (!p.leader) p.leader = sid;
   console.log(`[PARTY] join sid=${sid} party=${partyId || "?"} members=${p.members.size}`);
-  return P34_EMPTY;
+  // party.JoinResp（exe serializer 0xa0c200）：1 int32 / 2 party.PartyInfo
+  return P34_encode('party.JoinResp', { party: P34_partyInfo(p) });
 });
 P34_RPC.set('/party.party/Leave', (sid, bytes) => {
   const partyId = P34_strField(bytes, 1);
@@ -1606,7 +1672,10 @@ P34_RPC.set('/mission.Mission/RefreshDailyActivity', (sid, bytes) => {
   // RefreshDailyActivityReq{questID=1} → Resp{newQuestID,oldQuestID}（字段号未证实 → 空回执）
   const questID = P34_strField(bytes, 1);
   console.log(`[DAILY] refresh sid=${sid} questID=${questID || "?"} hex=${P34_hexSample(bytes)}`);
-  return P34_EMPTY;
+  // mission.RefreshDailyActivityResp（exe serializer 0x9ff670）：
+  //   1 int32 / 2 newQuestID / 3 oldQuestID / 4 int32
+  // 无任务轮换表 → 新旧任务都回请求的 questID；字段号/线型按 exe 确证。
+  return P34_encode('mission.RefreshDailyActivityResp', { newQuestID: questID, oldQuestID: questID });
 });
 
 // ── definitions 懒加载（dt-export 已补 149 张；缺表 → 空表，逻辑照常跑）──
@@ -1653,14 +1722,17 @@ function P34_purchase(sid, bytes, kind) {
     }
   } catch (e) { console.log(`[STORE] unlock failed: ${e.message}`); }
   console.log(`[STORE] ${kind} sid=${sid} product=${productId || "?"} known=${row ? "yes" : "no"} rewardIds=${rewards.length} unlocked=${unlocked}`);
+  return { productId, rewards, unlocked };
 }
 
 // ── store.Store（4）：军械库/黑市 查询+购买。DT_StoreProduct 190 行已就位；
 //    Query* 响应 schema 字段号未证实 → 空回执（数据侧已可读）。──
 P34_RPC.set('/store.Store/QueryArmory', (sid) => {
   const n = Object.keys(P34_defs('DT_StoreProduct')).length;
-  console.log(`[STORE] queryArmory sid=${sid} DT_StoreProduct=${n}`);
-  return P34_EMPTY;
+  const products = P34_armoryProducts();
+  console.log(`[STORE] queryArmory sid=${sid} DT_StoreProduct=${n} products=${products.length}`);
+  // QueryArmoryResponse（exe serializer 0xa170a0）：1 int32 / 2 repeated store.Product
+  return P34_encode('store.QueryArmoryResponse', { products });
 });
 P34_RPC.set('/store.Store/PurchaseInArmory', (sid, bytes) => {
   P34_purchase(sid, bytes, 'purchaseInArmory');
@@ -1713,8 +1785,8 @@ P34_RPC.set('/challenge.Challenge/GetChallengeGroupsProgress', (sid) => {
   return P34_EMPTY;
 });
 P34_RPC.set('/challenge.Challenge/UpdateChallengeGroups', (sid, bytes) => {
-  // UpdateChallengeGroupsReq{userId=1}
-  const userId = P34_strField(bytes, 1) || sid;
+  // UpdateChallengeGroupsReq（exe serializer 0x9dc9e0）：1 repeated EventInfo, 2 string userId
+  const userId = P34_strField(bytes, 2) || sid;
   if (!P34_ChallengeProgress.has(sid)) P34_ChallengeProgress.set(sid, { groups: new Map(), updatedAt: Date.now() });
   const st = P34_ChallengeProgress.get(sid);
   st.updatedAt = Date.now();
@@ -1732,9 +1804,10 @@ P34_RPC.set('/redeem.Redeem/UseRedeemCode', (sid, bytes) => {
   // 同一码记录已用（幂等）。UseResp{Item{id}} 字段号未证实 → 空回执。
   const code = P34_strField(bytes, 1);
   if (code) P34_RedeemedCodes.set(code, { sid, at: Date.now() });
-  P34_purchase(sid, bytes, 'useRedeemCode');
+  const redeemed = P34_purchase(sid, bytes, 'useRedeemCode');
   console.log(`[REDEEM] useRedeemCode sid=${sid} code=${code || "?"} usedTotal=${P34_RedeemedCodes.size}`);
-  return P34_EMPTY;
+  // redeem.UseResp（exe serializer 0xa14b30）：1 int32 / 2 repeated redeem.Item{1 id}
+  return P34_encode('redeem.UseResp', { items: ((redeemed && redeemed.rewards) || []).map(id => ({ id })) });
 });
 
 // ── account.InternalAccount（2）：AceId / UserId 映射（无真实账号库 → 留档回执）。──
@@ -1742,13 +1815,15 @@ P34_RPC.set('/account.InternalAccount/GetAceId', (sid, bytes) => {
   // GetAceIdReq{userIds=1 repeated}
   const ids = P34_strFieldAll(bytes, 1);
   console.log(`[ACCOUNT] getAceId sid=${sid} userIds=${ids.length}${ids.length ? " [" + ids.slice(0, 3).join(",") + "]" : ""}`);
-  return P34_EMPTY; // GetAceIdResp{aceIds} 字段号未证实
+  // account.GetAceIdResp（exe serializer 0x9d0590）：1 repeated string aceIds / 2 int32；userId->aceId 无映射库 → 恒等映射
+  return P34_encode('account.GetAceIdResp', { aceIds: ids });
 });
 P34_RPC.set('/account.InternalAccount/GetUserId', (sid, bytes) => {
   // GetUserIdReq{accountIds=1 repeated}
   const ids = P34_strFieldAll(bytes, 1);
   console.log(`[ACCOUNT] getUserId sid=${sid} accountIds=${ids.length}${ids.length ? " [" + ids.slice(0, 3).join(",") + "]" : ""}`);
-  return P34_EMPTY; // GetUserIdResp 字段号未证实
+  // account.GetUserIdResp（exe serializer 0x9d0e00）：1 int32 / 2 repeated AccountUserIdMapping{1 accountId,2 userId}
+  return P34_encode('account.GetUserIdResp', { mappings: ids.map(id => ({ accountId: id, userId: id })) });
 });
 
 // ── feedback.feedback（2）：反馈/举报（留档内存 + 日志；*Resp 字段号未证实 → 空回执）。──
@@ -1802,7 +1877,8 @@ P34_RPC.set('/assets.Assets/QueryAssetsInMatch', (sid, bytes) => {
   // QueryAssetsInMatchReq{userId=1} → Resp{userId, ...items}（字段号未证实 → 空回执）
   const userId = P34_strField(bytes, 1) || sid;
   console.log(`[ASSETS] queryAssetsInMatch sid=${sid} userId=${userId} items=${WEAPON_IDS.length + PART_IDS.length}`);
-  return P34_EMPTY;
+  // QueryAssetsInMatchResp（exe serializer 0x9d4780）：1 userId / 2 repeated AvailableCharacterEquipment / 3 int32
+  return P34_encode('assets.QueryAssetsInMatchResp', { userId });
 });
 
 // ── mission.Mission 内部方法（2）：任务/登录活动改写（运营面，留档回执）。──
@@ -2182,21 +2258,14 @@ const server = net.createServer((socket) => {
         socket.write(WrapMessageAndSerialize(MessageId, RPCPath, ResponseBytes));
       }
       else if(RPCPath === "/party.party/Create"){
-        //console.log("[RECV] Party Create!");
-        
-        Root = loadGateProto("Response/CreatePartyResponse.proto");
-
-        let CreatePartyResponseType = Root.lookupType("ProjectBoundary.CreatePartyResponse");
-
-        // P3/P4：登记到 P34_Parties，供 Join/Leave/Kick/Promote/Invitation 生命周期引用
+        // party.CreateResp（exe serializer 0xa0b790）：1 int32 / 2 string partyId / 3 party.PartyConfig{1 int32}
+        // 旧 CreatePartyResponse 的 field3 是 repeated string PartyMembers，和客户端真实 schema
+        // （field3=PartyConfig message）不符 → 改走已确证编码（只回 field2 partyId）。
         const CreatedPartyId = crypto.randomUUID().toString();
         P34_Parties.set(CreatedPartyId, { id: CreatedPartyId, leader: lastPlayerId || TEMP_USER_ID, members: new Set([lastPlayerId || TEMP_USER_ID]), invites: new Set(), createdAt: Date.now() });
 
-        let CreatePartyResponse = CreatePartyResponseType.create({StatusCode: 0, PartyId: CreatedPartyId, PartyMembers: [TEMP_USER_ID]});
-
-        let ResponseBytes = CreatePartyResponseType.encode(CreatePartyResponse).finish();
-
-        socket.write(WrapMessageAndSerialize(MessageId, RPCPath, ResponseBytes));
+        const CreateRespBytes = P34_encode('party.CreateResp', { partyId: CreatedPartyId });
+        socket.write(WrapMessageAndSerialize(MessageId, RPCPath, CreateRespBytes));
       }
       else if(RPCPath === "/party.party/Ready"){
         //console.log("[RECV] Party Ready!");
@@ -2222,10 +2291,13 @@ const server = net.createServer((socket) => {
         socket.write(WrapMessageAndSerialize(MessageId, RPCPath, ResponseBytes));
       }
       else if(RPCPath === "/party.party/Get"){
-        //console.log("[RECV] Get Party!");
-        // party.GetReq{partyId} -> party.GetResp（字段号未逆向，先回空正文：
-        // proto3 默认值 = 无队伍信息，ErrorCode=0 不再让请求悬空）。
-        socket.write(WrapMessageAndSerialize(MessageId, RPCPath, Buffer.alloc(0)));
+        // party.GetReq{partyId=1} -> party.GetResp{1 int32, 2 party.PartyInfo}（exe serializer 0xa0be10）
+        // 有队伍 → PartyInfo{1 partyId, 3 leaderId, 4 repeated PartyMember{1 userId,...}}；
+        // 无队伍 → 空正文（= 各字段 proto3 默认值）。
+        const GetPartyId = P34_strField(MessageBytes, 1);
+        const FoundParty = GetPartyId ? P34_Parties.get(GetPartyId) : null;
+        const GetRespBytes = FoundParty ? P34_encode('party.GetResp', { party: P34_partyInfo(FoundParty) }) : Buffer.alloc(0);
+        socket.write(WrapMessageAndSerialize(MessageId, RPCPath, GetRespBytes));
       }
       else if(RPCPath === "/chat.chat/TextFilter"){
         //console.log("[RECV] Text Filter!");

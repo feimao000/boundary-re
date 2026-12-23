@@ -1,0 +1,1386 @@
+{
+ "schema": "projectboundary-response-fields-v1",
+ "generatedAt": "2026-12-23",
+ "evidence": {
+  "binary": "ProjectBoundarySteam-Win64-Shipping.exe (Build 14530908, 102,362,112 B)",
+  "method": "generated protobuf C++ serializers: message name string -> GetTypeName helper (vtable slot 1) -> vtable[10] = _InternalSerialize, vtable[9] = _InternalParse; tags/field numbers read from the decompiled serializer (ghidra src_pdata/FUN_<serializerRva>.cpp)",
+  "schemaStrings": "RE/out/proto_schema_strings.txt (matches string-literal names passed to UTF-8 verify: only string-typed fields emit a name)",
+  "note": "schema strings are sorted lexicographically, NOT declaration order; field numbers below come from executable code only"
+ },
+ "keyConvention": "string-field keys are the exact names from proto_schema_strings.txt; f<N> keys are wire-confirmed fields whose names are not recoverable (generated protobuf code emits no name for non-string fields)",
+ "messages": {
+  "account.GetAceIdResp": {
+   "fields": [
+    {
+     "no": 1,
+     "key": "aceIds",
+     "name": "aceIds",
+     "type": "string",
+     "wire": 2,
+     "repeated": true
+    },
+    {
+     "no": 2,
+     "key": "f2",
+     "name": null,
+     "type": "int32",
+     "wire": 0,
+     "note": "synthetic key: generated code emits no field-name literal for non-string fields; number/wire read from serializer tag"
+    }
+   ],
+   "serializerRva": "0x9d0590",
+   "parserRva": "0x9d0370",
+   "typenameHelperRva": "0x9d0770",
+   "vtableFileOffset": "0x41fc218"
+  },
+  "account.GetUserIdResp": {
+   "fields": [
+    {
+     "no": 1,
+     "key": "f1",
+     "name": null,
+     "type": "int32",
+     "wire": 0,
+     "note": "synthetic key: generated code emits no field-name literal for non-string fields; number/wire read from serializer tag"
+    },
+    {
+     "no": 2,
+     "key": "mappings",
+     "name": null,
+     "type": "message",
+     "wire": 2,
+     "repeated": true,
+     "message": "account.AccountUserIdMapping",
+     "note": "synthetic key: generated code emits no field-name literal for non-string fields; number/wire read from serializer tag"
+    }
+   ],
+   "serializerRva": "0x9d0e00",
+   "parserRva": "0x9d0be0",
+   "typenameHelperRva": "0x9d1050",
+   "vtableFileOffset": "0x41fc2d8"
+  },
+  "account.AccountUserIdMapping": {
+   "fields": [
+    {
+     "no": 1,
+     "key": "accountId",
+     "name": "accountId",
+     "type": "string",
+     "wire": 2
+    },
+    {
+     "no": 2,
+     "key": "userId",
+     "name": "userId",
+     "type": "string",
+     "wire": 2
+    }
+   ],
+   "serializerRva": "0x9cfba0",
+   "parserRva": "0x9cf970",
+   "typenameHelperRva": "0x9cfce0",
+   "vtableFileOffset": null
+  },
+  "assets.AvailableCharacterEquipment": {
+   "fields": [
+    {
+     "no": 1,
+     "key": "CharacterId",
+     "name": "CharacterId",
+     "type": "string",
+     "wire": 2
+    },
+    {
+     "no": 2,
+     "key": "pods",
+     "name": "pods",
+     "type": "string",
+     "wire": 2,
+     "repeated": true
+    },
+    {
+     "no": 3,
+     "key": "mobilityModule",
+     "name": "mobilityModule",
+     "type": "string",
+     "wire": 2,
+     "repeated": true
+    },
+    {
+     "no": 4,
+     "key": "meleeWeapon",
+     "name": "meleeWeapon",
+     "type": "string",
+     "wire": 2,
+     "repeated": true
+    },
+    {
+     "no": 5,
+     "key": "weapons",
+     "name": "weapons",
+     "type": "string",
+     "wire": 2,
+     "repeated": true
+    }
+   ],
+   "serializerRva": "0x9d2f60",
+   "parserRva": "0x9d2b40",
+   "typenameHelperRva": "0x9d3350",
+   "vtableFileOffset": null
+  },
+  "assets.QueryAssetsInMatchResp": {
+   "fields": [
+    {
+     "no": 1,
+     "key": "userId",
+     "name": "userId",
+     "type": "string",
+     "wire": 2
+    },
+    {
+     "no": 2,
+     "key": "equipments",
+     "name": null,
+     "type": "message",
+     "wire": 2,
+     "repeated": true,
+     "message": "assets.AvailableCharacterEquipment",
+     "note": "synthetic key: generated code emits no field-name literal for non-string fields; number/wire read from serializer tag"
+    },
+    {
+     "no": 3,
+     "key": "f3",
+     "name": null,
+     "type": "int32",
+     "wire": 0,
+     "note": "synthetic key: generated code emits no field-name literal for non-string fields; number/wire read from serializer tag"
+    }
+   ],
+   "serializerRva": "0x9d4780",
+   "parserRva": "0x9d44b0",
+   "typenameHelperRva": "0x9d4930",
+   "vtableFileOffset": "0x41fc6a8"
+  },
+  "assets.UpdateRoleArchiveResp": {
+   "fields": [
+    {
+     "no": 1,
+     "key": "f1",
+     "name": null,
+     "type": "int32",
+     "wire": 0,
+     "note": "synthetic key: generated code emits no field-name literal for non-string fields; number/wire read from serializer tag"
+    }
+   ],
+   "serializerRva": "0x9d6fa0",
+   "parserRva": "0x9d6e20",
+   "typenameHelperRva": "0x9d70b0",
+   "vtableFileOffset": "0x41fc948"
+  },
+  "assets.UpdateWeaponArchiveResp": {
+   "fields": [
+    {
+     "no": 1,
+     "key": "f1",
+     "name": null,
+     "type": "int32",
+     "wire": 0,
+     "note": "synthetic key: generated code emits no field-name literal for non-string fields; number/wire read from serializer tag"
+    }
+   ],
+   "serializerRva": "0x9d6fa0",
+   "parserRva": "0x9d6e20",
+   "typenameHelperRva": "0x9d7630",
+   "vtableFileOffset": "0x41fca08"
+  },
+  "challenge.EventInfo": {
+   "fields": [
+    {
+     "no": 1,
+     "key": "eventId",
+     "name": "eventId",
+     "type": "string",
+     "wire": 2
+    },
+    {
+     "no": 2,
+     "key": "f2",
+     "name": null,
+     "type": "int32",
+     "wire": 0,
+     "note": "synthetic key: generated code emits no field-name literal for non-string fields; number/wire read from serializer tag"
+    }
+   ],
+   "serializerRva": "0x9db4f0",
+   "parserRva": "0x9db2e0",
+   "typenameHelperRva": "0x9db650",
+   "vtableFileOffset": null
+  },
+  "challenge.Progress": {
+   "fields": [
+    {
+     "no": 1,
+     "key": "trigger",
+     "name": "trigger",
+     "type": "string",
+     "wire": 2
+    },
+    {
+     "no": 2,
+     "key": "challengeGroupId",
+     "name": "challengeGroupId",
+     "type": "string",
+     "wire": 2
+    },
+    {
+     "no": 3,
+     "key": "events",
+     "name": null,
+     "type": "message",
+     "wire": 2,
+     "repeated": true,
+     "message": "challenge.EventInfo",
+     "note": "synthetic key: generated code emits no field-name literal for non-string fields; number/wire read from serializer tag"
+    },
+    {
+     "no": 4,
+     "key": "f4",
+     "name": null,
+     "type": "bool",
+     "wire": 0,
+     "note": "synthetic key: generated code emits no field-name literal for non-string fields; number/wire read from serializer tag"
+    },
+    {
+     "no": 5,
+     "key": "f5",
+     "name": null,
+     "type": "bool",
+     "wire": 0,
+     "note": "synthetic key: generated code emits no field-name literal for non-string fields; number/wire read from serializer tag"
+    },
+    {
+     "no": 6,
+     "key": "f6",
+     "name": null,
+     "type": "int32",
+     "wire": 0,
+     "note": "synthetic key: generated code emits no field-name literal for non-string fields; number/wire read from serializer tag"
+    }
+   ],
+   "serializerRva": "0x9dc320",
+   "parserRva": "0x9dbef0",
+   "typenameHelperRva": "0x9dc570",
+   "vtableFileOffset": null
+  },
+  "challenge.GetChallengeGroupsProgressResp": {
+   "fields": [
+    {
+     "no": 1,
+     "key": "f1",
+     "name": null,
+     "type": "int32",
+     "wire": 0,
+     "note": "synthetic key: generated code emits no field-name literal for non-string fields; number/wire read from serializer tag"
+    },
+    {
+     "no": 2,
+     "key": "progress",
+     "name": null,
+     "type": "message",
+     "wire": 2,
+     "repeated": true,
+     "message": "challenge.Progress",
+     "note": "synthetic key: generated code emits no field-name literal for non-string fields; number/wire read from serializer tag"
+    }
+   ],
+   "serializerRva": "0x9dbb00",
+   "parserRva": "0x9db8e0",
+   "typenameHelperRva": "0x9dbc60",
+   "vtableFileOffset": "0x41fd1e8"
+  },
+  "challenge.UpdateChallengeGroupsResp": {
+   "fields": [
+    {
+     "no": 1,
+     "key": "f1",
+     "name": null,
+     "type": "int32",
+     "wire": 0,
+     "note": "synthetic key: generated code emits no field-name literal for non-string fields; number/wire read from serializer tag"
+    }
+   ],
+   "serializerRva": "0x9d6fa0",
+   "parserRva": "0x9d6e20",
+   "typenameHelperRva": "0x9dcbc0",
+   "vtableFileOffset": "0x41fd308"
+  },
+  "chat.AddMemberResp": {
+   "fields": [
+    {
+     "no": 1,
+     "key": "f1",
+     "name": null,
+     "type": "int32",
+     "wire": 0,
+     "note": "synthetic key: generated code emits no field-name literal for non-string fields; number/wire read from serializer tag"
+    }
+   ],
+   "serializerRva": "0x9d6fa0",
+   "parserRva": "0x9d6e20",
+   "typenameHelperRva": "0x9ddd00",
+   "vtableFileOffset": "0x41fd540"
+  },
+  "chat.ChatMessage": {
+   "fields": [
+    {
+     "no": 1,
+     "key": "senderName",
+     "name": "senderName",
+     "type": "string",
+     "wire": 2
+    },
+    {
+     "no": 2,
+     "key": "content",
+     "name": "content",
+     "type": "string",
+     "wire": 2
+    },
+    {
+     "no": 3,
+     "key": "sendDate",
+     "name": "sendDate",
+     "type": "string",
+     "wire": 2
+    }
+   ],
+   "serializerRva": "0x9de140",
+   "parserRva": "0x9ddea0",
+   "typenameHelperRva": "0x9de2c0",
+   "vtableFileOffset": null
+  },
+  "chat.CreateResp": {
+   "fields": [
+    {
+     "no": 1,
+     "key": "roomId",
+     "name": "roomId",
+     "type": "string",
+     "wire": 2
+    },
+    {
+     "no": 2,
+     "key": "f2",
+     "name": null,
+     "type": "int32",
+     "wire": 0,
+     "note": "synthetic key: generated code emits no field-name literal for non-string fields; number/wire read from serializer tag"
+    }
+   ],
+   "serializerRva": "0x9de870",
+   "parserRva": "0x9db2e0",
+   "typenameHelperRva": "0x9de9c0",
+   "vtableFileOffset": "0x41fd660"
+  },
+  "chat.JoinResp": {
+   "fields": [
+    {
+     "no": 1,
+     "key": "f1",
+     "name": null,
+     "type": "int32",
+     "wire": 0,
+     "note": "synthetic key: generated code emits no field-name literal for non-string fields; number/wire read from serializer tag"
+    },
+    {
+     "no": 2,
+     "key": "f2",
+     "name": null,
+     "type": "int32",
+     "wire": 0,
+     "note": "synthetic key: generated code emits no field-name literal for non-string fields; number/wire read from serializer tag"
+    }
+   ],
+   "serializerRva": "0x9dee80",
+   "parserRva": "0x9deca0",
+   "typenameHelperRva": "0x9deff0",
+   "vtableFileOffset": "0x41fd720"
+  },
+  "chat.LeaveResp": {
+   "fields": [
+    {
+     "no": 1,
+     "key": "f1",
+     "name": null,
+     "type": "int32",
+     "wire": 0,
+     "note": "synthetic key: generated code emits no field-name literal for non-string fields; number/wire read from serializer tag"
+    }
+   ],
+   "serializerRva": "0x9d6fa0",
+   "parserRva": "0x9d6e20",
+   "typenameHelperRva": "0x9df210",
+   "vtableFileOffset": "0x41fd7e0"
+  },
+  "chat.RemoveMemberResp": {
+   "fields": [
+    {
+     "no": 1,
+     "key": "f1",
+     "name": null,
+     "type": "int32",
+     "wire": 0,
+     "note": "synthetic key: generated code emits no field-name literal for non-string fields; number/wire read from serializer tag"
+    }
+   ],
+   "serializerRva": "0x9d6fa0",
+   "parserRva": "0x9d6e20",
+   "typenameHelperRva": "0x9df500",
+   "vtableFileOffset": "0x41fd8a0"
+  },
+  "chat.SendChatMessageResp": {
+   "fields": [
+    {
+     "no": 1,
+     "key": "f1",
+     "name": null,
+     "type": "int32",
+     "wire": 0,
+     "note": "synthetic key: generated code emits no field-name literal for non-string fields; number/wire read from serializer tag"
+    },
+    {
+     "no": 2,
+     "key": "chatMessage",
+     "name": null,
+     "type": "message",
+     "wire": 2,
+     "message": "chat.ChatMessage",
+     "note": "synthetic key: generated code emits no field-name literal for non-string fields; number/wire read from serializer tag"
+    }
+   ],
+   "serializerRva": "0x9dfd50",
+   "parserRva": "0x9dfb70",
+   "typenameHelperRva": "0x9dfe90",
+   "vtableFileOffset": "0x41fd960"
+  },
+  "chat.TextFilterRes": {
+   "fields": [
+    {
+     "no": 1,
+     "key": "text",
+     "name": "text",
+     "type": "string",
+     "wire": 2
+    },
+    {
+     "no": 2,
+     "key": "res",
+     "name": "res",
+     "type": "string",
+     "wire": 2
+    },
+    {
+     "no": 3,
+     "key": "f3",
+     "name": null,
+     "type": "int32",
+     "wire": 0,
+     "note": "synthetic key: generated code emits no field-name literal for non-string fields; number/wire read from serializer tag"
+    }
+   ],
+   "serializerRva": "0x9e0530",
+   "parserRva": "0x9e0290",
+   "typenameHelperRva": "0x9e06d0",
+   "vtableFileOffset": null
+  },
+  "chat.TextFilterResp": {
+   "fields": [
+    {
+     "no": 1,
+     "key": "results",
+     "name": null,
+     "type": "message",
+     "wire": 2,
+     "repeated": true,
+     "message": "chat.TextFilterRes",
+     "note": "synthetic key: generated code emits no field-name literal for non-string fields; number/wire read from serializer tag"
+    },
+    {
+     "no": 2,
+     "key": "f2",
+     "name": null,
+     "type": "int32",
+     "wire": 0,
+     "note": "synthetic key: generated code emits no field-name literal for non-string fields; number/wire read from serializer tag"
+    }
+   ],
+   "serializerRva": "0x9e0ba0",
+   "parserRva": "0x9e0980",
+   "typenameHelperRva": "0x9e0d10",
+   "vtableFileOffset": "0x41fda80"
+  },
+  "feedback.CreateResp": {
+   "fields": [
+    {
+     "no": 1,
+     "key": "f1",
+     "name": null,
+     "type": "int32",
+     "wire": 0,
+     "note": "synthetic key: generated code emits no field-name literal for non-string fields; number/wire read from serializer tag"
+    }
+   ],
+   "serializerRva": "0x9d6fa0",
+   "parserRva": "0x9d6e20",
+   "typenameHelperRva": "0x9f8b60",
+   "vtableFileOffset": "0x41ff288"
+  },
+  "gameplay.PlayerJoinMatchResp": {
+   "fields": [
+    {
+     "no": 1,
+     "key": "f1",
+     "name": null,
+     "type": "int32",
+     "wire": 0,
+     "note": "synthetic key: generated code emits no field-name literal for non-string fields; number/wire read from serializer tag"
+    }
+   ],
+   "serializerRva": "0x9d6fa0",
+   "parserRva": "0x9d6e20",
+   "typenameHelperRva": "0x9f9150",
+   "vtableFileOffset": "0x41ff450"
+  },
+  "mission.RefreshDailyActivityResp": {
+   "fields": [
+    {
+     "no": 1,
+     "key": "f1",
+     "name": null,
+     "type": "int32",
+     "wire": 0,
+     "note": "synthetic key: generated code emits no field-name literal for non-string fields; number/wire read from serializer tag"
+    },
+    {
+     "no": 2,
+     "key": "newQuestID",
+     "name": "newQuestID",
+     "type": "string",
+     "wire": 2
+    },
+    {
+     "no": 3,
+     "key": "oldQuestID",
+     "name": "oldQuestID",
+     "type": "string",
+     "wire": 2
+    },
+    {
+     "no": 4,
+     "key": "f4",
+     "name": null,
+     "type": "int32",
+     "wire": 0,
+     "note": "synthetic key: generated code emits no field-name literal for non-string fields; number/wire read from serializer tag"
+    }
+   ],
+   "serializerRva": "0x9ff670",
+   "parserRva": "0x9ff370",
+   "typenameHelperRva": "0x9ff870",
+   "vtableFileOffset": "0x42000e0"
+  },
+  "mission.SignInResp": {
+   "fields": [
+    {
+     "no": 1,
+     "key": "f1",
+     "name": null,
+     "type": "int32",
+     "wire": 0,
+     "note": "synthetic key: generated code emits no field-name literal for non-string fields; number/wire read from serializer tag"
+    }
+   ],
+   "serializerRva": "0x9d6fa0",
+   "parserRva": "0x9d6e20",
+   "typenameHelperRva": "0xa00330",
+   "vtableFileOffset": "0x4200260"
+  },
+  "party.AcceptInvitationResp": {
+   "fields": [
+    {
+     "no": 1,
+     "key": "f1",
+     "name": null,
+     "type": "int32",
+     "wire": 0,
+     "note": "synthetic key: generated code emits no field-name literal for non-string fields; number/wire read from serializer tag"
+    }
+   ],
+   "serializerRva": "0x9d6fa0",
+   "parserRva": "0x9d6e20",
+   "typenameHelperRva": "0xa0adf0",
+   "vtableFileOffset": "0x4201118"
+  },
+  "party.CreateResp": {
+   "fields": [
+    {
+     "no": 1,
+     "key": "f1",
+     "name": null,
+     "type": "int32",
+     "wire": 0,
+     "note": "synthetic key: generated code emits no field-name literal for non-string fields; number/wire read from serializer tag"
+    },
+    {
+     "no": 2,
+     "key": "partyId",
+     "name": "partyId",
+     "type": "string",
+     "wire": 2
+    },
+    {
+     "no": 3,
+     "key": "config",
+     "name": null,
+     "type": "message",
+     "wire": 2,
+     "message": "party.PartyConfig",
+     "note": "synthetic key: generated code emits no field-name literal for non-string fields; number/wire read from serializer tag"
+    }
+   ],
+   "serializerRva": "0xa0b790",
+   "parserRva": "0xa0b510",
+   "typenameHelperRva": "0xa0b910",
+   "vtableFileOffset": "0x42011d8"
+  },
+  "party.GetResp": {
+   "fields": [
+    {
+     "no": 1,
+     "key": "f1",
+     "name": null,
+     "type": "int32",
+     "wire": 0,
+     "note": "synthetic key: generated code emits no field-name literal for non-string fields; number/wire read from serializer tag"
+    },
+    {
+     "no": 2,
+     "key": "party",
+     "name": null,
+     "type": "message",
+     "wire": 2,
+     "message": "party.PartyInfo",
+     "note": "synthetic key: generated code emits no field-name literal for non-string fields; number/wire read from serializer tag"
+    }
+   ],
+   "serializerRva": "0xa0be10",
+   "parserRva": "0xa0bc30",
+   "typenameHelperRva": "0xa0bf50",
+   "vtableFileOffset": "0x4201298"
+  },
+  "party.JoinResp": {
+   "fields": [
+    {
+     "no": 1,
+     "key": "f1",
+     "name": null,
+     "type": "int32",
+     "wire": 0,
+     "note": "synthetic key: generated code emits no field-name literal for non-string fields; number/wire read from serializer tag"
+    },
+    {
+     "no": 2,
+     "key": "party",
+     "name": null,
+     "type": "message",
+     "wire": 2,
+     "message": "party.PartyInfo",
+     "note": "synthetic key: generated code emits no field-name literal for non-string fields; number/wire read from serializer tag"
+    }
+   ],
+   "serializerRva": "0xa0c200",
+   "parserRva": "0xa0bc30",
+   "typenameHelperRva": "0xa0c340",
+   "vtableFileOffset": "0x4201358"
+  },
+  "party.KickResp": {
+   "fields": [
+    {
+     "no": 1,
+     "key": "f1",
+     "name": null,
+     "type": "int32",
+     "wire": 0,
+     "note": "synthetic key: generated code emits no field-name literal for non-string fields; number/wire read from serializer tag"
+    }
+   ],
+   "serializerRva": "0x9d6fa0",
+   "parserRva": "0x9d6e20",
+   "typenameHelperRva": "0xa0c5b0",
+   "vtableFileOffset": "0x4201418"
+  },
+  "party.LeaveResp": {
+   "fields": [
+    {
+     "no": 1,
+     "key": "f1",
+     "name": null,
+     "type": "int32",
+     "wire": 0,
+     "note": "synthetic key: generated code emits no field-name literal for non-string fields; number/wire read from serializer tag"
+    }
+   ],
+   "serializerRva": "0x9d6fa0",
+   "parserRva": "0x9d6e20",
+   "typenameHelperRva": "0xa0c7d0",
+   "vtableFileOffset": "0x42014d8"
+  },
+  "party.PromoteResp": {
+   "fields": [
+    {
+     "no": 1,
+     "key": "f1",
+     "name": null,
+     "type": "int32",
+     "wire": 0,
+     "note": "synthetic key: generated code emits no field-name literal for non-string fields; number/wire read from serializer tag"
+    }
+   ],
+   "serializerRva": "0x9d6fa0",
+   "parserRva": "0x9d6e20",
+   "typenameHelperRva": "0xa0dec0",
+   "vtableFileOffset": "0x42016b8"
+  },
+  "party.QueryPresenceResp": {
+   "fields": [
+    {
+     "no": 1,
+     "key": "f1",
+     "name": null,
+     "type": "int32",
+     "wire": 0,
+     "note": "synthetic key: generated code emits no field-name literal for non-string fields; number/wire read from serializer tag"
+    },
+    {
+     "no": 2,
+     "key": "states",
+     "name": null,
+     "type": "message",
+     "wire": 2,
+     "repeated": true,
+     "message": "party.UserState",
+     "note": "synthetic key: generated code emits no field-name literal for non-string fields; number/wire read from serializer tag"
+    }
+   ],
+   "serializerRva": "0xa0e370",
+   "parserRva": "0xa0e150",
+   "typenameHelperRva": "0xa0e5c0",
+   "vtableFileOffset": "0x4201778"
+  },
+  "party.ReadyResp": {
+   "fields": [
+    {
+     "no": 1,
+     "key": "f1",
+     "name": null,
+     "type": "int32",
+     "wire": 0,
+     "note": "synthetic key: generated code emits no field-name literal for non-string fields; number/wire read from serializer tag"
+    }
+   ],
+   "serializerRva": "0x9d6fa0",
+   "parserRva": "0x9d6e20",
+   "typenameHelperRva": "0xa0ea50",
+   "vtableFileOffset": "0x4201838"
+  },
+  "party.RejectInvitationResp": {
+   "fields": [
+    {
+     "no": 1,
+     "key": "f1",
+     "name": null,
+     "type": "int32",
+     "wire": 0,
+     "note": "synthetic key: generated code emits no field-name literal for non-string fields; number/wire read from serializer tag"
+    }
+   ],
+   "serializerRva": "0x9d6fa0",
+   "parserRva": "0x9d6e20",
+   "typenameHelperRva": "0xa0ec60",
+   "vtableFileOffset": "0x42018f8"
+  },
+  "party.SendInvitationResp": {
+   "fields": [
+    {
+     "no": 1,
+     "key": "f1",
+     "name": null,
+     "type": "int32",
+     "wire": 0,
+     "note": "synthetic key: generated code emits no field-name literal for non-string fields; number/wire read from serializer tag"
+    }
+   ],
+   "serializerRva": "0x9d6fa0",
+   "parserRva": "0x9d6e20",
+   "typenameHelperRva": "0xa0eeb0",
+   "vtableFileOffset": "0x42019b8"
+  },
+  "party.SetPresenceResp": {
+   "fields": [
+    {
+     "no": 1,
+     "key": "f1",
+     "name": null,
+     "type": "int32",
+     "wire": 0,
+     "note": "synthetic key: generated code emits no field-name literal for non-string fields; number/wire read from serializer tag"
+    }
+   ],
+   "serializerRva": "0x9d6fa0",
+   "parserRva": "0x9d6e20",
+   "typenameHelperRva": "0xa0f0b0",
+   "vtableFileOffset": "0x4201a78"
+  },
+  "party.PartyConfig": {
+   "fields": [
+    {
+     "no": 1,
+     "key": "f1",
+     "name": null,
+     "type": "int32",
+     "wire": 0,
+     "note": "synthetic key: generated code emits no field-name literal for non-string fields; number/wire read from serializer tag"
+    }
+   ],
+   "serializerRva": "0xa0c8c0",
+   "parserRva": "0x9d6e20",
+   "typenameHelperRva": "0xa0c9d0",
+   "vtableFileOffset": null
+  },
+  "party.PartyInfo": {
+   "fields": [
+    {
+     "no": 1,
+     "key": "partyId",
+     "name": "partyId",
+     "type": "string",
+     "wire": 2
+    },
+    {
+     "no": 2,
+     "key": "config",
+     "name": null,
+     "type": "message",
+     "wire": 2,
+     "message": "party.PartyConfig",
+     "note": "synthetic key: generated code emits no field-name literal for non-string fields; number/wire read from serializer tag"
+    },
+    {
+     "no": 3,
+     "key": "leaderId",
+     "name": "leaderId",
+     "type": "string",
+     "wire": 2
+    },
+    {
+     "no": 4,
+     "key": "members",
+     "name": null,
+     "type": "message",
+     "wire": 2,
+     "repeated": true,
+     "message": "party.PartyMember",
+     "note": "synthetic key: generated code emits no field-name literal for non-string fields; number/wire read from serializer tag"
+    },
+    {
+     "no": 5,
+     "key": "f5",
+     "name": null,
+     "type": "int32",
+     "wire": 0,
+     "note": "synthetic key: generated code emits no field-name literal for non-string fields; number/wire read from serializer tag"
+    },
+    {
+     "no": 6,
+     "key": "f6",
+     "name": null,
+     "type": "int32",
+     "wire": 0,
+     "note": "synthetic key: generated code emits no field-name literal for non-string fields; number/wire read from serializer tag"
+    }
+   ],
+   "serializerRva": "0xa0d1f0",
+   "parserRva": "0xa0ce00",
+   "typenameHelperRva": "0xa0d4a0",
+   "vtableFileOffset": null
+  },
+  "party.PartyMember": {
+   "fields": [
+    {
+     "no": 1,
+     "key": "userId",
+     "name": "userId",
+     "type": "string",
+     "wire": 2
+    },
+    {
+     "no": 2,
+     "key": "platformId",
+     "name": "platformId",
+     "type": "string",
+     "wire": 2
+    },
+    {
+     "no": 3,
+     "key": "platform",
+     "name": "platform",
+     "type": "string",
+     "wire": 2
+    },
+    {
+     "no": 4,
+     "key": "f4",
+     "name": null,
+     "type": "int32",
+     "wire": 0,
+     "note": "synthetic key: generated code emits no field-name literal for non-string fields; number/wire read from serializer tag"
+    },
+    {
+     "no": 5,
+     "key": "qosData",
+     "name": "qosData",
+     "type": "string",
+     "wire": 2
+    }
+   ],
+   "serializerRva": "0xa0da40",
+   "parserRva": "0xa0d6b0",
+   "typenameHelperRva": "0xa0dc70",
+   "vtableFileOffset": null
+  },
+  "party.UserState": {
+   "fields": [
+    {
+     "no": 1,
+     "key": "userId",
+     "name": "userId",
+     "type": "string",
+     "wire": 2
+    },
+    {
+     "no": 2,
+     "key": "state",
+     "name": "state",
+     "type": "string",
+     "wire": 2
+    }
+   ],
+   "serializerRva": "0xa0f140",
+   "parserRva": "0x9cf970",
+   "typenameHelperRva": "0xa0f270",
+   "vtableFileOffset": null
+  },
+  "playerdata.AddDataStatisticsInfoResp": {
+   "fields": [
+    {
+     "no": 1,
+     "key": "f1",
+     "name": null,
+     "type": "int32",
+     "wire": 0,
+     "note": "synthetic key: generated code emits no field-name literal for non-string fields; number/wire read from serializer tag"
+    }
+   ],
+   "serializerRva": "0x9d6fa0",
+   "parserRva": "0x9d6e20",
+   "typenameHelperRva": "0xa12690",
+   "vtableFileOffset": "0x42020c8"
+  },
+  "playerdata.GetDataStatisticsInfoResp": {
+   "fields": [
+    {
+     "no": 1,
+     "key": "f1",
+     "name": null,
+     "type": "int32",
+     "wire": 0,
+     "note": "synthetic key: generated code emits no field-name literal for non-string fields; number/wire read from serializer tag"
+    },
+    {
+     "no": 2,
+     "key": "datapoints",
+     "name": null,
+     "type": "message",
+     "wire": 2,
+     "repeated": true,
+     "message": "playerdata.DataStatisticsInfo",
+     "note": "synthetic key: generated code emits no field-name literal for non-string fields; number/wire read from serializer tag"
+    }
+   ],
+   "serializerRva": "0xa12e10",
+   "parserRva": "0xa12bf0",
+   "typenameHelperRva": "0xa12f70",
+   "vtableFileOffset": "0x42021e8"
+  },
+  "playerdata.DataStatisticsInfo": {
+   "fields": [
+    {
+     "no": 1,
+     "key": "key",
+     "name": "key",
+     "type": "string",
+     "wire": 2
+    },
+    {
+     "no": 2,
+     "key": "f2",
+     "name": null,
+     "type": "int64",
+     "wire": 0,
+     "note": "synthetic key: generated code emits no field-name literal for non-string fields; number/wire read from serializer tag"
+    }
+   ],
+   "serializerRva": "0xa12720",
+   "parserRva": "0x9ff9d0",
+   "typenameHelperRva": "0xa12870",
+   "vtableFileOffset": null
+  },
+  "redeem.CheckVCFromPSNResponse": {
+   "fields": [
+    {
+     "no": 1,
+     "key": "f1",
+     "name": null,
+     "type": "int32",
+     "wire": 0,
+     "note": "synthetic key: generated code emits no field-name literal for non-string fields; number/wire read from serializer tag"
+    }
+   ],
+   "serializerRva": "0x9d6fa0",
+   "parserRva": "0x9d6e20",
+   "typenameHelperRva": "0xa14330",
+   "vtableFileOffset": "0x42024f0"
+  },
+  "redeem.Item": {
+   "fields": [
+    {
+     "no": 1,
+     "key": "id",
+     "name": "id",
+     "type": "string",
+     "wire": 2
+    }
+   ],
+   "serializerRva": "0xa143c0",
+   "parserRva": "0x9db2e0",
+   "typenameHelperRva": "0xa14510",
+   "vtableFileOffset": null
+  },
+  "redeem.UseResp": {
+   "fields": [
+    {
+     "no": 1,
+     "key": "f1",
+     "name": null,
+     "type": "int32",
+     "wire": 0,
+     "note": "synthetic key: generated code emits no field-name literal for non-string fields; number/wire read from serializer tag"
+    },
+    {
+     "no": 2,
+     "key": "items",
+     "name": null,
+     "type": "message",
+     "wire": 2,
+     "repeated": true,
+     "message": "redeem.Item",
+     "note": "synthetic key: generated code emits no field-name literal for non-string fields; number/wire read from serializer tag"
+    }
+   ],
+   "serializerRva": "0xa14b30",
+   "parserRva": "0xa14910",
+   "typenameHelperRva": "0xa14c90",
+   "vtableFileOffset": "0x4202610"
+  },
+  "store.BlackMarketProduct": {
+   "fields": [
+    {
+     "no": 1,
+     "key": "product",
+     "name": null,
+     "type": "message",
+     "wire": 2,
+     "message": "store.Product",
+     "note": "synthetic key: generated code emits no field-name literal for non-string fields; number/wire read from serializer tag"
+    },
+    {
+     "no": 2,
+     "key": "pool",
+     "name": "pool",
+     "type": "string",
+     "wire": 2
+    }
+   ],
+   "serializerRva": "0xa15740",
+   "parserRva": "0xa15530",
+   "typenameHelperRva": "0xa15860",
+   "vtableFileOffset": null
+  },
+  "store.PaymentMethod": {
+   "fields": [
+    {
+     "no": 1,
+     "key": "f1",
+     "name": null,
+     "type": "int32",
+     "wire": 0,
+     "note": "synthetic key: generated code emits no field-name literal for non-string fields; number/wire read from serializer tag"
+    },
+    {
+     "no": 2,
+     "key": "f2",
+     "name": null,
+     "type": "int64",
+     "wire": 0,
+     "note": "synthetic key: generated code emits no field-name literal for non-string fields; number/wire read from serializer tag"
+    },
+    {
+     "no": 3,
+     "key": "f3",
+     "name": null,
+     "type": "float",
+     "wire": 5,
+     "note": "synthetic key: generated code emits no field-name literal for non-string fields; number/wire read from serializer tag"
+    }
+   ],
+   "serializerRva": "0xa15c00",
+   "parserRva": "0xa159f0",
+   "typenameHelperRva": "0xa15db0",
+   "vtableFileOffset": null
+  },
+  "store.Product": {
+   "fields": [
+    {
+     "no": 1,
+     "key": "id",
+     "name": "id",
+     "type": "string",
+     "wire": 2
+    },
+    {
+     "no": 2,
+     "key": "paymentMethods",
+     "name": null,
+     "type": "message",
+     "wire": 2,
+     "repeated": true,
+     "message": "store.PaymentMethod",
+     "note": "synthetic key: generated code emits no field-name literal for non-string fields; number/wire read from serializer tag"
+    },
+    {
+     "no": 3,
+     "key": "f3",
+     "name": null,
+     "type": "bool",
+     "wire": 0,
+     "note": "synthetic key: generated code emits no field-name literal for non-string fields; number/wire read from serializer tag"
+    }
+   ],
+   "serializerRva": "0xa16320",
+   "parserRva": "0xa16040",
+   "typenameHelperRva": "0xa16490",
+   "vtableFileOffset": null
+  },
+  "store.PurchaseInArmoryResponse": {
+   "fields": [
+    {
+     "no": 1,
+     "key": "f1",
+     "name": null,
+     "type": "int32",
+     "wire": 0,
+     "note": "synthetic key: generated code emits no field-name literal for non-string fields; number/wire read from serializer tag"
+    }
+   ],
+   "serializerRva": "0x9d6fa0",
+   "parserRva": "0x9d6e20",
+   "typenameHelperRva": "0xa169b0",
+   "vtableFileOffset": "0x4202888"
+  },
+  "store.PurchaseInBlackMarketResponse": {
+   "fields": [
+    {
+     "no": 1,
+     "key": "f1",
+     "name": null,
+     "type": "int32",
+     "wire": 0,
+     "note": "synthetic key: generated code emits no field-name literal for non-string fields; number/wire read from serializer tag"
+    }
+   ],
+   "serializerRva": "0x9d6fa0",
+   "parserRva": "0x9d6e20",
+   "typenameHelperRva": "0xa16c20",
+   "vtableFileOffset": "0x4202948"
+  },
+  "store.QueryArmoryResponse": {
+   "fields": [
+    {
+     "no": 1,
+     "key": "f1",
+     "name": null,
+     "type": "int32",
+     "wire": 0,
+     "note": "synthetic key: generated code emits no field-name literal for non-string fields; number/wire read from serializer tag"
+    },
+    {
+     "no": 2,
+     "key": "products",
+     "name": null,
+     "type": "message",
+     "wire": 2,
+     "repeated": true,
+     "message": "store.Product",
+     "note": "synthetic key: generated code emits no field-name literal for non-string fields; number/wire read from serializer tag"
+    }
+   ],
+   "serializerRva": "0xa170a0",
+   "parserRva": "0xa16e80",
+   "typenameHelperRva": "0xa17200",
+   "vtableFileOffset": "0x4202a08"
+  },
+  "store.QueryPersonalBlackMarketResponse": {
+   "fields": [
+    {
+     "no": 1,
+     "key": "f1",
+     "name": null,
+     "type": "int32",
+     "wire": 0,
+     "note": "synthetic key: generated code emits no field-name literal for non-string fields; number/wire read from serializer tag"
+    },
+    {
+     "no": 2,
+     "key": "products",
+     "name": null,
+     "type": "message",
+     "wire": 2,
+     "repeated": true,
+     "message": "store.BlackMarketProduct",
+     "note": "synthetic key: generated code emits no field-name literal for non-string fields; number/wire read from serializer tag"
+    },
+    {
+     "no": 3,
+     "key": "f3",
+     "name": null,
+     "type": "int64",
+     "wire": 0,
+     "note": "synthetic key: generated code emits no field-name literal for non-string fields; number/wire read from serializer tag"
+    }
+   ],
+   "serializerRva": "0xa17860",
+   "parserRva": "0xa175c0",
+   "typenameHelperRva": "0xa17b20",
+   "vtableFileOffset": "0x4202ac8"
+  },
+  "assets.GetPlayerArchiveRespV2": {
+   "fields": [
+    {
+     "no": 1,
+     "key": "roleDatas",
+     "name": null,
+     "type": "message",
+     "wire": 2,
+     "repeated": true,
+     "message": "assets.RoleArchiveDataV2",
+     "note": "synthetic key: generated code emits no field-name literal for non-string fields; number/wire read from serializer tag"
+    },
+    {
+     "no": 2,
+     "key": "f2",
+     "name": null,
+     "type": "int32",
+     "wire": 0,
+     "note": "synthetic key: generated code emits no field-name literal for non-string fields; number/wire read from serializer tag"
+    }
+   ],
+   "serializerRva": "0x9d3ce0",
+   "parserRva": "0x9d3ac0",
+   "typenameHelperRva": "0x9d3e50",
+   "vtableFileOffset": null
+  },
+  "assets.RoleArchiveDataV2": {
+   "fields": [
+    {
+     "no": 1,
+     "key": "roleID",
+     "name": "roleID",
+     "type": "string",
+     "wire": 2
+    },
+    {
+     "no": 2,
+     "key": "leftPylon",
+     "name": "leftPylon",
+     "type": "string",
+     "wire": 2
+    },
+    {
+     "no": 3,
+     "key": "rightPylon",
+     "name": "rightPylon",
+     "type": "string",
+     "wire": 2
+    },
+    {
+     "no": 4,
+     "key": "mobilityModule",
+     "name": "mobilityModule",
+     "type": "string",
+     "wire": 2
+    },
+    {
+     "no": 5,
+     "key": "meleeWeapon",
+     "name": "meleeWeapon",
+     "type": "string",
+     "wire": 2
+    },
+    {
+     "no": 6,
+     "key": "PrimaryWeapon",
+     "name": "PrimaryWeapon",
+     "type": "string",
+     "wire": 2
+    },
+    {
+     "no": 7,
+     "key": "secondWeapon",
+     "name": "secondWeapon",
+     "type": "string",
+     "wire": 2
+    },
+    {
+     "no": 8,
+     "key": "skinConfig",
+     "name": null,
+     "type": "bytes",
+     "wire": 2,
+     "note": "synthetic key: generated code emits no field-name literal for non-string fields; number/wire read from serializer tag"
+    },
+    {
+     "no": 9,
+     "key": "weaponConfig",
+     "name": null,
+     "type": "bytes",
+     "wire": 2,
+     "note": "synthetic key: generated code emits no field-name literal for non-string fields; number/wire read from serializer tag"
+    }
+   ],
+   "serializerRva": "0x9d5b20",
+   "parserRva": "0x9d5610",
+   "typenameHelperRva": "0x9d5e60",
+   "vtableFileOffset": null
+  }
+ }
+}

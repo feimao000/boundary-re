@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
-    "test": "node --test test/gate.test.js"
+    "test": "node --test test/gate.test.js test/response-schema.test.js"
   },
   "author": "",
   "license": "AGPL-3.0-only",
