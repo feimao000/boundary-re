@@ -454,3 +454,32 @@ test('降级模式 connectServer 也要记住 playerId（后续 RPC 不落 unkno
   const me = await (await fetch('http://' + host + ':' + server.http + '/api/me')).json();
   assert.equal(me.steamId64, sid);
 });
+
+test('P3/P4 Batch4：challenge 2 + redeem 2 + account 2 + feedback 2 逐条应答', async t => {
+  const server = await fixture(t);
+  const c = await server.connect();
+  const pb = (fieldNo, s) => {
+    const b = Buffer.from(String(s), 'utf8');
+    return Buffer.concat([Buffer.from([(fieldNo << 3) | 2, b.length]), b]);
+  };
+  const uid = '76561198222833676';
+  const calls = [
+    ['/challenge.Challenge/GetChallengeGroupsProgress', Buffer.alloc(0)],
+    ['/challenge.Challenge/UpdateChallengeGroups', pb(1, uid)],
+    ['/redeem.Redeem/CheckVCFromPSN', Buffer.alloc(0)],
+    ['/redeem.Redeem/UseRedeemCode', pb(1, 'WeaponTest')],
+    ['/account.InternalAccount/GetAceId', pb(1, uid)],
+    ['/account.InternalAccount/GetUserId', pb(1, uid)],
+    ['/feedback.feedback/Create', Buffer.concat([pb(1, 'feedback title'), pb(2, 'feedback content'), pb(3, 'context')])],
+    ['/feedback.feedback/CreateReport', Buffer.concat([pb(1, uid), pb(2, 'report content')])],
+  ];
+  for (const [i, [route, body]] of calls.entries()) {
+    c.send(frame(600 + i, route, body));
+    const w = response.decode((await c.read()).subarray(4));
+    assert.deepEqual([w.MessageId, w.RPCPath, w.ErrorCode], [600 + i, route, 0]);
+    assert.equal(w.Message.length, 0);
+  }
+  c.send(frame(650, queryPresence));
+  const alive = response.decode((await c.read()).subarray(4));
+  assert.deepEqual([alive.MessageId, alive.RPCPath, alive.ErrorCode], [650, queryPresence, 0]);
+});

@@ -233,6 +233,18 @@ function gateProbe(results) {
         await rpcCall(id++, '/store.Store/QueryPersonalBlackMarket');
         await rpcCall(id++, '/store.Store/PurchaseInBlackMarket', pbStr(1, 'WeaponTest'));
 
+        // 8) P3/P4 Batch4：challenge 2 + redeem 2 + account 2 + feedback 2
+        await rpcCall(id++, '/challenge.Challenge/GetChallengeGroupsProgress');
+        await rpcCall(id++, '/challenge.Challenge/UpdateChallengeGroups', pbStr(1, uid));
+        await rpcCall(id++, '/redeem.Redeem/CheckVCFromPSN');
+        await rpcCall(id++, '/redeem.Redeem/UseRedeemCode', pbStr(1, 'WeaponTest'));
+        await rpcCall(id++, '/account.InternalAccount/GetAceId', pbStr(1, uid));
+        await rpcCall(id++, '/account.InternalAccount/GetUserId', pbStr(1, uid));
+        await rpcCall(id++, '/feedback.feedback/Create',
+          Buffer.concat([pbStr(1, 'feedback title'), pbStr(2, 'feedback content'), pbStr(3, 'context')]));
+        await rpcCall(id++, '/feedback.feedback/CreateReport',
+          Buffer.concat([pbStr(1, uid), pbStr(2, 'report content')]));
+
         socket.destroy();
         resolve();
       } catch (e) {

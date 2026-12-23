@@ -1703,6 +1703,73 @@ P34_RPC.set('/gameplay.Gameplay/QueryRecentPlayer', (sid) => {
   return P34_EMPTY;
 });
 
+// ── challenge.Challenge（2）：挑战组进度（DT_Challenges 320 行 / DT_ChallengeSets
+//    319 行已就位；*Resp 字段号未证实 → 空回执 + 状态骨架）。──
+P34_RPC.set('/challenge.Challenge/GetChallengeGroupsProgress', (sid) => {
+  const defs = Object.keys(P34_defs('DT_Challenges')).length;
+  const sets = Object.keys(P34_defs('DT_ChallengeSets')).length;
+  const mine = P34_ChallengeProgress.get(sid);
+  console.log(`[CHALLENGE] getGroupsProgress sid=${sid} defs=${defs} sets=${sets} trackedGroups=${mine ? mine.groups.size : 0}`);
+  return P34_EMPTY;
+});
+P34_RPC.set('/challenge.Challenge/UpdateChallengeGroups', (sid, bytes) => {
+  // UpdateChallengeGroupsReq{userId=1}
+  const userId = P34_strField(bytes, 1) || sid;
+  if (!P34_ChallengeProgress.has(sid)) P34_ChallengeProgress.set(sid, { groups: new Map(), updatedAt: Date.now() });
+  const st = P34_ChallengeProgress.get(sid);
+  st.updatedAt = Date.now();
+  console.log(`[CHALLENGE] updateGroups sid=${sid} userId=${userId} at=${new Date(st.updatedAt).toISOString()}`);
+  return P34_EMPTY;
+});
+
+// ── redeem.Redeem（2）：PSN 校验 + 兑换码。──
+P34_RPC.set('/redeem.Redeem/CheckVCFromPSN', (sid, bytes) => {
+  console.log(`[REDEEM] checkVCFromPSN sid=${sid} req=${bytes.length}B hex=${P34_hexSample(bytes)}`);
+  return P34_EMPTY;
+});
+P34_RPC.set('/redeem.Redeem/UseRedeemCode', (sid, bytes) => {
+  // UseReq{code=1} → 若 code 命中 DT_StoreProduct 行则发奖（RewardItemList → 解锁）；
+  // 同一码记录已用（幂等）。UseResp{Item{id}} 字段号未证实 → 空回执。
+  const code = P34_strField(bytes, 1);
+  if (code) P34_RedeemedCodes.set(code, { sid, at: Date.now() });
+  P34_purchase(sid, bytes, 'useRedeemCode');
+  console.log(`[REDEEM] useRedeemCode sid=${sid} code=${code || "?"} usedTotal=${P34_RedeemedCodes.size}`);
+  return P34_EMPTY;
+});
+
+// ── account.InternalAccount（2）：AceId / UserId 映射（无真实账号库 → 留档回执）。──
+P34_RPC.set('/account.InternalAccount/GetAceId', (sid, bytes) => {
+  // GetAceIdReq{userIds=1 repeated}
+  const ids = P34_strFieldAll(bytes, 1);
+  console.log(`[ACCOUNT] getAceId sid=${sid} userIds=${ids.length}${ids.length ? " [" + ids.slice(0, 3).join(",") + "]" : ""}`);
+  return P34_EMPTY; // GetAceIdResp{aceIds} 字段号未证实
+});
+P34_RPC.set('/account.InternalAccount/GetUserId', (sid, bytes) => {
+  // GetUserIdReq{accountIds=1 repeated}
+  const ids = P34_strFieldAll(bytes, 1);
+  console.log(`[ACCOUNT] getUserId sid=${sid} accountIds=${ids.length}${ids.length ? " [" + ids.slice(0, 3).join(",") + "]" : ""}`);
+  return P34_EMPTY; // GetUserIdResp 字段号未证实
+});
+
+// ── feedback.feedback（2）：反馈/举报（留档内存 + 日志；*Resp 字段号未证实 → 空回执）。──
+P34_RPC.set('/feedback.feedback/Create', (sid, bytes) => {
+  // CreateReq{title=1, content=2, context=3}
+  const title = P34_strField(bytes, 1);
+  const content = P34_strField(bytes, 2);
+  const context = P34_strField(bytes, 3);
+  P34_Feedbacks.push({ at: Date.now(), sid, kind: 'feedback', title, content: content.slice(0, 500), context: context.slice(0, 200) });
+  console.log(`[FEEDBACK] create sid=${sid} title=${JSON.stringify(title.slice(0, 60))} contentLen=${content.length} total=${P34_Feedbacks.length}`);
+  return P34_EMPTY;
+});
+P34_RPC.set('/feedback.feedback/CreateReport', (sid, bytes) => {
+  // CreateReportReq{complainedUserId=1, content=2}
+  const complained = P34_strField(bytes, 1);
+  const content = P34_strField(bytes, 2);
+  P34_Feedbacks.push({ at: Date.now(), sid, kind: 'report', complainedUserId: complained, content: content.slice(0, 500) });
+  console.log(`[FEEDBACK] createReport sid=${sid} complained=${complained || "?"} contentLen=${content.length} total=${P34_Feedbacks.length}`);
+  return P34_EMPTY;
+});
+
 function handleP34(RPCPath, MessageBytes, socket, MessageId) {
   const sid = lastPlayerId || "unknown";
   const bytes = MessageBytes || P34_EMPTY;
