@@ -2,9 +2,9 @@
 // replaces PBRecompStubs stub).  SDK: UUMG_InGameUI_HitTargetFeedbackFork_C : UPBUserWidget.
 // Entry map (ubergraph PC -> semantics):
 //   15   ArmorDestoryHandle -> HitArmot()
-//   30   ArmorDestroy gameplay-event message path (dead: no event backend) -> jump 15
-//   240  KillEnemy gameplay-event message path (dead) -> GetPayload -> ClientKilltagertHandle
-//   397  register both gameplay-event listeners (ListenForGameplayEvent returns null -> guarded skip)
+//   30   ArmorDestroy gameplay-event message path -> jump 15
+//   240  KillEnemy gameplay-event message path -> GetPayload -> ClientKilltagertHandle
+//   397  register both local gameplay-event listeners
 //   859  Tick: any hit/kill anim playing -> FindSightMesh + UpdateLocation + PlayHitEnemyAnim
 //   1115 HitEnemy  -> PlayHitEnemyAnim()
 //   1130 KillEnemy -> FOCKMID texture[2] + StopFeedBackAnimation + PlayAnimation(AnimKillColorTrans)
@@ -24,6 +24,7 @@ class UMeshComponent;
 class UTexture2D;
 class UWidgetAnimation;
 class APBCharacter;
+class UGESAsyncAction_ListenForGameplayEvent;
 
 UCLASS()
 class UUMG_InGameUI_HitTargetFeedbackFork_C : public UPBUserWidget
@@ -136,8 +137,7 @@ public:
 	UFUNCTION()
 	void OnClientInstigatedAnyDamage_Event(const FPBEventAttackDetailInfo& AttachInfo);
 
-	// BP OnMessageReceived handlers (gameplay-event backend absent in this port -> never fire;
-	// the FGameplayEvent payload struct is dropped, documented in docs/k2/progress.md)
+	// 回调只接受当前挂载的代理，旧代理的延迟通知不得落到新订阅。
 	UFUNCTION()
 	void OnMessageReceived_KillEnemy(UObject* ProxyObject);
 
@@ -145,7 +145,18 @@ public:
 	void OnMessageReceived_ArmorDestroy(UObject* ProxyObject);
 
 	virtual void NativeOnInitialized() override;
+	virtual void NativeConstruct() override;
+	virtual void NativeDestruct() override;
 	virtual void NativeTick(const FGeometry& MyGeometry, float InDeltaTime) override;
 
 	void ExecuteUbergraph_UMG_InGameUI_HitTargetFeedbackFork(int32 EntryPoint);
+
+private:
+	UPROPERTY(Transient)
+	UGESAsyncAction_ListenForGameplayEvent* KillEnemyListener = nullptr;
+
+	UPROPERTY(Transient)
+	UGESAsyncAction_ListenForGameplayEvent* ArmorDestroyListener = nullptr;
+
+	void CancelGameplayListeners();
 };

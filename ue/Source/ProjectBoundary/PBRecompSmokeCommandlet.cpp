@@ -647,45 +647,52 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 					SM30->TriggerEvent_InGameSoundAttached(FName(TEXT("S4")), FName(TEXT("G3")), nullptr, EAttachLocation::KeepRelativeOffset);
 					SM30->TriggerOtherSoundEvent(FName(TEXT("S5")));
 					SM30->TriggerRoleSoundEvent(FName(TEXT("S6")), static_cast<EPBRole>(0), nullptr);
+					const int32 BeforeEventChecks = Fail;
 					bAudioRec30OK = (GPBRecompAudioBackendCalls == A0 + 9) && GPBRecompLastAudioEvent == FName(TEXT("S6"));
 					// r41 GES minimal port (PBRecompGES): listen -> bind -> activate -> typed broadcast ->
 					// payload -> handler. Replaces the round30 "backend absent" boundary block.
 					const int32 G0 = GPBRecompGESListenCalls + GPBRecompGESActivateCalls + GPBRecompGESPayloadCalls
 						+ GPBRecompGESBroadcastCalls + GPBRecompGESDeliverCalls + GPBRecompGESRegisterCalls;
-					UGESAsyncAction_ListenForGameplayEvent* G30 = UGESAsyncAction_ListenForGameplayEvent::ListenForGameplayEvent(W, PBRecompGESTag(TEXT("Event.Character.Killed")), true, true, true, nullptr, 0.0f, -1, EGESEventMatch::ExactMatch);
+					const int32 Listen0 = GPBRecompGESListenCalls, Activate0 = GPBRecompGESActivateCalls;
+					const int32 Payload0 = GPBRecompGESPayloadCalls, Register0 = GPBRecompGESRegisterCalls;
+					const int32 Broadcast0 = GPBRecompGESBroadcastCalls, Deliver0 = GPBRecompGESDeliverCalls;
+					const FGameplayTag KilledTag = PBRecompGESTag(TEXT("Event.Character.Killed"));
+					const FGameplayTag RescuedTag = PBRecompGESTag(TEXT("Event.Character.Rescued"));
+					auto* G30 = UGESAsyncAction_ListenForGameplayEvent::ListenForGameplayEvent(W, KilledTag,
+						false, false, true, nullptr, 0.0f, -1, EGESEventMatch::ExactMatch);
 					UPBRecompGESProbe* GProbe = NewObject<UPBRecompGESProbe>(GetTransientPackage());
 					bool bGESChain = false;
 					if (G30 && GProbe)
 					{
-						const bool bFields = (G30->EventName == PBRecompGESTag(TEXT("Event.Character.Killed")))
-							&& G30->bListenToLocal && G30->bListenToSimulated && G30->bListenToServer
+						const bool bFields = G30->EventName == KilledTag && KilledTag.IsValid() && RescuedTag.IsValid()
+							&& !G30->bListenToLocal && !G30->bListenToSimulated && G30->bListenToServer
 							&& G30->NumTrigger == -1 && !G30->IsActive() && !G30->bOnlyTriggerOnce;
-						FScriptDelegate GDel;
-						GDel.BindUFunction(GProbe, FName(TEXT("PBProbeGESHandler")));
-						G30->OnMessageReceived.Add(GDel);
+						G30->OnMessageReceived.AddDynamic(GProbe, &UPBRecompGESProbe::PBProbeGESHandler);
 						G30->Activate();
-						APBCharacter* GChar = NewObject<APBCharacter>(GetTransientPackage());
-						FPBGameplayEventParam_CharacterBeKilled GPay;
+						// 只用非空指针验证结构体拷贝，不在 transient package 中构造 Actor。
+						APBCharacter* GChar = GetMutableDefault<APBCharacter>();
+						FPBGameplayEventParam_CharacterBeKilled GPay{};
 						GPay.BeKilledCharacter = GChar;
-						UGESEventManager::BroadcastGameplayEventPayload(W, PBRecompGESTag(TEXT("Event.Character.Killed")), EGESEventRole::Server, GPay, TEXT("FPBGameplayEventParam_CharacterBeKilled"));
-						FPBGameplayEventParam_CharacterBeKilled GOut;
-						const bool bGot = G30->GetPayload(GOut) && GOut.BeKilledCharacter == GChar;
+						UGESEventManager::BroadcastGameplayEventPayload(W, KilledTag, EGESEventRole::Server, GPay);
+						GPay.BeKilledCharacter = nullptr;
+						FPBGameplayEventParam_CharacterBeKilled GOut{};
+						const bool bGot = G30->GetPayload(GOut) && GChar && GOut.BeKilledCharacter == GChar;
 						int32 GInt = 123;
 						const bool bNoInt = !G30->GetPayload(GInt) && GInt == 0;
-						// wrong tag -> no delivery; int32 K2 broadcast -> delivers the tag only
-						const int32 HC1 = GProbe->HandlerCalls;
-						UGESEventManager::BroadcastGameplayEventPayload(W, PBRecompGESTag(TEXT("Event.Character.Rescued")), EGESEventRole::Server, FPBGameplayEventParam_CharacterBeRescued(), TEXT("FPBGameplayEventParam_CharacterBeRescued"));
-						UGESEventManager::K2_BroadcastEvent(W, PBRecompGESTag(TEXT("Event.Character.Killed")), EGESEventRole::Server, 77);
-						const bool bFilter = (GProbe->HandlerCalls == HC1 + 1) && GProbe->LastTagName == FName(TEXT("Event.Character.Killed"))
-							&& GProbe->LastProxy.Get() == G30;
-						// role gate: Local broadcast vs Server-only listener -> no delivery
-						UGESEventManager::K2_BroadcastEvent(W, PBRecompGESTag(TEXT("Event.Character.Killed")), EGESEventRole::Local, 0);
-						const bool bRoleGate = GProbe->HandlerCalls == HC1 + 1;
-						// Cancel unregisters -> later broadcast does not deliver
+						const bool bFirst = GProbe->HandlerCalls == 1 && GProbe->LastProxy.Get() == G30;
+						UGESEventManager::BroadcastGameplayEventPayload(W, RescuedTag, EGESEventRole::Server, FPBGameplayEventParam_CharacterBeRescued{});
+						const bool bFilter = GProbe->HandlerCalls == 1;
+						UGESEventManager::K2_BroadcastEvent(W, KilledTag, EGESEventRole::Server, 77);
+						const bool bSecond = GProbe->HandlerCalls == 2 && GProbe->LastTagName == KilledTag.GetTagName();
+						UGESEventManager::K2_BroadcastEvent(W, KilledTag, EGESEventRole::Local, 0);
+						const bool bRoleGate = GProbe->HandlerCalls == 2;
 						G30->Cancel();
-						UGESEventManager::K2_BroadcastEvent(W, PBRecompGESTag(TEXT("Event.Character.Killed")), EGESEventRole::Server, 0);
-						const bool bCancel = !G30->IsActive() && GProbe->HandlerCalls == HC1 + 1;
-						bGESChain = bFields && bGot && bNoInt && bFilter && bRoleGate && bCancel;
+						UGESEventManager::K2_BroadcastEvent(W, KilledTag, EGESEventRole::Server, 0);
+						const bool bCancel = !G30->IsActive() && GProbe->HandlerCalls == 2;
+						bGESChain = bFields && bGot && bNoInt && bFirst && bFilter && bSecond && bRoleGate && bCancel
+							&& GPBRecompGESListenCalls == Listen0 + 1 && GPBRecompGESActivateCalls == Activate0 + 1
+							&& GPBRecompGESRegisterCalls == Register0 + 1 && GPBRecompGESPayloadCalls == Payload0 + 2
+							&& GPBRecompGESBroadcastCalls == Broadcast0 + 5 && GPBRecompGESDeliverCalls == Deliver0 + 2;
 					}
 					const bool bGES = bGESChain
 						&& (GPBRecompGESListenCalls + GPBRecompGESActivateCalls + GPBRecompGESPayloadCalls
@@ -694,6 +701,15 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 					UBlueprintFunctions::SetLayerVisibility(W, nullptr, static_cast<EWidgetContainerType>(2), ESlateVisibility::Visible);
 					UPBGameViewportClient::SetLayerVisibility(W, nullptr, static_cast<EWidgetContainerType>(2), ESlateVisibility::Visible);
 					const bool bLayer = GPBRecompSetLayerVisibilityCalls == L0 + 2;
+					if (bGES)
+					{
+						Out += TEXT("WORLD GES event-chain OK broadcasts=5 deliveries=2 payload-checks=2\n");
+					}
+					else if (Fail == BeforeEventChecks)
+					{
+						Out += TEXT("FAIL WORLD GES contract\n");
+						++Fail;
+					}
 					const int32 SF0 = GPBRecompStopFlushingKeysCalls;
 					UPBSoundManager::StopFlushingKeysWhenLostFocus(W, true);
 					const bool bFlush = GPBRecompStopFlushingKeysCalls == SF0 + 1;

@@ -171,21 +171,8 @@
 #include "OnlineSessionClient.h"
 #include "ReplicationGraph.h"
 #include "SignificanceManager.h"
-// F-stage: restored from Dumper SDK (generator omitted the class; no gameplay-event backend, impls record-only)
+#include "PBRecompGES.h"
 #include "PBGenerated.generated.h"
-UCLASS()
-class UGESAsyncAction_ListenForGameplayEvent : public UObject
-{
-	GENERATED_BODY()
-public:
-	UPROPERTY(EditAnywhere)
-	bool bOnlyTriggerOnce = false;
-	// SDK: TMulticastDelegate<void(FGameplayEvent)>; FScriptDelegate is the port approximation
-	TArray<FScriptDelegate> OnMessageReceived;
-	static UGESAsyncAction_ListenForGameplayEvent* ListenForGameplayEvent(class UObject* WorldContextObject, const struct FGameplayTag& EventName, bool bOnlyTriggerOnce);
-	void Activate();
-	bool GetPayload(int32& OutPayload);
-};
 UENUM()
 enum class EAccelerationDir : uint8
 {

@@ -6,6 +6,7 @@
 
 - `ProjectBoundary.uproject`
 - `Source/ProjectBoundary/`
+  - [GES 事件系统](GES.md) —— 监听和广播接口、界面事件约定、旧头文件迁移与验证
   - `PBNewWeaponCommandlet.cpp/.h` —— 新增武器（写 DT/StringTable/ini 相关表）
   - `PBKismetDumpCommandlet.cpp/.h` —— 导出蓝图字节码
   - `PBTypes.h` —— 类型头（`#include "PBGenerated.h"`）

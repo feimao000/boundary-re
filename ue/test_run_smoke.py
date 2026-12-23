@@ -12,7 +12,8 @@ import run_smoke
 
 
 REFLECTION = "OK   PBGameMode_Menu_BP : class=Demo isA=1\n"
-WORLD = "WORLD BeginPlay done\n"
+GES = "WORLD GES event-chain OK broadcasts=5 deliveries=2 payload-checks=2\n"
+WORLD = "WORLD BeginPlay done\n" + GES
 PCR = "WORLD PCR 213/208/AutoGenFunc OK isExitingRange=0\n"
 LP = "WORLD LP slate-create-attempt=0 slate=0 lp-create=1 setplayer=1 widget=1\n"
 CONFIRM = ("WORLD LP round23 confirmflow=1 (want 1)\n"
@@ -100,6 +101,13 @@ class SmokeRunnerTests(unittest.TestCase):
         ]:
             with self.subTest(mode=mode, details=details), self.assertRaises(ValueError):
                 run_smoke.check_report(REFLECTION + details + SUCCESS, mode)
+
+    def test_world_requires_one_verified_ges_chain(self):
+        for marker in ("", "WORLD GES mode=boundary-only; SKIP event-chain\n",
+                       GES + GES, GES.replace("deliveries=2", "deliveries=1")):
+            text = REFLECTION + "WORLD BeginPlay done\n" + marker + SUCCESS
+            with self.subTest(marker=marker), self.assertRaisesRegex(ValueError, "GES event-chain"):
+                run_smoke.check_report(text, "world")
 
     def test_unicode_report(self):
         for encoding in ("utf-8-sig", "utf-16"):

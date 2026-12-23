@@ -48,6 +48,10 @@ def check_report(text: str, mode: str) -> None:
     flags = MODES[mode]
     if "-world" in flags and "WORLD BeginPlay done" not in lines:
         raise ValueError("world did not reach BeginPlay")
+    if "-world" in flags:
+        ges = [line for line in lines if line.startswith("WORLD GES event-chain ")]
+        if ges != ["WORLD GES event-chain OK broadcasts=5 deliveries=2 payload-checks=2"]:
+            raise ValueError("missing or inconsistent GES event-chain checks; rebuild ProjectBoundaryEditor")
     if "-pcr" in flags and not any(line.startswith("WORLD PCR 213/208/AutoGenFunc OK ") for line in lines):
         raise ValueError("PCR checks did not finish")
     if "-lp" in flags and not re.search(r"^WORLD LP slate-create-attempt=\d slate=\d lp-create=1 setplayer=1 ", text, re.M):

@@ -46,9 +46,6 @@ int32 GPBRecompBackLastFocusCalls = 0;
 int32 GPBRecompToShowCalls = 0;
 int32 GPBRecompAudioBackendCalls = 0;
 FName GPBRecompLastAudioEvent;
-int32 GPBRecompGESListenCalls = 0;
-int32 GPBRecompGESActivateCalls = 0;
-int32 GPBRecompGESPayloadCalls = 0;
 int32 GPBRecompDamageNormGetCalls = 0;
 
 const TMap<FString, FString>& PBRecompGetGameDataMap() { return GPBRecompGameDataMap; }
@@ -956,42 +953,6 @@ bool UBlueprintFunctions::GetScreenPositionFromWorldLocation(UObject* WorldConte
 		}
 	}
 	ScreenPosition = FVector2D::ZeroVector;
-	return false;
-}
-
-UGESAsyncAction_ListenForGameplayEvent* UGESAsyncAction_ListenForGameplayEvent::ListenForGameplayEvent(UObject* WorldContextObject, const FGameplayTag& EventName, bool bOnlyTriggerOnce)
-{
-	// native thunk 0x11B9470 -> 0x11B75B0 (321B): creates the async action (NewObject), stores
-	// EventName / bOnlyTriggerOnce and registers it with the GameplayEventSystem event manager
-	// (GESEventManager, Kismet-side broadcast 0x11B81E0) for the given WorldContext.
-	// BOUNDARY(round30): the GameplayEventSystem plugin manager is not part of the recompiled port
-	// (no GESEventManager class exists in PBGenerated.h / Source). Returning nullptr keeps the
-	// recompiled BP guards on the dormant path (same as the previous placeholder).
-	++GPBRecompGESListenCalls;
-	(void)WorldContextObject; (void)EventName; (void)bOnlyTriggerOnce;
-	return nullptr;
-}
-
-void UGESAsyncAction_ListenForGameplayEvent::Activate()
-{
-	// No FNameNativePtrPair symbol for Activate (inherited UGameplayTask::Activate from the GES plugin
-	// base UUE5CancellableAsyncAction); it would register this proxy with the GES event manager.
-	// BOUNDARY(round30): GES backend absent (see ListenForGameplayEvent).
-	++GPBRecompGESActivateCalls;
-}
-
-bool UGESAsyncAction_ListenForGameplayEvent::GetPayload(int32& OutPayload)
-{
-	// native: GetPayload is an exec thunk with the body INLINED in 0x11B80E0 (243B; the tbllisted
-	// "native_rva" 0x1BB7FA0 is only the TLS guard for the FIntProperty out-param). Outline:
-	//   resolve out-parm FProperty/MostRecentPropertyData from the FFrame (+0x30/+0x38);
-	//   require [prop.class+0x10]&(1<<0x14) (CPF_OutParm), a stored payload pointer at this+0x40 and a
-	//   weak listener at this+0x50 whose Get() equals the property's owner (+0x78); then
-	//   FProperty-copy [this+0x40] -> out data (0x1A62130) and return true; otherwise write 0, return false.
-	// BOUNDARY(round30): no gameplay event is ever delivered in the port (no GES backend) -> the payload
-	// slot is always empty; return false/0 keeps the recompiled BP handlers dormant.
-	++GPBRecompGESPayloadCalls;
-	OutPayload = 0;
 	return false;
 }
 
