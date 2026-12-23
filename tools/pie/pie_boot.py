@@ -293,13 +293,13 @@ def tick(delta_time=None):  # 4.27 slate post-tick callbacks receive one arg (de
             if "Tutorial_Radar" in pn:
                 state["map_ready"] = True
                 state["map_ready_at"] = time.time()
-                state["manual_window_until"] = time.time() + 3.0 + 90.0
+                state["manual_window_until"] = time.time() + 3.0 + 240.0
                 log("MAP_READY T+%.1fs %s" % (t, pn))
                 do_census()
                 if state["real_trigger_api"]:
                     log("REAL_API_AVAILABLE %s -- will trigger at map_ready+3s" % state["real_trigger_api"])
                 else:
-                    log("NO_PY_REAL_TRIGGER -- MANUAL PLAY WINDOW OPEN (press Play button or Alt+P NOW; auto-simulate in 90s)")
+                    log("NO_PY_REAL_TRIGGER -- MANUAL PLAY WINDOW OPEN 240s (press Play button or Alt+P NOW; NO simulate fallback this round)")
         except Exception as ex:
             if t - state["last_log"] >= 4.5:
                 state["last_log"] = t
@@ -324,8 +324,10 @@ def tick(delta_time=None):  # 4.27 slate post-tick callbacks receive one arg (de
                         pass
                     trigger(want if want != "SIMULATE" else "editor_play_simulate")
             if not state["triggered"] and time.time() > state["manual_window_until"]:
-                log("MANUAL_WINDOW_EXPIRED -- simulate fallback")
-                trigger("editor_play_simulate")
+                log("MANUAL_WINDOW_EXPIRED -- NO_SIMULATE_FALLBACK (true-PIE round); quitting editor")
+                if not state["quit_requested"]:
+                    state["quit_requested"] = True
+                    safe("quit_editor", unreal.SystemLibrary.quit_editor)
 
     # ---- phase 3: PIE telemetry ----
     if state["triggered"]:
@@ -349,6 +351,8 @@ def tick(delta_time=None):  # 4.27 slate post-tick callbacks receive one arg (de
                 if mark in (10, 30):
                     log("PIE_SURVIVED_%ds" % mark)
                     shot(mark)
+                if mark >= 10:
+                    do_census_game_world()
                 if mark == 10:
                     pawn = safe("pawn", gs.get_player_pawn, None, 0)
                     state["pawn_class"] = pawn.get_class().get_name() if pawn else "NONE_at_10s"
