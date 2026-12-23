@@ -260,7 +260,13 @@ test('登录大厅批量的 RPC 逐条应答，敏感词过滤与运营事件不
     '/mission.Mission/QueryLoginRecord',
     '/mission.Mission/QueryActivitiesInfo',
     '/mission.Mission/QueryUserEvents',
+    '/party.party/Get',
     '/chat.chat/TextFilter',
+    // 匹配链用空正文请求：Start 的 Payload 缺省不得崩溃（曾 TypeError 杀死
+    // 整条连接）。Query/Stop 只回全默认正文；Start 的 StatusCode 带显式
+    // presence（2B），单独断言。
+    '/matchmaking.Matchmaking/QueryUnityMatchmaking',
+    '/matchmaking.Matchmaking/StopUnityMatchmaking',
   ];
   c.send(frame(1, handshake));
   await c.expect(frame(1, handshake));
@@ -270,6 +276,11 @@ test('登录大厅批量的 RPC 逐条应答，敏感词过滤与运营事件不
     assert.deepEqual([wrap.MessageId, wrap.RPCPath, wrap.ErrorCode], [10 + i, route, 0]);
     assert.equal(wrap.Message.length, 0);
   }
+  const startId = 10 + emptyAckPaths.length;
+  c.send(frame(startId, '/matchmaking.Matchmaking/StartUnityMatchmaking'));
+  const startWrap = response.decode((await c.read()).subarray(4));
+  assert.deepEqual([startWrap.MessageId, startWrap.RPCPath, startWrap.ErrorCode], [startId, '/matchmaking.Matchmaking/StartUnityMatchmaking', 0]);
+  assert.equal(type('Response', 'StartMatchmakingResponse').decode(startWrap.Message).StatusCode, 0);
   const currency = type('Response', 'QueryCurrencyResponse');
   c.send(frame(40, '/profile.Profile/QueryCurrency'), frame(41, '/party.party/Create'), frame(42, queryPresence));
   // QueryCurrency 全字段为 proto3 默认值 → 线上正文为空，reply() 的 StatusCode

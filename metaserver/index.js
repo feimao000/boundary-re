@@ -1750,6 +1750,9 @@ const server = net.createServer((socket) => {
       }
       else if(RPCPath === "/party.party/Get"){
         //console.log("[RECV] Get Party!");
+        // party.GetReq{partyId} -> party.GetResp（字段号未逆向，先回空正文：
+        // proto3 默认值 = 无队伍信息，ErrorCode=0 不再让请求悬空）。
+        socket.write(WrapMessageAndSerialize(MessageId, RPCPath, Buffer.alloc(0)));
       }
       else if(RPCPath === "/chat.chat/TextFilter"){
         //console.log("[RECV] Text Filter!");
@@ -1831,7 +1834,9 @@ const server = net.createServer((socket) => {
 
         let StartMatchmakingRequestObj = StartMatchmakingRequestType.toObject(StartMatchmakingRequest, ObjectOptions);
 
-        const UserIdToMatchmake = StartMatchmakingRequestObj.Payload.MatchmakingRequestorUserId;
+        // Payload 缺省时（空请求/畸形请求）不能让 TypeError 杀掉整条门服连接
+        // （e2e-probe 实证：此前空 Payload → 连接被销毁，后续 Query/Stop 全部无回包）。
+        const UserIdToMatchmake = StartMatchmakingRequestObj.Payload?.MatchmakingRequestorUserId || "";
         const mmGameMode = StartMatchmakingRequestObj.GameMode || "";
 
         // ── P2：建票 + 从 DS 池分配（本地托管则回退本机地址）──
