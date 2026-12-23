@@ -169,6 +169,7 @@ async function client(port, sockets) {
       }
     },
     async expect(packet) { assert.deepEqual(await read(), packet); },
+    read,
     async state(id) {
       const row = await reply(id, queryPresence, roster);
       assert.equal(row.PartyMembers.length, 1);
@@ -246,6 +247,42 @@ test('从仓库根目录启动也能按序查询地区和模式', async t => {
   assert.deepEqual(result.Regions.map(row => row.RegionName), ['us-east1', 'asia-east2']);
   const modes = JSON.parse((await c.reply(16384, playlists, modeList)).PlaylistsJSON);
   assert.deepEqual(modes.PVE.flatMap(entry => entry.GameModeList), ['Rush_PVE_Easy', 'Rush_PVE_Normal', 'Rush_PVE_Hard']);
+});
+
+test('登录大厅批量的 RPC 逐条应答，敏感词过滤与运营事件不再悬空', async t => {
+  const server = await fixture(t);
+  const c = await server.connect();
+  // 真实客户端一次会话的登录/大厅调用面（captures/gate_matchmaking.log 去重）。
+  const handshake = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiYWRtaW4iOnRydWUsImlhdCI6MTUxNjIzOTAyMn0.KMUFsIDTnFmyG3nMiGM6H9FNFUROf3wh7SmqJp-QV30';
+  const emptyAckPaths = [
+    '/eventtracking.EventTracking/Record',
+    '/mission.Mission/QueryProgress',
+    '/mission.Mission/QueryLoginRecord',
+    '/mission.Mission/QueryActivitiesInfo',
+    '/mission.Mission/QueryUserEvents',
+    '/chat.chat/TextFilter',
+  ];
+  c.send(frame(1, handshake));
+  await c.expect(frame(1, handshake));
+  for (const [i, route] of emptyAckPaths.entries()) {
+    c.send(frame(10 + i, route));
+    const wrap = response.decode((await c.read()).subarray(4));
+    assert.deepEqual([wrap.MessageId, wrap.RPCPath, wrap.ErrorCode], [10 + i, route, 0]);
+    assert.equal(wrap.Message.length, 0);
+  }
+  const currency = type('Response', 'QueryCurrencyResponse');
+  c.send(frame(40, '/profile.Profile/QueryCurrency'), frame(41, '/party.party/Create'), frame(42, queryPresence));
+  // QueryCurrency 全字段为 proto3 默认值 → 线上正文为空，reply() 的 StatusCode
+  // own-property 断言不适用，这里逐帧断言路由与错误码。
+  const currencyWrap = response.decode((await c.read()).subarray(4));
+  assert.deepEqual([currencyWrap.MessageId, currencyWrap.RPCPath, currencyWrap.ErrorCode], [40, '/profile.Profile/QueryCurrency', 0]);
+  const currencyBody = currency.decode(currencyWrap.Message);
+  assert.equal(currencyBody.CurrencyA, 0);
+  const partyWrap = response.decode((await c.read()).subarray(4));
+  assert.deepEqual([partyWrap.MessageId, partyWrap.RPCPath, partyWrap.ErrorCode], [41, '/party.party/Create', 0]);
+  const party = type('Response', 'CreatePartyResponse').decode(partyWrap.Message);
+  assert.ok(party.PartyId.length > 0);
+  assert.equal(await c.state(42), 'InMatching');
 });
 
 test('HTTP 公布的匹配端口能建立 TCP 连接并通过 UDP 返回 QoS 回执', async t => {

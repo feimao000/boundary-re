@@ -1680,6 +1680,11 @@ const server = net.createServer((socket) => {
       else if(RPCPath === "/mission.Mission/QueryActivitiesInfo"){
         socket.write(WrapMessageAndSerialize(MessageId, RPCPath, Buffer.alloc(0)));
       }
+      else if(RPCPath === "/mission.Mission/QueryUserEvents"){
+        // 真实客户端登录后至少调用一次（captures/gate_matchmaking.log）；
+        // 上游同款空实现导致请求无回包。eventIDs 为空 = 无运营事件（proto3 默认值）。
+        socket.write(WrapMessageAndSerialize(MessageId, RPCPath, Buffer.alloc(0)));
+      }
       else if(RPCPath === "/notification.Notification/QueryNotification"){
         //console.log("[RECV] Query Notification!");
 
@@ -1748,6 +1753,10 @@ const server = net.createServer((socket) => {
       }
       else if(RPCPath === "/chat.chat/TextFilter"){
         //console.log("[RECV] Text Filter!");
+        // 客户端发聊天内容前调用敏感词过滤（schema: chat.TextFilterReq{content} ->
+        // chat.TextFilterRes{res,text}）。空正文回包 = 无敏感词（proto3 默认值），
+        // 客户端把原文放行；此前不回包会让聊天请求一直等到超时。
+        socket.write(WrapMessageAndSerialize(MessageId, RPCPath, Buffer.alloc(0)));
       }
       else if(RPCPath === "/party.party/SetPresence"){
         //console.log("[RECV] Set Party Presence!");
