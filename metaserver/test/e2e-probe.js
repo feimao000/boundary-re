@@ -245,6 +245,19 @@ function gateProbe(results) {
         await rpcCall(id++, '/feedback.feedback/CreateReport',
           Buffer.concat([pbStr(1, uid), pbStr(2, 'report content')]));
 
+        // 9) P3/P4 Batch5：assets legacy 5 + mission internal 2 + playerdata 4（共 11 路）
+        await rpcCall(id++, '/assets.Assets/GetPlayerArchive');
+        await rpcCall(id++, '/assets.Assets/UpdateRoleArchive');
+        await rpcCall(id++, '/assets.Assets/UpdateWeaponArchive');
+        await rpcCall(id++, '/assets.Assets/InternalUnlockAll');
+        await rpcCall(id++, '/assets.Assets/QueryAssetsInMatch', pbStr(1, uid));
+        await rpcCall(id++, '/mission.Mission/InternalAddOrModifyMission');
+        await rpcCall(id++, '/mission.Mission/InternalModifyLoginActivity');
+        await rpcCall(id++, '/playerdata.PlayerDataClient/GetDataStatisticsInfoForDGS');
+        await rpcCall(id++, '/playerdata.PlayerDataClient/InternalAdd');
+        await rpcCall(id++, '/playerdata.PlayerDataClient/InternalBatchAdd');
+        await rpcCall(id++, '/playerdata.PlayerDataClient/InternalSet');
+
         socket.destroy();
         resolve();
       } catch (e) {

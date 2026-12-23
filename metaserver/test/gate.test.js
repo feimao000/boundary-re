@@ -483,3 +483,41 @@ test('P3/P4 Batch4：challenge 2 + redeem 2 + account 2 + feedback 2 逐条应�
   const alive = response.decode((await c.read()).subarray(4));
   assert.deepEqual([alive.MessageId, alive.RPCPath, alive.ErrorCode], [650, queryPresence, 0]);
 });
+
+test('P3/P4 Batch5：assets legacy 5 + mission internal 2 + playerdata 4（DGS 复用统计 schema）', async t => {
+  const server = await fixture(t);
+  const c = await server.connect();
+  const pb = (fieldNo, s) => {
+    const b = Buffer.from(String(s), 'utf8');
+    return Buffer.concat([Buffer.from([(fieldNo << 3) | 2, b.length]), b]);
+  };
+  const uid = '76561198222833676';
+  const ackPaths = [
+    ['/assets.Assets/GetPlayerArchive', Buffer.alloc(0)],
+    ['/assets.Assets/UpdateRoleArchive', Buffer.alloc(0)],
+    ['/assets.Assets/UpdateWeaponArchive', Buffer.alloc(0)],
+    ['/assets.Assets/InternalUnlockAll', Buffer.alloc(0)],
+    ['/assets.Assets/QueryAssetsInMatch', pb(1, uid)],
+    ['/mission.Mission/InternalAddOrModifyMission', Buffer.alloc(0)],
+    ['/mission.Mission/InternalModifyLoginActivity', Buffer.alloc(0)],
+    ['/playerdata.PlayerDataClient/InternalAdd', Buffer.alloc(0)],
+    ['/playerdata.PlayerDataClient/InternalBatchAdd', Buffer.alloc(0)],
+    ['/playerdata.PlayerDataClient/InternalSet', Buffer.alloc(0)],
+  ];
+  for (const [i, [route, body]] of ackPaths.entries()) {
+    c.send(frame(700 + i, route, body));
+    const w = response.decode((await c.read()).subarray(4));
+    assert.deepEqual([w.MessageId, w.RPCPath, w.ErrorCode], [700 + i, route, 0]);
+    assert.equal(w.Message.length, 0);
+  }
+  // GetDataStatisticsInfoForDGS 复用 GetDataStatisticsInfoResponse（StatusCode=0 显式 presence → 2B）
+  c.send(frame(740, '/playerdata.PlayerDataClient/GetDataStatisticsInfoForDGS'));
+  const dw = response.decode((await c.read()).subarray(4));
+  assert.deepEqual([dw.MessageId, dw.RPCPath, dw.ErrorCode], [740, '/playerdata.PlayerDataClient/GetDataStatisticsInfoForDGS', 0]);
+  const dgs = type('Response', 'GetDataStatisticsInfoResponse').decode(dw.Message);
+  assert.equal(dgs.StatusCode, 0);
+  assert.equal(dgs.Datapoints.length, 0);
+  c.send(frame(750, queryPresence));
+  const alive = response.decode((await c.read()).subarray(4));
+  assert.deepEqual([alive.MessageId, alive.RPCPath, alive.ErrorCode], [750, queryPresence, 0]);
+});

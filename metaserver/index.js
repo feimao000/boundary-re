@@ -1770,6 +1770,78 @@ P34_RPC.set('/feedback.feedback/CreateReport', (sid, bytes) => {
   return P34_EMPTY;
 });
 
+// ── assets.Assets 剩余面（5）：v1 旧版三路 + InternalUnlockAll + QueryAssetsInMatch。
+//    v1 已被 V2 取代（客户端现用 GetPlayerArchiveV2/UpdateRoleArchiveV2/UpdateWeaponArchiveV2）
+//    → 空回执保应答；InternalUnlockAll 真解锁；QueryAssetsInMatch 空回执 + 计数日志。──
+P34_RPC.set('/assets.Assets/GetPlayerArchive', (sid, bytes) => {
+  console.log(`[ASSETS] GetPlayerArchive(v1 legacy) sid=${sid} req=${bytes.length}B → 空回执（V2 在用）`);
+  return P34_EMPTY;
+});
+P34_RPC.set('/assets.Assets/UpdateRoleArchive', (sid, bytes) => {
+  console.log(`[ASSETS] UpdateRoleArchive(v1 legacy) sid=${sid} req=${bytes.length}B → 空回执（V2 在用）`);
+  return P34_EMPTY;
+});
+P34_RPC.set('/assets.Assets/UpdateWeaponArchive', (sid, bytes) => {
+  console.log(`[ASSETS] UpdateWeaponArchive(v1 legacy) sid=${sid} req=${bytes.length}B → 空回执（V2 在用）`);
+  return P34_EMPTY;
+});
+P34_RPC.set('/assets.Assets/InternalUnlockAll', (sid) => {
+  let newly = 0;
+  try {
+    const db = progress.getDb();
+    const now = Date.now();
+    for (const w of progress.getWeaponList()) {
+      const r = db.prepare('INSERT OR IGNORE INTO Unlocks (SteamId64, WeaponId, UnlockedAt) VALUES (?, ?, ?)').run(sid, w.id, now);
+      if (r.changes) newly++;
+    }
+  } catch (e) { console.log(`[ASSETS] internalUnlockAll failed: ${e.message}`); }
+  console.log(`[ASSETS] internalUnlockAll sid=${sid} newly=${newly} totalWeapons=${progress.getWeaponList().length}`);
+  return P34_EMPTY;
+});
+P34_RPC.set('/assets.Assets/QueryAssetsInMatch', (sid, bytes) => {
+  // QueryAssetsInMatchReq{userId=1} → Resp{userId, ...items}（字段号未证实 → 空回执）
+  const userId = P34_strField(bytes, 1) || sid;
+  console.log(`[ASSETS] queryAssetsInMatch sid=${sid} userId=${userId} items=${WEAPON_IDS.length + PART_IDS.length}`);
+  return P34_EMPTY;
+});
+
+// ── mission.Mission 内部方法（2）：任务/登录活动改写（运营面，留档回执）。──
+P34_RPC.set('/mission.Mission/InternalAddOrModifyMission', (sid, bytes) => {
+  console.log(`[MISSION] internalAddOrModifyMission sid=${sid} req=${bytes.length}B hex=${P34_hexSample(bytes)}`);
+  return P34_EMPTY;
+});
+P34_RPC.set('/mission.Mission/InternalModifyLoginActivity', (sid, bytes) => {
+  console.log(`[MISSION] internalModifyLoginActivity sid=${sid} req=${bytes.length}B hex=${P34_hexSample(bytes)}`);
+  return P34_EMPTY;
+});
+
+// ── playerdata.PlayerDataClient 剩余面（4）：DGS 上报 + Internal 三件套。
+//    GetDataStatisticsInfoForDGS 与 GetDataStatisticsInfo 同族 → 复用其响应 schema
+//    （StatusCode=0 + Datapoints 空）；Internal* 留档空回执。──
+P34_RPC.set('/playerdata.PlayerDataClient/GetDataStatisticsInfoForDGS', (sid, bytes) => {
+  try {
+    const Root = loadGateProto("Response/GetDataStatisticsInfoResponse.proto");
+    const T = Root.lookupType("ProjectBoundary.GetDataStatisticsInfoResponse");
+    console.log(`[PLAYERDATA] getDataStatisticsInfoForDGS sid=${sid} req=${bytes.length}B → StatusCode=0 Datapoints=[]`);
+    return T.encode(T.create({ StatusCode: 0, Datapoints: [] })).finish();
+  } catch (e) {
+    console.log(`[PLAYERDATA] ForDGS encode failed: ${e.message}`);
+    return P34_EMPTY;
+  }
+});
+P34_RPC.set('/playerdata.PlayerDataClient/InternalAdd', (sid, bytes) => {
+  console.log(`[PLAYERDATA] internalAdd sid=${sid} req=${bytes.length}B hex=${P34_hexSample(bytes)}`);
+  return P34_EMPTY;
+});
+P34_RPC.set('/playerdata.PlayerDataClient/InternalBatchAdd', (sid, bytes) => {
+  console.log(`[PLAYERDATA] internalBatchAdd sid=${sid} req=${bytes.length}B hex=${P34_hexSample(bytes)}`);
+  return P34_EMPTY;
+});
+P34_RPC.set('/playerdata.PlayerDataClient/InternalSet', (sid, bytes) => {
+  console.log(`[PLAYERDATA] internalSet sid=${sid} req=${bytes.length}B hex=${P34_hexSample(bytes)}`);
+  return P34_EMPTY;
+});
+
 function handleP34(RPCPath, MessageBytes, socket, MessageId) {
   const sid = lastPlayerId || "unknown";
   const bytes = MessageBytes || P34_EMPTY;
