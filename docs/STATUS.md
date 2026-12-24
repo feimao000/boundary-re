@@ -289,3 +289,9 @@ commits：f78894d（主体）/ 3c2d06e（GameplayTasks）/ 87ac461（fix2）/ ce
 - **PBAssets 的 Source\ProjectBoundary 旧副本未动**（assets resave 工程在线，避免打断）；assets 按簇重跑 resave 前需同步该工程并重编，否则旧基类 DLL 仍会救不回。
 - APBGameMode AActor→AGameMode 整条派生链（含全部 _BP_C）编译零报错；UHT/编译器未揪出任何成员冲突。
 - 提交 ce2d872 里混入了 bp-b 的 transcribe_batch.py v2（共享工作树被其并行修改，git add -A 带入；内容完整保留，非我线改动）。
+
+## 2026-12-24 · round 43（native 线）：濒死链 P0 batch1 落地（match-study P0-1/2/4/5）
+- **代码全量入库**（649e708→a247db0）：APBCharacter 生命状态机（ZeroHealth/BeKilled/Client RPC/OnRep + GES KnockedDown/Killed 广播）、FPBBeDisabledInfo 48B 原版对齐（OnRep 0x15BAA30 实证）、UPBArmorManagerComponent.OnRep_BeDisabledInfo、PBPlayerController QuickRespawn face（5 函数 + 0x15A2080/0x15AFD80/0x15AFE30 反汇编实证）、重生闭环 ServerQuickRespawn→ClientRestartAtStartSpot→ClientReadyAtStartSpot；smoke 新增 PBRecompNearDeathChainSelfTest（7 组断言）。PORT ADAPTATION 边界逐函数注明（证据与推断级别见 RE/out/team/native.md §12）。
+- **顺带修 bp-a r41 回归**：Purge LP-leg 在 world 模式 CreateLocalPlayer 撞 FSlateApplication::Get（缺 -lp 前导）→ 补 CLASS_Abstract hack（a247db0）。
+- **验收进度**：UBT 双工程 exit 0 达成；smoke -world 尚未绿——被 bp-b GenSimple1-4 transcribe v4 活跃再生成竞态阻塞（每版产出不自洽，详见 native.md §12.2；生成器根因遮蔽 bug 我已修 4331b8c）。tree 稳定后补跑 -world/-lp。
+- P1-5 布局规范输入：OnBeHit 的 FDamageEvent 参数为非反射结构，FScriptDelegate 近似无法 marshal——广播延后至布局规范拍板（native.md §12.1）。
