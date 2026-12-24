@@ -41,6 +41,13 @@ void UPB_GameInstance_C::Shutdown()
 	Super::Shutdown();
 }
 
+FName UPB_GameInstance_C::GetOnlinePlatformName() const
+{
+	// r43: the retail DS PreLogin rejects the NULL OSS platform with "Illegal platform user";
+	// the NMT_Login OnlinePlatformName field must say Steam (the platform the retail server runs on).
+	return FName(TEXT("Steam"));
+}
+
 void UPB_GameInstance_C::ReceiveInit()
 {
 	// BP stub: ExecuteUbergraph_PB_GameInstance(295)
