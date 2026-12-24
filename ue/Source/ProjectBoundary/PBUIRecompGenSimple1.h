@@ -30,6 +30,7 @@ class UUI_MenuTitle_C : public UPBUserWidget
 	GENERATED_BODY()
 
 public:
+	UMaterialInstanceDynamic* CallFunc_GetDynamicMaterial_ReturnValue = nullptr;   // r43 build-fix: member restored (transcribe v4 mid-refactor dropped it while bodies still reference it)
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	UTextBlock* FrameTitle = nullptr;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
