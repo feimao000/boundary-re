@@ -10,13 +10,14 @@
 int32 GPBRecompRescue_EndBeingRescued = 0;
 int32 GPBRecompWeapon_OnReloadFinished = 0;
 
+// fixture globals (defined in PBRecompPBGameStateTutorialsBP.cpp; smoke sets/restores them)
+extern FPBModeRuleSetting GPBRecompModeRuleSettingFixture;
+extern bool GPBRecompModeRuleSettingFixtureSet;
+
 // same rule-source route as PBResolveModeRuleForQuickRespawn (PBRecompNearDeathChain.cpp) and the
 // GS-side PBGetModeRuleSettingState helpers: fixture -> AuthGameMode(APBGameMode) -> default
 static FPBModeRuleSetting PBResolveModeRuleForCharacter(const UObject* WorldContextObject)
 {
-	// fixture globals live in PBRecompPBGameStateTutorialsBP.cpp
-	extern FPBModeRuleSetting GPBRecompModeRuleSettingFixture;
-	extern bool GPBRecompModeRuleSettingFixtureSet;
 	if (GPBRecompModeRuleSettingFixtureSet)
 	{
 		return GPBRecompModeRuleSettingFixture;
