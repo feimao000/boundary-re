@@ -183,12 +183,13 @@ bool PBRecompZoneCaptureSelfTest(UWorld* W, FString& Out)
 	}
 	if (Probe && Zone)
 	{
-		FScriptDelegate DA;
-		DA.BindUFunction(Probe, FName(TEXT("OnActiveCapturableZone")));
-		Zone->TriggerEvent_ActiveCapturableZone.Add(DA);
-		// manager events
+		// manager events (the impl broadcasts EM->ActiveCapturableZoneEvent; the zone-level
+		// TriggerEvent_ActiveCapturableZone broadcast signature is unrecovered, see PBCoreRecompGameModes.cpp)
 		if (UPBGameplayEventManager* EM = W->GetSubsystem<UPBGameplayEventManager>())
 		{
+			FScriptDelegate DA;
+			DA.BindUFunction(Probe, FName(TEXT("OnActiveCapturableZone")));
+			EM->ActiveCapturableZoneEvent.Add(DA);
 			FScriptDelegate DS;
 			DS.BindUFunction(Probe, FName(TEXT("OnUpdateZoneStatus")));
 			EM->UpdateZoneStatusEvent.Add(DS);
@@ -224,11 +225,10 @@ bool PBRecompZoneCaptureSelfTest(UWorld* W, FString& Out)
 	}
 	Check(TEXT("contested detected"), Zone && Zone->bContested && Zone->ZoneStatus == EPBZoneStatus::CONTESTED);
 
-	// 4) completion: attacker alone, tick to flip (3 ticks of +1 from 1.0)
+	// 4) completion: attacker alone, tick to flip (2 ticks of +1 from 1.0: 1.0 -> 2.0 -> 3.0@completion -> flip)
 	if (Zone && PawnB)
 	{
 		Zone->PlayerPawnsInTheZone = { PawnB };
-		Zone->TickOccupation(0.f);
 		Zone->TickOccupation(0.f);
 		Zone->TickOccupation(0.f);
 	}
