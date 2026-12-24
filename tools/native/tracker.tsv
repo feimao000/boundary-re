@@ -1,6 +1,6 @@
 rva	name	class	module	kind	status	priority	called_by_recompiled_bp	evidence	impl	src	note
 0x86CE50	PBBoolOptionItemWidget::GetValue#body	PBBoolOptionItemWidget	ProjectBoundary	callee	pending	P0	1	src_pdata; thunk-callee 0x1155E80,0x1156910,0x13401A0		src_pdata/FUN_86ce50.cpp	
-0x884DC0	PBWeaponPartManager::GetWeaponSlotPartMap#body	PBWeaponPartManager	ProjectBoundary	callee	pending	P0	1	src_pdata; thunk-callee 0x188E360,0x28FE3F0		src_pdata/FUN_884dc0.cpp	
+0x884DC0	PBWeaponPartManager::GetWeaponSlotPartMap#body	PBWeaponPartManager	ProjectBoundary	callee	pending	P0	1	src_pdata; thunk-callee 0x188E360,0x28FE3F0		src_pdata/FUN_884dc0.cpp	r44: confirmed FScriptArray Reset helper -- GetWeaponSlotPartMap callee misattribution (real body unresolved)
 0x885A10	PBHealthHUD::NativeConstruct#body	PBHealthHUD	ProjectBoundary	callee	pending	P0	1	src_pdata; thunk-callee 0x1808010,0x1808030,0x1808050		src_pdata/FUN_885a10.cpp	
 0xB01EB0	PBBoolOptionItemWidget::GetValue#body	PBBoolOptionItemWidget	ProjectBoundary	callee	pending	P0	1	src_pdata; thunk-callee 0x1155C30		src_pdata/FUN_b01eb0.cpp	
 0xBE9780	PBGameMode::GetModeRuleSetting#body	PBGameMode	ProjectBoundary	callee	pending	P0	1	src_pdata; thunk-callee 0x17F5450,0x17FED00		src_pdata/FUN_be9780.cpp	
@@ -1155,7 +1155,7 @@ rva	name	class	module	kind	status	priority	called_by_recompiled_bp	evidence	impl
 0xC9FCE0	PBGameState__GetCurrentTeamRoundScores	PBGameState	ProjectBoundary	named	pending	P2	0	ghidra_names.tsv; src_pdata; thunk-callee 0x11D77D0,0x11D7D60,0x11D8C60		src_pdata/FUN_c9fce0.cpp	
 0xD23520	PBMatchmakingManager__StartConnectingMatchServer	PBMatchmakingManager	ProjectBoundary	named	pending	P2	0	ghidra_names.tsv; src_pdata; thunk-callee 0x182C190		src_pdata/FUN_d23530.cpp	
 0x10C7A90	PBCarriedObject__GetCarriedComponent	PBCarriedObject	ProjectBoundary	named	pending	P2	0	ghidra_names.tsv; src_pdata; thunk-callee 0x10CFB70		src_pdata/FUN_10c7bc0.cpp	
-0x154E6D0	PBCharacter__AllowRescueOther	PBCharacter	ProjectBoundary	named	pending	P2	0	ghidra_names.tsv; src_pdata; thunk-callee 0x17B9420		src_pdata/FUN_154e6d0.cpp	
+0x154E6D0	PBCharacter__AllowRescueOther	PBCharacter	ProjectBoundary	named	implemented	P2	0	ghidra_names.tsv; src_pdata; thunk-callee 0x17B9420		src_pdata/FUN_154e6d0.cpp	r44: AllowRescueOther (rule AllowBeRescuedMaxNum>0; offset mapping inferred)
 0x154FDD0	PBCharacter__BeforeImplusingHook	PBCharacter	ProjectBoundary	named	pending	P2	0	ghidra_names.tsv; src_pdata; thunk-callee 0x17B94E0		src_pdata/FUN_154fdf0.cpp	
 0x15523D0	PBFlippingBook__CalculateTotalPageCount	PBFlippingBook	ProjectBoundary	named	pending	P2	0	ghidra_names.tsv; src_pdata; thunk-callee 0x17F4830		src_pdata/FUN_1552410.cpp	
 0x1552BB0	PBCharacter__CanDash	PBCharacter	ProjectBoundary	named	pending	P2	0	ghidra_names.tsv; src_pdata; thunk-callee 0x17B9670		src_pdata/FUN_1552bb0.cpp	
@@ -1168,13 +1168,13 @@ rva	name	class	module	kind	status	priority	called_by_recompiled_bp	evidence	impl
 0x1554040	PBFlippingBook__ClearBookItems	PBFlippingBook	ProjectBoundary	named	pending	P2	0	ghidra_names.tsv; src_pdata; thunk-callee 0x17F4980,0x17F49A0,0x17F49C0		src_pdata/FUN_1554040.cpp	
 0x1554190	PBGameInstance__ClearSameNameGameSession	PBGameInstance	ProjectBoundary	named	pending	P2	0	ghidra_names.tsv; src_pdata; thunk-callee 0x17F4980,0x17F49A0,0x17F49C0		src_pdata/FUN_1554190.cpp	
 0x15572A0	PBCharacter__DashHasCooledDown	PBCharacter	ProjectBoundary	named	pending	P2	0	ghidra_names.tsv; src_pdata; thunk-callee 0x17B9DC0,0x17B9DE0,0x17B9E00		src_pdata/FUN_15572c0.cpp	
-0x155D100	PBCharacter__EndBeingRescued	PBCharacter	ProjectBoundary	named	pending	P2	0	ghidra_names.tsv; src_pdata; thunk-callee 0x17B9F90		src_pdata/FUN_155d100.cpp	
+0x155D100	PBCharacter__EndBeingRescued	PBCharacter	ProjectBoundary	named	implemented	P2	0	ghidra_names.tsv; src_pdata; thunk-callee 0x17B9F90		src_pdata/FUN_155d100.cpp	r44: EndBeingRescued (session cleanup contract; mode/authority tail boundary)
 0x15603E0	PBCharacter__FindBestPickupWeapon	PBCharacter	ProjectBoundary	named	pending	P2	0	ghidra_names.tsv; src_pdata; thunk-callee 0x17BA0D0		src_pdata/FUN_15603f0.cpp	
 0x1561C00	PBCharacter__FinishFixAirTightness	PBCharacter	ProjectBoundary	named	pending	P2	0	ghidra_names.tsv; src_pdata; thunk-callee 0x17BA100		src_pdata/FUN_1561c00.cpp	
 0x1562C90	PBFlippingBook__GetActivePageNum	PBFlippingBook	ProjectBoundary	named	pending	P2	0	ghidra_names.tsv; src_pdata; thunk-callee 0x17F4CA0		src_pdata/FUN_1562ca0.cpp	
 0x1562DC0	PBCharacter__GetBeingRescuedEscapeTime	PBCharacter	ProjectBoundary	named	pending	P2	0	ghidra_names.tsv; src_pdata; thunk-callee 0x17BA5D0		src_pdata/FUN_1562e70.cpp	
 0x1562DD0	PBCharacter__GetBeingRescuedPercent	PBCharacter	ProjectBoundary	named	pending	P2	0	ghidra_names.tsv; src_pdata; thunk-callee 0x17BA600		src_pdata/FUN_1562e70.cpp	
-0x1562E70	PBCharacter__GetCurrentReplenishPercentage	PBCharacter	ProjectBoundary	named	pending	P2	0	ghidra_names.tsv; src_pdata; thunk-callee 0x17BA720		src_pdata/FUN_1562e70.cpp	
+0x1562E70	PBCharacter__GetCurrentReplenishPercentage	PBCharacter	ProjectBoundary	named	implemented	P2	0	ghidra_names.tsv; src_pdata; thunk-callee 0x17BA720		src_pdata/FUN_1562e70.cpp	r44: GetBeingRescuedPercent/EscapeTime (ICF pair, contract port)
 0x1563030	PBLocalPlayer__GetDefaultIDStr	PBLocalPlayer	ProjectBoundary	named	pending	P2	0	ghidra_names.tsv; src_pdata; thunk-callee 0x1848C40,0x1849450		src_pdata/FUN_1563030.cpp	
 0x15634D0	PBCharacter__GetIsCatchSurface	PBCharacter	ProjectBoundary	named	pending	P2	0	ghidra_names.tsv; src_pdata; thunk-callee 0x17BAB30		src_pdata/FUN_1563530.cpp	
 0x1564520	PBCharacter__GetNetMass	PBCharacter	ProjectBoundary	named	pending	P2	0	ghidra_names.tsv; src_pdata; thunk-callee 0x17BADF0		src_pdata/FUN_1564540.cpp	
@@ -1183,8 +1183,8 @@ rva	name	class	module	kind	status	priority	called_by_recompiled_bp	evidence	impl
 0x1564680	PBGameInstance__GetOnlineMode	PBGameInstance	ProjectBoundary	named	pending	P2	0	ghidra_names.tsv; src_pdata; thunk-callee 0x17F55A0		src_pdata/FUN_1564690.cpp	
 0x15646B0	PBCharacter__GetOutOfWorldRemainingTime	PBCharacter	ProjectBoundary	named	pending	P2	0	ghidra_names.tsv; src_pdata; thunk-callee 0x17BAED0		src_pdata/FUN_15646d0.cpp	
 0x1564820	PBGameInstance__GetPersistentUser	PBGameInstance	ProjectBoundary	named	pending	P2	0	ghidra_names.tsv; src_pdata; thunk-callee 0x17F55D0		src_pdata/FUN_1564820.cpp	
-0x15648D0	PBCharacter__GetRescueOtherEscapeTime	PBCharacter	ProjectBoundary	named	pending	P2	0	ghidra_names.tsv; src_pdata; thunk-callee 0x17BAF20		src_pdata/FUN_15648d0.cpp	
-0x1564910	PBCharacter__GetRescueOtherPercent	PBCharacter	ProjectBoundary	named	pending	P2	0	ghidra_names.tsv; src_pdata; thunk-callee 0x17BAF50		src_pdata/FUN_1564910.cpp	
+0x15648D0	PBCharacter__GetRescueOtherEscapeTime	PBCharacter	ProjectBoundary	named	implemented	P2	0	ghidra_names.tsv; src_pdata; thunk-callee 0x17BAF20		src_pdata/FUN_15648d0.cpp	r44: GetRescueOtherEscapeTime (timer remaining, 56B exact)
+0x1564910	PBCharacter__GetRescueOtherPercent	PBCharacter	ProjectBoundary	named	implemented	P2	0	ghidra_names.tsv; src_pdata; thunk-callee 0x17BAF50		src_pdata/FUN_1564910.cpp	r44: GetRescueOtherPercent (remaining/RescueTime, 33B exact)
 0x1564EA0	PBCharacter__GetTargetingSpeedModifier	PBCharacter	ProjectBoundary	named	pending	P2	0	ghidra_names.tsv; src_pdata; thunk-callee 0x17BB040		src_pdata/FUN_1564eb0.cpp	
 0x1564F80	PBCharacter__GetWeaponMountedOperationPercentage	PBCharacter	ProjectBoundary	named	pending	P2	0	ghidra_names.tsv; src_pdata; thunk-callee 0x17BB190		src_pdata/FUN_1564f80.cpp	
 0x1566930	PBTransformComponent__HandleHitEvent	PBTransformComponent	ProjectBoundary	named	pending	P2	0	ghidra_names.tsv; src_pdata; thunk-callee 0x187EAC0		src_pdata/FUN_1566930.cpp	
@@ -1331,13 +1331,13 @@ rva	name	class	module	kind	status	priority	called_by_recompiled_bp	evidence	impl
 0x15EFEA0	PBWeapon__GetCriticalWarningAmmo	PBWeapon	ProjectBoundary	named	pending	P2	0	ghidra_names.tsv; src_pdata; thunk-callee 0x1887520		src_pdata/FUN_15efef0.cpp	
 0x15EFEB0	PBWeapon__GetCurrentAmmo	PBWeapon	ProjectBoundary	named	pending	P2	0	ghidra_names.tsv; src_pdata; thunk-callee 0x1887550		src_pdata/FUN_15efef0.cpp	
 0x15EFEC0	PBWeapon__GetCurrentSpread	PBWeapon	ProjectBoundary	named	pending	P2	0	ghidra_names.tsv; src_pdata; thunk-callee 0x18875D0		src_pdata/FUN_15efef0.cpp	
-0x15EFEF0	PBWeapon__GetCurrentStateString	PBWeapon	ProjectBoundary	named	pending	P2	0	ghidra_names.tsv; src_pdata; thunk-callee 0x1887630		src_pdata/FUN_15efef0.cpp	
+0x15EFEF0	PBWeapon__GetCurrentStateString	PBWeapon	ProjectBoundary	named	pending	P2	0	ghidra_names.tsv; src_pdata; thunk-callee 0x1887630		src_pdata/FUN_15efef0.cpp	r44: ICF-merged body serves GetCurrentAmmo+GetCriticalWarningAmmo thunks -- not ported (attribution unreliable)
 0x15F06D0	PBWeapon__GetEquipSkippable	PBWeapon	ProjectBoundary	named	pending	P2	0	ghidra_names.tsv; src_pdata; thunk-callee 0x18876B0		src_pdata/FUN_15f06d0.cpp	
 0x15F19B0	PBWeapon__GetMuzzleToWorldTransform	PBWeapon	ProjectBoundary	named	pending	P2	0	ghidra_names.tsv; src_pdata; thunk-callee 0x1887750		src_pdata/FUN_15f19b0.cpp	
 0x15F1FE0	PBAttachables__GetOwnerPawn	PBAttachables	ProjectBoundary	named	pending	P2	0	ghidra_names.tsv; src_pdata; thunk-callee 0x17A30A0		src_pdata/FUN_15f1fe0.cpp	
 0x15F2170	PBAttachables__GetOwnerPlayerState	PBAttachables	ProjectBoundary	named	pending	P2	0	ghidra_names.tsv; src_pdata; thunk-callee 0x17A30D0		src_pdata/FUN_15f2170.cpp	
 0x15F21D0	PBWeapon__GetPBWeaponPartSaveConfig	PBWeapon	ProjectBoundary	named	pending	P2	0	ghidra_names.tsv; src_pdata; thunk-callee 0x1849140,0x1849140,0x18877B0		src_pdata/FUN_15f21e0.cpp	
-0x15F2B60	PBWeapon__GetReloadSkippable	PBWeapon	ProjectBoundary	named	pending	P2	0	ghidra_names.tsv; src_pdata; thunk-callee 0x18878D0		src_pdata/FUN_15f2b60.cpp	
+0x15F2B60	PBWeapon__GetReloadSkippable	PBWeapon	ProjectBoundary	named	implemented	P2	0	ghidra_names.tsv; src_pdata; thunk-callee 0x18878D0		src_pdata/FUN_15f2b60.cpp	r44: GetReloadSkippable (WeaponStatesMap[Reloading].bit@0x71, 32B exact)
 0x15F3C00	PBWeapon__GetTimeBetweenShots	PBWeapon	ProjectBoundary	named	pending	P2	0	ghidra_names.tsv; src_pdata; thunk-callee 0x1887A20		src_pdata/FUN_15f3cb0.cpp	
 0x15F3D90	PBWeapon__GetWarningAmmo	PBWeapon	ProjectBoundary	named	pending	P2	0	ghidra_names.tsv; src_pdata; thunk-callee 0x1887A50		src_pdata/FUN_15f3da0.cpp	
 0x15F3DA0	PBWeapon__GetWeaponIcon	PBWeapon	ProjectBoundary	named	pending	P2	0	ghidra_names.tsv; src_pdata; thunk-callee 0x1887AA0		src_pdata/FUN_15f3da0.cpp	
@@ -1350,7 +1350,7 @@ rva	name	class	module	kind	status	priority	called_by_recompiled_bp	evidence	impl
 0x1602470	PBWeapon__OnFinishedFire	PBWeapon	ProjectBoundary	named	pending	P2	0	ghidra_names.tsv; src_pdata; thunk-callee 0x1887E10,0x1887E30,0x1887E50		src_pdata/FUN_1602470.cpp	
 0x1603CE0	PBLauncher__OnPressedSpecialAction	PBLauncher	ProjectBoundary	named	pending	P2	0	ghidra_names.tsv; src_pdata; thunk-callee 0x1819620,0x1819640,0x1819660		src_pdata/FUN_1603ce0.cpp	
 0x1603E50	PBLauncher__OnReleasedSpecialAction	PBLauncher	ProjectBoundary	named	pending	P2	0	ghidra_names.tsv; src_pdata; thunk-callee 0x1819620,0x1819640,0x1819660		src_pdata/FUN_1603e50.cpp	
-0x1603EC0	PBWeapon__OnReloadFinished	PBWeapon	ProjectBoundary	named	pending	P2	0	ghidra_names.tsv; src_pdata; thunk-callee 0x1887E10,0x1887E30,0x1887E50		src_pdata/FUN_1603ec0.cpp	
+0x1603EC0	PBWeapon__OnReloadFinished	PBWeapon	ProjectBoundary	named	implemented	P2	0	ghidra_names.tsv; src_pdata; thunk-callee 0x1887E10,0x1887E30,0x1887E50		src_pdata/FUN_1603ec0.cpp	r44: OnReloadFinished (EmptyReload clears loop flag @0x9E, 40B)
 0x1603EF0	PBWeapon__OnReloadInterrupted	PBWeapon	ProjectBoundary	named	pending	P2	0	ghidra_names.tsv; src_pdata; thunk-callee 0x1887E10,0x1887E30,0x1887E50		src_pdata/FUN_1603ef0.cpp	
 0x1603F30	PBWeapon__OnReloadOneBullet	PBWeapon	ProjectBoundary	named	pending	P2	0	ghidra_names.tsv; src_pdata; thunk-callee 0x1887E10,0x1887E30,0x1887E50		src_pdata/FUN_1603f30.cpp	
 0x1603FD0	PBHomingMissileLauncher__OnRep_BulletArray	PBHomingMissileLauncher	ProjectBoundary	named	pending	P2	0	ghidra_names.tsv; src_pdata; thunk-callee 0x180C2E0		src_pdata/FUN_1604010.cpp	

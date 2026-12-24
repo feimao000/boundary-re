@@ -295,3 +295,9 @@ commits：f78894d（主体）/ 3c2d06e（GameplayTasks）/ 87ac461（fix2）/ ce
 - **顺带修 bp-a r41 回归**：Purge LP-leg 在 world 模式 CreateLocalPlayer 撞 FSlateApplication::Get（缺 -lp 前导）→ 补 CLASS_Abstract hack（a247db0）。
 - **验收进度**：UBT 双工程 exit 0 达成；smoke -world 尚未绿——被 bp-b GenSimple1-4 transcribe v4 活跃再生成竞态阻塞（每版产出不自洽，详见 native.md §12.2；生成器根因遮蔽 bug 我已修 4331b8c）。tree 稳定后补跑 -world/-lp。
 - P1-5 布局规范输入：OnBeHit 的 FDamageEvent 参数为非反射结构，FScriptDelegate 近似无法 marshal——广播延后至布局规范拍板（native.md §12.1）。
+
+## 2026-12-24 · round 44（native 线）：救援链 P1-4 + 换弹面 P1-1 精确 port，-world/-lp 全绿
+- **救援链 6 函数**（P1-4）：GetRescueOtherPercent/EscapeTime（33B/56B 精确：计时器剩余/RescueTime）、GetBeingRescuedPercent/EscapeTime（150B ICF 对，契约 port）、EndBeingRescued（会话清理契约 + 虚钩）、AllowRescueOther（规则门，映射推断注明）——濒死 HUD 三件套（P1-2）的数据源就位。
+- **换弹面 2 函数**（P1-1）：GetReloadSkippable（32B 精确，FWeaponState 补 bReloadSkippable）、OnReloadFinished（40B，EmptyReload 清循环标志）；GetWeaponSlotPartMap 0x884DC0 确证 callee 误配（FScriptArray helper）。
+- 验收：UBT 双工程 exit 0；smoke -world/-lp **RESULT: 0 fail(s)**（round44 14/14；round43 24/24；全套旧断言 0 fail）。tracker +9 行。commits 9615fe4→a34eecc。
+- 边界：换弹编排族（OnEnterFire/LoopReloadOneBullet 等 8 函数）与 ICF 合一 getter 族本轮不做（native.md §13.2）；PIE 濒死用例留 pie-v2。
