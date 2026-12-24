@@ -461,7 +461,13 @@ def rebuild_one(job):
                              it["scale"][0], it["scale"][1], it["scale"][2]]}
                     for it in its]}
                 json.dump(payload, open(tmp, "w"))
-                n = unreal.PBDeployISMBPLib.pb_deploy_ism_instances(mesh, tmp)
+                # PBDeployISMBPLib signature changed (current source: FString MeshPath);
+                # older binaries took the UStaticMesh object.  Try path first, fall back to object.
+                mesh_arg = "/Engine/BasicShapes/Cube.Cube" if placeholder else mpath
+                try:
+                    n = unreal.PBDeployISMBPLib.pb_deploy_ism_instances(mesh_arg, tmp)
+                except TypeError:
+                    n = unreal.PBDeployISMBPLib.pb_deploy_ism_instances(mesh, tmp)
                 os.remove(tmp)
                 if n <= 0:
                     raise RuntimeError("native deploy returned %d" % n)
