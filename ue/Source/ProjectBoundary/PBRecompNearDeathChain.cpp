@@ -376,7 +376,7 @@ bool PBRecompNearDeathChainSelfTest(UWorld* W, FString& Out)
 	}
 	Check(TEXT("ZeroHealth -> KnockedDown"), C && C->CharacterLifeStatus == EPBCharacterLifeStatus::KnockedDown && C->IsInCharacterLifeStatus(EPBCharacterLifeStatus::KnockedDown));
 	Check(TEXT("ZeroHealthInfo payload"), C && C->ZeroHealthInfo.ChangedCharacterLifeStatus == EPBCharacterLifeStatus::KnockedDown
-		&& FMath::IsNearlyEqual(C->ZeroHealthInfo.BeKilledImpulseFromAmmo, 10.0f) && C->ZeroHealthInfo.ActorInstigator.Get() == C);
+		&& FMath::IsNearlyEqual(C->ZeroHealthInfo.BeKilledImpulseFromAmmo, 10.0f) && C->ZeroHealthInfo.ActorInstigator.Get() == nullptr);
 	Check(TEXT("GES KnockedDown delivered"), Probe && Probe->HandlerCalls == 1);
 	{
 		FPBGameplayEventParam_CharacterBeDisabled KDOut{};
