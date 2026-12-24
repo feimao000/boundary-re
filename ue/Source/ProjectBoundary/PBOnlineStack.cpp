@@ -3,6 +3,7 @@
 // metaserver/test/e2e-probe.js: HTTP GET / -> POST /connectServer -> TCP 6969 -> JWT-echo handshake
 // -> main-menu RPC batch -> 15s QueryPresence heartbeat; matchmaking trio on demand.
 #include "PBOnlineStack.h"
+#include "PBSteamLoginId.h"
 
 #include "Containers/Queue.h"
 #include "HAL/RunnableThread.h"
@@ -13,6 +14,7 @@
 #include "Serialization/JsonSerializer.h"
 #include "Async/Async.h"
 #include "Engine/Engine.h"
+#include "Engine/LocalPlayer.h"
 #include "Engine/World.h"
 #include "GameFramework/PlayerController.h"
 #include "Sockets.h"
@@ -626,10 +628,30 @@ namespace PBRecompOnline
 			GPBOnlineTravelPending = false;
 		}
 		++GPBOnlineTravelExecuted;
-		UE_LOG(LogPBOnline, Display, TEXT("PBOnline: TRAVEL -> %s (ClientTravel TRAVEL_Absolute, ticket=%s)"), *Target, *GetMatchTicketId());
+		// uniqid-v1: NMT_Login's UniqueId comes from ULocalPlayer::GetPreferredUniqueNetId()
+		// (PendingNetGame.cpp NMT_Challenge handler). With the NULL OSS that is the hostname,
+		// which the retail Steam DS rejects with "Illegal platform user". Override the cached id
+		// with a Steam-shaped one (typeHash 3 + SteamID64) right before travelling.
+		if (ULocalPlayer* LoginLocalPlayer = PC->GetLocalPlayer())
+		{
+			PBSteamLoginId::ApplyToLocalPlayer(LoginLocalPlayer, PBRecompOnline::GetPlayerId());
+		}
+		else
+		{
+			UE_LOG(LogPBOnline, Warning, TEXT("PBOnline: no LocalPlayer on the travelling PlayerController; UniqueId override skipped"));
+		}
+		// uniqid-v1 (second half of the platform-user gate): the retail DS PreLogin token-checks
+		// Options for "PlatformUniqueNetIDJsonString"; the retail client adds it through
+		// ULocalPlayer::GetGameLoginOptions() as "<platform>:<uniqueid>". We append the same
+		// option to the travel URL so it lands in NMT_Login's RequestURL via PartialURL.
+		FString TravelTarget = Target;
+		const FString PlatformJsonValue = PBSteamLoginId::GetPlatformUniqueNetIdJsonValue(PBRecompOnline::GetPlayerId());
+		TravelTarget += Target.Contains(TEXT("?")) ? TEXT("&") : TEXT("?");
+		TravelTarget += FString::Printf(TEXT("PlatformUniqueNetIDJsonString=%s"), *PlatformJsonValue);
+		UE_LOG(LogPBOnline, Display, TEXT("PBOnline: TRAVEL -> %s (ClientTravel TRAVEL_Absolute, ticket=%s, PlatformUniqueNetIDJsonString=%s)"), *TravelTarget, *GetMatchTicketId(), *PlatformJsonValue);
 		// UE client travel: "ip:port" address => connect to the DS; the server sends the map/mode URL
 		// (the DS was spawned with -map=warehouse -mode=... by the metaserver room flow).
-		PC->ClientTravel(Target, ETravelType::TRAVEL_Absolute);
+		PC->ClientTravel(TravelTarget, ETravelType::TRAVEL_Absolute);
 	}
 }
 
