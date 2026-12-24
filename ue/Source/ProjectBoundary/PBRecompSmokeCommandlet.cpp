@@ -162,6 +162,8 @@ extern bool PBRecompNativeRound33SelfTest(UWorld* W, FString& Out);
 extern bool PBRecompNativeRound34SelfTest(UWorld* W, FString& Out);
 extern bool PBRecompNativeOptionsApplySelfTest(UWorld* W, FString& Out);
 extern bool PBRecompNativeComplexBatchSelfTest(UWorld* W, FString& Out);
+// round43 (match-study P0): near-death chain selftest (PBRecompNearDeathChain.cpp)
+extern bool PBRecompNearDeathChainSelfTest(UWorld* W, FString& Out);
 extern int32 GPBRecompExitTutorialPopUpCalls;
 extern int32 GPBRecompSettingTrySaveCalls;
 extern int32 GPBRecompFreeCamEnterCalls;
@@ -833,6 +835,13 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 					const bool bR36OK = PBRecompNativeComplexBatchSelfTest(W, R36Log);
 					Out += R36Log;
 					if (!bR36OK) ++Fail;
+				}
+				// ---- native round43 (match-study P0): near-death chain (PBRecompNearDeathChain.cpp) ----
+				{
+					FString R43Log;
+					const bool bR43OK = PBRecompNearDeathChainSelfTest(W, R43Log);
+					Out += R43Log;
+					if (!bR43OK) ++Fail;
 				}
 				// native round14: HandleLeaveOptionList (0x16CDAB0) == jmp TrySave body (0x16F88E0)
 				bool bLeaveOptionOK = false;

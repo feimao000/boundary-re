@@ -2481,6 +2481,8 @@ public:
 	TWeakObjectPtr<APawn> PawnInstigator;
 	UPROPERTY(EditAnywhere)
 	TWeakObjectPtr<AActor> DamageCauser;
+	UPROPERTY(EditAnywhere)
+	uint8 BeDisabledDispatchFlag;   // round43: native byte @struct+0x28 (bit0 gate in OnRep_BeDisabledInfo 0x15BAA30); name absent from dumper schema; struct total 48B matches schema BeDisabledInfo@0x1F8 size 48
 };
 
 USTRUCT()
@@ -11959,6 +11961,30 @@ public:
 	EPBWeaponMountedStatus CurrentWeaponMountedStatus;
 	UPROPERTY(EditAnywhere)
 	TArray<TSubclassOf<UPBInteractionConfig>> InteractionConfigClassArray;
+	// ---- PBRecomp native round43 near-death chain (match-study P0-1/P0-2/P0-5) ----
+	// schema APBCharacter: ZeroHealthInfo FPBZeroHealthInfo @0xDD8 (40B, Net+RepNotify);
+	// CharacterLifeStatus @0x20E0. FPBZeroHealthInfo port layout verified vs the 12-16 night crash
+	// archive: weak@0, DamageEvent@8 (16B), HitZone@0x18 (uint8 enum), BeKilledImpulseFromAmmo@0x1C,
+	// ChangedCharacterLifeStatus@0x20, pad -> 40B (schema size 40).
+	UPROPERTY(EditAnywhere)
+	FPBZeroHealthInfo ZeroHealthInfo;
+	UPROPERTY(EditAnywhere)
+	FPBZeroHealthInfo LastClientBeKnockedInfo;   // round43 port convention: payload of the last ClientBeKnockedDown/ClientBeKilled (HUD consumers C3/C4 unported)
+	// PORT ADAPTATION: the original TakeDamage->ZeroHealth native bodies are mode-coupled with no
+	// UFUNCTION thunk to anchor on; the chain below is reconstructed from the OnRep bodies
+	// (0x15BAA30/0x1679090/0x1678E00), the PBCheatManager::ForceChangeCharacterLifeStatus surface,
+	// schema offsets and the 12-16 client_msg_trace. The GES broadcast point is native (high-confidence
+	// inference: 0 Broadcast sites in the whole BP corpus - knockdown_chain.md section 1.3).
+	void ZeroHealth(const FDamageEvent& DamageEvent, class APawn* PawnInstigator, class AActor* DamageCauser, EPBHitZone HitZone, float BeKilledImpulseFromAmmo);
+	void BeKilled(const FDamageEvent& DamageEvent, class APawn* PawnInstigator, EPBHitZone HitZone, float BeKilledImpulseFromAmmo);
+	void ClientBeKnockedDown(const FPBZeroHealthInfo& Info);   // Client RPC shape (port: local direct call; params unrecoverable, payload = replicated ZeroHealthInfo)
+	void ClientBeKilled(const FPBZeroHealthInfo& Info);        // Client RPC shape (0x183C510/0x1840930; 12-16 client_msg_trace RPC)
+	void OnRep_ZeroHealthInfo();                               // RepNotify shape (thunk 0x17BCDF0 -> param-frame layer; port: mirror + record)
+	void ClientReadyAtStartSpot(class APBTeamStart* StartSpot);   // respawn loop P0-5 (thunk 0x1841860)
+	void ServerReadyAtStartSpot(class APBTeamStart* StartSpot);   // thunk 0x1843890 -> 0x1A94F20
+	virtual void NotifyZeroHealth();                           // BP hook (PBCharacter_BP_C.NotifyZeroHealth in BP corpus; native caller inferred)
+	virtual void NotifyBeKilled();                             // BP hook (PBCharacter_BP_C.NotifyBeKilled)
+	// ---- end PBRecomp native round43 near-death chain ----
 };
 
 UCLASS()
@@ -13309,6 +13335,26 @@ public:
 	float InteractionCheckRadius;
 	UPROPERTY(EditAnywhere)
 	float InteractionCheckDistance;
+	// ---- PBRecomp native round43 QuickRespawn face (match-study P0-4/P0-5) ----
+	// native-only state (dumper schema hole): enabled bit @0x690 (bit0) + engine timer handle @0x680
+	// (EnableQuickRespawn 0x15ACDD0 / GetEnableQuickRespawnPercent 0x15AFD80 / GetEnableQuickRespawnRemainTime
+	// 0x15AFE30 evidence). Names are port conventions (not reflected).
+	UPROPERTY(EditAnywhere)
+	bool bQuickRespawnEnabled;
+	UPROPERTY(EditAnywhere)
+	float QuickRespawnTotalTime;
+	UPROPERTY(EditAnywhere)
+	float QuickRespawnArmTime;
+	FTimerHandle QuickRespawnTimerHandle;
+	bool AllowQuickRespawn();
+	void EnableQuickRespawn();
+	void DisableQuickRespawn();
+	bool IsQuickRespawnEnable() const;
+	float GetEnableQuickRespawnPercent() const;
+	float GetEnableQuickRespawnRemainTime() const;
+	void ServerQuickRespawn();
+	void ClientRestartAtStartSpot(class APBTeamStart* StartSpot);
+	// ---- end PBRecomp native round43 QuickRespawn face ----
 };
 
 UCLASS()
@@ -14424,6 +14470,21 @@ public:
 	float EndRebootHealthVolume;
 	UPROPERTY(EditAnywhere)
 	EPBArmorBreakMode BreakMode;
+	// ---- PBRecomp native round43 armor BeDisabledInfo (match-study P0-2) ----
+	// schema UPBArmorManagerComponent: BeDisabledInfo FPBBeDisabledInfo @0x1F8 (48B, Net+RepNotify),
+	// OnBeHit TMulticastInlineDelegate<void(float,FDamageEvent&,APawn*,AActor*)> @0x248.
+	// OnRep_BeDisabledInfo native 0x15BAA30 (25B): gate on struct byte @+0x28 then fire a virtual
+	// (vtable+0x568) with (DamageTaken, &DamageEvent, Resolve(PawnInstigator), Resolve(DamageCauser)) --
+	// exactly the OnBeHit delegate signature.
+	UPROPERTY(EditAnywhere)
+	FPBBeDisabledInfo BeDisabledInfo;
+	// SDK: TMulticastInlineDelegate (16B true layout) -- TArray<FScriptDelegate> unified approximation
+	// (round43 layout rule, matches PBGenerated.h delegate convention)
+	UPROPERTY(EditAnywhere)
+	TArray<FScriptDelegate> OnBeHit;
+	void OnRep_BeDisabledInfo();
+	virtual void DispatchBeDisabled(float DamageTaken, const FDamageEvent& DamageEvent, class APawn* PawnInstigator, class AActor* DamageCauser);
+	// ---- end PBRecomp native round43 armor BeDisabledInfo ----
 };
 
 UCLASS()
