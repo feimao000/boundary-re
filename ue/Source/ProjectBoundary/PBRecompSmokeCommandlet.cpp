@@ -166,6 +166,8 @@ extern bool PBRecompNativeComplexBatchSelfTest(UWorld* W, FString& Out);
 extern bool PBRecompNearDeathChainSelfTest(UWorld* W, FString& Out);
 // round44 (match-study P1): rescue chain + reload face selftest (PBRecompWeaponRescueChain.cpp)
 extern bool PBRecompWeaponRescueChainSelfTest(UWorld* W, FString& Out);
+// round45 (match-study P1-8): zone capture selftest (PBRecompZoneCapture.cpp)
+extern bool PBRecompZoneCaptureSelfTest(UWorld* W, FString& Out);
 extern int32 GPBRecompExitTutorialPopUpCalls;
 extern int32 GPBRecompSettingTrySaveCalls;
 extern int32 GPBRecompFreeCamEnterCalls;
@@ -851,6 +853,13 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 					const bool bR44OK = PBRecompWeaponRescueChainSelfTest(W, R44Log);
 					Out += R44Log;
 					if (!bR44OK) ++Fail;
+				}
+				// ---- native round45 (match-study P1-8): zone capture (PBRecompZoneCapture.cpp) ----
+				{
+					FString R45Log;
+					const bool bR45OK = PBRecompZoneCaptureSelfTest(W, R45Log);
+					Out += R45Log;
+					if (!bR45OK) ++Fail;
 				}
 				// native round14: HandleLeaveOptionList (0x16CDAB0) == jmp TrySave body (0x16F88E0)
 				bool bLeaveOptionOK = false;
@@ -3760,8 +3769,9 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 						&& PresenceSeen == TEXT("InHall") && GPBOnlinePresenceTransitions >= 7;
 					// r43 travel: the request is accepted and queued for the game thread; a commandlet has
 					// no Game/PIE world -> PumpTravel defers it and IsTravelPending() stays true.
+					// r43: assert the queue path only -- PumpTravel is NOT called here (the commandlet
+					// guard would defer it anyway; never travel from a smoke commandlet).
 					const bool bTravelReq = PBRecompOnline::RequestTravel(GameServerIPSeen);
-					PBRecompOnline::PumpTravel();
 					bTravelReady = bTravelReq && PBRecompOnline::IsTravelPending() && TicketIdSeen.Len() > 0 && GameServerIPSeen.Len() > 0;
 					UE_LOG(LogTemp, Display, TEXT("PBOnline smoke: matchmaking start=%d query=%d stop=%d ticket=%s ds=%s err=%d | presence guard=%d cycle=%d state=%s transitions=%d | travel-ready=%d pending=%d"),
 						bStartOK ? 1 : 0, bQueryOK ? 1 : 0, bStopOK ? 1 : 0, *TicketIdSeen, *GameServerIPSeen, MM->PBOnlineLastMatchmakingError(),

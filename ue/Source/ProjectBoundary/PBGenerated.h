@@ -11495,6 +11495,20 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	FString ZoneName;
 	void ShowCapturableZone(bool bNewIsShown);
+
+	// ---- PBRecomp native round45 zone capture (match-study P1-8) ----
+	// GameState_Capture/Conquest/Hardcore consume: ZoneStatus (1 CAPTURING / 2 LOSING), ZoneName,
+	// InitialOwningCampID, manager UpdateZoneStatusEvent(Zone)/ActiveCapturableZoneEvent(Zone,bIsActive)
+	// (PBCoreRecompGameStateChildren.cpp L478-560). The native occupation tick has no UFUNCTION anchor;
+	// TickOccupation is a PORT ADAPTATION reconstruction from the schema field semantics
+	// (per-tick increase/decrease arrays, CompletionPoint, PlayerOccupationPointMap, Net camp fields).
+	bool IsPlayerIn(class APawn* InPawn) const;   // contract: PlayerPawnsInTheZone membership (overlap wiring = P1-7)
+	void OnRep_IsShown();                          // native 0x1678B20 (96B): visual dispatch = boundary (no consumers ported); record+mirror
+	void TickOccupation(float DeltaSeconds);       // reconstructed tick: census -> contested -> accumulate -> flip -> manager events
+	float LastBroadcastZoneStatus;                 // port convention: dedupe for UpdateZoneStatusEvent spam
+	TArray<FScriptDelegate> OnCampIDChanged;       // SDK: TMulticastInlineDelegate<void(int32 CampID)> @0x258 -- FScriptDelegate approx (plain member, not reflectable)
+	TArray<FScriptDelegate> TriggerEvent_ActiveCapturableZone; // SDK: BroadcastTriggerEvent_ActiveCapturableZone 0xCAC3B0 (signature unrecovered; declared only)
+	// ---- end PBRecomp native round45 zone capture ----
 };
 
 UCLASS()

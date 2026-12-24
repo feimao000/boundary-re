@@ -1,4 +1,4 @@
-﻿// bp-a (task-9): BP GameMode cluster ports. K2 bytecode -> C++ (see PBCoreRecompGameModes.h).
+// bp-a (task-9): BP GameMode cluster ports. K2 bytecode -> C++ (see PBCoreRecompGameModes.h).
 #include "PBCoreRecompGameModes.h"
 
 #include "Engine/World.h"
@@ -158,9 +158,24 @@ TArray<APBCapturableZoneV2*> UPBWorldManagerV2::GetCapturableZoneArray() const
 
 void APBCapturableZoneV2::ActiveCapturableZone(bool bNewIsActive)
 {
-	// TODO(native): zone activation body not reconstructed; record trace.
+	// round45 upgrade (match-study P1-8): schema bIsActived (Net) + manager ActiveCapturableZoneEvent
+	// broadcast -- the GameState_Capture/Conquest/Hardcore port subscribes this event
+	// (PBCoreRecompGameStateChildren.cpp CustomEvent_2(Zone, bIsActive)). Counters kept: smoke r30/r35
+	// asserts read GPBRecompActiveZoneCalls/LastValue.
 	++GPBCoreRecompActiveZoneCalls;
 	GPBCoreRecompActiveZoneLastValue = bNewIsActive ? 1 : 0;
+	bIsActived = bNewIsActive;
+	UWorld* W = GetWorld();
+	UPBGameplayEventManager* EM = W ? W->GetSubsystem<UPBGameplayEventManager>() : nullptr;
+	if (EM)
+	{
+		for (FScriptDelegate& D : EM->ActiveCapturableZoneEvent)
+		{
+			D.ExecuteIfBound(this, bNewIsActive);
+		}
+	}
+	// BOUNDARY: BroadcastTriggerEvent_ActiveCapturableZone (0xCAC3B0) signature unrecovered; the
+	// TriggerEvent_ActiveCapturableZone delegate array is declared but not broadcast.
 }
 
 // =============================================================================================
