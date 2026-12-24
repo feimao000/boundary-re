@@ -1938,6 +1938,8 @@ function handleP34(RPCPath, MessageBytes, socket, MessageId) {
 }
 
 const server = net.createServer((socket) => {
+  // mock 先登录再连接门服。在线状态随连接保存，后续登录不应改变已有连接的玩家。
+  const presenceUserId = ForcedPlayerId || lastPlayerId;
   let PartyPresence = "InMatching";
   GateSockets.add(socket);
   socket.on('close', () => GateSockets.delete(socket));
@@ -2345,7 +2347,7 @@ const server = net.createServer((socket) => {
         let QueryPartyPresenceResponseType = Root.lookupType("ProjectBoundary.QueryPartyPresenceResponse");
 
         let QueryPartyPresenceResponse = QueryPartyPresenceResponseType.create({StatusCode: 0, PartyMembers: [{
-          UserId: TEMP_USER_ID,
+          UserId: presenceUserId,
           Status: PartyPresence
         }]});
 

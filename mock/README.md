@@ -131,6 +131,7 @@ metaserver 日志关键行：
 1. **DS 池 TTL 60s**：metaserver 的 DS 池条目 60 秒过期（`DsPoolTtlMs`）。online smoke 从启动到
    匹配段约 90s，所以必须在测试期间 seed + 心跳保活——`run_mock_test.ps1` 已自动做
    （`POST /api/ds/pool/self {capacity:8}` + 每 8s `POST /api/ds/heartbeat {id:"127.0.0.1:7777"}`）。
+   模拟心跳只发 `id` 续期，不上报 `players`，避免把仍有效的匹配票据占位清零。
    若池空：`Start Matchmaking` 仍会回包，但票据状态是 `queued`（**不披露 ticketId**）→
    Query/Stop 命中不了（日志 `no-ticket` / `(unknown)`），`matchmaking-trio` 断言可能仍过但语义没走通。
 2. **ticketId 只在 found 的 push 里披露**（`CreateTicketServerCall` / `QueryTicketServerCall` JSON push）。

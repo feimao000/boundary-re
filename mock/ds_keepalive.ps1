@@ -7,9 +7,10 @@ param(
   [int]$IntervalSec = 8
 )
 if (-not $Id) { exit 2 }
+# Only renew the lease. The mock has no live player count to report.
+$body = @{ id = $Id } | ConvertTo-Json -Compress
 while ($true) {
   try {
-    $body = '{"id":"' + $Id + '","players":0}'
     Invoke-RestMethod -Uri ($Meta + '/api/ds/heartbeat') -Method Post -Body $body -ContentType 'application/json' -TimeoutSec 3 | Out-Null
   } catch { }
   Start-Sleep -Seconds $IntervalSec

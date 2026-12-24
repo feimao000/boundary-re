@@ -69,7 +69,7 @@ async function ports() {
 }
 
 // 测试副本只带逻辑服代码和协议，使用内存数据库与回环端口。
-async function fixture(t, outside = false) {
+async function fixture(t, { outside = false, forcedPlayerId = '' } = {}) {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'boundary gate '));
   const app = path.join(tmp, 'metaserver');
   fs.mkdirSync(app);
@@ -90,7 +90,7 @@ async function fixture(t, outside = false) {
   fs.cpSync(path.join(root, 'game', 'definitions', 'DT_StoreProduct.json'), path.join(app, 'game', 'definitions', 'DT_StoreProduct.json'));
   const { http, rpc, mm } = await ports();
   const env = {
-    BOUNDARY_BIND_HOST: host, BOUNDARY_PUBLIC_HOST: host,
+    BOUNDARY_BIND_HOST: host, BOUNDARY_PUBLIC_HOST: host, BOUNDARY_PLAYER_ID: forcedPlayerId,
     PORT: String(http), RPC_PORT: String(rpc), MATCHMAKING_PORT: String(mm),
     PR_PROGRESS_DB: ':memory:', NODE_PATH: path.join(root, 'node_modules'),
   };
@@ -173,9 +173,10 @@ async function client(port, sockets) {
     },
     async expect(packet) { assert.deepEqual(await read(), packet); },
     read,
-    async state(id) {
+    async state(id, expectedUserId) {
       const row = await reply(id, queryPresence, roster);
       assert.equal(row.PartyMembers.length, 1);
+      if (expectedUserId !== undefined) assert.equal(row.PartyMembers[0].UserId, expectedUserId);
       return row.PartyMembers[0].Status;
     },
     reply,
@@ -215,8 +216,9 @@ test('同号请求按连接保存状态，重连后从初始状态开始', async
   await b.reply(1, setPresence, status);
   a.send(frame(2, queryPresence));
   b.send(frame(2, queryPresence));
-  assert.equal(await a.state(2), 'InHall');
-  assert.equal(await b.state(2), 'InShowRoom');
+  // 直接连接门服、没有登录时仍可查状态，但不能冒充一个固定玩家。
+  assert.equal(await a.state(2, ''), 'InHall');
+  assert.equal(await b.state(2, ''), 'InShowRoom');
   await a.end(update(3, 'InTutorial').subarray(0, -1));
   const c = await server.connect();
   c.send(frame(1, queryPresence));
@@ -242,7 +244,7 @@ test('半包和连续帧之间的心跳按顺序回显', async t => {
 });
 
 test('从仓库根目录启动也能按序查询地区和模式', async t => {
-  const server = await fixture(t, true);
+  const server = await fixture(t, { outside: true });
   const c = await server.connect();
   c.send(frame(16383, regions), frame(16384, playlists));
   const result = await c.reply(16383, regions, regionList);
@@ -300,7 +302,7 @@ test('登录大厅批量的 RPC 逐条应答，敏感词过滤与运营事件不
 });
 
 test('HTTP 公布的匹配端口能建立 TCP 连接并通过 UDP 返回 QoS 回执', async t => {
-  const server = await fixture(t, true);
+  const server = await fixture(t, { outside: true });
   const { ipv4, port } = server.servers[0];
   const tcp = net.createConnection(port, ipv4);
   const udp = dgram.createSocket('udp4');
@@ -315,6 +317,48 @@ test('HTTP 公布的匹配端口能建立 TCP 连接并通过 UDP 返回 QoS 回
   } finally {
     tcp.destroy();
     udp.close();
+  }
+});
+
+test('mock 保活刷新 DS 时间戳但不覆盖占位人数', {
+  skip: process.platform !== 'win32' && 'mock 脚本使用 Windows PowerShell',
+}, async t => {
+  const server = await fixture(t);
+  const base = 'http://' + host + ':' + server.http;
+  const id = 'local-test-ds';
+  const registered = await fetch(base + '/api/ds/register', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ id, capacity: 8, players: 2 }),
+  });
+  assert.equal((await registered.json()).ok, true);
+  async function readDs() {
+    const res = await fetch(base + '/api/ds/pool', { signal: AbortSignal.timeout(2500) });
+    return (await res.json()).pool.find(ds => ds.id === id);
+  }
+  const before = await readDs();
+  assert.equal(before.players, 2);
+  const script = path.join(root, '..', 'mock', 'ds_keepalive.ps1');
+  const worker = spawn('powershell.exe', [
+    '-NoProfile', '-NonInteractive', '-File', script, '-Meta', base, '-Id', id,
+  ], { windowsHide: true, stdio: ['ignore', 'ignore', 'pipe'] });
+  const closed = new Promise(done => worker.once('close', done));
+  let errors = '';
+  worker.stderr.on('data', data => { errors += data; });
+  try {
+    await once(worker, 'spawn');
+    // 以时间戳变化确认脚本真的发了心跳；单看人数不变会漏掉未运行的脚本。
+    for (let i = 0; i < 100 && worker.exitCode === null; i++) {
+      await delay(100);
+      const ds = await readDs();
+      if (ds.updatedAt > before.updatedAt) {
+        assert.equal(ds.players, before.players);
+        return;
+      }
+    }
+    assert.fail('未收到 mock 心跳: ' + errors);
+  } finally {
+    if (worker.exitCode === null && worker.signalCode === null) worker.kill();
+    await closed;
   }
 });
 
@@ -541,18 +585,48 @@ test('P3/P4 Batch3：gameplay 4 路 + store 4 路逐条应答（QueryArmory.prod
   assert.deepEqual([alive.MessageId, alive.RPCPath, alive.ErrorCode], [550, queryPresence, 0]);
 });
 
-test('降级模式 connectServer 也要记住 playerId（后续 RPC 不落 unknown 会话）', async t => {
-  const server = await fixture(t);
-  const sid = '76561198222833676';
+async function login(server, sid) {
   const res = await fetch('http://' + host + ':' + server.http + '/connectServer', {
     method: 'POST', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ playerId: sid, platform: 'steam', version: '1.0' }),
   });
   assert.equal(res.status, 200);
   assert.equal((await res.json()).error, 0);
+}
+
+test('降级模式 connectServer 也要记住 playerId（后续 RPC 不落 unknown 会话）', async t => {
+  const server = await fixture(t);
+  const sid = '76561198222833676';
+  await login(server, sid);
   // 无账号库（降级放行）时 /api/me 以 lastPlayerId 为准 → 必须已被 connectServer 记住
   const me = await (await fetch('http://' + host + ':' + server.http + '/api/me')).json();
   assert.equal(me.steamId64, sid);
+});
+
+test('QueryPresence 使用建连时的登录玩家，后续登录不改变已有连接', async t => {
+  const server = await fixture(t);
+  const first = '10000000000000001', second = '10000000000000002';
+  await login(server, first);
+  const a = await server.connect();
+  a.send(update(1, 'InHall'), frame(2, queryPresence));
+  await a.reply(1, setPresence, status);
+  assert.equal(await a.state(2, first), 'InHall');
+
+  await login(server, second);
+  const b = await server.connect();
+  b.send(frame(1, queryPresence));
+  assert.equal(await b.state(1, second), 'InMatching');
+  a.send(frame(3, queryPresence));
+  assert.equal(await a.state(3, first), 'InHall');
+});
+
+test('QueryPresence 优先使用实例指定的固定玩家', async t => {
+  const forcedPlayerId = '10000000000000003';
+  const server = await fixture(t, { forcedPlayerId });
+  await login(server, '10000000000000004');
+  const c = await server.connect();
+  c.send(frame(1, queryPresence));
+  assert.equal(await c.state(1, forcedPlayerId), 'InMatching');
 });
 
 test('P3/P4 Batch4：challenge 2 + redeem 2 + account 2 + feedback 2 逐条应答（UseResp/GetAceId/GetUserId 回读）', async t => {

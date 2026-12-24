@@ -1,4 +1,4 @@
-# 边境社区版 · DS 宿主代理（在 Windows + 有游戏文件的机器上运行）
+﻿# 边境社区版 · DS 宿主代理（在 Windows + 有游戏文件的机器上运行）
 # 作用：无头拉起零售 exe 当对局服务器(DS)，并向中心逻辑服注册/心跳。
 #
 # 用法（管理员不需要；防火墙放行 7777/udp）：
@@ -45,8 +45,8 @@ while ($true) {
             Start-Process -FilePath $exe -ArgumentList $dsArgs -WorkingDirectory $win64 -WindowStyle Hidden
             Start-Sleep -Seconds 20
         }
-        # 玩家数 DS 不上报就先报 0（占位；P4 接 GetDataStatisticsInfoForDGS 后改真实值）
-        $hb = @{ id = $DsId; players = 0 } | ConvertTo-Json
+        # 没有实测人数时只续期，保留逻辑服已分配的占位。
+        $hb = @{ id = $DsId } | ConvertTo-Json
         Invoke-RestMethod -Uri "$LogicUrl/api/ds/heartbeat" -Method Post -Body $hb -ContentType "application/json" -TimeoutSec 10 | Out-Null
     } catch {
         Write-Host "[ds-agent] heartbeat failed: $($_.Exception.Message)"
