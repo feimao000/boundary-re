@@ -163,6 +163,9 @@ EXPR_FUNCS = {
     "GetGameInstance": ("UGameplayStatics::GetGameInstance({a})", ["UObject*"], "Kismet/GameplayStatics.h", "UGameInstance*"),
     "GetTimeSeconds": ("UGameplayStatics::GetTimeSeconds({a})", ["UObject*"], "Kismet/GameplayStatics.h", "float"),
     "GetLocalSize": ("({a}).GetLocalSize()", [""], "", "FVector2D"),
+    "FFloor": ("UKismetMathLibrary::FFloor({a})", ["float"], "Kismet/KismetMathLibrary.h", "int32"),
+    "FTrunc": ("UKismetMathLibrary::FTrunc({a})", ["float"], "Kismet/KismetMathLibrary.h", "int32"),
+    "Conv_IntToFloat": ("((float)({a}))", ["int32"], "", "float"),
     # FVector2D math
     "MakeVector2D": ("FVector2D({a}, {b})", ["float", "float"], "", "FVector2D"),
     "Add_Vector2DVector2D": ("(({a}) + ({b}))", ["FVector2D", "FVector2D"], "", "FVector2D"),
@@ -267,6 +270,9 @@ A_CLASSES = {"Actor": "AActor", "HUD": "AHUD", "PlayerController": "APlayerContr
              "Pawn": "APawn", "Character": "ACharacter", "GameState": "AGameStateBase",
              "GameStateBase": "AGameStateBase", "Info": "AInfo", "SaveGame": "USaveGame",
              "CameraActor": "ACameraActor", "TriggerBox": "ATriggerBox"}
+
+# dangling BP parents (parent asset not shipped in any pak; see PBBPParentShims.h)
+PARENT_SHIMS = {"PBHUD": "UPBHUDShim"}
 
 ENGINE_PARENT_OK = {"UserWidget": "UUserWidget", "CommonActivatableWidget": "UCommonActivatableWidget",
                     "CommonButtonBase": "UCommonButtonBase", "CommonUserWidget": "UCommonUserWidget",
@@ -582,7 +588,42 @@ def translate_expr(expr, want, ctx, rawhint=""):
         line, _ret = emit_member_call(recv, meth, split_args(argstr), ctx)
         return line
 
-    # plain identifier
+    # struct-field receiver chain:  AttackInfo.VictimPlayerState->GetPlayerName()
+    m = re.fullmatch(r"([A-Za-z_]\w*(?:\.[A-Za-z_]\w*)+)->(?:<nopath>->)?([A-Za-z_]\w*)\((.*)\)", e)
+    if m:
+        recv_expr, meth, argstr = m.group(1), m.group(2), m.group(3)
+        parts = recv_expr.split(".")
+        ftype = ctx.req.get(parts[0]) or ctx.temp_types.get(parts[0]) or ""
+        for f in parts[1:]:
+            fs = (getattr(ctx, "struct_fields", {}) or {}).get(ftype, {}).get(f)
+            if not fs:
+                raise Skip("chain-field:%s.%s" % (ftype or "?", f))
+            ftype = fs
+        base_cls = ftype[:-1].strip() if ftype.endswith("*") else ftype
+        ret = None
+        table = getattr(ctx, "rets_all", {})
+        m_all = getattr(ctx, "methods_all", {})
+        if base_cls in table and meth in table[base_cls]:
+            ret = table[base_cls][meth]
+        else:
+            em = ENGINE_METHODS.get(meth)
+            if em and (base_cls == em[0][:-1] if em[0].endswith("*") else False):
+                ret = em[1]
+        if ret is None:
+            raise Skip("chain-meth:%s.%s" % (base_cls or "?", meth))
+        cppargs = [translate_expr(a, None, ctx) for a in split_args(argstr)]
+        return "%s->%s(%s)" % (recv_expr, meth, ", ".join(cppargs))
+
+    # typed field read passthrough:  TypedRecv->Field  (X->PlayerState)
+    m = re.fullmatch(r"([A-Za-z_]\w*)->([A-Za-z_]\w*)", e)
+    if m and (m.group(1) in ctx.temp_types or m.group(1) in ctx.req or m.group(1) in ctx.instance):
+        return "%s->%s" % (m.group(1), m.group(2))
+
+    # plain identifier (BP var names with spaces sanitize to their member/param form)
+    if not re.fullmatch(r"[A-Za-z_]\w*", e):
+        e2 = re.sub(r"\W", "_", e)
+        if " " in e and re.fullmatch(r"[A-Za-z_]\w*", e2) and not e.startswith(("TEXT(", "FText")):
+            e = e2
     if re.fullmatch(r"[A-Za-z_]\w*", e):
         nm = ctx.rename.get(e, e)
         if want:
@@ -614,6 +655,8 @@ ENGINE_METHODS = {
     "SetHeightOverride": ("USizeBox*", "void"),
     "SetFocus": ("UWidget*", "void"),
     "IsAnimationPlaying": ("UUserWidget*", "bool"),
+    "GetPlayerName": ("APlayerState*", "FString"),
+    "IsInViewport": ("UUserWidget*", "bool"),
 }
 
 
@@ -658,7 +701,8 @@ def emit_member_call(recv, meth, args, ctx):
     else:
         # engine receiver types (project headers do not declare engine classes)
         em = ENGINE_METHODS.get(meth)
-        if em and (base_cls in ("", "UObject", "UWidget") or base_cls.endswith("_C")):
+        if em and (base_cls in ("", "UObject", "UWidget") or base_cls.endswith("_C")
+                   or (em[0].endswith("*") and base_cls == em[0][:-1])):
             ctx.need(recv, em[0])
             ret = em[1]
         else:
@@ -719,8 +763,8 @@ def translate_stmts(stmts, ctx, fname, decls=None):
             o, kd = ow.get(lhs, ("", ""))
             is_member = (o and o != fname and o != ctx.current_raw) and (not is_temp_name(lhs)) and (not lhs.startswith("K2Node_"))
 
-            # BP persistent event-arg locals: K2Node_Event_X = Param
-            if lhs.startswith("K2Node_Event_"):
+            # BP persistent event-arg locals: K2Node_Event_X / K2Node_CustomEvent_X = Param
+            if lhs.startswith("K2Node_Event_") or lhs.startswith("K2Node_CustomEvent_"):
                 if rhs == "IsDesignTime" and ctx.current_fn == "PreConstruct":
                     ctx.need(lhs, "bool")
                     ctx.instance.add(lhs)
@@ -807,8 +851,9 @@ def translate_stmts(stmts, ctx, fname, decls=None):
                 t = infer_expr_type(rhs, ctx, raw)
                 if t:
                     ctx.need(lhs, t)
-            ctx.instance.add(lhs)
-            lines.append("\t%s = %s;" % (lhs, val))
+            lhs_s = ctx.rename.get(lhs, lhs)
+            ctx.instance.add(lhs_s)
+            lines.append("\t%s = %s;" % (lhs_s, val))
             continue
 
         # ---- delegate bind: X.BindUFunction(this, "Fn")
@@ -845,6 +890,23 @@ def translate_stmts(stmts, ctx, fname, decls=None):
             ctx.broadcast_used.add(dn)
             ctx.broadcast_uses.append((dn, cppargs))
             lines.append("\t%s.Broadcast(%s);" % (dn, ", ".join(cppargs)))
+            continue
+
+        # ---- delegate subscribe: Recv->EventName.Add(DelInst) / Recv.EventName.Add(DelInst)
+        m = re.fullmatch(r"([A-Za-z_]\w*)(->|\.)([A-Za-z_]\w*)\.Add\(([A-Za-z_]\w*)\);", c)
+        if m:
+            recv, _sep, ev, dn = m.group(1), m.group(2), m.group(3), m.group(4)
+            base = ctx.temp_types.get(recv) or ctx.req.get(recv) or ""
+            base_cls = base[:-1].strip() if base.endswith("*") else base
+            ev_fields = (getattr(ctx, "pbgen_fields", {}).get(base_cls) or (None, {}))[1]
+            if ev not in ev_fields:
+                raise Skip("ev-sub:%s.%s" % (base_cls or "?", ev))
+            ctx.instance.add(recv)
+            nm = ctx.rename.get(dn, dn)
+            if decls is not None and not any(n == nm for _, n in decls):
+                decls.append(("FScriptDelegate", nm))
+            ctx.includes.add("UObject/ScriptDelegates.h")
+            lines.append("\t%s->%s.Add(%s);" % (recv, ev, nm))
             continue
 
         # ---- member call statement: Recv->Method(args) / Recv-><nopath>->Method(args)
@@ -1073,7 +1135,7 @@ def collect_params(stmts, ctx, funcname, param_set):
         if ident not in param_set and ident not in ctx.rename.values():
             continue
         nm = ctx.rename.get(ident, ident)
-        t = ctx.req.get(nm) or ctx.req.get(ident)
+        t = ctx.req.get(nm) or ctx.req.get(ident) or EVENT_PARAM_TYPES.get(ident)
         if not t:
             raise Skip("param-type:%s" % ident)
         if (nm, t) not in params:
@@ -1081,7 +1143,7 @@ def collect_params(stmts, ctx, funcname, param_set):
     for ident in param_set:
         nm = ctx.rename.get(ident, ident)
         if not any(p[0] == nm for p in params):
-            t = ctx.req.get(nm) or ctx.req.get(ident)
+            t = ctx.req.get(nm) or ctx.req.get(ident) or EVENT_PARAM_TYPES.get(ident)
             if not t:
                 raise Skip("param-type:%s" % ident)
             params.append((nm, t))
@@ -1090,6 +1152,25 @@ def collect_params(stmts, ctx, funcname, param_set):
 
 def is_temp_name(n):
     return any(n.startswith(p) for p in TEMP_PREFIXES) or n in ("ReturnValue", "EntryPoint")
+
+
+# custom (project-plugin) event params whose types the decode cannot reflect; PB voice-chat
+# surface (PlayerHUD_BP OnVoiceChatPlayerTalkingUpdated) - assumption, verify at联调
+EVENT_PARAM_TYPES = {"ChannelName": "FString", "PlayerName": "FString", "bIsTalking": "bool",
+                     "InMessageInfo": "FPBMessageInfo",
+                     # NotifyBeKilled mirror of FPBEventAttackDetailInfo fields (PBGenerated 2339)
+                     "KillerPlayerState": "APlayerState*", "KilledPlayerState": "APlayerState*",
+                     "InstigatorPlayerState": "APlayerState*",
+                     "DamageType": "TSubclassOf<UDamageType>", "HitZone": "EPBHitZone",
+                     "DamageCauser": "AActor*",
+                     "InInstigatorRenderTarget": "UTexture*", "InInstigatorTexture": "UTexture*",
+                     "bEnter": "bool", "EndPlayReason": "EEndPlayReason::Type",
+                     "MyGeometry": "FGeometry", "InDeltaTime": "float",
+                     "CurrentDevice": "EInputDevice", "Killer": "APlayerState*"}
+
+# functions bound to PBGameplayEventManager events (PBGenerated r5 comment: SDK payload types);
+# the conv cannot reflect the param type, seed it from the manager's event signature
+BOUND_EVENT_PARAMS = {"ShowKillInfo": [("AttackInfo", "FPBEventAttackDetailInfo")]}
 
 
 def infer_literal_type(expr):
@@ -1137,6 +1218,23 @@ def infer_expr_type(expr, ctx, raw):
         if name == "Concat_StrStr":
             return "FString"
         return None
+    m = re.fullmatch(r"([A-Za-z_]\w*(?:\.[A-Za-z_]\w*)+)->(?:<nopath>->)?([A-Za-z_]\w*)\((.*)\)", e)
+    if m:
+        parts = m.group(1).split(".")
+        ftype = ctx.req.get(parts[0]) or ctx.temp_types.get(parts[0]) or ""
+        for f in parts[1:]:
+            fs = (getattr(ctx, "struct_fields", {}) or {}).get(ftype, {}).get(f)
+            if not fs:
+                return None
+            ftype = fs
+        base_cls = ftype[:-1].strip() if ftype.endswith("*") else ftype
+        table = getattr(ctx, "rets_all", {})
+        if base_cls in table and m.group(2) in table[base_cls]:
+            return table[base_cls][m.group(2)]
+        em = ENGINE_METHODS.get(m.group(2))
+        if em and (base_cls == em[0][:-1] if em[0].endswith("*") else False):
+            return em[1]
+        return None
     m = re.fullmatch(r"Default__([A-Za-z_]\w*)->(?:<nopath>->)?([A-Za-z_]\w*)\((.*)\)", e)
     if m:
         key = (m.group(1), m.group(2))
@@ -1176,7 +1274,7 @@ class MethodSpec:
 
 
 def plan_class(cls, row, scripts, k2, pbgen_fields, parent_cpp, pbgen_methods, known_classes,
-               pbgen_rets=None, methods_all=None, rets_all=None, by_meth=None):
+               pbgen_rets=None, methods_all=None, rets_all=None, by_meth=None, struct_fields=None):
     """-> dict(members, methods, includes, ret_any); raises Skip"""
     base = cls[:-2]
     ug_name = "ExecuteUbergraph_" + base
@@ -1205,12 +1303,18 @@ def plan_class(cls, row, scripts, k2, pbgen_fields, parent_cpp, pbgen_methods, k
 
     ctx = Ctx(base, [row.get("parent", "")])
     ctx.pbgen_classes = set(pbgen_fields.keys())
+    ctx.pbgen_fields = pbgen_fields
+    ctx.struct_fields = struct_fields or {}
     ctx.known_classes = known_classes
     ctx.pbgen_rets = pbgen_rets or {}
     ctx.pbgen_methods_all = pbgen_methods
     ctx.rets_all = rets_all if rets_all is not None else pbgen_rets or {}
     ctx.methods_all = methods_all if methods_all is not None else pbgen_methods
     ctx.by_meth = by_meth or {}
+    for fn_nm, plist in BOUND_EVENT_PARAMS.items():
+        if any(f == fn_nm for f in scripts):
+            for pn, pt in plist:
+                ctx.req.setdefault(pn, pt)
 
     # multicast delegates declared by this BP (__DelegateSignature exports); parameter types/names
     # are recovered from Broadcast call sites (the signature function bodies are empty in cooked BP)
@@ -1235,20 +1339,23 @@ def plan_class(cls, row, scripts, k2, pbgen_fields, parent_cpp, pbgen_methods, k
         for _, r in scripts[fname]:
             for ident, (o, kd) in owners_of(r).items():
                 if o and o != fname and not o.startswith("ExecuteUbergraph") and not o.startswith("K2Node"):
-                    ctx.instance.add(ident)
-                    ctx.owner_map[ident] = o
+                    ident_s = re.sub(r"\W", "_", ident)
+                    ctx.instance.add(ident_s)
+                    ctx.owner_map[ident_s] = o
+                    if ident != ident_s:
+                        ctx.rename[ident] = ident_s   # BP var names with spaces ("Kill Distance")
 
     # prepass: K2Node_Event_X read occurrences (outside their own assignment line)
     assign_re = {}
     for fname in scripts:
         for off, c, r in conv_stmts(fname):
-            mm = re.fullmatch(r"(K2Node_Event_\w+) = (.+);", (c or "").strip())
+            mm = re.fullmatch(r"(K2Node_(?:Custom)?Event_\w+) = (.+);", (c or "").strip())
             if mm:
                 assign_re.setdefault(mm.group(1), set()).add((fname, off))
     for fname in scripts:
         for off, raw in scripts[fname]:
             raw = raw or ""
-            for ident in set(re.findall(r"(K2Node_Event_\w+)", raw)):
+            for ident in set(re.findall(r"(K2Node_(?:Custom)?Event_\w+)", raw)):
                 if (fname, off) not in assign_re.get(ident, set()):
                     ctx.event_reads[ident] = ctx.event_reads.get(ident, 0) + 1
 
@@ -1549,19 +1656,26 @@ class Emitter:
 # main driver
 # =============================================================================================
 def load_pbgen():
-    """-> (fields, methods, rets) for PBGenerated.h only (parent-chain walking)"""
+    """-> (fields, methods, rets, structs) for PBGenerated.h only (parent-chain walking)"""
     p = os.path.join(DEFAULT_EMIT, "PBGenerated.h")
     text = open(p, encoding="utf-8").read()
-    fields, methods, rets = {}, {}, {}
-    for m in re.finditer(r"class\s+(\w+)\s*:\s*public\s+(\w+)\s*\n\{(.*?)\n\};", text, re.S):
+    fields, methods, rets, structs = {}, {}, {}, {}
+    field_line = re.compile(r"(?:UPROPERTY\([^)]*\)\s*\n\s*)?([\w<>\*:]+)\s+(\w+)\s*;$", re.M)
+    def _scan_fields(body):
         fs = {}
-        for fm in re.finditer(r"UPROPERTY\([^)]*\)\s*\n\s*([\w<>\*:]+)\s+(\w+)\s*;", m.group(3)):
+        for fm in field_line.finditer(body):
+            # methods carry parens -> never match; skip obvious non-fields (arrays with size, etc.)
             fs[fm.group(2)] = fm.group(1).strip()
+        return fs
+    for m in re.finditer(r"class\s+(\w+)\s*:\s*public\s+(\w+)\s*\n\{(.*?)\n\};", text, re.S):
+        fs = _scan_fields(m.group(3))
         ms, rs = parse_class_body(m.group(3))
         fields[m.group(1)] = (m.group(2), fs)
         methods[m.group(1)] = ms
         rets[m.group(1)] = rs
-    return fields, methods, rets
+    for m in re.finditer(r"struct\s+(\w+)\s*(?::\s*public\s+\w+\s*)?\n\{(.*?)\n\};", text, re.S):
+        structs[m.group(1)] = _scan_fields(m.group(2))
+    return fields, methods, rets, structs
 
 
 def parse_class_body(body):
@@ -1601,6 +1715,8 @@ def load_repo_types(emit_dir, exclude_re=None):
 def resolve_parent(parent, pbgen_fields, known_cpp):
     if parent in A_CLASSES:
         return A_CLASSES[parent]
+    if parent in PARENT_SHIMS:  # dangling BP parents -> bp-b shim headers (PBBPParentShims.h)
+        return PARENT_SHIMS[parent]
     if parent in ENGINE_PARENT_OK:
         cand = ENGINE_PARENT_OK[parent]
         if cand in ("UUserWidget", "UCommonButtonBase", "UCommonActivatableWidget", "UCommonUserWidget"):
@@ -1632,7 +1748,7 @@ def main():
     k2 = K2(args.re_out)
     rows = {r["cls"]: r for r in csv.DictReader(open(os.path.join(args.work, "full_ui_index.tsv"), encoding="utf-8"), delimiter="\t")}
     cov = {r["cls"]: r for r in csv.DictReader(open(os.path.join(args.work, "ui_full_coverage.tsv"), encoding="utf-8"), delimiter="\t")}
-    pbgen_fields, pbgen_methods, pbgen_rets = load_pbgen()
+    pbgen_fields, pbgen_methods, pbgen_rets, pbgen_structs = load_pbgen()
     methods_all, rets_all, by_meth = load_repo_types(args.emit, exclude_re=r"PBUIRecompGenSimple\d+\.h")
     known_cpp = set()
     for fn in os.listdir(args.emit):
@@ -1680,7 +1796,7 @@ def main():
                 if len(scripts) < nf:
                     raise Skip("incomplete-drafts:%d/%d" % (len(scripts), nf))
                 plan = plan_class(cls, row, scripts, k2, pbgen_fields, parent_cpp, pbgen_methods, known_cpp,
-                                  pbgen_rets, methods_all, rets_all, by_meth)
+                                  pbgen_rets, methods_all, rets_all, by_meth, pbgen_structs)
                 status = "partial" if plan.get("partial") else "transcribed"
                 rec.update(status=status, parent_cpp=parent_cpp, plan=plan,
                            members=len(plan["members"]), methods=len(plan["methods"]))

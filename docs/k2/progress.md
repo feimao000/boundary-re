@@ -2208,3 +2208,24 @@ MaxAirTightnessPtrã€AirTightnessPercentageFactorã€WeaponPartMgrã€CurrentBGMus
   - å¤‡æ³¨ï¼šqueued ç¥¨æ®æœåŠ¡ç«¯ä¸æŠ«éœ² ticketIdï¼ˆåªæœ‰ found çš„ Start push / Query push å¸¦ï¼‰â†’ æ—  DS æ± æ—¶
     Stop åªèƒ½ unknownï¼›è”è°ƒéœ€ `/api/ds/pool/self` seedï¼ˆDS æ±  TTL 60sï¼Œsmoke åˆ° online æ®µçº¦ 90s â†’
     éœ€åå°å¿ƒè·³ä¿æ´»ï¼‰ã€‚è·‘å®Œå·²åœå¿ƒè·³ä¸ metaserverï¼ˆç«¯å£æ—  LISTENINGï¼‰ã€‚
+
+## round 43£¨2026-12-24£©¡¤ P0-3 PlayerHUD ³Ğ½ÓÍÆ½ø + port_queue ËÙÓ®ÅÌµã£¨bp-b-v3£©
+
+- **PlayerHUD_BP_C ³¬Í¼ decode ²¹Æë£¨P0-3 ²İ¸å?£©**£ºĞÂ `tools/bp/decode_ubergraph.py`
+  £¨decode_full2 µÄ `tot==buf` ÑÏ¸ñ¼ì²é°Ñ´ø padding µÄ ubergraph ¾Üµô£»·Å¿í `tot<=buf`+ENDOFSCRIPT£©¡£
+  PlayerHUD_BP_C ubergraph **111 Óï¾ä 0 TODO** Âä `drafts_ui_full/PlayerHUD_BP/ExecuteUbergraph_PlayerHUD_BP.cpp`£¬
+  13 ¾ßÃûº¯Êı£¨NotifyBeKilled/UpdateKillInfoShowDemoWidget/NotifyPlayerEnter/K2_ReceiveMessage µÈ²ÎÊı»¯ wrapper£©¡£
+- **transcribe_batch v4 Ä£Ê½À©Õ¹**£ºdelegate ¶©ÔÄÓï¾ä `Recv->Event.Add(Del)`£¨PBGenerated ×Ö¶ÎĞ£Ñé£©£»
+  struct ×Ö¶Î½ÓÊÕÕßÁ´ `AttackInfo.VictimPlayerState->GetPlayerName()`£¨PBGenerated struct ×Ö¶Î±í + ENGINE_METHODS
+  GetPlayerName/IsInViewport£©£»typed ½ÓÊÕÕß×Ö¶Î¶ÁÍ¸´«£¨`Ctrl->PlayerState`£©£»Ğü¿Õ BP ¸¸Àà shim
+  £¨PBBPParentShims.h `UPBHUDShim:UUserWidget`£¬PBHUD ×Ê²ú²»ÔÚÈÎºÎ paklist£©£»´ø¿Õ¸ñ BP ±äÁ¿ÃûÇåÏ´
+  £¨Kill Distance¡úKill_Distance£©£»K2Node_CustomEvent_X ²ÎÊı memberization£»EVENT_PARAM_TYPES /
+  BOUND_EVENT_PARAMS£¨ShowKillInfo¡ûKillEvent FPBEventAttackDetailInfo£¬sdk_schema ¶ÔÆë£©£»FFloor/FTrunc/Conv_IntToFloat¡£
+- **±¾ÂÖ¿¨µã£¨skip ¹¤µ¥£¬¼û RE/out/LEAD-LOG.md£©**£º¾»²ú³öÎ¬³Ö 96 Àà£¨PlayerHUD/InitShowKillInfo Î´ÂäµØ£©¡£
+  ×èÈûÃæÈ«ÊÇ BP ĞÖµÜÀà·½·¨ÃæÈ±Ê§£º`KillList_C->RemoveAll`¡¢`ScoreIcon->SetTitleText/AddKillScore/KillInfoShow`
+  £¨UMG_InGameUI_ScoreIcon_C 11 fn Î´ port£¬±¾Éí¿¨ SetTitleText ¹éÊôÀà£©¡¢
+  `DSP_OnSwitchInputDevice`/`OnCompletedMedalDelegate`/`OnTriggerEventDelegate` Î¯ÍĞÎ´Èë PBGenerated£¨P1-5£©£¬
+  QuickRespawnTips »¹ÒÀÀµ P0-4 `GetEnableQuickRespawnRemainTime` native Ìå¡£
+  InitShowKillInfo ÒÀÀµ ShowKillInfo£¨UFUNCTION °ó¶¨Ä¿±ê£©¡ú ÒÀÀµ ScoreIcon ·½·¨Ãæ£¬Á´Ê½ÒÆ½»¡£
+- È«Á¿ dry 3 ÂÖ»Ø¹é£º329 Ä¿±ê 96 Àà²ú³ö¼¯ºÏÓë v3 ÍêÈ«Ò»ÖÂ£¨ÎŞ»Ø¹é£©£»Àà¼¶ expr skip 23¡ú12¡£
+- Î´´¥Åö PBGenerated.h/»ùÀàÓë native ÎÄ¼ş£»tool + shim + ²İ¸åÒÑÌá½»¡£
