@@ -31,8 +31,6 @@ class UUI_MenuTitle_C : public UPBUserWidget
 
 public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-	UMaterialInstanceDynamic* CallFunc_GetDynamicMaterial_ReturnValue = nullptr;
-	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	UTextBlock* FrameTitle = nullptr;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	FText K2Node_CustomEvent_TitleText;

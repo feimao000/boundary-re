@@ -165,6 +165,8 @@ EXPR_FUNCS = {
     "GetLocalSize": ("({a}).GetLocalSize()", [""], "", "FVector2D"),
     "FFloor": ("UKismetMathLibrary::FFloor({a})", ["float"], "Kismet/KismetMathLibrary.h", "int32"),
     "FTrunc": ("UKismetMathLibrary::FTrunc({a})", ["float"], "Kismet/KismetMathLibrary.h", "int32"),
+    "FMax": ("UKismetMathLibrary::FMax({a}, {b})", ["float", "float"], "Kismet/KismetMathLibrary.h", "float"),
+    "FMin": ("UKismetMathLibrary::FMin({a}, {b})", ["float", "float"], "Kismet/KismetMathLibrary.h", "float"),
     "Conv_IntToFloat": ("((float)({a}))", ["int32"], "", "float"),
     # FVector2D math
     "MakeVector2D": ("FVector2D({a}, {b})", ["float", "float"], "", "FVector2D"),
@@ -190,6 +192,8 @@ STATIC_FUNCS = {
     ("KismetSystemLibrary", "GetDisplayName"): ("UKismetSystemLibrary::GetDisplayName", ["UObject*"], "FString", "Kismet/KismetSystemLibrary.h"),
     ("KismetSystemLibrary", "K2_ClearAndInvalidateTimerHandle"): ("UKismetSystemLibrary::K2_ClearAndInvalidateTimerHandle", ["UObject*", "ref:FTimerHandle"], "void", "Kismet/KismetSystemLibrary.h"),
     ("KismetSystemLibrary", "K2_SetTimer"): ("UKismetSystemLibrary::K2_SetTimer", ["UObject*", "FString", "float", "bool", "float", "float"], "FTimerHandle", "Kismet/KismetSystemLibrary.h"),
+    ("KismetSystemLibrary", "PrintString"): ("UKismetSystemLibrary::PrintString", ["UObject*", "FString", "bool", "bool", "FLinearColor", "float"], "void", "Kismet/KismetSystemLibrary.h"),
+    ("KismetSystemLibrary", "PrintText"): ("UKismetSystemLibrary::PrintText", ["UObject*", "FText", "bool", "bool", "FLinearColor", "float"], "void", "Kismet/KismetSystemLibrary.h"),
     ("GameplayStatics", "GetPlayerController"): ("UGameplayStatics::GetPlayerController", ["UObject*", "int32"], "APlayerController*", "Kismet/GameplayStatics.h"),
     ("GameplayStatics", "GetGameState"): ("UGameplayStatics::GetGameState", ["UObject*"], "AGameStateBase*", "Kismet/GameplayStatics.h"),
     ("GameplayStatics", "GetGameMode"): ("UGameplayStatics::GetGameMode", ["UObject*"], "AGameModeBase*", "Kismet/GameplayStatics.h"),
@@ -205,11 +209,14 @@ STATIC_FUNCS = {
     ("KismetArrayLibrary", "Array_Add"): ("({a}).Add({b})", ["TArray<UWidget*>", ""], "int32", ""),
     ("KismetArrayLibrary", "Array_AddUnique"): ("({a}).AddUnique({b})", ["TArray<UWidget*>", ""], "int32", ""),
     ("KismetArrayLibrary", "Array_RemoveItem"): ("({a}).RemoveItem({b})", ["TArray<UWidget*>", ""], "bool", ""),
+    ("KismetArrayLibrary", "Array_Get"): ("({a})[{b}]", ["TArray<UWidget*>", "int32"], "UWidget*", ""),
 }
 # bare-call forms of static kismet functions (no Default__ prefix in conv output)
 BARE_STATIC = {
     "K2_ClearAndInvalidateTimerHandle": ("KismetSystemLibrary", "K2_ClearAndInvalidateTimerHandle"),
     "K2_SetTimer": ("KismetSystemLibrary", "K2_SetTimer"),
+    "PrintString": ("KismetSystemLibrary", "PrintString"),
+    "PrintText": ("KismetSystemLibrary", "PrintText"),
 }
 
 # engine self-call methods (bare Name(args) on this), signature-verified UE 4.27; ret None -> auto temp
@@ -219,7 +226,8 @@ SELF_CALLS = {
     "GetOwningLocalPlayer": ("ULocalPlayer*", []),
     "GetGameInstance": ("UGameInstance*", []),
     "GetDesiredSize": ("FVector2D", []),
-    "IsAnimationPlaying": ("bool", ["UWidgetAnimation*"]),
+    "SlotAsCanvasSlot": ("UCanvasPanelSlot*", ["UWidget*"]),
+    "IsVisible": ("bool", []),    "IsAnimationPlaying": ("bool", ["UWidgetAnimation*"]),
     "StopAnimation": ("void", ["UWidgetAnimation*"]),
     "PlayAnimation": ("UUMGSequencePlayer*", ["UWidgetAnimation*", "float", "int32", "enum:EUMGSequencePlayMode::Type", "float", "bool"]),
     "PlayAnimationForward": ("UUMGSequencePlayer*", ["UWidgetAnimation*", "float", "bool"]),
@@ -396,6 +404,7 @@ class Ctx:
         self.broadcast_uses = []         # (del name, [cpp args])
         self.broadcast_used = set()      # delegates that had at least one Broadcast emission
         self.ufunction_names = set()     # methods referenced by BindUFunction strings
+        self.delegate_bind = {}          # local delegate name -> bound UFunction (K2_SetTimerDelegate rewrite)
         self.siblings = set()            # function names translated in this same class
         self.parent_methods = set()      # method names declared on the parent chain (PBGenerated)
         self.includes = set()
@@ -417,6 +426,12 @@ class Ctx:
                 if cpptype == "UObject*" and old.endswith("*"):
                     continue
                 if old == "UObject*" and cpptype.endswith("*"):
+                    self.req[nm] = cpptype
+                    continue
+                # generic widget requirement satisfied by a concrete pointer (UTextBlock* vs UWidget*)
+                if cpptype == "UWidget*" and old.endswith("*"):
+                    continue
+                if old == "UWidget*" and cpptype.endswith("*"):
                     self.req[nm] = cpptype
                     continue
                 raise Skip("type-conflict:%s %s vs %s" % (nm, old, cpptype))
@@ -549,6 +564,18 @@ def translate_expr(expr, want, ctx, rawhint=""):
             cppargs = [translate_expr(args[0], None, ctx), "%s::StaticClass()" % ucls,
                        translate_expr(args[2], None, ctx)]
             return "UWidgetBlueprintLibrary::Create(%s)" % ", ".join(cppargs)
+        if name == "K2_SetTimerDelegate":
+            fn = ctx.delegate_bind.get(args[0].strip())
+            if not fn:
+                raise Skip("timer-delegate:%s" % args[0][:30])
+            # K2_SetTimerDelegate(Del, Time, bLoop, d1, d2) == K2_SetTimer(this, "Fn", ...)
+            args2 = args[1:] + ["0.0f", "0.0f"]
+            cppargs = ["this", 'FString(TEXT("%s"))' % fn,
+                       "((float)(%s))" % translate_expr(args2[0], None, ctx),
+                       "((bool)(%s))" % translate_expr(args2[1], None, ctx),
+                       translate_expr(args2[2], None, ctx), translate_expr(args2[3], None, ctx)]
+            ctx.includes.add("Kismet/KismetSystemLibrary.h")
+            return "UKismetSystemLibrary::K2_SetTimer(%s)" % ", ".join(cppargs)
         if name in BARE_STATIC:
             key = BARE_STATIC[name]
             tpl, atypes, ret, inc = STATIC_FUNCS[key]
@@ -620,6 +647,10 @@ def translate_expr(expr, want, ctx, rawhint=""):
         return "%s->%s" % (m.group(1), m.group(2))
 
     # plain identifier (BP var names with spaces sanitize to their member/param form)
+    e = re.sub(r"(\d+\.\d+)fe([+-]?\d+)", r"\1e\2f", e)   # conv artifact: "1.0fe-06" -> "1.0e-06f"
+    m = re.fullmatch(r"([A-Za-z_]\w*)\[(\w+)\]", e)
+    if m and (m.group(1) in ctx.instance or m.group(1) in ctx.temp_types or m.group(1) in ctx.req):
+        return "%s[%s]" % (m.group(1), m.group(2))         # array element read (elem type from decl)
     if not re.fullmatch(r"[A-Za-z_]\w*", e):
         e2 = re.sub(r"\W", "_", e)
         if " " in e and re.fullmatch(r"[A-Za-z_]\w*", e2) and not e.startswith(("TEXT(", "FText")):
@@ -657,6 +688,25 @@ ENGINE_METHODS = {
     "IsAnimationPlaying": ("UUserWidget*", "bool"),
     "GetPlayerName": ("APlayerState*", "FString"),
     "IsInViewport": ("UUserWidget*", "bool"),
+    "SetScrollOffset": ("UScrollBox*", "void"),
+    "GetScrollOffset": ("UScrollBox*", "float"),
+    "SetRenderOpacity": ("UWidget*", "void"),
+    "SetColorAndOpacity": ("UUserWidget*", "void"),
+    "GetDesiredSize": ("UWidget*", "FVector2D"),
+    "SetOffsets": ("UCanvasPanelSlot*", "void"),
+    "SetFont": ("UTextBlock*", "void"),
+    "SetShadowColorAndOpacity": ("UTextBlock*", "void"),
+    "SetShadowOffset": ("UTextBlock*", "void"),
+    "SetTextTransformPolicy": ("UTextBlock*", "void"),
+    "SetPosition": ("UCanvasPanelSlot*", "void"),
+    "SetSize": ("UCanvasPanelSlot*", "void"),
+    "SetZOrder": ("UCanvasPanelSlot*", "void"),
+    "SetAlignment": ("UCanvasPanelSlot*", "void"),
+    "SetAutoSize": ("UCanvasPanelSlot*", "void"),
+    "IsVisible": ("UUserWidget*", "bool"),
+    "PrintString": ("UObject*", "void"),
+    "PrintText": ("UObject*", "void"),
+    "FlushPersistentDebugLines": ("UObject*", "void"),
 }
 
 
@@ -668,7 +718,8 @@ def emit_member_call(recv, meth, args, ctx):
         o = ctx.owner_map.get(recv, "")
         if recv in ctx.instance or recv in ctx.temp_types or (o and o != ctx.current_fn and o != ctx.current_raw and not o.startswith("ExecuteUbergraph")):
             ctx.need(recv, RECV_TYPE[spec["recv"]])
-            ctx.instance.add(recv)
+            if not is_temp_name(recv):
+                ctx.instance.add(recv)
         else:
             raise Skip("recv:%s(%s)" % (recv, o or "?"))
         if len(args) != len(spec["args"]):
@@ -702,8 +753,12 @@ def emit_member_call(recv, meth, args, ctx):
         # engine receiver types (project headers do not declare engine classes)
         em = ENGINE_METHODS.get(meth)
         if em and (base_cls in ("", "UObject", "UWidget") or base_cls.endswith("_C")
-                   or (em[0].endswith("*") and base_cls == em[0][:-1])):
-            ctx.need(recv, em[0])
+                   or (em[0].endswith("*") and base_cls == em[0][:-1])
+                   or (base_cls.startswith("U") and base_cls not in ctx.pbgen_classes)):
+            if ctx.req.get(recv, "").endswith("*"):
+                pass  # keep the existing concrete type; engine method resolution at build
+            else:
+                ctx.need(recv, em[0])
             ret = em[1]
         else:
             # untyped receiver: type it from the unique class that declares this method
@@ -711,7 +766,8 @@ def emit_member_call(recv, meth, args, ctx):
             if len(cands) == 1 and (not base_cls or base_cls == "UObject" or base_cls == "UWidget"):
                 ucls = cands[0]
                 ctx.need(recv, ucls + "*")
-                ctx.instance.add(recv)
+                if not is_temp_name(recv):
+                    ctx.instance.add(recv)
                 ret = getattr(ctx, "rets_all", {}).get(ucls, {}).get(meth, "void")
             else:
                 raise Skip("pbgen-mcall:%s.%s" % (base_cls or "?", meth))
@@ -756,12 +812,27 @@ def translate_stmts(stmts, ctx, fname, decls=None):
                 lines.append("\t%s = %s.%s;" % (nm, v, "X" if i == 0 else "Y"))
             continue
 
+        # ---- MakeStruct field init:  K2Node_MakeStruct_Margin.Left = 0.0f;
+        m = re.fullmatch(r"(K2Node_MakeStruct_(\w+))\.(\w+) = (.+);", c)
+        if m:
+            st = MAKE_STRUCT_TYPES.get(re.sub(r"_\d+$", "", m.group(2)))
+            if not st:
+                raise Skip("makestruct:%s" % m.group(2))
+            nm = m.group(1)
+            ctx.temp_types[nm] = st
+            if decls is not None and not any(n == nm for _, n in decls):
+                decls.append((st, nm))
+            val = translate_expr(m.group(4), None, ctx, raw)
+            lines.append("\t%s.%s = %s;" % (nm, m.group(3), val))
+            continue
+
         # ---- assignment:  X = expr;
         m = re.fullmatch(r"([A-Za-z_]\w*) = (.+);", c)
         if m:
             lhs, rhs = m.group(1), m.group(2)
             o, kd = ow.get(lhs, ("", ""))
-            is_member = (o and o != fname and o != ctx.current_raw) and (not is_temp_name(lhs)) and (not lhs.startswith("K2Node_"))
+            is_member = (o and o != fname and o != ctx.current_raw) and (not is_temp_name(lhs)) \
+                and (not lhs.startswith(("K2Node_", "CallFunc_", "Temp_")))
 
             # BP persistent event-arg locals: K2Node_Event_X / K2Node_CustomEvent_X = Param
             if lhs.startswith("K2Node_Event_") or lhs.startswith("K2Node_CustomEvent_"):
@@ -864,6 +935,8 @@ def translate_stmts(stmts, ctx, fname, decls=None):
             if fn_s not in ctx.siblings:
                 raise Skip("bind-target:%s" % fn)
             ctx.ufunction_names.add(fn_s)
+            nm = ctx.rename.get(dn, dn)
+            ctx.delegate_bind[nm] = fn
             ctx.includes.add("UObject/ScriptDelegates.h")
             nm = ctx.rename.get(dn, dn)
             if decls is not None and not any(n == nm for _, n in decls):
@@ -901,7 +974,8 @@ def translate_stmts(stmts, ctx, fname, decls=None):
             ev_fields = (getattr(ctx, "pbgen_fields", {}).get(base_cls) or (None, {}))[1]
             if ev not in ev_fields:
                 raise Skip("ev-sub:%s.%s" % (base_cls or "?", ev))
-            ctx.instance.add(recv)
+            if not is_temp_name(recv):
+                ctx.instance.add(recv)
             nm = ctx.rename.get(dn, dn)
             if decls is not None and not any(n == nm for _, n in decls):
                 decls.append(("FScriptDelegate", nm))
@@ -1088,6 +1162,11 @@ def build_function(funcname, stmts, ctx, param_set, is_ug=False, entries=None):
     if needs_flow:
         header += ["\tint32 __flow[64];", "\tint32 __sp = 0;"]
     for t, n in decls:
+        if n in ctx.instance:
+            # instance-variable names are emitted as class members (or inherited from the parent
+            # chain) -- a same-name local shadows the member and breaks unity builds with C4458
+            # (r43 build-fix: UUI_MenuTitle_C::ExecuteUbergraph CallFunc_GetDynamicMaterial_ReturnValue)
+            continue
         header.append("\t%s %s;" % (t, n))
     lines = header + out
 
@@ -1167,15 +1246,27 @@ EVENT_PARAM_TYPES = {"ChannelName": "FString", "PlayerName": "FString", "bIsTalk
                      "bEnter": "bool", "EndPlayReason": "EEndPlayReason::Type",
                      "MyGeometry": "FGeometry", "InDeltaTime": "float",
                      "CurrentDevice": "EInputDevice", "Killer": "APlayerState*",
-                     "Deceased": "APlayerState*", "Icon": "UTexture*", "RenderTarget": "UTexture*"}
+                     "Deceased": "APlayerState*", "Icon": "UTexture*", "RenderTarget": "UTexture*",
+                     "Text": "FText", "kill name": "FText", "score increse time": "float",
+                     "DisappearDelay": "float", "AddedScore": "int32", "EventID": "FName",
+                     "TextColor": "FSlateColor", "TextAlignment": "uint8",
+                     "IsDoubleText": "bool", "IsPause": "bool", "BoxWidth": "float",
+                     "ScrollSpeed": "float", "ScrollOffset": "float", "TitleText": "FText"}
 
 # functions bound to PBGameplayEventManager events (PBGenerated r5 comment: SDK payload types);
 # the conv cannot reflect the param type, seed it from the manager's event signature
 BOUND_EVENT_PARAMS = {"ShowKillInfo": [("AttackInfo", "FPBEventAttackDetailInfo")]}
 
+# K2Node_MakeStruct_<Name> locals with known reflected struct types
+MAKE_STRUCT_TYPES = {"Margin": "FMargin", "Vector": "FVector", "Vector2D": "FVector2D",
+                     "Rotator": "FRotator", "Transform": "FTransform",
+                     "SlateFontInfo": "FSlateFontInfo", "SlateBrush": "FSlateBrush",
+                     "LinearColor": "FLinearColor"}
+
 
 def infer_literal_type(expr):
     e = expr.strip()
+    e = re.sub(r"(\d+\.\d+)fe([+-]?\d+)", r"\1e\2f", e)
     if re.fullmatch(r"-?\d+\.\d*f?", e):
         return "float"
     if re.fullmatch(r"-?\d+", e):
@@ -1206,6 +1297,8 @@ def infer_expr_type(expr, ctx, raw):
             return SUBSYSTEM_STATIC[name][1]
         if name == "Create":
             return "UUserWidget*"
+        if name == "K2_SetTimerDelegate":
+            return "FTimerHandle"
         if name in BARE_STATIC:
             return STATIC_FUNCS[BARE_STATIC[name]][2]
         if name in SELF_CALLS:
@@ -1252,6 +1345,9 @@ def infer_expr_type(expr, ctx, raw):
         table = getattr(ctx, "rets_all", {})
         if base_cls in table and meth in table[base_cls]:
             return table[base_cls][meth]
+        em = ENGINE_METHODS.get(meth)
+        if em:
+            return em[1]
         return None
     m = re.fullmatch(r"FName\(.*\)", e)
     if m:
@@ -1312,6 +1408,8 @@ def plan_class(cls, row, scripts, k2, pbgen_fields, parent_cpp, pbgen_methods, k
     ctx.rets_all = rets_all if rets_all is not None else pbgen_rets or {}
     ctx.methods_all = methods_all if methods_all is not None else pbgen_methods
     ctx.by_meth = by_meth or {}
+    for k, v in EVENT_PARAM_TYPES.items():
+        ctx.req.setdefault(k, v)   # unreflected event params seeded pre-translate
     for fn_nm, plist in BOUND_EVENT_PARAMS.items():
         if any(f == fn_nm for f in scripts):
             for pn, pt in plist:
@@ -1339,7 +1437,8 @@ def plan_class(cls, row, scripts, k2, pbgen_fields, parent_cpp, pbgen_methods, k
     for fname in scripts:
         for _, r in scripts[fname]:
             for ident, (o, kd) in owners_of(r).items():
-                if o and o != fname and not o.startswith("ExecuteUbergraph") and not o.startswith("K2Node"):
+                if o and o != fname and not o.startswith("ExecuteUbergraph") and not o.startswith("K2Node") \
+                        and not is_temp_name(ident):
                     ident_s = re.sub(r"\W", "_", ident)
                     ctx.instance.add(ident_s)
                     ctx.owner_map[ident_s] = o
@@ -1622,10 +1721,18 @@ class Emitter:
             L.append("")
         return "\n".join(L)
 
-    def chunk_extras(self, chunk, chunk_fname=None):
+    def chunk_extras(self, chunk, chunk_fname=None, cls_chunk=None):
         """(fwd_decls, header_includes, cpp_includes) for a chunk of planned records."""
         provided = set(ENGINE_PROVIDED) | self.pbgen_classes
         fwd, hinc, cinc = [], set(), set()
+
+        def dep_hdr(t):
+            # BP-class member/param types need the defining chunk's generated.h (UHT requirement)
+            base = t[:-1].strip() if t.endswith("*") else t
+            if base.endswith("_C") and cls_chunk:
+                h = cls_chunk.get(base[:-2] + "_C")
+                if h and h != chunk_fname:
+                    hinc.add(h)
         for rec in chunk:
             # external parent class -> include its defining header in this chunk (never our own
             # chunks: the topological sort guarantees same/earlier-chunk definitions precede use)
@@ -1636,6 +1743,7 @@ class Emitter:
                     hinc.add(h)
             plan = rec["plan"]
             for t in plan["members"].values():
+                dep_hdr(t)
                 inc = TYPE_INC.get(t)
                 if inc:
                     cinc.add(inc)
@@ -1646,6 +1754,8 @@ class Emitter:
                     if base not in provided and base not in fwd:
                         fwd.append(base)
             for m in plan["methods"]:
+                for _pn, t in m.params:
+                    dep_hdr(t)
                 if m.override and m.params:
                     sig = " ".join(t for t, _ in m.params)
                     if "FGeometry" in sig:
@@ -1750,7 +1860,7 @@ def main():
     rows = {r["cls"]: r for r in csv.DictReader(open(os.path.join(args.work, "full_ui_index.tsv"), encoding="utf-8"), delimiter="\t")}
     cov = {r["cls"]: r for r in csv.DictReader(open(os.path.join(args.work, "ui_full_coverage.tsv"), encoding="utf-8"), delimiter="\t")}
     pbgen_fields, pbgen_methods, pbgen_rets, pbgen_structs = load_pbgen()
-    methods_all, rets_all, by_meth = load_repo_types(args.emit, exclude_re=r"PBUIRecompGenSimple\d+\.h")
+    methods_all, rets_all, by_meth = load_repo_types(args.emit, exclude_re=None)  # GenSimple included: cross-chunk method verify
     known_cpp = set()
     for fn in os.listdir(args.emit):
         if fn.endswith(".h") and not re.fullmatch(r"PBUIRecompGenSimple\d+\.h", fn):
@@ -1816,6 +1926,9 @@ def main():
             except Exception as ex:
                 rec["reason"] = "error:%r" % (ex,)
                 print("ERR  %-44s %r" % (cls, ex), flush=True)
+                if os.environ.get("TB_TRACE"):
+                    import traceback
+                    traceback.print_exc()
             results[cls] = rec
         pending = still
         if not progressed or not pending:
@@ -1899,9 +2012,13 @@ def main():
     chunks = [good[i:i + CHUNK] for i in range(0, len(good), CHUNK)]
     DELEGATE_MACROS = {1: "OneParam", 2: "TwoParams", 3: "ThreeParams", 4: "FourParams",
                        5: "FiveParams", 6: "SixParams", 7: "SevenParams", 8: "EightParams", 9: "NineParams"}
+    cls_chunk = {}
+    for ci, chunk in enumerate(chunks, 1):
+        for rec in chunk:
+            cls_chunk[rec["cls"]] = "%s%d" % (stem, ci)
     for ci, chunk in enumerate(chunks, 1):
         fname = "%s%d" % (stem, ci)
-        fwd, hinc, cinc = em.chunk_extras(chunk, fname)
+        fwd, hinc, cinc = em.chunk_extras(chunk, fname, cls_chunk)
         incs = set()
         for rec in chunk:
             incs |= set(rec["plan"]["includes"])
