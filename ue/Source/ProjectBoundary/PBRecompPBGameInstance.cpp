@@ -73,7 +73,8 @@ L_164:
 	goto L_10;
 
 L_245:
-	ReceiveInit();
+	// r43 fix: entry 295 IS the ReceiveInit event graph -- calling ReceiveInit() here recursed
+	// (ReceiveInit -> ExecuteUbergraph(295) -> L_245 -> ReceiveInit ...) until stack overflow in -game.
 	CallFunc_IsDedicatedServer_ReturnValue = UKismetSystemLibrary::IsDedicatedServer(this);
 	if (!(CallFunc_IsDedicatedServer_ReturnValue)) goto L_164;
 	goto L_300;
