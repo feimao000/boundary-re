@@ -2,6 +2,7 @@
 #include "PBRecompPBGameInstance.h"
 #include "PBRecompUMGWaterMark.h"
 #include "PBOnlineStack.h"
+#include "Misc/NetworkVersion.h"
 
 #include "Engine/EngineTypes.h"
 #include "Kismet/GameplayStatics.h"
@@ -13,6 +14,11 @@
 void UPB_GameInstance_C::Init()
 {
 	Super::Init();
+	// netver-v1: the Hello checksum must come from the retail-DS override bound in
+	// FProjectBoundaryModule::StartupModule (0xE4EFB10E), never from the default "1.0.0" checksum.
+	// UEngine::Init's SetProjectVersion("1.0.0.0") already clears the cache; be explicit here so
+	// the first travel (which happens ~2s after Init) is guaranteed to rebuild it via the delegate.
+	FNetworkVersion::InvalidateNetworkChecksum();
 	// bp-a r42: the E-stage ubergraph entry 295 (ReceiveInit -> WaterMark) was never hooked to engine
 	// startup; wire it here, then the metaserver login chain (gap_audit 5.3 step 1-2):
 	//   -LogicServerURL=<http://host:8000> -> HTTP /connectServer -> gate 6969 handshake -> batch/bpm.
