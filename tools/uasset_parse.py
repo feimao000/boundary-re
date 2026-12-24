@@ -51,7 +51,10 @@ def read_imports(d, o, names):
     # FObjectImport: ClassPackage(FName 8B) ClassName(FName 8B) OuterIndex(4B) ObjectName(FName 8B) = 28B
     out = []
     def nm(idx):
-        if idx == 0: return "None"
+        # FName index 0 is names[0] (e.g. "/Game/Online/GameState/PBGameState_BP"),
+        # NOT the literal "None". "None" simply lives at some other name index.
+        # Treating 0 as "None" silently dropped the parent-package import of
+        # PBGameState_Rush_BP (outer=-24 -> package name[0]); fixed 2026-12-24.
         if idx < 0: return "<imp %d>" % (-idx - 1)
         return names[idx] if idx < len(names) else "<bad %d>" % idx
     for i in range(o["imp_count"]):

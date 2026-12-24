@@ -465,3 +465,19 @@ pm test **15/15**。日志：RE/out/metaserver_work/e2e_probe_20261223_2212_full
 - harness：`RE/out/netver/mapgate_run.py`（netver_capture copy：terminal 忽略 Entry LoadMap/Game class；`--settle`；`mapgate_v2 --mode direct --settle 40`）。
 - 构建证据 copy 在 `RE/out/netver/runs/mapgate_v2/evidence/`（mapgate_build.log / rebuild_ea_run.log / rebuild_ea/*.json / ue_*.log / 探针）。
 - 注：`run_ue_python.ps1` 需 `UE427_ROOT=C:\Users\33735\Epic Games\UE_4.27`、`PB_UE_PROJECT=C:\UEProjects\ProjectBoundary`（本机 `$env:ProgramFiles` 为空）；`tools/levels` 的 rebuild 结束时 wrapper 用 WatchLog 杀进程。UE/DS/node 已全部清理。
+
+
+## 12-24 20:20–20:38 bpassets-v1（路线 A：零售 BP 包按原路径拷入 Content）— ⏸ 已按 lead 指示暂停（用户真人实测）
+状态：未持有 `ue_run.lock`；无 UE/DS/meta 进程；只改 Content + `tools/uasset_parse.py`，未碰 ini/Source。详情：`RE/out/team/bpassets.md`。
+**一句话**：零售 cooked BP 在 editor -game **能加载/反序列化**（不再 13 包全 Failed to load），但 25→**9** 个 actor channel 仍 `SerializeNewActor failed`；v4 随后 20:37:22 在 `UStaticMesh::PostLoad (StaticMesh.cpp:5242)` 里 `EXCEPTION_ACCESS_VIOLATION 0x8` 崩溃（client 自挂，DS 未 close）。另有 native 重编译父类 CDO 模板冲突：`PBCharacterMovement CharMoveComp`（native 是 CharacterMovementComponent）、`PBPathFollowingComponent PathFollowingComponent`。
+改动：
+- 拷 13 seeds + 完整 import 闭包（修正解析器后 2548 包）：新拷 4672 文件 972.5MB，0 覆盖；清单 `runs/bpassets_v1/copied_manifest.json`。
+- 发现工程原有 856 个“有 uasset 缺 uexp/.ubulk”的残缺包（uasset hash==retail）；对 hash 相同者补 846 文件 229.4MB（+closure 内 233 文件 81.5MB）；21 个 hash≠retail 的未动。清单 `copied_sidecars*.json`。
+- `tools/uasset_parse.py`：修 `read_imports` FName index 0 误当 "None" 的 bug（漏父包 import；闭包 2228→2548）。
+runs（`RE/out/netver/runs/`）：
+- v1 20:20：WBP_InGameHUD 有 uasset 无 uexp → Serialization Error 模态框 → 20:21:24 AsyncLoading.cpp:7963 `Seeked past end of file ... WBP_InGameHUD.uexp (1676/1671)` 崩。
+- v2 20:23（+233 sidecar）：依赖加载推进到 UI/SocialSystem，停在 `S_TextStyle_Bold_20`（预存 uasset 缺 uexp）→ 静默挂起，50s 被杀；0 net 错误。
+- v3 20:25：13 包全 `GetObjectFromNetGUID: Failed to resolve path`、无 BP 加载尝试；**当时 20:25:16 `DefaultEngine.ini` mtime 被 redir-v1 改过（client 20:25:17 启动）→ 疑似 ini 竞争/重定向；此 run 视为污染**。
+- v4 20:36（+846 sidecar，ini 内容 plain 无 CoreRedirects）：LoadMap 1.336121s，BP 加载上千包；Failed to load 158（`/Script/GameplayEventSystem`×75、`/Script/UMGSlot`×38 + 约 40 个 `/Game` `_N` 子对象/音效/特效，如 `VF_RandomNoise_01_90`、`Tex_UI_Image_InGameHUD_NewTargetAnimation_1`、`GSW_MP43_Fast_Reload_*`、`NSIC_*_Vision_*`）；SerializeNewActor failed **9**（ch 2,3,4,6,7,8,9,10,11）；GetObjectFromNetGUID 13 次/6 包：PlayerController_BP、PlayerHUD_BP、PBPlayerState_BP、PBGameState_Rush_BP、BP_PBGameMode_Rush_PVE_Normal、PBCharacter_BP_Tank。20:37:22.384 崩于 `FNetGUIDCache::GetObjectFromNetGUID ← LoadPackage ← EndLoad ← UBodySetup::PostLoad ← UStaticMesh::PostLoad`（AV 0x8，client rc=3），无 ConnectionLost。
+- 结论：路线 A 的瓶颈 = native 父类 CDO 模板冲突 + 缺包（含 `/Script/GameplayEventSystem`、`/Script/UMGSlot`）+ 某 StaticMesh PostLoad 崩溃；尚未到“spawn 成功/蓝图 ubergraph 执行”。
+- 恢复后先做干净 config 对照重跑、用 UE Python 单载 `PBCharacter_BP_Tank` 等定位崩溃 mesh；回滚按 manifest 删。
