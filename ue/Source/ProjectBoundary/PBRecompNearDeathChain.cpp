@@ -227,20 +227,20 @@ float APBPlayerController::GetEnableQuickRespawnRemainTime() const
 	return FMath::Max(QuickRespawnArmTime + QuickRespawnTotalTime - W->GetTimeSeconds(), 0.f);
 }
 
-void APBPlayerController::ClientRestartAtStartSpot(APBTeamStart* StartSpot)
+void APBPlayerController::ClientRestartAtStartSpot(APBTeamStart* InStartSpot)
 {
 	// Client RPC (thunks 0x183CA50/0x1841AA0 -> net machinery). PORT loop leg: re-anchor the pawn,
 	// restore life status, clear the ZeroHealth payload. 12-17 headless evidence showed respawn must
 	// reset the pawn chain (AcknowledgedPawn=0 stuck); real replication acknowledgment is PIE-level.
 	++GPBRecompNearDeath_ClientRestartAtStartSpot;
-	LastRestartedStartSpot = StartSpot;   // schema @1648
+	LastRestartedStartSpot = InStartSpot;   // schema @1648
 	if (APBCharacter* Ch = PBCharacter)
 	{
-		if (StartSpot)
+		if (InStartSpot)
 		{
-			Ch->SetActorLocationAndRotation(StartSpot->GetActorLocation(), StartSpot->GetActorRotation(), false, nullptr, ETeleportType::TeleportPhysics);
+			Ch->SetActorLocationAndRotation(InStartSpot->GetActorLocation(), InStartSpot->GetActorRotation(), false, nullptr, ETeleportType::TeleportPhysics);
 		}
-		Ch->LastRestartedStartSpot = StartSpot;   // schema @8008
+		Ch->LastRestartedStartSpot = InStartSpot;   // schema @8008
 		Ch->CharacterLifeStatus = EPBCharacterLifeStatus::Alive;
 		Ch->ZeroHealthInfo = FPBZeroHealthInfo{};
 		Ch->bReadyInStartSpot = false;
@@ -376,7 +376,7 @@ bool PBRecompNearDeathChainSelfTest(UWorld* W, FString& Out)
 	}
 	Check(TEXT("ZeroHealth -> KnockedDown"), C && C->CharacterLifeStatus == EPBCharacterLifeStatus::KnockedDown && C->IsInCharacterLifeStatus(EPBCharacterLifeStatus::KnockedDown));
 	Check(TEXT("ZeroHealthInfo payload"), C && C->ZeroHealthInfo.ChangedCharacterLifeStatus == EPBCharacterLifeStatus::KnockedDown
-		&& FMath::IsNearlyEqual(C->ZeroHealthInfo.BeKilledImpulseFromAmmo, 10.0f) && C->ZeroHealthInfo.DamageCauser.Get() == C);
+		&& FMath::IsNearlyEqual(C->ZeroHealthInfo.BeKilledImpulseFromAmmo, 10.0f) && C->ZeroHealthInfo.ActorInstigator.Get() == C);
 	Check(TEXT("GES KnockedDown delivered"), Probe && Probe->HandlerCalls == 1);
 	{
 		FPBGameplayEventParam_CharacterBeDisabled KDOut{};
