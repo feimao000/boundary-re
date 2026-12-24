@@ -2039,6 +2039,8 @@ struct FWeaponState
 {
 	GENERATED_BODY()
 public:
+	UPROPERTY(EditAnywhere)
+	uint8 bReloadSkippable;   // round44: native FWeaponState entry +0x71 bit0 (GetReloadSkippable 0x15F2B60 reads it on the Reloading=9 entry); field name absent from dumper schema (struct was empty)
 };
 
 USTRUCT()
@@ -11705,6 +11707,25 @@ public:
 	APBPlayerState* SaviorPlayerState;
 	UPROPERTY(EditAnywhere)
 	APBCharacter* BeingRescuedCharacter;
+	// ---- PBRecomp native round44 rescue chain (match-study P1-4) ----
+	// native timer-face: FTimerHandle @0xE50 (rescue-other) / @0x1800 (being-rescued) per
+	// GetRescueOtherPercent 0x1564910 (33B exact), GetRescueOtherEscapeTime 0x15648D0 (56B exact),
+	// GetBeingRescued* 0x1562E70 (150B, ICF pair). Port arms world-seconds fields (same convention
+	// as the QuickRespawn face); divisors are the schema fields RescueTime @0xE68 / BeingRescuedTime @0x1F88.
+	FTimerHandle RescueOtherTimerHandle;
+	float RescueOtherTimerArmTime;
+	float RescueOtherTimerTotalTime;
+	FTimerHandle BeingRescuedTimerHandle;
+	float BeingRescuedTimerArmTime;
+	float BeingRescuedTimerTotalTime;
+	float GetRescueOtherPercent() const;
+	float GetRescueOtherEscapeTime() const;
+	float GetBeingRescuedPercent() const;
+	float GetBeingRescuedEscapeTime() const;
+	void EndBeingRescued();       // native 0x155D100 (282B; recovered prefix = session cleanup; mode/authority tail = boundary)
+	bool AllowRescueOther();      // native 0x154E6D0 (38B): mode obj int @+0x3B4 > 0 -> port rule AllowBeRescuedMaxNum > 0 (mapping inferred)
+	virtual void NotifyEndBeingRescued();   // BP hook (PBCharacter_BP_C.NotifyEndBeingRescued; native caller inferred)
+	// ---- end PBRecomp native round44 rescue chain ----
 	UPROPERTY(EditAnywhere)
 	UObject* DoctorMontage;
 	UPROPERTY(EditAnywhere)
@@ -14026,6 +14047,14 @@ public:
 	// ---- bp-a (task-9): GameMode BP cluster dependencies (SDK decls) ----
 	int32 GetCurrentAmmo() const;
 	void SetCurrentAmmo(int32 Ammo);
+	// ---- PBRecomp native round44 reload face (match-study P1-1) ----
+	bool GetReloadSkippable() const;   // native 0x15F2B60 (32B exact): WeaponStatesMap[Reloading] entry bit @+0x71
+	void OnReloadFinished();           // native 0x1603EC0 (40B): parent dispatch (record) + EmptyReload(10) clears loop flag @0x9E bit0
+	uint8 bReloadLoopActive;           // round44 port convention: native byte @0x9E bit0 (name unrecoverable)
+	// BOUNDARY: GetWarningAmmo/GetCriticalWarningAmmo thunks are ICF-merged with GetCurrentAmmo's
+	// body (0x15EFEF0 serves all three) -- per-symbol attribution unreliable, not ported this round.
+	// GetWeaponSlotPartMap 0x884DC0 is an FScriptArray Reset helper (callee misattribution, README).
+	// ---- end PBRecomp native round44 reload face ----
 
 };
 
@@ -18485,6 +18514,15 @@ public:
 	bool PBOnlineQueryCurrency();
 	UFUNCTION(BlueprintPure, Category = "PBRecomp|Online")
 	bool PBOnlineIsInHall() const;
+	// r43 presence state machine entry points: InShowRoom (weapon customization) / InShootingRange
+	UFUNCTION(BlueprintCallable, Category = "PBRecomp|Online")
+	bool PBOnlineEnterShowRoom();
+	UFUNCTION(BlueprintCallable, Category = "PBRecomp|Online")
+	bool PBOnlineEnterShootingRange();
+	UFUNCTION(BlueprintCallable, Category = "PBRecomp|Online")
+	bool PBOnlineLeaveShootingRange();
+	UFUNCTION(BlueprintCallable, Category = "PBRecomp|Online")
+	bool PBOnlineTravelToGameServer();
 };
 
 UCLASS()
@@ -18552,6 +18590,9 @@ public:
 	static bool PBOnlineBeginLogin();
 	UFUNCTION(BlueprintCallable, Category = "PBRecomp|Online")
 	static void PBOnlineEndLogin();
+	// r43: current presence state (InHall/InMatching/InShowRoom/InShootingRange; "" when no chain)
+	UFUNCTION(BlueprintPure, Category = "PBRecomp|Online")
+	static FString PBOnlineGetPresence();
 };
 
 UCLASS()
@@ -18822,6 +18863,9 @@ public:
 	FString PBOnlineGetTicketId() const;
 	UFUNCTION(BlueprintPure, Category = "PBRecomp|Online")
 	FString PBOnlineGetGameServerIP() const;
+	// r43: travel-to-DS after a found ticket (gameServerIP from the QueryTicketServerCall push)
+	UFUNCTION(BlueprintCallable, Category = "PBRecomp|Online")
+	bool PBOnlineTravelToGameServer();
 };
 
 UCLASS()
@@ -19119,6 +19163,8 @@ public:
 	bool PBOnlineIsChainAlive() const;
 	bool PBOnlineHandshakeSucceeded() const;
 	static FString PBOnlineResolveLogicServerURL();
+	// r43: travel-to-DS (ClientTravel to the ticket's gameServerIP; game-thread pump)
+	bool PBOnlineTravelToGameServer();
 };
 
 UCLASS()

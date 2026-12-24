@@ -164,6 +164,8 @@ extern bool PBRecompNativeOptionsApplySelfTest(UWorld* W, FString& Out);
 extern bool PBRecompNativeComplexBatchSelfTest(UWorld* W, FString& Out);
 // round43 (match-study P0): near-death chain selftest (PBRecompNearDeathChain.cpp)
 extern bool PBRecompNearDeathChainSelfTest(UWorld* W, FString& Out);
+// round44 (match-study P1): rescue chain + reload face selftest (PBRecompWeaponRescueChain.cpp)
+extern bool PBRecompWeaponRescueChainSelfTest(UWorld* W, FString& Out);
 extern int32 GPBRecompExitTutorialPopUpCalls;
 extern int32 GPBRecompSettingTrySaveCalls;
 extern int32 GPBRecompFreeCamEnterCalls;
@@ -842,6 +844,13 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 					const bool bR43OK = PBRecompNearDeathChainSelfTest(W, R43Log);
 					Out += R43Log;
 					if (!bR43OK) ++Fail;
+				}
+				// ---- native round44 (match-study P1): rescue chain + reload face (PBRecompWeaponRescueChain.cpp) ----
+				{
+					FString R44Log;
+					const bool bR44OK = PBRecompWeaponRescueChainSelfTest(W, R44Log);
+					Out += R44Log;
+					if (!bR44OK) ++Fail;
 				}
 				// native round14: HandleLeaveOptionList (0x16CDAB0) == jmp TrySave body (0x16F88E0)
 				bool bLeaveOptionOK = false;
@@ -3695,6 +3704,9 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 			GPBOnlineHandshakeOK = 0;
 			GPBOnlineHeartbeatsOK = 0;
 			GPBOnlineBatchAnswered = 0;
+			GPBOnlinePresenceTransitions = 0;
+			GPBOnlineTravelRequests = 0;
+			GPBOnlineTravelExecuted = 0;
 			const bool bStarted = PBRecompOnline::StartChain(OnlineURL, PBRecompOnline::GetPlayerId(), 2.0f);
 			FPBOnlineGateWorker* Worker = PBRecompOnline::GetWorker();
 			// phase 1: wait for the ready state (HTTP login + handshake echo + full main-menu batch +
@@ -3712,23 +3724,48 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 				if (Worker->IsFinished()) break;
 				FPlatformProcess::Sleep(0.2f);
 			}
-			// phase 2: matchmaking trio through the ported UPBMatchmakingManager API: Start carries
-			// Payload.MatchmakingRequestorUserId; Query/Stop carry field1=userId + field2=ticketId
-			// (ticketId learned from the CreateTicketServerCall/QueryTicketServerCall JSON pushes).
+			// phase 2 (r43): presence state machine (vanilla 12-16 sequence) + matchmaking trio.
+			//   InHall -> InMatching -> [Start/Query ticket] -> InShowRoom -> InShootingRange ->
+			//   InShowRoom -> InHall -> InMatching -> Stop -> InHall
+			// plus one invalid-edge rejection (InHall -> InShootingRange must be refused, no RPC).
 			bool bStartOK = false, bQueryOK = false, bStopOK = false;
-			FString TicketIdSeen, GameServerIPSeen;
+			bool bPresenceOK = false, bTravelReady = false;
+			FString TicketIdSeen, GameServerIPSeen, PresenceSeen;
 			if (bReady && Worker)
 			{
 				UObject* MMOuter = PBRecompSmokeWithinOuter(UPBMatchmakingManager::StaticClass());
 				UPBMatchmakingManager* MM = MMOuter ? NewObject<UPBMatchmakingManager>(MMOuter, NAME_None, RF_Transient) : nullptr;
-				if (MM)
+				UObject* PartyOuter = PBRecompSmokeWithinOuter(UPBPartyManager::StaticClass());
+				UPBPartyManager* Party = PartyOuter ? NewObject<UPBPartyManager>(PartyOuter, NAME_None, RF_Transient) : nullptr;
+				UObject* LobbyOuter = PBRecompSmokeWithinOuter(UPBLobbyManager::StaticClass());
+				UPBLobbyManager* Lobby = LobbyOuter ? NewObject<UPBLobbyManager>(LobbyOuter, NAME_None, RF_Transient) : nullptr;
+				if (MM && Party && Lobby)
 				{
+					// invalid edge first (state is InHall after the login batch): InHall -> InShootingRange
+					const bool bGuard = !Party->PBOnlineSetPresence(TEXT("InShootingRange")) && PBRecompOnline::GetPresence() == TEXT("InHall");
+					const bool p1 = Party->PBOnlineSetPresence(TEXT("InMatching"));       // InHall -> InMatching
 					bStartOK = MM->PBOnlineStartMatchmaking(TEXT("Rush_PVE_Normal"));
 					bQueryOK = MM->PBOnlineQueryMatchmaking();
 					TicketIdSeen = MM->PBOnlineGetTicketId();
 					GameServerIPSeen = MM->PBOnlineGetGameServerIP();
+					const bool p2 = Lobby->PBOnlineEnterShowRoom();                        // InMatching -> InShowRoom
+					const bool p3 = Lobby->PBOnlineEnterShootingRange();                   // InShowRoom -> InShootingRange
+					const bool p4 = Lobby->PBOnlineLeaveShootingRange();                   // InShootingRange -> InShowRoom
+					const bool p5 = Lobby->PBOnlineEnterHall();                            // InShowRoom -> InHall
+					const bool p6 = Party->PBOnlineSetPresence(TEXT("InMatching"));        // InHall -> InMatching
 					bStopOK = MM->PBOnlineStopMatchmaking();
-					UE_LOG(LogTemp, Display, TEXT("PBOnline smoke: matchmaking start=%d query=%d stop=%d ticket=%s ds=%s err=%d"), bStartOK ? 1 : 0, bQueryOK ? 1 : 0, bStopOK ? 1 : 0, *TicketIdSeen, *GameServerIPSeen, MM->PBOnlineLastMatchmakingError());
+					const bool p7 = Lobby->PBOnlineEnterHall();                            // InMatching -> InHall (settle)
+					PresenceSeen = PBRecompOnline::GetPresence();
+					bPresenceOK = bGuard && p1 && p2 && p3 && p4 && p5 && p6 && p7
+						&& PresenceSeen == TEXT("InHall") && GPBOnlinePresenceTransitions >= 7;
+					// r43 travel: the request is accepted and queued for the game thread; a commandlet has
+					// no Game/PIE world -> PumpTravel defers it and IsTravelPending() stays true.
+					const bool bTravelReq = PBRecompOnline::RequestTravel(GameServerIPSeen);
+					PBRecompOnline::PumpTravel();
+					bTravelReady = bTravelReq && PBRecompOnline::IsTravelPending() && TicketIdSeen.Len() > 0 && GameServerIPSeen.Len() > 0;
+					UE_LOG(LogTemp, Display, TEXT("PBOnline smoke: matchmaking start=%d query=%d stop=%d ticket=%s ds=%s err=%d | presence guard=%d cycle=%d state=%s transitions=%d | travel-ready=%d pending=%d"),
+						bStartOK ? 1 : 0, bQueryOK ? 1 : 0, bStopOK ? 1 : 0, *TicketIdSeen, *GameServerIPSeen, MM->PBOnlineLastMatchmakingError(),
+						bGuard ? 1 : 0, bPresenceOK ? 1 : 0, *PresenceSeen, GPBOnlinePresenceTransitions, bTravelReady ? 1 : 0, PBRecompOnline::IsTravelPending() ? 1 : 0);
 				}
 			}
 			// phase 3: stop the worker and WAIT for IsFinished() -> counters are final before sampling
@@ -3750,10 +3787,10 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 			const bool bHeartbeat = Worker ? (bool)Worker->GetReport().bHeartbeatOK : false;
 			const int32 BatchCount = Worker ? Worker->GetReport().BatchAnswered.GetValue() : 0;
 			const int32 HeartbeatCount = Worker ? Worker->GetReport().HeartbeatCount.GetValue() : 0;
-			const bool bOnlineOK = bStarted && bFinished && bHttpLogin && bHandshake && bBatch && bHeartbeat && bStartOK && bQueryOK && bStopOK;
-			Out += FString::Printf(TEXT("ONLINE chain http-login=%d handshake=%d batch=%d(count %d) heartbeats=%d matchmaking-trio=%d (want all 1)\n"),
+			const bool bOnlineOK = bStarted && bFinished && bHttpLogin && bHandshake && bBatch && bHeartbeat && bStartOK && bQueryOK && bStopOK && bPresenceOK && bTravelReady;
+			Out += FString::Printf(TEXT("ONLINE chain http-login=%d handshake=%d batch=%d(count %d) heartbeats=%d matchmaking-trio=%d presence-cycle=%d travel-ready=%d (want all 1)\n"),
 				bHttpLogin ? 1 : 0, bHandshake ? 1 : 0, bBatch ? 1 : 0, BatchCount, HeartbeatCount,
-				(bStartOK && bQueryOK && bStopOK) ? 1 : 0);
+				(bStartOK && bQueryOK && bStopOK) ? 1 : 0, bPresenceOK ? 1 : 0, bTravelReady ? 1 : 0);
 			if (!bOnlineOK) ++Fail;
 			PBRecompOnline::StopChain();
 		}
