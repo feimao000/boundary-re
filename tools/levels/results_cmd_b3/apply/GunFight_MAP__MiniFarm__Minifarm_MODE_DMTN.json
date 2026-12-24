@@ -2,15 +2,19 @@
  "map": "GunFight_MAP/MiniFarm/Minifarm_MODE_DMTN",
  "asset": "/Game/Maps/LevelsRebuilt/GunFight_MAP/MiniFarm/Minifarm_MODE_DMTN",
  "ok": true,
- "prop_set": 0,
+ "prop_set": 175,
  "prop_fail": 0,
- "prop_unknown": 0,
+ "prop_unknown": 150,
  "light_spawned": 0,
  "light_unsupported": 0,
  "light_spawn_fail": 0,
  "light_nocomp": 0,
  "playerstart_spawned": 0,
  "playerstart_fail": 0,
+ "native_spawned": 52,
+ "native_cls_load_fail": 0,
+ "native_spawn_fail": 0,
+ "prop_skip": 100,
  "loaded": true,
  "ism_components": 1,
  "ism_instances": 20,
@@ -34,7 +38,7 @@
    "fail": 0
   }
  ],
- "actors_after": 3,
+ "actors_after": 55,
  "saved": true,
- "elapsed_s": 0.2
+ "elapsed_s": 0.8
 }

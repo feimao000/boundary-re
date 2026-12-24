@@ -9,7 +9,10 @@ not assign materials / lights. This pass:
        slot i = OverrideMaterials[i] (from export JSON; valid /Game|/Engine path) if valid
               else mesh default material slot i (mesh_default_materials.json = authoritative static_materials dump)
        via comp.set_material(i, UMaterialInterface)  -> saved as OverrideMaterials;
-  3) spawn lights (Point/Rect/Spot/Directional/Sky/Fog) + PlayerStart from the export JSON (same logic as rebuild_in_ue.py);
+  3) spawn lights (Point/Rect/Spot/Directional/Sky/Fog), PlayerStart, and native PB gameplay actors
+     (kind=other whose cls starts with CFG "native_cls_prefix" [default "PB"] -> load_class /Script/ProjectBoundary.<cls>,
+      e.g. PBTeamStart x50 + PBTeamStartZone x2 for Minifarm_MODE_DMTN; props: numeric/bool direct,
+      /Game|/Engine refs resolved via load_asset, in-map PersistentLevel refs + "None" skipped and counted);
   4) save_current_level; write per-map stats JSON (material slot coverage etc.), log progress.
 
 Config (env DSH_LEVELS_ENT_CONFIG or DSH_LEVELS_REBUILD_CONFIG):
@@ -35,6 +38,8 @@ for k, v in DEFAULTS.items():
     DEF_BY_BASE.setdefault(k.split(".")[0], v)
 SPAWN_LIGHTS = bool(CFG.get("spawn_lights", True))
 SPAWN_PS = bool(CFG.get("spawn_playerstarts", True))
+NATIVE_PREFIX = str(CFG.get("native_cls_prefix") or "PB")
+SPAWN_NATIVE = bool(CFG.get("spawn_native_ents", False))
 _t0 = time.time()
 
 def log(*a):
@@ -102,6 +107,17 @@ def set_props(comp, props, stats):
                 nv = LIGHT_UNIT.get(str(val).split("::")[-1].upper())
                 if nv is None: continue
             elif isinstance(val, (int, float, bool)): nv = val
+            elif isinstance(val, list) and val and all(isinstance(x, str) for x in val): nv = val
+            elif isinstance(val, str):
+                if val in ("None", "") or "PersistentLevel." in val:
+                    stats["prop_skip"] = stats.get("prop_skip", 0) + 1
+                    continue
+                m = load_mat(val)  # /Game|/Engine object ref -> resolve asset (e.g. VelocityCurve)
+                if m is not None:
+                    nv = m
+                else:
+                    stats["prop_skip"] = stats.get("prop_skip", 0) + 1
+                    continue
             else: continue
             comp.set_editor_property(py, nv)
             stats["prop_set"] += 1
@@ -149,6 +165,34 @@ def spawn_playerstart(item, stats):
             except Exception: pass
     except Exception:
         stats["playerstart_fail"] += 1
+
+def load_native_cls(clsname):
+    key = "nativecls:" + clsname
+    if key in _mat_cache: return _mat_cache[key]
+    try:
+        ucls = unreal.load_class(None, "/Script/ProjectBoundary." + clsname)
+    except Exception:
+        ucls = None
+    _mat_cache[key] = ucls
+    return ucls
+
+def spawn_native_ent(item, stats):
+    clsname = str(item.get("cls") or "")
+    ucls = load_native_cls(clsname)
+    if ucls is None:
+        stats["native_cls_load_fail"] = stats.get("native_cls_load_fail", 0) + 1
+        return
+    try:
+        actor = unreal.EditorLevelLibrary.spawn_actor_from_class(ucls, V(item["loc"]), R(item["rot"]))
+    except Exception:
+        actor = None
+    if actor is None:
+        stats["native_spawn_fail"] = stats.get("native_spawn_fail", 0) + 1
+        return
+    set_props(actor, item.get("props"), stats)
+    try: actor.set_actor_label(str(item.get("name") or clsname)[:100])
+    except Exception: pass
+    stats["native_spawned"] = stats.get("native_spawned", 0) + 1
 
 # ---------------- material helpers ----------------
 _mat_cache = {}
@@ -262,7 +306,8 @@ def main():
         t = time.time()
         st = {"map": job["map"], "asset": job["asset"], "ok": False, "prop_set": 0, "prop_fail": 0, "prop_unknown": 0,
               "light_spawned": 0, "light_unsupported": 0, "light_spawn_fail": 0, "light_nocomp": 0,
-              "playerstart_spawned": 0, "playerstart_fail": 0}
+              "playerstart_spawned": 0, "playerstart_fail": 0,
+              "native_spawned": 0, "native_cls_load_fail": 0, "native_spawn_fail": 0, "prop_skip": 0}
         try:
             data = json.load(open(job["json"], encoding="utf-8-sig"))
             items = data["items"]
@@ -276,6 +321,10 @@ def main():
                 if SPAWN_PS:
                     for it in items:
                         if it.get("kind") == "other" and it.get("cls") == "PlayerStart": spawn_playerstart(it, st)
+                if SPAWN_NATIVE:
+                    for it in items:
+                        if it.get("kind") == "other" and str(it.get("cls") or "").startswith(NATIVE_PREFIX) and it.get("cls") != "PlayerStart":
+                            spawn_native_ent(it, st)
                 st["actors_after"] = len(unreal.EditorLevelLibrary.get_all_level_actors())
                 st["saved"] = bool(unreal.EditorLevelLibrary.save_current_level())
                 st["ok"] = bool(st["saved"])
@@ -291,7 +340,9 @@ def main():
             i + 1, len(CFG["jobs"]), job["map"], st.get("ok"), st.get("ism_components"), st.get("ism_instances"),
             st.get("mat_set"), st.get("mat_slots"), st.get("mat_override"), st.get("mat_default"), st.get("mat_load_fail"),
             st.get("mat_skip"), st.get("mat_overflow"), st.get("light_spawned"), st.get("prop_set"), st.get("prop_fail"),
-            st.get("playerstart_spawned"), st.get("saved"), st.get("elapsed_s", 0), (st.get("error", "") or "")[:240]))
+            st.get("playerstart_spawned"), st.get("saved"), st.get("elapsed_s", 0), (st.get("error", "") or "")[:240]),
+          "    native=%s (clsfail=%s spawnfail=%s) propskip=%s" % (
+            st.get("native_spawned"), st.get("native_cls_load_fail"), st.get("native_spawn_fail"), st.get("prop_skip")))
     log("=== apply_cmd_slots done === %d/%d ok" % (okn, len(CFG["jobs"])))
 
 try:
