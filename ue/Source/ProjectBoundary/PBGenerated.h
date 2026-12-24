@@ -14479,8 +14479,8 @@ public:
 	UPROPERTY(EditAnywhere)
 	FPBBeDisabledInfo BeDisabledInfo;
 	// SDK: TMulticastInlineDelegate (16B true layout) -- TArray<FScriptDelegate> unified approximation
-	// (round43 layout rule, matches PBGenerated.h delegate convention)
-	UPROPERTY(EditAnywhere)
+	// (round43 layout rule, matches PBGenerated.h delegate convention; FScriptDelegate is not a
+	// reflected struct, so no UPROPERTY -- same as APBPlayerController.OnMatchEnd)
 	TArray<FScriptDelegate> OnBeHit;
 	void OnRep_BeDisabledInfo();
 	virtual void DispatchBeDisabled(float DamageTaken, const FDamageEvent& DamageEvent, class APawn* PawnInstigator, class AActor* DamageCauser);
