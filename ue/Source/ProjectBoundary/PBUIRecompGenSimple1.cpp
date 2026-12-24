@@ -29,11 +29,10 @@ bool UScrollTextV2_C::IsTextOverflow()
 	return bIsOverflow;
 }
 
-void UUI_MenuTitle_C::ExecuteUbergraph_UI_MenuTitle(int32 EntryPoint)
-{
-	FText CallFunc_TextToUpper_ReturnValue;
-	UMaterialInstanceDynamic* CallFunc_GetDynamicMaterial_ReturnValue;
-	switch (EntryPoint) { case 10: goto L_10; case 238: goto L_238; default: return; }
+	void UUI_MenuTitle_C::ExecuteUbergraph_UI_MenuTitle(int32 EntryPoint)
+	{
+		FText CallFunc_TextToUpper_ReturnValue;
+		switch (EntryPoint) { case 10: goto L_10; case 238: goto L_238; default: return; }
 L_10:
 	CallFunc_TextToUpper_ReturnValue = UKismetTextLibrary::TextToUpper(MainTitleText);
 	MainTitle->SetText(CallFunc_TextToUpper_ReturnValue);
@@ -62,4 +61,3 @@ void UUI_MenuTitle_C::SetInfo(FText TitleText_Arg)
 	ExecuteUbergraph_UI_MenuTitle(238);
 	return;
 }
-
