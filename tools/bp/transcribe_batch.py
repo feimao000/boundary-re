@@ -1166,7 +1166,8 @@ EVENT_PARAM_TYPES = {"ChannelName": "FString", "PlayerName": "FString", "bIsTalk
                      "InInstigatorRenderTarget": "UTexture*", "InInstigatorTexture": "UTexture*",
                      "bEnter": "bool", "EndPlayReason": "EEndPlayReason::Type",
                      "MyGeometry": "FGeometry", "InDeltaTime": "float",
-                     "CurrentDevice": "EInputDevice", "Killer": "APlayerState*"}
+                     "CurrentDevice": "EInputDevice", "Killer": "APlayerState*",
+                     "Deceased": "APlayerState*", "Icon": "UTexture*", "RenderTarget": "UTexture*"}
 
 # functions bound to PBGameplayEventManager events (PBGenerated r5 comment: SDK payload types);
 # the conv cannot reflect the param type, seed it from the manager's event signature
