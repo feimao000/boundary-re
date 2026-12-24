@@ -4,6 +4,7 @@
 #include "CoreMinimal.h"
 #include "UObject/Object.h"
 #include "PBGenerated.h"
+#include "PBRecompZoneCapture.generated.h"
 
 UCLASS()
 class UPBZoneCaptureProbe : public UObject
