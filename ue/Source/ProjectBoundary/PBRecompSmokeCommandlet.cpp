@@ -2710,6 +2710,11 @@ int32 UPBRecompSmokeCommandlet::Main(const FString& Params)
 							// this block attaches a fresh GI+LocalPlayer+PC for the sound-leg exercise and
 							// restores the null-GI baseline right before leaving the block.
 							FString PurgeLPError;
+							// round43 fix (bp-a r41 regression): world mode has no -lp prelude, so the
+							// CommonUI LP subsystems hit FSlateApplication::Get() in Initialize and assert
+							// during the collection init. Same smoke-only hack as the -lp block above.
+							UCommonInputSubsystem::StaticClass()->ClassFlags |= CLASS_Abstract;
+							UCommonUIActionRouterBase::StaticClass()->ClassFlags |= CLASS_Abstract;
 							UPB_GameInstance_C* PurgeGI = NewObject<UPB_GameInstance_C>(GEngine);
 							ULocalPlayer* PurgeLP = PurgeGI ? PurgeGI->CreateLocalPlayer(0, PurgeLPError, /*bSpawnPlayerController*/false) : nullptr;
 							APlayerController_BP_C* PurgePCL = W->SpawnActor<APlayerController_BP_C>();
