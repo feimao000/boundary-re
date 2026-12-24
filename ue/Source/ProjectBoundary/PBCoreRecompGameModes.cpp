@@ -1,5 +1,6 @@
 // bp-a (task-9): BP GameMode cluster ports. K2 bytecode -> C++ (see PBCoreRecompGameModes.h).
 #include "PBCoreRecompGameModes.h"
+#include "PBRecompZoneCapture.h"   // r45: PBExecuteScriptDelegate helper
 
 #include "Engine/World.h"
 #include "GameFramework/PlayerController.h"
@@ -171,7 +172,8 @@ void APBCapturableZoneV2::ActiveCapturableZone(bool bNewIsActive)
 	{
 		for (FScriptDelegate& D : EM->ActiveCapturableZoneEvent)
 		{
-			D.ExecuteIfBound(this, bNewIsActive);
+			struct { APBCapturableZoneV2* Zone; bool bIsActive; } Params{ this, bNewIsActive };
+			PBExecuteScriptDelegate(D, Params);
 		}
 	}
 	// BOUNDARY: BroadcastTriggerEvent_ActiveCapturableZone (0xCAC3B0) signature unrecovered; the

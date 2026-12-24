@@ -11,6 +11,10 @@
 #include "Containers/StringConv.h"
 #include "Modules/ModuleManager.h"
 #include "Serialization/JsonSerializer.h"
+#include "Async/Async.h"
+#include "Engine/Engine.h"
+#include "Engine/World.h"
+#include "GameFramework/PlayerController.h"
 #include "Sockets.h"
 #include "SocketSubsystem.h"
 
@@ -20,6 +24,49 @@ int32 GPBOnlineHttpLoginCalls = 0;
 int32 GPBOnlineHandshakeOK = 0;
 int32 GPBOnlineHeartbeatsOK = 0;
 int32 GPBOnlineBatchAnswered = 0;
+int32 GPBOnlinePresenceTransitions = 0;
+int32 GPBOnlineTravelRequests = 0;
+int32 GPBOnlineTravelExecuted = 0;
+
+// r43: presence state machine (names + allowed edges) --------------------------------------------
+const TCHAR* PBOnlinePresenceName(EPBOnlinePresence P)
+{
+	switch (P)
+	{
+	case EPBOnlinePresence::InMatching: return TEXT("InMatching");
+	case EPBOnlinePresence::InShowRoom: return TEXT("InShowRoom");
+	case EPBOnlinePresence::InShootingRange: return TEXT("InShootingRange");
+	case EPBOnlinePresence::InHall:
+	default: return TEXT("InHall");
+	}
+}
+
+bool PBOnlinePresenceFromName(const FString& Name, EPBOnlinePresence& OutPresence)
+{
+	if (Name == TEXT("InHall")) { OutPresence = EPBOnlinePresence::InHall; return true; }
+	if (Name == TEXT("InMatching")) { OutPresence = EPBOnlinePresence::InMatching; return true; }
+	if (Name == TEXT("InShowRoom")) { OutPresence = EPBOnlinePresence::InShowRoom; return true; }
+	if (Name == TEXT("InShootingRange")) { OutPresence = EPBOnlinePresence::InShootingRange; return true; }
+	return false;
+}
+
+bool PBOnlinePresenceCanTransition(EPBOnlinePresence From, EPBOnlinePresence To)
+{
+	if (From == To) return true;   // vanilla re-asserts (InMatching => InMatching)
+	switch (From)
+	{
+	case EPBOnlinePresence::InHall:
+		return To == EPBOnlinePresence::InMatching || To == EPBOnlinePresence::InShowRoom;
+	case EPBOnlinePresence::InMatching:
+		return To == EPBOnlinePresence::InHall || To == EPBOnlinePresence::InShowRoom;
+	case EPBOnlinePresence::InShowRoom:
+		return To == EPBOnlinePresence::InHall || To == EPBOnlinePresence::InShootingRange || To == EPBOnlinePresence::InMatching;
+	case EPBOnlinePresence::InShootingRange:
+		return To == EPBOnlinePresence::InShowRoom;
+	default:
+		return false;
+	}
+}
 
 // =============================================================================================
 // protobuf wire writer/reader (proto3: default-valued fields omitted, exactly like protobufjs)
@@ -93,12 +140,13 @@ namespace PBOnlineProto
 		return false;
 	}
 
-	bool DecodeResponse(const uint8* Data, int32 Size, int32& OutMessageId, FString& OutRPCPath, int32& OutErrorCode, FString* OutJsonMessage)
+	bool DecodeResponse(const uint8* Data, int32 Size, int32& OutMessageId, FString& OutRPCPath, int32& OutErrorCode, FString* OutJsonMessage, TArray<uint8>* OutMessageBytes)
 	{
 		OutMessageId = 0;
 		OutRPCPath.Reset();
 		OutErrorCode = 0;
 		if (OutJsonMessage) OutJsonMessage->Reset();
+		if (OutMessageBytes) OutMessageBytes->Reset();
 		int32 At = 0;
 		while (At < Size)
 		{
@@ -123,11 +171,15 @@ namespace PBOnlineProto
 					FUTF8ToTCHAR Conv(reinterpret_cast<const ANSICHAR*>(Data + At), (int32)Len);
 					OutRPCPath = FString(Conv.Length(), Conv.Get());
 				}
-				else if (Field == 4 && OutJsonMessage)
+				else if (Field == 4 && (OutJsonMessage || OutMessageBytes))
 				{
 					// JSONResponseWrapper.JSONMessage (string, field 4) / ResponseWrapper.Message (bytes): same tag
-					FUTF8ToTCHAR Conv(reinterpret_cast<const ANSICHAR*>(Data + At), (int32)Len);
-					*OutJsonMessage = FString(Conv.Length(), Conv.Get());
+					if (OutMessageBytes) OutMessageBytes->Append(Data + At, (int32)Len);
+					if (OutJsonMessage)
+					{
+						FUTF8ToTCHAR Conv(reinterpret_cast<const ANSICHAR*>(Data + At), (int32)Len);
+						*OutJsonMessage = FString(Conv.Length(), Conv.Get());
+					}
 				}
 				At += (int32)Len;
 			}
@@ -350,6 +402,8 @@ namespace PBRecompOnline
 			UE_LOG(LogPBOnline, Warning, TEXT("PBOnline: chain already running"));
 			return false;
 		}
+		// r43: -PBTravel => auto travel to the DS as soon as the ticket push names the game server
+		SetAutoTravel(FParse::Param(FCommandLine::Get(), TEXT("PBTravel")));
 		FPBOnlineGateWorker* Worker = new FPBOnlineGateWorker(LogicServerURL, PlayerId, HeartbeatSeconds);
 		GPBOnlineWorker = Worker;
 		GPBOnlineThread = FRunnableThread::Create(Worker, TEXT("PBOnlineGate"), 0, TPri_Normal);
@@ -427,6 +481,156 @@ namespace PBRecompOnline
 		FPBOnlineGateWorker* W = GPBOnlineWorker;
 		return W ? W->GetGameServerIP() : FString();
 	}
+
+	// ---- r43: presence state machine ----
+	bool SetPresence(const FString& NewPresence, int32& OutErrorCode)
+	{
+		OutErrorCode = -1;
+		FPBOnlineGateWorker* W = GPBOnlineWorker;
+		if (!W || !W->IsRunning())
+		{
+			OutErrorCode = -4;
+			return false;
+		}
+		EPBOnlinePresence To;
+		if (!PBOnlinePresenceFromName(NewPresence, To))
+		{
+			OutErrorCode = -3;
+			UE_LOG(LogPBOnline, Warning, TEXT("PBOnline: SetPresence unknown value '%s'"), *NewPresence);
+			return false;
+		}
+		EPBOnlinePresence From = EPBOnlinePresence::InHall;
+		PBOnlinePresenceFromName(W->CurrentPresence, From);
+		if (!PBOnlinePresenceCanTransition(From, To))
+		{
+			// rejected edge: e.g. InHall -> InShootingRange (vanilla never jumps there; must pass through
+			// InMatching/InShowRoom). No RPC is sent for a rejected edge.
+			OutErrorCode = -2;
+			UE_LOG(LogPBOnline, Warning, TEXT("PBOnline: presence transition %s => %s REJECTED (not an allowed edge)"),
+				*W->CurrentPresence, *NewPresence);
+			return false;
+		}
+		const bool bOK = RequestRpc(TEXT("/party.party/SetPresence"), PBOnlineProto::EncodeSetPartyPresence(NewPresence), OutErrorCode, 8.0) && OutErrorCode == 0;
+		if (bOK)
+		{
+			W->CurrentPresence = NewPresence;
+			++GPBOnlinePresenceTransitions;
+			UE_LOG(LogPBOnline, Display, TEXT("PBOnline: presence %s => %s"), *PBOnlinePresenceName(From), *NewPresence);
+		}
+		return bOK;
+	}
+
+	FString GetPresence()
+	{
+		FPBOnlineGateWorker* W = GPBOnlineWorker;
+		return W ? W->CurrentPresence : FString();
+	}
+}
+
+// r43: travel-to-DS state (game-thread pump). The gate worker calls RequestTravel when the ticket
+// push carries gameServerIP (auto mode) or the game calls it manually; the actual ClientTravel runs
+// on the game thread because the worker thread must not touch the engine world/PC.
+namespace
+{
+	FCriticalSection GPBOnlineTravelLock;
+	FString GPBOnlinePendingTravelAddress;
+	bool GPBOnlineTravelPending = false;
+	TAtomic<bool> GPBOnlineAutoTravel(false);
+	FString GPBOnlineAutoTraveledTicket;   // one auto-travel per ticket (Query push repeats)
+}
+
+namespace PBRecompOnline
+{
+	void SetAutoTravel(bool bEnable)
+	{
+		GPBOnlineAutoTravel = bEnable;
+	}
+
+	bool IsAutoTravelEnabled()
+	{
+		return GPBOnlineAutoTravel;
+	}
+
+	bool RequestTravel(const FString& Address)
+	{
+		FString Target = Address;
+		if (Target.IsEmpty())
+		{
+			FPBOnlineGateWorker* W = GPBOnlineWorker;
+			if (W) Target = W->GetGameServerIP();
+		}
+		if (Target.IsEmpty())
+		{
+			UE_LOG(LogPBOnline, Warning, TEXT("PBOnline: RequestTravel ignored (no gameServerIP / ticket yet)"));
+			return false;
+		}
+		{
+			FScopeLock Lock(&GPBOnlineTravelLock);
+			GPBOnlinePendingTravelAddress = Target;
+			GPBOnlineTravelPending = true;
+		}
+		++GPBOnlineTravelRequests;
+		UE_LOG(LogPBOnline, Display, TEXT("PBOnline: travel requested -> %s (queued for the game thread; AsyncTask)"), *Target);
+		AsyncTask(ENamedThreads::GameThread, []() { PBRecompOnline::PumpTravel(); });
+		return true;
+	}
+
+	bool IsTravelPending()
+	{
+		FScopeLock Lock(&GPBOnlineTravelLock);
+		return GPBOnlineTravelPending;
+	}
+
+	void PumpTravel()
+	{
+		// commandlet guard (same precedent as the SetBrush*/SetInputMode IsRunningCommandlet guards):
+		// a smoke commandlet has no runnable game session -- travelling from it crashes the editor
+		// (observed r43: exit 3 in UMG CreateWidgetInstance after a real ClientTravel attempt).
+		// The request stays pending; a live -game run pumps it on the next RequestTravel/PumpTravel.
+		if (IsRunningCommandlet())
+		{
+			UE_LOG(LogPBOnline, Display, TEXT("PBOnline: travel deferred (commandlet -- no live game session)"));
+			return;
+		}
+		FString Target;
+		{
+			FScopeLock Lock(&GPBOnlineTravelLock);
+			if (!GPBOnlineTravelPending) return;
+			Target = GPBOnlinePendingTravelAddress;
+		}
+		// only a real game/PIE world with a local player controller can travel; a commandlet has none
+		APlayerController* PC = nullptr;
+		if (GEngine)
+		{
+			for (const FWorldContext& Ctx : GEngine->GetWorldContexts())
+			{
+				if (Ctx.WorldType == EWorldType::Game || Ctx.WorldType == EWorldType::PIE)
+				{
+					UWorld* World = Ctx.World();
+					if (World)
+					{
+						PC = World->GetFirstPlayerController();
+						if (PC) break;
+					}
+				}
+			}
+		}
+		if (!PC)
+		{
+			// stays pending: the next RequestTravel/PumpTravel (once a game world exists) will retry
+			UE_LOG(LogPBOnline, Warning, TEXT("PBOnline: travel to %s deferred (no game world / player controller yet)"), *Target);
+			return;
+		}
+		{
+			FScopeLock Lock(&GPBOnlineTravelLock);
+			GPBOnlineTravelPending = false;
+		}
+		++GPBOnlineTravelExecuted;
+		UE_LOG(LogPBOnline, Display, TEXT("PBOnline: TRAVEL -> %s (ClientTravel TRAVEL_Absolute, ticket=%s)"), *Target, *GetMatchTicketId());
+		// UE client travel: "ip:port" address => connect to the DS; the server sends the map/mode URL
+		// (the DS was spawned with -map=warehouse -mode=... by the metaserver room flow).
+		PC->ClientTravel(Target, ETravelType::TRAVEL_Absolute);
+	}
 }
 
 // =============================================================================================
@@ -437,6 +641,7 @@ FPBOnlineGateWorker::FPBOnlineGateWorker(const FString& InLogicServerURL, const 
 	, HeartbeatSeconds(InHeartbeatSeconds)
 	, bStopRequested(false)
 {
+	bAutoMatchDemo = FParse::Param(FCommandLine::Get(), TEXT("PBAutoMatch"));
 	// strip scheme; keep host[:port]
 	FString Rest = InLogicServerURL;
 	int32 SchemeEnd = INDEX_NONE;
@@ -675,6 +880,14 @@ void FPBOnlineGateWorker::NotePushFrame(const FString& PushPath, const FString& 
 	if (Json->TryGetStringField(TEXT("gameServerIP"), GameServerIP) && GameServerIP.Len())
 	{
 		LastGameServerIP = GameServerIP;
+		// r43: ticket found -> the ticket push names the DS. With -PBTravel (or SetAutoTravel) the
+		// client initiates the travel right away (one auto-travel per ticket; Query pushes repeat).
+		if (PBRecompOnline::IsAutoTravelEnabled() && LastTicketId != GPBOnlineAutoTraveledTicket)
+		{
+			GPBOnlineAutoTraveledTicket = LastTicketId;
+			UE_LOG(LogPBOnline, Display, TEXT("PBOnline: ticket found gameServerIP=%s -> auto travel (ticket=%s)"), *GameServerIP, *LastTicketId);
+			PBRecompOnline::RequestTravel(GameServerIP);
+		}
 	}
 }
 
@@ -700,12 +913,14 @@ bool FPBOnlineGateWorker::RpcCall(FSocket* Socket, int32 MessageId, const FStrin
 		FString ReplyPath;
 		int32 ErrorCode = 0;
 		FString JsonMessage;
-		if (!PBOnlineProto::DecodeResponse(Payload, PayloadSize, ReplyId, ReplyPath, ErrorCode, &JsonMessage))
+		TArray<uint8> ReplyBytes;
+		if (!PBOnlineProto::DecodeResponse(Payload, PayloadSize, ReplyId, ReplyPath, ErrorCode, &JsonMessage, &ReplyBytes))
 		{
 			return false;
 		}
 		if (ReplyId == MessageId)
 		{
+			LastReplyMessage = ReplyBytes;
 			OutReplyId = ReplyId;
 			OutErrorCode = ErrorCode;
 			OutReplyPath = ReplyPath;
@@ -716,6 +931,65 @@ bool FPBOnlineGateWorker::RpcCall(FSocket* Socket, int32 MessageId, const FStrin
 		UE_LOG(LogPBOnline, Display, TEXT("PBOnline: push frame id=%d path=%s err=%d (%dB)"), ReplyId, *ReplyPath, ErrorCode, PayloadSize);
 		NotePushFrame(ReplyPath, JsonMessage);
 	}
+}
+
+// r43: QueryPartyPresenceResponse {1:int32 StatusCode; 2: repeated PartyMemberPresence{1:string UserId; 2:string Status}}
+static bool PBParsePartyPresence(const TArray<uint8>& Body, FString& OutPresence)
+{
+	OutPresence.Reset();
+	int32 At = 0;
+	while (At < Body.Num())
+	{
+		uint64 Key = 0;
+		if (!PBOnlineProto::ReadVarint(Body.GetData(), Body.Num(), At, Key)) return false;
+		const uint64 Field = Key >> 3;
+		const uint8 Wire = (uint8)(Key & 7);
+		if (Wire == 0)
+		{
+			uint64 V = 0;
+			if (!PBOnlineProto::ReadVarint(Body.GetData(), Body.Num(), At, V)) return false;
+		}
+		else if (Wire == 2)
+		{
+			uint64 Len = 0;
+			if (!PBOnlineProto::ReadVarint(Body.GetData(), Body.Num(), At, Len)) return false;
+			if (At + (int64)Len > Body.Num()) return false;
+			if (Field == 2)
+			{
+				// nested PartyMemberPresence: find field 2 (Status string)
+				int32 NAt = At;
+				const int32 NEnd = At + (int32)Len;
+				while (NAt < NEnd)
+				{
+					uint64 NKey = 0;
+					if (!PBOnlineProto::ReadVarint(Body.GetData(), NEnd, NAt, NKey)) break;
+					const uint64 NField = NKey >> 3;
+					const uint8 NWire = (uint8)(NKey & 7);
+					if (NWire == 0)
+					{
+						uint64 V = 0;
+						if (!PBOnlineProto::ReadVarint(Body.GetData(), NEnd, NAt, V)) break;
+					}
+					else if (NWire == 2)
+					{
+						uint64 NLen = 0;
+						if (!PBOnlineProto::ReadVarint(Body.GetData(), NEnd, NAt, NLen)) break;
+						if (NAt + (int64)NLen > NEnd) break;
+						if (NField == 2)
+						{
+							FUTF8ToTCHAR Conv(reinterpret_cast<const ANSICHAR*>(Body.GetData() + NAt), (int32)NLen);
+							OutPresence = FString(Conv.Length(), Conv.Get());
+						}
+						NAt += (int32)NLen;
+					}
+					else break;
+				}
+			}
+			At += (int32)Len;
+		}
+		else return false;
+	}
+	return OutPresence.Len() > 0;
 }
 
 bool FPBOnlineGateWorker::GateRun()
@@ -854,6 +1128,34 @@ bool FPBOnlineGateWorker::GateRun()
 		}
 	}
 
+	// 4b) r43 -PBAutoMatch demo driver (opt-in test hook for a live -game run; the UI flow is not
+	// wired): presence InMatching -> StartUnityMatchmaking(Rush_PVE_Normal) -> QueryUnityMatchmaking.
+	// The ticket pushes carry ticketId/gameServerIP (DrainPushes -> NotePushFrame); -PBTravel then
+	// triggers the DS travel through the game-thread pump.
+	if (bAutoMatchDemo && !bStopRequested)
+	{
+		int32 ReplyId = 0, ErrorCode = 0;
+		FString ReplyPath;
+		TArray<uint8> PBody = PBOnlineProto::EncodeSetPartyPresence(TEXT("InMatching"));
+		if (RpcCall(Socket, NextRpcId++, TEXT("/party.party/SetPresence"), &PBody, ReplyId, ErrorCode, ReplyPath, 6.0) && ErrorCode == 0)
+		{
+			CurrentPresence = TEXT("InMatching");
+			++GPBOnlinePresenceTransitions;
+			UE_LOG(LogPBOnline, Display, TEXT("PBOnline: presence InHall => InMatching (auto-match driver)"));
+		}
+		const TArray<uint8> SBody = PBOnlineProto::EncodeStartMatchmaking(PlayerId, TEXT("Rush_PVE_Normal"));
+		if (RpcCall(Socket, NextRpcId++, TEXT("/matchmaking.Matchmaking/StartUnityMatchmaking"), &SBody, ReplyId, ErrorCode, ReplyPath, 6.0) && ErrorCode == 0)
+		{
+			DrainPushes(Socket, 0.25);   // CreateTicketServerCall -> LastTicketId
+			const TArray<uint8> QBody = PBOnlineProto::EncodeQueryUnityMatchmaking(PlayerId, LastTicketId);
+			if (RpcCall(Socket, NextRpcId++, TEXT("/matchmaking.Matchmaking/QueryUnityMatchmaking"), &QBody, ReplyId, ErrorCode, ReplyPath, 6.0) && ErrorCode == 0)
+			{
+				DrainPushes(Socket, 0.35);   // QueryTicketServerCall -> gameServerIP (+ auto travel)
+			}
+			UE_LOG(LogPBOnline, Display, TEXT("PBOnline: auto-match driver done ticket=%s ds=%s"), *LastTicketId, *LastGameServerIP);
+		}
+	}
+
 	// 5) heartbeat loop: 15s QueryPresence (vanilla cadence) until stopped
 	const float Interval = FMath::Max(0.5f, HeartbeatSeconds);
 	double NextBeat = FPlatformTime::Seconds() + Interval;
@@ -891,7 +1193,16 @@ bool FPBOnlineGateWorker::GateRun()
 				Report.HeartbeatCount.Increment();
 				Report.bHeartbeatOK = true;
 				++GPBOnlineHeartbeatsOK;
-				UE_LOG(LogPBOnline, Display, TEXT("PBOnline: heartbeat QueryPresence OK (#%d)"), Report.HeartbeatCount.GetValue());
+				// r43: the heartbeat reply carries the server-side presence (PartyMembers[0].Status):
+				// log it and treat the server as authoritative when it disagrees with our local state.
+				FString ServerPresence;
+				const bool bParsed = PBParsePartyPresence(LastReplyMessage, ServerPresence);
+				if (bParsed && ServerPresence != CurrentPresence)
+				{
+					UE_LOG(LogPBOnline, Warning, TEXT("PBOnline: heartbeat presence server=%s differs from local=%s -> syncing"), *ServerPresence, *CurrentPresence);
+					CurrentPresence = ServerPresence;
+				}
+				UE_LOG(LogPBOnline, Display, TEXT("PBOnline: heartbeat QueryPresence OK (#%d) presence=%s"), Report.HeartbeatCount.GetValue(), bParsed ? *ServerPresence : TEXT("?"));
 			}
 			else
 			{
@@ -979,8 +1290,10 @@ bool UPBPartyManager::PBOnlinePartyGet()
 
 bool UPBPartyManager::PBOnlineSetPresence(const FString& Presence)
 {
+	// r43: presence state machine (validates the edge, sends SetPresence, updates the local state).
+	// Allowed vanilla sequence: InHall->InMatching->InShowRoom->InShootingRange->InShowRoom->InHall...
 	int32 E = -1;
-	return PBRecompOnline::RequestRpc(TEXT("/party.party/SetPresence"), PBOnlineProto::EncodeSetPartyPresence(Presence), E) && E == 0;
+	return PBRecompOnline::SetPresence(Presence, E);
 }
 
 bool UPBPartyManager::PBOnlineQueryPresence()
@@ -998,12 +1311,40 @@ bool UPBPartyManager::PBOnlinePartyReady()
 // ---- UPBLobbyManager (UGameInstanceSubsystem): hall RPC hooks ----
 bool UPBLobbyManager::PBOnlineEnterHall()
 {
+	// r43: state-machine edge (InShowRoom/InMatching -> InHall) + QueryPresence confirm
 	int32 E = -1;
-	if (!PBRecompOnline::RequestRpc(TEXT("/party.party/SetPresence"), PBOnlineProto::EncodeSetPartyPresence(TEXT("InHall")), E) || E != 0)
+	if (!PBRecompOnline::SetPresence(TEXT("InHall"), E))
 	{
 		return false;
 	}
 	return PBRecompOnline::RequestRpcEmpty(TEXT("/party.party/QueryPresence"), E) && E == 0;
+}
+
+bool UPBLobbyManager::PBOnlineEnterShowRoom()
+{
+	// r43: main menu -> showroom (weapon customization). Vanilla: InMatching=>InShowRoom.
+	int32 E = -1;
+	return PBRecompOnline::SetPresence(TEXT("InShowRoom"), E);
+}
+
+bool UPBLobbyManager::PBOnlineEnterShootingRange()
+{
+	// r43: showroom -> shooting range (InShowRoom=>InShootingRange)
+	int32 E = -1;
+	return PBRecompOnline::SetPresence(TEXT("InShootingRange"), E);
+}
+
+bool UPBLobbyManager::PBOnlineLeaveShootingRange()
+{
+	// r43: shooting range -> showroom (InShootingRange=>InShowRoom)
+	int32 E = -1;
+	return PBRecompOnline::SetPresence(TEXT("InShowRoom"), E);
+}
+
+bool UPBLobbyManager::PBOnlineTravelToGameServer()
+{
+	// r43: travel-to-DS using the ticket's gameServerIP (ClientTravel on the game thread)
+	return PBRecompOnline::RequestTravel();
 }
 
 bool UPBLobbyManager::PBOnlineQueryNotifications()
@@ -1147,4 +1488,21 @@ void APBGameSession::RegisterServer()
 void APBGameSession::UnregisterServer()
 {
 	UE_LOG(LogPBOnline, Display, TEXT("PBOnline: APBGameSession::UnregisterServer (log-only boundary)"));
+}
+
+
+// ---- r43: presence / travel shell entry points (declarations in PBGenerated.h) ----
+bool UPBOnlineSessionClient::PBOnlineTravelToGameServer()
+{
+	return PBRecompOnline::RequestTravel();
+}
+
+bool UPBMatchmakingManager::PBOnlineTravelToGameServer()
+{
+	return PBRecompOnline::RequestTravel();
+}
+
+FString UPBLogicServerLibrary::PBOnlineGetPresence()
+{
+	return PBRecompOnline::GetPresence();
 }

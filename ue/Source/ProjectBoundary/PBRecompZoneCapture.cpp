@@ -11,7 +11,7 @@
 #include "CoreMinimal.h"
 #include "PBGenerated.h"
 #include "Engine/World.h"
-#include "Engine/Subsystem.h"
+
 
 int32 GPBRecompZone_OnRepIsShown = 0;
 int32 GPBRecompZone_UpdateStatusBroadcasts = 0;
@@ -108,7 +108,8 @@ void APBCapturableZoneV2::TickOccupation(float DeltaSeconds)
 		ZoneStatus = EPBZoneStatus::CAPTURED;
 		for (FScriptDelegate& D : OnCampIDChanged)
 		{
-			D.ExecuteIfBound(OccupyingCampID);
+			struct { int32 CampID; } Params{ OccupyingCampID };
+			PBExecuteScriptDelegate(D, Params);
 		}
 	}
 
@@ -124,7 +125,8 @@ void APBCapturableZoneV2::TickOccupation(float DeltaSeconds)
 			++GPBRecompZone_UpdateStatusBroadcasts;
 			for (FScriptDelegate& D : EM->UpdateZoneStatusEvent)
 			{
-				D.ExecuteIfBound(this);
+				struct { APBCapturableZoneV2* Zone; } Params{ this };
+				PBExecuteScriptDelegate(D, Params);
 			}
 		}
 	}

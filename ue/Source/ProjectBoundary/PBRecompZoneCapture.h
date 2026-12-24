@@ -6,6 +6,29 @@
 #include "PBGenerated.h"
 #include "PBRecompZoneCapture.generated.h"
 
+// round45: FScriptDelegate has no public Execute in 4.27 (ProcessDelegate is protected) -- marshal
+// through ProcessEvent exactly like the engine's generated delegate wrappers do.
+template <typename TParams>
+inline bool PBExecuteScriptDelegate(FScriptDelegate& D, TParams& Params)
+{
+	if (!D.IsBound())
+	{
+		return false;
+	}
+	UObject* Obj = D.GetUObject();
+	if (!Obj)
+	{
+		return false;
+	}
+	UFunction* F = Obj->FindFunction(D.GetFunctionName());
+	if (!F)
+	{
+		return false;
+	}
+	Obj->ProcessEvent(F, &Params);
+	return true;
+}
+
 UCLASS()
 class UPBZoneCaptureProbe : public UObject
 {

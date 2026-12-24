@@ -29,7 +29,7 @@ namespace PBOnlineProto
 	// OutJsonMessage (optional): field 4 as string -- the JSON pushes use JSONResponseWrapper
 	// {1:MessageId, 2:RPCPath, 3:ErrorCode, 4:JSONMessage}; same field number 4, string payload.
 	bool DecodeResponse(const uint8* Data, int32 Size, int32& OutMessageId, FString& OutRPCPath, int32& OutErrorCode,
-		FString* OutJsonMessage = nullptr);
+		FString* OutJsonMessage = nullptr, TArray<uint8>* OutMessageBytes = nullptr);
 
 	// typed request bodies (proto3: default-valued fields omitted)
 	TArray<uint8> EncodeSetPartyPresence(const FString& Presence);                    // {1:string Presence}
@@ -49,6 +49,23 @@ namespace PBOnlineHttp
 	bool Request(const FString& Host, uint16 Port, const TCHAR* Verb, const TCHAR* PathAndQuery,
 		const FString& Body, double TimeoutSeconds, FString& OutBody);
 }
+
+// ---- r43: presence state machine (vanilla 12-16 session sequence, server log `[PARTY] Presence`) ----
+// observed: InMatching=>InHall (first SetPresence) -> InHall=>InMatching -> (start/query ticket) ->
+// InMatching=>InShowRoom -> InShowRoom=>InShootingRange -> InShootingRange=>InShowRoom ->
+// InShowRoom=>InHall -> InHall=>InMatching -> ... (repeated re-matchmaking)
+enum class EPBOnlinePresence : uint8
+{
+	InHall = 0,
+	InMatching,
+	InShowRoom,
+	InShootingRange
+};
+const TCHAR* PBOnlinePresenceName(EPBOnlinePresence P);
+bool PBOnlinePresenceFromName(const FString& Name, EPBOnlinePresence& OutPresence);
+// allowed edges = the vanilla sequence + the natural reversals; self-transition allowed
+// (vanilla log shows InMatching => InMatching re-asserts).
+bool PBOnlinePresenceCanTransition(EPBOnlinePresence From, EPBOnlinePresence To);
 
 // one online-chain step result (thread -> game thread snapshot + smoke assertions)
 struct FPBOnlineChainReport
@@ -100,9 +117,18 @@ public:
 	// written only by the worker thread (RpcCall), read by the game thread after the chain stopped.
 	FString LastTicketId;
 	FString LastGameServerIP;
+	// r43: presence state (game-thread writes via PBRecompOnline::SetPresence, worker reads for the
+	// heartbeat check; worker syncs it from the QueryPresence response if the server disagrees).
+	FString CurrentPresence = TEXT("InHall");
+	// r43: auto-matchmaking demo driver (-PBAutoMatch): after the main-menu batch drive
+	// InMatching -> Start -> Query -> ticket push -> (auto travel when -PBTravel is also given).
+	bool bAutoMatchDemo = false;
 	// persistent socket bytes: one Recv can deliver several frames (Start reply + 2 ticket pushes);
 	// leftovers must survive between ReadFrame calls (local-buffer version dropped them).
 	TArray<uint8> ReadBuf;
+	// r43: raw Message body (field 4) of the last matched RPC reply; the heartbeat parses the
+	// QueryPartyPresenceResponse presence out of it.
+	TArray<uint8> LastReplyMessage;
 	const FString& GetTicketId() const { return LastTicketId; }
 	const FString& GetGameServerIP() const { return LastGameServerIP; }
 	// parse a push frame: JSONResponseWrapper JSONMessage {ticketId, userIds, gameServerIP, ...}
@@ -150,6 +176,17 @@ namespace PBRecompOnline
 	// last matchmaking ticket state learned from the server's JSON pushes ("" until one arrived)
 	FString GetMatchTicketId();
 	FString GetGameServerIP();
+	// ---- r43: presence state machine + travel-to-DS ----
+	// validates the transition edge, sends /party.party/SetPresence and updates the worker state.
+	bool SetPresence(const FString& NewPresence, int32& OutErrorCode);
+	FString GetPresence();
+	// request a ClientTravel to the game server (TRAVEL_Absolute). Address empty = use the last
+	// gameServerIP from the ticket push. Executes on the game thread (AsyncTask -> PumpTravel).
+	bool RequestTravel(const FString& Address = FString());
+	bool IsTravelPending();
+	void PumpTravel();                 // game-thread pump (no-op until a Game/PIE world + PC exists)
+	void SetAutoTravel(bool bEnable);  // -PBTravel / API: travel as soon as gameServerIP arrives
+	bool IsAutoTravelEnabled();
 }
 
 // smoke-visible trace counters (extern'd by PBRecompSmokeCommandlet.cpp)
@@ -157,3 +194,6 @@ extern int32 GPBOnlineHttpLoginCalls;
 extern int32 GPBOnlineHandshakeOK;
 extern int32 GPBOnlineHeartbeatsOK;
 extern int32 GPBOnlineBatchAnswered;
+extern int32 GPBOnlinePresenceTransitions;   // r43 accepted SetPresence transitions
+extern int32 GPBOnlineTravelRequests;        // r43 RequestTravel accepted (queued on the game thread)
+extern int32 GPBOnlineTravelExecuted;        // r43 ClientTravel actually issued (needs a live game world)
