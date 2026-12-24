@@ -754,8 +754,9 @@ def emit_member_call(recv, meth, args, ctx):
         em = ENGINE_METHODS.get(meth)
         if em and (base_cls in ("", "UObject", "UWidget") or base_cls.endswith("_C")
                    or (em[0].endswith("*") and base_cls == em[0][:-1])
-                   or (base_cls.startswith("U") and base_cls not in ctx.pbgen_classes)):
-            if ctx.req.get(recv, "").endswith("*"):
+                   or (base_cls.startswith("U") and base_cls != "UObject" and base_cls not in ctx.pbgen_classes)):
+            t_old = ctx.req.get(recv, "")
+            if t_old.endswith("*") and t_old != "UObject*":
                 pass  # keep the existing concrete type; engine method resolution at build
             else:
                 ctx.need(recv, em[0])
@@ -1660,6 +1661,8 @@ class Emitter:
         self.pbgen_classes = pbgen_classes
         # cpp class name -> defining header (for external parent includes in chunk headers)
         self.parent_hdr = {}
+        # U-class -> defining header (for Default__X_C static-call includes in chunk cpps)
+        self.cls_hdr = {}
         for fn in os.listdir(emit_dir):
             if not fn.endswith(".h"):
                 continue
@@ -1669,6 +1672,9 @@ class Emitter:
                 continue
             for m in re.finditer(r"^class\s+([AU]\w+)\s*:\s*public", t, re.M):
                 self.parent_hdr.setdefault(m.group(1), fn)
+                self.cls_hdr.setdefault(m.group(1), fn)
+            for m in re.finditer(r"^class\s+(?:[A-Z0-9_]+_API\s+)?([AU]\w+)\s*:", t, re.M):
+                self.cls_hdr.setdefault(m.group(1), fn)
 
     def header_class(self, cls, parent_cpp, members, methods, plan=None):
         base = cls[:-2]
@@ -2057,6 +2063,12 @@ def main():
         c.append("")
         for rec in chunk:
             c.append(em.cpp_class(rec["cls"], rec["parent_cpp"], rec["plan"]["members"], rec["plan"]["methods"]))
+        # Default__<X>_C static calls need the defining repo header (C2027 used-but-undefined)
+        body = "\n".join(c)
+        for ucls in sorted(set(re.findall(r"Default__((?:U)?\w+_C)->", body))):
+            hdr = em.cls_hdr.get(ucls) or em.cls_hdr.get(ucls[1:] if ucls.startswith("U") else "U" + ucls)
+            if hdr and hdr != fname + ".h":
+                c.insert(2, '#include "%s"' % hdr)
         open(os.path.join(args.emit, fname + ".h"), "w", encoding="utf-8").write("\n".join(h) + "\n")
         open(os.path.join(args.emit, fname + ".cpp"), "w", encoding="utf-8").write("\n".join(c) + "\n")
         print("wrote %s.h/.cpp (%d classes)" % (fname, len(chunk)))
