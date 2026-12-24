@@ -63,7 +63,7 @@ def check_report(text: str, mode: str) -> None:
         if not all(any(line.startswith(prefix) for line in lines) for prefix in required):
             raise ValueError("confirmation flow or callback did not complete")
     if "-online" in flags:
-        if not re.search(r"^ONLINE chain http-login=1 handshake=1 batch=1\(count \d+\) heartbeats=\d+ matchmaking-trio=1 \(want all 1\)$", text, re.M):
+        if not re.search(r"^ONLINE chain http-login=1 handshake=1 batch=1\(count \d+\) heartbeats=\d+ matchmaking-trio=1 presence-cycle=1 travel-ready=1 \(want all 1\)$", text, re.M):
             raise ValueError("online login-chain checks did not pass (needs a running metaserver + -LogicServerURL)")
 
 

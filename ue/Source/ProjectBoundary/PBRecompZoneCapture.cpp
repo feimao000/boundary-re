@@ -115,7 +115,7 @@ void APBCapturableZoneV2::TickOccupation(float DeltaSeconds)
 
 	// manager event on observable change (the GS handlers re-read the zone each delivery)
 	const float StatusKey = (static_cast<float>(static_cast<uint8>(ZoneStatus)) * 1000.f) + static_cast<float>(OccupationCampID) + OccupationPoint;
-	if (FMath::Abs(StatusKey - LastBroadcastZoneStatus) > KIND_SMALL_NUMBER)
+	if (FMath::Abs(StatusKey - LastBroadcastZoneStatus) > KINDA_SMALL_NUMBER)
 	{
 		LastBroadcastZoneStatus = StatusKey;
 		UWorld* W = GetWorld();

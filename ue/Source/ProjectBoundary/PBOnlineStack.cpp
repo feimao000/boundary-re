@@ -515,7 +515,7 @@ namespace PBRecompOnline
 		{
 			W->CurrentPresence = NewPresence;
 			++GPBOnlinePresenceTransitions;
-			UE_LOG(LogPBOnline, Display, TEXT("PBOnline: presence %s => %s"), *PBOnlinePresenceName(From), *NewPresence);
+			UE_LOG(LogPBOnline, Display, TEXT("PBOnline: presence %s => %s"), PBOnlinePresenceName(From), *NewPresence);
 		}
 		return bOK;
 	}
