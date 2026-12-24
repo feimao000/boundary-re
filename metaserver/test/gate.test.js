@@ -339,7 +339,7 @@ test('mock 保活刷新 DS 时间戳但不覆盖占位人数', {
   assert.equal(before.players, 2);
   const script = path.join(root, '..', 'mock', 'ds_keepalive.ps1');
   const worker = spawn('powershell.exe', [
-    '-NoProfile', '-NonInteractive', '-File', script, '-Meta', base, '-Id', id,
+    '-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-File', script, '-Meta', base, '-Id', id,
   ], { windowsHide: true, stdio: ['ignore', 'ignore', 'pipe'] });
   const closed = new Promise(done => worker.once('close', done));
   let errors = '';
